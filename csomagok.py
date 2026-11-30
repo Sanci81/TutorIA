@@ -252,6 +252,17 @@ def fizetos(kulcs: str | None) -> bool:
     return ar(kulcs) > 0
 
 
+# ── FORINTOS ÁR A MAGYAR OLDALON (2026-11-30, fix307, Sándor döntése) ─────────
+# A magyar szülő forintban gondolkodik. Az euróár kb. 9%-kal felfelé kerekítve
+# (1 € = 369,73 Ft, EKB 2026-11-27): ez fedezi a Stripe 2%-os váltási díját és
+# az árfolyam-ingadozást. Számítás: TEENDOK 11-30. FIGYELNI: ha 1 € > ~400 Ft,
+# emelni kell (előre jelezve). A spanyol oldal marad euróban.
+AR_HUF = {
+    "alap_iras": 3990, "pro_iras": 5990, "max_iras": 9990,   # hang nélkül
+    "alap": 6490, "pro": 9990, "max": 14990,                 # hanggal
+}
+
+
 def valaszthato(nyelv: str = "hu", iras: bool = False) -> list[dict]:
     """A megjelenítendő csomagok, a megadott sorrendben. iras=True: a hang
     nélküli változatok (fix258)."""
@@ -270,6 +281,8 @@ def valaszthato(nyelv: str = "hu", iras: bool = False) -> list[dict]:
             "egyszeri": bool(c.get("egyszeri")),
             "napi_jelentes": bool(c.get("napi_jelentes")),
             "ar_honap": c["ar_honap"],
+            # fix307: a magyar oldalon forintban (None = euróban mutatjuk)
+            "ar_huf": AR_HUF.get(kulcs) if nyelv != "es" and c["ar_honap"] > 0 else None,
             "ar_ev": c["ar_ev"],
             # Az éves díj havi bontásban – ezt hasonlítja össze a szülő.
             "ar_ev_havonta": round(c["ar_ev"] / 12.0, 2) if c["ar_ev"] else 0.0,
