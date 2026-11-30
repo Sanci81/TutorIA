@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><rect x="0" y="0" width="200" height="150" fill="none"/>
+<g stroke="#E3EEE8" stroke-width="1"><path d="M30 8V142M50 8V142M70 8V142M90 8V142M110 8V142M130 8V142M150 8V142M170 8V142"/><path d="M22 134H182M22 122H182M22 110H182M22 98H182M22 86H182M22 74H182M22 62H182M22 50H182M22 38H182M22 26H182M22 14H182"/></g>
+<g stroke="#163A2E" stroke-width="2" fill="#163A2E"><path d="M22 122H184"/><path d="M184 122l-6 -3v6z" stroke="none"/><path d="M50 142V6"/><path d="M50 6l-3 6h6z" stroke="none"/></g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#163A2E" font-weight="700"><text x="186" y="134">x</text><text x="55" y="11">y</text>
+<text x="70" y="134" text-anchor="middle">1</text><text x="90" y="134" text-anchor="middle">2</text><text x="110" y="134" text-anchor="middle">3</text><text x="44" y="134" text-anchor="end">0</text>
+<text x="45" y="102" text-anchor="end">2</text><text x="45" y="78" text-anchor="end">4</text><text x="45" y="54" text-anchor="end">6</text></g>
+<path d="M38 124.4L130 14" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="50" cy="110" r="6" fill="#E0609B" stroke="#fff" stroke-width="1.5"/><circle cx="90" cy="62" r="6" fill="#E0609B" stroke="#fff" stroke-width="1.5"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#B0306B"><text x="57" y="117">(0; 1)</text><text x="98" y="66">(2; 5)</text></g>
+</svg>
