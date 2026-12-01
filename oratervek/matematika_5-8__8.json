@@ -1,0 +1,192 @@
+{
+ "tantargy_fajl": "matematika_5-8.json",
+ "tantargy": "Matematika",
+ "evfolyam": 8,
+ "nyelv": null,
+ "keszult": "2026-12-01",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "A függvény fogalmának előkészítése",
+   "ujjlenyomat": "ba715b3fd0aaf9ef",
+   "lepesek": [
+    {
+     "cim": "Megfeleltetés és szabálya",
+     "mit": "Megérti, hogy egy megfeleltetés minden bemenethez egy kimenetet rendel, és a szabályt több pár alapján kell kitalálni (egy pár nem elég).",
+     "epul": [],
+     "pelda": "1 → 3, 2 → 5, 3 → 7. A szabály: kétszerese meg 1 (x · 2 + 1). Ellenőrzés mindhárom párra: 1 · 2 + 1 = 3, 2 · 2 + 1 = 5, 3 · 2 + 1 = 7.",
+     "kerdes": "0 → 4, 1 → 7, 2 → 10. Mi a szabály?",
+     "feladat": "fgep",
+     "feladat_mit": "szorzo: 3, hozzaad: 4 (a szabályt ne írd a kérdésbe)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: 2 → 1, 4 → 2, 10 → 5. Mi a szabály? opciok: a fele, kettővel kevesebb, a kétszerese"
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "parok: x · 2 + 1 – (3 → 7); x · 3 – 1 – (3 → 8); x · 2 – 3 – (3 → 3); x + 4 – (2 → 6)"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "allitasok: a 2 → 4 párból biztosan tudjuk a szabályt (hamis: lehet x · 2 és x + 2 is); az 1 → 5, 2 → 7, 3 → 9 szabálya x · 2 + 3 (igaz); egy szabályt legalább 2–3 páron ellenőrzünk (igaz)"
+      }
+     ]
+    },
+    {
+     "cim": "Értéktáblázat a szabályból",
+     "mit": "A szabály alapján kitölti az értéktáblázatot, negatív kimenettel is.",
+     "epul": [
+      1
+     ],
+     "pelda": "Szabály: y = 3x − 2. x = 0 → −2, x = 1 → 1, x = 2 → 4, x = 3 → 7.",
+     "kerdes": "Szabály: y = 2x − 3. Mennyi y, ha x = 0, 1, 2, 3?",
+     "feladat": "valaszt",
+     "feladat_mit": "kerdes: y = 2x − 3; x = 0, 1, 2, 3 esetén y = ? opciok: −3, −1, 1, 3 | −3, 1, 5, 9 | 3, 1, −1, −3",
+     "gyakorlo": [
+      {
+       "feladat": "szamolo",
+       "feladat_mit": "y = 4x + 1, x = 5 → y = ? (21)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: y = −x + 6, x = 2 → y = ? opciok: 4, 8, −4"
+      },
+      {
+       "feladat": "fgep",
+       "feladat_mit": "szorzo: 2, hozzaad: -3"
+      }
+     ]
+    },
+    {
+     "cim": "Pontok a koordináta-rendszerben",
+     "mit": "Az értékpárokat (x; y) pontként ábrázolja: első szám vízszintesen (x), második függőlegesen (y).",
+     "epul": [
+      2
+     ],
+     "pelda": "A (2; 5) pont: az origóból 2-t jobbra, aztán 5-öt fel. A (−1; 3): 1-et balra, 3-at fel.",
+     "kerdes": "Merre és mennyit lépsz a (3; −2) ponthoz az origóból?",
+     "feladat": "valaszt",
+     "feladat_mit": "kerdes: (3; −2) pont helye: opciok: 3 jobbra, 2 le | 3 le, 2 jobbra | 3 balra, 2 fel",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "parok: (2; 3) – 2 jobbra, 3 fel; (−2; 3) – 2 balra, 3 fel; (2; −3) – 2 jobbra, 3 le; (0; 3) – az y tengelyen, 3 fel"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "allitasok: a (0; 4) pont az y tengelyen van (igaz); a (4; 0) pont az y tengelyen van (hamis: az x tengelyen); az origó a (0; 0) pont (igaz)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: melyik pont van rajta az y = 2x − 1 grafikonján? opciok: (3; 5), (3; 6), (2; 4)"
+      }
+     ]
+    },
+    {
+     "cim": "Egyenes arányosság",
+     "mit": "Felismeri az egyenes arányosságot: ahányszorosára nő az egyik mennyiség, annyiszorosára nő a másik; a hányados (y : x) mindig ugyanannyi.",
+     "epul": [
+      2
+     ],
+     "pelda": "1 kg alma 400 Ft, 2 kg 800 Ft, 3 kg 1200 Ft. Háromszor annyi alma → háromszor annyi pénz. 1200 : 3 = 400, mindig 400.",
+     "kerdes": "Ha 3 füzet 540 Ft, mennyibe kerül 5 füzet?",
+     "feladat": "valaszt",
+     "feladat_mit": "kerdes: 3 füzet 540 Ft, 5 füzet = ? opciok: 900 Ft, 720 Ft, 1080 Ft (1 füzet 180 Ft)",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "kerdes: Egyenesen arányos vagy nem? csoportok: egyenesen arányos, nem az; elemek: a vett kenyerek száma és az ár; az életkor és a magasság; a megtett út és az idő állandó sebességnél; a cipőméret és az életkor"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: 4 óra alatt 240 km-t megy egy autó egyenletes sebességgel. Mennyit tesz meg 6 óra alatt? opciok: 360 km, 300 km, 480 km"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "allitasok: egyenes arányosságnál a hányados állandó (igaz); ha az egyik a kétszeresére nő, a másik a felére csökken (hamis: ez a fordított); 0 kg almáért 0 Ft-ot fizetünk (igaz)"
+      }
+     ]
+    },
+    {
+     "cim": "Az egyenes arányosság grafikonja",
+     "mit": "Megtanulja, hogy az egyenes arányosság grafikonja az origón átmenő egyenes (félegyenes), és értéktáblázatból meg is rajzolja.",
+     "epul": [
+      3,
+      4
+     ],
+     "pelda": "Alma: (0; 0), (1; 400), (2; 800), (3; 1200) – a pontok egy egyenesre esnek, ami az origóból indul.",
+     "kerdes": "Melyik grafikon lehet egyenes arányosság?",
+     "feladat": "valaszt",
+     "feladat_mit": "kerdes: melyik lehet egyenes arányosság grafikonja? opciok: origón átmenő egyenes, az y tengelyt 3-nál metsző egyenes, lefelé hajló görbe",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "allitasok: az y = 2x grafikonja átmegy az origón (igaz); az y = 2x + 1 egyenes arányosság (hamis: nem megy át az origón); egyenes arányosságnál a grafikon pontjai egy egyenesen vannak (igaz)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: az (1; 3) pont rajta van egy egyenes arányosság grafikonján. Melyik pont van még rajta? opciok: (2; 6), (2; 5), (3; 6)"
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "parok: y = 3x – origón átmenő, meredek egyenes; y = 0,5x – origón átmenő, lapos egyenes; y = x + 2 – nem megy át az origón"
+      }
+     ]
+    },
+    {
+     "cim": "Fordított arányosság",
+     "mit": "Felismeri a fordított arányosságot: ahányszorosára nő az egyik, annyiad részére csökken a másik; a szorzat (x · y) állandó.",
+     "epul": [
+      4
+     ],
+     "pelda": "Egy munkát 4 ember 6 nap alatt végez el (4 · 6 = 24). 8 ember 3 nap alatt (8 · 3 = 24), 2 ember 12 nap alatt.",
+     "kerdes": "Egy út 12 km/h-val 2 óra. Mennyi idő 6 km/h-val?",
+     "feladat": "valaszt",
+     "feladat_mit": "kerdes: 12 km/h → 2 óra; 6 km/h → ? opciok: 4 óra, 1 óra, 3 óra (12 · 2 = 24 km, 24 : 6 = 4)",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "kerdes: Egyenes vagy fordított arányosság? csoportok: egyenes, fordított; elemek: a dolgozók száma és a munka ideje; a vásárolt kiflik száma és az ár; a sebesség és a menetidő ugyanazon az úton; a megtett út és az idő állandó sebességnél"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: 3 csap 8 óra alatt tölti meg a medencét. Hány óra alatt tölti meg 6 csap? opciok: 4 óra, 16 óra, 2 óra"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "allitasok: fordított arányosságnál a szorzat állandó (igaz); a fordított arányosság grafikonja egyenes (hamis: görbe, hiperbola); ha kétszer annyian dolgoznak, fele annyi idő kell (igaz, ha mindenki ugyanúgy dolgozik)"
+      }
+     ]
+    },
+    {
+     "cim": "Grafikonok jellemzése",
+     "mit": "Egyszerű grafikonról leolvassa, hol nő és hol csökken, hol a legnagyobb és legkisebb érték, és hol metszi a tengelyeket.",
+     "epul": [
+      3,
+      5
+     ],
+     "pelda": "Egy nap hőmérséklete: reggel 6-kor 8 °C, délben 2-kor 20 °C (legmelegebb), este 10-kor 11 °C. Reggeltől délután 2-ig nő, utána csökken.",
+     "kerdes": "Az y = −2x + 6 grafikonján hol metszi az egyenes a tengelyeket?",
+     "feladat": "valaszt",
+     "feladat_mit": "kerdes: y = −2x + 6 tengelymetszetei: opciok: (0; 6) és (3; 0) | (0; −2) és (6; 0) | (0; 3) és (6; 0)",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "allitasok: az y = −x + 4 csökkenő (igaz); az y = 3x − 1 az y tengelyt −1-nél metszi (igaz); a legmagasabb pont a grafikon szélsőértéke (igaz); az y = 2x + 5 csökkenő (hamis)"
+      },
+      {
+       "feladat": "szovegertes",
+       "feladat_mit": "rövid szöveg egy autó útjáról (sebesség–idő grafikon leírása: gyorsul, állandó, lassít, megáll); kérdés: mikor állt az autó?"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: egy grafikon balról jobbra haladva lefelé megy. Milyen? opciok: csökkenő, növekvő, állandó"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
