@@ -16497,7 +16497,10 @@
     .fej2 .lecke-sin .ln{flex:1 1 auto;width:auto;min-width:10px}
   }
   /* Ha nem fér el egy sorban: a lépések a címkék ALÁ, teljes szélességben. */
-  @media (min-width:601px) and (max-width:1350px){
+  /* fix323 (Sándor: „nem lehet, hogy mindenhol jó legyen?”): 1366 px-es laptopon a lépéssor jobb széle levágódott
+     („Ké”), és a „Váltás hangosra” két sorba tört – a kétsoros elrendezés most 1599 px-ig érvényes. */
+  .chat-header.fej2 .chat-header-topbar > .chat-mode-toggle{white-space:nowrap}
+  @media (min-width:601px) and (max-width:1599px){
     /* fix254: a címkék sora is a teljes szélességet kitölti (egyforma cellák). */
     .fej2 .fej2-al{grid-column:2 / -1;display:flex}
     .chat-header.fej2 .fej2-al > span{flex:1 1 auto;min-width:0;text-align:center;
