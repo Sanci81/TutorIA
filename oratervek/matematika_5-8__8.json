@@ -12,50 +12,50 @@
    "ujjlenyomat": "ba715b3fd0aaf9ef",
    "lepesek": [
     {
-     "cim": "Megfeleltetés és szabálya",
-     "mit": "Megérti, hogy egy megfeleltetés minden bemenethez egy kimenetet rendel, és a szabályt több pár alapján kell kitalálni (egy pár nem elég).",
+     "cim": "Hozzárendelés és szabálya",
+     "mit": "Felismeri, hogy egy hozzárendelés minden elemhez EGY elemet rendel, és a szabályt több értékpárból következteti ki. FIGYELEM: a tanuló 14 éves, az x jelölést és a behelyettesítést 5–6. osztály óta ismeri – ezt NE magyarázd el újra, és ne kezdj gyerekes hasonlattal („számgép”). Hétköznapi, kamaszoknak szóló helyzettel indíts (mobilcsomag, taxi), és jelöld így: x ↦ 20x + 1000.",
      "epul": [],
-     "pelda": "1 → 3, 2 → 5, 3 → 7. A szabály: kétszerese meg 1 (x · 2 + 1). Ellenőrzés mindhárom párra: 1 · 2 + 1 = 3, 2 · 2 + 1 = 5, 3 · 2 + 1 = 7.",
-     "kerdes": "0 → 4, 1 → 7, 2 → 10. Mi a szabály?",
-     "feladat": "fgep",
-     "feladat_mit": "szorzo: 3, hozzaad: 4 (a szabályt ne írd a kérdésbe)",
+     "pelda": "Mobilcsomag: havidíj 1000 Ft + percenként 20 Ft. 0 perc → 1000 Ft, 10 perc → 1200 Ft, 30 perc → 1600 Ft. A szabály: x ↦ 20x + 1000. Nem minden hozzárendelés ilyen egyértelmű: a „szám → osztói” hozzárendelésnél a 6-hoz 1, 2, 3 és 6 is tartozik.",
+     "kerdes": "−1 → 3, 0 → 1, 1 → −1, 2 → −3. Mi a szabály?",
+     "feladat": "valaszt",
+     "feladat_mit": "kerdes: −1 → 3, 0 → 1, 1 → −1, 2 → −3. Mi a szabály? opciok: x ↦ −2x + 1 | x ↦ 2x − 1 | x ↦ −x + 1",
      "gyakorlo": [
       {
-       "feladat": "valaszt",
-       "feladat_mit": "kerdes: 2 → 1, 4 → 2, 10 → 5. Mi a szabály? opciok: a fele, kettővel kevesebb, a kétszerese"
+       "feladat": "fgep",
+       "feladat_mit": "szorzo: 4, hozzaad: -5 (a szabályt ne írd a kérdésbe)"
       },
       {
-       "feladat": "parosit",
-       "feladat_mit": "parok: x · 2 + 1 – (3 → 7); x · 3 – 1 – (3 → 8); x · 2 – 3 – (3 → 3); x + 4 – (2 → 6)"
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: 1 → 1, 2 → 4, 3 → 9. Mi a −2 képe? opciok: 4, −4, 9"
       },
       {
        "feladat": "igazhamis",
-       "feladat_mit": "allitasok: a 2 → 4 párból biztosan tudjuk a szabályt (hamis: lehet x · 2 és x + 2 is); az 1 → 5, 2 → 7, 3 → 9 szabálya x · 2 + 3 (igaz); egy szabályt legalább 2–3 páron ellenőrzünk (igaz)"
+       "feladat_mit": "allitasok: az „ember → az édesanyja” hozzárendelés egyértelmű (igaz: mindenkinek egy édesanyja van); az „édesanya → a gyereke” egyértelmű (hamis: lehet több gyereke); az x ↦ x² hozzárendelésnél a −3 és a 3 képe ugyanaz (igaz: 9); egy szabályt elég egy értékpáron ellenőrizni (hamis)"
       }
      ]
     },
     {
      "cim": "Értéktáblázat a szabályból",
-     "mit": "A szabály alapján kitölti az értéktáblázatot, negatív kimenettel is.",
+     "mit": "A szabály alapján kitölti az értéktáblázatot negatív és tört bemenetekkel is, és nem csak lineáris szabállyal (x², 0,5x).",
      "epul": [
       1
      ],
-     "pelda": "Szabály: y = 3x − 2. x = 0 → −2, x = 1 → 1, x = 2 → 4, x = 3 → 7.",
-     "kerdes": "Szabály: y = 2x − 3. Mennyi y, ha x = 0, 1, 2, 3?",
+     "pelda": "y = 3x − 2: x = −1 → −5, x = 0 → −2, x = 1 → 1, x = 2 → 4. És y = x² − 1: x = −2 → 3, x = 0 → −1, x = 2 → 3.",
+     "kerdes": "y = −2x + 3. Mennyi y, ha x = −1, 0, 1, 2?",
      "feladat": "valaszt",
-     "feladat_mit": "kerdes: y = 2x − 3; x = 0, 1, 2, 3 esetén y = ? opciok: −3, −1, 1, 3 | −3, 1, 5, 9 | 3, 1, −1, −3",
+     "feladat_mit": "kerdes: y = −2x + 3; x = −1, 0, 1, 2 esetén y = ? opciok: 5, 3, 1, −1 | 1, 3, 5, 7 | −5, −3, −1, 1",
      "gyakorlo": [
       {
        "feladat": "szamolo",
-       "feladat_mit": "y = 4x + 1, x = 5 → y = ? (21)"
+       "feladat_mit": "y = x² − 1, x = −3 → y = ? (8)"
       },
       {
        "feladat": "valaszt",
-       "feladat_mit": "kerdes: y = −x + 6, x = 2 → y = ? opciok: 4, 8, −4"
+       "feladat_mit": "kerdes: y = 0,5x + 2, x = 6 → y = ? opciok: 5, 8, 3,5"
       },
       {
        "feladat": "fgep",
-       "feladat_mit": "szorzo: 2, hozzaad: -3"
+       "feladat_mit": "szorzo: 3, hozzaad: -4"
       }
      ]
     },
