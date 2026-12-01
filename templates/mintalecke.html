@@ -19,10 +19,19 @@
   .mc-rud{display:grid;grid-template-rows:repeat(10,10px);gap:2px;padding:3px;background:#E3F3EA;border:2px solid #22A06B;border-radius:6px}
   .mc-rud i{display:block;width:14px;height:10px;background:#22A06B;border-radius:2px}
   .mc-rudak b{font-size:18px;color:#17604A;margin-left:6px;align-self:center}
-  .mc-muv{display:grid;grid-template-columns:auto auto;column-gap:10px;width:max-content;margin:6px auto 10px;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:6px;color:#17342C;line-height:1.35}
+  .mc-muv{display:grid;grid-template-columns:auto auto;column-gap:8px;width:max-content;margin:6px auto 10px;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:#17342C;line-height:1.3}
+  .mc-muv .k{display:inline-block;width:30px;text-align:center}
+  .mc-muv .c{font-size:19px;color:#EA580C;height:24px;line-height:24px;vertical-align:bottom}   /* fix317: a maradék a szám FÖLÉ */
+  .mc-ib{display:grid;gap:6px;width:max-content;margin:6px auto 4px;font-size:32px;font-weight:800;color:#17342C;justify-items:center;align-items:center}
+  .mc-ib input{width:44px;height:50px;border:2px solid #CFE3D8;border-radius:10px;background:#F6FBF8;text-align:center;font:800 28px Nunito,Arial,sans-serif;color:#17604A;padding:0}
+  .mc-ib input.mar{width:34px;height:30px;font-size:18px;border-style:dashed;border-color:#F3C58A;background:#FFFBF2;color:#C2410C}
+  .mc-ib input:focus{outline:none;border-color:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+  .mc-ib input.rossz{border-color:#E5484D;background:#FFF1F1}.mc-ib input.jo{border-color:#22A06B;background:#E9F8EF}
+  .mc-ib .vonal{border-top:3px solid #17342C;align-self:start;width:100%}.mc-ib .op{color:#C2410C}
+  .mc-tabla .mc-ib input{width:52px;height:58px;font-size:32px}
   .mc-muv .j{text-align:right}.mc-muv .b{text-align:left;color:#C2410C}
   .mc-muv .v{grid-column:1/3;border-top:3px solid #17342C;margin:2px 0}
-  .mc-muv i{visibility:hidden;font-style:normal}.mc-muv em{font-style:normal;color:#16A34A}
+  .mc-muv .i{visibility:hidden}.mc-muv .em{color:#16A34A}
   .mc-pill{display:block;margin:0 auto 8px;max-width:100%}
   .ml-info-fig b{display:block;font-size:16.5px;color:#8A4B00;margin-bottom:3px}
   .ml-sav{display:flex;gap:6px;margin:6px 0 16px}.ml-sav i{flex:1;height:7px;border-radius:5px;background:#E2DACB;transition:background .3s}
@@ -292,10 +301,14 @@
       var h = '<div class="mc-rudak">'; for (var i = 0; i < n; i++) { h += '<div class="mc-rud">' + new Array(11).join('<i></i>') + '</div>'; }
       return h + '<b>= ' + n * 10 + '</b></div>';
     }
-    function muvHtml(sorok) {   /* fix316: írásbeli művelet egymás alatt; „—” = vonal, „a|b” = szám | jobbra kilógó rész */
+    function muvHtml(sorok) {   /* fix316–317: írásbeli művelet egymás alatt; „—” vonal; „a|b”: szám | jobbra kilógó rész; „^…” = maradéksor (a szám fölé, „.” = üres) */
+      function cellak(x) { var o = '', m, re = /<(em|i)>(.*?)<\/\1>|(.)/g;
+        while ((m = re.exec(x))) { o += m[1] ? '<span class="k ' + m[1] + '">' + m[2] + '</span>' : '<span class="k">' + (m[3] === ' ' ? '&nbsp;' : m[3]) + '</span>'; }
+        return o; }
       return '<div class="mc-muv">' + sorok.map(function (x) {
         if (x === '—') { return '<div class="v"></div>'; }
-        var p = x.split('|'); return '<div class="j">' + p[0] + '</div><div class="b">' + (p[1] || '') + '</div>';
+        if (x.charAt(0) === '^') { return '<div class="j">' + x.slice(1).split('').map(function (c) { return '<span class="k c">' + (c === '.' ? '' : c) + '</span>'; }).join('') + '</div><div></div>'; }
+        var p = x.split('|'); return '<div class="j">' + cellak(p[0]) + '</div><div class="b">' + (p[1] || '') + '</div>';
       }).join('') + '</div>';
     }
     function pillSvg(p) {   /* fix316: pillangó (keresztbe szorzás) lépésenként: p = {a:[sz,n], b:[sz,n], l:1..3} */
@@ -312,6 +325,46 @@
       s += T(250, 60, l >= 1 ? sz : '?', l >= 1 ? '#C2410C' : '#9CA3AF') + '<line x1="228" y1="75" x2="272" y2="75" stroke="#17342C" stroke-width="3"/>' + T(250, 112, l >= 2 ? nz : '?', l >= 2 ? '#1D4ED8' : '#9CA3AF');
       if (l >= 3 && o > 1) { s += T(300, 86, '=') + T(345, 60, sz / o, '#16A34A') + '<line x1="323" y1="75" x2="367" y2="75" stroke="#16A34A" stroke-width="3"/>' + T(345, 112, nz / o, '#16A34A'); }
       return s + '</svg>';
+    }
+    /* fix317 (Sándor: „miért nincs számsor, hogy be tudjam írni?”): ÍRÁSBELI MŰVELET BEÍRÁSSAL – mint az órai feladatban:
+       a gyerek jobbról balra beírja az eredményt, a maradékot a szám fölötti kis négyzetbe írhatja. s.irasbeli = {a, b, op: '·' | '+'} */
+    function irasbeli(s, kesz) {
+      var d = tablaLap(s.cim), I = s.irasbeli, op = I.op || '·', A = String(I.a), B = String(I.b), R = String(op === '+' ? I.a + I.b : I.a * I.b);
+      var n = Math.max(A.length, op === '+' ? B.length : 0, R.length), hiba = 0, vege = false, plusz = op === '+';
+      var g = document.createElement('div'); g.className = 'mc-ib'; g.style.gridTemplateColumns = (plusz ? '34px ' : '') + 'repeat(' + n + ', auto)' + (plusz ? '' : ' auto');
+      function ures() { return '<span></span>'; }
+      function sor(szam, elo, uto) { var h = plusz ? '<span class="op">' + (elo || '') + '</span>' : ''; szam = String(szam);
+        for (var k = 0; k < n; k++) { var c = szam.charAt(k - (n - szam.length)); h += '<span>' + (k >= n - szam.length ? c : '') + '</span>'; }
+        return h + (plusz ? '' : '<span class="op">' + (uto || '') + '</span>'); }
+      var h = '', k;
+      h += plusz ? ures() : '';   /* maradéksor: a legutolsó (egyes) oszlop fölé nem kell */
+      for (k = 0; k < n; k++) { h += k < n - 1 ? '<input class="mar" inputmode="numeric" maxlength="1" aria-label="' + (ES ? 'me llevo' : 'maradék') + '">' : ures(); }
+      h += plusz ? '' : ures();
+      h += sor(A, '', '· ' + B);
+      if (plusz) { h += sor(B, '+'); }
+      h += '<span class="vonal" style="grid-column:1/-1"></span>';
+      h += plusz ? ures() : '';
+      for (k = 0; k < n; k++) { h += k >= n - R.length ? '<input class="ered" inputmode="numeric" maxlength="1" aria-label="' + (ES ? 'resultado' : 'eredmény') + '">' : ures(); }
+      h += plusz ? '' : ures();
+      g.innerHTML = h; d.appendChild(g);
+      d.insertAdjacentHTML('beforeend', '<div class="mc-tipp"></div>'); var tipp = d.querySelector('.mc-tipp');
+      var E = [].slice.call(g.querySelectorAll('input.ered'));
+      g.querySelectorAll('input').forEach(function (x) { x.addEventListener('input', function () {
+        x.value = x.value.replace(/[^0-9]/g, '').slice(-1); x.classList.remove('rossz'); tipp.textContent = '';
+        var j = E.indexOf(x); if (x.value && j > 0) { E[j - 1].focus(); } }); });
+      var gb = document.createElement('button'); gb.type = 'button'; gb.className = 'mc-tapsgomb'; gb.textContent = ES ? 'Listo ✓' : 'Kész ✓';
+      gb.style.background = '#22A06B'; gb.style.boxShadow = '0 5px 0 #17604A';
+      gb.addEventListener('click', function () {
+        if (vege) { return; }
+        var jo = true; E.forEach(function (x, j) { var ok = x.value === R.charAt(j); x.classList.toggle('rossz', !ok); if (!ok) { jo = false; } });
+        if (jo) { vege = true; E.forEach(function (x) { x.classList.add('jo'); x.disabled = true; }); gb.disabled = true; setTimeout(function () { kesz(hiba > 0); }, 300); return; }
+        hiba++;
+        if (hiba < 2) { tipp.innerHTML = s.tipp || (ES ? 'Revisa las casillas rojas.' : 'Nézd meg a piros négyzeteket!'); return; }
+        vege = true; gb.disabled = true; E.forEach(function (x, j) { x.value = R.charAt(j); x.classList.remove('rossz'); x.classList.add('jo'); x.disabled = true; });
+        tipp.innerHTML = (ES ? 'Mira, así sale: <b>' : 'Nézd, így jön ki: <b>') + R + '</b>.'; setTimeout(function () { kesz(true); }, 1400);
+      });
+      var s2 = document.createElement('div'); s2.style.cssText = 'display:flex;justify-content:center;margin-top:8px'; s2.appendChild(gb); d.appendChild(s2); le();
+      setTimeout(function () { if (E.length && NAGY) { E[E.length - 1].focus(); } }, 200);
     }
     function tablaLap(cim) {
       var d = document.createElement('div'); d.className = 'mc-tk';
@@ -678,8 +731,8 @@
          hogy a valódi órán így folytatnánk. */
       if (s.val) { kerdes(s, s.hasonlo || [], 0, kovetkezo); return; }
       if (s.hangszam) { mond(s.tan, function () { hangKor(s, s.hasonlo || [], 0, kovetkezo); }); return; }
-      if (s.valogat || s.tort || s.gep) {
-        var fv2 = s.valogat ? valogat : (s.tort ? tort : gep);
+      if (s.valogat || s.tort || s.gep || s.irasbeli) {
+        var fv2 = s.valogat ? valogat : (s.tort ? tort : (s.irasbeli ? irasbeli : gep));
         mond(s.tan, function () { fv2(s, function (seg) {
           if (seg) { mond([(ES ? '¡Ahora sí, todo en su sitio! 💪 Muy bien por no rendirte.' : 'Most már minden a helyén! 💪 Ügyes vagy, hogy nem adtad fel.')], kovetkezo); return; }
           konfetti(NAGY ? tablaBel : lista.lastChild); mond([s.kesz], kovetkezo); }); });
