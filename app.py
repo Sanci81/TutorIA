@@ -230,7 +230,7 @@ MODELL_TTS = os.environ.get("MODELL_TTS", "gpt-4o-mini-tts")
 MODELL_TTS_TARTALEK = os.environ.get("MODELL_TTS_TARTALEK", "tts-1")
 
 # KÉPGENERÁLÁS (a bemutató oldal rajzolója).
-MODELL_KEP = os.environ.get("MODELL_KEP", "gpt-image-1")
+MODELL_KEP = os.environ.get("MODELL_KEP", "gpt-image-2")   # fix326: a gpt-image-1 2026-10-23-án leállt (AI-figyelő); a kártyakép-készítő már a gpt-image-2-t használja
 
 STT_MODEL = os.environ.get("STT_MODEL", "gpt-transcribe")
 STT_MODEL_TARTALEK = os.environ.get("STT_MODEL_TARTALEK", "gpt-4o-mini-transcribe")

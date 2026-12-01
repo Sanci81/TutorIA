@@ -4,6 +4,7 @@
 2. GitHub-belépés (kétlépcsős kód) rendbetétele – nem sürgős, a feltöltés működik.
 3. Döntés a mérés után: osztály-ajánló („aki behozza az osztálytársait, ingyen kapja”) és „fájdalmas” nyitómondat a főoldalra.
 **Claude-nak (sorrendben):**
+0. ⚠️ HATÁRIDŐ 2027-01-06/14 (AI-figyelő 12-01): a gpt-4o és gpt-4o-mini 2027-01-14-én LEÁLL → MODELL_SEGED (gpt-4o-mini), MODELL_KVIZ_NAGY (gpt-4o), abra_ellenor.py (gpt-4o-mini) cseréje; jelölt: gpt-6-luna (olcsó, tanárként 11-03-án már tesztelve) – előbb a próbaoldalon (Railway változókkal), kvízzel és nyelvórával kipróbálni. A TTS-tartalékok (gpt-4o-mini-tts, tts-1) 2027-01-06-án állnak le – a fő út Azure, de a tartalékot is cserélni kell (hang → csak Sándor OK-jával). gpt-4o-mini-transcribe (STT tartalék) 2027-02-26.
 1. Óratervek: 8. o. matek további 5 + fizika 5 témakör (Sándor OK-ra).
 2. A tanító hangneme a korosztályhoz (7–8. o. ne gügyögjön) – a promptban is.
 3. Új feladattípusok 7–8. osztályra (koordináta-rendszer, grafikon, arányossági táblázat).
@@ -12,6 +13,7 @@
 6. Lumi: GYIK-nál nem jön ki / rácsúszik a címkére – Lumi-kör, Sándor OK-jával.
 **Szabály:** MINDEN feltöltés előtt képes ellenőrző (eszkozok/kepes_ellenor.py), utána git parancs.
 **Állapot 12-01:** 435 nyitott sor volt a listában, sok már elavult; a legutóbbiakat lezártam, a régieket fokozatosan.
+**Jelölés (Sándor kérése):** a kész sort NEM töröljük, hanem kipipáljuk dátummal: „- [x] … – KÉSZ: ÉÉ-HH, fixNNN”. Ha a hiba visszajön, így látszik, mikor lett jó és mi változott azóta.
 
 # TutorIA — nyitott teendők
 
@@ -2114,6 +2116,7 @@ Tervezett elemek:
 - [ ] (11-30) ÖTLET (Sándor: kártya a mintalecke végén – kétséges, mert a free csomagban nincs kártya). Egyedi, új ötlet kell a megkülönböztetéshez – megbeszélni.
 - [ ] (11-30) ÓRATERVEK MINDEN TÉMAKÖRHÖZ (Sándor: „ezt is meg kell oldani”): most csak 3 matektémának van óraterve (oratervek/), a többi témakörben (pl. fizika 8. o. 5 témakör) a tanító maga dönti el, mi jön. Cél: minden témakör órákra bontva, a tanterv szerinti nehézséggel (a 8.-os ne kapjon 9 évesnek való feladatot). Eszköz: oraterv_keszito.py. Próba: 8. o. matek + fizika.
 - [x] (12-01) fix322: KÉPES ÖSSZEHASONLÍTÓ kész (eszkozok/kepes_ellenor.py). 43 oldal/állapot magyarul és spanyolul, gépen és mobilon, az óra oldal új gyerekkel is. Kipróbálva: a fix320 előtti AI-tájékoztató hibát azonnal jelezte (2,2% eltérés + a mobil oldal megnyúlt). Szabály: MINDEN feltöltés előtt lefuttatom, és csak akkor adok git parancsot, ha csak a szándékolt helyen van eltérés. A helyi tesztmásolat szinkronba hozva a géppel (sablonok, .py, css, js – 12-01).
+- [x] (12-01) fix326: a képrajzoló alapmodellje gpt-image-1 → gpt-image-2 (az AI-figyelő szerint a gpt-image-1 2026-10-23-án leállt). Csak a /demo oldal rajzolója használja, a kártyakép-készítő már a gpt-image-2-n van. – KÉSZ: 12-01
 - [x] (12-01) fix323 – JAVÍTVA: az óra oldalon laptop-méretben (1366 px) a fejléc jobb széle levágódik („Kész” csak „Ké”), a „Váltás hangosra” gomb két sorba törik. Javítani – Sándor OK után.
 - [x] (12-01) Cloudflare (Sándor kérdése egy videó alapján): a „Cloudflare skill” programozói eszköz, nem kell. Biztonsághoz a már meglévő Cloudflare-fiókban érdemes ellenőrizni (Sándornak kell beállítania): SSL/TLS „Full (strict)”, „Always Use HTTPS”, „Bot Fight Mode”, és a /login, /register, /forgot-password oldalakra sebességkorlát (rate limiting). – KÉSZ (Sándor beállította 12-01)
 - [x] (12-01) Cloudflare kész (Sándor állította be): SSL/TLS „Full” automatikus módban (maradhat), Always Use HTTPS BE, sebességkorlát „belepes-vedelem” (/login, /register, /forgot-password: 10 kérés / 10 mp / IP → Block 10 mp). Bot Fight Mode SZÁNDÉKOSAN KI: ingyenes csomagban nem lehet kivételt adni, és megfoghatná a Stripe fizetési értesítéseit. A „Cloudflare managed ruleset” mindig aktív.
