@@ -602,7 +602,7 @@ CHAT["hu"].update({
     # ── 5. OSZTÁLY: szóelemek (magyar nyelv) ──
     # fix311 (Sándor: „a 6.-os túl könnyű, leírhatja az oldalt”): a szófajok 3.-os anyag volt. 5. osztály: szótő + toldalékok.
     5: [
-        {"tan": _hello(False, "Ma a <b>szóelemekkel</b> foglalkozunk: a szavak darabokból épülnek, mint a legó. 🧱",
+        {"tan": _hello(False, "Ma a <b>szóelemekkel</b> foglalkozunk: a szavak darabokból épülnek, mint a legó.",
                        "Az elején mindig a <b>szótő</b> áll, utána jöhetnek a <b>toldalékok</b>.",
                        "Mi a szótő a <b>könyveimben</b> szóban?"),
          "tabla": {"cim": "könyveimben", "lista": ["Szótő: a szó alapja", "Toldalék: ami utána jön", "Képző · jel · rag"]}},
@@ -667,7 +667,7 @@ CHAT["hu"].update({
          "lepes": "Vágjuk mindkét pizzát 6 szeletre! A fele hány szelet a 6-ból? És a harmada? Add össze!",
          "hasonlo": [
              _h(["Most próbáld meg egyedül: mennyi <b>1/4 + 1/2</b>?"], ["3/4", "2/6", "2/4"], 0,
-                ["Igen, <b>3/4</b>! 🎉 1/2 = 2/4, és 1/4 + 2/4 = 3/4. Most már egyedül is ment!"],
+                ["Igen, <b>3/4</b>! 🎉 1/2 = 2/4, és 1/4 + 2/4 = 3/4. (Ha keresztbe szoroztál, és 6/8 jött ki, az is ugyanennyi: 6/8 = 3/4.) Most már egyedül is ment!"],
                 ["Írd át az 1/2-et negyedekre! Hány negyed az egy fél? Próbáld újra!"],
                 "1/2 = 2/4. Akkor 1/4 + 2/4 = ?",
                 {"cim": "1/4 + 1/2 = ?", "tortek": [[4, 1], [2, 1]]}, "1/4 + 2/4 = " + _Z + "3/4 ✓</span>"),
@@ -684,7 +684,9 @@ CHAT["hu"].update({
             ["Miért nem 2/5 az 1/2 + 1/3? 🤔",
              "Mert a fél szelet és a harmad szelet <b>nem egyforma nagy</b>, így nem számolhatjuk össze őket. Előbb <b>közös nevezőre</b> hozzuk őket (mindkettőt 6 szeletre vágjuk), és csak utána adjuk össze a szeleteket."],
             ["Hogyan találom meg a közös nevezőt?",
-             "Keress egy számot, amivel mindkét nevező osztható: 2 és 3 → <b>6</b>, 4 és 6 → <b>12</b>. A legkisebb ilyen a legkényelmesebb."]],
+             "Keress egy számot, amivel mindkét nevező osztható: 2 és 3 → <b>6</b>, 4 és 6 → <b>12</b>. A legkisebb ilyen a legkényelmesebb."],
+            ["Van erre gyors trükk? 🦋",
+             "Igen, a <b>pillangó</b> (keresztbe szorzás): 1/4 + 1/2 → (1 · 2 + 1 · 4) / (4 · 2) = <b>6/8</b>, és egyszerűsítve <b>3/4</b>. Mindig működik, de nagyobb számok jönnek ki, ezért a végén <b>egyszerűsíteni</b> kell. Az iskolában a közös nevezős utat kérik, ezért azt is érdemes tudni."]],
             {"cim": "Közös nevező 💡", "lista": ["1/2 + 1/3 → 3/6 + 2/6 = 5/6", "Előbb közös nevező, aztán összeadás", "A nevezőket NEM adjuk össze"]}),
         {"tan": ["Most egy hétköznapi feladat: egy <b>24 fős</b> osztály <b>3/8</b> része lány. Hány lány jár az osztályba?"],
          "tabla": {"cim": "24 tanuló 3/8 része = ?"}},
