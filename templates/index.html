@@ -542,7 +542,9 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
 .fo .fo-demo-v{margin-top:12px;background:#EEF7F2;border-radius:14px;padding:10px 12px;font-size:15.5px;line-height:1.45;color:#0E2A1E}
 .fo .fo-demo-v.hiba{background:#FFF4E0}
 .fo .fo-demo-v a{display:inline-block;margin-top:8px;font-weight:900;color:#fff;background:var(--zold);padding:9px 14px;border-radius:12px;text-decoration:none}
-.fo .fo-hero .fo-bubor-uj{display:none!important}
+/* fix311 (Sándor: laptopon a demó a csempék mellett nem ad semmit, a fiú melletti buborék üres lett):
+   asztali gépen a csempék már az első képernyőn látszanak – ott nincs demó, a buborék marad. */
+@media (min-width:761px){ .fo .fo-demo{display:none} }
 @keyframes foCsPulzal{0%,100%{box-shadow:0 0 0 0 rgba(245,160,30,0)}50%{box-shadow:0 0 0 8px rgba(245,160,30,.45)}}
 .fo .fo-csempek.figyel{animation:foCsPulzal 1s ease-in-out 3;border-radius:22px}
 @media (max-width:760px){
