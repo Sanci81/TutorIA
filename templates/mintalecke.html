@@ -14,6 +14,16 @@
   .ml-fej span{font-size:13px;font-weight:800;background:#17604A;color:#fff;padding:5px 12px;border-radius:999px}
   .ml-info{background:#E3F3EA;border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.5;color:#17604A;margin:0 0 12px}
   .ml-info-fig{background:#FFF4D6;border:2px solid #F5A01E;color:#5C3B00;font-size:15px}
+  /* fix316: tízes rudak (38 = 3 rúd + 8 pötty), írásbeli művelet egymás alatt, pillangó-ábra */
+  .mc-rudak{display:flex;gap:7px;justify-content:center;align-items:flex-end;margin:0 auto 10px}
+  .mc-rud{display:grid;grid-template-rows:repeat(10,10px);gap:2px;padding:3px;background:#E3F3EA;border:2px solid #22A06B;border-radius:6px}
+  .mc-rud i{display:block;width:14px;height:10px;background:#22A06B;border-radius:2px}
+  .mc-rudak b{font-size:18px;color:#17604A;margin-left:6px;align-self:center}
+  .mc-muv{display:grid;grid-template-columns:auto auto;column-gap:10px;width:max-content;margin:6px auto 10px;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:6px;color:#17342C;line-height:1.35}
+  .mc-muv .j{text-align:right}.mc-muv .b{text-align:left;color:#C2410C}
+  .mc-muv .v{grid-column:1/3;border-top:3px solid #17342C;margin:2px 0}
+  .mc-muv i{visibility:hidden;font-style:normal}.mc-muv em{font-style:normal;color:#16A34A}
+  .mc-pill{display:block;margin:0 auto 8px;max-width:100%}
   .ml-info-fig b{display:block;font-size:16.5px;color:#8A4B00;margin-bottom:3px}
   .ml-sav{display:flex;gap:6px;margin:6px 0 16px}.ml-sav i{flex:1;height:7px;border-radius:5px;background:#E2DACB;transition:background .3s}
   .ml-sav i.k{background:#22A06B}
@@ -198,7 +208,7 @@
   <div id="mlChat">
     <div class="ml-fej"><b>{{ lecke.targy }} · {{ lecke.tema }}</b><span>{{ (evf ~ '.º curso') if es else (evf ~ '. osztály') }}</span></div>
     {# fix315 (Sándor: „ki kellene emelni, hogy itt nem tudnak kérdezni, nehogy azt higgyék, ilyen az óra”) #}
-    <div class="ml-info ml-info-fig"><b>{{ '⚠️ Esto es solo una muestra corta, no una clase de verdad.' if es else '⚠️ Ez csak egy rövid bemutató, nem igazi óra.' }}</b>{{ 'Aquí solo puedes elegir preguntas ya escritas. En la clase de verdad el profesor (una inteligencia artificial) responde a todo lo que preguntes, y también puedes hablar con él en voz alta.' if es else 'Itt csak előre megírt kérdések közül választhatsz. Az igazi órán a tanító (mesterséges intelligencia) bármire válaszol, amit kérdezel, és hangosan is beszélhetsz vele.' }}</div>
+    <div class="ml-info ml-info-fig"><b>{{ '⚠️ Esto es solo una muestra corta, no una clase de verdad.' if es else '⚠️ Ez csak egy rövid bemutató, nem igazi óra.' }}</b>{{ 'Aquí solo puedes elegir preguntas ya escritas. En la clase de verdad puedes preguntarle al profe (una inteligencia artificial) todo lo que tenga que ver con la lección: te lo explica, también de otra manera, hasta que lo entiendas. Y puedes hablar con él en voz alta.' if es else 'Itt csak előre megírt kérdések közül választhatsz. Az igazi órán a tanítót (mesterséges intelligencia) bármiről kérdezheted, ami a leckéhez tartozik: addig magyarázza, akár másképp is, amíg meg nem érted. És hangosan is beszélhetsz vele.' }}</div>
     <div class="mc-racs">
       <div class="mc-tabla" id="mcTabla"><div class="mc-tabla-fej"><span>🧑‍🏫 {{ 'Pizarra' if es else 'Tábla' }}</span><span>{{ lecke.targy }}</span></div>
         <div id="mcTablaBel"><div class="mc-tabla-ures">✏️</div></div></div>
@@ -278,6 +288,31 @@
     /* fix218: gépen (900 px fölött) a rajz a TÁBLÁRA kerül, mint a valódi órán; telefonon a beszélgetésbe. */
     var NAGY = window.matchMedia && window.matchMedia('(min-width: 900px)').matches;
     var tablaBel = document.getElementById('mcTablaBel');
+    function rudakHtml(n) {   /* fix316: n darab tízes rúd */
+      var h = '<div class="mc-rudak">'; for (var i = 0; i < n; i++) { h += '<div class="mc-rud">' + new Array(11).join('<i></i>') + '</div>'; }
+      return h + '<b>= ' + n * 10 + '</b></div>';
+    }
+    function muvHtml(sorok) {   /* fix316: írásbeli művelet egymás alatt; „—” = vonal, „a|b” = szám | jobbra kilógó rész */
+      return '<div class="mc-muv">' + sorok.map(function (x) {
+        if (x === '—') { return '<div class="v"></div>'; }
+        var p = x.split('|'); return '<div class="j">' + p[0] + '</div><div class="b">' + (p[1] || '') + '</div>';
+      }).join('') + '</div>';
+    }
+    function pillSvg(p) {   /* fix316: pillangó (keresztbe szorzás) lépésenként: p = {a:[sz,n], b:[sz,n], l:1..3} */
+      var a = p.a, b = p.b, l = p.l || 1, sz = a[0] * b[1] + b[0] * a[1], nz = a[1] * b[1];
+      function g(a, b) { return b ? g(b, a % b) : a; } var o = g(sz, nz);
+      var T = function (x, y, t, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="30" font-weight="800" fill="' + (c || '#17342C') + '">' + t + '</text>'; };
+      var s = '<svg class="mc-pill" viewBox="0 0 400 170" width="400" xmlns="http://www.w3.org/2000/svg" font-family="Nunito,Arial,sans-serif">';
+      s += '<defs><marker id="nyO" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#F59E0B"/></marker><marker id="nyK" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2F8FD8"/></marker></defs>';
+      s += T(60, 60, a[0]) + '<line x1="40" y1="75" x2="80" y2="75" stroke="#17342C" stroke-width="3"/>' + T(60, 112, a[1]);
+      s += T(110, 86, '+') + T(160, 60, b[0]) + '<line x1="140" y1="75" x2="180" y2="75" stroke="#17342C" stroke-width="3"/>' + T(160, 112, b[1]);
+      if (l >= 1) { s += '<line x1="72" y1="50" x2="146" y2="100" stroke="#F59E0B" stroke-width="3.5" marker-end="url(#nyO)"/><line x1="148" y1="50" x2="74" y2="100" stroke="#F59E0B" stroke-width="3.5" marker-end="url(#nyO)"/>'; }
+      if (l >= 2) { s += '<path d="M64 124 Q110 165 154 124" fill="none" stroke="#2F8FD8" stroke-width="3.5" marker-end="url(#nyK)"/>'; }
+      s += T(205, 86, '=');
+      s += T(250, 60, l >= 1 ? sz : '?', l >= 1 ? '#C2410C' : '#9CA3AF') + '<line x1="228" y1="75" x2="272" y2="75" stroke="#17342C" stroke-width="3"/>' + T(250, 112, l >= 2 ? nz : '?', l >= 2 ? '#1D4ED8' : '#9CA3AF');
+      if (l >= 3 && o > 1) { s += T(300, 86, '=') + T(345, 60, sz / o, '#16A34A') + '<line x1="323" y1="75" x2="367" y2="75" stroke="#16A34A" stroke-width="3"/>' + T(345, 112, nz / o, '#16A34A'); }
+      return s + '</svg>';
+    }
     function tablaLap(cim) {
       var d = document.createElement('div'); d.className = 'mc-tk';
       d.innerHTML = (cim ? '<div class="mc-tk-cim">' + izzo(cim) + '</div>' : '');
@@ -330,12 +365,16 @@
       if (t.kep) { d.insertAdjacentHTML('beforeend', kep(t.kep)); }
       if (t.dobozok) { d.insertAdjacentHTML('beforeend', dobozSvg(t.dobozok[0], t.dobozok[1])); }
       if (t.tortek) { d.insertAdjacentHTML('beforeend', '<div class="mc-tortsor">' + t.tortek.map(function (x) { return '<div>' + tortSvg(x[0], x[1]) + (t.tortek.length > 1 ? '<b>' + x[1] + '/' + x[0] + '</b>' : '') + '</div>'; }).join('') + '</div>'); }
+      if (t.rudak) { d.insertAdjacentHTML('beforeend', rudakHtml(t.rudak)); }
+      if (t.muv) { d.insertAdjacentHTML('beforeend', muvHtml(t.muv)); }
+      if (t.pillango) { d.insertAdjacentHTML('beforeend', pillSvg(t.pillango)); }
       if (t.keret) { var k = document.createElement('div'); k.className = 'mc-statikus'; k.innerHTML = keretHtml(t.keret[0], t.keret[1], t.keret[2] || 0);   /* fix315: 3. szám = már átrakott kékek */ d.appendChild(k); }
       if (t.lista) { var l = document.createElement('div'); l.className = 'mc-tk-lista';
         l.innerHTML = t.lista.map(function (x) { return '<div>' + izzo(x) + '</div>'; }).join(''); d.appendChild(l); }
     }
-    function tizes(a, b, kesz, cim) {
+    function tizes(a, b, kesz, cim, rud) {
       var d = tablaLap(cim);
+      if (rud) { d.insertAdjacentHTML('beforeend', rudakHtml(rud)); }   /* fix316 */
       d.insertAdjacentHTML('beforeend', '<div class="mc-keret"></div><div class="mc-kint"></div><div class="mc-tk-sz"></div>');
       var keret = d.querySelector('.mc-keret'), kint = d.querySelector('.mc-kint'), sz = d.querySelector('.mc-tk-sz'), bent = 0;
       function rajz() {
@@ -572,7 +611,7 @@
           if (h.hangszam) { hangKor(h, H, k + 1, tovabb); return; }
           /* fix225 (Sándor: „a pöttyös számolás a lényeg”): a hasonló is a tízes kerettel indul */
           if (h.tizes) { tizes(h.tizes[0], h.tizes[1], function () { konfetti(NAGY ? tablaBel : lista.lastChild);
-              mond([h.tizes_kesz], function () { kerdes(h, H, k + 1, tovabb); }); }, h.cim); return; }
+              mond([h.tizes_kesz], function () { kerdes(h, H, k + 1, tovabb); }); }, h.cim, h.rudak); return; }
           kerdes(h, H, k + 1, tovabb);
         });
       }, 1800); });
@@ -652,7 +691,7 @@
         return;
       }
       if (s.tizes) {
-        mond(s.tan, function () { tizes(s.tizes[0], s.tizes[1], function () { konfetti(NAGY ? tablaBel : lista.lastChild); mond([s.kesz], kovetkezo); }, s.cim); });
+        mond(s.tan, function () { tizes(s.tizes[0], s.tizes[1], function () { konfetti(NAGY ? tablaBel : lista.lastChild); mond([s.kesz], kovetkezo); }, s.cim, s.rudak); });
         return;
       }
       if (s.kerdez) {
@@ -661,7 +700,7 @@
             val.innerHTML = '';
             s.kerdez.forEach(function (q) {
               if (q.volt) { return; }
-              gomb(q[0], '', function () { q.volt = true; val.innerHTML = ''; sor(true, q[0]); if (q[2]) { tabla(q[2]); } mond([q[1]], gombok); });   /* fix315: a válaszhoz tábla is tartozhat */
+              gomb(q[0], '', function () { q.volt = true; val.innerHTML = ''; sor(true, q[0]);  /* fix315–316: a válaszhoz tábla is tartozhat; ha lista, LÉPÉSENKÉNT jön (gombbal) */  var M = Array.isArray(q[1]) ? q[1] : [q[1]], T = Array.isArray(q[2]) ? q[2] : (q[2] ? [q[2]] : []), j = 0;  (function egy() { if (T[j]) { tabla(T[j]); } mond([M[j]], function () { j++;    if (j < M.length) { var f = ES ? 'Enséñame el siguiente paso ➜' : 'Mutasd a következő lépést ➜'; gomb(f, 'fo', function () { val.innerHTML = ''; sor(true, f); egy(); }); }    else { gombok(); } }); })(); });
             });
             /* fix298 (Sándor: „utána nincs feladat, nem a gombbal van gond”): ha a „kérdezz bátran” után
                már NINCS több feladat a leckében, a „jöhet a következő” ne ígérjen olyat, ami nem jön.
