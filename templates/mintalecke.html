@@ -13,6 +13,8 @@
   .ml-fej b{font-size:15px;color:#17604A}
   .ml-fej span{font-size:13px;font-weight:800;background:#17604A;color:#fff;padding:5px 12px;border-radius:999px}
   .ml-info{background:#E3F3EA;border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.5;color:#17604A;margin:0 0 12px}
+  .ml-info-fig{background:#FFF4D6;border:2px solid #F5A01E;color:#5C3B00;font-size:15px}
+  .ml-info-fig b{display:block;font-size:16.5px;color:#8A4B00;margin-bottom:3px}
   .ml-sav{display:flex;gap:6px;margin:6px 0 16px}.ml-sav i{flex:1;height:7px;border-radius:5px;background:#E2DACB;transition:background .3s}
   .ml-sav i.k{background:#22A06B}
   .ml-tan{display:flex;gap:12px;align-items:flex-start}
@@ -195,7 +197,8 @@
 {% if chat %}
   <div id="mlChat">
     <div class="ml-fej"><b>{{ lecke.targy }} · {{ lecke.tema }}</b><span>{{ (evf ~ '.º curso') if es else (evf ~ '. osztály') }}</span></div>
-    <div class="ml-info">👀 {{ 'Esto es una muestra corta de cómo enseña el profesor (una inteligencia artificial): conversa, espera la respuesta y, si algo no sale, lo explica de otra manera. En la clase de verdad se le puede preguntar lo que sea, y también hablar en voz alta.' if es else 'Ez egy rövid bemutató arról, hogyan tanít a tanító (mesterséges intelligencia): beszélget, megvárja a választ, és ha valami nem megy, másképp magyarázza el. A valódi órán szabadon kérdezhetsz tőle, és hangosan is lehet beszélni vele.' }}</div>
+    {# fix315 (Sándor: „ki kellene emelni, hogy itt nem tudnak kérdezni, nehogy azt higgyék, ilyen az óra”) #}
+    <div class="ml-info ml-info-fig"><b>{{ '⚠️ Esto es solo una muestra corta, no una clase de verdad.' if es else '⚠️ Ez csak egy rövid bemutató, nem igazi óra.' }}</b>{{ 'Aquí solo puedes elegir preguntas ya escritas. En la clase de verdad el profesor (una inteligencia artificial) responde a todo lo que preguntes, y también puedes hablar con él en voz alta.' if es else 'Itt csak előre megírt kérdések közül választhatsz. Az igazi órán a tanító (mesterséges intelligencia) bármire válaszol, amit kérdezel, és hangosan is beszélhetsz vele.' }}</div>
     <div class="mc-racs">
       <div class="mc-tabla" id="mcTabla"><div class="mc-tabla-fej"><span>🧑‍🏫 {{ 'Pizarra' if es else 'Tábla' }}</span><span>{{ lecke.targy }}</span></div>
         <div id="mcTablaBel"><div class="mc-tabla-ures">✏️</div></div></div>
@@ -327,7 +330,7 @@
       if (t.kep) { d.insertAdjacentHTML('beforeend', kep(t.kep)); }
       if (t.dobozok) { d.insertAdjacentHTML('beforeend', dobozSvg(t.dobozok[0], t.dobozok[1])); }
       if (t.tortek) { d.insertAdjacentHTML('beforeend', '<div class="mc-tortsor">' + t.tortek.map(function (x) { return '<div>' + tortSvg(x[0], x[1]) + (t.tortek.length > 1 ? '<b>' + x[1] + '/' + x[0] + '</b>' : '') + '</div>'; }).join('') + '</div>'); }
-      if (t.keret) { var k = document.createElement('div'); k.className = 'mc-statikus'; k.innerHTML = keretHtml(t.keret[0], t.keret[1], 0); d.appendChild(k); }
+      if (t.keret) { var k = document.createElement('div'); k.className = 'mc-statikus'; k.innerHTML = keretHtml(t.keret[0], t.keret[1], t.keret[2] || 0);   /* fix315: 3. szám = már átrakott kékek */ d.appendChild(k); }
       if (t.lista) { var l = document.createElement('div'); l.className = 'mc-tk-lista';
         l.innerHTML = t.lista.map(function (x) { return '<div>' + izzo(x) + '</div>'; }).join(''); d.appendChild(l); }
     }
@@ -658,7 +661,7 @@
             val.innerHTML = '';
             s.kerdez.forEach(function (q) {
               if (q.volt) { return; }
-              gomb(q[0], '', function () { q.volt = true; val.innerHTML = ''; sor(true, q[0]); mond([q[1]], gombok); });
+              gomb(q[0], '', function () { q.volt = true; val.innerHTML = ''; sor(true, q[0]); if (q[2]) { tabla(q[2]); } mond([q[1]], gombok); });   /* fix315: a válaszhoz tábla is tartozhat */
             });
             /* fix298 (Sándor: „utána nincs feladat, nem a gombbal van gond”): ha a „kérdezz bátran” után
                már NINCS több feladat a leckében, a „jöhet a következő” ne ígérjen olyat, ami nem jön.
