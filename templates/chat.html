@@ -1674,6 +1674,8 @@
     font:800 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #155C39}
   .ai-tajekoztato button:active{transform:translateY(2px);box-shadow:0 1px 0 #155C39}
   @media (max-width:600px){.ai-tajekoztato{flex-wrap:wrap}.ai-tajekoztato button{width:100%}}
+  /* fix320 (Sándor képe, 12-01): az AI-tájékoztató a fejléc rácsába került, és egy keskeny cellába szorult – most a teljes sort kapja */
+  .chat-header .ai-tajekoztato{grid-column:1 / -1;width:100%;max-width:720px;justify-self:center;box-sizing:border-box}
   @keyframes aitBe{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .ai-jelzes{background:#E2F3E8;color:#1F7A4D;border-radius:999px;padding:2px 10px;font-weight:800}
   .kabala-buborek{position:absolute;top:-6px;right:-8px;z-index:5;max-width:190px;background:#fff;color:#0E2A1E;
