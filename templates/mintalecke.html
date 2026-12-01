@@ -676,6 +676,9 @@
         }));
         return;
       }
+      /* fix314 (Sándor: „előbb a táblán lépésenként meg kell mutatni, ne feladattal kezdjünk”): BEMUTATÓ lépés.
+         A tábla frissül, a tanító elmondja a lépést, és a gyerek maga lép tovább a gombbal – nem rohan el előle. */
+      if (s.mutat) { mond(s.tan, utana(function () { gomb(s.mutat, 'fo', function () { val.innerHTML = ''; sor(true, s.mutat); kovetkezo(); }); })); return; }
       mond(s.tan, utana(kovetkezo));
     }
     lep();
