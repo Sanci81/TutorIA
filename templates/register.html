@@ -59,6 +59,11 @@
     .fp-pecset b{font-size:22px}.fp-pecset span{font-size:9px}
     .fp-lepesek{padding-right:80px}
   }
+.fp-mobil-lenyeg{display:none}
+  @media (max-width:760px){
+    .fp-mobil-lenyeg{display:block;margin:-4px 0 14px;padding:8px 12px;border-radius:12px;
+      background:#E9F7EF;color:#14532D;font-weight:700;font-size:14px;line-height:1.5;text-align:center}
+  }
 </style>
 
 {% set es = (lang == 'es') %}
@@ -79,6 +84,8 @@
         </ol>
         <h1 class="fp-lapcim">{{ t('register_title') }}</h1>
         <p class="fp-lapal">{{ t('register_subtitle') }}</p>
+        {# fix329 (Sándor, csak HU): telefonon a „Mit kapsz?” az űrlap ALATT van – a lényeg egy sorban az űrlap fölött is. #}
+        {% if not es %}<p class="fp-mobil-lenyeg">✓ Bankkártya nem kell · ✓ Minden tantárgy · ✓ Heti e-mail</p>{% endif %}
 
         <form method="post" action="{{ url_for('register') }}" novalidate>
             {{ urlap_vedelem() }}
