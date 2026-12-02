@@ -60,7 +60,7 @@ def eldobhat() -> bool:
     return uzemmod() == "eles"
 
 
-MODELL = os.environ.get("ABRA_ELLENOR_MODELL", "gpt-4o-mini")
+MODELL = os.environ.get("ABRA_ELLENOR_MODELL", "gpt-5.4-mini")   # fix328: a gpt-4o-mini 2027-01-14-én leáll
 IDOKORLAT = 12.0
 MAX_SVG = 4000          # ennél hosszabb rajzot nem küldünk el, úgyis ritka
 MAX_SZOVEG = 1200

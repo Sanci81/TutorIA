@@ -166,7 +166,7 @@ PROBA_OLDAL = (os.environ.get("PROBA_OLDAL", "").strip().lower() in ("1", "igen"
 
 # SEGÉDMUNKÁK: gyakorlófeladat, válaszellenőrzés, kvíz, szófelismerés,
 # szóbeli válasz értékelése. Rövid, egyszerű kérések. (11 hívás.)
-MODELL_SEGED = os.environ.get("MODELL_SEGED", "gpt-4o-mini")
+MODELL_SEGED = os.environ.get("MODELL_SEGED", "gpt-5.4-mini")   # fix328: a gpt-4o-mini 2027-01-14-én leáll (AI-figyelő)
 # A gépi SVG-ábrák (ABRA) be/ki – alapból KI (lásd _parse_chat_markers).
 ABRA_RAJZOK = os.environ.get("ABRA_RAJZOK", "0").strip().lower() in ("1", "true", "igen", "be")
 # MÁSIK SZOLGÁLTATÓ CSAK A TANÁRNAK (kipróbáláshoz, kódváltoztatás nélkül).
@@ -186,7 +186,7 @@ TANAR_API_KEY = os.environ.get("TANAR_API_KEY", "").strip()
 
 # NEHÉZ KVÍZ. Az idegennyelvi kvíznél a kis modell gyenge volt, ezért
 # ennél az EGY ágnál nagyobb modell dolgozik.
-MODELL_KVIZ_NAGY = os.environ.get("MODELL_KVIZ_NAGY", "gpt-4o")
+MODELL_KVIZ_NAGY = os.environ.get("MODELL_KVIZ_NAGY", "gpt-5.4-mini")   # fix328: a gpt-4o 2027-01-14-én leáll
 
 
 def _ai_keszit(client, **kw):
