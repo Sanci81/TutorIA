@@ -62,7 +62,8 @@
 .fp-mobil-lenyeg{display:none}
   @media (max-width:760px){
     .fp-mobil-lenyeg{display:block;margin:-4px 0 14px;padding:8px 12px;border-radius:12px;
-      background:#E9F7EF;color:#14532D;font-weight:700;font-size:14px;line-height:1.5;text-align:center}
+      background:#E9F7EF;color:#14532D;font-weight:700;font-size:14px;line-height:1.6;text-align:left}
+    .fp-mobil-lenyeg span{display:block}
   }
 </style>
 
@@ -84,8 +85,8 @@
         </ol>
         <h1 class="fp-lapcim">{{ t('register_title') }}</h1>
         <p class="fp-lapal">{{ t('register_subtitle') }}</p>
-        {# fix329 (Sándor, csak HU): telefonon a „Mit kapsz?” az űrlap ALATT van – a lényeg egy sorban az űrlap fölött is. #}
-        {% if not es %}<p class="fp-mobil-lenyeg">✓ Bankkártya nem kell · ✓ Minden tantárgy · ✓ Heti e-mail</p>{% endif %}
+        {# fix329/330 (Sándor, HU+ES): telefonon a „Mit kapsz?” az űrlap ALATT van – a lényeg egy sorban az űrlap fölött is. #}
+        <p class="fp-mobil-lenyeg">{% if es %}<span>✓ Registro sin tarjeta</span><span>✓ Todas las asignaturas del curso</span><span>✓ Informe semanal por correo</span>{% else %}<span>✓ Regisztráció bankkártya nélkül</span><span>✓ Az évfolyam minden tantárgya</span><span>✓ Heti beszámoló e-mailben</span>{% endif %}</p>
 
         <form method="post" action="{{ url_for('register') }}" novalidate>
             {{ urlap_vedelem() }}
@@ -156,7 +157,7 @@
           <li><i>✓</i><span>Un código de padres protege tu cuenta y los ajustes.</span></li>
           <li><i>✓</i><span>Cada semana un correo: cuánto ha estudiado y qué ha ido bien.</span></li>
           {% else %}
-          <li><i>✓</i><span><b>Az első 120 perc ingyen.</b> Bankkártya nem kell.</span></li>
+          <li><i>✓</i><span><b>Az első 120 perc ingyenes</b>, bankkártya megadása nélkül.</span></li>
           <li><i>✓</i><span>Türelmes tanár az évfolyam összes tantárgyához.</span></li>
           <li><i>✓</i><span>Szülői kód védi a fiókodat és a beállításokat.</span></li>
           <li><i>✓</i><span>Hetente e-mail: mennyit tanult, mi ment jól.</span></li>

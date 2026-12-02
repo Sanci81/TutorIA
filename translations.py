@@ -1271,7 +1271,7 @@ TRANSLATIONS = {
               "así decidimos cuándo y a qué precio empezamos.",
     },
     "csomag_tervezett_ar": {"hu": "Induló ár – hamarosan, még nem vásárolható",  # fix329 (Sándor)
-                            "es": "Precio previsto – aún no a la venta"},
+                            "es": "Precio de lanzamiento – próximamente, aún no a la venta"},
     "csomag_hamarosan_cimke": {"hu": "Még nem vásárolható",
                                "es": "Aún no a la venta"},
     "csomag_hamarosan": {"hu": "Hamarosan", "es": "Muy pronto"},
