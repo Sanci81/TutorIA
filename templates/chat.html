@@ -996,6 +996,8 @@
 .dm .fo:active{transform:translateY(3px);box-shadow:0 2px 0 var(--narancs-a)}
 .dm .masik{background:#EEF4EF;color:var(--zold)}
 .dm .visszajelzes{margin-top:12px;border-radius:16px;padding:12px 14px;font-weight:800;line-height:1.4;font-size:16px;display:none}
+/* fix331 (Sándor, 12-02): a visszajelzés („Ez a 20 = twenty…”) NE szélesítse ki a feladatot – a doboz szélessége a gombokhoz igazodik, a szöveg sortör. Eddig válasz után a feladat kiszélesedett / középre ugrott. */
+.dm .visszajelzes{width:0;min-width:100%;box-sizing:border-box}
 .dm .visszajelzes.jo{display:block;background:#E7F6EE;color:var(--zold-s)}
 .dm .visszajelzes.rossz{display:block;background:#FFF1E0;color:#8A4B00}
 .dm .fogo{cursor:grab}
