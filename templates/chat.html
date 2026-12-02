@@ -16378,13 +16378,19 @@
             return cs.visibility !== 'hidden' && cs.display !== 'none'
                 && parseFloat(cs.opacity || '1') > 0.05;
         }
+        /* fix327 (Sándor: „miért nem kicsinyítjük le?”): az üzemeltető
+           tesztdoboza (Feladat-próba, Hangkeret) NEM számít takarásnak –
+           szülő és gyerek nem is látja. */
+        function probaDoboz(e) {
+            return !!(e && e.closest && e.closest('#feladat-proba-doboz, .proba-hangkeret'));
+        }
         /* Van-e szöveg vagy kezelőelem a téglalap alatt? */
         function foglalt(r, kiveve) {
             if (!r) { return false; }
             var els = document.querySelectorAll(VALASZT);
             for (var i = 0; i < els.length; i++) {
                 var e = els[i];
-                if (oszlop.contains(e) || (kiveve && kiveve.contains(e))) { continue; }
+                if (oszlop.contains(e) || (kiveve && kiveve.contains(e)) || probaDoboz(e)) { continue; }
                 var b = e.getBoundingClientRect();
                 if (ures(b) || !metsz(r, b) || !latszik(e)) { continue; }
                 var v = vagott(e, b);
@@ -16394,7 +16400,7 @@
                 acceptNode: function (n) {
                     if (!/\S/.test(n.nodeValue)) { return NodeFilter.FILTER_REJECT; }
                     var sz = n.parentNode;
-                    if (!sz || oszlop.contains(sz) || (kiveve && kiveve.contains(sz))) {
+                    if (!sz || oszlop.contains(sz) || (kiveve && kiveve.contains(sz)) || probaDoboz(sz)) {
                         return NodeFilter.FILTER_REJECT;
                     }
                     var tag = sz.nodeName;
@@ -16427,9 +16433,20 @@
                 var kep = oszlop.querySelector('.chat-kabala');
                 /* Ugrás közben (öröm) nem mérünk: a fej egy pillanatra feljebb van. */
                 if (kep && kep.classList.contains('kabala-ugrik')) { return; }
+                /* fix327: ha a figura takarna, előbb KISEBB lesz (80, 65,
+                   50%), és csak ha így sem fér el, akkor áll félre. */
+                oszlop.style.transform = '';
                 var r = test();
                 if (!r) { return; }
-                oszlop.classList.toggle('kabala-felre', foglalt(r, null));
+                var takar = foglalt(r, null), MERET = [0.8, 0.65, 0.5];
+                for (var m = 0; takar && m < MERET.length; m++) {
+                    oszlop.style.transformOrigin = 'center bottom';
+                    oszlop.style.transform = 'scale(' + MERET[m] + ')';
+                    r = test();
+                    takar = !r || foglalt(r, null);
+                }
+                if (takar) { oszlop.style.transform = ''; }
+                oszlop.classList.toggle('kabala-felre', takar);
                 if (bub && !bub.hidden) {
                     var br = bub.getBoundingClientRect();
                     bub.classList.toggle('kabala-felre',

@@ -5,6 +5,10 @@
 3. Döntés a mérés után: osztály-ajánló („aki behozza az osztálytársait, ingyen kapja”) és „fájdalmas” nyitómondat a főoldalra.
 **Claude-nak (sorrendben):**
 0. ⚠️ HATÁRIDŐ 2027-01-06/14 (AI-figyelő 12-01): a gpt-4o és gpt-4o-mini 2027-01-14-én LEÁLL → MODELL_SEGED (gpt-4o-mini), MODELL_KVIZ_NAGY (gpt-4o), abra_ellenor.py (gpt-4o-mini) cseréje; jelölt: gpt-6-luna (olcsó, tanárként 11-03-án már tesztelve) – előbb a próbaoldalon (Railway változókkal), kvízzel és nyelvórával kipróbálni. A TTS-tartalékok (gpt-4o-mini-tts, tts-1) 2027-01-06-án állnak le – a fő út Azure, de a tartalékot is cserélni kell (hang → csak Sándor OK-jával). gpt-4o-mini-transcribe (STT tartalék) 2027-02-26.
+   0a. Luna-TESZT (Sándor kérte, 12-02): ugyanazokkal a tanar_teszt.py kérdésekkel gpt-6-luna + szigorúbb utasítás + automatikus számolás-ellenőrzés; ha hibát talál, gpt-5.4-mini írja újra. Mérni: hibaszám ÉS válaszidő. Ugyanebben a tesztben: kiválthatja-e a Luna a gpt-4o-mini-t (MODELL_SEGED: gyakorló feladatok, kvíz, segédhívások; abra_ellenor). Emlékeztető: 11-03 Luna 12 biztos hiba, 11-08 gpt-5.4-mini 10 – közel azonos.
+   0b. Mobil regisztráció: a „Mit kapsz?” doboz a regisztráció ALATT van – javaslat: egy rövid sor az űrlap fölé (120 perc ingyen · bankkártya nem kell), a doboz marad alul. Előbb kép, Sándor OK.
+   0c. Kabala mérete igazodjon az ablak magasságához (laptopon görgetés nélkül is látsszon) – csak Sándor OK-jával.
+- [x] Kabala eltűnt a Feladat-próba doboz miatt → a tesztdoboz nem számít takarásnak, takarás előtt kicsinyedik (80/65/50%) – KÉSZ: 12-02, fix327
 1. Óratervek: 8. o. matek további 5 + fizika 5 témakör (Sándor OK-ra).
 2. A tanító hangneme a korosztályhoz (7–8. o. ne gügyögjön) – a promptban is.
 3. Új feladattípusok 7–8. osztályra (koordináta-rendszer, grafikon, arányossági táblázat).
