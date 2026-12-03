@@ -69,11 +69,12 @@ LUMI_JS="""()=>{var l=document.querySelector('#lumi');if(!l)return {nincs:1};
     var pc=n.parentElement;if(pc.checkVisibility&&!pc.checkVisibility({visibilityProperty:true}))continue;
     rg.selectNodeContents(n);for(var r of rg.getClientRects()){var m=metsz(r);if(m>tak){tak=m;mit='szöveg: '+n.nodeValue.trim().slice(0,30)}}}
   var cx=(k.left+k.right)/2, alatt=null, lev=true;
-  function valodi(e){if(e.matches('.fp-integet, .fp-mit img'))return false;if(e.matches('[data-lumi-hely],input,textarea,select,button,img,video,canvas'))return true;
+  function valodi(e){if(e.matches('.fp-integet, .fp-mit img'))return false;if(e.matches('[data-lumi-hely],input,textarea,select,button,img,video,canvas,svg'))return true;
     var cs=getComputedStyle(e),bg=cs.backgroundColor;return !(bg=='transparent'||/rgba\\([^)]*,\\s*0\\)/.test(bg))||cs.backgroundImage!='none'||cs.boxShadow!='none'||parseFloat(cs.borderTopWidth)>.5}
   for(var dy=-24;dy<=30;dy+=2){var e=document.elementsFromPoint(cx,k.bottom+dy).filter(x=>!x.closest('#lumi'))[0];if(!e)continue;
     if(!alatt)alatt=e; if(e.matches('.fp-integet, .fp-mit img')){alatt=e;lev=true;break}
     var fent=document.elementsFromPoint(cx,k.bottom+dy-6).filter(x=>!x.closest('#lumi'))[0];
+    var sv=e.closest&&e.closest('svg'); if(sv){lev=false;alatt=sv;break}   // rajzolt felület (pl. a zöld hullám): a doboza nagyobb, mint a látható alak
     if(valodi(e)&&fent!==e){lev=false;alatt=e;break}}
   return {tak:Math.round(tak),mit:mit,lev:lev,alatt:alatt?(alatt.tagName+'.'+alatt.className).slice(0,40):'-'}}"""
 
