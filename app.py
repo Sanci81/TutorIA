@@ -15865,7 +15865,7 @@ def child_chat(child_id: int):
                             feladat=_nyito_f,
                         )
             except Exception:
-                pass
+                logger.exception("KEZDO TANITAS HIBA (új óra) – a gyerek csak az üdvözlést látja")   # fix333: eddig némán elnyelte
 
         messages = database.get_chat_messages(chat_session["id"], limit=20)
     elif messages:
@@ -15980,7 +15980,7 @@ def child_chat(child_id: int):
                         )
                         messages = database.get_chat_messages(chat_session["id"], limit=20)
             except Exception:
-                pass
+                logger.exception("KEZDO TANITAS HIBA (újranyitott óra) – a gyerek csak az üdvözlést látja")   # fix333: eddig némán elnyelte
 
     vocabulary = []
     if is_foreign and language:
