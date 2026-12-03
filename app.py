@@ -8258,9 +8258,15 @@ _CHAT_MARKER_TANIT = re.compile(
     r"<\s*(HIBA|MODSZER|MÓDSZER)\s*:\s*([A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű_-]+)\s*/?\s*>", re.IGNORECASE)
 # TUDÁSTÉRKÉP (T1, 2026-12-03): <TUD:al lado de=uj|jo|rossz> – melyik elemet
 # tanította most újként, ill. melyikre felelt jól/rosszul a gyerek (rejtett).
+# fix336: a tanár az elembe <FL:en>…</FL> címkét is tesz
+# (<TUD:<FL:en>Good morning!</FL>=jo>) – ezt is el kell fogadni, különben a
+# jelölő kimegy a képernyőre (tanár-teszt 12-03), és a térkép nem rögzít.
+_TUD_FL = r"<\s*/?\s*FL(?::[a-z]{2,3})?\s*>"
 _CHAT_MARKER_TUD = re.compile(
-    r"[<\[]\s*TUD\s*:\s*([^<>\[\]=\n]{1,60}?)\s*=\s*(uj|új|jo|jó|rossz)\s*/?\s*[>\]]", re.IGNORECASE)
-_CHAT_MARKER_TUD_MIND = re.compile(r"[<\[]\s*/?\s*TUD\s*:?[^<>\[\]\n]{0,90}[>\]]", re.IGNORECASE)
+    r"[<\[]\s*TUD\s*:\s*((?:" + _TUD_FL + r"|[^<>\[\]=\n]){1,140}?)\s*=\s*(uj|új|jo|jó|rossz)\s*/?\s*[>\]]",
+    re.IGNORECASE)
+_CHAT_MARKER_TUD_MIND = re.compile(
+    r"[<\[]\s*/?\s*TUD\s*:?(?:" + _TUD_FL + r"|[^<>\[\]\n]){0,160}[>\]]", re.IGNORECASE)
 _CHAT_MARKER_LEVEL = re.compile(r"<LEVEL:\s*([1-5])>", re.IGNORECASE)
 _CHAT_MARKER_VOCAB = re.compile(
     r"[<\[]\s*VOCAB\s*[>\]]\s*([^=\n<\[]+?)\s*=\s*([^<\[\n]+?)\s*(?:[<\[]\s*/\s*VOCAB\s*[>\]]|$)",
@@ -12956,7 +12962,7 @@ _TK_MAX_ELEM = 80
 
 
 def _tk_norm(s: str) -> str:
-    s = (s or "").strip().lower()
+    s = re.sub(_TUD_FL, " ", s or "", flags=re.IGNORECASE).strip().lower()
     s = re.sub(r"[\"'„”“«»¿?¡!.,:;()]+", " ", s)
     return " ".join(s.split())[:60]
 
@@ -12991,7 +12997,8 @@ def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str 
         ert = {"új": "uj", "jó": "jo"}.get(ert.lower(), ert.lower())
         if ert in ("jo", "rossz") and program_eredmeny:
             ert = program_eredmeny
-        e = dict(elemek.get(k) or {"n": nyers.strip()[:60], "a": "uj", "j": 0, "r": 0, "s": 0, "h": 0})
+        tiszta = " ".join(re.sub(_TUD_FL, " ", nyers, flags=re.IGNORECASE).split())[:60]
+        e = dict(elemek.get(k) or {"n": tiszta, "a": "uj", "j": 0, "r": 0, "s": 0, "h": 0})
         if ert == "uj":
             if k not in elemek:
                 tk["uj"] = kor
