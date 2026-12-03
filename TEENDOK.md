@@ -4,6 +4,15 @@
 2. GitHub-belépés (kétlépcsős kód) rendbetétele – nem sürgős, a feltöltés működik.
 3. Döntés a mérés után: osztály-ajánló („aki behozza az osztálytársait, ingyen kapja”) és „fájdalmas” nyitómondat a főoldalra.
 **Claude-nak (sorrendben):**
+**⚠️ 12-03 – TANÍTÁS MINŐSÉGE (Sándor próbája, ES 4. o. „Mi ciudad”, ~90 perc): „én sem fizetnék érte”. FŐOLDALRA SEMMI NEM MEGY, AMÍG EZ NINCS RENDBEN. Sorrend:**
+   T1. [ ] MEMÓRIA: a tanár csak az UTOLSÓ 20 üzenetet látja (app.py get_chat_messages(limit=20)) → kb. 10 kör után elfelejti, mit tanított: az „al lado de”-t újként vezeti be, ugyanazt kérdezi kétszer („mit jelent a hay?”), 6-7 szót ismételtet 30-90 percig. Javítás: a promptba „EBBEN A TÉMAKÖRBEN MÁR TANÍTOTT SZAVAK/FOGALMAK” lista (a szójegyzékből) + „ne vezesd be újként; ha megvannak és jól mennek, lépj tovább / Gyakorlás”. Mérés: tanar_teszt --fordulo 25 előtte-utána.
+   T2. [ ] GYAKORLÓ FELADATLAP (MODELL_SEGED): 4. osztálynak szóbank nélkül megoldhatatlan („Hay un ___ cerca de mi casa” – sok jó válasz), a 15. sorban nincs is hiány, nem mondja meg, milyen nyelven írjon („Írd ide a válaszod”). Javítás: szóbank / választás, egyetlen jó válasz, egyértelmű utasítás, hiány nélküli sor kiszűrése gépileg.
+   T3. [ ] FELADAT CÍME CSONKA: „” spanyolul melyik kifejezés kell bele?” – a kérdés kivágása idézőjelnél elvágja. Kódhiba.
+   T4. [ ] VÁLASZ ELŐRE ELÁRULVA: a feladat előtt a tanár kimondja a megoldást („Ide az kell: al lado de”, ill. a példamondatban ott a válasz). Gépi ellenőrzés: ha a helyes opció szó szerint benne van a közvetlenül előtte lévő szövegben → újraírás/átfogalmazás.
+   T5. [ ] KEVÉS INTERAKTÍV FELADAT, sok gépelés – arány a promptban (pl. 2-3 körönként egy koppintós feladat), főleg alsósoknál.
+   (Megjegyzés: a 6. képen a tanár JÓL javított: a gyerek „al lado de del colegio”-t írt, ott valóban egy „de” fölösleges. A szintfelmérő szándékosan az előző évek anyagát is kérdezi.)
+   Modellváltás NEM megoldás önmagában: a nagy gpt-5.4 sem volt jobb a teszten (11-17: 14 vs 12 hiba); a fenti hibák szerkezetiek.
+
 0. ⚠️ HATÁRIDŐ 2027-01-06/14 (AI-figyelő 12-01): a gpt-4o és gpt-4o-mini 2027-01-14-én LEÁLL → MODELL_SEGED (gpt-4o-mini), MODELL_KVIZ_NAGY (gpt-4o), abra_ellenor.py (gpt-4o-mini) cseréje; jelölt: gpt-6-luna (olcsó, tanárként 11-03-án már tesztelve) – előbb a próbaoldalon (Railway változókkal), kvízzel és nyelvórával kipróbálni. A TTS-tartalékok (gpt-4o-mini-tts, tts-1) 2027-01-06-án állnak le – a fő út Azure, de a tartalékot is cserélni kell (hang → csak Sándor OK-jával). gpt-4o-mini-transcribe (STT tartalék) 2027-02-26.
    - [x] Alapértékek gpt-5.4-mini-re: MODELL_SEGED, MODELL_KVIZ_NAGY (app.py), ABRA_ELLENOR_MODELL (abra_ellenor.py) – KÉSZ: 12-02, fix328. HÁTRA: próbán kipróbálni (gyakorló feladat, kvíz, teszt), utána main + főoldal ellenőrzés. FIGYELEM: a PRÓBA Railway-en MODELL_TANAR és MODELL_SEGED = gpt-6-luna (Sándor képe, 12-02) – a próba tanára most LUNA, a főoldalé gpt-5.4-mini; a főoldalon egyik változó sincs beállítva.
    - [x] Kabala: a Lumi „ne takarjon / félreáll” szabálya (fix250, tévesen átvive) kivéve a chat-kabalából, a fix327 is – KÉSZ: 12-02, fix329
