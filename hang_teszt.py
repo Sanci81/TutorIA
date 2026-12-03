@@ -132,6 +132,13 @@ SZOVEG_ESETEK: list[tuple[str, str, str]] = [
 # A SZÓJEGYZÉK-JELÖLŐ. Ezt a lejátszott órák hozták elő: a jelölő ELTÜNTETTE
 # a szót, amit a gyereknek meg kellett volna tanulnia.
 JELOLO_ESETEK: list[tuple[str, str, str]] = [
+    # T1 (2026-12-03): a tudástérkép rejtett jelölői SOHA nem látszhatnak.
+    ("¡Muy bien! La tienda está al lado del colegio. <TUD:al lado de=jo> <TUD:enfrente de=uj>",
+     "¡Muy bien! La tienda está al lado del colegio.",
+     "a tudástérkép <TUD:…> jelölője kiment volna a gyereknek"),
+    ("Nem egészen. [TUD: Mennyi a 7×8? = rossz]",
+     "Nem egészen.",
+     "a szögletes zárójeles <TUD> alak is rejtett marad"),
     ("- <VOCAB>ma=hoy</VOCAB> = azt jelenti, hogy ma.",
      "- hoy = azt jelenti, hogy ma.",
      "a szó ELTŰNT: a gyerek '-  = azt jelenti, hogy ma'-t látott"),

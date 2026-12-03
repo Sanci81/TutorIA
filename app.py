@@ -8256,6 +8256,11 @@ _CHAT_MARKER_KITERO = re.compile(r"<\s*KITER[OŐ]\s*/?\s*>", re.IGNORECASE)
 # mit próbált már – így legközelebb nem ugyanazt mondja el ugyanúgy.
 _CHAT_MARKER_TANIT = re.compile(
     r"<\s*(HIBA|MODSZER|MÓDSZER)\s*:\s*([A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű_-]+)\s*/?\s*>", re.IGNORECASE)
+# TUDÁSTÉRKÉP (T1, 2026-12-03): <TUD:al lado de=uj|jo|rossz> – melyik elemet
+# tanította most újként, ill. melyikre felelt jól/rosszul a gyerek (rejtett).
+_CHAT_MARKER_TUD = re.compile(
+    r"[<\[]\s*TUD\s*:\s*([^<>\[\]=\n]{1,60}?)\s*=\s*(uj|új|jo|jó|rossz)\s*/?\s*[>\]]", re.IGNORECASE)
+_CHAT_MARKER_TUD_MIND = re.compile(r"[<\[]\s*/?\s*TUD\s*:?[^<>\[\]\n]{0,90}[>\]]", re.IGNORECASE)
 _CHAT_MARKER_LEVEL = re.compile(r"<LEVEL:\s*([1-5])>", re.IGNORECASE)
 _CHAT_MARKER_VOCAB = re.compile(
     r"[<\[]\s*VOCAB\s*[>\]]\s*([^=\n<\[]+?)\s*=\s*([^<\[\n]+?)\s*(?:[<\[]\s*/\s*VOCAB\s*[>\]]|$)",
@@ -8606,6 +8611,7 @@ def _parse_chat_markers(text: str) -> tuple[str, bool, int | None, list[tuple[st
     text = _CHAT_MARKER_EREDMENY.sub("", text or "")
     text = _CHAT_MARKER_KITERO.sub("", text)
     text = _CHAT_MARKER_TANIT.sub("", text)
+    text = _CHAT_MARKER_TUD_MIND.sub("", text)
     level_val: int | None = None
     level_match = _CHAT_MARKER_LEVEL.search(text)
     if level_match:
@@ -12932,6 +12938,158 @@ def _tanito_allapot_frissit(allapot: dict | None, raw_reply: str, eredmeny: str,
     return a
 
 
+# ── TUDÁSTÉRKÉP (T1, 2026-12-03, Sándor próbája: ES 4. o. „Mi ciudad”, 90 perc) ──
+# A tanár csak az utolsó 20 üzenetet látja → kb. 10 kör után elfelejti, mit
+# tanított: az „al lado de”-t újként vezeti be, ugyanazt kérdezi kétszer, 6-7
+# szót ismételtet 90 percig. Sándor: „az ismétlés jó, de OKOSAN, mint egy
+# ember: amit rontott, 2-3 feladattal később kérdezze újra, amit biztosan
+# tud, ott lépjen tovább”. Ezért a leckéhez tartozik egy tudástérkép
+# (elem → új / tanult / hibázott / biztos), a tanár rejtett <TUD:…> jelölőiből
+# frissül, és MINDEN körben ez kerül a promptba. A gyerek nem látja.
+# Kapcsoló: TUDASTERKEP – próbaoldalon magától BE, élesen csak =1-gyel; 0 = ki.
+_TKP = os.environ.get("TUDASTERKEP", "").strip().lower()
+TUDASTERKEP = (_TKP in ("1", "igen", "true", "be")
+               or (PROBA_OLDAL and _TKP not in ("0", "nem", "false", "ki")))
+_TK_ESEDEKES = 2      # ennyi körrel a hiba után kérdezzen rá újra (nem rögtön)
+_TK_UJ_TEMPO = 4      # ha ennyi köre nem tanított újat, és nincs esedékes hiba → újat tanítson
+_TK_MAX_ELEM = 80
+
+
+def _tk_norm(s: str) -> str:
+    s = (s or "").strip().lower()
+    s = re.sub(r"[\"'„”“«»¿?¡!.,:;()]+", " ", s)
+    return " ".join(s.split())[:60]
+
+
+def _tk_valaszt_eredmeny(history: list, gyerek_szoveg: str) -> str:
+    """Koppintós választásnál a PROGRAM tudja, jó-e a válasz („jo”/„rossz”/„”)."""
+    f = next((m.get("feladat") for m in reversed(history or [])
+              if m.get("role") == "assistant"), None)
+    if not isinstance(f, dict) or f.get("tipus") != "valaszt":
+        return ""
+    opciok, jo = f.get("opciok") or [], f.get("jo")
+    if not isinstance(jo, int) or not (0 <= jo < len(opciok)):
+        return ""
+    gy = _tk_norm(gyerek_szoveg)
+    for i, o in enumerate(opciok):
+        if gy and gy == _tk_norm(str(o)):
+            return "jo" if i == jo else "rossz"
+    return ""
+
+
+def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str = "") -> dict:
+    """A tanár válasza után: a <TUD:elem=…> jelölők alapján frissíti a térképet.
+    Ha a program maga tudja, jó-e a válasz (koppintós választás), az dönt."""
+    tk = dict(tk or {})
+    kor = int(tk.get("kor", 0) or 0) + 1
+    tk["kor"] = kor
+    elemek = dict(tk.get("e") or {})
+    for nyers, ert in _CHAT_MARKER_TUD.findall(raw_reply or ""):
+        k = _tk_norm(nyers)
+        if not k:
+            continue
+        ert = {"új": "uj", "jó": "jo"}.get(ert.lower(), ert.lower())
+        if ert in ("jo", "rossz") and program_eredmeny:
+            ert = program_eredmeny
+        e = dict(elemek.get(k) or {"n": nyers.strip()[:60], "a": "uj", "j": 0, "r": 0, "s": 0, "h": 0})
+        if ert == "uj":
+            if k not in elemek:
+                tk["uj"] = kor
+        elif ert == "jo":
+            e["j"] += 1
+            e["s"] += 1
+            if e["a"] == "hibazott":
+                # Közvetlenül a javítás után adott jó válasz még nem számít: később újra.
+                if kor - int(e.get("h", 0)) >= _TK_ESEDEKES:
+                    e["a"] = "tanult"
+            else:
+                e["a"] = "biztos" if e["s"] >= 2 else "tanult"
+        elif ert == "rossz":
+            e["r"] += 1
+            e["s"] = 0
+            e["a"] = "hibazott"
+            e["h"] = kor
+        e["k"] = kor
+        elemek[k] = e
+    if len(elemek) > _TK_MAX_ELEM:
+        # A legrégebben kérdezett BIZTOS elemek mennek ki először.
+        sorrend = sorted(elemek, key=lambda x: (elemek[x].get("a") != "biztos", elemek[x].get("k", 0)))
+        for x in sorrend[:len(elemek) - _TK_MAX_ELEM]:
+            elemek.pop(x, None)
+    tk["e"] = elemek
+    return tk
+
+
+def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
+                       lecke_elemek: list[str] | None, es: bool) -> str:
+    """A tanár promptjába: mit tanított már, mit tud biztosan, mit kell most újrakérdezni."""
+    tk = tk or {}
+    kor = int(tk.get("kor", 0) or 0) + 1          # a most következő kör
+    elemek = tk.get("e") or {}
+    nev = lambda k: elemek[k].get("n") or k
+    biztos = [nev(k) for k in elemek if elemek[k].get("a") == "biztos"]
+    hibas = sorted((k for k in elemek if elemek[k].get("a") == "hibazott"),
+                   key=lambda k: elemek[k].get("h", 0))
+    esedekes = [k for k in hibas if kor - int(elemek[k].get("h", 0)) >= _TK_ESEDEKES]
+    var = [nev(k) for k in hibas if k not in esedekes]
+    tanul = [nev(k) for k in elemek if elemek[k].get("a") in ("uj", "tanult")]
+    ismert = set(elemek)
+    tanitott_osszes = [nev(k) for k in elemek]
+    for w in tanitott or []:
+        if w and _tk_norm(w) not in ismert:
+            ismert.add(_tk_norm(w))
+            tanitott_osszes.append(w)
+    hatra = [w for w in (lecke_elemek or []) if _tk_norm(w) not in ismert][:10]
+    uj_kell = not esedekes and kor - int(tk.get("uj", 0) or 0) >= _TK_UJ_TEMPO
+    lst = lambda xs: ", ".join(xs[-40:]) if xs else ("—")
+    if es:
+        sor = ["\n\n=== MAPA DE CONOCIMIENTOS DE ESTA LECCIÓN (solo para ti, el niño no lo ve) ==="]
+        if tanitott_osszes:
+            sor.append("YA ENSEÑADO (no lo presentes como nuevo ni lo expliques desde cero): " + lst(tanitott_osszes) + ".")
+        if biztos:
+            sor.append("LO DOMINA (no lo practiques más; como mucho, mezclado de vez en cuando): " + lst(biztos) + ".")
+        if tanul:
+            sor.append("Lo está aprendiendo (practícalo, pero con frases o tareas nuevas): " + lst(tanul) + ".")
+        if esedekes:
+            sor.append(f"FALLÓ ANTES y toca repasarlo AHORA: «{nev(esedekes[0])}» – pregúntalo otra vez, "
+                       "pero de otra forma (otra frase u otra tarea), sin dar la respuesta antes.")
+        if var:
+            sor.append("Falló hace poco (NO lo preguntes todavía; volverá en 2-3 tareas): " + lst(var) + ".")
+        if hatra:
+            sor.append("De la lección AÚN NO enseñado: " + ", ".join(hatra) + ".")
+        if uj_kell:
+            sor.append("RITMO: hace varios turnos que no enseñas nada nuevo. AHORA enseña 1-2 elementos NUEVOS "
+                       "(de la lista «aún no enseñado» o el siguiente paso de la lección). Repetir 6-7 palabras "
+                       "durante toda la clase NO vale.")
+        sor.append("MARCAS (ocultas, al final de cada respuesta): por cada elemento que enseñas como nuevo "
+                   "<TUD:elemento=uj>; si la respuesta del niño de ahora se refería a un elemento: <TUD:elemento=jo> "
+                   "o <TUD:elemento=rossz>. «elemento» = la palabra o expresión (en lengua extranjera, en esa lengua) "
+                   "o el concepto en 1-3 palabras. Escribe siempre el mismo elemento de la misma forma.")
+    else:
+        sor = ["\n\n=== TUDÁSTÉRKÉP ENNÉL A LECKÉNÉL (csak neked, a gyerek nem látja) ==="]
+        if tanitott_osszes:
+            sor.append("MÁR TANÍTOTTAD (ne vezesd be újként, ne magyarázd el elölről): " + lst(tanitott_osszes) + ".")
+        if biztos:
+            sor.append("BIZTOSAN TUDJA (ne gyakoroltasd tovább, legfeljebb néha, más elemek közé keverve): " + lst(biztos) + ".")
+        if tanul:
+            sor.append("Most tanulja (gyakoroltasd, de új mondattal / új feladattal): " + lst(tanul) + ".")
+        if esedekes:
+            sor.append(f"KORÁBBAN ELRONTOTTA, MOST kérdezz rá újra: „{nev(esedekes[0])}” – más formában (más "
+                       "mondatban vagy feladatban), és a választ NE mondd ki előtte.")
+        if var:
+            sor.append("Nemrég rontotta el (MÉG NE kérdezd; 2-3 feladat múlva jön újra): " + lst(var) + ".")
+        if hatra:
+            sor.append("A leckéből MÉG NEM tanítottad: " + ", ".join(hatra) + ".")
+        if uj_kell:
+            sor.append("TEMPÓ: több köre nem tanítottál újat. MOST taníts 1-2 ÚJ elemet (a „még nem tanítottad” "
+                       "listából vagy a lecke következő lépéséből). 6-7 szót ismételgetni az egész órán NEM jó.")
+        sor.append("JELÖLÉS (rejtve, minden válaszod végén): minden elemhez, amit most újként tanítasz: "
+                   "<TUD:elem=uj>; ha a gyerek mostani válasza egy elemre vonatkozott: <TUD:elem=jo> vagy "
+                   "<TUD:elem=rossz>. Az „elem” a szó vagy kifejezés (idegen nyelvnél az idegen alakja), vagy a "
+                   "fogalom 1-3 szóban. Ugyanazt az elemet mindig ugyanúgy írd.")
+    return "\n".join(sor) + "\n"
+
+
 # ── TANÍTÁSI JAVÍTÁS (2026-11-08, a 11-03-i tanár-teszt alapján) ───────────
 # Öt hiba, amit a teszt talált: leragad ugyanazon a feladatfajtán; nincs kérdés
 # a válasz végén; a kérdés előtt ott a válasz; olyan eszközre hivatkozik, ami
@@ -16387,6 +16545,19 @@ def child_chat_send(child_id: int):
                 print(f"[ISMETLES] child={child_id} session={session_id}", flush=True)
         except Exception:
             logger.exception("Ismetles blokk hiba")
+    # TUDÁSTÉRKÉP (T1): mit tanított már, mit tud, mit kell most újrakérdezni.
+    _tk_adat: dict = {}
+    if TUDASTERKEP:
+        try:
+            _tk_adat = database.tudasterkep_olvas(session_id)
+            _tk_tanitott = ([v.get("word_foreign") for v in (database.get_vocabulary(
+                child_id, subject, language=language, topic_id=current_topic_id) or [])]
+                if is_foreign and language else [])
+            system_prompt += _tudasterkep_blokk(
+                _tk_adat, _tk_tanitott, _topic_foreign_words(current_topic_item),
+                (_active_curriculum() or "HU").upper() == "ES")
+        except Exception:
+            logger.exception("Tudasterkep blokk hiba")
     if GYORSITOTAR and _teszt_szoveg:
         system_prompt += _teszt_szoveg
 
@@ -16684,6 +16855,18 @@ def child_chat_send(child_id: int):
                   f"hibak={_tanit_uj.get('hibak')} bevalt={_tanit_uj.get('bevalt') or '-'}", flush=True)
         except Exception:
             logger.exception("Tanito allapot frissites hiba")
+    if TUDASTERKEP and not _kitero:
+        try:
+            _tk_prog = _tk_valaszt_eredmeny(history, user_text)
+            _tk_adat = _tudasterkep_frissit(_tk_adat, raw_reply, _tk_prog)
+            database.tudasterkep_ment(session_id, _tk_adat)
+            _tk_e = _tk_adat.get("e") or {}
+            print(f"[TUDASTERKEP] kor={_tk_adat.get('kor')} elem={len(_tk_e)} "
+                  f"jelolo={len(_CHAT_MARKER_TUD.findall(raw_reply or ''))} prog={_tk_prog or '-'} "
+                  + " ".join(f"{a}={sum(1 for x in _tk_e.values() if x.get('a') == a)}"
+                             for a in ("uj", "tanult", "hibazott", "biztos")), flush=True)
+        except Exception:
+            logger.exception("Tudasterkep frissites hiba")
     reply, topic_done, level_set, vocab_pairs, raw_svgs = _parse_chat_markers(raw_reply)
     figures: list[str] = []
     for s in raw_svgs:

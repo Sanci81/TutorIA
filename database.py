@@ -482,6 +482,26 @@ class ChildWallet(Base):
     )
 
 
+class Tudasterkep(Base):
+    """T1 (2026-12-03): mit tud a gyerek ennél a leckénél (chat session = témakör).
+
+    Szó/fogalom → új / tanult / hibázott / biztos. A tanár promptjába minden
+    körben ez kerül, nem a régi üzenetek. KÜLÖN TÁBLA, hogy ha a létrehozása
+    elbukna, a chat_sessions lekérdezései ne álljanak le (mint 07-24-én).
+    """
+
+    __tablename__ = "tudasterkep"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(
+        ForeignKey("chat_sessions.id", ondelete="CASCADE"), nullable=False, unique=True
+    )
+    adat: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
 class ChildCard(Base):
     """Megszerzett tudáskártya (gyerek + kártya azonosító).
 
@@ -634,6 +654,7 @@ def init_db() -> None:
     ensure_chat_messages_feladat_column()
     ensure_learning_time_keszulek_column()
     ensure_topic_scores_hibak_column()
+    ensure_tudasterkep_table()
     ensure_wallet_avatar_columns()
     ensure_parents_csomag_columns()
 
@@ -1224,6 +1245,47 @@ def ensure_chat_messages_feladat_column() -> None:
                 conn.execute(text("ALTER TABLE chat_messages ADD COLUMN feladat TEXT"))
     except Exception as exc:
         logger.warning("ensure_chat_messages_feladat_column (sqlite): kihagyva: %s", exc)
+
+
+def ensure_tudasterkep_table() -> None:
+    """T1: a tudástérkép táblája. Hiba esetén csak naplóz – a chat megy tovább."""
+    try:
+        Tudasterkep.__table__.create(bind=_get_engine(), checkfirst=True)
+    except Exception as exc:
+        logger.warning("ensure_tudasterkep_table: kihagyva: %s", exc)
+
+
+def tudasterkep_olvas(session_id: int) -> dict:
+    """A lecke tudástérképe; hiba vagy hiány esetén üres szótár."""
+    db = _session()
+    try:
+        row = db.scalar(select(Tudasterkep).where(Tudasterkep.session_id == session_id))
+        if not row or not row.adat:
+            return {}
+        adat = json.loads(row.adat)
+        return adat if isinstance(adat, dict) else {}
+    except Exception as exc:
+        logger.warning("tudasterkep_olvas: %s", exc)
+        return {}
+    finally:
+        db.close()
+
+
+def tudasterkep_ment(session_id: int, adat: dict) -> None:
+    db = _session()
+    try:
+        szoveg = json.dumps(adat or {}, ensure_ascii=False)
+        row = db.scalar(select(Tudasterkep).where(Tudasterkep.session_id == session_id))
+        if row:
+            row.adat = szoveg
+        else:
+            db.add(Tudasterkep(session_id=session_id, adat=szoveg))
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        logger.warning("tudasterkep_ment: %s", exc)
+    finally:
+        db.close()
 
 
 def ensure_topic_scores_hibak_column() -> None:

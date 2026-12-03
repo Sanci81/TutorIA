@@ -242,6 +242,10 @@ def _valaszol(kliens, modell: str, uzenetek: list[dict], **extra) -> str:
     return (valasz.choices[0].message.content or "").strip()
 
 
+# T1 (2026-12-03): élesben a tanár csak az utolsó 20 üzenetet látja
+# (get_chat_messages(limit=20)). A teszt eddig a TELJES beszélgetést adta
+# neki, ezért a felejtést sosem mérte. --emlekezet 0 = a régi, teljes mód.
+EMLEKEZET = 20
 AKT_TARGY = ""      # fix181: az épp lejátszott óra tantárgya (matekórán TANAR_EFFORT_MATEK)
 
 
@@ -660,8 +664,23 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
 
     # Az első lépést a tanár teszi, ahogy élesben is.
     gyerek_uzenet = "¡Hola! ¿Empezamos?" if OLDAL == "es" else "Szia! Kezdhetjük?"
+    # T1: tudástérkép – ugyanúgy, mint élesben (app.TUDASTERKEP; a teszthez
+    # PowerShellben: $env:TUDASTERKEP = "1"). A szójegyzéket a <VOCAB> párokból
+    # gyűjtjük, ahogy élesben az adatbázisba kerül.
+    tk: dict = {}
+    tk_szavak: list[str] = []
+    tk_be = bool(getattr(app, "TUDASTERKEP", False))
+    lecke_elemek = app._topic_foreign_words(temakor) if tk_be else []
     for _ in range(fordulok):
-        uzenetek = ([{"role": "system", "content": rendszer}] + tortenet
+        rendszer_most = rendszer
+        if tk_be:
+            rendszer_most += app._tudasterkep_blokk(tk, tk_szavak, lecke_elemek, OLDAL == "es")
+        latszo = tortenet[-EMLEKEZET:] if EMLEKEZET > 0 else tortenet
+        # Élesben a TISZTÍTOTT szöveg van az előzményben, a TUD-jelölő nélkül
+        # (a naplóban viszont látszik, hogy ellenőrizni lehessen).
+        latszo = [dict(m, content=app._CHAT_MARKER_TUD_MIND.sub("", m["content"]))
+                  if m["role"] == "assistant" else m for m in latszo]
+        uzenetek = ([{"role": "system", "content": rendszer_most}] + latszo
                     + [{"role": "user", "content": gyerek_uzenet}])
         try:
             tanar_valasz = _tanar_valaszol(kliens, uzenetek)
@@ -669,6 +688,14 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
             tanar_valasz = f"[A TANÁR VÁLASZA ELSZÁLLT: {hiba}]"
             print(f"      ! a TANÁR válasza sem ment: "
                   f"{type(hiba).__name__}: {str(hiba)[:120]}", flush=True)
+        if tk_be:
+            tk = app._tudasterkep_frissit(tk, tanar_valasz)
+            try:
+                for _n, _f in (app._parse_chat_markers(tanar_valasz)[3] or []):
+                    if _f not in tk_szavak:
+                        tk_szavak.append(_f)
+            except Exception:
+                pass
         tortenet.append({"role": "user", "content": gyerek_uzenet})
         tortenet.append({"role": "assistant", "content": tanar_valasz})
         gepi.extend(_gepi_ellenorzes(tanar_valasz))
@@ -913,6 +940,8 @@ def main() -> int:
                    help="csak négy apró hívás: hol akad el? (majdnem ingyen)")
     p.add_argument("--oldal", choices=["hu", "es"], default="hu",
                    help="melyik tantervet: hu (magyar) vagy es (spanyol LOMLOE)")
+    p.add_argument("--emlekezet", type=int, default=20,
+                   help="a tanár ennyi korábbi üzenetet lát (élesben 20; 0 = mind)")
     p.add_argument("--mind", action="store_true",
                    help="MINDEN tantárgy és évfolyam – drága, de teljes")
     a = p.parse_args()
@@ -922,8 +951,11 @@ def main() -> int:
     if a.gyors:
         a.ora, a.fordulo = 3, 4
 
-    global OLDAL
+    global OLDAL, EMLEKEZET
     OLDAL = a.oldal
+    EMLEKEZET = max(0, a.emlekezet)
+    print(f"Tudástérkép: {'BE' if getattr(app, 'TUDASTERKEP', False) else 'KI'} · "
+          f"a tanár emlékezete: {EMLEKEZET or 'teljes'} üzenet")
     if OLDAL == "es":
         evfolyamok = a.evfolyam or [1, 2, 3, 4, 5, 6]
         matrix = _tantargy_matrix_es(evfolyamok)
