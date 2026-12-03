@@ -19,6 +19,9 @@
    - [x] Luna-teszt „A” (12-02, 16 óra/oldal): HU 12 biztos (0,75/óra; mini 8 órán 1,0/óra), válaszidő 8,0 mp (mini 5,7!), 3 gépi „nincs kérdés”; ES 16 biztos (1,0/óra; mini 1,5/óra), 5,1 mp, 6 gépi (5 „nincs kérdés”, 1 önjavítás). Luna-jellegzetes hibák: kérdés nélkül zár, megígér valamit és nem mutatja meg („cuatro mensajes”), helyes választ rossznak mond (HU német), technikai szemét („the>no code `en`”). Ár/óra 0,019 / 0,013 $. DÖNTÉS: főoldalon egyelőre marad a gpt-5.4-mini. – 12-02
    - [x] Feladat kiszélesedik / középre ugrik válasz után (Sándor: szamangol, kisfiú-testrész; próba ÉS főoldal): a visszajelzés szövege tolta szét a dobozt. Javítás: .dm .visszajelzes{width:0;min-width:100%} – KÉSZ: 12-02, fix331 (a 11-30-i változatban is így viselkedett, nem a mai módosítás okozta). A testrész-feladatot Sándor nézze meg.
    - [x] Lumi a BELÉPÉS oldalon: a kisfiú átlátszó képén „a levegőben” állt → a kép nem felület; a Lumi helye a zöld sáv alsó csíkja a tábla mellett jobbra (data-lumi-hely, csak 820 px fölött), gépeléskor nem ugrik a mezőkre. Sándor a próbán jónak látta. – KÉSZ: 12-02, fix332
+     ↳ JAVÍTÁS 12-02: a fix332 első feltöltéséből a lumi.js KIMARADT (Claude hibája: a helyi fájl visszaállt, az eredeti ment ki) – a próba a régit adta. A viselkedés-ellenőrző kiszúrta. Most a javított lumi.js van a gépen (fix332b).
+   - [ ] Feladatok, amelyek a KÖVETKEZŐ elem megjelenésekor kiszélesednek (a viselkedés-ellenőrző találta, 12-02): igazhamis (383→820 px), helyesiras (520→800), hanghely (663→706). Régi viselkedés. Javítás lehetősége: a feladat doboza ne igazodjon az aktuális kártya szövegéhez (fix szélesség). Sándor dönt.
+   - [x] A képes ellenőrző spanyol órája eddig rossz címet nyitott (es_LOMLOE_...json → átirányított a tantárgyválasztóra), így a spanyol órát NEM nézte. Javítva: subject=matematicas. – 12-02
    - [ ] Leila (nem admin) órája a RÉGI felülettel jött be (nagy zöld buborék, összenyomott fejléc), az adminé az újjal. Ok: vagy a munkamenet régi felületre van kapcsolva (/regi-felulet), vagy JS-hiba miatt a program visszaesik a régire. Próba: azon a böngészőn /uj-felulet. Ha akkor is régi → konzol-hiba keresése.
    - [ ] Luna-javítás (ha Sándor kéri): gépi utóellenőrzés a tanár válaszára – ha nincs kérdés/feladat a végén, vagy ígér valamit („aquí tienes…”, „nézd meg…”) és nincs mellette feladat → a választ a gpt-5.4-mini írja újra. Utána újra tanar_teszt --ora 16 Lunával.
    - [ ] IDEGEN NYELVI KVÍZ modellje (MODELL_KVIZ_NAGY, eddig gpt-4o → fix328: gpt-5.4-mini; máshol a gpt-4o NEM fut): kviz_teszt.py kell (a tanar_teszt nem nézi a kvízt) – gpt-5.4-mini vs Luna ugyanazokkal a témákkal, gpt-5.4 ellenőrzővel.
@@ -36,7 +39,7 @@
 4. Hangmód: közbeszólás – előbb terv, csak Sándor OK-jával.
 5. Látogatottság-mérés pontosítása (gépek kiszűrése, naptár az admin oldalon).
 6. Lumi: GYIK-nál nem jön ki / rácsúszik a címkére – Lumi-kör, Sándor OK-jával.
-**Szabály:** MINDEN feltöltés előtt képes ellenőrző (eszkozok/kepes_ellenor.py), utána git parancs.
+**Szabály:** MINDEN feltöltés előtt képes ellenőrző (eszkozok/kepes_ellenor.py) ÉS viselkedés-ellenőrző (eszkozok/viselkedes_ellenor.py, 12-02: nem admin lecke HU+ES, Lumi kijelentkezve, feladat kattintás után, kabala), utána git parancs.
 **Állapot 12-01:** 435 nyitott sor volt a listában, sok már elavult; a legutóbbiakat lezártam, a régieket fokozatosan.
 **Jelölés (Sándor kérése):** a kész sort NEM töröljük, hanem kipipáljuk dátummal: „- [x] … – KÉSZ: ÉÉ-HH, fixNNN”. Ha a hiba visszajön, így látszik, mikor lett jó és mi változott azóta.
 
