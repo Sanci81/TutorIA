@@ -13047,7 +13047,10 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
             ismert.add(_tk_norm(w))
             tanitott_osszes.append(w)
     hatra = [w for w in (lecke_elemek or []) if _tk_norm(w) not in ismert][:10]
-    uj_kell = not esedekes and kor - int(tk.get("uj", 0) or 0) >= _TK_UJ_TEMPO
+    # fix337 (DeepSeek ötlete): ha a gyerek küszködik (2+ elrontott elem), ne jöjjön új –
+    # előbb a meglévők erősödjenek meg.
+    lassit = len(hibas) >= 2
+    uj_kell = not esedekes and not lassit and kor - int(tk.get("uj", 0) or 0) >= _TK_UJ_TEMPO
     lst = lambda xs: ", ".join(xs[-40:]) if xs else ("—")
     if es:
         sor = ["\n\n=== MAPA DE CONOCIMIENTOS DE ESTA LECCIÓN (solo para ti, el niño no lo ve) ==="]
@@ -13064,6 +13067,9 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
             sor.append("Falló hace poco (NO lo preguntes todavía; volverá en 2-3 tareas): " + lst(var) + ".")
         if hatra:
             sor.append("De la lección AÚN NO enseñado: " + ", ".join(hatra) + ".")
+        if lassit:
+            sor.append("VA DESPACIO: ha fallado varios elementos. NO enseñes nada nuevo ahora; refuerza primero "
+                       "lo que falló, con tareas fáciles y variadas.")
         if uj_kell:
             sor.append("RITMO: hace varios turnos que no enseñas nada nuevo. AHORA enseña 1-2 elementos NUEVOS "
                        "(de la lista «aún no enseñado» o el siguiente paso de la lección). Repetir 6-7 palabras "
@@ -13087,6 +13093,9 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
             sor.append("Nemrég rontotta el (MÉG NE kérdezd; 2-3 feladat múlva jön újra): " + lst(var) + ".")
         if hatra:
             sor.append("A leckéből MÉG NEM tanítottad: " + ", ".join(hatra) + ".")
+        if lassit:
+            sor.append("LASSÍTS: több elemet is elrontott. MOST NE taníts újat; előbb a rontottakat erősítsd meg, "
+                       "könnyebb és változatos feladatokkal.")
         if uj_kell:
             sor.append("TEMPÓ: több köre nem tanítottál újat. MOST taníts 1-2 ÚJ elemet (a „még nem tanítottad” "
                        "listából vagy a lecke következő lépéséből). 6-7 szót ismételgetni az egész órán NEM jó.")
