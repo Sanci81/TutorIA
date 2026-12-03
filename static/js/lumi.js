@@ -485,6 +485,7 @@
         var p = m[1].split(/[\s,\/]+/).filter(Boolean); return p.length > 3 ? parseFloat(p[3]) : 1; }
     function valodi(el) {
         if (!el || el.nodeType !== 1) { return false; }
+        if (el.closest('.fp-integet, .fp-mit img')) { return false; }   // fix332 (Sándor: a belépésnél „a levegőben áll”): az integető figura átlátszó PNG – a doboza teteje nem felület
         if (el.matches('input:not([type=checkbox]):not([type=radio]), textarea, select, button, img, video, canvas')) { return true; }
         var cs = getComputedStyle(el);
         if (cs.visibility === 'hidden' || +cs.opacity < .3) { return false; }
@@ -613,6 +614,8 @@
         return null;
     }
     var horgony = null;
+    /* fix332 (Sándor: a belépésnél ne a mezőkön álljon): ha az oldal kijelöl egy helyet (data-lumi-hely), ott áll, és nem ugrál a mezőkhöz. */
+    function jelolt() { var e = D.querySelector('[data-lumi-hely]'); return e && e.offsetParent ? e : null; }
     function most() {
         if (!horgony) { return null; }
         return horgony.matches && horgony.matches('input, select, textarea') ? helyMezo(horgony) : helyDoboz(horgony);
@@ -668,7 +671,7 @@
     var utolsoMozdulat = Date.now();
     function tevekeny(cel) {           // a felhasználó csinál valamit: ha bent van, kijön; ha mászik vissza, megáll
         utolsoMozdulat = Date.now(); megszakit++;
-        if (cel) { horgony = cel; }
+        if (cel && !jelolt()) { horgony = cel; }
         if (!kint && fut === 0) { tedd(function () { var h = most(); return h ? kijon({y: h.y, hely2: h}) : null; }); return true; }
         return !kint;
     }
@@ -686,6 +689,7 @@
             m.addEventListener('focus', function () {
                 akadalyIdo = 0;
                 if (tevekeny(m)) { return; }
+                if (jelolt()) { return; }
                 if (fut > 1) { return; }
                 tedd(function () { return menj(helyMezo(m)).then(function () { if (P.kep !== 'ul') { return lenez(); } }); });
             });
@@ -727,6 +731,7 @@
         var elso = [].slice.call(D.querySelectorAll('main form input, .fp form input, .content form input')).filter(function (m) {
             var r = m.getBoundingClientRect(); return m.type !== 'hidden' && m.offsetParent && r.width > 120 && r.left >= 0 && r.right <= innerWidth && r.top > 80 && r.bottom < innerHeight - 20; })[0];
         var hm = elso && helyMezo(elso); if (hm) { horgony = elso; h = hm; }
+        var jl = jelolt(), hjl = jl && helyDoboz(jl); if (hjl) { horgony = jl; h = hjl; }
         nl('hely', cel && cel.className, h ? Math.round(h.x) + ',' + Math.round(h.y) : null);
         if (h) {
             kijott = true;

@@ -1,8 +1,4 @@
-"""Képes összehasonlító (regresszió-védelem) – TutorIA.  (fix322, Sándor: „javítasz valamit, és valami más romlik el”)
-A Claude-munkamenet helyi tesztszerverén fut (localhost:5055 magyar, :5056 spanyol szülő/gyerek sütivel);
-minden feltöltés ELŐTT: alap = jóváhagyott állapot, nez = mostani + eltérések piros jelöléssel (diff/ mappa).
-43 állapot: főoldal, csomagok, regisztráció, mintaleckék HU/ES, óra oldal ÚJ gyerekkel (egyszeri dobozok), album, bolt, kinézet, vezérlő – gép és mobil nézet.
-A Lumi-figura el van rejtve (mozog, mindig más képet adna); a vízszintes kilógást külön jelzi.
+"""Képes összehasonlító (regresszió-védelem) – TutorIA.
 Használat:  python3 reg.py alap   → új alapképek (jóváhagyott állapot)
             python3 reg.py nez    → mostani képek + összevetés az alappal, eltérések listája és diff-képek"""
 import sys, os, json, time
@@ -23,7 +19,7 @@ ALLAPOTOK=[  # (név, alap-URL, nyelv, süti, nézet, előkészítés)
  *[(f'hu_ora_{v}',HU,'hu',CKHU,vp,'/children/5/chat?subject=matematika_5-8.json&mode=chat') for v,vp in [('gep',DESK),('mobil',MOB)]],
  *[(f'hu_{n}_gep',HU,'hu',CKHU,DESK,u) for n,u in [('vezerlo','/dashboard'),('album','/children/5/album'),('bolt','/children/5/bolt'),('kinezet','/children/5/kinezet'),('hogymegy','/hogy-megy')]],
  *[(f'hu_{n}_mobil',HU,'hu',CKHU,MOB,u) for n,u in [('vezerlo','/dashboard'),('album','/children/5/album')]],
- *[(f'es_ora_uj_gep',ES,'es',CKES,DESK,'/children/4/chat?subject=es_LOMLOE_Matematicas_1-6.json&mode=chat#UJ')],
+ *[(f'es_ora_uj_gep',ES,'es',CKES,DESK,'/children/4/chat?subject=matematicas&mode=chat#UJ')],
  *[(f'es_{n}_gep',ES,'es',CKES,DESK,u) for n,u in [('album','/children/4/album'),('vezerlo','/dashboard')]],
 ]
 SZURO=sys.argv[2] if len(sys.argv)>2 else ''
