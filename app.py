@@ -1424,7 +1424,12 @@ def _openai_client(api_key: str, *, request_timeout: float = 90.0,
     pontokat nézi, és azt hiszi, lefagyott. Interaktív helyen (chat) ezért
     rövid időkorlát és egy újrapróbálás kell.
     """
-    import httpx
+    # fix334 (12-03): az új openai csomag (httpx2) nem fogadja el a régi httpx.Timeout-ot – emiatt a próbán
+    # MINDEN AI-hívás elhasalt („Sajnos most nem tudok válaszolni”). Abból a csomagból vesszük, amelyiket az openai használja.
+    try:
+        import httpx2 as httpx
+    except ImportError:
+        import httpx
     from openai import OpenAI
 
     return _MertKliens(OpenAI(
@@ -15006,7 +15011,10 @@ def _call_ai_for_chat(
     # esetben – a böngésző 90 mp-nél szakítja meg a kérést, tehát még épp
     # belefér, és nem marad örökre pörgő pont a képernyőn.
     if TANAR_API_BASE and TANAR_API_KEY:
-        import httpx
+        try:
+            import httpx2 as httpx   # fix334: lásd _openai_client
+        except ImportError:
+            import httpx
         from openai import OpenAI
         client = _MertKliens(OpenAI(
             api_key=TANAR_API_KEY, base_url=TANAR_API_BASE,
