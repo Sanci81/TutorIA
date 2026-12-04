@@ -7345,6 +7345,75 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out["szavak"] = szavak
         return out
 
+    # ══ ÚJ FELADATOK (fix340, 12-04): mondatrész-elemzés (felső tagozat) és
+    #    erkölcsi helyzet (etika / valores). Feladat-próba: „mondatrészek…”, „helyzet…” ══
+    if tipus == "mondatresz":
+        mondat = _rov(adat.get("mondat"), 160)
+        reszek = adat.get("reszek")
+        kodok = ("alany", "allitmany", "targy", "hatarozo")
+        ES_KOD = {"sujeto": "alany", "predicado": "allitmany", "verbo": "allitmany",
+                  "cd": "targy", "complemento directo": "targy", "objeto directo": "targy",
+                  "cc": "hatarozo", "complemento circunstancial": "hatarozo"}
+        if mondat is not None or reszek is not None:
+            if not mondat or not isinstance(reszek, dict):
+                return None
+            szavak = [w.strip(".,!?;:¡¿\"'") .lower() for w in mondat.split()]
+            tiszta: dict = {}
+            for k, v in reszek.items():
+                k2 = ES_KOD.get(str(k).strip().lower(), str(k).strip().lower())
+                if k2 not in kodok or not isinstance(v, list):
+                    return None
+                lista = []
+                for w in v:
+                    w2 = str(w).strip(".,!?;:¡¿\"'").lower()
+                    if not w2 or w2 not in szavak:
+                        return None
+                    lista.append(w2)
+                if lista:
+                    tiszta[k2] = lista
+            if "alany" not in tiszta and "allitmany" not in tiszta:
+                return None
+            reszek = tiszta
+        kerdes = _rov(adat.get("kerdes"), 120) or (
+            "Marca en la frase el sujeto, el verbo y los complementos."
+            if es_tanterv else
+            "Jelöld a mondatban az alanyt, az állítmányt, a tárgyat és a határozót!")
+        out = {"tipus": "mondatresz", "kerdes": kerdes}
+        if mondat is not None:
+            out["mondat"] = mondat
+            out["reszek"] = reszek
+        return out
+
+    if tipus == "helyzet":
+        tortenet = _rov(adat.get("tortenet"), 320)
+        valaszok = adat.get("valaszok")
+        jo = adat.get("jo")
+        if tortenet is not None or valaszok is not None:
+            if not tortenet or not isinstance(valaszok, list) or not (2 <= len(valaszok) <= 4):
+                return None
+            vt = []
+            for v in valaszok:
+                if not isinstance(v, (list, tuple)) or len(v) < 2:
+                    return None
+                a, b = _rov(v[0], 90), _rov(v[1], 220)
+                if not a or not b:
+                    return None
+                vt.append([a, b])
+            try:
+                jo = sorted({int(x) for x in (jo if isinstance(jo, list) else [jo])})
+            except Exception:
+                return None
+            if not jo or any(i < 0 or i >= len(vt) for i in jo):
+                return None
+            valaszok = vt
+        kerdes = _rov(adat.get("kerdes"), 120) or (
+            "¿Qué harías tú?" if es_tanterv else "Te mit tennél?")
+        out = {"tipus": "helyzet", "kerdes": kerdes}
+        if tortenet is not None:
+            out.update({"tortenet": tortenet, "valaszok": valaszok, "jo": jo,
+                        "kep": _rov(adat.get("kep"), 8) or "🧒"})
+        return out
+
     if tipus == "nagybetu":
         mondat = _rov(adat.get("mondat"), 160)
         nagy = adat.get("nagy")
@@ -11664,6 +11733,18 @@ _DM_FELULETEK = [
      'CATEGORÍAS GRAMATICALES – sustantivo/verbo/adjetivo. "szavak" opcional 6–12:\n'
      '   <FELADAT>{"tipus":"szofaj"}</FELADAT>',
      'szófaj, főnév, ige, melléknév        → szofaj', 'sustantivo, verbo, adjetivo         → szofaj'),
+    ("mondatresz", {"magyar"}, 5, 8,
+     'MONDATRÉSZEK – a gyerek kiválaszt egy színt (alany / állítmány / tárgy / határozó), és a mondat szavaira koppint. A "reszek"-ben a szavakat PONTOSAN úgy írd, ahogy a mondatban vannak; ami nem mondatrész (névelő, kötőszó), azt hagyd ki:\n'
+     '   <FELADAT>{"tipus":"mondatresz","mondat":"A kisfiú reggel levelet írt a nagymamának.","reszek":{"alany":["kisfiú"],"allitmany":["írt"],"targy":["levelet"],"hatarozo":["reggel","nagymamának"]}}</FELADAT>',
+     'PARTES DE LA ORACIÓN – el niño elige un color (sujeto / verbo / complemento directo / complemento circunstancial) y toca las palabras. En "reszek" escribe las palabras TAL CUAL aparecen; artículos y conjunciones fuera:\n'
+     '   <FELADAT>{"tipus":"mondatresz","mondat":"Mi hermana come una manzana en el patio.","reszek":{"sujeto":["hermana"],"predicado":["come"],"cd":["manzana"],"cc":["patio"]}}</FELADAT>',
+     'mondatrészek, alany, állítmány, tárgy → mondatresz', 'sujeto y predicado, análisis        → mondatresz'),
+    ("helyzet", {"etika"}, 1, 8,
+     'HELYZET – egy hétköznapi erkölcsi helyzet képpel és 2–4 lehetséges döntéssel; mindegyikhez írd meg röviden, MI LESZ A KÖVETKEZMÉNYE. A "jo" a jó döntések sorszáma (lehet több is). Utána kérdezd meg: miért ezt választotta?\n'
+     '   <FELADAT>{"tipus":"helyzet","kep":"🧒","tortenet":"Az új osztálytársad egyedül ül az ebédlőben, és senki nem ül mellé.","valaszok":[["Leülök mellé, és beszélgetek vele.","Örül, hogy valaki odafigyel rá – lehet, hogy barátok lesztek."],["Nem foglalkozom vele, a barátaimmal ülök.","Ő továbbra is egyedül marad, és szomorú."],["Szólok a barátaimnak, hogy üljünk oda mind.","Az új gyerek gyorsan beilleszkedik az osztályba."]],"jo":[0,2]}</FELADAT>',
+     'SITUACIÓN – un dilema cotidiano con imagen y 2–4 decisiones; para cada una escribe brevemente QUÉ PASARÍA. "jo" = las decisiones buenas (pueden ser varias). Después pregunta: ¿por qué elegiste esa?\n'
+     '   <FELADAT>{"tipus":"helyzet","kep":"🧒","tortenet":"Un compañero nuevo come solo en el comedor y nadie se sienta con él.","valaszok":[["Me siento con él y hablamos.","Se alegra de que alguien le haga caso; quizá seáis amigos."],["No le hago caso, me siento con mis amigos.","Sigue solo y triste."],["Les digo a mis amigos que nos sentemos todos con él.","El niño nuevo se integra rápido en la clase."]],"jo":[0,2]}</FELADAT>',
+     'erkölcsi döntés, helyzet, mit tennél  → helyzet', 'dilema, qué harías, valores         → helyzet'),
     ("nagybetu", {"magyar"}, 2, 3,
      'NAGY KEZDŐBETŰ – koppintós mondat. Opcionális "mondat" + "nagy" (indexek, 0-tól):\n'
      '   <FELADAT>{"tipus":"nagybetu","mondat":"tegnap péter a balatonhoz ment.","nagy":[0,1,3]}</FELADAT>',
@@ -11803,6 +11884,9 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
         c.add("digit")
     if any(k in s for k in ("tortenel", "historia", "social", "conocimiento")):
         c.add("tortenelem")
+    # fix340: erkölcsi / közösségi tárgyakhoz eddig EGYETLEN felület sem tartozott.
+    if any(k in s for k in ("etika", "erkolcs", "hit- es", "kozossegi", "valores", "etic", "civic")):
+        c.add("etika")
     if idegen:
         c.add("nyelv")
         if "angol" in s or "ingles" in s:
@@ -16674,6 +16758,24 @@ def child_chat_send(child_id: int):
                 (_active_curriculum() or "HU").upper() == "ES")
         except Exception:
             logger.exception("Korabbi tananyag blokk hiba")
+        # fix340 (Sándor, 12-04: „unalmas, 20 percig csak »Mit jelent magyarul…?«”):
+        # a PROGRAM figyeli, volt-e feladat az utolsó két tanári válaszban – ha nem,
+        # most kötelező. A prompt eddig is kérte, a tanár mégsem tartotta be.
+        try:
+            _utolso = [m for m in database.get_chat_messages(session_id, limit=6)
+                       if m.get("role") == "assistant"][-2:]
+            if len(_utolso) == 2 and not any(m.get("feladat") for m in _utolso):
+                system_prompt += (
+                    "\n\n=== AHORA TOCA UNA TAREA ===\nEn tus dos últimas respuestas no hubo ninguna tarea "
+                    "interactiva. En ESTA respuesta, después de enseñar, pon UNA tarea <FELADAT> (una de las "
+                    "superficies de la lista que encaje: emparejar, ordenar la frase, memoria, huecos, agrupar…), "
+                    "NO otra pregunta de texto del tipo «¿Qué significa…?».\n"
+                    if (_active_curriculum() or "HU").upper() == "ES" else
+                    "\n\n=== MOST FELADAT JÖN ===\nAz utolsó két válaszodban nem volt interaktív feladat. EBBEN a "
+                    "válaszban a tanítás után adj EGY <FELADAT>-ot (a listából egy illő felületet: párosítás, "
+                    "mondatkirakó, memória, hiányzó szó, csoportosítás…), NE újabb szöveges „Mit jelent…?” kérdést.\n")
+        except Exception:
+            logger.exception("Feladat-valtozatossag hiba")
     if GYORSITOTAR and _teszt_szoveg:
         system_prompt += _teszt_szoveg
 

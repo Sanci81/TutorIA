@@ -10167,6 +10167,95 @@
 
     // ── 9. csomag (8. minta folyt.) ──
     /* ── NAGY KEZDŐBETŰ ───────────────────────────────────────────────── */
+    /* ── MONDATRÉSZEK / PARTES DE LA ORACIÓN (fix340, 12-04) – Feladat-próba: „mondatrészek, alany, állítmány…”, HU 5–8 + ES 5–6 ── */
+    DM.mondatresz = function (f, D) {
+        var SZ = [
+            {k: 'alany', hu: 'alany', es: 'sujeto', szin: '#2F6FD6', kerd: D.T('Ki? Mi?', '¿Quién?')},
+            {k: 'allitmany', hu: 'állítmány', es: 'verbo', szin: '#D6453D', kerd: D.T('Mit csinál?', '¿Qué hace?')},
+            {k: 'targy', hu: 'tárgy', es: 'c. directo', szin: '#1F8A4C', kerd: D.T('Kit? Mit?', '¿Qué?')},
+            {k: 'hatarozo', hu: 'határozó', es: 'c. circunst.', szin: '#E08A12', kerd: D.T('Hol? Mikor? Hogyan?', '¿Dónde? ¿Cuándo?')}
+        ];
+        var M_HU = [
+            ['A kisfiú reggel levelet írt a nagymamának.', {alany: ['kisfiú'], allitmany: ['írt'], targy: ['levelet'], hatarozo: ['reggel', 'nagymamának']}],
+            ['Anna a kertben virágot szedett.', {alany: ['anna'], allitmany: ['szedett'], targy: ['virágot'], hatarozo: ['kertben']}],
+            ['A macska gyorsan elkapta az egeret.', {alany: ['macska'], allitmany: ['elkapta'], targy: ['egeret'], hatarozo: ['gyorsan']}],
+            ['Péter tegnap könyvet olvasott a könyvtárban.', {alany: ['péter'], allitmany: ['olvasott'], targy: ['könyvet'], hatarozo: ['tegnap', 'könyvtárban']}]
+        ];
+        var M_ES = [
+            ['Mi hermana come una manzana en el patio.', {alany: ['hermana'], allitmany: ['come'], targy: ['manzana'], hatarozo: ['patio']}],
+            ['Pablo leyó un libro ayer.', {alany: ['pablo'], allitmany: ['leyó'], targy: ['libro'], hatarozo: ['ayer']}],
+            ['El gato atrapó un ratón en la cocina.', {alany: ['gato'], allitmany: ['atrapó'], targy: ['ratón'], hatarozo: ['cocina']}]
+        ];
+        var m;
+        if (f.mondat && f.reszek) { m = [String(f.mondat), f.reszek]; } else { var L0 = D.es ? M_ES : M_HU; m = L0[D.rnd(0, L0.length - 1)]; }
+        function tiszt(w) { return String(w).replace(/^[¡¿"'„]+|[.,!?;:"'”]+$/g, '').toLowerCase(); }
+        var szavak = m[0].split(' '), kell = {}, jel = {}, akt = 'alany';
+        szavak.forEach(function (w, i) { var t = tiszt(w); SZ.forEach(function (sz) {
+            if ((m[1][sz.k] || []).map(tiszt).indexOf(t) >= 0 && !kell[i]) { kell[i] = sz.k; } }); });
+        var szinOf = {}; SZ.forEach(function (sz) { szinOf[sz.k] = sz.szin; });
+        D.html('<div class="allas">' + D.T('Válassz színt, aztán koppints a szavakra! A névelőket és a kötőszókat hagyd üresen.',
+            'Elige un color y toca las palabras. Deja sin marcar los artículos y las conjunciones.') +
+            '</div><div data-id="paletta" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div><div class="fuzet" data-id="szoveg"></div>');
+        var pal = D.$('paletta');
+        function rajzPal() { pal.innerHTML = ''; SZ.forEach(function (sz) {
+            var b = D.gomb('<b>' + D.T(sz.hu, sz.es) + '</b><br><small>' + sz.kerd + '</small>', '', function () { akt = sz.k; rajzPal(); });
+            b.style.cssText = 'border:3px solid ' + sz.szin + ';border-radius:12px;padding:4px 10px;background:' + (akt === sz.k ? sz.szin : '#fff') +
+                ';color:' + (akt === sz.k ? '#fff' : sz.szin) + ';line-height:1.15;cursor:pointer';
+            pal.appendChild(b); }); }
+        function rajz(ellenor) { var d = D.$('szoveg'); d.innerHTML = '';
+            szavak.forEach(function (w, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'szo';
+                b.textContent = w; var j = jel[i];
+                b.style.cssText = 'border-radius:8px;padding:2px 6px;margin:2px;border:2px solid ' + (j ? szinOf[j] : 'transparent') +
+                    ';background:' + (j ? szinOf[j] + '22' : 'transparent') + ';color:' + (j ? szinOf[j] : 'inherit') + ';font-weight:' + (j ? 800 : 400);
+                if (ellenor && (jel[i] || '') !== (kell[i] || '')) { b.style.outline = '3px dashed #e04f86'; }
+                b.onclick = function () { if (D.kesz()) { return; } jel[i] = (jel[i] === akt) ? '' : akt; rajz(); D.torol(); };
+                d.appendChild(b); }); }
+        rajzPal(); rajz();
+        D.ellenoriz(function () {
+            var hiba = szavak.filter(function (w, i) { return (jel[i] || '') !== (kell[i] || ''); }).length;
+            rajz(true);
+            var lista = SZ.map(function (sz) { var t = szavak.filter(function (w, i) { return jel[i] === sz.k; }).map(tiszt);
+                return t.length ? D.T(sz.hu, sz.es) + ': ' + t.join(', ') : ''; }).filter(Boolean).join('; ');
+            var valasz = D.T('Így jelöltem: ' + (lista || 'semmit') + '.', 'Lo marqué así: ' + (lista || 'nada') + '.');
+            if (!hiba) { return {jo: true, valasz: valasz, uzenet: D.T('Hibátlan! Az <b>alany</b> végzi a cselekvést, az <b>állítmány</b> mondja meg, mit csinál, a <b>tárgy</b> azt, kit/mit, a <b>határozó</b> pedig a körülményt (hol, mikor, hogyan).',
+                '¡Perfecto! El <b>sujeto</b> realiza la acción, el <b>verbo</b> dice qué hace, el <b>complemento directo</b> responde a ¿qué? y el <b>circunstancial</b> a ¿dónde? ¿cuándo? ¿cómo?')}; }
+            return {jo: false, valasz: valasz, uzenet: D.T(hiba + ' szónál nem jó (szaggatott kerettel jelölve). Kezdd az állítmánnyal: mit csinál? Aztán kérdezz rá: ki? – kit/mit? – hol/mikor?',
+                (hiba === 1 ? 'Hay 1 palabra mal' : 'Hay ' + hiba + ' palabras mal') + ' (con borde discontinuo). Empieza por el verbo: ¿qué hace? Luego pregunta: ¿quién? – ¿qué? – ¿dónde/cuándo?')};
+        });
+    };
+
+    /* ── HELYZET / SITUACIÓN – erkölcsi döntés (fix340, 12-04) – Feladat-próba: „erkölcsi döntés, helyzet…”, HU + ES ── */
+    DM.helyzet = function (f, D) {
+        var H_HU = {kep: '🧒', tortenet: 'Az új osztálytársad egyedül ül az ebédlőben, és senki nem ül mellé.',
+            valaszok: [['Leülök mellé, és beszélgetek vele.', 'Örül, hogy valaki odafigyel rá – lehet, hogy barátok lesztek.'],
+                ['Nem foglalkozom vele, a barátaimmal ülök.', 'Ő továbbra is egyedül marad, és szomorú.'],
+                ['Szólok a barátaimnak, hogy üljünk oda mind.', 'Az új gyerek gyorsan beilleszkedik az osztályba.']], jo: [0, 2]};
+        var H_ES = {kep: '🧒', tortenet: 'Un compañero nuevo come solo en el comedor y nadie se sienta con él.',
+            valaszok: [['Me siento con él y hablamos.', 'Se alegra de que alguien le haga caso; quizá seáis amigos.'],
+                ['No le hago caso, me siento con mis amigos.', 'Sigue solo y triste.'],
+                ['Les digo a mis amigos que nos sentemos todos con él.', 'El niño nuevo se integra rápido en la clase.']], jo: [0, 2]};
+        var h = (f.tortenet && f.valaszok) ? f : (D.es ? H_ES : H_HU);
+        D.html('<div style="display:flex;gap:12px;align-items:flex-start;margin:6px 0 10px"><div style="font-size:48px;line-height:1">' + (h.kep || '🧒') +
+            '</div><div class="fuzet" style="flex:1;font-size:1.05em" data-id="tort"></div></div><div data-id="vk" style="display:grid;gap:8px"></div>');
+        D.$('tort').textContent = h.tortenet;
+        var vk = D.$('vk');
+        h.valaszok.forEach(function (v, i) {
+            var b = D.gomb('', '', function () {
+                Array.prototype.forEach.call(vk.children, function (c) { c.disabled = true; });
+                var jo = (h.jo || []).indexOf(i) >= 0;
+                b.style.borderColor = jo ? '#1F8A4C' : '#E08A12';
+                var kov = h.valaszok.map(function (x, k) { return '<li' + (k === i ? ' style="font-weight:800"' : '') + '>' + x[0].replace(/</g, '&lt;') +
+                    ' → <i>' + x[1].replace(/</g, '&lt;') + '</i></li>'; }).join('');
+                D.vege(jo, (jo ? D.T('Jó döntés! ', '¡Buena decisión! ') : D.T('Gondoljuk át együtt! ', '¡Pensémoslo juntos! ')) +
+                    D.T('Mi lesz a következménye az egyes döntéseknek:', 'Qué pasaría con cada decisión:') + '<ul style="margin:6px 0 0 18px">' + kov + '</ul>',
+                    D.T('Ezt választanám: „' + v[0] + '”.', 'Yo elegiría: «' + v[0] + '».'));
+            });
+            b.textContent = v[0];
+            b.style.cssText = 'text-align:left;padding:10px 14px;border:3px solid #cfd8e3;border-radius:14px;background:#fff;font:inherit;font-weight:700;cursor:pointer';
+            vk.appendChild(b);
+        });
+    };
+
     DM.nagybetu = function (f, D) {
         var M_HU = [
             ['tegnap péter és anna a balatonhoz utazott.', [0, 1, 3, 5]],
