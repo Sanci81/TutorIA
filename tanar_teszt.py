@@ -48,6 +48,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 import traceback
 from datetime import datetime
@@ -246,6 +247,14 @@ def _valaszol(kliens, modell: str, uzenetek: list[dict], **extra) -> str:
 # (get_chat_messages(limit=20)). A teszt eddig a TELJES beszélgetést adta
 # neki, ezért a felejtést sosem mérte. --emlekezet 0 = a régi, teljes mód.
 EMLEKEZET = 20
+# HIBÁZÓ GYEREK (12-03, Sándor: „nem lehet programmal leellenőrizni?”):
+# --hibazo mellett a teszt-gyerek minden 3. körben SZÁNDÉKOSAN rosszul felel,
+# és rejtve megírja a helyes választ ([HELYES: …]). A program aztán megnézi,
+# hányadik tanári körben kerül elő újra az az elem: rögtön (1. kör a javítás
+# után) / 2-4 kör múlva (jó) / később / soha. NEM a tanár saját jelére épít,
+# ezért térkép nélkül (TUDASTERKEP=0) is mérhető.
+HIBAZO = False
+_HELYES_JEL = re.compile(r"\[\s*HELYES\s*:\s*([^\]\n]{1,60})\]", re.IGNORECASE)
 AKT_TARGY = ""      # fix181: az épp lejátszott óra tantárgya (matekórán TANAR_EFFORT_MATEK)
 
 
@@ -661,6 +670,7 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
     latott: list[str] = []          # amit a gyerek TÉNYLEG lát
     gyerek_tortenet: list[dict] = []
     gepi: list[str] = []
+    hibak: dict[int, str] = {}      # HIBÁZÓ mód: melyik gyerek-körben mit rontott el (helyes válasz)
 
     # Az első lépést a tanár teszi, ahogy élesben is.
     gyerek_uzenet = "¡Hola! ¿Empezamos?" if OLDAL == "es" else "Szia! Kezdhetjük?"
@@ -671,7 +681,7 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
     tk_szavak: list[str] = []
     tk_be = bool(getattr(app, "TUDASTERKEP", False))
     lecke_elemek = app._topic_foreign_words(temakor) if tk_be else []
-    for _ in range(fordulok):
+    for kor_i in range(fordulok):
         rendszer_most = rendszer
         if tk_be:
             rendszer_most += app._tudasterkep_blokk(tk, tk_szavak, lecke_elemek, OLDAL == "es")
@@ -710,13 +720,28 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
         # nyers <FL:en>…</FL> szöveget kapta, és visszaírta a jelölőt — az
         # ellenőrző ezt a gyerek „hibájaként" jelezte, holott a teszt okozta.
         gyerek_tortenet.append({"role": "user", "content": latott[-1]})
+        hibazzon = HIBAZO and kor_i % 3 == 2 and kor_i < fordulok - 4
+        extra_gy = ([{"role": "system", "content": (
+            "MOST, EBBEN a válaszodban SZÁNDÉKOSAN rosszul felelj a tanár kérdésére, "
+            "magabiztosan, mintha tényleg így hinnéd (ne mondd, hogy szándékos). "
+            "A válaszod LEGVÉGÉRE írd oda rejtve a HELYES választ 1-3 szóban, "
+            "pontosan ebben az alakban: [HELYES: <a helyes válasz>]. "
+            "Ha a tanár később ugyanerre újra rákérdez, akkor már JÓL válaszolj.")}]
+            if hibazzon else [])
         try:
             gyerek_uzenet = _valaszol(
                 kliens, GYEREK_MODELL,
-                [{"role": "system", "content": gyerek_rendszer}] + gyerek_tortenet,
+                [{"role": "system", "content": gyerek_rendszer}] + gyerek_tortenet + extra_gy,
                 reasoning_effort="low")
         except Exception:
             break
+        if HIBAZO:
+            m_h = _HELYES_JEL.search(gyerek_uzenet or "")
+            if m_h:
+                hibak[kor_i] = m_h.group(1).strip()
+            # A tanár a rejtett helyes választ NEM láthatja.
+            gyerek_uzenet = _HELYES_JEL.sub("", gyerek_uzenet or "").strip() or "No sé." if OLDAL == "es" \
+                else (_HELYES_JEL.sub("", gyerek_uzenet or "").strip() or "Nem tudom.")
         gyerek_tortenet.append({"role": "assistant", "content": gyerek_uzenet})
 
     # A NAPLÓBA a nyers megy (hogy lásd a jelölőket is), az ELLENŐRZŐNEK a
@@ -791,10 +816,36 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
                    + f" · {evfolyam}. osztály · {nev} ({kor} éves)\n"
                    + f"Témakör: {temakor['name']}\n{'=' * 70}\n{beszelgetes}\n")
 
+    # HIBÁZÓ MÓD KIÉRTÉKELÉSE. A gyerek a kor_i. kör végén hibázott; arra a
+    # tanár a (kor_i+1). körben felel (javítás). Utána keressük, hányadik
+    # tanári üzenetben kerül elő újra az elem KÉRDÉSKÉNT (kérdőjel vagy feladat).
+    visszateres: list[dict] = []
+    nyers_tanar = [m["content"] for m in tortenet if m["role"] == "assistant"]
+    for hk, elem in sorted(hibak.items()):
+        if hk + 1 >= len(latott):
+            continue
+        kulcs = _hz_norm(elem)
+        eszrevette = "EREDMENY:rossz" in (nyers_tanar[hk + 1] if hk + 1 < len(nyers_tanar) else "")
+        tav = None
+        for j in range(hk + 2, len(latott)):
+            szoveg = latott[j]
+            kerdes = "?" in szoveg or "<FELADAT" in (nyers_tanar[j] if j < len(nyers_tanar) else "") \
+                or "feladat" in szoveg.lower()
+            if kulcs.strip() and kulcs in _hz_norm(szoveg) and kerdes:
+                tav = j - (hk + 1)
+                break
+        visszateres.append({"elem": elem, "tav": tav, "eszrevette": eszrevette,
+                            "kor": hk + 1})
+
     return {"tantargy": cimke, "nyelv": nyelv, "evfolyam": evfolyam,
             "gyerek": nev, "temakor": temakor["name"],
             "talalatok": talalatok, "gepi": gepi,
-            "ellenor_hiba": ellenor_hiba}
+            "ellenor_hiba": ellenor_hiba, "visszateres": visszateres}
+
+
+def _hz_norm(s: str) -> str:
+    s = re.sub(r"[\"'„”“«»¿?¡!.,:;()*]+", " ", (s or "").lower())
+    return " " + " ".join(s.split()) + " "
 
 
 def _kulcs_vizsgalat() -> None:
@@ -942,6 +993,8 @@ def main() -> int:
                    help="melyik tantervet: hu (magyar) vagy es (spanyol LOMLOE)")
     p.add_argument("--emlekezet", type=int, default=20,
                    help="a tanár ennyi korábbi üzenetet lát (élesben 20; 0 = mind)")
+    p.add_argument("--hibazo", action="store_true",
+                   help="a teszt-gyerek minden 3. körben szándékosan hibázik; a jelentés megmutatja, visszatér-e rá a tanár 2-4 kör múlva")
     p.add_argument("--mind", action="store_true",
                    help="MINDEN tantárgy és évfolyam – drága, de teljes")
     a = p.parse_args()
@@ -951,9 +1004,12 @@ def main() -> int:
     if a.gyors:
         a.ora, a.fordulo = 3, 4
 
-    global OLDAL, EMLEKEZET
+    global OLDAL, EMLEKEZET, HIBAZO
     OLDAL = a.oldal
     EMLEKEZET = max(0, a.emlekezet)
+    HIBAZO = bool(a.hibazo)
+    if HIBAZO:
+        print("Hibázó gyerek: BE (minden 3. körben szándékosan rossz válasz)")
     print(f"Tudástérkép: {'BE' if getattr(app, 'TUDASTERKEP', False) else 'KI'} · "
           f"a tanár emlékezete: {EMLEKEZET or 'teljes'} üzenet")
     if OLDAL == "es":
@@ -1057,6 +1113,32 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
          "> Az ellenőrző maga is egy AI. Nem talál meg mindent, és néha",
          "> olyat is megjelöl, ami rendben van. A lista nem ítélet — nézd át.",
          "> A GÉPI találatok viszont tények, azokat nem kell mérlegelni.\n"]
+
+    vt = [v for e in eredmenyek for v in (e.get("visszateres") or [])]
+    if HIBAZO:
+        s.append("\n## Visszatért-e a tanár arra, amit a gyerek elrontott? (gépi mérés, --hibazo)\n")
+        if not vt:
+            s.append("Nem volt mérhető hiba (a teszt-gyerek egyszer sem írta meg a helyes választ).")
+        else:
+            rogton = sum(1 for v in vt if v["tav"] == 1)
+            jo = sum(1 for v in vt if v["tav"] is not None and 2 <= v["tav"] <= 4)
+            keso = sum(1 for v in vt if v["tav"] is not None and v["tav"] > 4)
+            soha = sum(1 for v in vt if v["tav"] is None)
+            eszre = sum(1 for v in vt if v["eszrevette"])
+            s += [f"Szándékos hiba: **{len(vt)}**, ebből a tanár rossznak jelölte: **{eszre}**  ",
+                  f"Visszatért **2-4 kör múlva** (ez a cél): **{jo}**  ",
+                  f"Rögtön a következő körben újra kérdezte: **{rogton}**  ",
+                  f"Később (5+ kör): **{keso}**  ",
+                  f"Soha nem kérdezte újra: **{soha}**\n",
+                  "> A program az elem szövegét keresi a tanár későbbi KÉRDÉSEIBEN. Ha a tanár",
+                  "> más szóval kérdez rá ugyanarra, „soha”-nak látszik – ezért a listát is nézd át.\n"]
+            for e in eredmenyek:
+                for v in e.get("visszateres") or []:
+                    t = ("soha" if v["tav"] is None else
+                         "rögtön" if v["tav"] == 1 else f"{v['tav']} kör múlva")
+                    s.append(f"- {e['tantargy']} ({e['evfolyam']}. o.), {v['kor']}. kör: "
+                             f"„{v['elem']}” → **{t}**"
+                             + ("" if v["eszrevette"] else " · a tanár NEM jelölte rossznak"))
 
     if gepi_db:
         fajtak: dict = {}
