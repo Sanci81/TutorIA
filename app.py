@@ -7384,6 +7384,25 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out["reszek"] = reszek
         return out
 
+    if tipus == "igeido":
+        mondat = _rov(adat.get("mondat"), 140)
+        op = adat.get("opciok")
+        jo = adat.get("jo")
+        ido = str(adat.get("ido") or "").strip().lower()
+        ido = {"past": "mult", "pasado": "mult", "present": "jelen", "presente": "jelen",
+               "future": "jovo", "futuro": "jovo", "jövő": "jovo", "múlt": "mult"}.get(ido, ido)
+        if mondat is not None or op is not None:
+            if not mondat or "___" not in mondat or not isinstance(op, list) or not (2 <= len(op) <= 4):
+                return None
+            op = [_rov(x, 30) for x in op]
+            if not all(op) or not isinstance(jo, int) or not (0 <= jo < len(op)) or ido not in ("mult", "jelen", "jovo"):
+                return None
+        out = {"tipus": "igeido", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Qué forma del verbo va en la frase?" if es_tanterv else "Melyik igealak illik a mondatba?")}
+        if mondat is not None:
+            out.update({"mondat": mondat, "opciok": op, "jo": jo, "ido": ido})
+        return out
+
     if tipus == "helyzet":
         tortenet = _rov(adat.get("tortenet"), 320)
         valaszok = adat.get("valaszok")
@@ -11739,6 +11758,12 @@ _DM_FELULETEK = [
      'PARTES DE LA ORACIÓN – el niño elige un color (sujeto / verbo / complemento directo / complemento circunstancial) y toca las palabras. En "reszek" escribe las palabras TAL CUAL aparecen; artículos y conjunciones fuera:\n'
      '   <FELADAT>{"tipus":"mondatresz","mondat":"Mi hermana come una manzana en el patio.","reszek":{"sujeto":["hermana"],"predicado":["come"],"cd":["manzana"],"cc":["patio"]}}</FELADAT>',
      'mondatrészek, alany, állítmány, tárgy → mondatresz', 'sujeto y predicado, análisis        → mondatresz'),
+    ("igeido", {"nyelv"}, 4, 8,
+     'IGEIDŐ AZ IDŐVONALON – a mondatban egy időhatározó (yesterday / every day / tomorrow…) mutatja, melyik igealak kell; az idővonalon (tegnap – ma – holnap) a gyerek látja, hova esik. "ido": mult / jelen / jovo:\n'
+     '   <FELADAT>{"tipus":"igeido","mondat":"Yesterday I ___ football with my friends.","opciok":["played","play","will play"],"jo":0,"ido":"mult"}</FELADAT>',
+     'TIEMPO VERBAL EN LA LÍNEA DEL TIEMPO – una palabra de tiempo (yesterday / every day / tomorrow…) indica la forma del verbo; en la línea (ayer – hoy – mañana) el niño ve dónde cae. "ido": mult (pasado) / jelen (presente) / jovo (futuro):\n'
+     '   <FELADAT>{"tipus":"igeido","mondat":"Tomorrow we ___ to the beach.","opciok":["went","go","will go"],"jo":2,"ido":"jovo"}</FELADAT>',
+     'igeidők, múlt/jelen/jövő, yesterday    → igeido', 'tiempos verbales, pasado/futuro     → igeido'),
     ("helyzet", {"etika"}, 1, 8,
      'HELYZET – egy hétköznapi erkölcsi helyzet képpel és 2–4 lehetséges döntéssel; mindegyikhez írd meg röviden, MI LESZ A KÖVETKEZMÉNYE. A "jo" a jó döntések sorszáma (lehet több is). Utána kérdezd meg: miért ezt választotta?\n'
      '   <FELADAT>{"tipus":"helyzet","kep":"🧒","tortenet":"Az új osztálytársad egyedül ül az ebédlőben, és senki nem ül mellé.","valaszok":[["Leülök mellé, és beszélgetek vele.","Örül, hogy valaki odafigyel rá – lehet, hogy barátok lesztek."],["Nem foglalkozom vele, a barátaimmal ülök.","Ő továbbra is egyedül marad, és szomorú."],["Szólok a barátaimnak, hogy üljünk oda mind.","Az új gyerek gyorsan beilleszkedik az osztályba."]],"jo":[0,2]}</FELADAT>',
@@ -13067,14 +13092,47 @@ def _tk_valaszt_eredmeny(history: list, gyerek_szoveg: str) -> str:
     return ""
 
 
-def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str = "") -> dict:
+def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str = "",
+                         eredmeny: str = "", elozo_tanar: str = "", elozo_feladat=None) -> dict:
     """A tanár válasza után: a <TUD:elem=…> jelölők alapján frissíti a térképet.
     Ha a program maga tudja, jó-e a válasz (koppintós választás), az dönt."""
     tk = dict(tk or {})
     kor = int(tk.get("kor", 0) or 0) + 1
     tk["kor"] = kor
     elemek = dict(tk.get("e") or {})
-    for nyers, ert in _CHAT_MARKER_TUD.findall(raw_reply or ""):
+    jelolok = list(_CHAT_MARKER_TUD.findall(raw_reply or ""))
+    # fix341 (12-04, a próba naplójából): élesben a gpt-5.4-mini EGYETLEN <TUD>-jelet
+    # sem írt (18 kör, üres térkép) – a tesztben a gpt-6-luna igen. Ezért ha nincs
+    # jel, a PROGRAM rakja össze: új elem = a <VOCAB> pár idegen szava; jó/rossz =
+    # a tanár <EREDMENY> jele + a ELŐZŐ kérdés tárgya (koppintós feladat helyes
+    # válasza, vagy az a már ismert elem, amelyik az előző kérdő mondatban szerepel).
+    if not jelolok:
+        for jel, idegen in _CHAT_MARKER_VOCAB.findall(raw_reply or ""):
+            idegen = idegen.strip()
+            if idegen and _tk_norm(idegen) not in elemek:
+                jelolok.append((idegen, "uj"))
+                elemek[_tk_norm(idegen)] = {"n": idegen[:60], "m": jel.strip()[:60], "a": "uj",
+                                            "j": 0, "r": 0, "s": 0, "h": 0, "k": kor}
+                tk["uj"] = kor
+        ert0 = program_eredmeny or eredmeny
+        if ert0 in ("jo", "rossz") and elemek:
+            celpont = ""
+            if isinstance(elozo_feladat, dict) and isinstance(elozo_feladat.get("jo"), int):
+                op = elozo_feladat.get("opciok") or []
+                if 0 <= elozo_feladat["jo"] < len(op):
+                    celpont = str(op[elozo_feladat["jo"]])
+            kerdo = " ".join(re.findall(r"[^.!?\n]*\?", re.sub(r"<[^<>]{0,200}>", " ", elozo_tanar or "")))
+            keres = _tk_norm(celpont + " " + kerdo)
+            talalt = ""
+            for k, e in elemek.items():
+                for nev in (k, _tk_norm(e.get("m") or "")):
+                    if nev and len(nev) >= 2 and (" " + nev + " ") in (" " + keres + " "):
+                        if not talalt or len(nev) > len(talalt[1]):
+                            talalt = (k, nev)
+            if talalt:
+                jelolok.append((elemek[talalt[0]].get("n") or talalt[0], ert0))
+        jelolok = [(n, v) for n, v in jelolok if not (v == "uj")]  # az újakat fent már felvettük
+    for nyers, ert in jelolok:
         k = _tk_norm(nyers)
         if not k:
             continue
@@ -17076,7 +17134,10 @@ def child_chat_send(child_id: int):
     if TUDASTERKEP and not _kitero:
         try:
             _tk_prog = _tk_valaszt_eredmeny(history, user_text)
-            _tk_adat = _tudasterkep_frissit(_tk_adat, raw_reply, _tk_prog)
+            _tk_elozo = next((m for m in reversed(history or []) if m.get("role") == "assistant"), {}) or {}
+            _tk_adat = _tudasterkep_frissit(_tk_adat, raw_reply, _tk_prog, eredmeny=_eredmeny,
+                                            elozo_tanar=_tk_elozo.get("content") or "",
+                                            elozo_feladat=_tk_elozo.get("feladat"))
             database.tudasterkep_ment(session_id, _tk_adat)
             _tk_e = _tk_adat.get("e") or {}
             print(f"[TUDASTERKEP] kor={_tk_adat.get('kor')} elem={len(_tk_e)} "

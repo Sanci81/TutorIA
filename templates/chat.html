@@ -10224,6 +10224,64 @@
         });
     };
 
+    /* ── IGEIDŐ AZ IDŐVONALON (fix342, 12-04) – Feladat-próba: „igeidők, múlt/jelen/jövő, yesterday”, idegen nyelv 4–8., HU + ES ── */
+    DM.igeido = function (f, D) {
+        var MINTA = [
+            {mondat: 'Yesterday I ___ football with my friends.', opciok: ['played', 'play', 'will play'], jo: 0, ido: 'mult'},
+            {mondat: 'Every day she ___ to school by bus.', opciok: ['went', 'goes', 'will go'], jo: 1, ido: 'jelen'},
+            {mondat: 'Tomorrow we ___ to the beach.', opciok: ['went', 'go', 'will go'], jo: 2, ido: 'jovo'},
+            {mondat: 'Last summer they ___ a big castle.', opciok: ['visited', 'visit', 'will visit'], jo: 0, ido: 'mult'}
+        ];
+        var m = (f.mondat && f.opciok) ? f : MINTA[D.rnd(0, MINTA.length - 1)];
+        var ZONA = [{k: 'mult', hu: '⬅ TEGNAP · MÚLT', es: '⬅ AYER · PASADO', szin: '#7A5AF8'},
+                    {k: 'jelen', hu: 'MA · JELEN', es: 'HOY · PRESENTE', szin: '#1F8A4C'},
+                    {k: 'jovo', hu: 'HOLNAP · JÖVŐ ➡', es: 'MAÑANA · FUTURO ➡', szin: '#E08A12'}];
+        D.html('<div class="allas">' + D.T('Nézd meg az időhatározót: tegnap, ma vagy holnap történik? Válaszd ki az igealakot!',
+            'Mira la palabra de tiempo: ¿pasó ayer, pasa hoy o pasará mañana? ¡Elige la forma del verbo!') + '</div>' +
+            '<div data-id="vonal" style="display:flex;gap:4px;margin:10px 0"></div>' +
+            '<div class="fuzet" data-id="mondat" style="font-size:1.25em;text-align:center;padding:12px"></div>' +
+            '<div data-id="op" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px"></div>');
+        var vonal = D.$('vonal');
+        function rajzVonal(kiemel) { vonal.innerHTML = ''; ZONA.forEach(function (z) { var d = document.createElement('div');
+            var be = kiemel === z.k; d.textContent = D.T(z.hu, z.es);
+            d.style.cssText = 'flex:1;text-align:center;padding:8px 4px;border-radius:10px;font-weight:800;font-size:.85em;transition:all .3s;' +
+                'border:3px solid ' + z.szin + ';background:' + (be ? z.szin : '#fff') + ';color:' + (be ? '#fff' : z.szin) + ';transform:scale(' + (be ? 1.06 : 1) + ')';
+            vonal.appendChild(d); }); }
+        function rajzMondat(beir, szin) { var r = String(m.mondat).split('___');
+            var hely = beir ? '<b style="color:' + szin + ';border-bottom:3px solid ' + szin + '">' + beir.replace(/</g, '&lt;') + '</b>'
+                : '<span style="display:inline-block;min-width:80px;border-bottom:3px dashed #9aa5b1">&nbsp;</span>';
+            D.$('mondat').innerHTML = r[0].replace(/</g, '&lt;') + hely + (r[1] || '').replace(/</g, '&lt;'); }
+        rajzVonal(null); rajzMondat();
+        var probalt = 0, op = D.$('op');
+        m.opciok.forEach(function (o, i) {
+            var b = D.gomb('', 'fo', function () {
+                var jo = i === m.jo, zona = ZONA.filter(function (z) { return z.k === m.ido; })[0] || ZONA[1];
+                probalt++;
+                if (jo) {
+                    Array.prototype.forEach.call(op.children, function (c) { c.disabled = true; });
+                    rajzVonal(m.ido); rajzMondat(o, zona.szin);
+                    D.vege(true, D.T('Igen! Ez <b>' + zona.hu.replace(/[⬅➡]/g, '').trim().toLowerCase() + '</b> – ezért <b>' + o + '</b>.',
+                        '¡Sí! Esto es <b>' + zona.es.replace(/[⬅➡]/g, '').trim().toLowerCase() + '</b>, por eso <b>' + o + '</b>.'),
+                        D.T('Ezt választottam: ' + o + '.', 'He elegido: ' + o + '.'));
+                    return;
+                }
+                b.disabled = true; D.animal(b, 'rezeg');
+                if (probalt >= 2) {
+                    Array.prototype.forEach.call(op.children, function (c) { c.disabled = true; });
+                    rajzVonal(m.ido); rajzMondat(m.opciok[m.jo], zona.szin);
+                    D.vege(false, D.T('Nézd az idővonalat: ez <b>' + zona.hu.replace(/[⬅➡]/g, '').trim().toLowerCase() + '</b>, ezért a helyes: <b>' + m.opciok[m.jo] + '</b>.',
+                        'Mira la línea: esto es <b>' + zona.es.replace(/[⬅➡]/g, '').trim().toLowerCase() + '</b>, así que lo correcto es <b>' + m.opciok[m.jo] + '</b>.'),
+                        D.T('Ezt választottam: ' + o + ' (segítséggel lett meg).', 'He elegido: ' + o + ' (con ayuda).'));
+                    return;
+                }
+                D.jelez(false, D.T('Még nem. Melyik szó mutatja, MIKOR történik? Tegnap, minden nap vagy holnap?',
+                    'Todavía no. ¿Qué palabra dice CUÁNDO pasa? ¿Ayer, cada día o mañana?'));
+            });
+            b.textContent = o;
+            op.appendChild(b);
+        });
+    };
+
     /* ── HELYZET / SITUACIÓN – erkölcsi döntés (fix340, 12-04) – Feladat-próba: „erkölcsi döntés, helyzet…”, HU + ES ── */
     DM.helyzet = function (f, D) {
         var H_HU = {kep: '🧒', tortenet: 'Az új osztálytársad egyedül ül az ebédlőben, és senki nem ül mellé.',

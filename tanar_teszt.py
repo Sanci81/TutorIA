@@ -699,7 +699,13 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
             print(f"      ! a TANÁR válasza sem ment: "
                   f"{type(hiba).__name__}: {str(hiba)[:120]}", flush=True)
         if tk_be:
-            tk = app._tudasterkep_frissit(tk, tanar_valasz)
+            # fix341: ugyanúgy, mint élesben – EREDMENY-jel és az előző tanári üzenet is megy.
+            _er = app._CHAT_MARKER_EREDMENY.search(tanar_valasz or "")
+            _elozo = next((m["content"] for m in reversed(tortenet) if m["role"] == "assistant"), "")
+            tk = app._tudasterkep_frissit(
+                tk, tanar_valasz,
+                eredmeny=(("jo" if _er.group(1).lower() in ("jo", "jó") else "rossz") if _er else ""),
+                elozo_tanar=_elozo)
             try:
                 for _n, _f in (app._parse_chat_markers(tanar_valasz)[3] or []):
                     if _f not in tk_szavak:
@@ -895,6 +901,9 @@ def _hz_kerdez_ra(tovek: list[str], nyers: str) -> bool:
     kint = re.sub(r"<[^<>]{0,200}>", " ", kint)
     # Csak a KÉRDŐ mondatok számítanak, a dicséret/magyarázat („Goodbye = adiós”) nem.
     kerdo = re.findall(r"[^.!?\n]*\?", kint)
+    # 12-04 este: a lehetőségekben <FL:en>Goodbye!</FL> áll – a címke miatt a szó nem
+    # egyezett, és minden visszatérés „soha”-nak látszott.
+    darabok = [re.sub(r"<[^<>]{0,40}>", " ", d) for d in darabok]
     szoveg = " ".join(kerdo) + " " + " ".join(darabok)
     if not (van_feladat or kerdo):
         return False
