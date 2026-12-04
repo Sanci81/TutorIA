@@ -832,15 +832,16 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
             visszateres.append({"elem": elem, "tav": None, "eszrevette": eszrevette,
                                 "kor": hk + 1, "rovid": True})
             continue
-        for j in range(hk + 2, len(latott)):
-            szoveg = latott[j]
-            kerdes = "?" in szoveg or "<FELADAT" in (nyers_tanar[j] if j < len(nyers_tanar) else "") \
-                or "feladat" in szoveg.lower()
-            if kerdes and _hz_egyezik(tovek, szoveg):
+        # 12-04: a ROSSZ válaszlehetőségként (csalinak) szereplő elem NEM számít
+        # rákérdezésnek – a „Good morning vagy Goodbye?” nem a Goodbye-t kérdezi.
+        for j in range(hk + 2, len(nyers_tanar)):
+            if _hz_kerdez_ra(tovek, nyers_tanar[j]):
                 tav = j - (hk + 1)
                 break
+        # Ugyanez a JAVÍTÓ válaszban: ott azonnal újrakérdezni = amit el akarunk kerülni.
+        javitasban = hk + 1 < len(nyers_tanar) and _hz_kerdez_ra(tovek, nyers_tanar[hk + 1])
         visszateres.append({"elem": elem, "tav": tav, "eszrevette": eszrevette,
-                            "kor": hk + 1})
+                            "kor": hk + 1, "javitasban": javitasban})
 
     return {"tantargy": cimke, "nyelv": nyelv, "evfolyam": evfolyam,
             "gyerek": nev, "temakor": temakor["name"],
@@ -866,6 +867,38 @@ def _hz_egyezik(tovek: list[str], szoveg: str) -> bool:
     meglevo = sum(1 for t in tovek if any(w.startswith(t) for w in szavak))
     kell = len(tovek) if len(tovek) <= 2 else max(2, -(-len(tovek) * 6 // 10))
     return meglevo >= kell
+
+
+def _hz_kerdez_ra(tovek: list[str], nyers: str) -> bool:
+    """Rákérdez-e a tanár üzenete az elemre: a szövegben vagy a feladat kérdésében / HELYES
+    válaszában szerepel – a csali (rossz) lehetőségek nem számítanak."""
+    nyers = nyers or ""
+    darabok: list[str] = []
+    van_feladat = False
+    for m in re.finditer(r"<FELADAT>(.*?)</FELADAT>", nyers, re.DOTALL):
+        van_feladat = True
+        try:
+            f = json.loads(m.group(1))
+        except Exception:
+            continue
+        if not isinstance(f, dict):
+            continue
+        for k, v in f.items():
+            if k in ("opciok", "jo", "tipus"):
+                continue
+            if isinstance(v, str):
+                darabok.append(v)
+        op, jo = f.get("opciok"), f.get("jo")
+        if isinstance(op, list) and isinstance(jo, int) and 0 <= jo < len(op):
+            darabok.append(str(op[jo]))
+    kint = re.sub(r"<FELADAT>.*?</FELADAT>", " ", nyers, flags=re.DOTALL)
+    kint = re.sub(r"<[^<>]{0,200}>", " ", kint)
+    # Csak a KÉRDŐ mondatok számítanak, a dicséret/magyarázat („Goodbye = adiós”) nem.
+    kerdo = re.findall(r"[^.!?\n]*\?", kint)
+    szoveg = " ".join(kerdo) + " " + " ".join(darabok)
+    if not (van_feladat or kerdo):
+        return False
+    return _hz_egyezik(tovek, szoveg)
 
 
 def _hz_norm(s: str) -> str:
@@ -1152,8 +1185,10 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
             keso = sum(1 for v in vt if v["tav"] is not None and v["tav"] > 4)
             soha = sum(1 for v in vt if v["tav"] is None)
             eszre = sum(1 for v in vt if v["eszrevette"])
+            javit = sum(1 for v in vt if v.get("javitasban"))
             s += [f"Szándékos hiba: **{len(vt) + len(rovid)}**, ebből mérhető: **{len(vt)}** "
                   f"(túl rövid / igen-nem, NEM számolva: {len(rovid)}), a tanár rossznak jelölte: **{eszre}**  ",
+                  f"Már a JAVÍTÓ válaszban ugyanazt kérdezte újra (ezt akarjuk elkerülni): **{javit}**  ",
                   f"Visszatért **2-4 kör múlva** (ez a cél): **{jo}**  ",
                   f"Rögtön a következő körben újra kérdezte: **{rogton}**  ",
                   f"Később (5+ kör): **{keso}**  ",
@@ -1167,6 +1202,7 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
                          "rögtön" if v["tav"] == 1 else f"{v['tav']} kör múlva")
                     s.append(f"- {e['tantargy']} ({e['evfolyam']}. o.), {v['kor']}. kör: "
                              f"„{v['elem']}” → **{t}**"
+                             + (" · a javításban rögtön újrakérdezte" if v.get("javitasban") else "")
                              + ("" if v["eszrevette"] else " · a tanár NEM jelölte rossznak"))
 
     if gepi_db:

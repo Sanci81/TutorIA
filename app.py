@@ -13082,6 +13082,12 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
             sor.append("RITMO: hace varios turnos que no enseñas nada nuevo. AHORA enseña 1-2 elementos NUEVOS "
                        "(de la lista «aún no enseñado» o el siguiente paso de la lección). Repetir 6-7 palabras "
                        "durante toda la clase NO vale.")
+        # fix339: az alap prompt („Si respondió mal: … y solo después vuelve a preguntar”)
+        # RÖGTÖN újrakérdeztetett – a 12-04-i mérésben ezért nőtt a „rögtön”. Térképnél ez felülírja.
+        sor.append("SI LA RESPUESTA DE AHORA ES INCORRECTA (esto ANULA la regla «vuelve a explicarlo… y solo después "
+                   "vuelve a preguntar»): corrige brevemente (la respuesta correcta + 1 ejemplo), pero NO vuelvas a "
+                   "preguntar lo mismo ahora: tu tarea de este turno trata OTRO elemento. El mapa te dirá en qué turno "
+                   "volver al que falló.")
         sor.append("MARCAS (ocultas, al final de cada respuesta): por cada elemento que enseñas como nuevo "
                    "<TUD:elemento=uj>; si la respuesta del niño de ahora se refería a un elemento: <TUD:elemento=jo> "
                    "o <TUD:elemento=rossz>. «elemento» = la palabra o expresión (en lengua extranjera, en esa lengua) "
@@ -13111,6 +13117,10 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
         if uj_kell:
             sor.append("TEMPÓ: több köre nem tanítottál újat. MOST taníts 1-2 ÚJ elemet (a „még nem tanítottad” "
                        "listából vagy a lecke következő lépéséből). 6-7 szót ismételgetni az egész órán NEM jó.")
+        # fix339: lásd a spanyol ágat – az alap prompt „csak utána kérdezz vissza” szabálya felülírva.
+        sor.append("HA A GYEREK MOSTANI VÁLASZA ROSSZ (ez FELÜLÍRJA a „magyarázd el újra … és csak utána kérdezz "
+                   "vissza” szabályt): javítsd ki röviden (a helyes válasz + 1 példa), de UGYANEZT most NE kérdezd "
+                   "újra: a mostani feladatod MÁSIK elemről szóljon. A térkép megmondja, melyik körben térj vissza rá.")
         sor.append("JELÖLÉS (rejtve, minden válaszod végén): minden elemhez, amit most újként tanítasz: "
                    "<TUD:elem=uj>; ha a gyerek mostani válasza egy elemre vonatkozott: <TUD:elem=jo> vagy "
                    "<TUD:elem=rossz>. Az „elem” a szó vagy kifejezés (idegen nyelvnél az idegen alakja), vagy a "
