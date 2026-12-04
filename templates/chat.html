@@ -10282,6 +10282,92 @@
         });
     };
 
+    /* ── ÜTEM KITÖLTÉSE / COMPASES (fix343, 12-04) – Feladat-próba: „hangjegyérték, ütem, negyed, nyolcad”, ének 2–6., HU + ES ── */
+    DM.utem = function (f, D) {
+        var ido = +f.ido || 4, db = +f.utemek || 2;
+        var JEGY = [
+            {e: 4, jel: '𝅝', hu: 'egész', es: 'redonda', szo: D.T('tá-á-á-á', 'ta-a-a-a')},
+            {e: 2, jel: '𝅗𝅥', hu: 'fél', es: 'blanca', szo: D.T('tá-á', 'ta-a')},
+            {e: 1, jel: '♩', hu: 'negyed', es: 'negra', szo: 'ta'},
+            {e: 0.5, jel: '♪', hu: 'nyolcad', es: 'corchea', szo: 'ti'}
+        ].filter(function (j) { return j.e <= ido; });
+        var utemek = []; for (var u = 0; u < db; u++) { utemek.push([]); }
+        var akt = 0;
+        D.html('<div class="allas">' + D.T('Minden ütembe pontosan ' + ido + ' negyednyi hang fér. Válassz hangjegyet, és tedd a kijelölt ütembe!',
+            'En cada compás caben exactamente ' + ido + ' tiempos. Elige una figura y ponla en el compás marcado.') + '</div>' +
+            '<div data-id="ut" style="display:flex;gap:0;margin:10px 0;border-left:3px solid #0E2A1E"></div>' +
+            '<div data-id="pal" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div>');
+        function osszeg(t) { return t.reduce(function (a, b) { return a + b; }, 0); }
+        function rajz(ell) { var ut = D.$('ut'); ut.innerHTML = '';
+            utemek.forEach(function (t, i) { var d = document.createElement('div'), o = osszeg(t);
+                d.style.cssText = 'flex:1;min-height:70px;border-right:3px solid #0E2A1E;padding:6px;cursor:pointer;background:' +
+                    (i === akt ? '#FFF7E0' : '#fff') + ';outline:' + (ell && o !== ido ? '3px dashed #e04f86' : 'none');
+                d.innerHTML = '<div style="font-size:30px;letter-spacing:4px;min-height:40px">' + t.map(function (e) {
+                    return JEGY.filter(function (j) { return j.e === e; })[0].jel; }).join(' ') + '</div>' +
+                    '<small style="color:' + (o === ido ? '#1F8A4C' : o > ido ? '#D6453D' : '#5b6474') + '">' + D.vesszo(o) + ' / ' + ido + '</small>';
+                d.onclick = function () { if (D.kesz()) { return; } akt = i; rajz(); };
+                ut.appendChild(d); }); }
+        var pal = D.$('pal');
+        JEGY.forEach(function (j) { var b = D.gomb('<span style="font-size:26px">' + j.jel + '</span><br><small>' + D.T(j.hu, j.es) + ' · ' + j.szo + ' · ' + D.vesszo(j.e) + '</small>', '', function () {
+                if (osszeg(utemek[akt]) + j.e > ido) { D.jelez(false, D.T('Ez már nem fér bele ebbe az ütembe!', '¡Esa ya no cabe en este compás!')); return; }
+                D.torol(); utemek[akt].push(j.e); if (osszeg(utemek[akt]) === ido && akt < db - 1) { akt++; } rajz(); });
+            b.style.cssText = 'border:2px solid #cfd8e3;border-radius:12px;padding:4px 10px;background:#fff;line-height:1.1;cursor:pointer'; pal.appendChild(b); });
+        var torl = D.gomb(D.T('↩ Vissza', '↩ Deshacer'), '', function () { utemek[akt].pop(); rajz(); D.torol(); });
+        torl.style.cssText = 'border:2px solid #cfd8e3;border-radius:12px;padding:4px 10px;background:#fff;cursor:pointer'; pal.appendChild(torl);
+        rajz();
+        D.ellenoriz(function () {
+            var rossz = utemek.filter(function (t) { return osszeg(t) !== ido; }).length;
+            rajz(true);
+            var valasz = D.T('Így töltöttem ki az ütemeket: ', 'Así he llenado los compases: ') + utemek.map(function (t) {
+                return t.map(function (e) { return JEGY.filter(function (j) { return j.e === e; })[0].szo; }).join(' '); }).join(' | ') + '.';
+            if (!rossz) { return {jo: true, valasz: valasz, uzenet: D.T('Hibátlan! Minden ütemben pontosan ' + ido + ' negyed van. Tapsold is el!',
+                '¡Perfecto! Cada compás tiene exactamente ' + ido + ' tiempos. ¡Dalo palmadas!')}; }
+            return {jo: false, valasz: valasz, uzenet: D.T(rossz + ' ütem nincs pontosan tele (szaggatott kerettel). Számold össze: egész = 4, fél = 2, negyed = 1, nyolcad = ½.',
+                (rossz === 1 ? 'Un compás' : rossz + ' compases') + ' no está lleno exacto. Cuenta: redonda = 4, blanca = 2, negra = 1, corchea = ½.')};
+        });
+    };
+
+    /* ── SZÍNKÖR / CÍRCULO CROMÁTICO (fix343, 12-04) – Feladat-próba: „színkör, kiegészítő szín”, vizuális 1–6., HU + ES (Artística) ── */
+    DM.szinkor = function (f, D) {
+        var K = [{k: 'piros', hu: 'piros', es: 'rojo', c: '#E53935'}, {k: 'narancs', hu: 'narancs', es: 'naranja', c: '#FB8C00'},
+                 {k: 'sarga', hu: 'sárga', es: 'amarillo', c: '#FDD835'}, {k: 'zold', hu: 'zöld', es: 'verde', c: '#43A047'},
+                 {k: 'kek', hu: 'kék', es: 'azul', c: '#1E88E5'}, {k: 'lila', hu: 'lila', es: 'morado', c: '#8E24AA'}];
+        var idx = {}; K.forEach(function (x, i) { idx[x.k] = i; });
+        var cel = (f.szin && idx[f.szin] != null) ? idx[f.szin] : D.rnd(0, 5), jo = (cel + 3) % 6;
+        D.html('<div class="allas">' + D.T('Melyik a <b>' + K[cel].hu + '</b> kiegészítő színe? Koppints rá a színkörön! (Tipp: a vele szemben lévő.)',
+            '¿Cuál es el complementario del <b>' + K[cel].es + '</b>? ¡Tócalo en el círculo! (Pista: el que está enfrente.)') + '</div>' +
+            '<div data-id="kor" style="display:flex;justify-content:center;margin:8px 0"></div>');
+        var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '-110 -110 220 220'); svg.setAttribute('width', '230'); svg.setAttribute('height', '230');
+        var probalt = 0;
+        K.forEach(function (x, i) {
+            var a0 = (i * 60 - 120) * Math.PI / 180, a1 = ((i + 1) * 60 - 120) * Math.PI / 180;
+            var p = document.createElementNS(NS, 'path');
+            p.setAttribute('d', 'M0,0 L' + (100 * Math.cos(a0)).toFixed(1) + ',' + (100 * Math.sin(a0)).toFixed(1) + ' A100,100 0 0 1 ' +
+                (100 * Math.cos(a1)).toFixed(1) + ',' + (100 * Math.sin(a1)).toFixed(1) + ' Z');
+            p.setAttribute('fill', x.c); p.setAttribute('stroke', i === cel ? '#0E2A1E' : '#fff'); p.setAttribute('stroke-width', i === cel ? 6 : 3);
+            p.style.cursor = 'pointer';
+            p.addEventListener('click', function () {
+                if (D.kesz() || i === cel) { return; }
+                probalt++;
+                if (i === jo) {
+                    p.setAttribute('stroke', '#0E2A1E'); p.setAttribute('stroke-width', 6);
+                    D.vege(true, D.T('Igen! A <b>' + K[cel].hu + '</b> és a <b>' + K[jo].hu + '</b> kiegészítő színek: egymás mellett erősítik egymást, ezért a festők szeretik együtt használni.',
+                        '¡Sí! El <b>' + K[cel].es + '</b> y el <b>' + K[jo].es + '</b> son complementarios: juntos se refuerzan, por eso los pintores los usan juntos.'),
+                        D.T('A ' + K[cel].hu + ' kiegészítő színe: ' + K[jo].hu + '.', 'El complementario del ' + K[cel].es + ': ' + K[jo].es + '.'));
+                } else if (probalt >= 2) {
+                    D.vege(false, D.T('A kiegészítő szín mindig SZEMBEN van a színkörön: a ' + K[cel].hu + ' párja a <b>' + K[jo].hu + '</b>.',
+                        'El complementario siempre está ENFRENTE en el círculo: el del ' + K[cel].es + ' es el <b>' + K[jo].es + '</b>.'),
+                        D.T('Ezt választottam: ' + x.hu + ' (segítséggel lett meg).', 'He elegido: ' + x.es + ' (con ayuda).'));
+                } else {
+                    D.jelez(false, D.T('Nem ez. Keresd azt, amelyik pont szemben van vele!', 'No es ese. ¡Busca el que está justo enfrente!'));
+                }
+            });
+            svg.appendChild(p);
+        });
+        D.$('kor').appendChild(svg);
+    };
+
     /* ── HELYZET / SITUACIÓN – erkölcsi döntés (fix340, 12-04) – Feladat-próba: „erkölcsi döntés, helyzet…”, HU + ES ── */
     DM.helyzet = function (f, D) {
         var H_HU = {kep: '🧒', tortenet: 'Az új osztálytársad egyedül ül az ebédlőben, és senki nem ül mellé.',

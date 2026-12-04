@@ -7384,6 +7384,31 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out["reszek"] = reszek
         return out
 
+    if tipus == "utem":
+        try:
+            utemek = int(adat.get("utemek") or 2)
+            ido = int(adat.get("ido") or 4)
+        except Exception:
+            return None
+        if not (1 <= utemek <= 4) or ido not in (2, 3, 4):
+            return None
+        return {"tipus": "utem", "utemek": utemek, "ido": ido,
+                "kerdes": _rov(adat.get("kerdes"), 120) or (
+                    "Completa los compases con figuras musicales." if es_tanterv else "Töltsd ki az ütemeket hangjegyekkel!")}
+
+    if tipus == "szinkor":
+        szin = str(adat.get("szin") or "").strip().lower()
+        SZ = {"piros": "piros", "rojo": "piros", "zöld": "zold", "zold": "zold", "verde": "zold",
+              "kék": "kek", "kek": "kek", "azul": "kek", "narancs": "narancs", "naranja": "narancs",
+              "sárga": "sarga", "sarga": "sarga", "amarillo": "sarga", "lila": "lila", "morado": "lila", "violeta": "lila"}
+        out = {"tipus": "szinkor", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Toca el color complementario." if es_tanterv else "Koppints a kiegészítő színére!")}
+        if szin:
+            if szin not in SZ:
+                return None
+            out["szin"] = SZ[szin]
+        return out
+
     if tipus == "igeido":
         mondat = _rov(adat.get("mondat"), 140)
         op = adat.get("opciok")
@@ -11758,6 +11783,18 @@ _DM_FELULETEK = [
      'PARTES DE LA ORACIÓN – el niño elige un color (sujeto / verbo / complemento directo / complemento circunstancial) y toca las palabras. En "reszek" escribe las palabras TAL CUAL aparecen; artículos y conjunciones fuera:\n'
      '   <FELADAT>{"tipus":"mondatresz","mondat":"Mi hermana come una manzana en el patio.","reszek":{"sujeto":["hermana"],"predicado":["come"],"cd":["manzana"],"cc":["patio"]}}</FELADAT>',
      'mondatrészek, alany, állítmány, tárgy → mondatresz', 'sujeto y predicado, análisis        → mondatresz'),
+    ("utem", {"enek"}, 2, 6,
+     'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
+     '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
+     'COMPLETAR COMPASES – el niño pone figuras (redonda 4, blanca 2, negra 1, corchea ½) hasta llenar cada compás. "ido" = 2, 3 o 4 tiempos:\n'
+     '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
+     'hangjegyérték, ütem, negyed, nyolcad  → utem', 'figuras musicales, compás           → utem'),
+    ("szinkor", {"vizualis"}, 1, 6,
+     'SZÍNKÖR – a színkörön (piros, narancs, sárga, zöld, kék, lila) a gyerek a megadott szín KIEGÉSZÍTŐ színére koppint (a vele szemben lévőre):\n'
+     '   <FELADAT>{"tipus":"szinkor","szin":"piros"}</FELADAT>',
+     'CÍRCULO CROMÁTICO – el niño toca el color COMPLEMENTARIO (el opuesto) del color dado:\n'
+     '   <FELADAT>{"tipus":"szinkor","szin":"azul"}</FELADAT>',
+     'színkör, kiegészítő szín, ellentét    → szinkor', 'colores complementarios            → szinkor'),
     ("igeido", {"nyelv"}, 4, 8,
      'IGEIDŐ AZ IDŐVONALON – a mondatban egy időhatározó (yesterday / every day / tomorrow…) mutatja, melyik igealak kell; az idővonalon (tegnap – ma – holnap) a gyerek látja, hova esik. "ido": mult / jelen / jovo:\n'
      '   <FELADAT>{"tipus":"igeido","mondat":"Yesterday I ___ football with my friends.","opciok":["played","play","will play"],"jo":0,"ido":"mult"}</FELADAT>',
@@ -11909,6 +11946,9 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
         c.add("digit")
     if any(k in s for k in ("tortenel", "historia", "social", "conocimiento")):
         c.add("tortenelem")
+    # fix343: vizuális kultúrához eddig egy saját felület sem tartozott.
+    if any(k in s for k in ("vizualis", "rajz", "artistic", "plastic")):
+        c.add("vizualis")
     # fix340: erkölcsi / közösségi tárgyakhoz eddig EGYETLEN felület sem tartozott.
     if any(k in s for k in ("etika", "erkolcs", "hit- es", "kozossegi", "valores", "etic", "civic")):
         c.add("etika")
