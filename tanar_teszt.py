@@ -824,14 +824,19 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
     for hk, elem in sorted(hibak.items()):
         if hk + 1 >= len(latott):
             continue
-        kulcs = _hz_norm(elem)
+        tovek = _hz_tovek(elem)
         eszrevette = "EREDMENY:rossz" in (nyers_tanar[hk + 1] if hk + 1 < len(nyers_tanar) else "")
         tav = None
+        if not tovek:
+            # Túl rövid / igen-nem elem („Sí”, „Adiós”): értelmesen nem mérhető.
+            visszateres.append({"elem": elem, "tav": None, "eszrevette": eszrevette,
+                                "kor": hk + 1, "rovid": True})
+            continue
         for j in range(hk + 2, len(latott)):
             szoveg = latott[j]
             kerdes = "?" in szoveg or "<FELADAT" in (nyers_tanar[j] if j < len(nyers_tanar) else "") \
                 or "feladat" in szoveg.lower()
-            if kulcs.strip() and kulcs in _hz_norm(szoveg) and kerdes:
+            if kerdes and _hz_egyezik(tovek, szoveg):
                 tav = j - (hk + 1)
                 break
         visszateres.append({"elem": elem, "tav": tav, "eszrevette": eszrevette,
@@ -841,6 +846,26 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
             "gyerek": nev, "temakor": temakor["name"],
             "talalatok": talalatok, "gepi": gepi,
             "ellenor_hiba": ellenor_hiba, "visszateres": visszateres}
+
+
+_HZ_TOLTELEK = {"el", "la", "los", "las", "un", "una", "y", "a", "de", "en", "que", "con", "por",
+               "the", "and", "to", "of", "is", "you", "az", "egy", "és", "hogy", "nem", "igen",
+               "si", "sí", "no", "es", "se", "su", "al", "del", "lo", "le", "mi", "tu"}
+
+
+def _hz_tovek(s: str) -> list[str]:
+    """Az elem kulcsszavainak TÖVE (első 5 betű) – ragozás és rövid eltérés se számítson.
+    12-04: a szó szerinti keresés a hosszú mondat-válaszokat soha nem találta meg."""
+    szavak = [w for w in _hz_norm(s).split() if len(w) >= 3 and w not in _HZ_TOLTELEK]
+    return list(dict.fromkeys(w[:5] for w in szavak))
+
+
+def _hz_egyezik(tovek: list[str], szoveg: str) -> bool:
+    """Találat, ha a kulcsszó-tövek legalább 60%-a (1-2 szónál mind) előfordul."""
+    szavak = _hz_norm(szoveg).split()
+    meglevo = sum(1 for t in tovek if any(w.startswith(t) for w in szavak))
+    kell = len(tovek) if len(tovek) <= 2 else max(2, -(-len(tovek) * 6 // 10))
+    return meglevo >= kell
 
 
 def _hz_norm(s: str) -> str:
@@ -1120,12 +1145,15 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
         if not vt:
             s.append("Nem volt mérhető hiba (a teszt-gyerek egyszer sem írta meg a helyes választ).")
         else:
+            rovid = [v for v in vt if v.get("rovid")]
+            vt = [v for v in vt if not v.get("rovid")]
             rogton = sum(1 for v in vt if v["tav"] == 1)
             jo = sum(1 for v in vt if v["tav"] is not None and 2 <= v["tav"] <= 4)
             keso = sum(1 for v in vt if v["tav"] is not None and v["tav"] > 4)
             soha = sum(1 for v in vt if v["tav"] is None)
             eszre = sum(1 for v in vt if v["eszrevette"])
-            s += [f"Szándékos hiba: **{len(vt)}**, ebből a tanár rossznak jelölte: **{eszre}**  ",
+            s += [f"Szándékos hiba: **{len(vt) + len(rovid)}**, ebből mérhető: **{len(vt)}** "
+                  f"(túl rövid / igen-nem, NEM számolva: {len(rovid)}), a tanár rossznak jelölte: **{eszre}**  ",
                   f"Visszatért **2-4 kör múlva** (ez a cél): **{jo}**  ",
                   f"Rögtön a következő körben újra kérdezte: **{rogton}**  ",
                   f"Később (5+ kör): **{keso}**  ",
@@ -1134,7 +1162,8 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
                   "> más szóval kérdez rá ugyanarra, „soha”-nak látszik – ezért a listát is nézd át.\n"]
             for e in eredmenyek:
                 for v in e.get("visszateres") or []:
-                    t = ("soha" if v["tav"] is None else
+                    t = ("nem mérhető (túl rövid)" if v.get("rovid") else
+                         "soha" if v["tav"] is None else
                          "rögtön" if v["tav"] == 1 else f"{v['tav']} kör múlva")
                     s.append(f"- {e['tantargy']} ({e['evfolyam']}. o.), {v['kor']}. kör: "
                              f"„{v['elem']}” → **{t}**"

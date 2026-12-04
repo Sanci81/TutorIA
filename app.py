@@ -13039,6 +13039,10 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
                    key=lambda k: elemek[k].get("h", 0))
     esedekes = [k for k in hibas if kor - int(elemek[k].get("h", 0)) >= _TK_ESEDEKES]
     var = [nev(k) for k in hibas if k not in esedekes]
+    # fix338: a PROGRAM adja a konkrét körszámot (DeepSeek: amit a program tud,
+    # ne a modell emlékezzen rá) – 12-04-i mérés: a „még ne kérdezd” ellenére
+    # 9 esetből a tanár RÖGTÖN újrakérdezett.
+    var_kor = [(nev(k), int(elemek[k].get("h", 0)) + _TK_ESEDEKES) for k in hibas if k not in esedekes]
     tanul = [nev(k) for k in elemek if elemek[k].get("a") in ("uj", "tanult")]
     ismert = set(elemek)
     tanitott_osszes = [nev(k) for k in elemek]
@@ -13053,7 +13057,8 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
     uj_kell = not esedekes and not lassit and kor - int(tk.get("uj", 0) or 0) >= _TK_UJ_TEMPO
     lst = lambda xs: ", ".join(xs[-40:]) if xs else ("—")
     if es:
-        sor = ["\n\n=== MAPA DE CONOCIMIENTOS DE ESTA LECCIÓN (solo para ti, el niño no lo ve) ==="]
+        sor = ["\n\n=== MAPA DE CONOCIMIENTOS DE ESTA LECCIÓN (solo para ti, el niño no lo ve) ===",
+               f"Ahora estás en el turno {kor}."]
         if tanitott_osszes:
             sor.append("YA ENSEÑADO (no lo presentes como nuevo ni lo expliques desde cero): " + lst(tanitott_osszes) + ".")
         if biztos:
@@ -13064,7 +13069,10 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
             sor.append(f"FALLÓ ANTES y toca repasarlo AHORA: «{nev(esedekes[0])}» – pregúntalo otra vez, "
                        "pero de otra forma (otra frase u otra tarea), sin dar la respuesta antes.")
         if var:
-            sor.append("Falló hace poco (NO lo preguntes todavía; volverá en 2-3 tareas): " + lst(var) + ".")
+            sor.append("Falló hace poco – NO lo preguntes en este turno: "
+                       + "; ".join(f"«{n}» (pregúntalo de nuevo a partir del turno {t})" for n, t in var_kor[-8:]) + ".")
+            sor.append("EN SU LUGAR, AHORA: tras corregir, la siguiente tarea debe tratar OTRO elemento "
+                       "(de «lo está aprendiendo» o uno nuevo). Volverás al que falló en el turno indicado.")
         if hatra:
             sor.append("De la lección AÚN NO enseñado: " + ", ".join(hatra) + ".")
         if lassit:
@@ -13079,7 +13087,8 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
                    "o <TUD:elemento=rossz>. «elemento» = la palabra o expresión (en lengua extranjera, en esa lengua) "
                    "o el concepto en 1-3 palabras. Escribe siempre el mismo elemento de la misma forma.")
     else:
-        sor = ["\n\n=== TUDÁSTÉRKÉP ENNÉL A LECKÉNÉL (csak neked, a gyerek nem látja) ==="]
+        sor = ["\n\n=== TUDÁSTÉRKÉP ENNÉL A LECKÉNÉL (csak neked, a gyerek nem látja) ===",
+               f"Most a {kor}. körben jársz."]
         if tanitott_osszes:
             sor.append("MÁR TANÍTOTTAD (ne vezesd be újként, ne magyarázd el elölről): " + lst(tanitott_osszes) + ".")
         if biztos:
@@ -13090,7 +13099,10 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
             sor.append(f"KORÁBBAN ELRONTOTTA, MOST kérdezz rá újra: „{nev(esedekes[0])}” – más formában (más "
                        "mondatban vagy feladatban), és a választ NE mondd ki előtte.")
         if var:
-            sor.append("Nemrég rontotta el (MÉG NE kérdezd; 2-3 feladat múlva jön újra): " + lst(var) + ".")
+            sor.append("Nemrég rontotta el – EBBEN a körben NE kérdezd: "
+                       + "; ".join(f"„{n}” (újra a {t}. körtől)" for n, t in var_kor[-8:]) + ".")
+            sor.append("HELYETTE MOST: a javítás után a következő feladat egy MÁSIK elemről szóljon "
+                       "(a „most tanulja” listából vagy egy újról). A rontotthoz a megadott körben térsz vissza.")
         if hatra:
             sor.append("A leckéből MÉG NEM tanítottad: " + ", ".join(hatra) + ".")
         if lassit:
