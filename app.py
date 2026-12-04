@@ -13128,6 +13128,78 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
     return "\n".join(sor) + "\n"
 
 
+# ── KORÁBBI TANANYAG (T1b első lépése, 12-04, Sándor: „tudnia kell, milyen leckék
+# vannak az előző évfolyamban, és ez minden leckére vonatkozik”) ─────────────
+# A tanár eddig csak a MOSTANI témakört látta, ezért nem tudta, hogy pl. a
+# létigét, az „in”-t vagy a tagadást a tanterv szerint már vették-e. Most a
+# tanterv szerinti korábbi évfolyamok + ennek az évfolyamnak a korábbi
+# témakörei bekerülnek (rövidítve). Nem azt mondja, hogy a gyerek TUDJA –
+# csak azt, hogy a tanterv szerint már szerepelt. Csak a TUDASTERKEP kapcsolóval.
+_KORABBI_CACHE: dict = {}
+
+
+def _korabbi_tananyag_blokk(subject: str, grade_num: int, language: str | None,
+                            current_topic_id: str, catalog: list, es: bool) -> str:
+    kulcs = (subject, grade_num, language or "", current_topic_id, es)
+    if kulcs in _KORABBI_CACHE:
+        return _KORABBI_CACHE[kulcs]
+
+    def _temak(items: list) -> list[str]:
+        sor = []
+        for t in items or []:
+            nev = (t.get("name") or t.get("nev") or "").strip()
+            if not nev:
+                continue
+            try:
+                szavak = [w for w in (_topic_foreign_words(t) or []) if w][:8]
+            except Exception:
+                szavak = []
+            nyt = [str(x) for x in (t.get("nyelvtan") or [])][:3]
+            reszlet = []
+            if szavak:
+                reszlet.append(("palabras: " if es else "szavak: ") + ", ".join(szavak))
+            if nyt:
+                reszlet.append(("gramática: " if es else "nyelvtan: ") + "; ".join(nyt))
+            sor.append(nev + (f" ({' | '.join(reszlet)})" if reszlet else ""))
+        return sor
+
+    reszek: list[str] = []
+    for g in range(1, max(1, int(grade_num or 1))):
+        try:
+            cur = _chat_load_curriculum(subject, str(g), language=language or None)
+            tk = cur.get("topic_catalog") or [] if cur.get("found") else []
+        except Exception:
+            tk = []
+        temak = _temak(tk)
+        if temak:
+            reszek.append((f"{g}.º curso: " if es else f"{g}. osztály: ") + "; ".join(temak))
+    elotte = []
+    for t in catalog or []:
+        if str(t.get("id") or t.get("topic_id") or "") == str(current_topic_id or "") or \
+                (t.get("name") and t.get("name") == current_topic_id):
+            break
+        elotte.append(t)
+    if elotte:
+        reszek.append(("Este curso, antes de esta lección: " if es else "Ebben az évfolyamban, ez előtt: ")
+                      + "; ".join(_temak(elotte)))
+    if not reszek:
+        _KORABBI_CACHE[kulcs] = ""
+        return ""
+    szoveg = "\n".join(reszek)
+    if len(szoveg) > 3000:
+        szoveg = szoveg[:3000].rsplit(";", 1)[0] + " …"
+    if es:
+        blokk = ("\n\n=== CONTENIDOS ANTERIORES (según el currículo; el niño los ha visto, pero puede que no los domine) ===\n"
+                 + szoveg + "\nÚsalo así: puedes apoyarte en esto, pero antes compruébalo con una pregunta rápida; "
+                 "no lo enseñes como totalmente nuevo. Lo que NO aparece aquí ni en la lección de hoy, explícalo antes de usarlo.\n")
+    else:
+        blokk = ("\n\n=== KORÁBBI TANANYAG (a tanterv szerint a gyerek már vette – nem biztos, hogy tudja) ===\n"
+                 + szoveg + "\nÍgy használd: építhetsz rá, de előtte egy gyors kérdéssel ellenőrizd; ne tanítsd teljesen "
+                 "újként. Amit itt NEM látsz és a mai leckében sincs, azt magyarázd el, mielőtt használod.\n")
+    _KORABBI_CACHE[kulcs] = blokk
+    return blokk
+
+
 # ── TANÍTÁSI JAVÍTÁS (2026-11-08, a 11-03-i tanár-teszt alapján) ───────────
 # Öt hiba, amit a teszt talált: leragad ugyanazon a feladatfajtán; nincs kérdés
 # a válasz végén; a kérdés előtt ott a válasz; olyan eszközre hivatkozik, ami
@@ -16596,6 +16668,12 @@ def child_chat_send(child_id: int):
                 (_active_curriculum() or "HU").upper() == "ES")
         except Exception:
             logger.exception("Tudasterkep blokk hiba")
+        try:
+            system_prompt += _korabbi_tananyag_blokk(
+                subject, grade_num, language, current_topic_id, catalog,
+                (_active_curriculum() or "HU").upper() == "ES")
+        except Exception:
+            logger.exception("Korabbi tananyag blokk hiba")
     if GYORSITOTAR and _teszt_szoveg:
         system_prompt += _teszt_szoveg
 
@@ -20129,6 +20207,24 @@ def _admin_riaszt(cim: str, mi: str) -> None:
             _level_kuld(hova, "TutorIAcademia – biztonsági értesítés: " + mi, szoveg)
     except Exception:
         logger.exception("Admin riasztás hiba")
+
+
+@app.route("/admin/naplo")
+@login_required
+def admin_naplo():
+    """H7 (12-04, Sándor): a próbán az utolsó órák szövege + tudástérképe egy
+    oldalon, hogy Claude a beépített böngészővel elolvashassa – ne kelljen
+    képernyőképeket küldeni. CSAK a próbaoldalon, csak üzemeltetőnek."""
+    if not PROBA_OLDAL:
+        return Response("Nincs ilyen oldal.", status=404)
+    tiltas = _admin_kapu()
+    if tiltas is not None:
+        return tiltas
+    try:
+        db_n = max(1, min(10, int(request.args.get("n") or 3)))
+    except ValueError:
+        db_n = 3
+    return Response(database.naplo_szoveg(db_n), mimetype="text/plain; charset=utf-8")
 
 
 @app.route("/admin/latogatottsag")

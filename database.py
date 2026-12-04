@@ -1288,6 +1288,44 @@ def tudasterkep_ment(session_id: int, adat: dict) -> None:
         db.close()
 
 
+def naplo_szoveg(db_n: int = 3) -> str:
+    """H7 (12-04): az utolsó db_n óra teljes szövege + feladatai + tudástérképe,
+    sima szövegként. Csak a próbaoldal /admin/naplo oldala hívja."""
+    db = _session()
+    try:
+        utolso = (
+            select(ChatMessage.session_id, func.max(ChatMessage.id).label("m"))
+            .group_by(ChatMessage.session_id)
+            .order_by(func.max(ChatMessage.id).desc())
+            .limit(db_n)
+        )
+        sorok: list[str] = []
+        for sid, _m in db.execute(utolso).all():
+            sess = db.get(ChatSession, sid)
+            if not sess:
+                continue
+            sorok.append("=" * 70)
+            sorok.append(f"ÓRA #{sid} · gyerek {sess.child_id} · {sess.subject} · nyelv: {sess.language or '-'} "
+                         f"· témakör: {sess.topic_id} · évfolyam: {sess.grade}")
+            sorok.append("=" * 70)
+            uz = db.scalars(select(ChatMessage).where(ChatMessage.session_id == sid)
+                            .order_by(ChatMessage.id)).all()
+            for m in uz:
+                ido = m.created_at.strftime("%m-%d %H:%M") if m.created_at else ""
+                sorok.append(f"\n[{ido}] {'GYEREK' if m.role == 'user' else 'TANÁR'}: {m.content}")
+                if m.feladat:
+                    sorok.append(f"   FELADAT: {m.feladat}")
+            tk = db.scalar(select(Tudasterkep).where(Tudasterkep.session_id == sid))
+            sorok.append("\nTUDÁSTÉRKÉP: " + (tk.adat if tk else "(nincs)"))
+            sorok.append("")
+        return "\n".join(sorok) or "Még nincs óra."
+    except Exception as exc:
+        logger.warning("naplo_szoveg: %s", exc)
+        return f"Hiba: {exc}"
+    finally:
+        db.close()
+
+
 def ensure_topic_scores_hibak_column() -> None:
     """child_topic_scores.teszt_hibak – a legutóbbi teszt hibái (fix211)."""
     from sqlalchemy import text
