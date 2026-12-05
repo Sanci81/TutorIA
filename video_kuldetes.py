@@ -9,6 +9,10 @@ program valódi képei (kártyabontás, feladatok) és a logó – azt Claude v�
 A meglévő kártyaképekből dolgozik (static/kartyak/hu – csak OLVAS belőle),
 ezért OpenAI-kép nem kell.
 
+HOLLYWOOD-VÁLTOZAT (12-05): 6 epikus jelenet, „Egy világban, ahol…” narráció:
+    python video_kuldetes.py hollywood     (kb. 7 $: 6 kép OpenAI + 6 mozgás Gemini + Azure hang)
+    Eredmény: kinézet képek/facebook/hirdetes/hollywood/
+
 EGY PARANCS MINDENRE (a TutorIA mappában):
     python video_kuldetes.py osszes        (kb. 3,6 $: 4 mozgó jelenet × 0,9 $)
 
@@ -84,6 +88,99 @@ NARRACIO = {
         "TutorIAcademia. Pruébalo gratis.",
     ]),
 }
+
+
+# ══ HOLLYWOOD-VÁLTOZAT (12-05, Sándor: „valami hollywoodosat, lenyűgözőt”) ═══════
+# 6 epikus jelenet: előbb a képek (OpenAI, kb. 1,5 $), aztán mozgás (Gemini Omni,
+# kb. 5,4 $). Stílus: prémium animációs film (NEM fotó: valódinak tűnő gyerek-arcot
+# nem készítünk). Klasszikus trailer-narráció: „Egy világban, ahol…”
+#     python video_kuldetes.py hollywood        (kép + mozgás + hang, kb. 7 $)
+HW_STILUS = ("Epic cinematic frame from a premium animated feature film (high-end stylized 3D animation look, "
+             "NOT photorealistic, no realistic human faces), dramatic volumetric light, god rays, rich color "
+             "grading teal-and-gold, shallow depth of field, anamorphic widescreen feel, ultra detailed. No text, "
+             "no letters, no logos, no watermarks. Vertical 2:3 composition. ")
+HW_JELENETEK = {
+    "1_vihar": {"kep": HW_STILUS + "A huge thunderstorm over a sleeping city at night, lightning splits the purple "
+                "sky, rain everywhere; among hundreds of dark windows ONE small window glows warm golden.",
+                "video": "Dramatic aerial camera rush through the rain toward the single glowing window, lightning "
+                "flashes, clouds roll, epic movie-trailer opening. Keep the same style. No text. 8 seconds."},
+    "2_konyv": {"kep": HW_STILUS + "Close-up on a desk in a dark child's room: an old school book bursts open and a "
+                "galaxy of golden light, glowing numbers, letters and planets explodes upward from its pages.",
+                "video": "The book's light explodes upward in slow motion, glowing particles swirl like a galaxy, "
+                "camera tilts up following them, awe and wonder. Keep the same style. No readable text. 8 seconds."},
+    "3_hosok": {"kep": HW_STILUS + "Three legendary scientists as heroic silhouettes stepping out of giant glowing "
+                "golden trading cards in a cathedral of light: one with a brass telescope, one holding a softly "
+                "glowing green flask, one beside a huge mechanical code machine. Low epic hero angle, mist.",
+                "video": "The three heroic figures step forward out of the glowing cards in slow motion, mist swirls, "
+                "light beams sweep, slow heroic push-in. Keep the same style. No text. 8 seconds."},
+    "4_repules": {"kep": HW_STILUS + "A brave animated kid (stylized animation character, about 10 years old) flies "
+                  "through a vast tunnel of floating glowing cards, formulas and maps, scarf flowing, joyful "
+                  "determined face, speed and wonder.",
+                  "video": "Fast exhilarating flight forward through the tunnel of glowing cards and symbols, the kid "
+                  "spins and laughs, cards whoosh past the camera, epic speed. Keep the same style. No text. 8 seconds."},
+    "5_csucs": {"kep": HW_STILUS + "The same animated kid stands triumphantly on a mountain peak above the clouds at "
+                "sunrise, arms raised, a ring of glowing golden cards orbiting around, golden light everywhere.",
+                "video": "Slow epic orbiting camera move around the kid on the peak, the cards orbit, the sun rises "
+                "and floods the clouds with gold, triumphant finale. Keep the same style. No text. 8 seconds."},
+    "6_fenyt": {"kep": HW_STILUS + "A giant warm glowing lightbulb rises out of a sea of golden clouds at dawn, rays of "
+                "light radiate outward across the sky, majestic, simple, centered, lots of empty sky above.",
+                "video": "The glowing lightbulb slowly rises, light rays pulse and spread, clouds drift, calm majestic "
+                "final shot, camera slowly pulls back. Keep the same style. No text. 8 seconds."},
+}
+HW_NARRACIO = {
+    "hu": ("hu-HU", "hu-HU-TamasNeural", [
+        "Egy világban, ahol a házi feladat sosem ér véget…",
+        "…egy gyerek mindent megváltoztat.",
+        "A legnagyobb elmék várnak rá.",
+        "Minden kérdés egy kaland.",
+        "Minden válasz egy győzelem.",
+        "TutorIAcademia. A tanulás új korszaka. Próbáld ki ingyen.",
+    ]),
+    "es": ("es-ES", "es-ES-AlvaroNeural", [
+        "En un mundo donde los deberes nunca terminan…",
+        "…un niño lo cambiará todo.",
+        "Las mentes más grandes le esperan.",
+        "Cada pregunta, una aventura.",
+        "Cada respuesta, una victoria.",
+        "TutorIAcademia. Una nueva era para aprender. Pruébalo gratis.",
+    ]),
+}
+
+
+def hw_kepek() -> int:
+    k = os.environ.get("OPENAI_API_KEY")
+    if not k:
+        print('Nincs OPENAI_API_KEY. PowerShellben: $env:OPENAI_API_KEY = "ide-a-sajat-kulcsod"')
+        return 1
+    import figura_kepek as fk
+    from openai import OpenAI
+    os.makedirs(MAPPA, exist_ok=True)
+    hiba = 0
+    for nev, j in JELENETEK.items():
+        if os.path.exists(j["kep"]):
+            print("megvan:", j["kep"])
+            continue
+        print(f"Kép: {nev}… (kb. 1 perc)", flush=True)
+        try:
+            v = fk._hivas(OpenAI(api_key=k).images.generate, model=fk.MODELL, size="1024x1536", n=1,
+                          quality="high", prompt=j["kep_prompt"])
+            with open(j["kep"], "wb") as f:
+                f.write(fk._kep_bajt(v))
+            print("   OK →", j["kep"])
+        except Exception as e:
+            hiba += 1
+            print(f"   ! nem sikerült: {type(e).__name__}: {str(e)[:300]}")
+    return 1 if hiba else 0
+
+
+def hollywood_mod() -> None:
+    """A globális jelenet- és narrációlistát a hollywoodira cseréli, külön mappába."""
+    global JELENETEK, NARRACIO, MAPPA
+    MAPPA = os.path.join(GYOKER, "kinézet képek", "facebook", "hirdetes", "hollywood")
+    JELENETEK = {n: {"kep": os.path.join(MAPPA, n + ".png"), "kep_prompt": j["kep"], "video": j["video"]}
+                 for n, j in HW_JELENETEK.items()}
+    NARRACIO = HW_NARRACIO
+
 
 
 def _gemini_kulcs() -> str:
@@ -223,6 +320,15 @@ def main() -> int:
         return videok()
     if p == "hang":
         return hangok()
+    if p == "hollywood":
+        hollywood_mod()
+        r = hangok()
+        r |= hw_kepek()
+        if all(os.path.exists(j["kep"]) for j in JELENETEK.values()):
+            r |= videok()
+        print("\nKész" + (" (volt hiba – a fenti ! sorokat küldd el Claude-nak)" if r else "") +
+              ". Szólj Claude-nak: összevágja a hollywoodi trailert.")
+        return r
     if p == "osszes":
         r = hangok()
         r |= videok()

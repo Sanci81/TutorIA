@@ -7384,6 +7384,45 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out["reszek"] = reszek
         return out
 
+    # fix344 (12-04 éjjel): „Ki volt?” nyomozós rejtvény és igeragozó tábla.
+    if tipus == "kivolt":
+        ny = adat.get("nyomok")
+        op = adat.get("opciok")
+        jo = adat.get("jo")
+        if ny is not None or op is not None:
+            if not isinstance(ny, list) or not (2 <= len(ny) <= 4) or not isinstance(op, list) or not (2 <= len(op) <= 4):
+                return None
+            ny = [_rov(x, 160) for x in ny]
+            op = [_rov(x, 40) for x in op]
+            if not all(ny) or not all(op) or not isinstance(jo, int) or not (0 <= jo < len(op)):
+                return None
+        out = {"tipus": "kivolt", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Quién fue? Descúbrelo con las pistas." if es_tanterv else "Ki volt? Találd ki a nyomokból!")}
+        if ny is not None:
+            out.update({"nyomok": ny, "opciok": op, "jo": jo})
+        return out
+
+    if tipus == "ragozas":
+        ige = _rov(adat.get("ige"), 30)
+        sorok = adat.get("sorok")
+        if ige is not None or sorok is not None:
+            if not ige or not isinstance(sorok, list) or not (3 <= len(sorok) <= 8):
+                return None
+            tiszta = []
+            for r in sorok:
+                if not isinstance(r, (list, tuple)) or len(r) < 2:
+                    return None
+                a, b = _rov(r[0], 20), _rov(r[1], 30)
+                if not a or not b:
+                    return None
+                tiszta.append([a, b])
+            sorok = tiszta
+        out = {"tipus": "ragozas", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Pon cada forma del verbo junto a su pronombre." if es_tanterv else "Tedd az igealakokat a személyes névmás mellé!")}
+        if ige is not None:
+            out.update({"ige": ige, "sorok": sorok})
+        return out
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -11783,6 +11822,18 @@ _DM_FELULETEK = [
      'PARTES DE LA ORACIÓN – el niño elige un color (sujeto / verbo / complemento directo / complemento circunstancial) y toca las palabras. En "reszek" escribe las palabras TAL CUAL aparecen; artículos y conjunciones fuera:\n'
      '   <FELADAT>{"tipus":"mondatresz","mondat":"Mi hermana come una manzana en el patio.","reszek":{"sujeto":["hermana"],"predicado":["come"],"cd":["manzana"],"cc":["patio"]}}</FELADAT>',
      'mondatrészek, alany, állítmány, tárgy → mondatresz', 'sujeto y predicado, análisis        → mondatresz'),
+    ("kivolt", {"tortenelem", "kornyezet", "magyar", "enek"}, 3, 8,
+     'KI VOLT? – nyomozós rejtvény: a nyomok EGYENKÉNT nyílnak (a legnehezebb az első), a gyerek bármikor tippelhet; minél korábban talál, annál több csillag. 2–4 nyom, 2–4 név:\n'
+     '   <FELADAT>{"tipus":"kivolt","nyomok":["Nagy hidat építtetett Pest és Buda között.","Megalapította a Magyar Tudományos Akadémiát.","A „legnagyobb magyarnak” nevezték."],"opciok":["Széchenyi István","Kossuth Lajos","Petőfi Sándor"],"jo":0}</FELADAT>',
+     '¿QUIÉN FUE? – adivinanza con pistas que se abren UNA a UNA (la más difícil primero); el niño puede adivinar en cualquier momento, cuanto antes, más estrellas. 2–4 pistas, 2–4 nombres:\n'
+     '   <FELADAT>{"tipus":"kivolt","nyomok":["Viajó por el océano buscando un camino a Asia.","Salió del puerto de Palos en 1492.","Llegó a América con tres barcos."],"opciok":["Cristóbal Colón","Magallanes","Hernán Cortés"],"jo":0}</FELADAT>',
+     'ki volt, híres ember, nyomozás, rejtvény → kivolt', 'quién fue, personaje histórico      → kivolt'),
+    ("ragozas", {"nyelv", "magyar"}, 3, 8,
+     'IGERAGOZÓ TÁBLA – a névmások (I, you, he…; én, te, ő…) mellé húzza a megfelelő igealakot. "sorok": [névmás, helyes alak] párok, 3–8 sor:\n'
+     '   <FELADAT>{"tipus":"ragozas","ige":"to be","sorok":[["I","am"],["you","are"],["he","is"],["she","is"],["we","are"],["they","are"]]}</FELADAT>',
+     'TABLA DE CONJUGACIÓN – arrastra cada forma junto a su pronombre (yo, tú, él…; I, you, he…). "sorok": pares [pronombre, forma correcta], 3–8 filas:\n'
+     '   <FELADAT>{"tipus":"ragozas","ige":"to be","sorok":[["I","am"],["you","are"],["he","is"],["she","is"],["we","are"],["they","are"]]}</FELADAT>',
+     'igeragozás, to be, személyes névmás    → ragozas', 'conjugación, verbo to be, ser       → ragozas'),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',

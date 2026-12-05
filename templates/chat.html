@@ -10368,6 +10368,92 @@
         D.$('kor').appendChild(svg);
     };
 
+    /* ── KI VOLT? / ¿QUIÉN FUE? (fix344, 12-05) – Feladat-próba: „ki volt, híres ember, nyomozás, rejtvény”, HU + ES ── */
+    DM.kivolt = function (f, D) {
+        var M_HU = {nyomok: ['Nagy hidat építtetett Pest és Buda között.', 'Megalapította a Magyar Tudományos Akadémiát.', 'A „legnagyobb magyarnak” nevezték.'],
+            opciok: ['Széchenyi István', 'Kossuth Lajos', 'Petőfi Sándor'], jo: 0};
+        var M_ES = {nyomok: ['Viajó por el océano buscando un camino a Asia.', 'Salió del puerto de Palos en 1492.', 'Llegó a América con tres barcos.'],
+            opciok: ['Cristóbal Colón', 'Magallanes', 'Hernán Cortés'], jo: 0};
+        var m = (f.nyomok && f.opciok) ? f : (D.es ? M_ES : M_HU), nyitva = 1, probalt = 0;
+        D.html('<div class="allas">' + D.T('🕵️ Nyomozás! Minél kevesebb nyomból találod ki, annál több ⭐ jár.',
+            '🕵️ ¡Investigación! Cuantas menos pistas necesites, más ⭐ ganas.') + '</div>' +
+            '<div data-id="ny" style="display:grid;gap:8px;margin:10px 0"></div><div data-id="gomb" style="text-align:center;margin-bottom:8px"></div>' +
+            '<div data-id="op" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>');
+        function csillag() { return Math.max(1, m.nyomok.length - nyitva + 1); }
+        function rajz() { var d = D.$('ny'); d.innerHTML = '';
+            m.nyomok.forEach(function (n, i) { var e = document.createElement('div');
+                e.style.cssText = 'padding:10px 14px;border-radius:12px;border:2px dashed #cfd8e3;font-weight:700;' +
+                    (i < nyitva ? 'background:#FFF7E0;border-style:solid;border-color:#E0B23A' : 'color:#9aa5b1;background:#f4f6f8');
+                e.textContent = (i < nyitva ? '🔎 ' + (i + 1) + '. ' + n : '🔒 ' + D.T((i + 1) + '. nyom – még rejtve', 'Pista ' + (i + 1) + ' – oculta'));
+                d.appendChild(e); });
+            var g = D.$('gomb'); g.innerHTML = '';
+            if (nyitva < m.nyomok.length) { var b = D.gomb(D.T('Kérek még egy nyomot (–1 ⭐)', 'Otra pista (–1 ⭐)'), '', function () { nyitva++; rajz(); });
+                b.style.cssText = 'border:2px solid #E0B23A;border-radius:12px;padding:6px 12px;background:#fff;font-weight:700;cursor:pointer'; g.appendChild(b); } }
+        rajz();
+        var op = D.$('op');
+        m.opciok.forEach(function (o, i) {
+            var b = D.gomb('', 'fo', function () {
+                probalt++;
+                if (i === m.jo) {
+                    Array.prototype.forEach.call(op.children, function (c) { c.disabled = true; });
+                    var cs = probalt === 1 ? csillag() : 1, hany = nyitva;
+                    nyitva = m.nyomok.length; rajz();
+                    D.vege(true, D.T('Megfejtetted: <b>' + o + '</b>! ' + '⭐'.repeat(cs), '¡Lo has descubierto: <b>' + o + '</b>! ' + '⭐'.repeat(cs)),
+                        D.T('Szerintem ' + o + ' volt (' + hany + ' nyomból).', 'Creo que fue ' + o + ' (con ' + hany + ' pistas).'));
+                    return;
+                }
+                b.disabled = true; D.animal(b, 'rezeg');
+                if (nyitva < m.nyomok.length) { nyitva++; rajz();
+                    D.jelez(false, D.T('Nem ő. Kapsz egy új nyomot!', 'No es. ¡Tienes una pista nueva!')); }
+                else if (probalt >= m.opciok.length - 1) {
+                    Array.prototype.forEach.call(op.children, function (c) { c.disabled = true; });
+                    D.vege(false, D.T('Ő volt: <b>' + m.opciok[m.jo] + '</b>. Olvasd el újra a nyomokat – mindegyik rá illik!',
+                        'Fue <b>' + m.opciok[m.jo] + '</b>. Relee las pistas: ¡todas encajan!'), D.T('Ezt tippeltem: ' + o + ' (segítséggel lett meg).', 'Dije: ' + o + ' (con ayuda).'));
+                } else { D.jelez(false, D.T('Nem ő. Próbáld újra!', 'No es. ¡Prueba otra vez!')); }
+            });
+            b.textContent = o; op.appendChild(b);
+        });
+    };
+
+    /* ── IGERAGOZÓ TÁBLA / CONJUGACIÓN (fix344, 12-05) – Feladat-próba: „igeragozás, to be, személyes névmás”, HU + ES ── */
+    DM.ragozas = function (f, D) {
+        var M = {ige: 'to be', sorok: [['I', 'am'], ['you', 'are'], ['he', 'is'], ['she', 'is'], ['we', 'are'], ['they', 'are']]};
+        var m = (f.ige && f.sorok) ? f : M, hely = m.sorok.map(function () { return null; }), akt = null;
+        var halom = D.kever(m.sorok.map(function (r, i) { return {sz: r[1], id: i}; }));
+        D.html('<div class="allas">' + D.T('Koppints egy igealakra, aztán arra a sorra, ahova való!', 'Toca una forma y luego la fila donde va.') +
+            ' <b>' + String(m.ige).replace(/</g, '&lt;') + '</b></div>' +
+            '<div data-id="hal" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;min-height:44px"></div>' +
+            '<div data-id="tab" style="display:grid;gap:6px;max-width:420px;margin:0 auto"></div>');
+        function chip(sz, kiv) { return 'display:inline-block;padding:6px 14px;border-radius:10px;font-weight:800;cursor:pointer;border:2px solid ' +
+            (kiv ? '#1F7A4D' : '#cfd8e3') + ';background:' + (kiv ? '#E6F4EC' : '#fff'); }
+        function rajz(ell) {
+            var h = D.$('hal'); h.innerHTML = '';
+            halom.forEach(function (c, k) { var b = D.gomb('', '', function () { akt = (akt === k) ? null : k; rajz(); D.torol(); });
+                b.textContent = c.sz; b.style.cssText = chip(c.sz, akt === k); h.appendChild(b); });
+            var t = D.$('tab'); t.innerHTML = '';
+            m.sorok.forEach(function (r, i) { var sor = document.createElement('div');
+                sor.style.cssText = 'display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;background:#f6f8fa;cursor:pointer;' +
+                    (ell && (!hely[i] || hely[i].sz !== r[1]) ? 'outline:3px dashed #e04f86' : '');
+                sor.innerHTML = '<b style="min-width:70px">' + String(r[0]).replace(/</g, '&lt;') + '</b><span style="flex:1;min-height:30px;border-bottom:2px solid #cfd8e3;padding:2px 6px;font-weight:800;color:#1F7A4D">' +
+                    (hely[i] ? String(hely[i].sz).replace(/</g, '&lt;') : '') + '</span>';
+                sor.onclick = function () { if (D.kesz()) { return; }
+                    if (hely[i]) { halom.push(hely[i]); hely[i] = null; }
+                    if (akt !== null) { hely[i] = halom.splice(akt, 1)[0]; akt = null; }
+                    rajz(); D.torol(); };
+                t.appendChild(sor); });
+        }
+        rajz();
+        D.ellenoriz(function () {
+            if (halom.length) { return {hianyzik: D.T('Még ' + halom.length + ' alak vár a helyére!', 'Faltan ' + halom.length + ' formas.')}; }
+            var rossz = m.sorok.filter(function (r, i) { return hely[i].sz !== r[1]; }).length;
+            rajz(true);
+            var valasz = D.T('Így ragoztam: ', 'Lo conjugué así: ') + m.sorok.map(function (r, i) { return r[0] + ' ' + hely[i].sz; }).join(', ') + '.';
+            if (!rossz) { return {jo: true, valasz: valasz, uzenet: D.T('Hibátlan! Mondd is ki hangosan mindet!', '¡Perfecto! ¡Dilas todas en voz alta!')}; }
+            return {jo: false, valasz: valasz, uzenet: D.T(rossz + ' sor nem jó (szaggatott kerettel). Koppints rá, hogy visszavedd az alakot.',
+                (rossz === 1 ? 'Una fila' : rossz + ' filas') + ' no está bien. Tócala para recuperar la forma.')};
+        });
+    };
+
     /* ── HELYZET / SITUACIÓN – erkölcsi döntés (fix340, 12-04) – Feladat-próba: „erkölcsi döntés, helyzet…”, HU + ES ── */
     DM.helyzet = function (f, D) {
         var H_HU = {kep: '🧒', tortenet: 'Az új osztálytársad egyedül ül az ebédlőben, és senki nem ül mellé.',
