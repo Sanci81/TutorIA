@@ -10498,7 +10498,7 @@
         var UTEM = {terpesz: [0.29, 1.21, 2.21, 3.25, 4.25, 5.25], guggolas: [0.7, 3.7], karkorzes: [0.41, 1.33, 2.08, 2.87, 3.62, 4.29],
             futas: [0.01, 0.54, 1.0, 1.42, 1.79, 2.13, 2.63, 2.96, 3.25, 3.58, 3.92, 4.29, 4.67, 5.0, 5.37, 5.71], egylab: null, nyujtas: [0.58, 2.46, 4.38, 5.92]};
         var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : [['terpesz', 10], ['guggolas', 6], ['egylab', 10]];
-        var ix = 0, db = 0, fut = false, raf = null, kesz = [], elozo = 0, ido = 0;
+        var ix = 0, db = 0, fut = false, raf = null, kesz = [], elozo = 0, ido = 0, tukor = false;
         D.html('<div class="allas" data-id="cim"></div>' +
             '<div style="display:flex;justify-content:center"><video data-id="vid" muted playsinline loop preload="auto" ' +
             'style="width:260px;max-width:72vw;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#EAF6FF;box-shadow:0 6px 18px rgba(14,42,30,.18)"></video></div>' +
@@ -10506,7 +10506,7 @@
             '<div data-id="gb" class="gombok" style="justify-content:center"></div>');
         var vid = D.$('vid');
         function akt() { return lista[ix]; }
-        function betolt() { var n = akt()[0]; vid.poster = '/static/video/mozgas/' + n + '.jpg'; vid.src = '/static/video/mozgas/' + n + '.mp4'; try { vid.load(); } catch (e) {} }
+        function betolt() { var n = akt()[0]; tukor = false; vid.style.transform = ''; vid.poster = '/static/video/mozgas/' + n + '.jpg'; vid.src = '/static/video/mozgas/' + n + '.mp4'; try { vid.load(); } catch (e) {} }
         function felirat() { var g = akt(), n = NEV[g[0]] || [g[0], g[0]];
             D.$('cim').innerHTML = (ix + 1) + '/' + lista.length + ' · <b>' + D.T(n[0], n[1]) + '</b> · ' +
                 (g[0] === 'egylab' ? g[1] + D.T(' mp', ' s') : g[1] + D.T(' db', ' veces')); }
@@ -10522,6 +10522,9 @@
             } else {
                 var atlep = most >= elozo ? u.filter(function (x) { return x > elozo && x <= most; }).length
                     : u.filter(function (x) { return x > elozo || x <= most; }).length;   /* a videó újraindult */
+                /* fix347b (Sándor: „a kislány csak egy irányba hajlik”): az oldalra hajlásnál minden
+                   újrakezdéskor tükrözzük a videót – a kör végén középen áll, így nem látszik a váltás. */
+                if (most < elozo && g[0] === 'nyujtas') { tukor = !tukor; vid.style.transform = tukor ? 'scaleX(-1)' : ''; }
                 if (atlep) { db += atlep; lep(); }
                 D.$('szam').textContent = Math.min(db, g[1]) + ' / ' + g[1];
             }
