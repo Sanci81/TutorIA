@@ -20605,10 +20605,10 @@ def _proba_feladat_keszit(tipus, grade, es, language):
             # újratöltéssel mindhárom mese (képei) megnézhető.
             if tipus == "mesesor":
                 fel.pop("mese", None)
-            # fix349b (Sándor: „nem látom a 6 gyakorlatot”): a próbában ne a példa 3 gyakorlata
-            # jöjjön, hanem a 6-ból 3 véletlen (ezt a felület maga választja).
+            # fix349c (Sándor: „hogy tudom megnézni mind a 6 gyakorlatot?”): a próbában MIND A 6
+            # gyakorlat jön egymás után, kevés ismétléssel – egy megnyitással végignézhető.
             if tipus == "mozdulat":
-                fel.pop("gyakorlatok", None)
+                fel["gyakorlatok"] = [["terpesz", 3], ["guggolas", 2], ["karkorzes", 3], ["futas", 6], ["egylab", 5], ["nyujtas", 6]]
             fel["proba"] = True
         return fel
     # Az alap feladatok (memória, pizza, óra, párosítás…) a fő tanári blokk példáiból.
