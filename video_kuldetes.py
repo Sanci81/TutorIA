@@ -129,12 +129,12 @@ HW_JELENETEK = {
 }
 HW_NARRACIO = {
     "hu": ("hu-HU", "hu-HU-TamasNeural", [
-        "Egy világban, ahol a házi feladat sosem ér véget…",
+        "Egy világ, ahol a házi feladat sosem ér véget…",
         "…egy gyerek mindent megváltoztat.",
-        "A legnagyobb elmék várnak rá.",
-        "Minden kérdés: kaland.",
-        "Minden válasz: győzelem.",
-        "TutorIAcademia. A tanulás új korszaka. Próbáld ki ingyen.",
+        "A történelem legnagyobb zsenijei várnak rá.",
+        "Minden kérdés egy kaland.",
+        "Minden válasz egy győzelem.",
+        "Tutoria Akadémia. A tanulás új korszaka. Próbáld ki ingyen.",
     ]),
     "es": ("es-ES", "es-ES-AlvaroNeural", [
         "En un mundo donde los deberes nunca terminan…",
@@ -145,6 +145,72 @@ HW_NARRACIO = {
         "TutorIAcademia. Una nueva era para aprender. Pruébalo gratis.",
     ]),
 }
+
+
+# Magyar narrátor-jelöltek (12-06): Tamás idegesítő volt. A "Multilingual" hangok
+# a <lang xml:lang='hu-HU'> taggal magyarul beszélnek.  (név, többnyelvű?, tempó, hangmagasság)
+HU_JELOLTEK = {
+    "A": ("hu-HU-TamasNeural", False, "-15%", "-12%"),
+    "B": ("en-US-AndrewMultilingualNeural", True, "-5%", "-6%"),
+    "C": ("en-US-BrianMultilingualNeural", True, "-5%", "-6%"),
+    "D": ("de-DE-FlorianMultilingualNeural", True, "-5%", "-6%"),
+    "E": ("en-US-DavisMultilingualNeural", True, "-5%", "-6%"),
+    "F": ("hu-HU-NoemiNeural", False, "-10%", "-4%"),
+}
+MINTA_SZOVEG = "Egy világ, ahol a házi feladat sosem ér véget… Tutoria Akadémia. Próbáld ki ingyen."
+
+
+def _azure_mp3(sor: str, lang: str, hang: str, tobbnyelvu: bool, tempo: str, magassag: str, ki: str) -> bool:
+    kulcs = (os.environ.get("AZURE_SPEECH_KEY") or "").strip()
+    regio = (os.environ.get("AZURE_SPEECH_REGION") or "").strip().lower().replace(" ", "")
+    if not kulcs or not regio:
+        print("Nincs AZURE_SPEECH_KEY / AZURE_SPEECH_REGION ebben az ablakban.")
+        return False
+    belso = f"<prosody rate='{tempo}' pitch='{magassag}'>{sor}</prosody>"
+    if tobbnyelvu:
+        belso = f"<lang xml:lang='{lang}'>{belso}</lang>"
+    ssml = (f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='{lang}'>"
+            f"<voice name='{hang}'>{belso}</voice></speak>").encode("utf-8")
+    req = urllib.request.Request(f"https://{regio}.tts.speech.microsoft.com/cognitiveservices/v1",
+                                 data=ssml, method="POST", headers={
+        "Ocp-Apim-Subscription-Key": kulcs, "Content-Type": "application/ssml+xml",
+        "X-Microsoft-OutputFormat": "audio-24khz-96kbitrate-mono-mp3", "User-Agent": "TutorIA-trailer"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as v:
+            with open(ki, "wb") as f:
+                f.write(v.read())
+        print("   OK →", ki)
+        return True
+    except Exception as e:
+        print(f"   ! {os.path.basename(ki)}: {type(e).__name__}: {str(e)[:200]}")
+        return False
+
+
+def hangminta() -> int:
+    """Hollywood mappába: minta_A.mp3 … minta_F.mp3 – meghallgatod, választasz."""
+    hollywood_mod()
+    os.makedirs(MAPPA, exist_ok=True)
+    hiba = 0
+    for betu, (hang, tn, tempo, mag) in HU_JELOLTEK.items():
+        if not _azure_mp3(MINTA_SZOVEG, "hu-HU", hang, tn, tempo, mag, os.path.join(MAPPA, f"minta_{betu}.mp3")):
+            hiba += 1
+    print("\nHallgasd meg a minta_A … minta_F fájlokat, és írd meg Claude-nak, melyik betű tetszik.")
+    return 1 if hiba else 0
+
+
+def magyar_narracio(betu: str) -> int:
+    """A kiválasztott hanggal újra elkészíti a narr_hu_1..6.mp3-at (felülírja)."""
+    hollywood_mod()
+    if betu not in HU_JELOLTEK:
+        print("Ismeretlen betű. Lehet:", ", ".join(HU_JELOLTEK))
+        return 1
+    hang, tn, tempo, mag = HU_JELOLTEK[betu]
+    hiba = 0
+    for i, sor in enumerate(HW_NARRACIO["hu"][2], start=1):
+        if not _azure_mp3(sor, "hu-HU", hang, tn, tempo, mag, os.path.join(MAPPA, f"narr_hu_{i}.mp3")):
+            hiba += 1
+    print("\nKész" + (" (volt hiba)" if hiba else "") + ". Szólj Claude-nak: ráteszi a videóra.")
+    return 1 if hiba else 0
 
 
 def hw_kepek() -> int:
@@ -320,6 +386,10 @@ def main() -> int:
         return videok()
     if p == "hang":
         return hangok()
+    if p == "hangminta":
+        return hangminta()
+    if p == "magyarhang":
+        return magyar_narracio((sys.argv[2] if len(sys.argv) > 2 else "").strip().upper())
     if p == "hollywood":
         hollywood_mod()
         r = hangok()
