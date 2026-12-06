@@ -10497,7 +10497,8 @@
             futas: ['helyben futás (lépés)', 'correr en el sitio (pasos)'], egylab: ['egy lábon állás', 'equilibrio en un pie'], nyujtas: ['oldalra hajlás', 'estiramiento lateral']};
         var UTEM = {terpesz: [0.34, 1.34, 2.38, 3.38, 4.38], guggolas: [0.7, 3.7], karkorzes: [0.41, 1.33, 2.08, 2.87, 3.62, 4.29],
             futas: [0.01, 0.54, 1.0, 1.42, 1.79, 2.13, 2.63, 2.96, 3.25, 3.58, 3.92, 4.29, 4.67, 5.0, 5.37, 5.71], egylab: null, nyujtas: [0.58, 2.46, 4.38, 5.92]};
-        var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : [['terpesz', 10], ['guggolas', 6], ['egylab', 10]];
+        /* fix348b: paraméter nélkül (pl. Feladat-próba) a 6 gyakorlatból 3 VÉLETLEN jön, hogy mindegyik előkerüljön. */
+        var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : D.kever([['terpesz', 10], ['guggolas', 6], ['karkorzes', 8], ['futas', 16], ['egylab', 10], ['nyujtas', 4]]).slice(0, 3);
         var ix = 0, db = 0, fut = false, raf = null, kesz = [], elozo = 0, ido = 0, tukor = false;
         D.html('<div class="allas" data-id="cim"></div>' +
             '<div style="display:flex;justify-content:center"><video data-id="vid" muted playsinline loop preload="auto" ' +
@@ -10915,6 +10916,172 @@
                 valasz: D.T('Jelenetet építettem: főszereplő ' + val.szereplok[1] + ', helyszín ' + val.helyszinek[1] + ', bonyodalom: ' + val.gondok[1] + '. Segíts kitalálni, mi történik!',
                     'He creado una escena: protagonista ' + val.szereplok[1] + ', lugar ' + val.helyszinek[1] + ', problema: ' + val.gondok[1] + '. ¡Ayúdame a inventar qué pasa!')};
         }, D.T('Kész a jelenet! 🎬', '¡Escena lista! 🎬'));
+    };
+
+    /* ══ DIGITÁLIS KULTÚRA (fix349, 12-06) – HU + ES ══ */
+
+    /* ── ERŐS JELSZÓ – Feladat-próba: „jelszó, internetbiztonság” ── */
+    DM.jelszo = function (f, D) {
+        var CS = [
+            [D.T('Szavak', 'Palabras'), D.es ? ['luna', 'perro', 'rojo', 'música', 'tren'] : ['hold', 'kutya', 'piros', 'zene', 'vonat'], 'szo'],
+            [D.T('Számok', 'Números'), ['7', '42', '123', '2016'], 'szam'],
+            [D.T('Jelek', 'Símbolos'), ['!', '#', '?', '*'], 'jel'],
+            [D.T('Személyes (vigyázz!)', 'Personal (¡cuidado!)'), D.es ? ['Lucía', 'Pérez'] : ['Bence', 'Kiss'], 'nev']];
+        var epit = [], nagy = false;
+        D.html('<div class="allas">' + D.T('🔐 Építs jelszót a darabokból! Ez csak gyakorlás – a valódi jelszavadat soha senkinek ne mondd el, nekem se!',
+            '🔐 ¡Construye una contraseña con las piezas! Es solo práctica: tu contraseña de verdad no se la digas a nadie, ¡ni a mí!') + '</div>' +
+            '<div data-id="ki" style="min-height:52px;margin:8px auto;max-width:460px;padding:10px 12px;border-radius:14px;background:#0E2A1E;color:#7CF0B0;font-family:monospace;font-size:1.35em;letter-spacing:1px;display:flex;flex-wrap:wrap;gap:4px;align-items:center"></div>' +
+            '<div style="max-width:460px;margin:0 auto"><div style="height:16px;border-radius:8px;background:#e8edf2;overflow:hidden"><div data-id="mero" style="height:100%;width:0;transition:width .3s,background .3s"></div></div>' +
+            '<div data-id="mszo" style="font-weight:900;text-align:center;margin:4px 0"></div><div data-id="hiany" style="font-size:.92em;color:#4b5866;text-align:center"></div></div>' +
+            '<div data-id="cs" style="display:grid;gap:8px;margin:10px 0"></div>');
+        CS.forEach(function (c) {
+            var d = document.createElement('div');
+            d.innerHTML = '<div style="font-weight:800;font-size:.9em;margin-bottom:4px">' + c[0] + '</div>';
+            var r = document.createElement('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+            c[1].forEach(function (x) {
+                var b = D.gomb('', '', function () { if (epit.length >= 7) { return; } epit.push({sz: x, t: c[2]}); D.torol(); rajz(); });
+                b.textContent = x; b.style.cssText = 'padding:6px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-family:monospace;border:2px solid ' + (c[2] === 'nev' ? '#E0912F' : '#cfd8e3') + ';background:#fff';
+                r.appendChild(b);
+            });
+            d.appendChild(r); D.$('cs').appendChild(d);
+        });
+        var nb = D.gomb('', '', function () { nagy = !nagy; nb.style.background = nagy ? '#E6F4EC' : '#fff'; D.torol(); rajz(); });
+        nb.textContent = D.T('Aa  Nagy kezdőbetűk', 'Aa  Mayúsculas iniciales'); nb.style.cssText = 'padding:6px 12px;border-radius:10px;font-weight:800;cursor:pointer;border:2px solid #cfd8e3;background:#fff;justify-self:start';
+        D.$('cs').appendChild(nb);
+        function szoveg() { return epit.map(function (e) { return (nagy && (e.t === 'szo')) ? e.sz.charAt(0).toUpperCase() + e.sz.slice(1) : e.sz; }).join(''); }
+        function ertek() {
+            var s = szoveg(), p = 0, h = [];
+            if (s.length >= 12) { p += 2; } else if (s.length >= 8) { p += 1; h.push(D.T('legyen hosszabb (12+ jel)', 'más larga (12+ caracteres)')); } else { h.push(D.T('túl rövid', 'demasiado corta')); }
+            if (/[0-9]/.test(s)) { p++; } else { h.push(D.T('kell bele szám', 'falta un número')); }
+            if (/[!#?*]/.test(s)) { p++; } else { h.push(D.T('kell bele jel (! # ?)', 'falta un símbolo (! # ?)')); }
+            if (/[A-ZÁÉÍÓÖŐÚÜŰÑ]/.test(s.replace(/Bence|Kiss|Lucía|Pérez/g, ''))) { p++; } else { h.push(D.T('legyen benne nagybetű', 'falta una mayúscula')); }
+            if (epit.filter(function (e) { return e.t === 'szo'; }).length >= 2) { p++; } else { h.push(D.T('legalább 2 szó', 'al menos 2 palabras')); }
+            var nev = epit.some(function (e) { return e.t === 'nev'; });
+            if (nev) { p -= 3; h.unshift(D.T('⚠️ a neved könnyen kitalálható – vedd ki!', '⚠️ tu nombre es fácil de adivinar: ¡quítalo!')); }
+            if (epit.some(function (e) { return e.sz === '123' || e.sz === '2016'; })) { p -= 1; h.push(D.T('a 123 és a születési év könnyű tipp', '123 o el año de nacimiento son fáciles')); }
+            return {p: Math.max(0, p), h: h, nev: nev};
+        }
+        function rajz() {
+            var k = D.$('ki'); k.innerHTML = '';
+            if (!epit.length) { k.innerHTML = '<span style="opacity:.5">' + D.T('(koppints a darabokra)', '(toca las piezas)') + '</span>'; }
+            epit.forEach(function (e, i) { var s = document.createElement('span'); s.textContent = (nagy && e.t === 'szo') ? e.sz.charAt(0).toUpperCase() + e.sz.slice(1) : e.sz;
+                s.style.cssText = 'padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);cursor:pointer'; s.title = 'x';
+                s.onclick = function () { if (!D.kesz()) { epit.splice(i, 1); D.torol(); rajz(); } }; k.appendChild(s); });
+            var e = ertek(), szint = e.p >= 6 ? 3 : e.p >= 4 ? 2 : e.p >= 2 ? 1 : 0;
+            var SZ = [['#E04F86', D.T('Gyenge', 'Débil')], ['#E0912F', D.T('Közepes', 'Regular')], ['#2E9E6A', D.T('Erős', 'Fuerte')], ['#1F7A4D', D.T('Szuper erős! 💪', '¡Superfuerte! 💪')]];
+            D.$('mero').style.width = (epit.length ? Math.max(8, Math.min(100, e.p / 6 * 100)) : 0) + '%'; D.$('mero').style.background = SZ[szint][0];
+            D.$('mszo').textContent = epit.length ? SZ[szint][1] : ''; D.$('mszo').style.color = SZ[szint][0];
+            D.$('hiany').textContent = epit.length && e.h.length ? D.T('Tipp: ', 'Pista: ') + e.h.join(' · ') : '';
+        }
+        rajz();
+        D.ellenoriz(function () {
+            if (!epit.length) { return {hianyzik: D.T('Előbb építs egy jelszót!', '¡Primero construye una contraseña!')}; }
+            var e = ertek();
+            if (e.p >= 5 && !e.nev) { return {jo: true, uzenet: D.T('Ez erős jelszó! Szabály: hosszú, van benne szám, jel és nagybetű – és nincs benne a neved.', '¡Contraseña fuerte! Regla: larga, con número, símbolo y mayúscula, y sin tu nombre.'),
+                valasz: D.T('Építettem egy erős gyakorló jelszót (' + szoveg().length + ' jel, szám, jel, nagybetű, név nélkül).', 'Construí una contraseña de práctica fuerte (' + szoveg().length + ' caracteres, con número, símbolo y mayúscula, sin nombre).')}; }
+            return {jo: false, uzenet: D.T('Még nem elég erős: ', 'Aún no es bastante fuerte: ') + e.h.join(' · '),
+                valasz: D.T('A gyakorló jelszavam még gyenge volt (' + e.h.join(', ') + ').', 'Mi contraseña de práctica era débil (' + e.h.join(', ') + ').')};
+        });
+    };
+
+    /* ── GYANÚS ÜZENET – Feladat-próba: „gyanús üzenet, online biztonság” ── */
+    DM.gyanus = function (f, D) {
+        var M = D.es ? {felado: 'Número desconocido', reszek: [['¡Hola! ¡Has ganado un móvil nuevo! 🎁', true, 'Un desconocido regala algo: es un cebo.'], ['Solo pulsa aquí: movil-regalo.xyz', true, 'Enlace desconocido: ¡no lo pulses!'],
+                ['Date prisa, ¡solo quedan 10 minutos!', true, 'Meter prisa es un truco para que no pienses.'], ['Dime tu contraseña', true, 'La contraseña no se da a nadie.'], ['¡Que tengas buen día!', false, '']]}
+            : {felado: 'Ismeretlen szám', reszek: [['Szia! Nyertél egy új telefont! 🎁', true, 'Ismeretlen ad ajándékot – ez csali.'], ['Csak kattints ide: telefon-ajandek.xyz', true, 'Ismeretlen link – ne kattints!'],
+                ['Siess, csak 10 perced van!', true, 'A sürgetés trükk, hogy ne gondolkodj.'], ['Írd meg a jelszavadat!', true, 'Jelszót senkinek nem adunk meg.'], ['Szép napot!', false, '']]};
+        var m = f.reszek ? f : M, jel = m.reszek.map(function () { return false; });
+        D.html('<div class="allas">' + D.T('🕵️ Koppints az üzenet minden GYANÚS részére!', '🕵️ ¡Toca cada parte SOSPECHOSA del mensaje!') + '</div>' +
+            '<div style="max-width:440px;margin:8px auto;border-radius:18px;background:#ECE5DD;padding:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)">' +
+            '<div style="display:flex;align-items:center;gap:8px;font-weight:900;margin-bottom:8px"><span style="width:34px;height:34px;border-radius:50%;background:#9aa5b1;display:inline-flex;align-items:center;justify-content:center;color:#fff">?</span><span data-id="fel"></span></div>' +
+            '<div data-id="buborek" style="background:#fff;border-radius:4px 14px 14px 14px;padding:10px 12px;line-height:1.9;font-size:1.05em"></div></div>' +
+            '<div data-id="magy" style="max-width:440px;margin:6px auto;display:grid;gap:6px"></div>');
+        D.$('fel').textContent = m.felado || (D.es ? 'Desconocido' : 'Ismeretlen');
+        function rajz(ell) {
+            var b = D.$('buborek'); b.innerHTML = '';
+            m.reszek.forEach(function (r, i) {
+                var s = document.createElement('span'); s.textContent = r[0] + ' ';
+                var rossz = ell && jel[i] !== !!r[1];
+                s.style.cssText = 'cursor:pointer;padding:2px 3px;border-radius:6px;' + (jel[i] ? 'background:#FFD1DC;box-shadow:inset 0 -3px 0 #E04F86;' : '') + (rossz ? 'outline:2px dashed #E0912F;' : '');
+                s.onclick = function () { if (D.kesz()) { return; } jel[i] = !jel[i]; D.torol(); rajz(); };
+                b.appendChild(s);
+            });
+        }
+        rajz();
+        D.ellenoriz(function () {
+            if (jel.indexOf(true) < 0) { return {hianyzik: D.T('Koppints a gyanús részekre – pirossal jelölöm őket.', 'Toca las partes sospechosas: las marco en rojo.')}; }
+            var kimaradt = m.reszek.filter(function (r, i) { return r[1] && !jel[i]; }).length, felesleg = m.reszek.filter(function (r, i) { return !r[1] && jel[i]; }).length;
+            if (!kimaradt && !felesleg) {
+                D.$('magy').innerHTML = '';
+                m.reszek.forEach(function (r) { if (r[1] && r[2]) { var d = document.createElement('div'); d.style.cssText = 'padding:6px 10px;border-radius:10px;background:#FFF0F3;font-weight:700;font-size:.92em';
+                    d.textContent = '🚩 ' + r[2]; D.$('magy').appendChild(d); } });
+                return {jo: true, uzenet: D.T('Megtaláltad mind! Ilyenkor: nem válaszolsz, nem kattintasz, és szólsz egy felnőttnek.', '¡Las encontraste todas! En ese caso: no contestas, no pulsas y avisas a un adulto.'),
+                    valasz: D.T('Megtaláltam a gyanús üzenet minden csapdáját.', 'Encontré todas las trampas del mensaje sospechoso.')}; }
+            rajz(true);
+            return {jo: false, uzenet: (kimaradt ? D.T(kimaradt + ' gyanús rész még nincs megjelölve. ', 'Faltan ' + kimaradt + ' partes sospechosas. ') : '') +
+                    (felesleg ? D.T(felesleg + ' rész ártalmatlan – azt vedd le!', felesleg + ' parte(s) son inofensivas: ¡quítalas!') : ''),
+                valasz: D.T('A gyanús üzenetben nem találtam meg mindent (segítséggel).', 'En el mensaje sospechoso no lo encontré todo (con ayuda).')};
+        });
+    };
+
+    /* ── TÁBLÁZATKEZELŐ – Feladat-próba: „táblázat, cella, képlet” ── */
+    DM.tablazat = function (f, D) {
+        var fej = f.fejlec || (D.es ? ['Mes', 'Helados vendidos', 'Tés vendidos'] : ['Hónap', 'Eladott fagyi', 'Eladott tea']);
+        var ert = f.ertekek || (D.es ? [['Junio', 120, 15], ['Julio', 180, 10], ['Agosto', 150, 20]] : [['Június', 120, 15], ['Július', 180, 10], ['Augusztus', 150, 20]]);
+        var n = ert.length, lepes = 0, elsore = 0, hiba = 0, szam = '';
+        var celSor = 2 + Math.floor(Math.random() * n), celOszl = Math.random() < .5 ? 'B' : 'C';
+        var osszOszl = celOszl === 'B' ? 'C' : 'B', oi = osszOszl === 'B' ? 1 : 2, ossz = ert.reduce(function (a, r) { return a + r[oi]; }, 0);
+        var SZUM = D.es ? 'SUMA' : 'SZUM', ATL = D.es ? 'PROMEDIO' : 'ÁTLAG', vege = n + 1;
+        var kep = [['=' + SZUM + '(' + osszOszl + '2:' + osszOszl + vege + ')', true], ['=' + SZUM + '(A2:A' + vege + ')', false],
+            ['=' + osszOszl + '2+' + osszOszl + vege, false], ['=' + ATL + '(' + osszOszl + '2:' + osszOszl + vege + ')', false]];
+        kep = D.kever(kep);
+        D.html('<div class="allas" data-id="fel"></div><div style="overflow-x:auto"><table data-id="t" style="border-collapse:collapse;margin:8px auto;font-weight:700;font-size:.95em"></table></div>' +
+            '<div data-id="also" style="text-align:center"></div>');
+        function cella(sor, o) { return o + sor; }
+        function tabla(jelol) {
+            var t = D.$('t'), h = '<tr><th style="background:#e8edf2;width:34px"></th>';
+            ['A', 'B', 'C'].forEach(function (o) { h += '<th style="background:#e8edf2;padding:4px 10px;border:1px solid #cfd8e3">' + o + '</th>'; }); h += '</tr>';
+            for (var s = 1; s <= n + 1; s++) {
+                h += '<tr><th style="background:#e8edf2;padding:4px 8px;border:1px solid #cfd8e3">' + s + '</th>';
+                ['A', 'B', 'C'].forEach(function (o, k) { var v = s === 1 ? fej[k] : ert[s - 2][k];
+                    var ki = jelol && jelol.indexOf(o + s) >= 0;
+                    h += '<td data-c="' + o + s + '" style="padding:6px 12px;border:1px solid #cfd8e3;cursor:pointer;min-width:60px;text-align:' + (k ? 'right' : 'left') + ';' +
+                        (s === 1 ? 'background:#F3F6F9;' : '') + (ki ? 'background:#DDF3E6;outline:3px solid #1F7A4D;' : '') + '">' + String(v).replace(/</g, '&lt;') + '</td>'; });
+                h += '</tr>';
+            }
+            t.innerHTML = h;
+            Array.prototype.forEach.call(t.querySelectorAll('td'), function (td) { td.onclick = function () { katt(td.getAttribute('data-c'), td); }; });
+        }
+        function jo(uz, kov) { if (!hiba) { elsore++; } D.hang('sine', 880); D.jelez(true, uz); hiba = 0; setTimeout(function () { D.torol(); kov(); }, 1500); }
+        function rossz(uz) { hiba++; D.hang('square', 200); D.jelez(false, uz); }
+        function katt(c, td) { if (D.kesz() || lepes !== 0) { return; }
+            if (c === cella(celSor, celOszl)) { tabla([c]); jo(D.T('Igen, ez a <b>' + c + '</b>: ' + celOszl + ' oszlop, ' + celSor + '. sor.', 'Sí, es <b>' + c + '</b>: columna ' + celOszl + ', fila ' + celSor + '.'), l1); }
+            else { D.animal(td, 'rezeg'); rossz(hiba >= 1 ? D.T('Előbb az oszlop BETŰJÉT keresd fent (' + celOszl + '), aztán a sor SZÁMÁT bal oldalt (' + celSor + ').', 'Busca primero la LETRA de la columna arriba (' + celOszl + ') y luego el NÚMERO de fila a la izquierda (' + celSor + ').')
+                : D.T('Ez a ' + c + ' cella. A cella neve: oszlop betűje + sor száma.', 'Esa es la celda ' + c + '. El nombre es: letra de columna + número de fila.')); } }
+        function l0() { lepes = 0; D.$('fel').innerHTML = D.T('1/3 · Koppints a <b>' + celOszl + celSor + '</b> cellára!', '1/3 · ¡Toca la celda <b>' + celOszl + celSor + '</b>!'); tabla(); }
+        function l1() { lepes = 1; var oszlNev = fej[oi];
+            D.$('fel').innerHTML = D.T('2/3 · Mennyi a <b>' + osszOszl + '</b> oszlop (' + oszlNev + ') összege?', '2/3 · ¿Cuánto suma la columna <b>' + osszOszl + '</b> (' + oszlNev + ')?');
+            var jl = []; for (var s = 2; s <= n + 1; s++) { jl.push(osszOszl + s); } tabla(jl);
+            var a = D.$('also'); a.innerHTML = '<div data-id="kij" style="font-size:1.8em;font-weight:900;min-height:1.2em">_</div><div data-id="bil"></div><div data-id="gb" class="gombok" style="justify-content:center"></div>';
+            szam = ''; D.billentyuzet(D.$('bil'), function (k) { if (k === '⌫') { szam = szam.slice(0, -1); } else if (k !== ',' && szam.length < 5) { szam += k; } D.$('kij').textContent = szam || '_'; D.torol(); });
+            D.$('gb').appendChild(D.gomb(D.T('Ennyi ✔', 'Esto ✔'), 'fo', function () { var x = parseInt(szam, 10);
+                if (x === ossz) { jo(D.T('Pontosan: ' + ossz + '!', '¡Exacto: ' + ossz + '!'), l2); }
+                else { rossz(hiba >= 1 ? D.T('Add össze a zölddel jelölt számokat: ' + ert.map(function (r) { return r[oi]; }).join(' + '), 'Suma los números marcados en verde: ' + ert.map(function (r) { return r[oi]; }).join(' + '))
+                    : D.T('Nem ennyi. Nézd meg újra a kijelölt cellákat!', 'No es eso. ¡Mira otra vez las celdas marcadas!')); } })); }
+        function l2() { lepes = 2; D.$('fel').innerHTML = D.T('3/3 · Melyik képlet számolja ki ezt az összeget a táblázatban?', '3/3 · ¿Qué fórmula calcula esta suma en la hoja?');
+            var a = D.$('also'); a.innerHTML = ''; var r = document.createElement('div'); r.style.cssText = 'display:grid;gap:6px;max-width:320px;margin:0 auto';
+            kep.forEach(function (k) { var b = D.gomb('', '', function () {
+                    if (k[1]) { Array.prototype.forEach.call(r.children, function (c) { c.disabled = true; }); b.style.background = '#E6F4EC';
+                        if (!hiba) { elsore++; } D.hang('sine', 880);
+                        D.vege(true, D.T('Így van: <b>' + k[0] + '</b> – összeadja a ' + osszOszl + '2-től ' + osszOszl + vege + '-ig tartó cellákat. ' + '⭐'.repeat(Math.max(1, elsore)),
+                            'Correcto: <b>' + k[0] + '</b> suma las celdas de ' + osszOszl + '2 a ' + osszOszl + vege + '. ' + '⭐'.repeat(Math.max(1, elsore))),
+                            D.T('A táblázatos feladatból ' + elsore + '/3 lépés ment elsőre (cella, összeg, képlet).', 'En la hoja de cálculo acerté ' + elsore + '/3 pasos a la primera (celda, suma, fórmula).')); return; }
+                    b.disabled = true; rossz(/A2/.test(k[0]) ? D.T('Az A oszlopban szavak vannak, azokat nem lehet összeadni.', 'En la columna A hay palabras: no se pueden sumar.')
+                        : /\+/.test(k[0]) ? D.T('Ez csak két cellát ad össze, a középsőt kihagyja.', 'Esto solo suma dos celdas y se salta las de en medio.')
+                        : D.T('Az ÁTLAG átlagot számol, nem összeget.', 'PROMEDIO calcula la media, no la suma.')); });
+                b.textContent = k[0]; b.style.cssText = 'padding:9px 12px;border-radius:10px;border:2px solid #cfd8e3;background:#fff;font-family:monospace;font-size:1.1em;font-weight:800;cursor:pointer'; r.appendChild(b); });
+            a.appendChild(r); }
+        l0();
     };
 
     DM.nagybetu = function (f, D) {

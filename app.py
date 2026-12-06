@@ -7640,6 +7640,60 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out[kulcs] = tiszta
         return out
 
+    # ══ DIGITÁLIS KULTÚRA (fix349, 12-06): eddig 1–2 felület (robot, binaris).
+    #    Feladat-próba: „jelszó…”, „gyanús üzenet…”, „táblázat…”. HU + ES. ══
+    if tipus == "jelszo":
+        return {"tipus": "jelszo", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¡Construye una contraseña fuerte con las piezas!" if es_tanterv else "Építs erős jelszót a darabokból!")}
+
+    if tipus == "gyanus":
+        reszek = adat.get("reszek")
+        if reszek is not None:
+            if not isinstance(reszek, list) or not (3 <= len(reszek) <= 10):
+                return None
+            tiszta, gy = [], 0
+            for r in reszek:
+                if not isinstance(r, (list, tuple)) or len(r) < 2:
+                    return None
+                sz = _rov(r[0], 140)
+                if not sz:
+                    return None
+                ok = _rov(r[2], 140) if len(r) > 2 else ""
+                g = r[1] is True or str(r[1]).strip().lower() in ("true", "1", "igen", "si", "sí", "yes")
+                gy += g
+                tiszta.append([sz, g, ok or ""])
+            if not (1 <= gy < len(tiszta)):
+                return None
+            reszek = tiszta
+        out = {"tipus": "gyanus", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Toca las partes sospechosas del mensaje." if es_tanterv else "Koppints az üzenet gyanús részeire!")}
+        felado = _rov(adat.get("felado"), 60)
+        if reszek is not None:
+            out["reszek"] = reszek
+        if felado:
+            out["felado"] = felado
+        return out
+
+    if tipus == "tablazat":
+        try:
+            ertekek = adat.get("ertekek")
+            if ertekek is not None:
+                if not isinstance(ertekek, list) or not (2 <= len(ertekek) <= 5):
+                    return None
+                ertekek = [[_rov(r[0], 20), int(r[1]), int(r[2])] for r in ertekek]
+                if not all(r[0] for r in ertekek) or not all(0 <= r[1] <= 999 and 0 <= r[2] <= 999 for r in ertekek):
+                    return None
+        except Exception:
+            return None
+        out = {"tipus": "tablazat", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Hoja de cálculo: encuentra las celdas y calcula." if es_tanterv else "Táblázatkezelő: keresd meg a cellákat, és számolj!")}
+        fej = adat.get("fejlec")
+        if isinstance(fej, list) and len(fej) == 3 and all(_rov(x, 20) for x in fej):
+            out["fejlec"] = [_rov(x, 20) for x in fej]
+        if ertekek is not None:
+            out["ertekek"] = ertekek
+        return out
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -12126,6 +12180,25 @@ _DM_FELULETEK = [
      'CREA UNA ESCENA (teatro) – el niño elige con tarjetas un personaje, un lugar y un problema; después TÚ le ayudas a inventar, representar o escribir una escena corta (pregunta: ¿qué dice el personaje? ¿cómo lo resuelve?). Opcionales "szereplok", "helyszinek", "gondok": 2–4 [emoji, texto]:\n'
      '   <FELADAT>{"tipus":"jelenet","szereplok":[["🧙","un mago despistado"],["🐶","un perro que habla"],["👧","una niña valiente"]],"helyszinek":[["🏫","el colegio"],["🌲","el bosque"],["🚀","una nave espacial"]],"gondok":[["🔑","se perdió la llave"],["⛈️","llega una tormenta"],["😢","alguien se ha enfadado"]]}</FELADAT>',
      'dráma, jelenet, szerepjáték, történet  → jelenet', 'teatro, escena, juego de roles       → jelenet'),
+    # fix349 (12-06): DIGITÁLIS KULTÚRA – eddig csak a robot és a binaris volt.
+    ("jelszo", {"digit"}, 3, 8,
+     'ERŐS JELSZÓ – a gyerek darabokból (szavak, szám, jel) jelszót épít, egy mérő mutatja, mennyire erős, és megmondja, mi hiányzik (hossz, szám, jel, nagybetű, ne legyen benne a neve). Valódi jelszót NEM kér. Nincs paramétere:\n'
+     '   <FELADAT>{"tipus":"jelszo"}</FELADAT>',
+     'CONTRASEÑA FUERTE – el niño construye una contraseña con piezas (palabras, número, símbolo); un medidor indica lo fuerte que es y qué falta (longitud, número, símbolo, mayúscula, que no lleve su nombre). NO pide contraseñas reales. Sin parámetros:\n'
+     '   <FELADAT>{"tipus":"jelszo"}</FELADAT>',
+     'jelszó, internetbiztonság, fiók        → jelszo', 'contraseña, seguridad en internet    → jelszo'),
+    ("gyanus", {"digit", "etika"}, 2, 8,
+     'GYANÚS ÜZENET – egy chat-üzenet részekre bontva; a gyerek a GYANÚS részekre koppint (jelszót kér, sürget, idegen link, ajándékot ígér, titkot kér). "reszek": 3–10 [szövegrész, gyanús-e (true/false), rövid magyarázat], "felado" opcionális:\n'
+     '   <FELADAT>{"tipus":"gyanus","felado":"Ismeretlen szám","reszek":[["Szia! Nyertél egy új telefont! 🎁",true,"Ismeretlen ad ajándékot – ez csali."],["Csak kattints ide: telefon-ajandek.xyz",true,"Ismeretlen link – ne kattints!"],["Írd meg a jelszavadat,",true,"Jelszót senkinek nem adunk meg."],["és a címedet is.",true,"Személyes adat – nem adjuk ki."],["Szép napot!",false,""]]}</FELADAT>',
+     'MENSAJE SOSPECHOSO – un mensaje de chat dividido en partes; el niño toca las partes SOSPECHOSAS (pide contraseña, mete prisa, enlace raro, promete regalos, pide secretos). "reszek": 3–10 [trozo, ¿sospechoso? (true/false), explicación corta], "felado" opcional:\n'
+     '   <FELADAT>{"tipus":"gyanus","felado":"Número desconocido","reszek":[["¡Hola! ¡Has ganado un móvil nuevo! 🎁",true,"Un desconocido regala algo: es un cebo."],["Solo pulsa aquí: movil-regalo.xyz",true,"Enlace desconocido: ¡no lo pulses!"],["Dime tu contraseña",true,"La contraseña no se da a nadie."],["y tu dirección.",true,"Dato personal: no se comparte."],["¡Que tengas buen día!",false,""]]}</FELADAT>',
+     'gyanús üzenet, adathalászat, online biztonság → gyanus', 'mensaje sospechoso, engaño, seguridad → gyanus'),
+    ("tablazat", {"digit", "matek"}, 5, 8,
+     'TÁBLÁZATKEZELŐ – kis táblázat (A, B, C oszlop, 1–6. sor) mint az Excelben: a gyerek megkeresi a kért cellát (pl. B3), aztán kiszámolja egy oszlop összegét, és kiválasztja a jó képletet (=SZUM(B2:B4)). "ertekek": 2–5 sor [név, szám, szám], "fejlec": 3 oszlopnév:\n'
+     '   <FELADAT>{"tipus":"tablazat","fejlec":["Hónap","Eladott fagyi","Eladott tea"],"ertekek":[["Június",120,15],["Július",180,10],["Augusztus",150,20]]}</FELADAT>',
+     'HOJA DE CÁLCULO – una tabla pequeña (columnas A, B, C, filas 1–6) como en Excel: el niño busca la celda pedida (p. ej. B3), calcula la suma de una columna y elige la fórmula correcta (=SUMA(B2:B4)). "ertekek": 2–5 filas [nombre, número, número], "fejlec": 3 nombres de columna:\n'
+     '   <FELADAT>{"tipus":"tablazat","fejlec":["Mes","Helados vendidos","Tés vendidos"],"ertekek":[["Junio",120,15],["Julio",180,10],["Agosto",150,20]]}</FELADAT>',
+     'táblázat, cella, képlet, Excel, SZUM    → tablazat', 'hoja de cálculo, celda, fórmula, SUMA → tablazat'),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
