@@ -10488,75 +10488,61 @@
 
     /* ══ TESTNEVELÉS (fix345, 12-06) – eddig egy saját felület sem volt hozzá. HU + ES. ══ */
 
-    /* ── MOZOGJ VELEM! – Feladat-próba: „mozgás, torna, bemelegítés” ── */
+    /* ── MOZOGJ VELEM! (videóval, fix347) – Feladat-próba: „mozgás, torna, bemelegítés” ── */
     DM.mozdulat = function (f, D) {
+        /* fix347 (12-06, Sándor: „a pálcikaember gagyi”): a gyakorlatot a kabala fiú/lány mutatja
+           VIDEÓN (static/video/mozgas, Hollywood-minőség). A videók ismétlődnek; a számláló a videó
+           saját ütemére lép (az ismétlések időpontjait Claude mérte ki a videókból). */
         var NEV = {terpesz: ['terpeszugrás', 'saltos de tijera'], guggolas: ['guggolás', 'sentadillas'], karkorzes: ['karkörzés', 'círculos de brazos'],
-            futas: ['helyben futás', 'correr en el sitio'], egylab: ['egy lábon állás', 'equilibrio en un pie'], nyujtas: ['oldalra hajlás', 'estiramiento lateral']};
-        var TEMPO = {terpesz: 1100, guggolas: 2200, karkorzes: 1000, futas: 700, egylab: 1000, nyujtas: 3000};
+            futas: ['helyben futás (lépés)', 'correr en el sitio (pasos)'], egylab: ['egy lábon állás', 'equilibrio en un pie'], nyujtas: ['oldalra hajlás', 'estiramiento lateral']};
+        var UTEM = {terpesz: [0.29, 1.21, 2.21, 3.25, 4.25, 5.25], guggolas: [0.7, 3.7], karkorzes: [0.41, 1.33, 2.08, 2.87, 3.62, 4.29],
+            futas: [0.01, 0.54, 1.0, 1.42, 1.79, 2.13, 2.63, 2.96, 3.25, 3.58, 3.92, 4.29, 4.67, 5.0, 5.37, 5.71], egylab: null, nyujtas: [0.58, 2.46, 4.38, 5.92]};
         var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : [['terpesz', 10], ['guggolas', 6], ['egylab', 10]];
-        var ix = 0, db = 0, fut = false, t0 = 0, raf = null, kesz = [];
+        var ix = 0, db = 0, fut = false, raf = null, kesz = [], elozo = 0, ido = 0;
         D.html('<div class="allas" data-id="cim"></div>' +
-            '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 200 200" style="width:230px;max-width:70vw;height:auto;background:linear-gradient(#EAF6FF,#fff 70%,#E6F4EC);border-radius:18px"></svg></div>' +
+            '<div style="display:flex;justify-content:center"><video data-id="vid" muted playsinline loop preload="auto" ' +
+            'style="width:260px;max-width:72vw;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#EAF6FF;box-shadow:0 6px 18px rgba(14,42,30,.18)"></video></div>' +
             '<div data-id="szam" style="text-align:center;font-size:2.2em;font-weight:900;color:#1F7A4D;min-height:1.3em"></div>' +
             '<div data-id="gb" class="gombok" style="justify-content:center"></div>');
-        var sv = D.$('sv');
-        D.el('rect', {x: 0, y: 178, width: 200, height: 22, fill: '#BFE3C9'}, sv);
-        var vonal = {}, fej;
-        ['torzs', 'lc', 'lk', 'rc', 'rk', 'lka', 'lalk', 'rka', 'ralk'].forEach(function (k) {
-            vonal[k] = D.el('line', {stroke: '#1F4E79', 'stroke-width': 9, 'stroke-linecap': 'round'}, sv); });
-        fej = D.el('circle', {r: 13, fill: '#FFD7A8', stroke: '#1F4E79', 'stroke-width': 4}, sv);
-        var arc = D.el('path', {d: '', stroke: '#1F4E79', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round'}, sv);
-        function v(k, a, b) { vonal[k].setAttribute('x1', a[0]); vonal[k].setAttribute('y1', a[1]); vonal[k].setAttribute('x2', b[0]); vonal[k].setAttribute('y2', b[1]); }
-        function kar(S, fok, h) { var r = fok * Math.PI / 180; return [S[0] + h * Math.sin(r), S[1] + h * Math.cos(r)]; }
-        function poz(tip, t) {
-            var s = (1 - Math.cos(2 * Math.PI * t)) / 2, H = [100, 125], S = [100, 76], la = 18, ra = 18, ld = null, rd = null;
-            var lK = [92, 151], lF = [90, 176], rK = [108, 151], rF = [110, 176], dx = 0;
-            if (tip === 'terpesz') { var u = s; la = ra = 15 + 145 * u; var e = 10 + 22 * u, ugr = -10 * Math.sin(Math.PI * u);
-                H = [100, 125 + ugr]; S = [100, 76 + ugr]; lF = [100 - e, 176 + ugr * 0.3]; rF = [100 + e, 176 + ugr * 0.3];
-                lK = [(H[0] - 7 + lF[0]) / 2, (H[1] + lF[1]) / 2]; rK = [(H[0] + 7 + rF[0]) / 2, (H[1] + rF[1]) / 2]; }
-            else if (tip === 'guggolas') { H = [100, 125 + 26 * s]; S = [100, 76 + 26 * s]; la = ra = 15 + 75 * s;
-                lK = [100 - 9 - 16 * s, (H[1] + 176) / 2]; rK = [100 + 9 + 16 * s, (H[1] + 176) / 2]; }
-            else if (tip === 'karkorzes') { la = ra = 90 + 22 * Math.sin(2 * Math.PI * t); }
-            else if (tip === 'futas') { var bl = Math.max(0, Math.sin(2 * Math.PI * t)), br = Math.max(0, -Math.sin(2 * Math.PI * t)), bob = -3 * (bl + br);
-                H = [100, 125 + bob]; S = [100, 76 + bob]; lK = [92, 151 - 20 * bl + bob]; lF = [91, 176 - 26 * bl + bob * 0.2]; rK = [108, 151 - 20 * br + bob]; rF = [109, 176 - 26 * br + bob * 0.2];
-                la = 15 + 50 * br; ra = 15 + 50 * bl; }
-            else if (tip === 'egylab') { var w = 3 * Math.sin(2 * Math.PI * t); la = ra = 88 + w; rK = [112, 138]; rF = [104, 156]; dx = w * 0.4; }
-            else if (tip === 'nyujtas') { var o = Math.sin(2 * Math.PI * t); S = [100 + 16 * o, 78]; la = 168 + 34 * o; ra = 168 - 34 * o; dx = 0; }
-            S = [S[0] + dx, S[1]];
-            return {H: H, S: S, la: la, ra: ra, lK: lK, lF: lF, rK: rK, rF: rF};
-        }
-        function rajzol(p) {
-            v('torzs', p.H, p.S); v('lc', [p.H[0] - 5, p.H[1]], p.lK); v('lk', p.lK, p.lF); v('rc', [p.H[0] + 5, p.H[1]], p.rK); v('rk', p.rK, p.rF);
-            var lS = [p.S[0] - 8, p.S[1] + 2], rS = [p.S[0] + 8, p.S[1] + 2];
-            var lE = kar(lS, -p.la, 22), lH = kar(lS, -p.la, 42), rE = kar(rS, p.ra, 22), rH = kar(rS, p.ra, 42);
-            v('lka', lS, lE); v('lalk', lE, lH); v('rka', rS, rE); v('ralk', rE, rH);
-            var fx = p.S[0] + (p.S[0] - p.H[0]) * 0.32, fy = p.S[1] - 18;
-            fej.setAttribute('cx', fx); fej.setAttribute('cy', fy);
-            arc.setAttribute('d', 'M' + (fx - 6) + ' ' + (fy + 3) + ' Q' + fx + ' ' + (fy + 9) + ' ' + (fx + 6) + ' ' + (fy + 3));
-        }
+        var vid = D.$('vid');
         function akt() { return lista[ix]; }
+        function betolt() { var n = akt()[0]; vid.poster = '/static/video/mozgas/' + n + '.jpg'; vid.src = '/static/video/mozgas/' + n + '.mp4'; try { vid.load(); } catch (e) {} }
         function felirat() { var g = akt(), n = NEV[g[0]] || [g[0], g[0]];
             D.$('cim').innerHTML = (ix + 1) + '/' + lista.length + ' · <b>' + D.T(n[0], n[1]) + '</b> · ' +
                 (g[0] === 'egylab' ? g[1] + D.T(' mp', ' s') : g[1] + D.T(' db', ' veces')); }
-        function gombok(mit) { var gb = D.$('gb'); gb.innerHTML = ''; mit.forEach(function (m) { var b = D.gomb(m[0], m[2] || 'fo', m[1]); gb.appendChild(b); }); }
-        function lepes(t) {
-            var g = akt(), per = TEMPO[g[0]] || 1200, el = t - t0;
-            rajzol(poz(g[0], (el % per) / per));
-            var most = g[0] === 'egylab' ? Math.floor(el / 1000) : Math.floor(el / per);
-            if (most > db) { db = most; D.hang('sine', db >= g[1] ? 880 : 660); }
-            D.$('szam').textContent = g[0] === 'egylab' ? Math.max(0, g[1] - db) + D.T(' mp', ' s') : Math.min(db, g[1]) + ' / ' + g[1];
-            if (db >= g[1]) { fut = false; kesz.push(g); rajzol(poz('allas', 0)); D.hang('triangle', 1046, 0.12);
-                ix++; if (ix < lista.length) { D.$('szam').textContent = '👍'; felirat(); gombok([[D.T('Jöhet a következő ▶', '¡Siguiente! ▶'), indit]]); }
-                else { vege(); } return; }
-            if (fut) { raf = requestAnimationFrame(lepes); }
+        function gombok(mit) { var gb = D.$('gb'); gb.innerHTML = ''; mit.forEach(function (m) { gb.appendChild(D.gomb(m[0], m[2] || 'fo', m[1])); }); }
+        function lep() { D.hang('sine', 660); }
+        function figyel(t) {
+            if (!fut) { return; }
+            var g = akt(), most = vid.currentTime || 0, u = UTEM[g[0]];
+            if (!u) {   /* egy lábon állás: másodperceket számol, amíg a videó megy */
+                if (!vid.paused) { var dt = Math.max(0, Math.min(0.25, most - elozo)); if (most < elozo) { dt = 0.04; } ido += dt; }
+                var mp = Math.floor(ido); if (mp > db) { db = mp; lep(); }
+                D.$('szam').textContent = Math.max(0, g[1] - db) + D.T(' mp', ' s');
+            } else {
+                var atlep = most >= elozo ? u.filter(function (x) { return x > elozo && x <= most; }).length
+                    : u.filter(function (x) { return x > elozo || x <= most; }).length;   /* a videó újraindult */
+                if (atlep) { db += atlep; lep(); }
+                D.$('szam').textContent = Math.min(db, g[1]) + ' / ' + g[1];
+            }
+            elozo = most;
+            if (db >= g[1]) { fut = false; vid.pause(); kesz.push(g); D.hang('triangle', 1046, 0.12);
+                ix++;
+                if (ix < lista.length) { D.$('szam').textContent = '👍'; felirat(); betolt(); gombok([[D.T('Jöhet a következő ▶', '¡Siguiente! ▶'), indit]]); }
+                else { vege(); }
+                return; }
+            raf = requestAnimationFrame(figyel);
         }
         function indit() { var n = 3; gombok([]);
+            try { vid.currentTime = 0; } catch (e) {}
             (function vissza() { D.$('szam').textContent = n > 0 ? n : D.T('Rajta!', '¡Ya!'); D.hang('sine', n > 0 ? 520 : 780);
                 if (n-- > 0) { setTimeout(vissza, 750); return; }
-                db = 0; fut = true; t0 = performance.now(); raf = requestAnimationFrame(lepes);
-                gombok([[D.T('⏸ Szünet', '⏸ Pausa'), function () { fut = false; cancelAnimationFrame(raf); var el = performance.now() - t0;
-                    gombok([[D.T('▶ Folytatom', '▶ Sigo'), function () { t0 = performance.now() - el; fut = true; raf = requestAnimationFrame(lepes);
-                        gombok([]); }]]); }, ' ']]); })();
+                db = 0; ido = 0; elozo = 0; fut = true;
+                var p = vid.play(); if (p && p.catch) { p.catch(function () {}); }
+                raf = requestAnimationFrame(figyel);
+                gombok([[D.T('⏸ Szünet', '⏸ Pausa'), function () { fut = false; cancelAnimationFrame(raf); vid.pause();
+                    gombok([[D.T('▶ Folytatom', '▶ Sigo'), function () { elozo = vid.currentTime || 0; fut = true;
+                        var q = vid.play(); if (q && q.catch) { q.catch(function () {}); } raf = requestAnimationFrame(figyel); gombok([]); }]]); }, ' ']]); })();
         }
         function osszeg() { return kesz.map(function (g) { var n = NEV[g[0]] || [g[0], g[0]];
             return g[1] + (g[0] === 'egylab' ? D.T(' mp ', ' s de ') : ' ') + D.T(n[0], n[1]); }).join(', '); }
@@ -10567,8 +10553,8 @@
                     D.vege(true, D.T('Semmi baj, minden alkalommal jobban megy majd! 🙂', '¡No pasa nada, cada vez te saldrá mejor! 🙂'),
                         D.T('Végigcsináltam, de nehéz volt, kevesebb ismétlés lett (' + osszeg() + ').', 'Lo hice, pero me costó y hice menos repeticiones (' + osszeg() + ').')); }, ' ']]);
         }
-        rajzol(poz('allas', 0)); felirat();
-        D.$('szam').textContent = D.T('Állj fel! 🧍', '¡Ponte de pie! 🧍');
+        felirat(); betolt();
+        D.$('szam').textContent = D.T('Állj fel, és csináld velem! 🧍', '¡Ponte de pie y hazlo conmigo! 🧍');
         gombok([[D.T('Indulás! ▶', '¡Empezamos! ▶'), indit]]);
     };
 
@@ -10695,6 +10681,119 @@
             rajz(true);
             return {jo: false, uzenet: D.T(hibas + ' lépés nincs a helyén (pirossal jelölve). Koppints rájuk, és próbáld újra!', hibas + ' pasos no están en su sitio (en rojo). Tócalos y prueba otra vez.'),
                 valasz: D.T('A sorrendem: ', 'Mi orden: ') + hely.join(' → ') + D.T(' (nem volt jó, segítséggel)', ' (no era correcto, con ayuda)')};
+        });
+    };
+
+    /* ══ TÖRTÉNELEM (fix346, 12-06) – HU + ES ══ */
+    function dmEv(ev, es) { return ev < 0 ? (es ? (-ev) + ' a. C.' : 'Kr. e. ' + (-ev)) : String(ev); }
+    function dmRomai(n) { var r = '', t = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+        t.forEach(function (p) { while (n >= p[0]) { r += p[1]; n -= p[0]; } }); return r; }
+
+    /* ── IDŐREND – Feladat-próba: „időrend, mi volt előbb” ── */
+    DM.idorend = function (f, D) {
+        var M = D.es ? [['Llegada de los musulmanes a la Península', 711], ['Llegada de Colón a América', 1492], ['Constitución de Cádiz', 1812], ['Constitución de 1978', 1978]]
+            : [['Honfoglalás', 895], ['István király megkoronázása', 1000], ['Tatárjárás', 1241], ['Mohácsi csata', 1526]];
+        var jo = ((f.esemenyek && f.esemenyek.length) ? f.esemenyek : M).slice().sort(function (a, b) { return a[1] - b[1]; });
+        var halom, hely = jo.map(function () { return null; }), mutat = false;
+        do { halom = D.kever(jo.slice()); } while (halom.map(String).join('|') === jo.map(String).join('|'));
+        D.html('<div class="allas">' + D.T('⏳ Koppints az eseményekre időrendben – felül a legrégebbi!', '⏳ Toca los hechos en orden: ¡arriba el más antiguo!') + '</div>' +
+            '<div data-id="sz" style="position:relative;max-width:460px;margin:8px auto;padding-left:34px"></div>' +
+            '<div data-id="hal" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0"></div>');
+        function rajz(ell) {
+            var s = D.$('sz'); s.innerHTML = '<div style="position:absolute;left:14px;top:6px;bottom:6px;width:6px;border-radius:3px;background:linear-gradient(#C8A46B,#7A5A2E)"></div>';
+            hely.forEach(function (h, i) { var d = document.createElement('div');
+                d.style.cssText = 'position:relative;margin:6px 0;padding:9px 12px;border-radius:12px;font-weight:800;cursor:pointer;min-height:22px;background:' +
+                    (h ? '#FFF7E0' : '#f4f6f8') + ';border:2px ' + (h ? 'solid #C8A46B' : 'dashed #cfd8e3') + (ell && h && h !== jo[i] ? ';outline:3px dashed #e04f86' : '');
+                d.innerHTML = '<span style="position:absolute;left:-27px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:#7A5A2E;border:3px solid #fff"></span>';
+                var t = document.createElement('span'); t.textContent = h ? h[0] : ''; d.appendChild(t);
+                if (mutat) { var e = document.createElement('b'); e.textContent = '  ' + dmEv(jo[i][1], D.es); e.style.cssText = 'float:right;color:#7A5A2E'; d.appendChild(e); }
+                d.onclick = function () { if (D.kesz() || !hely[i]) { return; } halom.push(hely[i]); hely[i] = null; D.torol(); rajz(); };
+                s.appendChild(d); });
+            var hl = D.$('hal'); hl.innerHTML = '';
+            halom.forEach(function (x, k) { var b = D.gomb('', '', function () { var u = hely.indexOf(null); if (u < 0) { return; } hely[u] = halom.splice(k, 1)[0]; D.torol(); rajz(); });
+                b.textContent = x[0]; b.style.cssText = 'padding:8px 14px;border-radius:12px;border:2px solid #C8A46B;background:#fff;font-weight:800;cursor:pointer'; hl.appendChild(b); });
+        }
+        rajz();
+        D.ellenoriz(function () {
+            if (hely.indexOf(null) >= 0) { return {hianyzik: D.T('Még van üres hely az időszalagon!', '¡Aún hay huecos en la línea!')}; }
+            var hibas = hely.filter(function (h, i) { return h !== jo[i]; }).length;
+            var sor = jo.map(function (e) { return e[0] + ' (' + dmEv(e[1], D.es) + ')'; }).join(' → ');
+            if (!hibas) { mutat = true; rajz(); return {jo: true, uzenet: D.T('Pontos időrend! Nézd az évszámokat!', '¡Orden perfecto! Mira los años.'), valasz: D.T('Időrendbe raktam: ', 'Lo ordené: ') + sor + '.'}; }
+            rajz(true);
+            return {jo: false, uzenet: D.T(hibas + ' esemény nincs a helyén (pirossal jelölve). Mi történhetett előbb?', hibas + ' hechos no están en su sitio (en rojo). ¿Qué pasó antes?'),
+                valasz: D.T('Az én sorrendem: ', 'Mi orden: ') + hely.map(function (h) { return h[0]; }).join(' → ') + D.T(' (nem volt jó, segítséggel)', ' (no era correcto, con ayuda)')};
+        });
+    };
+
+    /* ── ÉVSZÁZAD – Feladat-próba: „évszázad, század, római szám” ── */
+    DM.szazad = function (f, D) {
+        var evek = (f.evek && f.evek.length) ? f.evek : (D.es ? [1492, 1808, 1000, 1978] : [1848, 1526, 1000, 1956]);
+        var i = 0, sz = 10, elsore = 0, hiba = 0;
+        D.html('<div class="allas" data-id="sor"></div>' +
+            '<div data-id="ev" style="text-align:center;font-size:2.6em;font-weight:900;color:#7A5A2E;margin:4px 0"></div>' +
+            '<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0">' +
+            '<button type="button" data-id="le" style="width:52px;height:52px;border-radius:50%;font-size:1.6em;font-weight:900;border:2px solid #C8A46B;background:#fff;cursor:pointer">−</button>' +
+            '<div data-id="kij" style="min-width:170px;text-align:center;padding:10px 14px;border-radius:14px;background:#FFF7E0;border:3px solid #C8A46B;font-weight:900;font-size:1.35em"></div>' +
+            '<button type="button" data-id="fel" style="width:52px;height:52px;border-radius:50%;font-size:1.6em;font-weight:900;border:2px solid #C8A46B;background:#fff;cursor:pointer">+</button></div>' +
+            '<div data-id="gb" class="gombok" style="justify-content:center"></div>');
+        function kij() { D.$('kij').innerHTML = D.T(dmRomai(sz) + '. század<br><small style="font-weight:700;color:#6b7785">(' + sz + '. évszázad)</small>',
+            'siglo ' + dmRomai(sz) + '<br><small style="font-weight:700;color:#6b7785">(siglo ' + sz + ')</small>'); }
+        function kerd() { hiba = 0; D.$('sor').textContent = (i + 1) + '/' + evek.length + ' · ' + D.T('Melyik században volt?', '¿En qué siglo fue?');
+            D.$('ev').textContent = evek[i]; kij(); }
+        D.$('le').onclick = function () { if (!D.kesz() && sz > 1) { sz--; kij(); D.torol(); } };
+        D.$('fel').onclick = function () { if (!D.kesz() && sz < 21) { sz++; kij(); D.torol(); } };
+        var b = D.gomb(D.T('Ez az! ✔', '¡Este! ✔'), 'fo', function () {
+            var ev = evek[i], jo = Math.ceil(ev / 100);
+            if (sz === jo) { if (!hiba) { elsore++; } D.hang && D.hang('sine', 880);
+                D.jelez(true, D.T(ev + ' → <b>' + dmRomai(jo) + '. század</b>', ev + ' → <b>siglo ' + dmRomai(jo) + '</b>'));
+                i++; if (i >= evek.length) { b.disabled = true;
+                    setTimeout(function () { D.vege(true, D.T('Kész! Elsőre: ' + elsore + '/' + evek.length + ' ' + '⭐'.repeat(Math.max(1, elsore)), '¡Listo! A la primera: ' + elsore + '/' + evek.length + ' ' + '⭐'.repeat(Math.max(1, elsore))),
+                        D.T('Az évszázadokat ' + elsore + '/' + evek.length + ' elsőre eltaláltam (' + evek.join(', ') + ').', 'Acerté ' + elsore + '/' + evek.length + ' siglos a la primera (' + evek.join(', ') + ').')); }, 900); return; }
+                setTimeout(function () { D.torol(); kerd(); }, 1300); return; }
+            hiba++;
+            var szazas = ev % 100 === 0;
+            D.jelez(false, hiba >= 2
+                ? D.T('Segítek: ' + (jo - 1) + '01-től ' + jo + '00-ig tart a <b>' + dmRomai(jo) + '. század</b>. Állítsd be!', 'Te ayudo: del ' + (jo - 1) + '01 al ' + jo + '00 es el <b>siglo ' + dmRomai(jo) + '</b>. ¡Ponlo!')
+                : (szazas ? D.T('Csapda! Egy század a 01-es évvel kezdődik és a 00-ással ér véget. Melyik századba esik: ' + ev + '?', '¡Trampa! Un siglo empieza en el año 01 y acaba en el 00. ¿Dónde cae ' + ev + '?')
+                    : D.T('Nem ez. Tipp: az évszám első jegyeihez adj hozzá egyet!', 'No. Pista: a las primeras cifras del año súmale uno.')));
+        });
+        D.$('gb').appendChild(b);
+        kerd();
+    };
+
+    /* ── OK ÉS OKOZAT – Feladat-próba: „ok és okozat, következmény” ── */
+    DM.okozat = function (f, D) {
+        var M = D.es ? [['Se inventó la imprenta', 'Muchas más personas aprendieron a leer'], ['Se inventó la máquina de vapor', 'Aparecieron fábricas y trenes'], ['Llovió muy poco durante meses', 'Hubo sequía y malas cosechas']]
+            : [['A tatárok 1241-ben feldúlták az országot', 'IV. Béla kővárakat építtetett'], ['Nyomtatni kezdtek könyveket', 'Sokkal többen tanultak meg olvasni'], ['Feltalálták a gőzgépet', 'Megépültek az első gyárak és vasutak']];
+        var p = (f.parok && f.parok.length) ? f.parok : M, jobb, kot = p.map(function () { return null; }), akt = null;
+        var SZ = ['#3B82C4', '#E0912F', '#2E9E6A', '#B45CC8', '#D9475B'];
+        do { jobb = D.kever(p.map(function (x, i) { return i; })); } while (p.length > 1 && jobb.every(function (x, i) { return x === i; }));
+        D.html('<div class="allas">' + D.T('Koppints egy okra (bal), aztán a következményére (jobb)!', 'Toca una causa (izquierda) y luego su consecuencia (derecha).') + '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0"><div data-id="b" style="display:grid;gap:8px"></div><div data-id="j" style="display:grid;gap:8px"></div></div>');
+        function kartya(sz, szin, kiv, ell) { return 'padding:9px 10px;border-radius:12px;font-weight:700;cursor:pointer;font-size:.95em;background:' +
+            (szin ? szin + '22' : '#fff') + ';border:3px solid ' + (kiv ? '#0E2A1E' : (szin || '#cfd8e3')) + (ell ? ';outline:3px dashed #e04f86' : ''); }
+        function rajz(ell) {
+            var bb = D.$('b'), jj = D.$('j'); bb.innerHTML = ''; jj.innerHTML = '';
+            p.forEach(function (x, i) { var d = document.createElement('div'); d.textContent = '❓ ' + x[0];
+                d.style.cssText = kartya(x[0], kot[i] !== null ? SZ[i % 5] : null, akt === i, ell && kot[i] !== null && kot[i] !== i);
+                d.onclick = function () { if (D.kesz()) { return; } akt = akt === i ? null : i; D.torol(); rajz(); }; bb.appendChild(d); });
+            jobb.forEach(function (k) { var d = document.createElement('div'); d.textContent = '➡️ ' + p[k][1];
+                var gaz = kot.indexOf(k);
+                d.style.cssText = kartya(p[k][1], gaz >= 0 ? SZ[gaz % 5] : null, false, false);
+                d.onclick = function () { if (D.kesz()) { return; }
+                    if (akt === null) { if (gaz >= 0) { kot[gaz] = null; rajz(); } else { D._nemRossz = true; D.jelez(false, D.T('Előbb válassz egy okot a bal oldalon!', 'Primero elige una causa a la izquierda.')); D._nemRossz = false; } return; }
+                    if (gaz >= 0) { kot[gaz] = null; } kot[akt] = k; akt = null; D.torol(); rajz(); };
+                jj.appendChild(d); });
+        }
+        rajz();
+        D.ellenoriz(function () {
+            if (kot.indexOf(null) >= 0) { return {hianyzik: D.T('Még nem kötöttél össze minden okot!', '¡Aún faltan causas por unir!')}; }
+            var hibas = kot.filter(function (k, i) { return k !== i; }).length;
+            if (!hibas) { return {jo: true, uzenet: D.T('Minden ok a saját következményéhez került! 🔗', '¡Cada causa con su consecuencia! 🔗'),
+                valasz: D.T('Összekötöttem az okokat és a következményeket (' + p.length + '/' + p.length + ').', 'Uní todas las causas con sus consecuencias (' + p.length + '/' + p.length + ').')}; }
+            rajz(true);
+            return {jo: false, uzenet: D.T(hibas + ' pár nem jó (pirossal jelölve). Kérdezd meg: „emiatt történt ez?”', hibas + ' parejas no están bien (en rojo). Pregúntate: «¿pasó esto por eso?»'),
+                valasz: D.T('Az ok–okozat párokból ' + (p.length - hibas) + '/' + p.length + ' lett jó (segítséggel).', 'Acerté ' + (p.length - hibas) + '/' + p.length + ' parejas causa–consecuencia (con ayuda).')};
         });
     };
 
