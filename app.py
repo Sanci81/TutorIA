@@ -7507,6 +7507,139 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out["lepesek"] = lep
         return out
 
+    # ══ TÖRTÉNELEM (fix346, 12-06): eddig csak 2 saját felület volt (korszak, kivolt).
+    #    Feladat-próba: „időrend…”, „évszázad…”, „ok és okozat…”. HU + ES. ══
+    if tipus == "idorend":
+        es_ = adat.get("esemenyek")
+        if es_ is not None:
+            if not isinstance(es_, list) or not (3 <= len(es_) <= 6):
+                return None
+            tiszta = []
+            for e in es_:
+                if not isinstance(e, (list, tuple)) or len(e) < 2:
+                    return None
+                nev = _rov(e[0], 60)
+                try:
+                    ev = int(e[1])
+                except Exception:
+                    return None
+                if not nev or not (-10000 <= ev <= 2100):
+                    return None
+                tiszta.append([nev, ev])
+            if len({x[1] for x in tiszta}) != len(tiszta):
+                return None
+            es_ = tiszta
+        out = {"tipus": "idorend", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Ordena los hechos en la línea del tiempo: del más antiguo al más reciente." if es_tanterv else
+            "Rakd az eseményeket időrendbe az időszalagon – a legrégebbitől a legújabbig!")}
+        if es_ is not None:
+            out["esemenyek"] = es_
+        return out
+
+    if tipus == "szazad":
+        evek = adat.get("evek")
+        if evek is not None:
+            if not isinstance(evek, list) or not (2 <= len(evek) <= 6):
+                return None
+            try:
+                evek = [int(x) for x in evek]
+            except Exception:
+                return None
+            if not all(1 <= x <= 2100 for x in evek):
+                return None
+        out = {"tipus": "szazad", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿En qué siglo fue? Elige el siglo de cada año." if es_tanterv else "Melyik században történt? Állítsd be minden évszámhoz az évszázadot!")}
+        if evek is not None:
+            out["evek"] = evek
+        return out
+
+    if tipus == "okozat":
+        parok = adat.get("parok")
+        if parok is not None:
+            if not isinstance(parok, list) or not (3 <= len(parok) <= 5):
+                return None
+            tiszta = []
+            for p in parok:
+                if not isinstance(p, (list, tuple)) or len(p) < 2:
+                    return None
+                a, b = _rov(p[0], 90), _rov(p[1], 90)
+                if not a or not b:
+                    return None
+                tiszta.append([a, b])
+            if len({x[1] for x in tiszta}) != len(tiszta):
+                return None
+            parok = tiszta
+        out = {"tipus": "okozat", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Une cada causa con su consecuencia." if es_tanterv else "Kösd össze az okot a következményével!")}
+        if parok is not None:
+            out["parok"] = parok
+        return out
+
+    # ══ ETIKA / DRÁMA (fix348, 12-06): eddig 1–2 felület volt. A figurák a kabala fiú/lány
+    #    meglévő érzelem-képei (static/figurak/kabala_*). Feladat-próba: „érzelem…”, „vélemény…”,
+    #    „jelenet…”. HU + ES. ══
+    if tipus == "erzelem":
+        EMO = {"orul", "szomoru", "meglepodik", "gondolkodik", "buszke"}
+        ES_E = {"alegre": "orul", "contento": "orul", "feliz": "orul", "triste": "szomoru", "sorprendido": "meglepodik",
+                "pensativo": "gondolkodik", "orgulloso": "buszke", "vidam": "orul", "tapsol": "buszke"}
+        hh = adat.get("helyzetek")
+        if hh is not None:
+            if not isinstance(hh, list) or not (2 <= len(hh) <= 5):
+                return None
+            tiszta = []
+            for h in hh:
+                if not isinstance(h, (list, tuple)) or len(h) < 2:
+                    return None
+                sz = _rov(h[0], 120)
+                e = str(h[1]).strip().lower()
+                e = ES_E.get(e, e)
+                if not sz or e not in EMO:
+                    return None
+                tiszta.append([sz, e])
+            hh = tiszta
+        out = {"tipus": "erzelem", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Cómo se siente? Lee lo que le pasa y elige." if es_tanterv else "Mit érez? Olvasd el, mi történt vele, és válassz!")}
+        if hh is not None:
+            out["helyzetek"] = hh
+        return out
+
+    if tipus == "skala":
+        aa = adat.get("allitasok")
+        if aa is not None:
+            if not isinstance(aa, list) or not (1 <= len(aa) <= 3):
+                return None
+            aa = [_rov(x, 140) for x in aa]
+            if not all(aa):
+                return None
+        out = {"tipus": "skala", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Cuánto estás de acuerdo? No hay respuestas buenas ni malas." if es_tanterv else
+            "Mennyire értesz egyet? Itt nincs jó vagy rossz válasz.")}
+        if aa is not None:
+            out["allitasok"] = aa
+        return out
+
+    if tipus == "jelenet":
+        out = {"tipus": "jelenet", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¡Construye una escena! Elige personaje, lugar y problema." if es_tanterv else
+            "Építs egy jelenetet! Válassz szereplőt, helyszínt és bonyodalmat!")}
+        for kulcs in ("szereplok", "helyszinek", "gondok"):
+            v = adat.get(kulcs)
+            if v is None:
+                continue
+            if not isinstance(v, list) or not (2 <= len(v) <= 4):
+                return None
+            tiszta = []
+            for x in v:
+                if isinstance(x, (list, tuple)) and len(x) >= 2:
+                    em, nev = _rov(x[0], 8), _rov(x[1], 60)
+                else:
+                    em, nev = "⭐", _rov(x, 60)
+                if not nev:
+                    return None
+                tiszta.append([em or "⭐", nev])
+            out[kulcs] = tiszta
+        return out
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -11922,11 +12055,13 @@ _DM_FELULETEK = [
     ("mozdulat", {"testneveles"}, 1, 8,
      'MOZOGJ VELEM! – animált figura mutatja a gyakorlatot, a gyerek vele együtt csinálja, a program számol és sípol. '
      'Gyakorlatok: terpesz (terpeszugrás), guggolas, karkorzes, futas (helyben futás), egylab (egy lábon állás, mp), nyujtas (oldalra hajlás). '
-     '"gyakorlatok": 1–4 [név, darab] pár, darab 3–40 (egylab: másodperc). Óra elején bemelegítésnek, vagy ha a gyerek elfáradt a sok olvasásban:\n'
+     '"gyakorlatok": 1–4 [név, darab] pár, darab 3–40 (egylab: másodperc). Óra elején bemelegítésnek, vagy ha a gyerek elfáradt a sok olvasásban. '
+     'Ha a gyerek KONKRÉT gyakorlatot kér (pl. „oldalra hajlás”, „helyben futás”), PONTOSAN azokat add; egyébként változtasd, ne mindig ugyanazt a hármat:\n'
      '   <FELADAT>{"tipus":"mozdulat","gyakorlatok":[["terpesz",10],["guggolas",8],["egylab",15]]}</FELADAT>',
      '¡MUÉVETE CONMIGO! – un muñeco animado hace el ejercicio y el niño lo imita; el programa cuenta y pita. '
      'Ejercicios: terpesz (saltos de tijera), guggolas (sentadillas), karkorzes (círculos de brazos), futas (correr en el sitio), egylab (equilibrio en un pie, segundos), nyujtas (estiramiento lateral). '
-     '"gyakorlatok": 1–4 pares [nombre, cantidad], cantidad 3–40 (egylab: segundos). Para calentar al empezar o cuando el niño lleva rato leyendo:\n'
+     '"gyakorlatok": 1–4 pares [nombre, cantidad], cantidad 3–40 (egylab: segundos). Para calentar al empezar o cuando el niño lleva rato leyendo. '
+     'Si el niño pide ejercicios CONCRETOS (p. ej. «estiramiento lateral», «correr en el sitio»), da EXACTAMENTE esos; si no, varía, no siempre los mismos tres:\n'
      '   <FELADAT>{"tipus":"mozdulat","gyakorlatok":[["terpesz",10],["guggolas",8],["egylab",15]]}</FELADAT>',
      'mozgás, torna, bemelegítés, gyakorlat → mozdulat', 'movimiento, ejercicio, calentar     → mozdulat'),
     ("testresz", {"testneveles", "kornyezet"}, 1, 6,
@@ -11951,6 +12086,46 @@ _DM_FELULETEK = [
      '¡EN ORDEN! – los pasos de un movimiento, juego o calentamiento, desordenados; el niño los ordena tocando. "lepesek": 3–6 pasos en el orden CORRECTO (el programa los mezcla):\n'
      '   <FELADAT>{"tipus":"bemelegites","lepesek":["Carrera","Batida con un pie","Vuelo","Caída con los dos pies en la arena"]}</FELADAT>',
      'sorrend, lépések, technika, bemelegítés sorrendje → bemelegites', 'orden, pasos, técnica               → bemelegites'),
+    # fix346 (12-06): TÖRTÉNELEM – eddig csak a korszak és a kivolt volt.
+    ("idorend", {"tortenelem"}, 3, 8,
+     'IDŐREND – 3–6 esemény összekeverve, évszám NÉLKÜL (az idovonal-tól eltérően: azt gyakorolja, mi volt előbb); a gyerek sorba rakja, a végén előbukkannak az évszámok. "esemenyek": [esemény, évszám] párok (Kr. e. = negatív szám), különböző évszámokkal:\n'
+     '   <FELADAT>{"tipus":"idorend","esemenyek":[["Honfoglalás",895],["István király megkoronázása",1000],["Tatárjárás",1241],["Mohácsi csata",1526]]}</FELADAT>',
+     'LÍNEA DEL TIEMPO – 3–6 hechos desordenados; el niño los ordena y al final aparecen los años. "esemenyek": pares [hecho, año] (a. C. = número negativo), años distintos:\n'
+     '   <FELADAT>{"tipus":"idorend","esemenyek":[["Llegada de los musulmanes a la Península",711],["Llegada de Colón a América",1492],["Constitución de Cádiz",1812],["Constitución de 1978",1978]]}</FELADAT>',
+     'mi volt előbb, időrendbe rakás      → idorend', 'orden cronológico, qué fue antes  → idorend'),
+    ("szazad", {"tortenelem"}, 4, 8,
+     'ÉVSZÁZAD – a gyerek minden évszámhoz beállítja, hányadik században volt (római számmal is látja). Jó a „csapdás” évszám: 1000 → X. század, 1900 → XIX. század. "evek": 2–6 évszám (1–2100):\n'
+     '   <FELADAT>{"tipus":"szazad","evek":[1848,1526,1000,1956]}</FELADAT>',
+     'SIGLO – el niño elige para cada año en qué siglo fue (lo ve también en números romanos). Buenos años «trampa»: 1000 → siglo X, 1900 → siglo XIX. "evek": 2–6 años (1–2100):\n'
+     '   <FELADAT>{"tipus":"szazad","evek":[1492,1808,1000,1978]}</FELADAT>',
+     'évszázad, század, római szám, évszám → szazad', 'siglo, números romanos, año          → szazad'),
+    ("okozat", {"tortenelem", "etika", "kornyezet"}, 3, 8,
+     'OK ÉS OKOZAT – bal oldalon az okok, jobb oldalon (keverve) a következmények; a gyerek összeköti a párokat. "parok": 3–5 [ok, következmény] pár:\n'
+     '   <FELADAT>{"tipus":"okozat","parok":[["A tatárok 1241-ben feldúlták az országot","IV. Béla kővárakat építtetett"],["Nyomtatni kezdtek könyveket","Sokkal többen tanultak meg olvasni"],["Feltalálták a gőzgépet","Megépültek az első gyárak és vasutak"]]}</FELADAT>',
+     'CAUSA Y CONSECUENCIA – a la izquierda las causas, a la derecha (desordenadas) las consecuencias; el niño une cada pareja. "parok": 3–5 pares [causa, consecuencia]:\n'
+     '   <FELADAT>{"tipus":"okozat","parok":[["Se inventó la imprenta","Muchas más personas aprendieron a leer"],["Se inventó la máquina de vapor","Aparecieron fábricas y trenes"],["Llovió muy poco durante meses","Hubo sequía y malas cosechas"]]}</FELADAT>',
+     'ok és okozat, miért, következmény   → okozat', 'causa y consecuencia, por qué       → okozat'),
+    # fix348 (12-06): ETIKA / DRÁMA – eddig csak a helyzet (és az okozat) volt.
+    ("erzelem", {"etika", "magyar"}, 1, 6,
+     'ÉRZELMEK – rövid történet a kabala gyerekről, a gyerek kiválasztja, mit érez (vidám, szomorú, meglepett, gondolkodó, büszke); '
+     'jó válasz után megjelenik a figura azzal az arccal. Érzelmek: orul, szomoru, meglepodik, gondolkodik, buszke. "helyzetek": 2–5 [történet, érzelem]:\n'
+     '   <FELADAT>{"tipus":"erzelem","helyzetek":[["Születésnapjára kiskutyát kapott.","orul"],["Elveszett a kedvenc játéka.","szomoru"],["Egyedül megtanult biciklizni!","buszke"]]}</FELADAT>',
+     'EMOCIONES – una historia corta del niño o la niña de TutorIA; el alumno elige cómo se siente (alegre, triste, sorprendido, pensativo, orgulloso); '
+     'al acertar aparece el personaje con esa cara. Emociones: orul (alegre), szomoru (triste), meglepodik (sorprendido), gondolkodik (pensativo), buszke (orgulloso). "helyzetek": 2–5 [historia, emoción]:\n'
+     '   <FELADAT>{"tipus":"erzelem","helyzetek":[["Por su cumpleaños le regalaron un perrito.","orul"],["Ha perdido su juguete favorito.","szomoru"],["¡Ha aprendido a ir en bici él solo!","buszke"]]}</FELADAT>',
+     'érzelem, érzés, mit érez               → erzelem', 'emociones, sentimientos, cómo se siente → erzelem'),
+    ("skala", {"etika", "tortenelem", "magyar"}, 4, 8,
+     'VÉLEMÉNY-SKÁLA – 1–3 állítás, mindegyiknél ötfokú skála (egyáltalán nem … teljesen egyetértek). NINCS jó válasz: utána kérdezd meg, MIÉRT gondolja, és mutasd meg a másik oldal érveit is. "allitasok":\n'
+     '   <FELADAT>{"tipus":"skala","allitasok":["Egy jó barátnak mindig igazat kell mondani, akkor is, ha fáj.","A győzelem fontosabb, mint a szabályok betartása."]}</FELADAT>',
+     'ESCALA DE OPINIÓN – 1–3 frases, cada una con escala de 5 (nada … totalmente de acuerdo). NO hay respuesta correcta: luego pregunta POR QUÉ lo piensa y muestra también los argumentos del otro lado. "allitasok":\n'
+     '   <FELADAT>{"tipus":"skala","allitasok":["Un buen amigo siempre dice la verdad, aunque duela.","Ganar es más importante que respetar las reglas."]}</FELADAT>',
+     'vélemény, vita, egyetértesz-e          → skala', 'opinión, debate, estás de acuerdo     → skala'),
+    ("jelenet", {"etika", "magyar"}, 1, 8,
+     'JELENET-ÉPÍTŐ (dráma) – a gyerek kártyákból kiválaszt egy szereplőt, egy helyszínt és egy bonyodalmat; utána TE segítesz neki rövid jelenetet kitalálni, eljátszani vagy megírni (kérdezz: mit mond a szereplő? hogyan oldja meg?). Opcionális "szereplok", "helyszinek", "gondok": 2–4 [emoji, szöveg]:\n'
+     '   <FELADAT>{"tipus":"jelenet","szereplok":[["🧙","egy feledékeny varázsló"],["🐶","egy beszélő kutya"],["👧","egy bátor kislány"]],"helyszinek":[["🏫","az iskola"],["🌲","az erdő"],["🚀","egy űrhajó"]],"gondok":[["🔑","elveszett a kulcs"],["⛈️","jön a vihar"],["😢","valaki megsértődött"]]}</FELADAT>',
+     'CREA UNA ESCENA (teatro) – el niño elige con tarjetas un personaje, un lugar y un problema; después TÚ le ayudas a inventar, representar o escribir una escena corta (pregunta: ¿qué dice el personaje? ¿cómo lo resuelve?). Opcionales "szereplok", "helyszinek", "gondok": 2–4 [emoji, texto]:\n'
+     '   <FELADAT>{"tipus":"jelenet","szereplok":[["🧙","un mago despistado"],["🐶","un perro que habla"],["👧","una niña valiente"]],"helyszinek":[["🏫","el colegio"],["🌲","el bosque"],["🚀","una nave espacial"]],"gondok":[["🔑","se perdió la llave"],["⛈️","llega una tormenta"],["😢","alguien se ha enfadado"]]}</FELADAT>',
+     'dráma, jelenet, szerepjáték, történet  → jelenet', 'teatro, escena, juego de roles       → jelenet'),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
@@ -12117,13 +12292,14 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
         c.add("enek")
     if any(k in s for k in ("digit", "informatik", "programac", "computac", "tecnolog")):
         c.add("digit")
-    if any(k in s for k in ("tortenel", "historia", "social", "conocimiento")):
+    # fix346: hon- és népismeret, állampolgári ismeretek eddig EGY felületet sem kapott.
+    if any(k in s for k in ("tortenel", "historia", "social", "conocimiento", "nepismeret", "allampolgari")):
         c.add("tortenelem")
     # fix343: vizuális kultúrához eddig egy saját felület sem tartozott.
     if any(k in s for k in ("vizualis", "rajz", "artistic", "plastic")):
         c.add("vizualis")
     # fix340: erkölcsi / közösségi tárgyakhoz eddig EGYETLEN felület sem tartozott.
-    if any(k in s for k in ("etika", "erkolcs", "hit- es", "kozossegi", "valores", "etic", "civic")):
+    if any(k in s for k in ("etika", "erkolcs", "hit- es", "kozossegi", "valores", "etic", "civic", "allampolgari", "drama")):
         c.add("etika")
     if idegen:
         c.add("nyelv")

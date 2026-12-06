@@ -10495,7 +10495,7 @@
            saját ütemére lép (az ismétlések időpontjait Claude mérte ki a videókból). */
         var NEV = {terpesz: ['terpeszugrás', 'saltos de tijera'], guggolas: ['guggolás', 'sentadillas'], karkorzes: ['karkörzés', 'círculos de brazos'],
             futas: ['helyben futás (lépés)', 'correr en el sitio (pasos)'], egylab: ['egy lábon állás', 'equilibrio en un pie'], nyujtas: ['oldalra hajlás', 'estiramiento lateral']};
-        var UTEM = {terpesz: [0.29, 1.21, 2.21, 3.25, 4.25, 5.25], guggolas: [0.7, 3.7], karkorzes: [0.41, 1.33, 2.08, 2.87, 3.62, 4.29],
+        var UTEM = {terpesz: [0.34, 1.34, 2.38, 3.38, 4.38], guggolas: [0.7, 3.7], karkorzes: [0.41, 1.33, 2.08, 2.87, 3.62, 4.29],
             futas: [0.01, 0.54, 1.0, 1.42, 1.79, 2.13, 2.63, 2.96, 3.25, 3.58, 3.92, 4.29, 4.67, 5.0, 5.37, 5.71], egylab: null, nyujtas: [0.58, 2.46, 4.38, 5.92]};
         var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : [['terpesz', 10], ['guggolas', 6], ['egylab', 10]];
         var ix = 0, db = 0, fut = false, raf = null, kesz = [], elozo = 0, ido = 0, tukor = false;
@@ -10506,7 +10506,12 @@
             '<div data-id="gb" class="gombok" style="justify-content:center"></div>');
         var vid = D.$('vid');
         function akt() { return lista[ix]; }
-        function betolt() { var n = akt()[0]; tukor = false; vid.style.transform = ''; vid.poster = '/static/video/mozgas/' + n + '.jpg'; vid.src = '/static/video/mozgas/' + n + '.mp4'; try { vid.load(); } catch (e) {} }
+        /* fix348: gyakorlatonként ÚJ videóelem – Sándor képén a 2. gyakorlatnál még az 1. videó állóképe látszott. */
+        function betolt() { var n = akt()[0], uj = vid.cloneNode(false); tukor = false;
+            uj.removeAttribute('src'); uj.style.transform = ''; uj.muted = true; uj.setAttribute('playsinline', '');
+            uj.poster = '/static/video/mozgas/' + n + '.jpg'; uj.src = '/static/video/mozgas/' + n + '.mp4';
+            if (vid.parentNode) { try { vid.pause(); } catch (e) {} vid.parentNode.replaceChild(uj, vid); }
+            vid = uj; try { vid.load(); } catch (e) {} }
         function felirat() { var g = akt(), n = NEV[g[0]] || [g[0], g[0]];
             D.$('cim').innerHTML = (ix + 1) + '/' + lista.length + ' · <b>' + D.T(n[0], n[1]) + '</b> · ' +
                 (g[0] === 'egylab' ? g[1] + D.T(' mp', ' s') : g[1] + D.T(' db', ' veces')); }
@@ -10798,6 +10803,118 @@
             return {jo: false, uzenet: D.T(hibas + ' pár nem jó (pirossal jelölve). Kérdezd meg: „emiatt történt ez?”', hibas + ' parejas no están bien (en rojo). Pregúntate: «¿pasó esto por eso?»'),
                 valasz: D.T('Az ok–okozat párokból ' + (p.length - hibas) + '/' + p.length + ' lett jó (segítséggel).', 'Acerté ' + (p.length - hibas) + '/' + p.length + ' parejas causa–consecuencia (con ayuda).')};
         });
+    };
+
+    /* ══ ETIKA / DRÁMA (fix348, 12-06) – a kabala fiú/lány MEGLÉVŐ érzelem-képeivel. HU + ES. ══ */
+
+    /* ── ÉRZELMEK – Feladat-próba: „érzelem, mit érez” ── */
+    DM.erzelem = function (f, D) {
+        var EMO = {orul: ['😄', 'vidám', 'alegre', 'orul'], szomoru: ['😢', 'szomorú', 'triste', 'szomoru'], meglepodik: ['😮', 'meglepett', 'sorprendido', 'meglepodik'],
+            gondolkodik: ['🤔', 'gondolkodó', 'pensativo', 'gondolkodik'], buszke: ['🥳', 'büszke', 'orgulloso', 'tapsol']};
+        var M = D.es ? [['Por su cumpleaños le regalaron un perrito.', 'orul'], ['Ha perdido su juguete favorito.', 'szomoru'], ['Abre una caja… ¡y salta una rana!', 'meglepodik'], ['¡Ha aprendido a ir en bici él solo!', 'buszke']]
+            : [['Születésnapjára kiskutyát kapott.', 'orul'], ['Elveszett a kedvenc játéka.', 'szomoru'], ['Kinyit egy dobozt… és kiugrik belőle egy béka!', 'meglepodik'], ['Egyedül megtanult biciklizni!', 'buszke']];
+        var hh = (f.helyzetek && f.helyzetek.length) ? f.helyzetek : M, i = 0, elsore = 0, hiba = 0;
+        D.html('<div class="allas" data-id="sor"></div>' +
+            '<div style="display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0">' +
+            '<div data-id="kepdoboz" style="width:150px;height:225px;border-radius:18px;background:linear-gradient(#EAF6FF,#FFF7E0);display:flex;align-items:center;justify-content:center;font-size:3em;overflow:hidden">❓</div>' +
+            '<div data-id="tort" style="max-width:320px;font-size:1.15em;font-weight:800;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #cfd8e3"></div></div>' +
+            '<div data-id="gombok" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0"></div>');
+        function fig(k) { return (k % 2 ? 'kabala_lany' : 'kabala_fiu'); }
+        Object.keys(EMO).forEach(function (e) { ['kabala_fiu', 'kabala_lany'].forEach(function (x) { var im = new Image(); im.src = '/static/figurak/' + x + '/' + EMO[e][3] + '.webp'; }); });
+        function kerd() {
+            hiba = 0; D.$('sor').textContent = (i + 1) + '/' + hh.length + ' · ' + D.T('Mit érez?', '¿Cómo se siente?');
+            D.$('kepdoboz').innerHTML = '❓';
+            D.$('tort').textContent = hh[i][0];
+            var g = D.$('gombok'); g.innerHTML = '';
+            Object.keys(EMO).forEach(function (e) {
+                var b = D.gomb('', '', function () {
+                    if (e === hh[i][1]) {
+                        if (!hiba) { elsore++; }
+                        Array.prototype.forEach.call(g.children, function (c) { c.disabled = true; });
+                        b.style.background = '#E6F4EC'; b.style.borderColor = '#1F7A4D';
+                        D.$('kepdoboz').innerHTML = '<img src="/static/figurak/' + fig(i) + '/' + EMO[e][3] + '.webp" alt="" style="width:100%;height:100%;object-fit:contain">';
+                        D.hang('sine', 880);
+                        D.jelez(true, D.T('Igen, <b>' + EMO[e][1] + '</b>! Te is érezted már így magad?', '¡Sí, <b>' + EMO[e][2] + '</b>! ¿Te has sentido así alguna vez?'));
+                        i++;
+                        setTimeout(function () {
+                            if (i < hh.length) { D.torol(); kerd(); return; }
+                            D.vege(true, D.T('Ügyesen ráismertél az érzésekre! ' + '⭐'.repeat(Math.max(1, elsore)), '¡Muy bien, has reconocido las emociones! ' + '⭐'.repeat(Math.max(1, elsore))),
+                                D.T('Az érzéseket ' + elsore + '/' + hh.length + ' elsőre eltaláltam.', 'Acerté ' + elsore + '/' + hh.length + ' emociones a la primera.'));
+                        }, 2200);
+                        return;
+                    }
+                    hiba++; b.disabled = true; D.animal(b, 'rezeg');
+                    D.jelez(false, D.T('Gondold végig: te mit éreznél, ha ez veled történne?', 'Piénsalo: ¿qué sentirías tú si te pasara?'));
+                });
+                b.innerHTML = '<span style="font-size:1.5em">' + EMO[e][0] + '</span> ' + D.T(EMO[e][1], EMO[e][2]);
+                b.style.cssText = 'padding:8px 14px;border-radius:14px;border:2px solid #cfd8e3;background:#fff;font-weight:800;cursor:pointer';
+                g.appendChild(b);
+            });
+        }
+        kerd();
+    };
+
+    /* ── VÉLEMÉNY-SKÁLA – Feladat-próba: „vélemény, vita” ── */
+    DM.skala = function (f, D) {
+        var aa = (f.allitasok && f.allitasok.length) ? f.allitasok : (D.es ? ['Un buen amigo siempre dice la verdad, aunque duela.', 'Ganar es más importante que respetar las reglas.']
+            : ['Egy jó barátnak mindig igazat kell mondani, akkor is, ha fáj.', 'A győzelem fontosabb, mint a szabályok betartása.']);
+        var SZ = D.es ? ['Nada de acuerdo', 'Poco', 'No lo sé', 'Bastante', 'Totalmente'] : ['Egyáltalán nem', 'Kicsit', 'Nem tudom', 'Nagyjából', 'Teljesen'];
+        var EM = ['😠', '🙁', '😐', '🙂', '😃'], val = aa.map(function () { return null; });
+        D.html('<div class="allas">' + D.T('Mennyire értesz egyet? Itt nincs jó vagy rossz válasz – a véleményed számít!', '¿Cuánto estás de acuerdo? No hay respuestas buenas ni malas: ¡cuenta tu opinión!') + '</div><div data-id="l" style="display:grid;gap:14px;margin:8px 0"></div>');
+        var l = D.$('l');
+        aa.forEach(function (a, k) {
+            var d = document.createElement('div'); d.style.cssText = 'padding:12px;border-radius:14px;background:#fff;border:2px solid #cfd8e3';
+            var t = document.createElement('div'); t.style.cssText = 'font-weight:800;margin-bottom:8px'; t.textContent = D.T('„', '«') + a + D.T('”', '»'); d.appendChild(t);
+            var s = document.createElement('div'); s.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:6px';
+            SZ.forEach(function (nev, j) {
+                var b = D.gomb('', '', function () { val[k] = j;
+                    Array.prototype.forEach.call(s.children, function (c, q) { c.style.background = q === j ? '#E6F4EC' : '#f6f8fa'; c.style.borderColor = q === j ? '#1F7A4D' : '#e3e8ee'; });
+                    D.torol(); });
+                b.innerHTML = '<div style="font-size:1.6em">' + EM[j] + '</div><div style="font-size:.72em;font-weight:700">' + nev + '</div>';
+                b.style.cssText = 'padding:6px 2px;border-radius:12px;border:2px solid #e3e8ee;background:#f6f8fa;cursor:pointer';
+                s.appendChild(b);
+            });
+            d.appendChild(s); l.appendChild(d);
+        });
+        D.ellenoriz(function () {
+            if (val.indexOf(null) >= 0) { return {hianyzik: D.T('Minden állításnál válassz egy arcot!', '¡Elige una cara en cada frase!')}; }
+            return {jo: true, uzenet: D.T('Köszi! Most mondd el a tanárodnak: miért gondolod így?', '¡Gracias! Ahora cuéntale a tu profe: ¿por qué lo piensas?'),
+                valasz: D.T('A véleményem: ', 'Mi opinión: ') + aa.map(function (a, k) { return D.T('„', '«') + a + D.T('” – ', '» – ') + SZ[val[k]].toLowerCase(); }).join('; ') + '.'};
+        }, D.T('Ez a véleményem ✔', 'Esta es mi opinión ✔'));
+    };
+
+    /* ── JELENET-ÉPÍTŐ (dráma) – Feladat-próba: „dráma, jelenet, szerepjáték” ── */
+    DM.jelenet = function (f, D) {
+        var M = D.es ? {szereplok: [['🧙', 'un mago despistado'], ['🐶', 'un perro que habla'], ['👧', 'una niña valiente']],
+                helyszinek: [['🏫', 'el colegio'], ['🌲', 'el bosque'], ['🚀', 'una nave espacial']], gondok: [['🔑', 'se perdió la llave'], ['⛈️', 'llega una tormenta'], ['😢', 'alguien se ha enfadado']]}
+            : {szereplok: [['🧙', 'egy feledékeny varázsló'], ['🐶', 'egy beszélő kutya'], ['👧', 'egy bátor kislány']],
+                helyszinek: [['🏫', 'az iskola'], ['🌲', 'az erdő'], ['🚀', 'egy űrhajó']], gondok: [['🔑', 'elveszett a kulcs'], ['⛈️', 'jön a vihar'], ['😢', 'valaki megsértődött']]};
+        var SOR = [['szereplok', D.T('🎭 Ki a főszereplő?', '🎭 ¿Quién es el protagonista?')], ['helyszinek', D.T('📍 Hol játszódik?', '📍 ¿Dónde pasa?')], ['gondok', D.T('⚡ Mi a bonyodalom?', '⚡ ¿Cuál es el problema?')]];
+        var val = {};
+        D.html('<div data-id="s" style="display:grid;gap:12px;margin:8px 0"></div><div data-id="osz" style="text-align:center;font-weight:900;font-size:1.1em;min-height:1.4em;margin:6px 0"></div>');
+        SOR.forEach(function (sr) {
+            var lista = f[sr[0]] || M[sr[0]], d = document.createElement('div');
+            d.innerHTML = '<div style="font-weight:900;margin-bottom:6px">' + sr[1] + '</div>';
+            var r = document.createElement('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+            lista.forEach(function (x) {
+                var b = D.gomb('', '', function () { val[sr[0]] = x;
+                    Array.prototype.forEach.call(r.children, function (c) { c.style.borderColor = c === b ? '#B45CC8' : '#e3e8ee'; c.style.background = c === b ? '#F6ECFA' : '#fff'; });
+                    D.torol(); osszeg(); });
+                b.innerHTML = '<div style="font-size:2em;line-height:1.1">' + String(x[0]).replace(/</g, '') + '</div><div style="font-weight:800;font-size:.9em"></div>';
+                b.lastChild.textContent = x[1];
+                b.style.cssText = 'flex:1 1 110px;padding:10px 8px;border-radius:14px;border:3px solid #e3e8ee;background:#fff;cursor:pointer';
+                r.appendChild(b);
+            });
+            d.appendChild(r); D.$('s').appendChild(d);
+        });
+        function osszeg() { var o = D.$('osz');
+            o.textContent = (val.szereplok ? val.szereplok[0] + ' ' + val.szereplok[1] : '…') + ' · ' + (val.helyszinek ? val.helyszinek[0] + ' ' + val.helyszinek[1] : '…') + ' · ' + (val.gondok ? val.gondok[0] + ' ' + val.gondok[1] : '…'); }
+        D.ellenoriz(function () {
+            if (!val.szereplok || !val.helyszinek || !val.gondok) { return {hianyzik: D.T('Mindhárom sorból válassz egyet!', '¡Elige una de cada fila!')}; }
+            return {jo: true, uzenet: D.T('Kész a jelenet alapja! 🎬 Most találjátok ki együtt a történetet!', '¡Ya tienes la base de la escena! 🎬 ¡Ahora inventad juntos la historia!'),
+                valasz: D.T('Jelenetet építettem: főszereplő ' + val.szereplok[1] + ', helyszín ' + val.helyszinek[1] + ', bonyodalom: ' + val.gondok[1] + '. Segíts kitalálni, mi történik!',
+                    'He creado una escena: protagonista ' + val.szereplok[1] + ', lugar ' + val.helyszinek[1] + ', problema: ' + val.gondok[1] + '. ¡Ayúdame a inventar qué pasa!')};
+        }, D.T('Kész a jelenet! 🎬', '¡Escena lista! 🎬'));
     };
 
     DM.nagybetu = function (f, D) {
