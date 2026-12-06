@@ -132,8 +132,8 @@ HW_NARRACIO = {
         "Egy világban, ahol a házi feladat sosem ér véget…",
         "…egy gyerek mindent megváltoztat.",
         "A legnagyobb elmék várnak rá.",
-        "Minden kérdés egy kaland.",
-        "Minden válasz egy győzelem.",
+        "Minden kérdés: kaland.",
+        "Minden válasz: győzelem.",
         "TutorIAcademia. A tanulás új korszaka. Próbáld ki ingyen.",
     ]),
     "es": ("es-ES", "es-ES-AlvaroNeural", [
