@@ -10492,63 +10492,69 @@
     DM.mozdulat = function (f, D) {
         /* fix347 (12-06, Sándor: „a pálcikaember gagyi”): a gyakorlatot a kabala fiú/lány mutatja
            VIDEÓN (static/video/mozgas, Hollywood-minőség). A videók ismétlődnek; a számláló a videó
-           saját ütemére lép (az ismétlések időpontjait Claude mérte ki a videókból). */
+           saját ütemére lép (az ismétlések időpontjait Claude mérte ki a videókból).
+           fix350 (12-07, Sándor: „a kép legyen nagy, ne a szöveg”, „hirtelen vált képet, kaotikus”):
+           a VIDEÓ a fő elem, a számláló és a visszaszámlálás a videóra kerül; gyakorlat végén a kép
+           megáll, és csak a „Jöhet a következő” gombra vált. */
         var NEV = {terpesz: ['terpeszugrás', 'saltos de tijera'], guggolas: ['guggolás', 'sentadillas'], karkorzes: ['karkörzés', 'círculos de brazos'],
             futas: ['helyben futás (lépés)', 'correr en el sitio (pasos)'], egylab: ['egy lábon állás', 'equilibrio en un pie'], nyujtas: ['oldalra hajlás', 'estiramiento lateral']};
         var UTEM = {terpesz: [0.34, 1.34, 2.38, 3.38, 4.38], guggolas: [0.7, 3.7], karkorzes: [0.41, 1.33, 2.08, 2.87, 3.62, 4.29],
             futas: [0.01, 0.54, 1.0, 1.42, 1.79, 2.13, 2.63, 2.96, 3.25, 3.58, 3.92, 4.29, 4.67, 5.0, 5.37, 5.71], egylab: null, nyujtas: [0.58, 2.46, 4.38, 5.92]};
-        /* fix348b: paraméter nélkül (pl. Feladat-próba) a 6 gyakorlatból 3 VÉLETLEN jön, hogy mindegyik előkerüljön. */
-        var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : D.kever([['terpesz', 10], ['guggolas', 6], ['karkorzes', 8], ['futas', 16], ['egylab', 10], ['nyujtas', 4]]).slice(0, 3);
+        var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : D.kever([['terpesz', 10], ['guggolas', 4], ['karkorzes', 8], ['futas', 16], ['egylab', 10], ['nyujtas', 6]]).slice(0, 3);
         var ix = 0, db = 0, fut = false, raf = null, kesz = [], elozo = 0, ido = 0, tukor = false;
-        /* fix349b (Sándor: „bal oldalon van, töltse ki a táblát”, és a 3. gyakorlatnál középre ugrott):
-           állandó szélességű, középre igazított doboz – a felirat hossza nem változtatja a méretét. */
-        D.html('<div style="width:min(620px,86vw);margin:0 auto;text-align:center">' +
-            '<div class="allas" data-id="cim" style="text-align:center"></div>' +
-            '<div style="display:flex;justify-content:center"><video data-id="vid" muted playsinline loop preload="auto" ' +
-            'style="height:min(58vh,560px);max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#EAF6FF;box-shadow:0 6px 18px rgba(14,42,30,.18)"></video></div>' +
-            '<div data-id="szam" style="text-align:center;font-size:2.2em;font-weight:900;color:#1F7A4D;min-height:1.3em"></div>' +
-            '<div data-id="gb" class="gombok" style="justify-content:center"></div></div>');
+        var BADGE = 'position:absolute;left:50%;transform:translateX(-50%);background:rgba(14,42,30,.72);color:#fff;font-weight:900;border-radius:999px;white-space:nowrap;';
+        D.html('<div style="width:100%;text-align:center">' +
+            '<div data-id="cim" style="font-weight:800;color:#4b5866;margin:0 0 6px;font-size:.95em"></div>' +
+            '<div data-id="keret" style="position:relative;display:inline-block;line-height:0;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(14,42,30,.22)">' +
+            '<video data-id="vid" muted playsinline loop preload="auto" style="display:block;height:min(68vh,640px);max-width:92vw;aspect-ratio:9/16;object-fit:cover;background:#EAF6FF"></video>' +
+            '<div data-id="nagy" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.45);pointer-events:none;line-height:1"></div>' +
+            '<div data-id="szam" style="' + BADGE + 'bottom:14px;font-size:28px;padding:6px 18px;line-height:1.2;display:none"></div>' +
+            '<div data-id="info" style="' + BADGE + 'top:14px;font-size:15px;padding:5px 14px;line-height:1.3;display:none"></div></div>' +
+            '<div data-id="gb" class="gombok" style="justify-content:center;margin-top:10px"></div></div>');
         var vid = D.$('vid');
         function akt() { return lista[ix]; }
-        /* fix348: gyakorlatonként ÚJ videóelem – Sándor képén a 2. gyakorlatnál még az 1. videó állóképe látszott. */
+        function nev(g) { var n = NEV[g[0]] || [g[0], g[0]]; return D.T(n[0], n[1]); }
+        function mennyi(g) { return g[0] === 'egylab' ? g[1] + D.T(' mp', ' s') : g[1] + D.T(' db', ' veces'); }
+        function szam(t) { var e = D.$('szam'); e.style.display = t ? '' : 'none'; e.textContent = t || ''; }
+        function info(t) { var e = D.$('info'); e.style.display = t ? '' : 'none'; e.textContent = t || ''; }
+        function nagy(t) { D.$('nagy').textContent = t || ''; }
+        /* gyakorlatonként ÚJ videóelem (fix348) – csak a „Jöhet a következő” gombra töltjük be (fix350) */
         function betolt() { var n = akt()[0], uj = vid.cloneNode(false); tukor = false;
             uj.removeAttribute('src'); uj.style.transform = ''; uj.muted = true; uj.setAttribute('playsinline', '');
             uj.poster = '/static/video/mozgas/' + n + '.jpg'; uj.src = '/static/video/mozgas/' + n + '.mp4';
             if (vid.parentNode) { try { vid.pause(); } catch (e) {} vid.parentNode.replaceChild(uj, vid); }
             vid = uj; try { vid.load(); } catch (e) {} }
-        function felirat() { var g = akt(), n = NEV[g[0]] || [g[0], g[0]];
-            D.$('cim').innerHTML = (ix + 1) + '/' + lista.length + ' · <b>' + D.T(n[0], n[1]) + '</b> · ' +
-                (g[0] === 'egylab' ? g[1] + D.T(' mp', ' s') : g[1] + D.T(' db', ' veces')); }
+        function felirat() { var g = akt(); D.$('cim').innerHTML = (ix + 1) + '/' + lista.length + ' · <b>' + nev(g) + '</b> · ' + mennyi(g); }
         function gombok(mit) { var gb = D.$('gb'); gb.innerHTML = ''; mit.forEach(function (m) { gb.appendChild(D.gomb(m[0], m[2] || 'fo', m[1])); }); }
-        function lep() { D.hang('sine', 660); }
-        function figyel(t) {
+        function figyel() {
             if (!fut) { return; }
             var g = akt(), most = vid.currentTime || 0, u = UTEM[g[0]];
             if (!u) {   /* egy lábon állás: másodperceket számol, amíg a videó megy */
                 if (!vid.paused) { var dt = Math.max(0, Math.min(0.25, most - elozo)); if (most < elozo) { dt = 0.04; } ido += dt; }
-                var mp = Math.floor(ido); if (mp > db) { db = mp; lep(); }
-                D.$('szam').textContent = Math.max(0, g[1] - db) + D.T(' mp', ' s');
+                var mp = Math.floor(ido); if (mp > db) { db = mp; D.hang('sine', 660); }
+                szam(Math.max(0, g[1] - db) + D.T(' mp', ' s'));
             } else {
                 var atlep = most >= elozo ? u.filter(function (x) { return x > elozo && x <= most; }).length
                     : u.filter(function (x) { return x > elozo || x <= most; }).length;   /* a videó újraindult */
-                /* fix347b (Sándor: „a kislány csak egy irányba hajlik”): az oldalra hajlásnál minden
-                   újrakezdéskor tükrözzük a videót – a kör végén középen áll, így nem látszik a váltás. */
+                /* fix347b: az oldalra hajlásnál minden újrakezdéskor tükrözzük – így felváltva két irányba hajlik */
                 if (most < elozo && g[0] === 'nyujtas') { tukor = !tukor; vid.style.transform = tukor ? 'scaleX(-1)' : ''; }
-                if (atlep) { db += atlep; lep(); }
-                D.$('szam').textContent = Math.min(db, g[1]) + ' / ' + g[1];
+                if (atlep) { db += atlep; D.hang('sine', 660); }
+                szam(Math.min(db, g[1]) + ' / ' + g[1]);
             }
             elozo = most;
             if (db >= g[1]) { fut = false; vid.pause(); kesz.push(g); D.hang('triangle', 1046, 0.12);
-                ix++;
-                if (ix < lista.length) { D.$('szam').textContent = '👍'; felirat(); betolt(); gombok([[D.T('Jöhet a következő ▶', '¡Siguiente! ▶'), indit]]); }
+                ix++; nagy('👍');
+                if (ix < lista.length) { info(D.T('Következik: ', 'Ahora: ') + nev(akt()) + ' · ' + mennyi(akt()));
+                    gombok([[D.T('Jöhet a következő ▶', '¡Siguiente! ▶'), function () { felirat(); betolt(); info(''); szam(''); indit(); }]]); }
                 else { vege(); }
                 return; }
             raf = requestAnimationFrame(figyel);
         }
-        function indit() { var n = 3; gombok([]);
+        function indit() { var n = 3; gombok([]); nagy('');
             try { vid.currentTime = 0; } catch (e) {}
-            (function vissza() { D.$('szam').textContent = n > 0 ? n : D.T('Rajta!', '¡Ya!'); D.hang('sine', n > 0 ? 520 : 780);
-                if (n-- > 0) { setTimeout(vissza, 750); return; }
+            (function vissza() { nagy(n > 0 ? String(n) : D.T('Rajta!', '¡Ya!')); D.hang('sine', n > 0 ? 520 : 780);
+                if (n-- > 0) { setTimeout(vissza, 800); return; }
+                var _rajta = D.$('nagy').textContent; setTimeout(function () { if (D.$('nagy').textContent === _rajta) { nagy(''); } }, 600);
                 db = 0; ido = 0; elozo = 0; fut = true;
                 var p = vid.play(); if (p && p.catch) { p.catch(function () {}); }
                 raf = requestAnimationFrame(figyel);
@@ -10556,9 +10562,8 @@
                     gombok([[D.T('▶ Folytatom', '▶ Sigo'), function () { elozo = vid.currentTime || 0; fut = true;
                         var q = vid.play(); if (q && q.catch) { q.catch(function () {}); } raf = requestAnimationFrame(figyel); gombok([]); }]]); }, ' ']]); })();
         }
-        function osszeg() { return kesz.map(function (g) { var n = NEV[g[0]] || [g[0], g[0]];
-            return g[1] + (g[0] === 'egylab' ? D.T(' mp ', ' s de ') : ' ') + D.T(n[0], n[1]); }).join(', '); }
-        function vege() { D.$('szam').textContent = '🏅';
+        function osszeg() { return kesz.map(function (g) { return g[1] + (g[0] === 'egylab' ? D.T(' mp ', ' s de ') : ' ') + nev(g); }).join(', '); }
+        function vege() { nagy('🏅'); info(D.T('Kész az edzés!', '¡Entrenamiento terminado!')); szam('');
             gombok([[D.T('Megcsináltam mindet! 💪', '¡Lo hice todo! 💪'), function () { D.$('gb').innerHTML = '';
                     D.vege(true, D.T('Szuper edzés volt! Igyál egy korty vizet!', '¡Gran entrenamiento! ¡Bebe un poco de agua!'), D.T('Megcsináltam: ', 'Lo hice: ') + osszeg() + '.'); }],
                 [D.T('Nehéz volt, kevesebb lett', 'Me costó, hice menos'), function () { D.$('gb').innerHTML = '';
@@ -10566,7 +10571,7 @@
                         D.T('Végigcsináltam, de nehéz volt, kevesebb ismétlés lett (' + osszeg() + ').', 'Lo hice, pero me costó y hice menos repeticiones (' + osszeg() + ').')); }, ' ']]);
         }
         felirat(); betolt();
-        D.$('szam').textContent = D.T('Állj fel, és csináld velem! 🧍', '¡Ponte de pie y hazlo conmigo! 🧍');
+        info(D.T('Állj fel, és csináld velem! 🧍', '¡Ponte de pie y hazlo conmigo! 🧍'));
         gombok([[D.T('Indulás! ▶', '¡Empezamos! ▶'), indit]]);
     };
 
