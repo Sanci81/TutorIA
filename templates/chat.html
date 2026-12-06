@@ -10500,11 +10500,14 @@
         /* fix348b: paraméter nélkül (pl. Feladat-próba) a 6 gyakorlatból 3 VÉLETLEN jön, hogy mindegyik előkerüljön. */
         var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : D.kever([['terpesz', 10], ['guggolas', 6], ['karkorzes', 8], ['futas', 16], ['egylab', 10], ['nyujtas', 4]]).slice(0, 3);
         var ix = 0, db = 0, fut = false, raf = null, kesz = [], elozo = 0, ido = 0, tukor = false;
-        D.html('<div class="allas" data-id="cim"></div>' +
+        /* fix349b (Sándor: „bal oldalon van, töltse ki a táblát”, és a 3. gyakorlatnál középre ugrott):
+           állandó szélességű, középre igazított doboz – a felirat hossza nem változtatja a méretét. */
+        D.html('<div style="width:min(620px,86vw);margin:0 auto;text-align:center">' +
+            '<div class="allas" data-id="cim" style="text-align:center"></div>' +
             '<div style="display:flex;justify-content:center"><video data-id="vid" muted playsinline loop preload="auto" ' +
-            'style="width:260px;max-width:72vw;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#EAF6FF;box-shadow:0 6px 18px rgba(14,42,30,.18)"></video></div>' +
+            'style="height:min(58vh,560px);max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#EAF6FF;box-shadow:0 6px 18px rgba(14,42,30,.18)"></video></div>' +
             '<div data-id="szam" style="text-align:center;font-size:2.2em;font-weight:900;color:#1F7A4D;min-height:1.3em"></div>' +
-            '<div data-id="gb" class="gombok" style="justify-content:center"></div>');
+            '<div data-id="gb" class="gombok" style="justify-content:center"></div></div>');
         var vid = D.$('vid');
         function akt() { return lista[ix]; }
         /* fix348: gyakorlatonként ÚJ videóelem – Sándor képén a 2. gyakorlatnál még az 1. videó állóképe látszott. */
