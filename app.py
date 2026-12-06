@@ -7423,6 +7423,90 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out.update({"ige": ige, "sorok": sorok})
         return out
 
+    # ══ TESTNEVELÉS (fix345, 12-06): eddig egyetlen saját felület sem volt – az első valódi
+    #    regisztráló (6. o.) épp testnevelést nézett. Feladat-próba: „mozdulat…”, „testrész…”,
+    #    „pulzus…”, „bemelegítés…”. HU + ES. ══
+    if tipus == "mozdulat":
+        GYAK = {"terpesz", "guggolas", "karkorzes", "futas", "egylab", "nyujtas"}
+        ES_GY = {"jumping": "terpesz", "saltos": "terpesz", "sentadilla": "guggolas", "sentadillas": "guggolas",
+                 "brazos": "karkorzes", "circulos": "karkorzes", "correr": "futas", "carrera": "futas",
+                 "equilibrio": "egylab", "estiramiento": "nyujtas"}
+        gy = adat.get("gyakorlatok")
+        if gy is not None:
+            if not isinstance(gy, list) or not (1 <= len(gy) <= 4):
+                return None
+            tiszta = []
+            for g in gy:
+                if not isinstance(g, (list, tuple)) or len(g) < 2:
+                    return None
+                nev = str(g[0]).strip().lower()
+                nev = ES_GY.get(nev, nev)
+                try:
+                    db = int(g[1])
+                except Exception:
+                    return None
+                if nev not in GYAK or not (3 <= db <= 40):
+                    return None
+                tiszta.append([nev, db])
+            gy = tiszta
+        out = {"tipus": "mozdulat", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¡Muévete conmigo! Haz los ejercicios al ritmo del muñeco." if es_tanterv else
+            "Mozogj velem! Csináld a gyakorlatokat a figurával együtt!")}
+        if gy is not None:
+            out["gyakorlatok"] = gy
+        return out
+
+    if tipus == "testresz":
+        RESZ = {"fej", "vall", "kar", "kez", "mellkas", "has", "comb", "terd", "labszar", "labfej"}
+        ES_R = {"cabeza": "fej", "hombro": "vall", "hombros": "vall", "brazo": "kar", "brazos": "kar", "mano": "kez",
+                "manos": "kez", "pecho": "mellkas", "abdomen": "has", "barriga": "has", "muslo": "comb", "muslos": "comb",
+                "rodilla": "terd", "rodillas": "terd", "pierna": "labszar", "piernas": "labszar", "gemelo": "labszar",
+                "pie": "labfej", "pies": "labfej"}
+        kk = adat.get("kerdesek")
+        if kk is not None:
+            if not isinstance(kk, list) or not (2 <= len(kk) <= 6):
+                return None
+            tiszta = []
+            for k in kk:
+                if not isinstance(k, (list, tuple)) or len(k) < 2:
+                    return None
+                sz = _rov(k[0], 90)
+                r = str(k[1]).strip().lower()
+                r = ES_R.get(r, r)
+                if not sz or r not in RESZ:
+                    return None
+                tiszta.append([sz, r])
+            kk = tiszta
+        out = {"tipus": "testresz", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Qué parte del cuerpo trabaja más? Tócala en el muñeco." if es_tanterv else
+            "Melyik testrészed dolgozik a legjobban? Koppints rá a figurán!")}
+        if kk is not None:
+            out["kerdesek"] = kk
+        return out
+
+    if tipus == "pulzus":
+        out = {"tipus": "pulzus", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Mide tu pulso: en reposo y después de moverte." if es_tanterv else
+            "Mérd meg a pulzusodat: nyugalomban és mozgás után!")}
+        mz = _rov(adat.get("mozgas"), 80)
+        if mz:
+            out["mozgas"] = mz
+        return out
+
+    if tipus == "bemelegites":
+        lep = adat.get("lepesek")
+        if lep is not None:
+            if not isinstance(lep, list) or not (3 <= len(lep) <= 6):
+                return None
+            lep = [_rov(x, 60) for x in lep]
+            if not all(lep) or len(set(lep)) != len(lep):
+                return None
+        out = {"tipus": "bemelegites", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Pon los pasos en el orden correcto." if es_tanterv else "Rakd a lépéseket helyes sorrendbe!")}
+        if lep is not None:
+            out["lepesek"] = lep
+        return out
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -11822,7 +11906,7 @@ _DM_FELULETEK = [
      'PARTES DE LA ORACIÓN – el niño elige un color (sujeto / verbo / complemento directo / complemento circunstancial) y toca las palabras. En "reszek" escribe las palabras TAL CUAL aparecen; artículos y conjunciones fuera:\n'
      '   <FELADAT>{"tipus":"mondatresz","mondat":"Mi hermana come una manzana en el patio.","reszek":{"sujeto":["hermana"],"predicado":["come"],"cd":["manzana"],"cc":["patio"]}}</FELADAT>',
      'mondatrészek, alany, állítmány, tárgy → mondatresz', 'sujeto y predicado, análisis        → mondatresz'),
-    ("kivolt", {"tortenelem", "kornyezet", "magyar", "enek"}, 3, 8,
+    ("kivolt", {"tortenelem", "kornyezet", "magyar", "enek", "testneveles"}, 3, 8,
      'KI VOLT? – nyomozós rejtvény: a nyomok EGYENKÉNT nyílnak (a legnehezebb az első), a gyerek bármikor tippelhet; minél korábban talál, annál több csillag. 2–4 nyom, 2–4 név:\n'
      '   <FELADAT>{"tipus":"kivolt","nyomok":["Nagy hidat építtetett Pest és Buda között.","Megalapította a Magyar Tudományos Akadémiát.","A „legnagyobb magyarnak” nevezték."],"opciok":["Széchenyi István","Kossuth Lajos","Petőfi Sándor"],"jo":0}</FELADAT>',
      '¿QUIÉN FUE? – adivinanza con pistas que se abren UNA a UNA (la más difícil primero); el niño puede adivinar en cualquier momento, cuanto antes, más estrellas. 2–4 pistas, 2–4 nombres:\n'
@@ -11834,6 +11918,39 @@ _DM_FELULETEK = [
      'TABLA DE CONJUGACIÓN – arrastra cada forma junto a su pronombre (yo, tú, él…; I, you, he…). "sorok": pares [pronombre, forma correcta], 3–8 filas:\n'
      '   <FELADAT>{"tipus":"ragozas","ige":"to be","sorok":[["I","am"],["you","are"],["he","is"],["she","is"],["we","are"],["they","are"]]}</FELADAT>',
      'igeragozás, to be, személyes névmás    → ragozas', 'conjugación, verbo to be, ser       → ragozas'),
+    # fix345 (12-06): TESTNEVELÉS – eddig egy saját felület sem volt hozzá.
+    ("mozdulat", {"testneveles"}, 1, 8,
+     'MOZOGJ VELEM! – animált figura mutatja a gyakorlatot, a gyerek vele együtt csinálja, a program számol és sípol. '
+     'Gyakorlatok: terpesz (terpeszugrás), guggolas, karkorzes, futas (helyben futás), egylab (egy lábon állás, mp), nyujtas (oldalra hajlás). '
+     '"gyakorlatok": 1–4 [név, darab] pár, darab 3–40 (egylab: másodperc). Óra elején bemelegítésnek, vagy ha a gyerek elfáradt a sok olvasásban:\n'
+     '   <FELADAT>{"tipus":"mozdulat","gyakorlatok":[["terpesz",10],["guggolas",8],["egylab",15]]}</FELADAT>',
+     '¡MUÉVETE CONMIGO! – un muñeco animado hace el ejercicio y el niño lo imita; el programa cuenta y pita. '
+     'Ejercicios: terpesz (saltos de tijera), guggolas (sentadillas), karkorzes (círculos de brazos), futas (correr en el sitio), egylab (equilibrio en un pie, segundos), nyujtas (estiramiento lateral). '
+     '"gyakorlatok": 1–4 pares [nombre, cantidad], cantidad 3–40 (egylab: segundos). Para calentar al empezar o cuando el niño lleva rato leyendo:\n'
+     '   <FELADAT>{"tipus":"mozdulat","gyakorlatok":[["terpesz",10],["guggolas",8],["egylab",15]]}</FELADAT>',
+     'mozgás, torna, bemelegítés, gyakorlat → mozdulat', 'movimiento, ejercicio, calentar     → mozdulat'),
+    ("testresz", {"testneveles", "kornyezet"}, 1, 6,
+     'TESTRÉSZEK – a gyerek a figurán arra a testrészre koppint, amelyik a gyakorlatnál a legjobban dolgozik (vagy amit kérdezel). '
+     'Testrészek: fej, vall, kar, kez, mellkas, has, comb, terd, labszar, labfej. "kerdesek": 2–6 [kérdés, testrész] pár:\n'
+     '   <FELADAT>{"tipus":"testresz","kerdesek":[["Guggolásnál?","comb"],["Felülésnél?","has"],["Labdadobásnál?","kar"],["Szökdelésnél?","labfej"]]}</FELADAT>',
+     'PARTES DEL CUERPO – el niño toca en el muñeco la parte que más trabaja en un ejercicio (o la que preguntes). '
+     'Partes: fej (cabeza), vall (hombro), kar (brazo), kez (mano), mellkas (pecho), has (abdomen), comb (muslo), terd (rodilla), labszar (pierna), labfej (pie). "kerdesek": 2–6 pares [pregunta, parte]:\n'
+     '   <FELADAT>{"tipus":"testresz","kerdesek":[["¿En una sentadilla?","comb"],["¿En un abdominal?","has"],["¿Al lanzar un balón?","kar"],["¿Al saltar a la comba?","labfej"]]}</FELADAT>',
+     'testrész, izom, melyik dolgozik      → testresz', 'partes del cuerpo, músculo          → testresz'),
+    ("pulzus", {"testneveles", "kornyezet"}, 3, 8,
+     'PULZUSMÉRÉS – a gyerek 10 másodpercig számolja a szívverését (csukló vagy nyak), előbb nyugalomban, aztán mozgás után; '
+     'a program percre számolja és összehasonlítja. Egészséges életmód, állóképesség, szív témánál. Opcionális "mozgas" (mit csináljon a 2. mérés előtt):\n'
+     '   <FELADAT>{"tipus":"pulzus","mozgas":"20 terpeszugrás"}</FELADAT>',
+     'MEDIR EL PULSO – el niño cuenta sus latidos 10 segundos (muñeca o cuello), primero en reposo y luego tras moverse; '
+     'el programa lo pasa a latidos por minuto y los compara. Vida saludable, resistencia, el corazón. "mozgas" opcional (qué hacer antes de la 2.ª medida):\n'
+     '   <FELADAT>{"tipus":"pulzus","mozgas":"20 saltos de tijera"}</FELADAT>',
+     'pulzus, szívverés, egészség, állóképesség → pulzus', 'pulso, latidos, corazón, salud      → pulzus'),
+    ("bemelegites", {"testneveles"}, 1, 8,
+     'SORRENDBE! – egy mozgás, játék vagy bemelegítés lépései összekeverve; a gyerek koppintással sorba rakja. "lepesek": 3–6 lépés HELYES sorrendben (a program keveri):\n'
+     '   <FELADAT>{"tipus":"bemelegites","lepesek":["Nekifutás","Elugrás egy lábról","Repülés","Érkezés két lábra a homokba"]}</FELADAT>',
+     '¡EN ORDEN! – los pasos de un movimiento, juego o calentamiento, desordenados; el niño los ordena tocando. "lepesek": 3–6 pasos en el orden CORRECTO (el programa los mezcla):\n'
+     '   <FELADAT>{"tipus":"bemelegites","lepesek":["Carrera","Batida con un pie","Vuelo","Caída con los dos pies en la arena"]}</FELADAT>',
+     'sorrend, lépések, technika, bemelegítés sorrendje → bemelegites', 'orden, pasos, técnica               → bemelegites'),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
@@ -11852,7 +11969,7 @@ _DM_FELULETEK = [
      'TIEMPO VERBAL EN LA LÍNEA DEL TIEMPO – una palabra de tiempo (yesterday / every day / tomorrow…) indica la forma del verbo; en la línea (ayer – hoy – mañana) el niño ve dónde cae. "ido": mult (pasado) / jelen (presente) / jovo (futuro):\n'
      '   <FELADAT>{"tipus":"igeido","mondat":"Tomorrow we ___ to the beach.","opciok":["went","go","will go"],"jo":2,"ido":"jovo"}</FELADAT>',
      'igeidők, múlt/jelen/jövő, yesterday    → igeido', 'tiempos verbales, pasado/futuro     → igeido'),
-    ("helyzet", {"etika"}, 1, 8,
+    ("helyzet", {"etika", "testneveles"}, 1, 8,
      'HELYZET – egy hétköznapi erkölcsi helyzet képpel és 2–4 lehetséges döntéssel; mindegyikhez írd meg röviden, MI LESZ A KÖVETKEZMÉNYE. A "jo" a jó döntések sorszáma (lehet több is). Utána kérdezd meg: miért ezt választotta?\n'
      '   <FELADAT>{"tipus":"helyzet","kep":"🧒","tortenet":"Az új osztálytársad egyedül ül az ebédlőben, és senki nem ül mellé.","valaszok":[["Leülök mellé, és beszélgetek vele.","Örül, hogy valaki odafigyel rá – lehet, hogy barátok lesztek."],["Nem foglalkozom vele, a barátaimmal ülök.","Ő továbbra is egyedül marad, és szomorú."],["Szólok a barátaimnak, hogy üljünk oda mind.","Az új gyerek gyorsan beilleszkedik az osztályba."]],"jo":[0,2]}</FELADAT>',
      'SITUACIÓN – un dilema cotidiano con imagen y 2–4 decisiones; para cada una escribe brevemente QUÉ PASARÍA. "jo" = las decisiones buenas (pueden ser varias). Después pregunta: ¿por qué elegiste esa?\n'
@@ -11982,10 +12099,15 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
     s = unicodedata.normalize("NFD", (subject_label or "").lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     c = {"*"}
+    # fix345: testnevelés / Educación Física saját címke. Eddig az ES „Educación Física” a
+    # „fisica” szó miatt a TERMÉSZETTUDOMÁNYOS felületeket kapta (áramkör, atom…).
+    testnev = "testnevel" in s or "educacion fisica" in s
+    if testnev:
+        c.add("testneveles")
     if "matemat" in s:
         c.add("matek")
     if any(k in s for k in ("kornyezet", "termeszet", "conocimiento", "ciencia", "biolog", "fizika", "fisica",
-                            "kemia", "quimica", "foldrajz", "geograf", "technika", "tecnolog")):
+                            "kemia", "quimica", "foldrajz", "geograf", "technika", "tecnolog")) and not testnev:
         c.add("kornyezet")
     if "kemia" in s or "quimica" in s:
         c.add("kemia")

@@ -10486,6 +10486,218 @@
         });
     };
 
+    /* ══ TESTNEVELÉS (fix345, 12-06) – eddig egy saját felület sem volt hozzá. HU + ES. ══ */
+
+    /* ── MOZOGJ VELEM! – Feladat-próba: „mozgás, torna, bemelegítés” ── */
+    DM.mozdulat = function (f, D) {
+        var NEV = {terpesz: ['terpeszugrás', 'saltos de tijera'], guggolas: ['guggolás', 'sentadillas'], karkorzes: ['karkörzés', 'círculos de brazos'],
+            futas: ['helyben futás', 'correr en el sitio'], egylab: ['egy lábon állás', 'equilibrio en un pie'], nyujtas: ['oldalra hajlás', 'estiramiento lateral']};
+        var TEMPO = {terpesz: 1100, guggolas: 2200, karkorzes: 1000, futas: 700, egylab: 1000, nyujtas: 3000};
+        var lista = (f.gyakorlatok && f.gyakorlatok.length) ? f.gyakorlatok : [['terpesz', 10], ['guggolas', 6], ['egylab', 10]];
+        var ix = 0, db = 0, fut = false, t0 = 0, raf = null, kesz = [];
+        D.html('<div class="allas" data-id="cim"></div>' +
+            '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 200 200" style="width:230px;max-width:70vw;height:auto;background:linear-gradient(#EAF6FF,#fff 70%,#E6F4EC);border-radius:18px"></svg></div>' +
+            '<div data-id="szam" style="text-align:center;font-size:2.2em;font-weight:900;color:#1F7A4D;min-height:1.3em"></div>' +
+            '<div data-id="gb" class="gombok" style="justify-content:center"></div>');
+        var sv = D.$('sv');
+        D.el('rect', {x: 0, y: 178, width: 200, height: 22, fill: '#BFE3C9'}, sv);
+        var vonal = {}, fej;
+        ['torzs', 'lc', 'lk', 'rc', 'rk', 'lka', 'lalk', 'rka', 'ralk'].forEach(function (k) {
+            vonal[k] = D.el('line', {stroke: '#1F4E79', 'stroke-width': 9, 'stroke-linecap': 'round'}, sv); });
+        fej = D.el('circle', {r: 13, fill: '#FFD7A8', stroke: '#1F4E79', 'stroke-width': 4}, sv);
+        var arc = D.el('path', {d: '', stroke: '#1F4E79', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round'}, sv);
+        function v(k, a, b) { vonal[k].setAttribute('x1', a[0]); vonal[k].setAttribute('y1', a[1]); vonal[k].setAttribute('x2', b[0]); vonal[k].setAttribute('y2', b[1]); }
+        function kar(S, fok, h) { var r = fok * Math.PI / 180; return [S[0] + h * Math.sin(r), S[1] + h * Math.cos(r)]; }
+        function poz(tip, t) {
+            var s = (1 - Math.cos(2 * Math.PI * t)) / 2, H = [100, 125], S = [100, 76], la = 18, ra = 18, ld = null, rd = null;
+            var lK = [92, 151], lF = [90, 176], rK = [108, 151], rF = [110, 176], dx = 0;
+            if (tip === 'terpesz') { var u = s; la = ra = 15 + 145 * u; var e = 10 + 22 * u, ugr = -10 * Math.sin(Math.PI * u);
+                H = [100, 125 + ugr]; S = [100, 76 + ugr]; lF = [100 - e, 176 + ugr * 0.3]; rF = [100 + e, 176 + ugr * 0.3];
+                lK = [(H[0] - 7 + lF[0]) / 2, (H[1] + lF[1]) / 2]; rK = [(H[0] + 7 + rF[0]) / 2, (H[1] + rF[1]) / 2]; }
+            else if (tip === 'guggolas') { H = [100, 125 + 26 * s]; S = [100, 76 + 26 * s]; la = ra = 15 + 75 * s;
+                lK = [100 - 9 - 16 * s, (H[1] + 176) / 2]; rK = [100 + 9 + 16 * s, (H[1] + 176) / 2]; }
+            else if (tip === 'karkorzes') { la = ra = 90 + 22 * Math.sin(2 * Math.PI * t); }
+            else if (tip === 'futas') { var bl = Math.max(0, Math.sin(2 * Math.PI * t)), br = Math.max(0, -Math.sin(2 * Math.PI * t)), bob = -3 * (bl + br);
+                H = [100, 125 + bob]; S = [100, 76 + bob]; lK = [92, 151 - 20 * bl + bob]; lF = [91, 176 - 26 * bl + bob * 0.2]; rK = [108, 151 - 20 * br + bob]; rF = [109, 176 - 26 * br + bob * 0.2];
+                la = 15 + 50 * br; ra = 15 + 50 * bl; }
+            else if (tip === 'egylab') { var w = 3 * Math.sin(2 * Math.PI * t); la = ra = 88 + w; rK = [112, 138]; rF = [104, 156]; dx = w * 0.4; }
+            else if (tip === 'nyujtas') { var o = Math.sin(2 * Math.PI * t); S = [100 + 16 * o, 78]; la = 168 + 34 * o; ra = 168 - 34 * o; dx = 0; }
+            S = [S[0] + dx, S[1]];
+            return {H: H, S: S, la: la, ra: ra, lK: lK, lF: lF, rK: rK, rF: rF};
+        }
+        function rajzol(p) {
+            v('torzs', p.H, p.S); v('lc', [p.H[0] - 5, p.H[1]], p.lK); v('lk', p.lK, p.lF); v('rc', [p.H[0] + 5, p.H[1]], p.rK); v('rk', p.rK, p.rF);
+            var lS = [p.S[0] - 8, p.S[1] + 2], rS = [p.S[0] + 8, p.S[1] + 2];
+            var lE = kar(lS, -p.la, 22), lH = kar(lS, -p.la, 42), rE = kar(rS, p.ra, 22), rH = kar(rS, p.ra, 42);
+            v('lka', lS, lE); v('lalk', lE, lH); v('rka', rS, rE); v('ralk', rE, rH);
+            var fx = p.S[0] + (p.S[0] - p.H[0]) * 0.32, fy = p.S[1] - 18;
+            fej.setAttribute('cx', fx); fej.setAttribute('cy', fy);
+            arc.setAttribute('d', 'M' + (fx - 6) + ' ' + (fy + 3) + ' Q' + fx + ' ' + (fy + 9) + ' ' + (fx + 6) + ' ' + (fy + 3));
+        }
+        function akt() { return lista[ix]; }
+        function felirat() { var g = akt(), n = NEV[g[0]] || [g[0], g[0]];
+            D.$('cim').innerHTML = (ix + 1) + '/' + lista.length + ' · <b>' + D.T(n[0], n[1]) + '</b> · ' +
+                (g[0] === 'egylab' ? g[1] + D.T(' mp', ' s') : g[1] + D.T(' db', ' veces')); }
+        function gombok(mit) { var gb = D.$('gb'); gb.innerHTML = ''; mit.forEach(function (m) { var b = D.gomb(m[0], m[2] || 'fo', m[1]); gb.appendChild(b); }); }
+        function lepes(t) {
+            var g = akt(), per = TEMPO[g[0]] || 1200, el = t - t0;
+            rajzol(poz(g[0], (el % per) / per));
+            var most = g[0] === 'egylab' ? Math.floor(el / 1000) : Math.floor(el / per);
+            if (most > db) { db = most; D.hang('sine', db >= g[1] ? 880 : 660); }
+            D.$('szam').textContent = g[0] === 'egylab' ? Math.max(0, g[1] - db) + D.T(' mp', ' s') : Math.min(db, g[1]) + ' / ' + g[1];
+            if (db >= g[1]) { fut = false; kesz.push(g); rajzol(poz('allas', 0)); D.hang('triangle', 1046, 0.12);
+                ix++; if (ix < lista.length) { D.$('szam').textContent = '👍'; felirat(); gombok([[D.T('Jöhet a következő ▶', '¡Siguiente! ▶'), indit]]); }
+                else { vege(); } return; }
+            if (fut) { raf = requestAnimationFrame(lepes); }
+        }
+        function indit() { var n = 3; gombok([]);
+            (function vissza() { D.$('szam').textContent = n > 0 ? n : D.T('Rajta!', '¡Ya!'); D.hang('sine', n > 0 ? 520 : 780);
+                if (n-- > 0) { setTimeout(vissza, 750); return; }
+                db = 0; fut = true; t0 = performance.now(); raf = requestAnimationFrame(lepes);
+                gombok([[D.T('⏸ Szünet', '⏸ Pausa'), function () { fut = false; cancelAnimationFrame(raf); var el = performance.now() - t0;
+                    gombok([[D.T('▶ Folytatom', '▶ Sigo'), function () { t0 = performance.now() - el; fut = true; raf = requestAnimationFrame(lepes);
+                        gombok([]); }]]); }, ' ']]); })();
+        }
+        function osszeg() { return kesz.map(function (g) { var n = NEV[g[0]] || [g[0], g[0]];
+            return g[1] + (g[0] === 'egylab' ? D.T(' mp ', ' s de ') : ' ') + D.T(n[0], n[1]); }).join(', '); }
+        function vege() { D.$('szam').textContent = '🏅';
+            gombok([[D.T('Megcsináltam mindet! 💪', '¡Lo hice todo! 💪'), function () { D.$('gb').innerHTML = '';
+                    D.vege(true, D.T('Szuper edzés volt! Igyál egy korty vizet!', '¡Gran entrenamiento! ¡Bebe un poco de agua!'), D.T('Megcsináltam: ', 'Lo hice: ') + osszeg() + '.'); }],
+                [D.T('Nehéz volt, kevesebb lett', 'Me costó, hice menos'), function () { D.$('gb').innerHTML = '';
+                    D.vege(true, D.T('Semmi baj, minden alkalommal jobban megy majd! 🙂', '¡No pasa nada, cada vez te saldrá mejor! 🙂'),
+                        D.T('Végigcsináltam, de nehéz volt, kevesebb ismétlés lett (' + osszeg() + ').', 'Lo hice, pero me costó y hice menos repeticiones (' + osszeg() + ').')); }, ' ']]);
+        }
+        rajzol(poz('allas', 0)); felirat();
+        D.$('szam').textContent = D.T('Állj fel! 🧍', '¡Ponte de pie! 🧍');
+        gombok([[D.T('Indulás! ▶', '¡Empezamos! ▶'), indit]]);
+    };
+
+    /* ── TESTRÉSZEK – Feladat-próba: „testrész, izom, melyik dolgozik” ── */
+    DM.testresz = function (f, D) {
+        var NEV = {fej: ['fej', 'cabeza'], vall: ['váll', 'hombro'], kar: ['kar', 'brazo'], kez: ['kéz', 'mano'], mellkas: ['mellkas', 'pecho'],
+            has: ['has', 'abdomen'], comb: ['comb', 'muslo'], terd: ['térd', 'rodilla'], labszar: ['lábszár', 'pierna'], labfej: ['lábfej', 'pie']};
+        var M = D.es ? [['¿En una sentadilla?', 'comb'], ['¿En un abdominal?', 'has'], ['¿Al lanzar un balón?', 'kar'], ['¿Al saltar a la comba?', 'labfej']]
+            : [['Guggolásnál?', 'comb'], ['Felülésnél?', 'has'], ['Labdadobásnál?', 'kar'], ['Szökdelésnél?', 'labfej']];
+        var kk = (f.kerdesek && f.kerdesek.length) ? f.kerdesek : M, i = 0, elsore = 0, hiba = 0;
+        D.html('<div class="allas" data-id="k" style="font-size:1.15em"></div>' +
+            '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 200 250" style="width:210px;max-width:62vw;height:auto"></svg></div>');
+        var sv = D.$('sv'), Z = {};
+        function z(nev, tag, a) { a.fill = '#DCEBFA'; a.stroke = '#1F4E79'; a['stroke-width'] = 2.5; a.style = 'cursor:pointer;transition:fill .2s';
+            var e = D.el(tag, a, sv); e.dataset.r = nev; (Z[nev] = Z[nev] || []).push(e);
+            e.addEventListener('click', function () { katt(nev); }); return e; }
+        z('labfej', 'ellipse', {cx: 80, cy: 238, rx: 13, ry: 7}); z('labfej', 'ellipse', {cx: 120, cy: 238, rx: 13, ry: 7});
+        z('labszar', 'rect', {x: 75, y: 182, width: 14, height: 50, rx: 6}); z('labszar', 'rect', {x: 111, y: 182, width: 14, height: 50, rx: 6});
+        z('comb', 'rect', {x: 73, y: 126, width: 20, height: 46, rx: 8}); z('comb', 'rect', {x: 107, y: 126, width: 20, height: 46, rx: 8});
+        z('terd', 'circle', {cx: 82, cy: 177, r: 9}); z('terd', 'circle', {cx: 118, cy: 177, r: 9});
+        z('has', 'rect', {x: 74, y: 94, width: 52, height: 32, rx: 8});
+        z('mellkas', 'rect', {x: 72, y: 56, width: 56, height: 38, rx: 10});
+        z('kar', 'rect', {x: 50, y: 62, width: 16, height: 62, rx: 7}); z('kar', 'rect', {x: 134, y: 62, width: 16, height: 62, rx: 7});
+        z('kez', 'circle', {cx: 58, cy: 133, r: 9}); z('kez', 'circle', {cx: 142, cy: 133, r: 9});
+        z('vall', 'circle', {cx: 64, cy: 60, r: 10}); z('vall', 'circle', {cx: 136, cy: 60, r: 10});
+        D.el('rect', {x: 93, y: 40, width: 14, height: 14, fill: '#FFD7A8', stroke: '#1F4E79', 'stroke-width': 2.5}, sv);
+        z('fej', 'circle', {cx: 100, cy: 26, r: 19});
+        function szin(nev, c) { (Z[nev] || []).forEach(function (e) { e.setAttribute('fill', c); }); }
+        function kerd() { D.$('k').innerHTML = (i + 1) + '/' + kk.length + ' · ' + String(kk[i][0]).replace(/</g, '&lt;'); hiba = 0; }
+        function katt(nev) { if (D.kesz() || i >= kk.length) { return; }
+            var jo = kk[i][1];
+            if (nev === jo) { if (!hiba) { elsore++; } szin(nev, '#7BD69B'); D.hang('sine', 880);
+                D.jelez(true, D.T('Igen, a <b>' + NEV[jo][0] + '</b>!', '¡Sí, <b>' + NEV[jo][1] + '</b>!'));
+                i++; setTimeout(function () { Object.keys(Z).forEach(function (n) { szin(n, '#DCEBFA'); });
+                    if (i < kk.length) { D.torol(); kerd(); return; }
+                    D.vege(true, D.T('Kész! Elsőre: ' + elsore + '/' + kk.length + ' ' + '⭐'.repeat(Math.max(1, elsore)),
+                        '¡Listo! A la primera: ' + elsore + '/' + kk.length + ' ' + '⭐'.repeat(Math.max(1, elsore))),
+                        D.T('A testrészeket ' + elsore + '/' + kk.length + ' elsőre eltaláltam.', 'Acerté ' + elsore + '/' + kk.length + ' partes a la primera.')); }, 900);
+                return; }
+            hiba++; szin(nev, '#F6B3C8'); setTimeout(function () { szin(nev, '#DCEBFA'); }, 700); D.hang('square', 200);
+            if (hiba >= 2) { szin(jo, '#FFE08A'); D.jelez(false, D.T('Ez itt a <b>' + NEV[jo][0] + '</b> – koppints rá!', 'Es esta: <b>' + NEV[jo][1] + '</b>. ¡Tócala!')); }
+            else { D.jelez(false, D.T('Ez a(z) ' + NEV[nev][0] + '. Gondold végig, mi mozog a legjobban!', 'Eso es: ' + NEV[nev][1] + '. Piensa qué se mueve más.')); } }
+        kerd();
+    };
+
+    /* ── PULZUSMÉRÉS – Feladat-próba: „pulzus, szívverés, egészség” ── */
+    DM.pulzus = function (f, D) {
+        var mozgas = f.mozgas || D.T('20 terpeszugrás', '20 saltos de tijera'), meres = [], szam = '';
+        D.html('<div class="allas" data-id="sz"></div>' +
+            '<div style="text-align:center;font-size:3.2em;line-height:1.2" data-id="sziv">❤️</div>' +
+            '<div data-id="ido" style="text-align:center;font-size:2em;font-weight:900;color:#C0392B;min-height:1.2em"></div>' +
+            '<div data-id="kij" style="text-align:center;font-size:1.8em;font-weight:900;min-height:1.2em"></div>' +
+            '<div data-id="bil"></div><div data-id="gb" class="gombok" style="justify-content:center"></div><div data-id="ered"></div>');
+        function gomb(sz, fn) { var gb = D.$('gb'); gb.innerHTML = ''; if (sz) { gb.appendChild(D.gomb(sz, 'fo', fn)); } }
+        function lepes() {
+            var n = meres.length;
+            D.$('sz').innerHTML = n === 0
+                ? D.T('<b>1. mérés – nyugalomban.</b> Ülj le. Tedd két ujjad a csuklódra vagy a nyakadra, és keresd meg a lüktetést. Ha megvan, nyomd meg a gombot, és számold a szívverést 10 másodpercig!',
+                    '<b>1.ª medida – en reposo.</b> Siéntate. Pon dos dedos en la muñeca o en el cuello y busca el latido. Cuando lo notes, pulsa el botón y cuenta los latidos durante 10 segundos.')
+                : D.T('<b>2. mérés – mozgás után.</b> Most csinálj: <b>' + mozgas + '</b>! Utána rögtön tedd vissza az ujjad, és nyomd meg a gombot!',
+                    '<b>2.ª medida – después de moverte.</b> Ahora haz: <b>' + mozgas + '</b>. ¡Justo después vuelve a poner los dedos y pulsa el botón!');
+            D.$('ido').textContent = ''; D.$('kij').textContent = ''; D.$('bil').innerHTML = '';
+            gomb(D.T('Indul a 10 mp ⏱', 'Empiezan los 10 s ⏱'), szamol);
+        }
+        function szamol() { gomb(''); var t = 10, sz = D.$('sziv');
+            (function k() { D.$('ido').textContent = t + D.T(' mp', ' s'); D.animal(sz, 'rezeg');
+                if (t-- > 0) { D.hang('sine', 440); setTimeout(k, 1000); return; }
+                D.hang('triangle', 880); D.$('ido').textContent = D.T('Állj! Hányat számoltál?', '¡Para! ¿Cuántos has contado?'); beir(); })(); }
+        function beir() { szam = ''; D.$('kij').textContent = '_';
+            D.billentyuzet(D.$('bil'), function (k) { if (k === '⌫') { szam = szam.slice(0, -1); } else if (k !== ',' && szam.length < 2) { szam += k; }
+                D.$('kij').textContent = szam || '_'; D.torol(); });
+            gomb(D.T('Ennyi volt ✔', 'Estos ✔'), function () { var x = parseInt(szam, 10);
+                if (!x || x < 5 || x > 40) { D._nemRossz = true; D.jelez(false, D.T('10 másodperc alatt általában 10 és 30 közötti számot kapunk. Mérd meg újra!',
+                    'En 10 segundos suele salir entre 10 y 30. ¡Mide otra vez!')); D._nemRossz = false; lepes(); return; }
+                meres.push(x * 6); D.torol();
+                D.jelez(true, D.T(x + ' × 6 = <b>' + x * 6 + '</b> szívverés percenként.', x + ' × 6 = <b>' + x * 6 + '</b> latidos por minuto.'));
+                if (meres.length < 2) { setTimeout(function () { D.torol(); lepes(); }, 2200); } else { setTimeout(vege, 1600); } }); }
+        function oszlop(ert, cim, szin) { var h = Math.max(8, Math.min(150, ert * 0.75));
+            return '<div style="text-align:center"><div style="font-weight:900">' + ert + '</div><div style="width:58px;height:' + h + 'px;background:' + szin +
+                ';border-radius:10px 10px 0 0;margin:0 auto"></div><div style="font-size:.85em;font-weight:700">' + cim + '</div></div>'; }
+        function vege() { D.torol(); D.$('bil').innerHTML = ''; D.$('kij').textContent = ''; D.$('ido').textContent = ''; gomb('');
+            D.$('sz').innerHTML = D.T('A te szíved:', 'Tu corazón:');
+            D.$('ered').innerHTML = '<div style="display:flex;gap:28px;justify-content:center;align-items:flex-end;margin:8px 0">' +
+                oszlop(meres[0], D.T('nyugalomban', 'en reposo'), '#7FB3E6') + oszlop(meres[1], D.T('mozgás után', 'tras moverte'), '#E8705B') + '</div>';
+            var tobb = meres[1] > meres[0];
+            D.vege(true, tobb ? D.T('Mozgás után <b>' + (meres[1] - meres[0]) + '-cal többet</b> vert a szíved! Mozgáskor az izmaidnak több oxigén kell, ezért a szív gyorsabban pumpál.',
+                    'Después de moverte, tu corazón latió <b>' + (meres[1] - meres[0]) + ' veces más</b>. Al moverte, los músculos necesitan más oxígeno y el corazón bombea más rápido.')
+                : D.T('Érdekes: nem lett gyorsabb. Lehet, hogy a mérés pontatlan volt – a tanárod segít kideríteni!', 'Curioso: no fue más rápido. Quizá la medida no fue exacta; tu profe te ayuda a averiguarlo.'),
+                D.T('A pulzusom nyugalomban ' + meres[0] + ', mozgás (' + mozgas + ') után ' + meres[1] + ' volt percenként.',
+                    'Mi pulso en reposo fue ' + meres[0] + ' y después de moverme (' + mozgas + ') ' + meres[1] + ' por minuto.'));
+        }
+        lepes();
+    };
+
+    /* ── SORRENDBE! (mozgás / bemelegítés lépései) – Feladat-próba: „sorrend, lépések, technika” ── */
+    DM.bemelegites = function (f, D) {
+        var M = D.es ? ['Carrera', 'Batida con un pie', 'Vuelo', 'Caída con los dos pies en la arena']
+            : ['Nekifutás', 'Elugrás egy lábról', 'Repülés', 'Érkezés két lábra a homokba'];
+        var jo = (f.lepesek && f.lepesek.length) ? f.lepesek : M, halom, hely = jo.map(function () { return null; });
+        do { halom = D.kever(jo.slice()); } while (halom.join('|') === jo.join('|') && jo.length > 1);
+        D.html('<div class="allas">' + D.T('Koppints a lépésekre abban a sorrendben, ahogy történnek!', 'Toca los pasos en el orden en que ocurren.') + '</div>' +
+            '<div data-id="sor" style="display:grid;gap:6px;max-width:440px;margin:8px auto"></div>' +
+            '<div data-id="hal" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0"></div>');
+        function rajz(ell) {
+            var s = D.$('sor'); s.innerHTML = '';
+            hely.forEach(function (h, i) { var d = document.createElement('div');
+                d.style.cssText = 'display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;min-height:24px;cursor:pointer;font-weight:800;background:' +
+                    (h ? '#E6F4EC' : '#f4f6f8') + ';border:2px ' + (h ? 'solid #1F7A4D' : 'dashed #cfd8e3') + (ell && h !== jo[i] ? ';outline:3px dashed #e04f86' : '');
+                d.innerHTML = '<span style="background:#1F7A4D;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center">' + (i + 1) + '</span>';
+                var t = document.createElement('span'); t.textContent = h || ''; d.appendChild(t);
+                d.onclick = function () { if (D.kesz() || !hely[i]) { return; } halom.push(hely[i]); hely[i] = null; D.torol(); rajz(); };
+                s.appendChild(d); });
+            var hl = D.$('hal'); hl.innerHTML = '';
+            halom.forEach(function (x, k) { var b = D.gomb('', '', function () { var ures = hely.indexOf(null); if (ures < 0) { return; }
+                    hely[ures] = halom.splice(k, 1)[0]; D.torol(); rajz(); });
+                b.textContent = x; b.style.cssText = 'padding:8px 14px;border-radius:12px;border:2px solid #E0B23A;background:#FFF7E0;font-weight:800;cursor:pointer';
+                hl.appendChild(b); });
+        }
+        rajz();
+        D.ellenoriz(function () {
+            if (hely.indexOf(null) >= 0) { return {hianyzik: D.T('Még van üres hely!', '¡Aún hay huecos!')}; }
+            var hibas = hely.filter(function (h, i) { return h !== jo[i]; }).length;
+            if (!hibas) { return {jo: true, uzenet: D.T('Pontosan ez a sorrend! 🏃', '¡Ese es el orden exacto! 🏃'), valasz: D.T('Sorrendbe raktam: ', 'Lo ordené: ') + jo.join(' → ') + '.'}; }
+            rajz(true);
+            return {jo: false, uzenet: D.T(hibas + ' lépés nincs a helyén (pirossal jelölve). Koppints rájuk, és próbáld újra!', hibas + ' pasos no están en su sitio (en rojo). Tócalos y prueba otra vez.'),
+                valasz: D.T('A sorrendem: ', 'Mi orden: ') + hely.join(' → ') + D.T(' (nem volt jó, segítséggel)', ' (no era correcto, con ayuda)')};
+        });
+    };
+
     DM.nagybetu = function (f, D) {
         var M_HU = [
             ['tegnap péter és anna a balatonhoz utazott.', [0, 1, 3, 5]],
