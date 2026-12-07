@@ -7711,6 +7711,54 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out["szin"] = szin
         return out
 
+    # ══ FELSŐ TAGOZAT (fix354, 12-07): ének, magyar, matek 5–8. Feladat-próba: „hangköz…”,
+    #    „költői kép…”, „függvény…”. HU + ES. ══
+    if tipus == "hangkoz":
+        sz = str(adat.get("szint") or "").strip().lower()
+        if sz not in ("irany", "nev"):
+            sz = "nev" if (grade or 0) >= 6 else "irany"
+        return {"tipus": "hangkoz", "szint": sz, "kerdes": _rov(adat.get("kerdes"), 120) or (
+            ("¿Qué intervalo suena? Escucha y elige." if sz == "nev" else "¿El segundo sonido es más agudo, más grave o igual?") if es_tanterv else
+            ("Milyen hangközt hallasz? Hallgasd meg, és válassz!" if sz == "nev" else "A második hang magasabb, mélyebb vagy ugyanolyan?"))}
+
+    if tipus == "koltoikep":
+        TIP = {"hasonlat", "metafora", "megszemelyesites", "jelzo"}
+        ES_T = {"simil": "hasonlat", "símil": "hasonlat", "comparacion": "hasonlat", "metáfora": "metafora", "personificacion": "megszemelyesites",
+                "personificación": "megszemelyesites", "epiteto": "jelzo", "epíteto": "jelzo", "megszemélyesítés": "megszemelyesites", "jelző": "jelzo"}
+        pp = adat.get("peldak")
+        if pp is not None:
+            if not isinstance(pp, list) or not (2 <= len(pp) <= 6):
+                return None
+            tiszta = []
+            for x in pp:
+                if not isinstance(x, (list, tuple)) or len(x) < 2:
+                    return None
+                m = _rov(x[0], 140)
+                t = str(x[1]).strip().lower()
+                t = ES_T.get(t, t)
+                if not m or t not in TIP:
+                    return None
+                tiszta.append([m, t])
+            pp = tiszta
+        out = {"tipus": "koltoikep", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Qué figura literaria es?" if es_tanterv else "Milyen költői kép ez?")}
+        if pp is not None:
+            out["peldak"] = pp
+        return out
+
+    if tipus == "fuggveny":
+        out = {"tipus": "fuggveny", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Encuentra la recta de la función y calcula." if es_tanterv else "Keresd meg a függvény egyenesét, és számolj!")}
+        try:
+            a, b = adat.get("a"), adat.get("b")
+            if a is not None and b is not None:
+                a, b = int(a), int(b)
+                if a in (-3, -2, -1, 1, 2, 3) and -4 <= b <= 4:
+                    out["a"], out["b"] = a, b
+        except Exception:
+            pass
+        return out
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -12224,11 +12272,30 @@ _DM_FELULETEK = [
      '   <FELADAT>{"tipus":"hidegmeleg"}</FELADAT>',
      'meleg, hideg szín, színek hangulata     → hidegmeleg', 'colores cálidos y fríos               → hidegmeleg'),
     ("tonus", {"vizualis"}, 2, 8,
-     'TÓNUSSKÁLA – egy szín 5 árnyalata összekeverve; a gyerek a legvilágosabbtól a legsötétebbig sorba rakja (fehérrel világosítunk, feketével sötétítünk). Opcionális "szin": kek, piros, zold, lila, narancs, barna:\n'
+     'TÓNUSSKÁLA – egy szín 5 árnyalata összekeverve; a gyerek a legvilágosabbtól a legsötétebbig sorba rakja (rajzban a világos tónus a fény, a sötét az árnyék). Opcionális "szin": kek, piros, zold, lila, narancs, barna:\n'
      '   <FELADAT>{"tipus":"tonus","szin":"kek"}</FELADAT>',
-     'ESCALA DE TONOS – 5 tonos de un color desordenados; el niño los ordena del más claro al más oscuro (con blanco aclaramos, con negro oscurecemos). "szin" opcional: kek, piros, zold, lila, narancs, barna:\n'
+     'ESCALA DE TONOS – 5 tonos de un color desordenados; el niño los ordena del más claro al más oscuro (en un dibujo, el tono claro es la luz y el oscuro la sombra). "szin" opcional: kek, piros, zold, lila, narancs, barna:\n'
      '   <FELADAT>{"tipus":"tonus","szin":"kek"}</FELADAT>',
      'tónus, árnyalat, világos-sötét        → tonus', 'tonos, matices, claro y oscuro       → tonus'),
+    # fix354 (12-07): FELSŐ TAGOZAT – ének 6–8 (eddig 1–3 felület), magyar 6–8, matek 7–8.
+    ("hangkoz", {"enek"}, 3, 8,
+     'HANGKÖZ-FELISMERÉS (hallás után) – a program két hangot játszik; alsóbb évfolyamon: magasabb / mélyebb / ugyanaz, 6. osztálytól: a hangköz neve (prím, szekund, terc, kvart, kvint, oktáv). 5 kör, újrahallgatható. Opcionális "szint": irany vagy nev:\n'
+     '   <FELADAT>{"tipus":"hangkoz","szint":"nev"}</FELADAT>',
+     'INTERVALOS DE OÍDO – el programa toca dos sonidos; en cursos bajos: más agudo / más grave / igual; desde 6.º: el nombre del intervalo (unísono, segunda, tercera, cuarta, quinta, octava). 5 rondas, se puede volver a escuchar. "szint" opcional: irany o nev:\n'
+     '   <FELADAT>{"tipus":"hangkoz","szint":"nev"}</FELADAT>',
+     'hangköz, hallás, dallam, magas-mély     → hangkoz', 'intervalos, oído, agudo y grave       → hangkoz'),
+    ("koltoikep", {"magyar"}, 5, 8,
+     'KÖLTŐI KÉPEK – egy-egy idézet/mondat, a gyerek eldönti: hasonlat, metafora, megszemélyesítés vagy költői jelző; mindegyik után rövid magyarázat. "peldak": 2–6 [mondat, típus], típus: hasonlat, metafora, megszemelyesites, jelzo:\n'
+     '   <FELADAT>{"tipus":"koltoikep","peldak":[["Fürge, mint a mókus.","hasonlat"],["A Hold ezüst sajttorta az égen.","metafora"],["Sír a szél az ablak alatt.","megszemelyesites"],["bús, bánatos szívvel","jelzo"]]}</FELADAT>',
+     'FIGURAS LITERARIAS – una frase cada vez; el niño decide: símil, metáfora, personificación o epíteto, con una explicación corta después. "peldak": 2–6 [frase, tipo], tipo: hasonlat (símil), metafora, megszemelyesites (personificación), jelzo (epíteto):\n'
+     '   <FELADAT>{"tipus":"koltoikep","peldak":[["Rápido como una ardilla.","hasonlat"],["La luna es un queso de plata.","metafora"],["El viento llora bajo la ventana.","megszemelyesites"],["la blanca nieve","jelzo"]]}</FELADAT>',
+     'költői kép, hasonlat, metafora, megszemélyesítés → koltoikep', 'figuras literarias, metáfora, símil   → koltoikep'),
+    ("fuggveny", {"matek"}, 7, 8,
+     'LINEÁRIS FÜGGVÉNY – koordináta-rendszerben 3 egyenes; a gyerek kiválasztja az y = a·x + b egyenesét, aztán kiszámolja y értékét egy x-nél. 3 kör, a program sorsol. Opcionális "a" (−3…3, nem 0) és "b" (−4…4) az első körre:\n'
+     '   <FELADAT>{"tipus":"fuggveny","a":2,"b":-1}</FELADAT>',
+     'FUNCIÓN LINEAL – 3 rectas en ejes de coordenadas; el niño elige la recta de y = a·x + b y luego calcula y para un x. 3 rondas, el programa sortea. "a" (−3…3, no 0) y "b" (−4…4) opcionales para la 1.ª ronda:\n'
+     '   <FELADAT>{"tipus":"fuggveny","a":2,"b":-1}</FELADAT>',
+     'függvény, egyenes, meredekség, grafikon → fuggveny', 'función lineal, recta, pendiente     → fuggveny'),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
