@@ -7695,6 +7695,22 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             out["ertekek"] = ertekek
         return out
 
+    # ══ VIZUÁLIS KULTÚRA (fix353, 12-07): eddig 1 felület (szinkor). Feladat-próba: „meleg és hideg
+    #    színek…”, „tónus, világostól sötétig…”. HU + ES. ══
+    if tipus == "hidegmeleg":
+        return {"tipus": "hidegmeleg", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Color cálido o frío? Pon cada color en su cesta." if es_tanterv else "Meleg vagy hideg szín? Tedd mindegyiket a helyére!")}
+
+    if tipus == "tonus":
+        szin = str(adat.get("szin") or "").strip().lower()
+        ES_SZ = {"azul": "kek", "rojo": "piros", "verde": "zold", "morado": "lila", "lila": "lila", "naranja": "narancs", "marron": "barna", "marrón": "barna"}
+        szin = ES_SZ.get(szin, szin)
+        out = {"tipus": "tonus", "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "Ordena los tonos: del más claro al más oscuro." if es_tanterv else "Rakd sorba a tónusokat: a legvilágosabbtól a legsötétebbig!")}
+        if szin in ("kek", "piros", "zold", "lila", "narancs", "barna"):
+            out["szin"] = szin
+        return out
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -11467,7 +11483,7 @@ _DM_FELULETEK = [
      'HELYIÉRTÉK – a számot 100-as, 10-es és 1-es érmékből rakja ki (1–999):\n   <FELADAT>{"tipus":"helyiertek","szam":347}</FELADAT>',
      'VALOR POSICIONAL – forma el número con monedas de 100, 10 y 1 (1–999):\n   <FELADAT>{"tipus":"helyiertek","szam":347}</FELADAT>',
      'százasok, tízesek, egyesek           → helyiertek', 'centenas, decenas, unidades         → helyiertek'),
-    ("tukor", {"matek"}, 2, 5,
+    ("tukor", {"matek", "vizualis"}, 2, 5,
      'TÜKRÖZÉS – négyzetrácson a minta tükörképét kell kiszínezni: <FELADAT>{"tipus":"tukor"}</FELADAT>',
      'SIMETRÍA – colorear el reflejo de la figura en la cuadrícula: <FELADAT>{"tipus":"tukor"}</FELADAT>',
      'tükrözés, tengelyes szimmetria       → tukor', 'simetría, reflejo                   → tukor'),
@@ -12070,7 +12086,7 @@ _DM_FELULETEK = [
      'CAPACIDAD – jarra (dl/litro). "cel" opcional 1–10:\n'
      '   <FELADAT>{"tipus":"urmertek","cel":7}</FELADAT>',
      'űrmérték, liter, deciliter           → urmertek', 'capacidad, litro, decilitro         → urmertek'),
-    ("nezet", {"matek"}, 3, 4,
+    ("nezet", {"matek", "vizualis"}, 3, 4,
      'NÉZETEK – kockaépítmény, kisfiú szemével. Opcionális "magassagok" 3×3 (0–3) + "irany" elol/oldalt:\n'
      '   <FELADAT>{"tipus":"nezet","irany":"elol"}</FELADAT>',
      'VISTAS – construcción de cubos. "magassagok" 3×3 (0–3) + "irany" elol/oldalt opcionales:\n'
@@ -12200,6 +12216,19 @@ _DM_FELULETEK = [
      'HOJA DE CÁLCULO – una tabla pequeña (columnas A, B, C, filas 1–6) como en Excel: el niño busca la celda pedida (p. ej. B3), calcula la suma de una columna y elige la fórmula correcta (=SUMA(B2:B4)). "ertekek": 2–5 filas [nombre, número, número], "fejlec": 3 nombres de columna:\n'
      '   <FELADAT>{"tipus":"tablazat","fejlec":["Mes","Helados vendidos","Tés vendidos"],"ertekek":[["Junio",120,15],["Julio",180,10],["Agosto",150,20]]}</FELADAT>',
      'táblázat, cella, képlet, Excel, SZUM    → tablazat', 'hoja de cálculo, celda, fórmula, SUMA → tablazat'),
+    # fix353 (12-07): VIZUÁLIS KULTÚRA – eddig csak a szinkor volt (most a tukor, nezet, szin is megjelenik itt).
+    ("hidegmeleg", {"vizualis"}, 1, 6,
+     'MELEG ÉS HIDEG SZÍNEK – 8 színfolt (piros, narancs, sárga, rózsaszín / kék, zöld, lila, türkiz); a gyerek a meleg (☀️ tűz, nap) vagy a hideg (❄️ víz, jég) kosárba teszi. Nincs paramétere:\n'
+     '   <FELADAT>{"tipus":"hidegmeleg"}</FELADAT>',
+     'COLORES CÁLIDOS Y FRÍOS – 8 manchas de color; el niño las pone en la cesta cálida (☀️ fuego, sol) o fría (❄️ agua, hielo). Sin parámetros:\n'
+     '   <FELADAT>{"tipus":"hidegmeleg"}</FELADAT>',
+     'meleg, hideg szín, színek hangulata     → hidegmeleg', 'colores cálidos y fríos               → hidegmeleg'),
+    ("tonus", {"vizualis"}, 2, 8,
+     'TÓNUSSKÁLA – egy szín 5 árnyalata összekeverve; a gyerek a legvilágosabbtól a legsötétebbig sorba rakja (fehérrel világosítunk, feketével sötétítünk). Opcionális "szin": kek, piros, zold, lila, narancs, barna:\n'
+     '   <FELADAT>{"tipus":"tonus","szin":"kek"}</FELADAT>',
+     'ESCALA DE TONOS – 5 tonos de un color desordenados; el niño los ordena del más claro al más oscuro (con blanco aclaramos, con negro oscurecemos). "szin" opcional: kek, piros, zold, lila, narancs, barna:\n'
+     '   <FELADAT>{"tipus":"tonus","szin":"kek"}</FELADAT>',
+     'tónus, árnyalat, világos-sötét        → tonus', 'tonos, matices, claro y oscuro       → tonus'),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
@@ -12258,7 +12287,7 @@ _DM_FELULETEK = [
      'CICLO DE VIDA – rana o mariposa. "allat": beka / lepke opcional:\n'
      '   <FELADAT>{"tipus":"ciklus","allat":"mariposa"}</FELADAT>',
      'életciklus, béka, lepke, átalakulás  → ciklus', 'ciclo de vida, rana, mariposa      → ciklus'),
-    ("szin", {"enek"}, 1, 4,
+    ("szin", {"enek", "vizualis"}, 1, 4,
      'SZÍNKEVERÉS – két festék. Opcionális "cel" pl. kek+sarga, piros+sarga, feher+piros:\n'
      '   <FELADAT>{"tipus":"szin","cel":"kek+sarga"}</FELADAT>',
      'MEZCLA DE COLORES – dos pinturas. "cel" opcional p. ej. azul+amarillo:\n'
