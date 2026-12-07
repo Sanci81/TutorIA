@@ -11276,7 +11276,13 @@
             var v = D.kever([[a, b, true], [csali[0][0], csali[0][1], false], [csali[1][0], csali[1][1], false]]);
             akt = {a: a, b: b, vonalak: v, jo: v.findIndex(function (x) { return x[2]; })};
             D.$('sor').textContent = kor + '/' + KOR + ' · ' + D.T('Melyik egyenes ez?', '¿Qué recta es?');
-            D.$('kep').textContent = kepl(a, b); rajz();
+            /* fix354c (Sándor: „továbbra sem értem”): a két nyom ott áll a képlet alatt, hogyan kell keresni */
+            D.$('kep').innerHTML = kepl(a, b) + '<div style="font-size:.6em;font-weight:700;color:#5B6B63;margin-top:4px;line-height:1.45">' +
+                D.T('1️⃣ A végén álló szám (' + (b >= 0 ? '+' : '−') + Math.abs(b) + ') megmutatja, hol metszi az egyenes a függőleges (y) tengelyt.<br>2️⃣ ' +
+                    (a > 0 ? 'Az x előtt nincs mínusz → az egyenes balról jobbra FELFELÉ megy.' : 'Az x előtt mínusz van → az egyenes balról jobbra LEFELÉ megy.'),
+                    '1️⃣ El número del final (' + (b >= 0 ? '+' : '−') + Math.abs(b) + ') indica dónde corta la recta el eje vertical (y).<br>2️⃣ ' +
+                    (a > 0 ? 'Sin signo menos delante de x → la recta SUBE de izquierda a derecha.' : 'Con signo menos delante de x → la recta BAJA de izquierda a derecha.')) + '</div>';
+            rajz();
             var al = D.$('also'); al.innerHTML = ''; var r = document.createElement('div'); r.className = 'gombok'; r.style.justifyContent = 'center';
             SZINEK.forEach(function (sz, j) { var bt = D.gomb('', '', function () {
                     if (D.kesz() || lepes !== 1) { return; }
