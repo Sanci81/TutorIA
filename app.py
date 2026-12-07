@@ -20608,7 +20608,7 @@ def _proba_feladat_keszit(tipus, grade, es, language):
             # fix349c (Sándor: „hogy tudom megnézni mind a 6 gyakorlatot?”): a próbában MIND A 6
             # gyakorlat jön egymás után, kevés ismétléssel – egy megnyitással végignézhető.
             if tipus == "mozdulat":
-                fel["gyakorlatok"] = [["terpesz", 10], ["guggolas", 4], ["karkorzes", 8], ["futas", 16], ["egylab", 10], ["nyujtas", 6]]
+                fel["gyakorlatok"] = [["terpesz", 10], ["guggolas", 8], ["karkorzes", 8], ["futas", 20], ["egylab", 10], ["nyujtas", 6]]
             fel["proba"] = True
         return fel
     # Az alap feladatok (memória, pizza, óra, párosítás…) a fő tanári blokk példáiból.

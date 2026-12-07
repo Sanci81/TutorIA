@@ -9,7 +9,8 @@ Lépések (a TutorIA mappában, PowerShellben):
     $env:GEMINI_API_KEY = "..."
     python mozgas_videok.py
 
-Ami már megvan, azt kihagyja (újrafuttatható). Eredmény: kinézet képek/mozgas/
+Ami már megvan, azt kihagyja (újrafuttatható).
+Egy gyakorlat videójának újragyártása (pl. ha rosszul mozog):  python mozgas_videok.py ujra karkorzes Eredmény: kinézet képek/mozgas/
 Utána szólj Claude-nak: ő méri ki a videókon az ismétlések ütemét, és építi be.
 """
 import os
@@ -44,8 +45,10 @@ GYAKORLATOK = {
                  "sits back with arms stretched forward at shoulder height, then stands up straight with arms "
                  "down. Repeat."),
     "karkorzes": ("fiu", "standing straight, feet apart, both arms stretched out to the sides at shoulder height",
-                  "The boy keeps both arms stretched out to the sides and makes small forward arm circles at a "
-                  "steady rhythm, about one circle per second. Body stays still. Repeat."),
+                  "The boy keeps BOTH ARMS COMPLETELY STRAIGHT, stretched out to the sides at shoulder height, and "
+                  "makes clear, medium-sized forward arm circles with the whole straight arm, both arms together, "
+                  "about one circle per second. The elbows never bend, the hands never come to the body. Body, "
+                  "legs and head stay still, friendly smile. Repeat."),
     "futas": ("lany", "standing, one knee lifted high, arms bent like a runner, joyful",
               "The girl runs in place at a lively steady rhythm, lifting the knees high one after the other and "
               "swinging the bent arms like a runner. She stays on the same spot. Repeat."),
@@ -100,7 +103,25 @@ def videok() -> int:
     return vk.videok()
 
 
+def ujra(nev: str) -> int:
+    """Egy gyakorlat videóját újragyártja (a képet megtartja): <nev>_uj.mp4 lesz belőle."""
+    if nev not in GYAKORLATOK:
+        print("Ismeretlen gyakorlat. Lehet:", ", ".join(GYAKORLATOK))
+        return 1
+    kep = os.path.join(MAPPA, nev + ".png")
+    if not os.path.exists(kep):
+        print("Hiányzik a kép:", kep)
+        return 1
+    vk.MAPPA = MAPPA
+    vk.JELENETEK = {nev + "_uj": {"kep": kep, "video": GYAKORLATOK[nev][2] + VIDEO_KOZOS}}
+    r = vk.videok()
+    print("\nKész" + (" (volt hiba)" if r else "") + ". Szólj Claude-nak: kiméri és lecseréli.")
+    return r
+
+
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "ujra":
+        return ujra(sys.argv[2].strip().lower())
     r = kepek()
     r |= videok()
     print("\nKész" + (" (volt hiba – a fenti ! sorokat küldd el Claude-nak)" if r else "") +
