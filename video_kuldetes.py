@@ -257,6 +257,10 @@ def _gemini_kulcs() -> str:
     return ""
 
 
+# Milyen képarányokat próbáljon sorban (a mozgás-videók fekvő változata csak 16:9-et kér).
+ARANYOK = ("9:16", "16:9")
+
+
 def videok() -> int:
     k = _gemini_kulcs()
     if not k:
@@ -292,7 +296,7 @@ def videok() -> int:
             # Álló (9:16) a Reels miatt – az előző trailer is álló volt. Ha a modell nem
             # fogadja el, fekvővel (16:9) próbálja újra; Claude vágáskor igazítja.
             inter = None
-            for arany in ("9:16", "16:9"):
+            for arany in ARANYOK:
                 try:
                     inter = kliens.interactions.create(
                         model=MODELL_VIDEO,

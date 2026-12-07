@@ -10,7 +10,8 @@ Lépések (a TutorIA mappában, PowerShellben):
     python mozgas_videok.py
 
 Ami már megvan, azt kihagyja (újrafuttatható).
-Egy gyakorlat videójának újragyártása (pl. ha rosszul mozog):  python mozgas_videok.py ujra karkorzes Eredmény: kinézet képek/mozgas/
+Egy gyakorlat videójának újragyártása (pl. ha rosszul mozog):  python mozgas_videok.py ujra karkorzes
+Széles (16:9, egész tornaterem) változat mind a 6 gyakorlatból:   python mozgas_videok.py szeles Eredmény: kinézet képek/mozgas/
 Utána szólj Claude-nak: ő méri ki a videókon az ismétlések ütemét, és építi be.
 """
 import os
@@ -119,7 +120,57 @@ def ujra(nev: str) -> int:
     return r
 
 
+# ── SZÉLES (fekvő, 16:9) változat – 2026-12-07, Sándor: „egy egész tornatermet”, a tábla teljes
+#    szélességében, homályos sávok nélkül. A meglévő álló képekből indul (ugyanaz a figura). ──
+MAPPA_SZ = os.path.join(GYOKER, "kinézet képek", "mozgas_szeles")
+SZELES = ("WIDE LANDSCAPE 16:9 shot of the WHOLE bright modern school gym: wooden floor, big sunny windows, wall "
+          "bars, a few balls. The SAME child character as in the reference image (same face, hair, clothes, colors, "
+          "same premium 3D animated style), FULL BODY, head to shoes visible, standing in the CENTER, the child is "
+          "about 65% of the frame height, lots of free space on both sides and above the head. Static camera, front "
+          "view, camera at chest height. Exactly one child. No text, no letters, no logos, no watermark. ")
+
+
+def szeles() -> int:
+    k = os.environ.get("OPENAI_API_KEY")
+    if not k:
+        print('Nincs OPENAI_API_KEY. PowerShellben: $env:OPENAI_API_KEY = "ide-a-sajat-kulcsod"')
+        return 1
+    from openai import OpenAI
+    kliens = OpenAI(api_key=k)
+    os.makedirs(MAPPA_SZ, exist_ok=True)
+    hiba = 0
+    for nev, (fig, poz, _) in GYAKORLATOK.items():
+        ki = os.path.join(MAPPA_SZ, nev + ".png")
+        if os.path.exists(ki):
+            print("megvan:", ki)
+            continue
+        ref = os.path.join(MAPPA, nev + ".png")      # a már kész, álló kép – ugyanaz a figura
+        if not os.path.exists(ref):
+            ref = os.path.join(MAPPA, f"ref_{fig}.png")
+        print(f"Széles kép: {nev}… (kb. 1 perc)", flush=True)
+        try:
+            with open(ref, "rb") as kep:
+                v = fk._hivas(kliens.images.edit, model=fk.MODELL, image=kep, size="1536x1024",
+                              prompt=SZELES + "Pose: " + poz + ".", input_fidelity="high", quality="high")
+            with open(ki, "wb") as f:
+                f.write(fk._kep_bajt(v))
+            print("   OK →", ki)
+        except Exception as e:
+            hiba += 1
+            print(f"   ! nem sikerült: {type(e).__name__}: {str(e)[:300]}")
+    vk.MAPPA = MAPPA_SZ
+    vk.ARANYOK = ("16:9",)
+    vk.JELENETEK = {n: {"kep": os.path.join(MAPPA_SZ, n + ".png"), "video": g[2] + VIDEO_KOZOS.replace("8 seconds.", "Wide 16:9 framing, the child stays in the center of the gym. 8 seconds.")}
+                    for n, g in GYAKORLATOK.items() if os.path.exists(os.path.join(MAPPA_SZ, n + ".png"))}
+    hiba += vk.videok()
+    print("\nKész" + (" (volt hiba – a fenti ! sorokat küldd el Claude-nak)" if hiba else "") +
+          ". Szólj Claude-nak: átnézi mind a 6 videót, kiméri és beépíti.")
+    return 1 if hiba else 0
+
+
 def main() -> int:
+    if len(sys.argv) >= 2 and sys.argv[1] == "szeles":
+        return szeles()
     if len(sys.argv) >= 3 and sys.argv[1] == "ujra":
         return ujra(sys.argv[2].strip().lower())
     r = kepek()
