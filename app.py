@@ -7748,7 +7748,7 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
 
     if tipus == "fuggveny":
         out = {"tipus": "fuggveny", "kerdes": _rov(adat.get("kerdes"), 120) or (
-            "Encuentra la recta de la función y calcula." if es_tanterv else "Keresd meg a függvény egyenesét, és számolj!")}
+            "¿Qué recta representa la función? Luego calcula un valor." if es_tanterv else "Melyik egyenes ábrázolja a függvényt? Utána számolj ki egy értéket!")}
         try:
             a, b = adat.get("a"), adat.get("b")
             if a is not None and b is not None:
