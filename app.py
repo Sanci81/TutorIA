@@ -34,6 +34,7 @@ from flask import (
     flash,
     g,
     jsonify,
+    make_response,
     redirect,
     render_template,
     request,
@@ -20901,7 +20902,11 @@ def admin_latogatottsag():
                 lepes_nev[f"{_ny}_{_e}"] = [_nev(s) for s in _c]
     except Exception:
         logger.warning("lepes_nev hiba", exc_info=True)
-    return render_template("admin_latogatottsag.html", sorok=sorok, napok=napok, osszes=osszes, reszlet=reszlet, meres=meres,
+    # fix352 (Sándor: „miért kell minden nap rányomnom?”): a böngésződ bezáráskor törli a sütiket,
+    # ezért naponta eltűnt a „ne számolj” jel. Aki ezt az üzemeltetői oldalt megnyitja, az Sándor –
+    # ilyenkor magától visszatesszük, nem kell a /nem-szamolj-ra kattintani.
+    _volt_suti = request.cookies.get(_NEM_SZAMOL_SUTI) == "1"
+    _valasz = make_response(render_template("admin_latogatottsag.html", sorok=sorok, napok=napok, osszes=osszes, reszlet=reszlet, meres=meres,
                            lepes_nev=lepes_nev,
                            forras_nev={"facebook": "Facebook", "fb": "Facebook", "facebook_hirdetes": "Facebook-hirdetés (régi link)",
                                        "fb_hirdetes_hu": "Facebook-hirdetés (magyar)", "fb_hirdetes_es": "Facebook-hirdetés (spanyol)",
@@ -20910,7 +20915,11 @@ def admin_latogatottsag():
                                        "belso": "Ismeretlen / oldalon belül"},
                            tol_s=tol_s, ig_s=ig_s, ma_s=date.today().isoformat(),
                            forras_het=sorted(forras_het.items(), key=lambda x: -x[1]),
-                           kizarva=request.cookies.get(_NEM_SZAMOL_SUTI) == "1")
+                           kizarva=True))
+    if not _volt_suti:
+        _valasz.set_cookie(_NEM_SZAMOL_SUTI, "1", max_age=2 * 365 * 24 * 3600, samesite="Lax",
+                           secure=_ELES, httponly=True)
+    return _valasz
 
 
 @app.route("/teszt/hangkeret", methods=["POST"])

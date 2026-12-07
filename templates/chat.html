@@ -87,6 +87,9 @@
   .munkater-test{display:flex;justify-content:flex-start}
   /* a feladat a munkatérben ne örökölje a buborék szűk méreteit */
   .munkater .feladat{margin:0;max-width:none}
+  /* fix352 (Sándor: „bal oldalon van, töltse ki a táblát”): a mozgás-feladat a TELJES táblát kitölti */
+  .munkater-test .feladat-dm-mozdulat{flex:1 1 100%;width:100%;min-width:0}
+  .feladat-dm-mozdulat .dm{width:100%}
 
   .munka-sav.van-munka .chat-messages{min-width:0}
 
@@ -10509,8 +10512,10 @@
         var BADGE = 'position:absolute;left:50%;transform:translateX(-50%);background:rgba(14,42,30,.72);color:#fff;font-weight:900;border-radius:999px;white-space:nowrap;';
         D.html('<div style="width:100%;text-align:center">' +
             '<div data-id="cim" style="font-weight:800;color:#4b5866;margin:0 0 6px;font-size:.95em"></div>' +
-            '<div data-id="keret" style="position:relative;display:inline-block;line-height:0;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(14,42,30,.22)">' +
-            '<video data-id="vid" muted playsinline loop preload="auto" style="display:block;height:min(68vh,640px);max-width:92vw;aspect-ratio:9/16;object-fit:cover;background:#EAF6FF"></video>' +
+            /* fix352: a doboz a tábla teljes szélességét elfoglalja (nem ugrik), a videó KÖZÉPEN.
+               Sándor: homályos oldalsávok NEM kellenek; a széles (16:9) tornatermes videó később jön. */
+            '<div data-id="keret" style="position:relative;display:inline-block;line-height:0;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(14,42,30,.22);background:#EAF6FF">' +
+            '<video data-id="vid" muted playsinline loop preload="auto" style="display:block;height:min(68vh,640px);max-width:92vw;aspect-ratio:9/16;object-fit:cover"></video>' +
             '<div data-id="szam" style="' + BADGE + 'bottom:14px;font-size:28px;padding:6px 18px;line-height:1.2;display:none"></div></div>' +
             '<div data-id="info" style="font-weight:800;color:#1F7A4D;margin-top:8px;min-height:1.3em"></div>' +
             '<div data-id="gb" class="gombok" style="justify-content:center;margin-top:10px"></div></div>');
