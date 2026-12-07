@@ -11258,14 +11258,16 @@
             var sv = D.$('sv'); while (sv.firstChild) { sv.removeChild(sv.firstChild); }
             for (var k = -5; k <= 5; k++) { [['line', {x1: k, y1: -5.5, x2: k, y2: 5.5}], ['line', {x1: -5.5, y1: k, x2: 5.5, y2: k}]].forEach(function (e) {
                 var l = document.createElementNS(NS, e[0]); for (var q in e[1]) { l.setAttribute(q, e[1][q]); } l.setAttribute('stroke', k === 0 ? '#5B6B63' : '#E3E8EE'); l.setAttribute('stroke-width', k === 0 ? 0.06 : 0.03); sv.appendChild(l); }); }
-            [-4, -2, 2, 4].forEach(function (k) { [[k, 0.55, k], [-0.55, -k + 0.15, k]].forEach(function (p) { var t = document.createElementNS(NS, 'text'); t.setAttribute('x', p[0]); t.setAttribute('y', p[1]);
-                t.setAttribute('font-size', 0.45); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#8a97a3'); t.textContent = p[2]; sv.appendChild(t); }); });
             akt.vonalak.forEach(function (v, j) { if (egy !== undefined && j !== egy) { return; }
                 var l = document.createElementNS(NS, 'line'); l.setAttribute('x1', -6); l.setAttribute('y1', -(v[0] * -6 + v[1])); l.setAttribute('x2', 6); l.setAttribute('y2', -(v[0] * 6 + v[1]));
                 l.setAttribute('stroke', SZINEK[j][0]); l.setAttribute('stroke-width', 0.16); l.setAttribute('stroke-linecap', 'round'); sv.appendChild(l);
                 var cx = Math.max(-4.6, Math.min(4.6, (4.4 - v[1]) / v[0])), cy = -(v[0] * cx + v[1]); if (Math.abs(cy) > 5) { cx = 4.6; cy = -(v[0] * 4.6 + v[1]); }
                 var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', cx); c.setAttribute('cy', Math.max(-5.2, Math.min(5.2, cy))); c.setAttribute('r', 0.42); c.setAttribute('fill', SZINEK[j][0]); sv.appendChild(c);
                 var t = document.createElementNS(NS, 'text'); t.setAttribute('x', cx); t.setAttribute('y', Math.max(-5.2, Math.min(5.2, cy)) + 0.17); t.setAttribute('font-size', 0.5); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#fff'); t.setAttribute('font-weight', 900); t.textContent = SZINEK[j][1]; sv.appendChild(t); });
+            /* fix354d (Sándor: „itt nincs egyenes” – a −1 nem látszott): MINDEN egész szám ki van írva, az egyenesek FÖLÖTT, fehér kerettel */
+            [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].forEach(function (k) { [[k, 0.6, k, 'middle'], [-0.25, -k + 0.16, k, 'end']].forEach(function (p) { var t = document.createElementNS(NS, 'text'); t.setAttribute('x', p[0]); t.setAttribute('y', p[1]);
+                t.setAttribute('font-size', 0.42); t.setAttribute('font-weight', 700); t.setAttribute('text-anchor', p[3]); t.setAttribute('fill', '#3d4a54');
+                t.setAttribute('stroke', '#fff'); t.setAttribute('stroke-width', 0.16); t.setAttribute('paint-order', 'stroke'); t.textContent = String(p[2]).replace('-', '−'); sv.appendChild(t); }); });
             if (egy !== undefined && akt.x !== undefined && lepes === 2) { var p = document.createElementNS(NS, 'line'); p.setAttribute('x1', akt.x); p.setAttribute('y1', -5.5); p.setAttribute('x2', akt.x); p.setAttribute('y2', 5.5);
                 p.setAttribute('stroke', '#1F7A4D'); p.setAttribute('stroke-width', 0.06); p.setAttribute('stroke-dasharray', '0.2 0.15'); sv.appendChild(p); }
         }
