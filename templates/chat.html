@@ -11291,7 +11291,11 @@
         function masodik() {
             lepes = 2; akt.x = rnd([-2, -1, 1, 2, 3].filter(function (x) { return Math.abs(akt.a * x + akt.b) <= 9; }));
             var jo = akt.a * akt.x + akt.b; rajz(akt.jo);
-            D.$('sor').textContent = kor + '/' + KOR + ' · ' + D.T('Mennyi y, ha x = ' + akt.x + '?', '¿Cuánto vale y si x = ' + akt.x + '?');
+            /* fix354b (Sándor: „nem értem, mi a megoldás”): a 2. lépés kérdése NAGYBAN fent, és ott a módszer is */
+            D.$('sor').textContent = kor + '/' + KOR + ' · ' + D.T('2. lépés: számolj!', '2.º paso: ¡calcula!');
+            D.$('kep').innerHTML = D.T('Mennyi <b>y</b>, ha <b>x = ' + akt.x + '</b>?', '¿Cuánto vale <b>y</b> si <b>x = ' + akt.x + '</b>?') +
+                '<div style="font-size:.62em;font-weight:700;color:#5B6B63;margin-top:4px">' + D.T('Írd az x helyére a ' + akt.x + '-t: ', 'Pon ' + akt.x + ' en lugar de x: ') + kepl(akt.a, akt.b).replace('x', '·(' + akt.x + ')').replace('y = ·', 'y = 1·').replace('y = −·', 'y = −1·') +
+                D.T(' – vagy nézd meg, hol metszi a szaggatott vonal az egyenest!', ' – o mira dónde corta la línea discontinua a la recta.') + '</div>';
             var al = D.$('also'); al.innerHTML = '<div data-id="kij" style="font-size:1.8em;font-weight:900;min-height:1.2em">y = _</div><div data-id="bil"></div><div data-id="gb" class="gombok" style="justify-content:center"></div>';
             szam = ''; var neg = false;
             D.billentyuzet(D.$('bil'), function (k) { if (k === '⌫') { szam = szam.slice(0, -1); } else if (k !== ',' && szam.length < 3) { szam += k; } D.$('kij').textContent = 'y = ' + (neg ? '−' : '') + (szam || '_'); D.torol(); });
