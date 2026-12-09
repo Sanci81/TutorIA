@@ -90,6 +90,9 @@
   /* fix352 (Sándor: „bal oldalon van, töltse ki a táblát”): a mozgás-feladat a TELJES táblát kitölti */
   .munkater-test .feladat-dm-mozdulat{flex:1 1 100%;width:100%;min-width:0}
   .feladat-dm-mozdulat .dm{width:100%}
+  /* fix355: a történelmi film is a teljes táblát kitölti */
+  .munkater-test .feladat-dm-video{flex:1 1 100%;width:100%;min-width:0}
+  .feladat-dm-video .dm{width:100%}
 
   .munka-sav.van-munka .chat-messages{min-width:0}
 
@@ -11322,6 +11325,23 @@
                     : D.T('Nem ennyi. Írd x helyére a ' + akt.x + '-t!', 'No. ¡Pon ' + akt.x + ' en lugar de x!')); }));
         }
         uj();
+    };
+
+    /* ── VIDEÓ (fix355) – kész történelmi rövidfilm a leckében; Feladat-próba: „film, videó, Nándorfehérvár” ── */
+    DM.video = function (f, D) {
+        var src = f.src || '/static/video/tortenet/nandorfehervar.mp4', poster = f.poster || '/static/video/tortenet/nandorfehervar.jpg';
+        D.html('<div class="allas">' + D.T('🎬 Nézd meg a filmet! Ha végignézted, nyomd meg a gombot.', '🎬 ¡Mira la película! Cuando termines, pulsa el botón.') + '</div>' +
+            '<div style="width:100%;max-width:760px;margin:6px auto">' +
+            '<video data-id="vid" controls playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000"></video></div>' +
+            '<div data-id="gb" class="gombok" style="justify-content:center"></div>');
+        var v = D.$('vid'); v.poster = poster; v.src = src;
+        var b = D.gomb(D.T('Megnéztem ✔', '¡La he visto! ✔'), 'fo', function () {
+            try { v.pause(); } catch (e) {}
+            b.disabled = true;
+            D.vege(true, D.T('Megnézted a filmet! 🎬', '¡Has visto la película! 🎬'),
+                D.T('Megnéztem a filmet: ' + (f.cim || '') + '.', 'He visto la película: ' + (f.cim || '') + '.'));
+        });
+        D.$('gb').appendChild(b);
     };
 
     DM.nagybetu = function (f, D) {

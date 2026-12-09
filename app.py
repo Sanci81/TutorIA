@@ -7759,6 +7759,16 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             pass
         return out
 
+    # ══ VIDEÓ (fix355, 12-09, Sándor: „amikor ez a lecke van, menjen le ez a videó, és ha kérdés van,
+    #    magyarázza el az AI”). Csak ellenőrzött, kész filmek a VIDEOK listából. Csak HU. ══
+    if tipus == "video":
+        nev = str(adat.get("nev") or "").strip().lower()
+        if nev not in _TORTENET_VIDEOK:
+            return None
+        v = _TORTENET_VIDEOK[nev]
+        return {"tipus": "video", "nev": nev, "src": v["src"], "poster": v["poster"], "cim": v["cim"],
+                "kerdes": _rov(adat.get("kerdes"), 120) or ("Nézd meg a filmet: " + v["cim"] + "!")}
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -11510,6 +11520,13 @@ _NYELVORA_FORDULAT_ES = """
 # hízik feleslegesen, és a tanár nem keveri össze a felületeket.
 # (tipus, címkék, évfolyam-tól, -ig, magyar leírás, spanyol leírás,
 #  magyar választó-sor, spanyol választó-sor)
+# fix355 (12-09): kész, ellenőrzött rövidfilmek a leckékhez (a FELADAT "video" csak ezeket engedi).
+_TORTENET_VIDEOK = {
+    "nandorfehervar": {"src": "/static/video/tortenet/nandorfehervar.mp4",
+                       "poster": "/static/video/tortenet/nandorfehervar.jpg",
+                       "cim": "Nándorfehérvár, 1456"},
+}
+
 _DM_FELULETEK = [
     ("csoport", {"*"}, 1, 8,
      'CSOPORTOSÍTÁS – kártyák kosarakba (bármely tárgy). 2–4 csoport, 4–10 kártya; az elem második száma a csoport sorszáma 0-tól, a harmadik egy ILLŐ EMOJI (kép a kártyára – mindig add meg):\n'
@@ -12296,6 +12313,26 @@ _DM_FELULETEK = [
      'FUNCIÓN LINEAL – 3 rectas en ejes de coordenadas; el niño elige la recta de y = a·x + b y luego calcula y para un x. 3 rondas, el programa sortea. "a" (−3…3, no 0) y "b" (−4…4) opcionales para la 1.ª ronda:\n'
      '   <FELADAT>{"tipus":"fuggveny","a":2,"b":-1}</FELADAT>',
      'függvény, egyenes, meredekség, grafikon → fuggveny', 'función lineal, recta, pendiente     → fuggveny'),
+    # fix355 (12-09): VIDEÓ – kész, ellenőrzött történelmi rövidfilm a leckében (csak HU, 5–6. o.).
+    ("video", {"tortenelem"}, 5, 6,
+     'VIDEÓ – kész, szakmailag ellenőrzött rövidfilm (kb. 2 perc). Most egy van: "nandorfehervar" – Nándorfehérvár, 1456. '
+     'A film tartalma (ebből magyarázz, ha kérdez): 1453-ban II. Mehmed szultán elfoglalja Konstantinápolyt, a következő cél '
+     'Magyarország, az út Nándorfehérváron (ma Belgrád) át vezet. A király, a 16 éves Habsburg V. László, a török veszély idején '
+     'Cillei Ulrikkal Bécsbe távozik, a védelem Hunyadi Jánosra marad. III. Kallixtusz pápa 1456. június 29-i bullája elrendeli, '
+     'hogy szóljanak a harangok és imádkozzanak a törökkel harcolókért. Július 4-én kezdődik az ostrom (sok száz ágyú), a várat '
+     'Szilágyi Mihály védi. Július 14-én Hunyadi hajói a Dunán áttörik az egymáshoz láncolt török hajók zárát, és erősítést visznek '
+     'a várba. Július 21-én éjjel a védők visszaverik a rohamot; 22-én Kapisztrán János keresztesei rárontanak a török táborra, '
+     'Hunyadi a lovasaival követi őket, a szultán megsebesül, a török sereg elvonul. Hunyadi augusztus 11-én a táborban kitört '
+     'pestisben meghal. A harangszó a diadal emléke lett; 1500-ban VI. Sándor pápa délre tette – ezért szól ma is délben a harang. '
+     'Nándorfehérvár 1521-ig magyar kézen maradt.\n'
+     'AMIKOR a tananyagban Hunyadi Jánoshoz, Nándorfehérvárhoz, a török elleni harcokhoz vagy a déli harangszóhoz érsz: EGY '
+     'mondatban mondd el, miről szól a film, és add oda (egy órán csak EGYSZER, ne ismételd):\n'
+     '   <FELADAT>{"tipus":"video","nev":"nandorfehervar"}</FELADAT>\n'
+     '   Utána a gyerek üzenete jön („Megnéztem a filmet…”): tegyél fel róla EGY egyszerű kérdést (pl. „Miért szól délben a '
+     'harang?”, „Ki segített Hunyadinak?”, „Miért volt fontos Nándorfehérvár?”). Ha nem tudja, magyarázd el a film alapján, '
+     'röviden, és kérdezd meg, van-e kérdése a filmről.',
+     '',
+     'film, videó, Nándorfehérvár, Hunyadi, déli harangszó → video', ''),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
