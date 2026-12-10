@@ -96,6 +96,8 @@
 .fo .fo-gombok{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .fo .fo-apro{margin-top:18px;font-size:15px;color:var(--halvany);font-weight:700}
 .fo .fo-apro b{color:var(--zold)}
+.fo .fo-apro-kiemelt{background:#E6F6EE;border:2px solid #2E9E6B;border-left-width:7px;border-radius:14px;padding:11px 14px;color:#24453A;box-shadow:0 3px 10px rgba(46,158,107,.18);text-shadow:none;max-width:470px;box-sizing:border-box}
+.fo .fo-apro-kiemelt b{color:#14583E}
 .fo .fo-kep{position:relative;height:430px}
 .fo .fo-folt{position:absolute;right:0;bottom:0;width:400px;height:400px;
   background:var(--menta);border-radius:58% 42% 47% 53%/52% 46% 54% 48%;opacity:.9}
@@ -492,7 +494,8 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
       </div>
       {% if not belepve %}
       {% if mintalecke_be %}
-      <div class="fo-apro">{% if es %}<b>Gratis, sin dar ningún dato.</b> Si te gusta: 120 minutos gratis, sin tarjeta.{% else %}<b>Ingyenes, semmit nem kell megadni.</b> Ha tetszik: 120 perc ingyen, bankkártya nélkül.{% endif %}</div>
+      {# fix357 (12-10, Sándor: emeljük ki, és pontosan: a MINTALECKE ingyenes, a 120 perc regisztráció után jár). Csak HU. #}
+      <div class="fo-apro{% if not es %} fo-apro-kiemelt{% endif %}">{% if es %}<b>Gratis, sin dar ningún dato.</b> Si te gusta: 120 minutos gratis, sin tarjeta.{% else %}<b>A mintalecke ingyenes, semmit nem kell megadni.</b> Ha tetszik: regisztráció után 120 perc ingyenes próba, bankkártya nélkül.{% endif %}</div>
       {% else %}
       <div class="fo-apro">{% if es %}<b>Los primeros 120 minutos son gratis.</b> No hace falta tarjeta.{% else %}<b>Az első 120 perc ingyen.</b> Bankkártya nem kell.{% endif %}</div>
       {% endif %}
