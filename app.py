@@ -7797,6 +7797,18 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
         return {"tipus": "perspektiva", "kor": max(2, min(4, kor)), "kerdes": _rov(adat.get("kerdes"), 120) or (
             "¿Dónde está el punto de fuga? Tócalo." if es_tanterv else "Hol van az enyészpont? Koppints rá!")}
 
+    # ══ fix359 (12-11): 7–8. osztály – matek (Pitagorasz, hatvány/gyök, gráf), magyar (összetett mondat, műfaj). Csak HU. ══
+    if tipus in ("pitagorasz", "hatvany", "graf", "osszetett", "mufaj"):
+        try:
+            kor = int(adat.get("kor") or 0)
+        except (TypeError, ValueError):
+            kor = 0
+        alap = {"pitagorasz": 4, "hatvany": 5, "graf": 4, "osszetett": 6, "mufaj": 6}[tipus]
+        kerd = {"pitagorasz": "Számold ki a hiányzó oldalt!", "hatvany": "Hatvány és négyzetgyök",
+                "graf": "Nézd meg a gráfot!", "osszetett": "Milyen összetett mondat ez?",
+                "mufaj": "Melyik műfaj?"}[tipus]
+        return {"tipus": tipus, "kor": kor if 3 <= kor <= 8 else alap, "kerdes": _rov(adat.get("kerdes"), 120) or kerd}
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -11765,7 +11777,7 @@ _DM_FELULETEK = [
      'DECIMALES EN LA RECTA – con lupa: primero la décima, luego la centésima. "szam" entre 0 y 10, con dos decimales exactos y el segundo distinto de 0:\n'
      '   <FELADAT>{"tipus":"tizedes","szam":2.58}</FELADAT>',
      'tizedes törtek, tized, század        → tizedes', 'décimas y centésimas                 → tizedes'),
-    ("akcio", {"matek"}, 6, 7,
+    ("akcio", {"matek"}, 6, 8,   # fix359: 7–8. százalékszámítás
      'AKCIÓS ÁR – egy termék "ar" forintba kerül, "szazalek"-kal olcsóbb; a gyerek kiszámolja és beírja az új árat (ar 100–500 000 Ft, szazalek 1–90; a kedvezmény egész forint, az új ár tízre kerek). '
      '"targy" elhagyható: [emoji, név]. Csak ár + kedvezmény szöveges feladathoz; a százalék szemléltetéséhez (sáv színezése) a szazalek kell:\n'
      '   <FELADAT>{"tipus":"akcio","ar":12000,"szazalek":25,"targy":["🎒","hátizsák"]}</FELADAT>',
@@ -11872,13 +11884,13 @@ _DM_FELULETEK = [
      'DESARROLLO DEL CUBO – el niño toca el desarrollo correcto entre cuatro. "jo" opcional 0–4; si se omite, lo elige el programa:\n'
      '   <FELADAT>{"tipus":"halo"}</FELADAT>',
      'kocka hálója, összehajtható          → halo', 'desarrollo del cubo                 → halo'),
-    ("atlag", {"matek"}, 6, 7,
+    ("atlag", {"matek"}, 6, 8,   # fix359: 7–8. leíró statisztika
      'ÁTLAG – tornyok kiegyenlítése. "tornyok": 3–5 magasság (1–7), az összeg osztható a darabszámmal, és ne legyenek már egyformák:\n'
      '   <FELADAT>{"tipus":"atlag","tornyok":[1,3,5]}</FELADAT>',
      'MEDIA – igualar torres. "tornyok": 3–5 alturas (1–7), la suma divisible por el número, y que no sean ya iguales:\n'
      '   <FELADAT>{"tipus":"atlag","tornyok":[1,3,5]}</FELADAT>',
      'átlag, tornyok kiegyenlítése         → atlag', 'media, igualar torres               → atlag'),
-    ("zsak", {"matek"}, 6, 7,
+    ("zsak", {"matek"}, 6, 8,   # fix359: 7–8. valószínűség
      'VALÓSZÍNŰSÉG ZSÁKOKKAL – 3 zsák [piros, kék], 1–6 golyó színként; egyértelmű legyen, melyikben a legnagyobb a piros esélye:\n'
      '   <FELADAT>{"tipus":"zsak","zsakok":[[2,4],[3,1],[1,5]]}</FELADAT>',
      'PROBABILIDAD CON SACOS – 3 sacos [rojas, azules], 1–6 bolas por color; que quede claro cuál tiene más probabilidad de roja:\n'
@@ -12378,6 +12390,27 @@ _DM_FELULETEK = [
      'PERSPECTIVA Y PUNTO DE FUGA – cajas dibujadas en perspectiva de un punto; el niño toca donde se cruzan las prolongaciones de las aristas oblicuas (punto de fuga). En la 1.ª ronda se ve la línea del horizonte. Luego líneas discontinuas muestran la solución. "kor" opcional (2–4):\n'
      '   <FELADAT>{"tipus":"perspektiva","kor":3}</FELADAT>',
      'perspektíva, enyészpont, horizont, térábrázolás → perspektiva', 'perspectiva, punto de fuga, horizonte  → perspektiva'),
+    # fix359 (12-11): a 7–8. osztályos matek és magyar a leggyengébb – a kerettanterv témáira. Csak HU.
+    ("pitagorasz", {"matek"}, 7, 8,
+     'PITAGORASZ-TÉTEL – derékszögű háromszög a befogókra és az átfogóra rajzolt négyzetekkel (a négyzetek területe a² és b²); a gyerek kiválasztja a hiányzó oldalt (átfogó vagy befogó, pitagoraszi számhármasok: 3-4-5, 6-8-10, 5-12-13, 8-15-17, 9-12-15, 7-24-25), utána a levezetés: a² + b² = c². Opcionális "kor" (3–6):\n'
+     '   <FELADAT>{"tipus":"pitagorasz","kor":4}</FELADAT>', '',
+     'Pitagorasz, derékszögű háromszög, átfogó, befogó → pitagorasz', ''),
+    ("hatvany", {"matek"}, 7, 8,
+     'HATVÁNY ÉS NÉGYZETGYÖK – vegyes körök: „2⁵ = ?” (utána: 2·2·2·2·2), „√49 = ?” (egy 7×7-es négyzetrács mutatja: ennyi kis négyzetből ekkora oldalú négyzet), „10³ = ?”. Opcionális "kor" (3–8):\n'
+     '   <FELADAT>{"tipus":"hatvany","kor":5}</FELADAT>', '',
+     'hatvány, négyzetgyök, négyzetszám → hatvany', ''),
+    ("graf", {"matek"}, 7, 8,
+     'GRÁFOK – 5–6 pontú gráf (A, B, C …): „Hány éle van?”, „Melyik pont fokszáma 3?” (a pontra koppint), „Hány él indul ki C-ből?”; a végén: a fokszámok összege az élek számának kétszerese. Opcionális "kor" (3–6):\n'
+     '   <FELADAT>{"tipus":"graf","kor":4}</FELADAT>', '',
+     'gráf, él, csúcs, fokszám → graf', ''),
+    ("osszetett", {"magyar"}, 7, 8,
+     'ÖSSZETETT MONDAT – egy kész összetett mondat: előbb mellérendelő vagy alárendelő, mellérendelőnél utána a fajtája (kapcsolatos, ellentétes, választó, következtető, magyarázó); minden után a kötőszó és a magyarázat. Opcionális "kor" (4–8):\n'
+     '   <FELADAT>{"tipus":"osszetett","kor":6}</FELADAT>', '',
+     'összetett mondat, mellérendelő, alárendelő → osszetett', ''),
+    ("mufaj", {"magyar"}, 7, 8,
+     'IRODALMI MŰFAJOK – ismert mű (pl. Arany János: A walesi bárdok, Vörösmarty Mihály: Szózat, Gárdonyi Géza: Egri csillagok) vagy egy műfaj ismertetőjegye; a gyerek kiválasztja a műfajt (ballada, óda, epigramma, novella, regény, elbeszélő költemény, tragédia), utána rövid magyarázat. Opcionális "kor" (4–8):\n'
+     '   <FELADAT>{"tipus":"mufaj","kor":6}</FELADAT>', '',
+     'műfaj, ballada, óda, epigramma, novella, regény → mufaj', ''),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
