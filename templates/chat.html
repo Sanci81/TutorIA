@@ -95,7 +95,7 @@
   .feladat-dm-video .dm{width:100%}
   /* fix358: kvintkör, perspektíva – a teljes táblát kitölti */
   .munkater-test .feladat-dm-kvintkor,.munkater-test .feladat-dm-perspektiva{flex:1 1 100%;width:100%;min-width:0}
-  .munkater-test .feladat-dm-pitagorasz,.munkater-test .feladat-dm-graf{flex:1 1 100%;width:100%;min-width:0}
+  .munkater-test .feladat-dm-pitagorasz,.munkater-test .feladat-dm-graf,.munkater-test .feladat-dm-hatvany,.munkater-test .feladat-dm-oldat,.munkater-test .feladat-dm-keplet,.munkater-test .feladat-dm-vegyjel,.munkater-test .feladat-dm-osszetett,.munkater-test .feladat-dm-mufaj{flex:1 1 100%;width:100%;min-width:0}
 
   .munka-sav.van-munka .chat-messages{min-width:0}
 
@@ -11711,6 +11711,150 @@
             dm359Gombok(D, 'v', ops, t[1], function () { if (!hiba) { elsore++; } D.jelez(true, 'Igen, <b>' + t[1] + '</b>. ' + t[2]); i++;
                     setTimeout(function () { if (i < pp.length) { D.torol(); kerd(); return; } dm359Vege(D, elsore, pp.length, 'A műfajos feladatokból'); }, 3200); },
                 function (o) { hiba++; D.jelez(false, 'Nem ' + o + '. Gondold végig: vers vagy próza? Rövid vagy hosszú? Színpadra írták?'); }); }
+        kerd();
+    };
+
+    /* ── VEGYJELEK (fix360, ábra fix361) – Feladat-próba: „vegyjel” · csak HU ── */
+    var dm361N = 0;
+    function dm361Gomb(id, x, y, r, c1, c2) { return '<defs><radialGradient id="' + id + '" cx=".35" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".2" stop-color="' + c1 + '"/><stop offset=".9" stop-color="' + c2 + '"/></radialGradient></defs><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="url(#' + id + ')"/>'; }
+    DM.vegyjel = function (f, D) {
+        /* [vegyjel, név, rendszám, latin, periódus, csoport, tömeg, kategória] */
+        var E = [['H', 'hidrogén', 1, 'hydrogenium', 1, 1, '1,008', 'nf'], ['He', 'hélium', 2, '', 1, 18, '4,003', 'ng'], ['C', 'szén', 6, 'carboneum', 2, 14, '12,01', 'nf'], ['N', 'nitrogén', 7, 'nitrogenium', 2, 15, '14,01', 'nf'], ['O', 'oxigén', 8, 'oxygenium', 2, 16, '16,00', 'nf'],
+            ['Na', 'nátrium', 11, 'natrium', 3, 1, '22,99', 'af'], ['Mg', 'magnézium', 12, '', 3, 2, '24,31', 'aff'], ['Al', 'alumínium', 13, '', 3, 13, '26,98', 'f'], ['Si', 'szilícium', 14, 'silicium', 3, 14, '28,09', 'ff'], ['P', 'foszfor', 15, 'phosphorus', 3, 15, '30,97', 'nf'],
+            ['S', 'kén', 16, 'sulfur', 3, 16, '32,06', 'nf'], ['Cl', 'klór', 17, 'chlorum', 3, 17, '35,45', 'hal'], ['K', 'kálium', 19, 'kalium', 4, 1, '39,10', 'af'], ['Ca', 'kalcium', 20, 'calcium', 4, 2, '40,08', 'aff'], ['Fe', 'vas', 26, 'ferrum', 4, 8, '55,85', 'at'],
+            ['Cu', 'réz', 29, 'cuprum', 4, 11, '63,55', 'at'], ['Zn', 'cink', 30, 'zincum', 4, 12, '65,38', 'at'], ['Ag', 'ezüst', 47, 'argentum', 5, 11, '107,87', 'at'], ['I', 'jód', 53, 'iodum', 5, 17, '126,90', 'hal'], ['Au', 'arany', 79, 'aurum', 6, 11, '196,97', 'at'], ['Hg', 'higany', 80, 'hydrargyrum', 6, 12, '200,59', 'at'], ['Pb', 'ólom', 82, 'plumbum', 6, 14, '207,2', 'f']];
+        /* kategória: [név, világos, sötét, szöveg, árnyék] */
+        var KAT = {af: ['alkálifém', '#FFE0E0', '#F4A3A3', '#7A1C1C', '#C23B3B'], aff: ['alkáliföldfém', '#FFE7C4', '#F6B56B', '#7A3E05', '#C46A12'], at: ['átmenetifém', '#FFF1C2', '#EEC955', '#664D00', '#A88400'],
+            f: ['fém', '#E3EDF6', '#AFC6DC', '#23405A', '#4D7396'], ff: ['félfém', '#DDF3E6', '#9AD6B2', '#1E5A3A', '#2E8B57'], nf: ['nemfém', '#E1EDFF', '#A4C4F4', '#1C3B66', '#3E6FB8'],
+            hal: ['halogén', '#ECE4FF', '#BDA8F2', '#3E2A7A', '#6A4FC2'], ng: ['nemesgáz', '#F9E2F5', '#E3AAD9', '#6A1E5E', '#A8449A']};
+        var ROM = {13: 'III.', 14: 'IV.', 15: 'V.', 16: 'VI.', 17: 'VII.', 18: 'VIII.', 1: 'I.', 2: 'II.'};
+        var CSALI = {Na: ['N', 'Nt', 'Ni'], K: ['Ka', 'Kl', 'C'], Fe: ['F', 'Va', 'V'], Cu: ['Re', 'Rz', 'C'], Ag: ['Ez', 'Es', 'Au'], Au: ['Ar', 'Ag', 'A'], Hg: ['Hi', 'H', 'Hy'],
+            Pb: ['Ol', 'Pl', 'P'], S: ['K', 'Ke', 'Su'], C: ['Sz', 'Ca', 'Co'], Si: ['Sz', 'S', 'Sl'], Cl: ['Kl', 'C', 'Ko'], Ca: ['K', 'C', 'Kc'], N: ['Ni', 'Na', 'Nt'], O: ['Ox', 'Os', 'Og'], I: ['J', 'Jo', 'Io']};
+        var KOR = Math.max(3, Math.min(8, f.kor || 6)), pp = D.kever(E).slice(0, KOR), i = 0, elsore = 0, hiba = 0, mod = 'n';
+        D.html('<div class="allas" data-id="sor"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.15em;margin:4px 0 8px"></div>' +
+            '<div style="display:flex;justify-content:center"><svg data-id="kar" viewBox="0 0 270 200" style="width:100%;max-width:270px;height:auto;overflow:visible"></svg></div>' +
+            '<div data-id="v" class="gombok" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px"></div>');
+        function kartya(e, mutat) { var k = KAT[e[7]], id = 'dmv' + (++dm361N), sym = (mutat || mod === 's') ? e[0] : '?', nev = (mutat || mod === 'n') ? e[1] : '?';
+            var h = '<defs><linearGradient id="' + id + 't" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + k[1] + '"/><stop offset="1" stop-color="' + k[2] + '"/></linearGradient>' +
+                '<linearGradient id="' + id + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+                '<filter id="' + id + 'f" x="-25%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="' + k[4] + '" flood-opacity=".3"/></filter></defs>' +
+                '<g filter="url(#' + id + 'f)"><rect x="80" y="4" width="110" height="122" rx="16" fill="url(#' + id + 't)"/></g><rect x="80" y="4" width="110" height="60" rx="16" fill="url(#' + id + 's)"/>' +
+                '<rect x="80.75" y="4.75" width="108.5" height="120.5" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>' +
+                '<text x="92" y="26" font-size="14" font-weight="800" fill="' + k[3] + '">' + e[2] + '</text><text x="178" y="26" font-size="11" font-weight="700" fill="' + k[3] + '" text-anchor="end">' + e[6] + '</text>' +
+                '<text x="135" y="' + (sym.length > 1 ? 84 : 86) + '" font-size="' + (sym === '?' ? 46 : 44) + '" font-weight="900" fill="' + k[3] + '" text-anchor="middle" style="filter:brightness(.6)">' + sym + '</text>' +
+                '<text x="135" y="112" font-size="' + (nev.length > 9 ? 11.5 : 12.5) + '" font-weight="800" fill="' + k[3] + '" text-anchor="middle">' + nev + '</text><g transform="translate(36,138)">';
+            var sor = {1: [1, 18], 2: [1, 2, 13, 14, 15, 16, 17, 18], 3: [1, 2, 13, 14, 15, 16, 17, 18]};
+            for (var p = 1; p <= 6; p++) { var cs = sor[p] || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+                cs.forEach(function (c) { var on = (p === e[4] && c === e[5]); h += '<rect x="' + ((c - 1) * 11) + '" y="' + ((p - 1) * 7) + '" width="10" height="6" rx="1.5" fill="' + (on ? k[4] : (c <= 2 ? '#FBE6CF' : c >= 13 ? '#DDEAF6' : '#EEF0F3')) + '"' + (on ? ' stroke="#fff" stroke-width=".8"' : '') + '/>'; }); }
+            h += '</g><text x="135" y="196" font-size="10.5" font-weight="700" fill="#7d8895" text-anchor="middle">' + e[4] + '. periódus · ' + (ROM[e[5]] ? ROM[e[5]] + ' főcsoport' : 'mellékcsoport') + ' · ' + k[0] + '</text>';
+            D.$('kar').innerHTML = h; }
+        function kerd() { hiba = 0; var e = pp[i]; mod = Math.random() < 0.6 ? 'n' : 's'; kartya(e, false);
+            D.$('sor').textContent = (i + 1) + '/' + pp.length + ' · Vegyjelek';
+            var jo, ops;
+            if (mod === 'n') { D.$('kerd').innerHTML = 'Mi a <b>' + e[1] + '</b> vegyjele?'; jo = e[0];
+                ops = [jo].concat((CSALI[jo] || []).slice(0, 2)); D.kever(E).forEach(function (x) { if (ops.length < 4 && ops.indexOf(x[0]) < 0) { ops.push(x[0]); } }); }
+            else { D.$('kerd').innerHTML = 'Melyik elem vegyjele a <b>' + e[0] + '</b>?'; jo = e[1];
+                ops = [jo]; D.kever(E).forEach(function (x) { if (ops.length < 4 && ops.indexOf(x[1]) < 0) { ops.push(x[1]); } }); }
+            dm359Gombok(D, 'v', ops, jo, function () { if (!hiba) { elsore++; } kartya(e, true);
+                D.jelez(true, 'Igen: <b>' + e[1] + ' – ' + e[0] + '</b> (rendszáma ' + e[2] + ').' + (e[3] && e[3].toLowerCase().indexOf(e[1].slice(0, 3)) !== 0 ? ' A vegyjel a latin nevéből jön: <i>' + e[3] + '</i>.' : ''));
+                i++; setTimeout(function () { if (i < pp.length) { D.torol(); kerd(); return; } dm359Vege(D, elsore, pp.length, 'A vegyjelekből'); }, 2800); },
+                function () { hiba++; D.jelez(false, 'Nem az. Tipp: sok vegyjel a <b>latin</b> névből jön (pl. vas – Fe, ferrum), és mindig nagybetűvel kezdődik, a második betű kicsi.'); }); }
+        kerd();
+    };
+
+    /* ── KÉPLETEK (fix360, 3D-modell fix361) – Feladat-próba: „keplet” · csak HU ── */
+    DM.keplet = function (f, D) {
+        var SZIN = {H: ['#ffffff', '#b3bcc6', '#33414d'], O: ['#ff7a6e', '#c8201a', '#fff'], C: ['#6b7178', '#1d2024', '#fff'], N: ['#86a8ff', '#2b4fb8', '#fff'], Cl: ['#7fe083', '#2f9a3a', '#fff'],
+            Na: ['#c9a3f2', '#7a45b8', '#fff'], S: ['#ffe27a', '#c99a0a', '#5a4200'], Ca: ['#d3d8dc', '#7d868e', '#2a3238']};
+        var RAD = {H: 17, C: 24, N: 24, O: 24, S: 29, Cl: 29, Na: 23, Ca: 31};
+        /* 3D-modellek: atomok [elem, x, y, z], kötések [a, b, rend] (0 = ionos, nincs pálca) */
+        var MOD = {'H₂O': [[['O', 0, -10, 0], ['H', -37, 18, 0], ['H', 37, 18, 0]], [[0, 1, 1], [0, 2, 1]]],
+            'CO₂': [[['O', -58, 0, 0], ['C', 0, 0, 0], ['O', 58, 0, 0]], [[0, 1, 2], [1, 2, 2]]],
+            'O₂': [[['O', -25, 0, 0], ['O', 25, 0, 0]], [[0, 1, 2]]], 'N₂': [[['N', -24, 0, 0], ['N', 24, 0, 0]], [[0, 1, 3]]],
+            'NH₃': [[['N', 0, -12, 0], ['H', -40, 14, -10], ['H', 40, 14, -10], ['H', 0, 30, 22]], [[0, 1, 1], [0, 2, 1], [0, 3, 1]]],
+            'CH₄': [[['C', 0, 0, 0], ['H', 0, -46, 0], ['H', -42, 18, 14], ['H', 42, 18, 14], ['H', 20, 26, -30]], [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]],
+            'NaCl': [[['Na', -27, 0, 0], ['Cl', 25, 0, 0]], []], 'HCl': [[['H', -38, 0, 0], ['Cl', 14, 0, 0]], [[0, 1, 1]]],
+            'H₂SO₄': [[['S', 0, 0, 0], ['O', -12, -48, -10], ['O', 12, 48, -10], ['O', -48, 4, 12], ['O', 48, -4, 12], ['H', -82, -16, 12], ['H', 82, 16, 12]], [[0, 1, 2], [0, 2, 2], [0, 3, 1], [0, 4, 1], [3, 5, 1], [4, 6, 1]]],
+            'CaCO₃': [[['Ca', -62, 6, 0], ['C', 36, 4, 0], ['O', 36, -40, 0], ['O', -2, 26, 0], ['O', 74, 26, 0]], [[1, 2, 2], [1, 3, 1], [1, 4, 1]]]};
+        function modell(k) { var m = MOD[k[0]], at = m[0], id = 'dmk' + (++dm361N), minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+            at.forEach(function (a) { var r = RAD[a[0]]; minx = Math.min(minx, a[1] - r); maxx = Math.max(maxx, a[1] + r); miny = Math.min(miny, a[2] - r); maxy = Math.max(maxy, a[2] + r); });
+            var dx = 135 - (minx + maxx) / 2, dy = 72 - (miny + maxy) / 2, h = '<ellipse cx="135" cy="' + (maxy + dy + 16) + '" rx="' + Math.max(40, (maxx - minx) / 2) + '" ry="7" fill="#000" opacity=".07"/>';
+            m[1].forEach(function (bd) { if (!bd[2]) { return; } var p = at[bd[0]], q = at[bd[1]], x1 = p[1] + dx, y1 = p[2] + dy, x2 = q[1] + dx, y2 = q[2] + dy, L = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / L, ny = (x2 - x1) / L;
+                var offs = bd[2] === 1 ? [0] : bd[2] === 2 ? [-5, 5] : [-7, 0, 7], w = bd[2] === 1 ? 8 : 5;
+                offs.forEach(function (o) { var a1 = x1 + nx * o, b1 = y1 + ny * o, a2 = x2 + nx * o, b2 = y2 + ny * o;
+                    h += '<line x1="' + a1.toFixed(1) + '" y1="' + b1.toFixed(1) + '" x2="' + a2.toFixed(1) + '" y2="' + b2.toFixed(1) + '" stroke="#9aa3ab" stroke-width="' + w + '" stroke-linecap="round"/>' +
+                        '<line x1="' + (a1 - 1).toFixed(1) + '" y1="' + (b1 - 1.2).toFixed(1) + '" x2="' + (a2 - 1).toFixed(1) + '" y2="' + (b2 - 1.2).toFixed(1) + '" stroke="#dde1e5" stroke-width="' + (w / 3) + '" stroke-linecap="round"/>'; }); });
+            at.map(function (a, j) { return [a, j]; }).sort(function (u, v) { return u[0][3] - v[0][3]; }).forEach(function (u) { var a = u[0], r = RAD[a[0]], sz = SZIN[a[0]], x = a[1] + dx, y = a[2] + dy;
+                h += dm361Gomb(id + '_' + u[1], x, y, r, sz[0], sz[1]) + '<text x="' + x.toFixed(1) + '" y="' + (y + r * 0.26).toFixed(1) + '" font-size="' + Math.round(r * 0.68) + '" font-weight="900" fill="' + sz[2] + '" fill-opacity=".85" text-anchor="middle">' + a[0] + '</text>'; });
+            if (!m[1].length || k[0] === 'CaCO₃') { h += '<text x="135" y="' + (maxy + dy + 36) + '" font-size="10.5" font-weight="700" fill="#7d8895" text-anchor="middle">ionos kötés: az ionokat vonzás tartja össze</text>'; }
+            return '<svg viewBox="0 0 270 ' + Math.round(maxy + dy + 44) + '" style="width:100%;max-width:300px;height:auto;overflow:visible">' + h + '</svg>'; }
+        var K = [['H₂O', 'víz', {H: 2, O: 1}], ['CO₂', 'szén-dioxid', {C: 1, O: 2}], ['O₂', 'oxigén', {O: 2}], ['NH₃', 'ammónia', {N: 1, H: 3}], ['CH₄', 'metán', {C: 1, H: 4}],
+            ['NaCl', 'nátrium-klorid (konyhasó)', {Na: 1, Cl: 1}], ['H₂SO₄', 'kénsav', {H: 2, S: 1, O: 4}], ['CaCO₃', 'kalcium-karbonát (mészkő)', {Ca: 1, C: 1, O: 3}], ['HCl', 'hidrogén-klorid', {H: 1, Cl: 1}], ['N₂', 'nitrogén', {N: 2}]];
+        var NEV = {H: 'hidrogén', O: 'oxigén', C: 'szén', N: 'nitrogén', Cl: 'klór', Na: 'nátrium', S: 'kén', Ca: 'kalcium'};
+        var KOR = Math.max(3, Math.min(8, f.kor || 5)), pp = D.kever(K).slice(0, KOR), i = 0, elsore = 0, hiba = 0;
+        D.html('<div class="allas" data-id="sor"></div><div data-id="kep" style="text-align:center;margin:6px 0"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.15em;margin:4px 0 6px"></div>' +
+            '<div data-id="gol" style="display:flex;justify-content:center;min-height:10px;margin:2px 0 6px"></div><div data-id="v" class="gombok" style="justify-content:center;gap:8px;flex-wrap:wrap"></div>');
+        function golyok(k) { var g = D.$('gol'); g.style.transition = 'none'; g.style.opacity = '0'; g.innerHTML = modell(k);
+            setTimeout(function () { g.style.transition = 'opacity .5s ease'; g.style.opacity = '1'; }, 30); }
+        function kerd() { hiba = 0; D.$('gol').innerHTML = ''; var k = pp[i], el = Object.keys(k[2]), ossz = el.reduce(function (a, e) { return a + k[2][e]; }, 0);
+            D.$('kep').innerHTML = '<span style="font-size:2.4em;font-weight:900;color:#1C3B57">' + k[0] + '</span><br><span style="color:#5a6b78;font-weight:700">' + k[1] + '</span>';
+            D.$('sor').textContent = (i + 1) + '/' + pp.length + ' · Képletek';
+            var t = el.length === 1 ? 'ossz' : ['ossz', 'egy', 'fajta'][Math.floor(Math.random() * 3)], jo, magy, e1;
+            if (t === 'ossz') { D.$('kerd').innerHTML = 'Hány <b>atomból</b> áll összesen?'; jo = ossz;
+                magy = el.map(function (e) { return k[2][e] + ' ' + NEV[e]; }).join(' + ') + ' = <b>' + ossz + ' atom</b>. A kis szám a vegyjel után azt mutatja, hány atom van abból; ha nincs szám, akkor 1.'; }
+            else if (t === 'egy') { e1 = el[Math.floor(Math.random() * el.length)]; jo = k[2][e1]; D.$('kerd').innerHTML = 'Hány <b>' + NEV[e1] + 'atom</b> van benne?';
+                magy = (['O', 'S', 'N'].indexOf(e1) >= 0 ? 'Az ' : 'A ') + e1 + ' után ' + (jo > 1 ? 'a kis szám ' + jo : 'nincs szám, tehát 1') + ': <b>' + jo + ' ' + NEV[e1] + 'atom</b>.'; }
+            else { jo = el.length; D.$('kerd').innerHTML = 'Hányféle <b>elemből</b> áll?'; magy = '<b>' + el.length + '</b> féle elem: ' + el.map(function (e) { return NEV[e] + ' (' + e + ')'; }).join(', ') + '.'; }
+            dm359Gombok(D, 'v', [jo, jo + 1, Math.max(1, jo - 1), jo + 2], jo, function () { if (!hiba) { elsore++; } golyok(k); D.jelez(true, 'Igen! ' + magy); i++;
+                setTimeout(function () { if (i < pp.length) { D.torol(); kerd(); return; } dm359Vege(D, elsore, pp.length, 'A képletes feladatokból'); }, 3000); },
+                function () { hiba++; D.jelez(false, 'Nézd a vegyjeleket: a nagybetű új elemet jelent, a kis szám utána pedig azt, hány atom van belőle (ha nincs szám: 1).'); }); }
+        kerd();
+    };
+
+    /* ── OLDATOK TÖMÉNYSÉGE (fix360, főzőpohár fix361) – Feladat-próba: „oldat” · csak HU ── */
+    DM.oldat = function (f, D) {
+        var F = [['p', 20, 80], ['p', 10, 90], ['p', 25, 75], ['p', 30, 170], ['p', 40, 160], ['p', 5, 95], ['m', 200, 10], ['m', 300, 5], ['m', 250, 20], ['m', 400, 25], ['q', 15, 300], ['q', 30, 150]];
+        var KOR = Math.max(3, Math.min(6, f.kor || 4)), pp = D.kever(F).slice(0, KOR), i = 0, elsore = 0, hiba = 0, lep = '';
+        D.html('<div class="allas" data-id="sor"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.12em;margin:4px 0 6px;line-height:1.45"></div>' +
+            '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 270 190" style="width:100%;max-width:270px;height:auto"></svg></div>' +
+            '<div data-id="v" class="gombok" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px"></div>' +
+            '<div style="text-align:center;margin-top:8px"><button type="button" data-id="seg" style="border:none;background:#EEF5FF;color:#2F5F9A;font-weight:800;border-radius:999px;padding:8px 16px;cursor:pointer">💡 Hogyan számoljam?</button></div>' +
+            '<div data-id="lep" style="display:none;max-width:460px;margin:8px auto 0;padding:12px 14px;border-radius:14px;background:#F6F9FF;border:1px solid #D6E4F5;line-height:1.6"></div>');
+        D.$('seg').addEventListener('click', function () { var l = D.$('lep'); l.innerHTML = lep; l.style.display = 'block'; });
+        function pohar(pct, bal, jobb) { var id = 'dmo' + (++dm361N), al = Math.min(1, 0.55 + pct / 60);
+            D.$('sv').innerHTML = '<defs><linearGradient id="' + id + 'g" x1="0" x2="1"><stop offset="0" stop-color="#cfe3f3" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#e8f2fa" stop-opacity=".35"/><stop offset=".85" stop-color="#cfe3f3" stop-opacity=".3"/><stop offset="1" stop-color="#b7d2e8" stop-opacity=".7"/></linearGradient>' +
+                '<linearGradient id="' + id + 'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcdf4"/><stop offset="1" stop-color="#2f8fd6"/></linearGradient>' +
+                '<radialGradient id="' + id + 'a"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
+                '<ellipse cx="135" cy="176" rx="72" ry="8" fill="url(#' + id + 'a)"/>' +
+                '<path d="M82 70 L82 160 Q82 172 94 172 L176 172 Q188 172 188 160 L188 70 Z" fill="url(#' + id + 'l)" opacity="' + al.toFixed(2) + '"/><ellipse cx="135" cy="70" rx="53" ry="5" fill="#b4def8"/>' +
+                '<g fill="#fff" opacity=".85"><circle cx="110" cy="150" r="2.2"/><circle cx="118" cy="128" r="1.5"/><circle cx="158" cy="140" r="2"/><circle cx="150" cy="110" r="1.4"/><circle cx="125" cy="96" r="1.2"/></g>' +
+                '<g fill="#fff" stroke="#cfe0ee" stroke-width=".6"><rect x="128" y="162" width="5" height="5" transform="rotate(20 130 164)"/><rect x="140" y="164" width="4" height="4" transform="rotate(-15 142 166)"/><rect x="120" y="165" width="3.5" height="3.5"/></g>' +
+                '<path d="M78 14 L78 160 Q78 178 98 178 L172 178 Q192 178 192 160 L192 14" fill="url(#' + id + 'g)" stroke="#9db9cf" stroke-width="2.2"/>' +
+                '<path d="M72 10 Q76 14 78 14 M192 14 L200 9" stroke="#9db9cf" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="135" cy="14" rx="57" ry="4" fill="none" stroke="#9db9cf" stroke-width="1.6"/>' +
+                '<rect x="86" y="24" width="7" height="140" rx="3.5" fill="#fff" opacity=".55"/>' +
+                '<g stroke="#7f9db5" stroke-width="1.3"><line x1="166" y1="50" x2="182" y2="50"/><line x1="172" y1="70" x2="182" y2="70"/><line x1="166" y1="90" x2="182" y2="90"/><line x1="172" y1="110" x2="182" y2="110"/><line x1="166" y1="130" x2="182" y2="130"/></g>' +
+                '<g font-size="11" font-weight="800"><rect x="2" y="58" width="74" height="26" rx="13" fill="#fff" stroke="#e1e6ea"/><text x="39" y="75" text-anchor="middle" fill="#5a6b78">' + bal + '</text>' +
+                '<rect x="194" y="108" width="74" height="26" rx="13" fill="#fff" stroke="#e1e6ea"/><text x="231" y="125" text-anchor="middle" fill="#2f8fd6">' + jobb + '</text></g>'; }
+        function kerd() { hiba = 0; D.$('lep').style.display = 'none'; var x = pp[i], jo, k, magy;
+            D.$('sor').textContent = (i + 1) + '/' + pp.length + ' · Oldatok';
+            if (x[0] === 'p') { var ol = x[1] + x[2]; jo = Math.round(x[1] / ol * 100); pohar(jo, '🧂 ' + x[1] + ' g', '💧 ' + x[2] + ' g');
+                k = '<b>' + x[1] + ' g</b> sót feloldunk <b>' + x[2] + ' g</b> vízben. Hány tömegszázalékos az oldat?';
+                lep = '1. Az <b>oldat</b> tömege = oldott anyag + oldószer: ' + x[1] + ' g + ' + x[2] + ' g = ' + ol + ' g.<br>2. Tömegszázalék = oldott anyag ÷ oldat · 100 = ' + x[1] + ' ÷ ' + ol + ' · 100.';
+                magy = x[1] + ' ÷ ' + ol + ' · 100 = <b>' + jo + '%</b>. Vigyázz: nem a víz tömegével osztunk, hanem az egész oldatéval (' + ol + ' g)!';
+                D.$('kerd').innerHTML = k; dm359Gombok(D, 'v', [jo + '%', Math.round(x[1] / x[2] * 100) + '%', (jo + 5) + '%', x[1] + '%'], jo + '%', ok, rossz); }
+            else if (x[0] === 'm') { jo = x[1] * x[2] / 100; pohar(x[2], '🧂 ? g', x[1] + ' g · ' + x[2] + '%');
+                k = 'Van <b>' + x[1] + ' g</b>, <b>' + x[2] + '%-os</b> sóoldatunk. Hány gramm só van benne?';
+                lep = 'A ' + x[2] + '% azt jelenti: minden 100 g oldatban ' + x[2] + ' g só van.<br>Az oldat ' + x[1] + ' g, vagyis ' + (x[1] / 100).toLocaleString('hu-HU') + ' · 100 g, tehát ' + (x[1] / 100).toLocaleString('hu-HU') + ' · ' + x[2] + ' g só van benne.';
+                magy = x[1] + ' · ' + x[2] + ' ÷ 100 = <b>' + jo + ' g</b> só.';
+                D.$('kerd').innerHTML = k; dm359Gombok(D, 'v', [jo + ' g', (jo * 2) + ' g', x[2] + ' g', (x[1] - jo) + ' g'], jo + ' g', ok, rossz); }
+            else { jo = Math.round(x[1] / x[2] * 100); pohar(jo, '🍬 ' + x[1] + ' g', x[2] + ' g oldat');
+                k = '<b>' + x[2] + ' g</b> oldatban <b>' + x[1] + ' g</b> cukor van. Hány tömegszázalékos az oldat?';
+                lep = 'Tömegszázalék = oldott anyag ÷ oldat · 100 = ' + x[1] + ' ÷ ' + x[2] + ' · 100.';
+                magy = x[1] + ' ÷ ' + x[2] + ' · 100 = <b>' + jo + '%</b>.';
+                D.$('kerd').innerHTML = k; dm359Gombok(D, 'v', [jo + '%', Math.round(x[1] / (x[2] - x[1]) * 100) + '%', (jo * 2) + '%', x[1] + '%'], jo + '%', ok, rossz); }
+            function ok() { if (!hiba) { elsore++; } D.jelez(true, 'Igen! ' + magy); i++;
+                setTimeout(function () { if (i < pp.length) { D.torol(); kerd(); return; } dm359Vege(D, elsore, pp.length, 'Az oldatos feladatokból'); }, 3200); }
+            function rossz() { hiba++; D.jelez(false, 'Még nem. Nyomd meg a „💡 Hogyan számoljam?” gombot, és számold végig lépésenként!'); } }
         kerd();
     };
 
