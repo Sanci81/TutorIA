@@ -7798,15 +7798,16 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             "¿Dónde está el punto de fuga? Tócalo." if es_tanterv else "Hol van az enyészpont? Koppints rá!")}
 
     # ══ fix359 (12-11): 7–8. osztály – matek (Pitagorasz, hatvány/gyök, gráf), magyar (összetett mondat, műfaj). Csak HU. ══
-    if tipus in ("pitagorasz", "hatvany", "graf", "osszetett", "mufaj"):
+    if tipus in ("pitagorasz", "hatvany", "graf", "osszetett", "mufaj", "vegyjel", "keplet", "oldat"):
         try:
             kor = int(adat.get("kor") or 0)
         except (TypeError, ValueError):
             kor = 0
-        alap = {"pitagorasz": 4, "hatvany": 5, "graf": 4, "osszetett": 6, "mufaj": 6}[tipus]
+        alap = {"pitagorasz": 4, "hatvany": 5, "graf": 4, "osszetett": 6, "mufaj": 6, "vegyjel": 6, "keplet": 5, "oldat": 4}[tipus]
         kerd = {"pitagorasz": "Számold ki a hiányzó oldalt!", "hatvany": "Hatvány és négyzetgyök",
                 "graf": "Nézd meg a gráfot!", "osszetett": "Milyen összetett mondat ez?",
-                "mufaj": "Melyik műfaj?"}[tipus]
+                "mufaj": "Melyik műfaj?", "vegyjel": "Vegyjelek", "keplet": "Mit mutat a képlet?",
+                "oldat": "Oldatok töménysége"}[tipus]
         return {"tipus": tipus, "kor": kor if 3 <= kor <= 8 else alap, "kerdes": _rov(adat.get("kerdes"), 120) or kerd}
 
     if tipus == "utem":
@@ -12411,6 +12412,19 @@ _DM_FELULETEK = [
      'IRODALMI MŰFAJOK – ismert mű (pl. Arany János: A walesi bárdok, Vörösmarty Mihály: Szózat, Gárdonyi Géza: Egri csillagok) vagy egy műfaj ismertetőjegye; a gyerek kiválasztja a műfajt (ballada, óda, epigramma, novella, regény, elbeszélő költemény, tragédia), utána rövid magyarázat. Opcionális "kor" (4–8):\n'
      '   <FELADAT>{"tipus":"mufaj","kor":6}</FELADAT>', '',
      'műfaj, ballada, óda, epigramma, novella, regény → mufaj', ''),
+    # fix360 (12-11): kémia 7–8 – a kerettanterv témái (vegyjelek, képletek, oldatok töménysége). Csak HU.
+    ("vegyjel", {"kemia"}, 7, 8,
+     'VEGYJELEK – periódusos-rendszer-kártya: elem neve → vegyjel, vagy vegyjel → név (H, He, C, N, O, Na, Mg, Al, Si, P, S, Cl, K, Ca, Fe, Cu, Zn, Ag, I, Au, Hg, Pb); utána a latin eredet (Na – natrium, Fe – ferrum …) és a rendszám. Opcionális "kor" (3–8):\n'
+     '   <FELADAT>{"tipus":"vegyjel","kor":6}</FELADAT>', '',
+     'vegyjel, elem, periódusos rendszer → vegyjel', ''),
+    ("keplet", {"kemia"}, 7, 8,
+     'KÉPLETEK – egy vegyület képlete és neve (H₂O víz, CO₂ szén-dioxid, NH₃ ammónia, CH₄ metán, NaCl, H₂SO₄ kénsav, CaCO₃ …): „hány hidrogénatom van benne?”, „hány atomból áll összesen?”, „hány féle elemből áll?”; utána színes golyókkal megmutatja az atomokat. Opcionális "kor" (3–8):\n'
+     '   <FELADAT>{"tipus":"keplet","kor":5}</FELADAT>', '',
+     'képlet, molekula, atomok száma → keplet', ''),
+    ("oldat", {"kemia"}, 7, 8,
+     'OLDATOK TÖMÉNYSÉGE – tömegszázalék: „20 g só + 80 g víz → hány %?”, „200 g 10%-os oldatban hány g só van?”; főzőpohár-ábra, a „💡 Hogyan számoljam?” gomb lépésenként mutatja: tömeg% = oldott anyag / oldat · 100. Opcionális "kor" (3–6):\n'
+     '   <FELADAT>{"tipus":"oldat","kor":4}</FELADAT>', '',
+     'oldat, tömegszázalék, töménység → oldat', ''),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',
