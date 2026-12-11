@@ -7769,6 +7769,34 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
         return {"tipus": "video", "nev": nev, "src": v["src"], "poster": v["poster"], "cim": v["cim"],
                 "kerdes": _rov(adat.get("kerdes"), 120) or ("Nézd meg a filmet: " + v["cim"] + "!")}
 
+    # ══ fix358 (12-10): FELSŐ TAGOZAT – ének 7–8 (kvintkör, zenetörténeti korszakok), vizuális 6–8 (perspektíva) ══
+    if tipus == "kvintkor":
+        try:
+            mx = int(adat.get("max") or 0)
+        except (TypeError, ValueError):
+            mx = 0
+        if not 2 <= mx <= 6:
+            mx = 5 if (grade or 0) >= 8 else 4
+        return {"tipus": "kvintkor", "max": mx, "kerdes": _rov(adat.get("kerdes"), 120) or "Keresd meg a kvintkörön!"}
+
+    if tipus == "zenekorszak":
+        OK = ["barokk", "klasszika", "romantika", "xx"]
+        kk = adat.get("korszakok")
+        if isinstance(kk, list):
+            kk = [k for k in OK if k in {str(x).strip().lower() for x in kk}]
+        if not isinstance(kk, list) or len(kk) < 2:
+            kk = OK if (grade or 0) >= 8 else ["barokk", "klasszika", "romantika"]
+        return {"tipus": "zenekorszak", "korszakok": kk,
+                "kerdes": _rov(adat.get("kerdes"), 120) or "Melyik korszakban alkotott?"}
+
+    if tipus == "perspektiva":
+        try:
+            kor = int(adat.get("kor") or 3)
+        except (TypeError, ValueError):
+            kor = 3
+        return {"tipus": "perspektiva", "kor": max(2, min(4, kor)), "kerdes": _rov(adat.get("kerdes"), 120) or (
+            "¿Dónde está el punto de fuga? Tócalo." if es_tanterv else "Hol van az enyészpont? Koppints rá!")}
+
     if tipus == "utem":
         try:
             utemek = int(adat.get("utemek") or 2)
@@ -12333,6 +12361,23 @@ _DM_FELULETEK = [
      'röviden, és kérdezd meg, van-e kérdése a filmről.',
      '',
      'film, videó, Nándorfehérvár, Hunyadi, déli harangszó → video', ''),
+    # fix358 (12-10): ének 7–8 és vizuális 6–8 – a kerettanterv témái (kvintkör, barokk–XX. század, térábrázolás).
+    ("kvintkor", {"enek"}, 7, 8,
+     'KVINTKÖR – interaktív kvintkör (kívül a dúr, belül a párhuzamos moll hangnemek). 5 kör: „melyik dúrnak van 2 ♯ az előjegyzésében?”, „melyiknek 3 ♭?”, „mi a D-dúr párhuzamos mollja?” – a gyerek a körön koppint; a végén az előjegyzés hangjai is kiíródnak (fisz, cisz …; b, esz …). Opcionális "max": a legtöbb előjegyzés (2–6):\n'
+     '   <FELADAT>{"tipus":"kvintkor","max":4}</FELADAT>',
+     '',
+     'kvintkör, előjegyzés, hangnem, dúr, moll → kvintkor', ''),
+    ("zenekorszak", {"enek"}, 7, 8,
+     'ZENETÖRTÉNETI KORSZAKOK – egyenként jön egy zeneszerző (Bach, Vivaldi, Händel, Haydn, Mozart, Beethoven, Schubert, Chopin, Liszt, Erkel, Bartók, Kodály, Stravinsky, Gershwin), a gyerek a korszakára koppint; utána évszám és egy híres mű. Opcionális "korszakok": a használt korszakok (barokk, klasszika, romantika, xx; legalább 2; 7. osztályban az első három, 8. osztályban mind a négy):\n'
+     '   <FELADAT>{"tipus":"zenekorszak","korszakok":["barokk","klasszika","romantika"]}</FELADAT>',
+     '',
+     'zenetörténet, zeneszerző, barokk, klasszika, romantika → zenekorszak', ''),
+    ("perspektiva", {"vizualis"}, 6, 8,
+     'PERSPEKTÍVA, ENYÉSZPONT – egypontos perspektívában rajzolt dobozok; a gyerek oda koppint, ahol a ferde élek meghosszabbításai találkoznak (enyészpont). Az 1. körben a horizont is látszik, utána nem. Utána szaggatott vonalak mutatják a megoldást. Opcionális "kor" (2–4):\n'
+     '   <FELADAT>{"tipus":"perspektiva","kor":3}</FELADAT>',
+     'PERSPECTIVA Y PUNTO DE FUGA – cajas dibujadas en perspectiva de un punto; el niño toca donde se cruzan las prolongaciones de las aristas oblicuas (punto de fuga). En la 1.ª ronda se ve la línea del horizonte. Luego líneas discontinuas muestran la solución. "kor" opcional (2–4):\n'
+     '   <FELADAT>{"tipus":"perspektiva","kor":3}</FELADAT>',
+     'perspektíva, enyészpont, horizont, térábrázolás → perspektiva', 'perspectiva, punto de fuga, horizonte  → perspektiva'),
     ("utem", {"enek"}, 2, 6,
      'ÜTEM KITÖLTÉSE – a gyerek hangjegyeket (egész 4, fél 2, negyed 1, nyolcad ½) tesz az ütemekbe, amíg pontosan megtelnek. "ido" = 2, 3 vagy 4 negyed egy ütemben:\n'
      '   <FELADAT>{"tipus":"utem","utemek":2,"ido":4}</FELADAT>',

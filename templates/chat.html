@@ -93,6 +93,8 @@
   /* fix355: a történelmi film is a teljes táblát kitölti */
   .munkater-test .feladat-dm-video{flex:1 1 100%;width:100%;min-width:0}
   .feladat-dm-video .dm{width:100%}
+  /* fix358: kvintkör, perspektíva – a teljes táblát kitölti */
+  .munkater-test .feladat-dm-kvintkor,.munkater-test .feladat-dm-perspektiva{flex:1 1 100%;width:100%;min-width:0}
 
   .munka-sav.van-munka .chat-messages{min-width:0}
 
@@ -11342,6 +11344,156 @@
                 D.T('Megnéztem a filmet: ' + (f.cim || '') + '.', 'He visto la película: ' + (f.cim || '') + '.'));
         });
         D.$('gb').appendChild(b);
+    };
+
+    /* ── KVINTKÖR (fix358) – Feladat-próba: „kvintkör” · csak HU ── */
+    DM.kvintkor = function (f, D) {
+        var NS = 'http://www.w3.org/2000/svg', MAX = Math.max(2, Math.min(6, f.max || 4)), KOR = 5;
+        var DUR = ['C', 'G', 'D', 'A', 'E', 'H', 'Fisz', 'Desz', 'Asz', 'Esz', 'B', 'F'];
+        var MOLL = ['a', 'e', 'h', 'fisz', 'cisz', 'gisz', 'disz', 'b', 'f', 'c', 'g', 'd'];
+        var KERESZT = ['fisz', 'cisz', 'gisz', 'disz', 'aisz', 'eisz'], BE = ['b', 'esz', 'asz', 'desz', 'gesz', 'cesz'];
+        function elo(i) { return i <= 6 ? [i, '♯'] : [12 - i, '♭']; }
+        function elonev(i) { var e = elo(i); if (!e[0]) { return 'nincs előjegyzése'; } return e[0] + ' ' + e[1] + ' (' + (e[1] === '♯' ? KERESZT : BE).slice(0, e[0]).join(', ') + ')'; }
+        var jok = []; for (var q = 0; q < 12; q++) { if (elo(q)[0] <= MAX && !(q === 6 && MAX < 6)) { jok.push(q); } }
+        var kor = 0, elsore = 0, hiba = 0, akt = null, varja = false, ek = {};
+        D.html('<div class="allas" data-id="sor"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.2em;margin:4px 0 6px"></div>' +
+            '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="-112 -112 224 224" style="width:min(380px,88vw);height:auto;touch-action:manipulation"></svg></div>');
+        function ut(r0, r1, k) { var a0 = (-90 + k * 30 - 15) * Math.PI / 180, a1 = (-90 + k * 30 + 15) * Math.PI / 180;
+            function p(r, a) { return (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); }
+            return 'M' + p(r1, a0) + ' A' + r1 + ' ' + r1 + ' 0 0 1 ' + p(r1, a1) + ' L' + p(r0, a1) + ' A' + r0 + ' ' + r0 + ' 0 0 0 ' + p(r0, a0) + ' Z'; }
+        function el(n, at, sz) { var e = document.createElementNS(NS, n); for (var k in at) { e.setAttribute(k, at[k]); } if (sz !== undefined) { e.textContent = sz; } D.$('sv').appendChild(e); return e; }
+        function rajz() { var sv = D.$('sv'); while (sv.firstChild) { sv.removeChild(sv.firstChild); } ek = {};
+            for (var k = 0; k < 12; k++) { (function (k) {
+                [['k', 64, 104, DUR[k], '#FFF7E6', 15], ['b', 30, 64, MOLL[k], '#EAF3FB', 12.5]].forEach(function (g) {
+                    var a = (-90 + k * 30) * Math.PI / 180, r = (g[1] + g[2]) / 2;
+                    var u = el('path', {d: ut(g[1], g[2], k), fill: g[4], stroke: '#C9B79A', 'stroke-width': 1.2, style: 'cursor:pointer'});
+                    var t = el('text', {x: (r * Math.cos(a)).toFixed(2), y: (r * Math.sin(a) + g[5] * 0.36).toFixed(2), 'text-anchor': 'middle', 'font-size': g[5], 'font-weight': 900, fill: '#3B2F1E', style: 'pointer-events:none'}, g[3]);
+                    ek[g[0] + k] = [u, t, g[4]];
+                    u.addEventListener('click', function () { koppint(g[0], k); }); }); })(k); }
+            el('circle', {cx: 0, cy: 0, r: 30, fill: '#fff', stroke: '#C9B79A', 'stroke-width': 1.2});
+            el('text', {x: 0, y: -4, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 900, fill: '#7A5A2E'}, 'kvintkör');
+            el('text', {x: 0, y: 6, 'text-anchor': 'middle', 'font-size': 6.5, fill: '#7A5A2E'}, 'kívül: dúr');
+            el('text', {x: 0, y: 14, 'text-anchor': 'middle', 'font-size': 6.5, fill: '#7A5A2E'}, 'belül: moll'); }
+        function rnd(t) { return t[Math.floor(Math.random() * t.length)]; }
+        var TIPUS = D.kever(['k', 'b', 'p', rnd(['k', 'b']), 'p']);
+        function uj() { kor++; hiba = 0; varja = true; rajz();
+            var t = TIPUS[kor - 1], i;
+            if (t === 'k') { i = rnd(jok.filter(function (x) { return x >= 1 && x <= 6; })); akt = {t: 'k', i: i, gyuru: 'k'};
+                D.$('kerd').innerHTML = 'Melyik dúr hangnem előjegyzésében van <b>' + elo(i)[0] + ' ♯</b>?'; }
+            else if (t === 'b') { i = rnd(jok.filter(function (x) { return x >= 7; })); akt = {t: 'b', i: i, gyuru: 'k'};
+                D.$('kerd').innerHTML = 'Melyik dúr hangnem előjegyzésében van <b>' + elo(i)[0] + ' ♭</b>?'; }
+            else { i = rnd(jok); akt = {t: 'p', i: i, gyuru: 'b'};
+                D.$('kerd').innerHTML = 'Mi a <b>' + DUR[i] + '-dúr</b> párhuzamos mollja? Koppints rá a <b>belső</b> körön!'; }
+            D.$('sor').textContent = kor + '/' + KOR + ' · ' + D.T('Keresd meg a kvintkörön!', ''); }
+        function koppint(gy, k) { if (D.kesz() || !varja) { return; }
+            var e = ek[gy + k];
+            if (gy === akt.gyuru && k === akt.i) { varja = false; if (!hiba) { elsore++; }
+                e[0].setAttribute('fill', '#BFE8CF'); e[0].setAttribute('stroke', '#1F7A4D'); e[0].setAttribute('stroke-width', 2.4);
+                var masik = ek[(gy === 'k' ? 'b' : 'k') + k]; masik[0].setAttribute('fill', '#E3F5EA');
+                D.jelez(true, '<b>' + DUR[k] + '-dúr</b> és <b>' + MOLL[k] + '-moll</b> egymás párhuzamosai: ugyanaz az előjegyzésük – ' + elonev(k) + '.');
+                setTimeout(function () { if (kor < KOR) { D.torol(); uj(); return; }
+                    D.vege(true, (elsore >= 3 ? 'Ügyes! ' : 'Kész! Ezt még gyakoroljuk. ') + 'Elsőre: ' + elsore + '/' + KOR + ' ' + '⭐'.repeat(Math.max(1, elsore - 2)),
+                        'A kvintkörös feladatokból ' + elsore + '/' + KOR + ' elsőre sikerült.'); }, 2600);
+                return; }
+            hiba++; D.hang('square', 180);
+            e[0].setAttribute('fill', '#F8D7D3'); setTimeout(function () { e[0].setAttribute('fill', e[2]); }, 700);
+            if (gy !== akt.gyuru) { D.jelez(false, akt.gyuru === 'b' ? 'A moll hangnemek a <b>belső</b> körön vannak.' : 'A dúr hangnemek a <b>külső</b> körön vannak.'); return; }
+            if (akt.t === 'p') { D.jelez(false, 'A párhuzamos moll <b>pontosan a dúr alatt</b> van, a belső körön (ugyanaz az előjegyzés).'); return; }
+            D.jelez(false, hiba >= 2 ? 'C-dúrnak nincs előjegyzése. Onnan <b>jobbra</b> (az óramutató irányába) lépésenként +1 ♯, <b>balra</b> lépésenként +1 ♭. Számold ki!'
+                : 'Ez ' + DUR[k] + '-dúr: ' + elonev(k) + '. Tipp: C-dúrtól jobbra a ♯-ek, balra a ♭-k nőnek.'); }
+        uj();
+    };
+
+    /* ── ZENETÖRTÉNETI KORSZAKOK (fix358) – Feladat-próba: „zenekorszak” · csak HU ── */
+    DM.zenekorszak = function (f, D) {
+        var K = {barokk: ['Barokk', '#9A6B12', '#FBF1DC', 'kb. 1600–1750'], klasszika: ['Bécsi klasszika', '#2F6FB0', '#E6F0FA', 'kb. 1750–1820'],
+            romantika: ['Romantika', '#A3306A', '#FBE6F0', 'kb. 1820–1900'], xx: ['XX. század', '#2E7D4F', '#E4F4EA', '1900 után']};
+        var Z = [['Johann Sebastian Bach', 'barokk', '1685–1750 · orgonaművek, Máté-passió'], ['Antonio Vivaldi', 'barokk', '1678–1741 · A négy évszak'],
+            ['Georg Friedrich Händel', 'barokk', '1685–1759 · Messiás'], ['Joseph Haydn', 'klasszika', '1732–1809 · a „szimfónia atyja”'],
+            ['Wolfgang Amadeus Mozart', 'klasszika', '1756–1791 · A varázsfuvola'], ['Ludwig van Beethoven', 'klasszika', '1770–1827 · 9 szimfónia; a klasszikából vezet át a romantikába'],
+            ['Franz Schubert', 'romantika', '1797–1828 · több mint 600 dal'], ['Frédéric Chopin', 'romantika', '1810–1849 · zongoraművek'],
+            ['Liszt Ferenc', 'romantika', '1811–1886 · Magyar rapszódiák'], ['Erkel Ferenc', 'romantika', '1810–1893 · Hunyadi László, Bánk bán; a Himnusz zenéje'],
+            ['Bartók Béla', 'xx', '1881–1945 · népdalgyűjtés, Mikrokozmosz'], ['Kodály Zoltán', 'xx', '1882–1967 · Háry János, Kodály-módszer'],
+            ['Igor Stravinsky', 'xx', '1882–1971 · A tavaszi áldozat'], ['George Gershwin', 'xx', '1898–1937 · Rhapsody in Blue (jazz és klasszikus zene)']];
+        var KK = (f.korszakok && f.korszakok.length >= 2) ? f.korszakok.filter(function (k) { return K[k]; }) : ['barokk', 'klasszika', 'romantika'];
+        var pp = [], db = KK.length >= 4 ? 2 : (KK.length === 3 ? 2 : 3);
+        KK.forEach(function (k) { pp = pp.concat(D.kever(Z.filter(function (z) { return z[1] === k; })).slice(0, db)); });
+        pp = D.kever(pp); var i = 0, elsore = 0, hiba = 0;
+        D.html('<div class="allas" data-id="sor"></div>' +
+            '<div data-id="nev" style="margin:10px auto;max-width:440px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center;font-size:1.35em;font-weight:900;color:#2A2A2A">🎼</div>' +
+            '<div data-id="v" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px;margin:0 auto"></div>');
+        function kerd() { hiba = 0; D.$('sor').textContent = (i + 1) + '/' + pp.length + ' · Melyik korszakban alkotott?';
+            D.$('nev').innerHTML = '🎼 ' + pp[i][0]; var v = D.$('v'); v.innerHTML = '';
+            KK.forEach(function (k) { var b = D.gomb('', '', function () { if (D.kesz()) { return; }
+                    if (k === pp[i][1]) { if (!hiba) { elsore++; } Array.prototype.forEach.call(v.children, function (c) { c.disabled = true; });
+                        b.style.background = K[k][2]; b.style.borderColor = K[k][1];
+                        D.jelez(true, 'Igen: <b>' + K[k][0] + '</b> (' + K[k][3] + '). ' + pp[i][0] + ': ' + pp[i][2] + '.'); i++;
+                        setTimeout(function () { if (i < pp.length) { D.torol(); kerd(); return; }
+                            D.vege(true, (elsore * 2 >= pp.length ? 'Ügyes! ' : 'Kész! Ezt még gyakoroljuk. ') + 'Elsőre: ' + elsore + '/' + pp.length + ' ' + '⭐'.repeat(Math.max(1, elsore - 3)),
+                                'A zeneszerzők korszakát ' + elsore + '/' + pp.length + ' elsőre eltaláltam.'); }, 2600);
+                        return; }
+                    hiba++; b.disabled = true; D.hang('square', 180);
+                    D.jelez(false, 'Nem a ' + K[k][0].toLowerCase() + ' (' + K[k][3] + '). Gondolj az évszámokra: mikor élt ' + pp[i][0].split(' ').slice(-1)[0] + '?'); });
+                b.innerHTML = '<b style="color:' + K[k][1] + '">' + K[k][0] + '</b><br><small style="color:#6b7a72">' + K[k][3] + '</small>';
+                b.style.cssText = 'padding:10px 12px;border-radius:12px;border:2px solid #d8dee6;background:#fff;cursor:pointer;line-height:1.3'; v.appendChild(b); }); }
+        kerd();
+    };
+
+    /* ── PERSPEKTÍVA, ENYÉSZPONT (fix358) – Feladat-próba: „perspektíva” · HU + ES ── */
+    DM.perspektiva = function (f, D) {
+        var NS = 'http://www.w3.org/2000/svg', W = 400, H = 280, KOR = Math.max(2, Math.min(4, f.kor || 3)), kor = 0, elsore = 0, hiba = 0, vp = null, dobozok = [], varja = false;
+        var SZ = [['#F2B25C', '#F7CF95', '#E39A3B'], ['#6FA8DC', '#A9CBEB', '#4F8FC9'], ['#8CC7A1', '#BEE0C9', '#5FAF7E']];
+        D.html('<div class="allas" data-id="sor"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.15em;margin:4px 0 6px"></div>' +
+            '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 400 280" style="width:min(460px,92vw);height:auto;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);cursor:crosshair;touch-action:manipulation;background:#fff"></svg></div>');
+        function el(n, at, sz, hova) { var e = document.createElementNS(NS, n); for (var k in at) { e.setAttribute(k, at[k]); } if (sz !== undefined) { e.textContent = sz; } (hova || D.$('sv')).appendChild(e); return e; }
+        function hatra(p, s) { return [vp[0] + (p[0] - vp[0]) * s, vp[1] + (p[1] - vp[1]) * s]; }
+        function pts(t) { return t.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+        function rnd(a, b) { return a + Math.random() * (b - a); }
+        function general() { vp = [rnd(130, 270), rnd(80, 160)]; dobozok = [];
+            var helyek = D.kever([[18, 175, 70, 70], [300, 182, 78, 62], [30, 22, 72, 46], [292, 24, 74, 48], [160, 205, 80, 55]]).slice(0, 3);
+            helyek.forEach(function (h, j) { var w = h[2] * rnd(0.85, 1.1), hh = h[3] * rnd(0.85, 1.1), x = h[0], y = h[1];
+                if (vp[0] > x - 8 && vp[0] < x + w + 8 && vp[1] > y - 8 && vp[1] < y + hh + 8) { return; }
+                dobozok.push({x: x, y: y, w: w, h: hh, s: rnd(0.55, 0.72), c: SZ[j % 3]}); }); }
+        function rajz(megold, segit) { var sv = D.$('sv'); while (sv.firstChild) { sv.removeChild(sv.firstChild); }
+            if (kor === 1) { el('rect', {x: 0, y: 0, width: W, height: vp[1], fill: '#EEF6FD'}); el('rect', {x: 0, y: vp[1], width: W, height: H - vp[1], fill: '#F6F1E7'});
+                el('line', {x1: 0, y1: vp[1], x2: W, y2: vp[1], stroke: '#8AA4B8', 'stroke-width': 1.4});
+                el('text', {x: 8, y: vp[1] - 6, 'font-size': 11, 'font-weight': 800, fill: '#5B7487'}, D.T('horizont', 'horizonte')); }
+            dobozok.forEach(function (d) { var F = [[d.x, d.y], [d.x + d.w, d.y], [d.x + d.w, d.y + d.h], [d.x, d.y + d.h]], B = F.map(function (p) { return hatra(p, d.s); });
+                var lapok = [];
+                if (vp[1] < d.y) { lapok.push([F[0], F[1], B[1], B[0]]); }
+                if (vp[1] > d.y + d.h) { lapok.push([F[3], F[2], B[2], B[3]]); }
+                if (vp[0] > d.x + d.w) { lapok.push([F[1], F[2], B[2], B[1]]); }
+                if (vp[0] < d.x) { lapok.push([F[0], F[3], B[3], B[0]]); }
+                lapok.forEach(function (l) { el('polygon', {points: pts(l), fill: d.c[1], stroke: d.c[2], 'stroke-width': 1.6, 'stroke-linejoin': 'round'}); });
+                el('polygon', {points: pts(F), fill: d.c[0], stroke: d.c[2], 'stroke-width': 1.8, 'stroke-linejoin': 'round'});
+                if (megold || segit) { F.forEach(function (p, j) { if (segit && !megold && j > 1) { return; }
+                    el('line', {x1: hatra(p, d.s)[0], y1: hatra(p, d.s)[1], x2: vp[0], y2: vp[1], stroke: megold ? '#1F7A4D' : '#C0392B', 'stroke-width': 1.1, 'stroke-dasharray': '4 3'}); }); } });
+            if (megold) { el('circle', {cx: vp[0], cy: vp[1], r: 6, fill: '#1F7A4D', stroke: '#fff', 'stroke-width': 2});
+                el('text', {x: vp[0] + 9, y: vp[1] - 8, 'font-size': 12, 'font-weight': 900, fill: '#1F7A4D', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke'}, D.T('enyészpont', 'punto de fuga')); } }
+        function uj() { kor++; hiba = 0; varja = true; do { general(); } while (dobozok.length < 2); rajz(false, false);
+            D.$('sor').textContent = kor + '/' + KOR + ' · ' + D.T('Perspektíva', 'Perspectiva');
+            D.$('kerd').innerHTML = kor === 1 ? D.T('A dobozok ferde élei egy pontban találkoznának a <b>horizonton</b>. Hol? Koppints oda!', 'Las aristas oblicuas se juntarían en un punto del <b>horizonte</b>. ¿Dónde? ¡Tócalo!')
+                : D.T('Hol van az <b>enyészpont</b>? Gondolatban hosszabbítsd meg a ferde éleket, és koppints oda, ahol találkoznak!', '¿Dónde está el <b>punto de fuga</b>? Prolonga mentalmente las aristas oblicuas y toca donde se cruzan.'); }
+        D.$('sv').addEventListener('click', function (ev) { if (D.kesz() || !varja) { return; }
+            var r = D.$('sv').getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W, y = (ev.clientY - r.top) / r.height * H;
+            var tav = Math.sqrt(Math.pow(x - vp[0], 2) + Math.pow(y - vp[1], 2));
+            if (tav <= 24) { varja = false; if (!hiba) { elsore++; } rajz(true);
+                D.jelez(true, D.T('Igen! Itt találkoznak a ferde élek: ez az <b>enyészpont</b>. Egypontos perspektívában minden mélységbe futó vonal ide tart, és mindig a horizonton (szemmagasságban) van.',
+                    '¡Sí! Aquí se cruzan las aristas: es el <b>punto de fuga</b>. En perspectiva de un punto, todas las líneas que se alejan van hacia él, y siempre está en el horizonte (a la altura de los ojos).'));
+                setTimeout(function () { if (kor < KOR) { D.torol(); uj(); return; }
+                    D.vege(true, (elsore * 2 >= KOR ? D.T('Ügyes! ', '¡Muy bien! ') : D.T('Kész! Ezt még gyakoroljuk. ', '¡Listo! Lo seguimos practicando. ')) + D.T('Elsőre: ', 'A la primera: ') + elsore + '/' + KOR + ' ' + '⭐'.repeat(Math.max(1, elsore)),
+                        D.T('Az enyészpontot ' + elsore + '/' + KOR + ' képen elsőre megtaláltam.', 'Encontré el punto de fuga a la primera en ' + elsore + '/' + KOR + ' dibujos.')); }, 3200);
+                return; }
+            hiba++; D.hang('square', 180);
+            var m = el('circle', {cx: x, cy: y, r: 6, fill: 'none', stroke: '#C0392B', 'stroke-width': 2.2}); setTimeout(function () { if (m.parentNode) { m.parentNode.removeChild(m); } }, 900);
+            if (hiba >= 3) { varja = false; rajz(true); D.jelez(false, D.T('Nézd: a szaggatott vonalak a ferde élek meghosszabbításai – itt találkoznak.', 'Mira: las líneas discontinuas prolongan las aristas y se cruzan aquí.'));
+                setTimeout(function () { if (kor < KOR) { D.torol(); uj(); return; }
+                    D.vege(false, D.T('Elsőre: ', 'A la primera: ') + elsore + '/' + KOR, D.T('Az enyészpontot ' + elsore + '/' + KOR + ' képen találtam meg elsőre.', 'Encontré el punto de fuga a la primera en ' + elsore + '/' + KOR + ' dibujos.')); }, 3400);
+                return; }
+            if (hiba === 2) { rajz(false, true); }
+            D.jelez(false, hiba === 2 ? D.T('Segítek: a piros szaggatott vonalak két él meghosszabbítását mutatják. Hol találkoznak?', 'Te ayudo: las líneas rojas prolongan dos aristas. ¿Dónde se cruzan?')
+                : D.T('Még nem. Kövesd a dobozok ferde éleit befelé: mind ugyanabba az egy pontba futnak.', 'Todavía no. Sigue las aristas oblicuas de las cajas: todas van hacia el mismo punto.')); });
+        uj();
     };
 
     DM.nagybetu = function (f, D) {
