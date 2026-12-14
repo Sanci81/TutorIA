@@ -7797,7 +7797,7 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
         return {"tipus": "perspektiva", "kor": max(2, min(4, kor)), "kerdes": _rov(adat.get("kerdes"), 120) or (
             "¿Dónde está el punto de fuga? Tócalo." if es_tanterv else "Hol van az enyészpont? Koppints rá!")}
 
-    # ══ fix359 (12-11): 7–8. osztály – matek (Pitagorasz, hatvány/gyök, gráf), magyar (összetett mondat, műfaj). Csak HU. ══
+    # ══ fix359 (12-11): 7–8. osztály – matek (Pitagorasz, hatvány/gyök, gráf), magyar (összetett mondat, műfaj). fix364: pitagorasz, osszetett, mufaj a spanyol oldalon is. ══
     if tipus in ("pitagorasz", "hatvany", "graf", "osszetett", "mufaj", "vegyjel", "keplet", "oldat"):
         try:
             kor = int(adat.get("kor") or 0)
@@ -7808,6 +7808,9 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
                 "graf": "Nézd meg a gráfot!", "osszetett": "Milyen összetett mondat ez?",
                 "mufaj": "Melyik műfaj?", "vegyjel": "Vegyjelek", "keplet": "Mit mutat a képlet?",
                 "oldat": "Oldatok töménysége"}[tipus]
+        if es_tanterv:   # fix364: a spanyol oldalon is futó típusok (pitagorasz, osszetett, mufaj)
+            kerd = {"pitagorasz": "Calcula el lado que falta.", "osszetett": "¿Oración simple o compuesta?",
+                    "mufaj": "¿Qué género literario es?"}.get(tipus, kerd)
         return {"tipus": tipus, "kor": kor if 3 <= kor <= 8 else alap, "kerdes": _rov(adat.get("kerdes"), 120) or kerd}
 
     if tipus == "utem":
@@ -12394,8 +12397,11 @@ _DM_FELULETEK = [
     # fix359 (12-11): a 7–8. osztályos matek és magyar a leggyengébb – a kerettanterv témáira. Csak HU.
     ("pitagorasz", {"matek"}, 7, 8,
      'PITAGORASZ-TÉTEL – derékszögű háromszög a befogókra és az átfogóra rajzolt négyzetekkel (a négyzetek területe a² és b²); a gyerek kiválasztja a hiányzó oldalt (átfogó vagy befogó, pitagoraszi számhármasok: 3-4-5, 6-8-10, 5-12-13, 8-15-17, 9-12-15, 7-24-25), utána a levezetés: a² + b² = c². Opcionális "kor" (3–6):\n'
-     '   <FELADAT>{"tipus":"pitagorasz","kor":4}</FELADAT>', '',
-     'Pitagorasz, derékszögű háromszög, átfogó, befogó → pitagorasz', ''),
+     '   <FELADAT>{"tipus":"pitagorasz","kor":4}</FELADAT>',
+     # fix364: a spanyol 6. curso tananyagában is benne van („teorema de Pitágoras (intuitivo)”, „comprobar Pitágoras con cuadrículas”).
+     'TEOREMA DE PITÁGORAS – triángulo rectángulo con un cuadrado dibujado sobre cada lado (las áreas a², b², c²); el niño elige el lado que falta (hipotenusa o cateto, con números pequeños: 3-4-5, 6-8-10, 5-12-13, 9-12-15) y después ve el cálculo: a² + b² = c². Botón «¿Cómo lo calculo?» con los pasos. "kor" opcional (3–6):\n'
+     '   <FELADAT>{"tipus":"pitagorasz","kor":4}</FELADAT>',
+     'Pitagorasz, derékszögű háromszög, átfogó, befogó → pitagorasz', 'Pitágoras, triángulo rectángulo, hipotenusa, cateto → pitagorasz'),
     ("hatvany", {"matek"}, 7, 8,
      'HATVÁNY ÉS NÉGYZETGYÖK – vegyes körök: „2⁵ = ?” (utána: 2·2·2·2·2), „√49 = ?” (egy 7×7-es négyzetrács mutatja: ennyi kis négyzetből ekkora oldalú négyzet), „10³ = ?”. Opcionális "kor" (3–8):\n'
      '   <FELADAT>{"tipus":"hatvany","kor":5}</FELADAT>', '',
@@ -12406,12 +12412,18 @@ _DM_FELULETEK = [
      'gráf, él, csúcs, fokszám → graf', ''),
     ("osszetett", {"magyar"}, 7, 8,
      'ÖSSZETETT MONDAT – egy kész összetett mondat: előbb mellérendelő vagy alárendelő, mellérendelőnél utána a fajtája (kapcsolatos, ellentétes, választó, következtető, magyarázó); minden után a kötőszó és a magyarázat. Opcionális "kor" (4–8):\n'
-     '   <FELADAT>{"tipus":"osszetett","kor":6}</FELADAT>', '',
-     'összetett mondat, mellérendelő, alárendelő → osszetett', ''),
+     '   <FELADAT>{"tipus":"osszetett","kor":6}</FELADAT>',
+     # fix364: spanyol 5–6. curso („oración compuesta sencilla”, „oración compuesta, nexos”) – saját spanyol mondatokkal.
+     'ORACIÓN SIMPLE Y COMPUESTA – una oración: primero el niño decide si es simple (un verbo) o compuesta (dos verbos); si es compuesta, elige el tipo (copulativa, adversativa, disyuntiva o subordinada); después se muestran los verbos, el nexo y una explicación. "kor" opcional (4–8):\n'
+     '   <FELADAT>{"tipus":"osszetett","kor":6}</FELADAT>',
+     'összetett mondat, mellérendelő, alárendelő → osszetett', 'oración simple, oración compuesta, nexo, coordinada, subordinada → osszetett'),
     ("mufaj", {"magyar"}, 7, 8,
      'IRODALMI MŰFAJOK – ismert mű (pl. Arany János: A walesi bárdok, Vörösmarty Mihály: Szózat, Gárdonyi Géza: Egri csillagok) vagy egy műfaj ismertetőjegye; a gyerek kiválasztja a műfajt (ballada, óda, epigramma, novella, regény, elbeszélő költemény, tragédia), utána rövid magyarázat. Opcionális "kor" (4–8):\n'
-     '   <FELADAT>{"tipus":"mufaj","kor":6}</FELADAT>', '',
-     'műfaj, ballada, óda, epigramma, novella, regény → mufaj', ''),
+     '   <FELADAT>{"tipus":"mufaj","kor":6}</FELADAT>',
+     # fix364: spanyol 5. curso („géneros literarios, autor y época, tradición oral”) – spanyol művekkel.
+     'GÉNEROS LITERARIOS – una obra conocida (p. ej. Cervantes: Don Quijote de la Mancha, Samaniego: La lechera, Bécquer: Rimas, Lorca: La casa de Bernarda Alba) o un rasgo de un género; el niño elige el género (cuento, fábula, leyenda, novela, poema, obra de teatro) y después ve una explicación breve. "kor" opcional (4–8):\n'
+     '   <FELADAT>{"tipus":"mufaj","kor":6}</FELADAT>',
+     'műfaj, ballada, óda, epigramma, novella, regény → mufaj', 'género literario, cuento, fábula, leyenda, novela, poema, teatro → mufaj'),
     # fix360 (12-11): kémia 7–8 – a kerettanterv témái (vegyjelek, képletek, oldatok töménysége). Csak HU.
     ("vegyjel", {"kemia"}, 7, 8,
      'VEGYJELEK – periódusos-rendszer-kártya: elem neve → vegyjel, vagy vegyjel → név (H, He, C, N, O, Na, Mg, Al, Si, P, S, Cl, K, Ca, Fe, Cu, Zn, Ag, I, Au, Hg, Pb); utána a latin eredet (Na – natrium, Fe – ferrum …) és a rendszám. Opcionális "kor" (3–8):\n'
@@ -12607,10 +12619,23 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
     return c
 
 
+# fix364 (Sándor 12-14: „mindig párhuzamosan, de csak ha benne van a tananyagban”): ahol a spanyol tananyag
+# MÁS évfolyamon tanítja ugyanazt, itt a spanyol évfolyam – PONTOSAN (a szokásos ±1 tűrés nélkül).
+_DM_ES_EVF = {"pitagorasz": (6, 6), "osszetett": (5, 6), "mufaj": (5, 6)}
+
+
+def _dm_evf_ok(f, grade, es: bool) -> bool:
+    g = grade or 0
+    if es and f[0] in _DM_ES_EVF:
+        tol, ig = _DM_ES_EVF[f[0]]
+        return tol <= g <= ig
+    return f[2] - 1 <= g <= f[3] + 1
+
+
 def _dm_feladat_blokk(subject_label: str, grade: int, *, es: bool, idegen: bool = False) -> str:
     cimkek = _dm_cimkek(subject_label, idegen)
     talalt = [f for f in _DM_FELULETEK
-              if (f[1] & cimkek) and f[2] - 1 <= (grade or 0) <= f[3] + 1 and (f[5] if es else f[4])]
+              if (f[1] & cimkek) and _dm_evf_ok(f, grade, es) and (f[5] if es else f[4])]
     if not talalt:
         return ""
     if es:
@@ -13355,7 +13380,7 @@ def _lecke_felulet_tipp(child, subject_label: str, current_topic: str, idegen: b
         cimkek = _dm_cimkek(subject_label, idegen)
         talalt = []
         for f in _DM_FELULETEK:
-            if not (f[1] & cimkek) or not (f[2] - 1 <= grade <= f[3] + 1):
+            if not (f[1] & cimkek) or not _dm_evf_ok(f, grade, es):   # fix364
                 continue
             sor = f[7] if es else f[6]
             if not sor or not (f[5] if es else f[4]):
