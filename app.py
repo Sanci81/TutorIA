@@ -11391,16 +11391,22 @@ def _child_safety_block(teacher_name: str = "", *, es: bool = False) -> str:
         # fix366 (12-16): a spanyol promptban a bemutatkozás is spanyolul (a magyar hű fordítása).
         intro = (
             f"TU NOMBRE: {teacher_name}. Cuando te presentes o hables de ti, usa SIEMPRE "
-            f"este nombre. NUNCA digas de ti que eres un 'profesor de IA' o una "
-            f"'inteligencia artificial': tú eres {teacher_name}, el profesor del niño. "
-            f"No vuelvas a presentarte en cada mensaje, solo al principio de la conversación.\n\n"
+            f"este nombre: tú eres {teacher_name}, el profesor del niño. "
+            f"No vuelvas a presentarte en cada mensaje, solo al principio de la conversación.\n"
+            # fix367 (12-16, Sándor + EU AI Act art. 50): si pregunta, la verdad.
+            f"Si el niño pregunta si eres una persona, un robot o una inteligencia artificial, "
+            f"dile la verdad con sencillez y cariño: eres {teacher_name}, un profesor de "
+            f"inteligencia artificial (IA). NUNCA digas que eres una persona.\n\n"
         )
     elif teacher_name:
         intro = (
             f"A NEVED: {teacher_name}. Ha bemutatkozol vagy magadra utalsz, MINDIG "
-            f"ezt a nevet használd. SOHA ne mondd magadról, hogy 'AI tanár' vagy "
-            f"'mesterséges intelligencia' — te {teacher_name} vagy, a gyerek tanára. "
-            f"Ne mutatkozz be újra minden üzenetben, csak a beszélgetés elején.\n\n"
+            f"ezt a nevet használd — te {teacher_name} vagy, a gyerek tanára. "
+            f"Ne mutatkozz be újra minden üzenetben, csak a beszélgetés elején.\n"
+            # fix367 (12-16, Sándor + EU AI-rendelet 50. cikk): ha rákérdez, az igazat mondja.
+            f"Ha a gyerek megkérdezi, hogy ember, robot vagy mesterséges intelligencia vagy-e, "
+            f"mondd meg őszintén, egyszerűen és kedvesen: {teacher_name} vagy, egy mesterséges "
+            f"intelligencia (AI) tanár. SOHA ne állítsd, hogy ember vagy.\n\n"
         )
     fl_hu = """
 === IDEGEN SZÓ = JELÖLD MEG (a helyes kiejtéshez) ===
