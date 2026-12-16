@@ -217,6 +217,9 @@
     {% if not es %}
     <p class="ml-bizalom-mondat">Egy tanár, aki megvárja a gyerekedet: ha a válasz nem jó, nem megy tovább, hanem másképp magyarázza el.</p>
     <div class="fo-bizalom">🛡️ Reklámmentes · Az adatokat nem adjuk el · Nincs követő süti · Az AI nem tanul a gyerek adataiból</div>
+    {% else %}
+    <p class="ml-bizalom-mondat">Un profesor que espera a tu hijo: si la respuesta no es correcta, no sigue adelante, lo explica de otra manera.</p>
+    <div class="fo-bizalom">🛡️ Sin anuncios · No vendemos datos · Sin cookies de seguimiento · La IA no aprende de los datos de tu hijo</div>
     {% endif %}
     <div class="ml-racs">
       {% for n in evfolyamok %}<a class="ml-cs ml-c{{ n }}" href="{{ url_for('mintalecke', evf=n) }}" data-mer="Mintalecke: {{ n }}. évfolyam"><b>{{ n }}.</b><span>{{ 'curso' if es else 'osztály' }}</span></a>{% endfor %}
