@@ -1885,7 +1885,12 @@ def get_curriculum_for_chat(
                 "data": loe.get("data", {}),
                 "language": loe_language,
             }
-        logger.warning("get_curriculum_for_chat LOE branch: curriculum_body was EMPTY, falling through to HU path")
+        # fix366 (12-16): a spanyol (LOE) tantárgy NEM eshet át csendben a magyar tantervre
+        # (ebből lett a „tu profe de Matematika”). Üres LOE-tartalom → nincs találat.
+        logger.warning("get_curriculum_for_chat LOE branch: curriculum_body was EMPTY -> found=False (no HU fallback)")
+        return {"found": False, "content": "", "topics": [], "topics_detail": {},
+                "topic_catalog": [], "file": ES_LOE_FILES[subject_file],
+                "subject_name": subject_file, "data": {}, "language": "spanyol"}
 
     resolved = _resolve_hu_subject_file(subject_file, grade_num)
     logger.warning(

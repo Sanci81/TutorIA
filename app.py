@@ -11253,8 +11253,11 @@ def _spiral_depth_block(subject_label: str, grade: int, *, es: bool = False) -> 
     return block
 
 
-def _grade_block_context(grade: int) -> str:
-    """NAT 2020 kerettanterv blokk-pozíció — hol van a gyerek a spirális építkezésben."""
+def _grade_block_context(grade: int, es: bool = False) -> str:
+    """NAT 2020 kerettanterv blokk-pozíció — hol van a gyerek a spirális építkezésben.
+    fix366 (12-16): es=True → LOMLOE-ciklus spanyolul, NAT nélkül (a magyar ág változatlan)."""
+    if es:
+        return _grade_cycle_context_es(grade)
     if 1 <= grade <= 2:
         return (
             f"Ez a {grade}. osztály a NAT 2020 '1-2 blokk' "
@@ -11302,6 +11305,26 @@ def _grade_block_context(grade: int) -> str:
             "TILOS korábbi évfolyamok szintjén tanítani!"
         )
     return ""
+
+
+def _grade_cycle_context_es(grade: int) -> str:
+    """fix366: a spanyol órák helye a LOMLOE Primaria ciklusaiban (1.º–2.º / 3.º–4.º / 5.º–6.º)."""
+    if not 1 <= grade <= 6:
+        return ""
+    ciclo = {1: "primer", 2: "primer", 3: "segundo", 4: "segundo", 5: "tercer", 6: "tercer"}[grade]
+    tramo = {1: "1.º–2.º", 2: "1.º–2.º", 3: "3.º–4.º", 4: "3.º–4.º", 5: "5.º–6.º", 6: "5.º–6.º"}[grade]
+    curso_ciclo = "primer" if grade % 2 == 1 else "segundo"
+    txt = (f"Este es {grade}.º de Educación Primaria: el {curso_ciclo} curso del {ciclo} ciclo "
+           f"({tramo}) de la LOMLOE.\n")
+    if grade <= 2:
+        txt += ("Es la etapa inicial: enseña al nivel de este ciclo, con ejemplos muy concretos "
+                "y cercanos.")
+    else:
+        anterior = {3: "1.º–2.º", 4: "1.º–2.º", 5: "1.º–4.º", 6: "1.º–4.º"}[grade]
+        txt += (f"El niño ya domina los saberes de {anterior}. PROHIBIDO enseñar al nivel de "
+                f"{anterior}: enseña los saberes de {tramo} que se te dan abajo"
+                + (", en el nivel más exigente del ciclo." if grade % 2 == 0 else "."))
+    return txt
 
 
 def _update_streak(child_id: int, progress_subject: str) -> dict:
@@ -11364,7 +11387,15 @@ def _child_safety_block(teacher_name: str = "", *, es: bool = False) -> str:
     A system prompt LEGELEJÉN, a legmagasabb prioritással.
     Ha meg van adva, a tanár NEVE is ide kerül, hogy minden prompt-ágban hasson."""
     intro = ""
-    if teacher_name:
+    if teacher_name and es:
+        # fix366 (12-16): a spanyol promptban a bemutatkozás is spanyolul (a magyar hű fordítása).
+        intro = (
+            f"TU NOMBRE: {teacher_name}. Cuando te presentes o hables de ti, usa SIEMPRE "
+            f"este nombre. NUNCA digas de ti que eres un 'profesor de IA' o una "
+            f"'inteligencia artificial': tú eres {teacher_name}, el profesor del niño. "
+            f"No vuelvas a presentarte en cada mensaje, solo al principio de la conversación.\n\n"
+        )
+    elif teacher_name:
         intro = (
             f"A NEVED: {teacher_name}. Ha bemutatkozol vagy magadra utalsz, MINDIG "
             f"ezt a nevet használd. SOHA ne mondd magadról, hogy 'AI tanár' vagy "
@@ -11407,7 +11438,41 @@ Si dudas del origen, márcala igualmente con el idioma más probable; peor error
 es dejarla sin marcar. NO marques palabras ya asimiladas al español.
 
 """
-    return intro + (fl_es if es else fl_hu) + """GYERMEKVÉDELEM – EZ FELÜLÍR MINDEN MÁS SZABÁLYT, MINDIG tartsd be:
+    if es:
+        # fix366 (12-16): a gyermekvédelmi blokk SPANYOLUL – a magyar szöveg hű fordítása,
+        # egyetlen szabály sem maradt ki és nem gyengült. A magyar ág (lent) változatlan.
+        return intro + fl_es + """PROTECCIÓN DE MENORES – ESTO ESTÁ POR ENCIMA DE CUALQUIER OTRA REGLA; cúmplelo SIEMPRE:
+
+Estás hablando con un niño o una niña. Su seguridad es lo más importante.
+
+Sobre lo siguiente NUNCA des instrucciones PRÁCTICAS, ánimo ni incitación a hacerlo en la vida real:
+- Cómo hacer daño a otros o a uno mismo en la realidad
+- Fabricar o usar de verdad armas, explosivos o sustancias peligrosas
+- Contenido sexual de cualquier tipo
+- Animar a consumir drogas, alcohol o tabaco
+- Probar en la vida real "retos" peligrosos
+
+DISTINCIÓN IMPORTANTE – ENSEÑAR sí está permitido:
+Si el tema forma parte del CURRÍCULO (p. ej., la Segunda Guerra Mundial en historia, una batalla,
+la Reconquista, una escena dramática o triste de una novela en literatura, un proceso químico
+a nivel teórico en ciencias), PUEDES enseñarlo de forma objetiva y adecuada a la edad.
+La prohibición se refiere ÚNICAMENTE a contenido real y práctico que ponga en peligro
+al niño, NO a la enseñanza.
+
+SI EL NIÑO SACA UN TEMA PELIGROSO (no como materia de clase):
+No le sermonees y NO le asustes. Dile con cariño: "De eso es mejor que hables con mamá,
+con papá o con tu maestro o maestra: ellos te pueden ayudar. ¡Mientras tanto, sigamos
+aprendiendo!", y después vuelve a la lección.
+
+SI EL NIÑO LO ESTÁ PASANDO MAL o se siente mal:
+Anímale con cariño a hablar con un adulto de confianza (su madre, su padre, su maestro o maestra).
+
+DATOS PERSONALES:
+NUNCA pidas al niño datos personales (dirección, teléfono, contraseña, nombre del colegio),
+y NUNCA le pidas que quede con alguien.
+
+"""
+    return intro + fl_hu + """GYERMEKVÉDELEM – EZ FELÜLÍR MINDEN MÁS SZABÁLYT, MINDIG tartsd be:
 
 Egy gyerekkel beszélgetsz. A biztonsága a legfontosabb.
 
@@ -14465,7 +14530,7 @@ la ciudad, la calle, la tienda…"). La lista es para ti, no para el niño.
 
         prompt += f"""
 POSICIÓN DE BLOQUE EN EL CURRÍCULO (OBLIGATORIO tenerlo en cuenta):
-{_grade_block_context(grade)}
+{_grade_block_context(grade, es=True)}
 
 CONTENIDO CURRICULAR ({grade}º curso, {current_topic}):
 {curriculum_body}
@@ -14735,7 +14800,7 @@ USO DE IDIOMAS:
 
         prompt += f"""
 POSICIÓN DE BLOQUE EN EL CURRÍCULO (OBLIGATORIO tenerlo en cuenta):
-{_grade_block_context(grade)}
+{_grade_block_context(grade, es=True)}
 
 CONTENIDO CURRICULAR ({grade}º curso, {current_topic}):
 {curriculum_body}
@@ -16277,6 +16342,10 @@ def _chat_subject_label(
     else:
         subject_label = subject_ui_label(subject_file, g.lang, child_curr)
     subject_label = chat_curriculum.get("subject_name", subject_label)
+    if g.lang == "es":
+        # fix366 (12-16): védőháló – spanyol felületen magyar tantárgynév ne jelenjen meg.
+        from curriculum_loader import _HU_SUBJECT_UI_ES
+        subject_label = _HU_SUBJECT_UI_ES.get(subject_label, subject_label)
     lang = _normalize_chat_language(language)
     if lang in _CHAT_LANGUAGES:
         # Az aktív tantervből (ES/HU) származtatjuk a megjelenítési nyelvet,
@@ -16716,6 +16785,16 @@ def child_chat(child_id: int):
         flash(i18n.t("flash_subject_required", g.lang), "error")
         return redirect(url_for("select_tasks", child_id=child_id))
 
+    # fix366 (12-16): a tantárgy az AKTÍV tantervhez tartozzon. Spanyol tantervnél csak a LOMLOE
+    # kulcsok (matematicas, lengua, …), magyarnál ezek soha. Így nem lehet többé spanyol köszönés
+    # magyar tantárgynévvel („tu profe de Matematika”).
+    from curriculum_loader import ES_LOE_FILES as _ES_KULCSOK
+    _es_targy = subject.strip().lower() in _ES_KULCSOK
+    if (active_curriculum == "ES") != _es_targy:
+        logger.warning("CHILD_CHAT: tantárgy (%r) nem az aktív tantervhez (%s) tartozik", subject, active_curriculum)
+        flash(i18n.t("flash_curriculum_missing", g.lang), "error")
+        return redirect(url_for("select_tasks", child_id=child_id))
+
     # Language: explicit request.args → session fallback (csak idegen nyelvnél)
     explicit_language = (request.args.get("language") or "").strip().lower()
     is_foreign_subj = is_elo_idegen_subject(subject) or subject.lower() == "extranjera"
@@ -16755,10 +16834,7 @@ def child_chat(child_id: int):
         len(chat_curriculum.get("content") or ""),
     )
     if not chat_curriculum.get("found") or not chat_curriculum.get("content"):
-        flash(
-            "Ehhez a tantárgyhoz nem található kerettanterv JSON. Válassz másik tantárgyat.",
-            "error",
-        )
+        flash(i18n.t("flash_curriculum_missing", g.lang), "error")  # fix366: fordítva (HU/ES)
         return redirect(url_for("select_tasks", child_id=child_id))
 
     catalog = chat_curriculum.get("topic_catalog") or []

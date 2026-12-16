@@ -206,6 +206,11 @@ TRANSLATIONS = {
         "hu": "Kérlek, válassz tantárgyat.",
         "es": "Por favor, elige una asignatura.",
     },
+    # fix366 (12-16): eddig csak magyarul jelent meg a spanyol oldalon is.
+    "flash_curriculum_missing": {
+        "hu": "Ehhez a tantárgyhoz nem található kerettanterv JSON. Válassz másik tantárgyat.",
+        "es": "No hay currículo para esta asignatura. Elige otra.",
+    },
     "flash_language_required": {
         "hu": "Kérlek, válassz nyelvet (angol, német vagy spanyol).",
         "es": "Por favor, elige un idioma (inglés o alemán).",
@@ -487,7 +492,7 @@ TRANSLATIONS = {
     "erme_eleg": {"hu": "Van elég érméd egy tasakra!",
                   "es": "¡Ya tienes monedas para un sobre!"},
     "chat_level_fmt": {"hu": "{n}. szint", "es": "Nivel {n}"},
-    "chat_streak_fmt": {"hu": "🔥 {n} napos sorozat!", "es": "🔥 {n} días seguidos!"},
+    "chat_streak_fmt": {"hu": "🔥 {n} napos sorozat!", "es": "🔥 ¡{n} días seguidos!"},
     "chat_test_start": {"hu": "⭐ Szintfelmérő teszt", "es": "⭐ Test de nivel"},
     "chat_test_start_short": {"hu": "Teszt indítása ✏️", "es": "Empezar test ✏️"},
     "chat_test_generating": {"hu": "Generálás... ⏳", "es": "Generando... ⏳"},
@@ -655,7 +660,7 @@ TRANSLATIONS = {
              "megmutathatod, mit tudsz!",
         "es": "Ya lo has intentado tres veces con esta evaluación inicial. "
              "Estudia la lección completa y al final tendrás la prueba de "
-             "cierre, donde podrás demostrar lo que sabes!",
+             "cierre, ¡donde podrás demostrar lo que sabes!",
     },
     # ── Gyerek törlése (az előfizetés érintetlen marad) ─────────────────
     # ── „Hogy megy?” – a szülői haladás-oldal ───────────────────────────
@@ -762,13 +767,13 @@ TRANSLATIONS = {
     },
     "child_delete_bad_name": {
         "hu": "A beírt név nem egyezik, ezért nem töröltünk semmit.",
-        "es": "El nombre no coincide, asi que no se ha eliminado nada.",
+        "es": "El nombre no coincide, así que no se ha eliminado nada.",
     },
     "test_gate_elso_ora": {
         "hu": "A szintfelmérőhöz előbb tanulj ebből a leckéből legalább "
              "fél órát — még kb. {minutes} perc hiányzik!",
         "es": "Para la evaluación inicial estudia al menos media hora de esta "
-             "lección — te faltan unos {minutes} minutos!",
+             "lección: ¡te faltan unos {minutes} minutos!",
     },
     "test_gate_study_more": {
         "hu": "Mielőtt újra próbálod, tanulj még kb. {minutes} percet ebben "
@@ -782,7 +787,7 @@ TRANSLATIONS = {
     },
     "gate_retry_hint": {
         "hu": "Zárd be ezt az ablakot, tanulj, és térj vissza később!",
-        "es": "Cierra esta ventana, estudia y vuelve mas tarde!",
+        "es": "Cierra esta ventana, estudia y ¡vuelve más tarde!",
     },
     # --- teszt eredmény: hibalista ---
     "review_title": {"hu": "Eredmények áttekintése", "es": "Resumen de resultados"},
