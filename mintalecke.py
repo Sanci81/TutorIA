@@ -297,7 +297,7 @@ CHAT = {
         # A programunk felosztásában a 4. osztály: „Írásbeli szorzás és osztás”. Bemutató lépésekkel kezd.
         4: [
             {"tan": _hello(False, "Ma az <b>írásbeli szorzást</b> tanuljuk: így szorzunk nagy számokat egy jegyűvel. Előbb megmutatom a táblán, aztán te jössz. ✏️",
-                           "A feladat: <b>213 · 3</b>. Írásban egymás alá írjuk, és mindig <b>hátulról</b>, az egyesekkel kezdjük!"),
+                           "A feladat: <b>213 · 3</b>. Írásban egymás alá írjuk, és mindig <b>jobbról balra</b> haladunk, az egyesekkel kezdjük!"),
              "tabla": {"cim": "Írásbeli szorzás", "muv": ["213|· 3", "—", "<i>0</i><i>0</i><i>0</i>"]}, "mutat": "Mutasd: egyesek ➜"},
             {"tan": ["<b>Egyesek:</b> 3 · 3 = 9. Leírom a 9-et az egyesek alá."],
              "tabla": {"cim": "1. egyesek: 3 · 3 = 9", "muv": ["21<em>3</em>|· 3", "—", "<i>0</i><i>0</i><em>9</em>"]}, "mutat": "Mutasd: tízesek ➜"},
@@ -313,14 +313,14 @@ CHAT = {
              "tabla": {"cim": "236 · 4 – százasok", "muv": ["^12.", "<em>2</em>36|· 4", "—", "<em>9</em>44"], "lista": ["6 · 4 = 24 → írom: 4, marad: 2", "3 · 4 = 12, + 2 = 14 → írom: 4, marad: 1", "2 · 4 = 8, + 1 = 9"]}, "mutat": "Értem, most én jövök! ✏️"},
             {"irasbeli": {"a": 132, "b": 3}, "cim": "132 · 3 – írd be!",
              "tan": ["Most te jössz: <b>132 · 3</b>. Írd be az eredményt a táblán <b>jobbról balra</b>, az egyesekkel kezdve!"],
-             "tipp": "Hátulról: 2 · 3 = 6 (egyesek), 3 · 3 = 9 (tízesek), 1 · 3 = 3 (százasok).",
+             "tipp": "Jobbról balra: 2 · 3 = 6 (egyesek), 3 · 3 = 9 (tízesek), 1 · 3 = 3 (százasok).",
              "kesz": "Igen, <b>396</b>! 🎉 Egyesek, tízesek, százasok – pont, ahogy a táblán mutattam."},
             _kerdez(False, [
-                ["Miért hátulról kezdjük? 🤔",
+                ["Miért jobbról kezdjük? 🤔",
                  "A <b>maradék</b> miatt! Ha az egyeseknél 10-nél több jön ki, a tízest át kell vinni a tízesekhez. Ha elölről kezdenénk, már rossz számot írtunk volna le."],
                 ["Hogyan ellenőrzöm, hogy jó-e?",
                  "<b>Becsléssel</b>: 236 · 4 kb. 200 · 4 = 800 és 250 · 4 = 1000 között van. A 944 belefér, tehát valószínűleg jó."]],
-                {"cim": "Írásbeli szorzás 💡", "lista": ["Hátulról: egyesek → tízesek → százasok", "10 felett: leírom az egyest, a tízes marad", "A maradékot a következőhöz adom"]}),
+                {"cim": "Írásbeli szorzás 💡", "lista": ["Jobbról balra: egyesek → tízesek → százasok", "10 felett: leírom az egyest, a tízes marad", "A maradékot a következőhöz adom"]}),
             {"irasbeli": {"a": 125, "b": 4}, "cim": "125 · 4 – írd be!",
              "tan": ["Most maradékkal: <b>125 · 4</b>. A maradékot írd a következő számjegy <b>fölé</b>, a kis négyzetbe – úgy nem felejted el!"],
              "tipp": "5 · 4 = 20 → írod: 0, a 2 a 2 fölé. 2 · 4 = 8, + 2 = 10 → írod: 0, az 1 az 1 fölé. 1 · 4 = 4, + 1 = 5.",
@@ -329,7 +329,7 @@ CHAT = {
              "tan": ["Még egy, most már egyedül: <b>318 · 3</b>."],
              "tipp": "8 · 3 = 24 → írod: 4, a 2 fölé. 1 · 3 = 3, + 2 = 5. 3 · 3 = 9.",
              "kesz": "Igen, <b>954</b>! 🎉 Most már egyedül is ment!"},
-            _zaro(False, ["213 · 3 = 639", "236 · 4 = 944 (maradékkal)", "Hátulról, a maradékot hozzáadjuk"]),
+            _zaro(False, ["213 · 3 = 639", "236 · 4 = 944 (maradékkal)", "Jobbról balra haladunk, a maradékot a következő számhoz adjuk."]),
         ],
         # ── 2. OSZTÁLY: összeadás a 100-as számkörben, tízesátlépéssel (matematika) ──
         # fix315: a 8 + 5 a 20-as körben 1.-es anyag volt. 2. osztály: 38 + 5, 47 + 6, 56 + 27 – bemutatóval kezd.

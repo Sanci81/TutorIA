@@ -89,6 +89,9 @@
     border-radius:16px;margin-top:12px;background:#fff}
   .ml-valaszt h1{text-align:center;color:#17342C;font-size:30px;margin:10px 0 4px}
   .ml-valaszt p{text-align:center;color:#4D665D;margin:0 0 20px}
+  .ml-valaszt .ml-bizalom-mondat{text-align:center;color:#17604A;font-weight:700;font-size:15.5px;line-height:1.45;margin:-8px 0 6px}
+  .fo-bizalom{margin-top:10px;font-size:.88rem;color:#4A5B53;line-height:1.5}
+  .ml-valaszt .fo-bizalom{text-align:center;margin:0 0 16px}
   .ml-racs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .ml-cs{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;color:#fff!important;text-decoration:none;
     padding:16px 0 12px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
@@ -211,6 +214,10 @@
     {# fix356 (12-10, Sándor: ne külön doboz, a meglévő szövegbe kerüljön, pontosan, félrevezetés nélkül). Csak HU. #}
     <h1>{{ '¿En qué curso está tu hijo?' if es else 'Próbáld ki a TutorIA AI-tanárát!' }}</h1>
     <p>{{ 'Una lección corta y real, sin registro ni correo.' if es else 'Válaszd ki, hányadik osztályos a gyereked, és nézz bele egy rövid, igazi leckébe – regisztráció nélkül. Ha tetszik: regisztráció után 120 perc ingyenes próba.' }}</p>
+    {% if not es %}
+    <p class="ml-bizalom-mondat">Egy tanár, aki megvárja a gyerekedet: ha a válasz nem jó, nem megy tovább, hanem másképp magyarázza el.</p>
+    <div class="fo-bizalom">🛡️ Reklámmentes · Az adatokat nem adjuk el · Nincs követő süti · Az AI nem tanul a gyerek adataiból</div>
+    {% endif %}
     <div class="ml-racs">
       {% for n in evfolyamok %}<a class="ml-cs ml-c{{ n }}" href="{{ url_for('mintalecke', evf=n) }}" data-mer="Mintalecke: {{ n }}. évfolyam"><b>{{ n }}.</b><span>{{ 'curso' if es else 'osztály' }}</span></a>{% endfor %}
     </div>
