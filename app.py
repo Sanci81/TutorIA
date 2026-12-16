@@ -11569,6 +11569,10 @@ _TORTENET_VIDEOK = {
     "nandorfehervar": {"src": "/static/video/tortenet/nandorfehervar.mp4",
                        "poster": "/static/video/tortenet/nandorfehervar.jpg",
                        "cim": "Nándorfehérvár, 1456"},
+    # fix365 (12-16, Sándor): Mohács, 1526 – 6. o., „Portrék és történetek Magyarország kora újkori történetéből”.
+    "mohacs": {"src": "/static/video/tortenet/mohacs.mp4",
+               "poster": "/static/video/tortenet/mohacs.jpg",
+               "cim": "A mohácsi csata, 1526"},
 }
 
 _DM_FELULETEK = [
@@ -12359,7 +12363,8 @@ _DM_FELULETEK = [
      'függvény, egyenes, meredekség, grafikon → fuggveny', 'función lineal, recta, pendiente     → fuggveny'),
     # fix355 (12-09): VIDEÓ – kész, ellenőrzött történelmi rövidfilm a leckében (csak HU, 5–6. o.).
     ("video", {"tortenelem"}, 5, 6,
-     'VIDEÓ – kész, szakmailag ellenőrzött rövidfilm (kb. 2 perc). Most egy van: "nandorfehervar" – Nándorfehérvár, 1456. '
+     'VIDEÓ – kész, szakmailag ellenőrzött rövidfilmek (2–3 perc). Kettő van.'
+     '\n1) "nandorfehervar" – Nándorfehérvár, 1456 (5. osztály, „Képek és portrék a magyar állam virágkorából”, Hunyadi János). '
      'A film tartalma (ebből magyarázz, ha kérdez): 1453-ban II. Mehmed szultán elfoglalja Konstantinápolyt, a következő cél '
      'Magyarország, az út Nándorfehérváron (ma Belgrád) át vezet. A király, a 16 éves Habsburg V. László, a török veszély idején '
      'Cillei Ulrikkal Bécsbe távozik, a védelem Hunyadi Jánosra marad. III. Kallixtusz pápa 1456. június 29-i bullája elrendeli, '
@@ -12369,14 +12374,28 @@ _DM_FELULETEK = [
      'Hunyadi a lovasaival követi őket, a szultán megsebesül, a török sereg elvonul. Hunyadi augusztus 11-én a táborban kitört '
      'pestisben meghal. A harangszó a diadal emléke lett; 1500-ban VI. Sándor pápa délre tette – ezért szól ma is délben a harang. '
      'Nándorfehérvár 1521-ig magyar kézen maradt.\n'
-     'AMIKOR a tananyagban Hunyadi Jánoshoz, Nándorfehérvárhoz, a török elleni harcokhoz vagy a déli harangszóhoz érsz: EGY '
+     '2) "mohacs" – A mohácsi csata, 1526 (6. osztály, „Portrék és történetek Magyarország kora újkori történetéből”, '
+     'A török háborúk hősei: II. Lajos és a mohácsi csata). A film tartalma: 1526 tavaszán I. Szulejmán szultán hatalmas '
+     'sereggel indul Isztambulból Magyarország ellen. A király, II. Lajos 20 éves; a kincstár üres, az urak veszekednek. '
+     '(Érdekesség: Lajos koraszülött volt, frissen leölt disznók meleg gyomrába tették, mint egy inkubátorba.) Nyáron a török '
+     'elfoglalja Péterváradot és hidat ver a Dráván – az átkelést senki nem állítja meg. A magyar sereg vezére Tomori Pál '
+     'ferences szerzetes; Szapolyai János erdélyi serege nem ér oda időben; a török legalább kétszer annyian vannak. '
+     '1526. augusztus 29-én délután csapnak össze a Mohács melletti síkon. A magyar lovasság rohama eleinte visszaszorítja '
+     'a török első sorokat, de mögöttük ágyúk és janicsárok várnak, az ágyútűz megállítja a rohamot. Alig két óra alatt '
+     'eldől a csata; elesik Tomori Pál és sok főpap, főúr. II. Lajos menekülés közben a megáradt Csele-patakba zuhan a '
+     'lováról és vízbe fullad. Utána két királyt választanak: Szapolyai Jánost és Habsburg Ferdinándot (Lajost 9 évesen '
+     'jegyezték el Ferdinánd húgával, Máriával – ezért tarthatott igényt a trónra). 1541-ben a török elfoglalja Budát, az '
+     'ország három részre szakad, közel 150 évre.\n'
+     'MELYIKET: Hunyadi János, Nándorfehérvár, déli harangszó → "nandorfehervar"; II. Lajos, Szulejmán, a mohácsi csata, '
+     'Buda eleste, a két király → "mohacs". Más témánál NE adj filmet.\n'
+     'AMIKOR a tananyagban az egyik film témájához érsz: EGY '
      'mondatban mondd el, miről szól a film, és add oda (egy órán csak EGYSZER, ne ismételd):\n'
-     '   <FELADAT>{"tipus":"video","nev":"nandorfehervar"}</FELADAT>\n'
+     '   <FELADAT>{"tipus":"video","nev":"nandorfehervar"}</FELADAT>   vagy   <FELADAT>{"tipus":"video","nev":"mohacs"}</FELADAT>\n'
      '   Utána a gyerek üzenete jön („Megnéztem a filmet…”): tegyél fel róla EGY egyszerű kérdést (pl. „Miért szól délben a '
-     'harang?”, „Ki segített Hunyadinak?”, „Miért volt fontos Nándorfehérvár?”). Ha nem tudja, magyarázd el a film alapján, '
+     'harang?”, „Miért vesztett a magyar sereg Mohácsnál?”, „Hogyan halt meg II. Lajos?”). Ha nem tudja, magyarázd el a film alapján, '
      'röviden, és kérdezd meg, van-e kérdése a filmről.',
      '',
-     'film, videó, Nándorfehérvár, Hunyadi, déli harangszó → video', ''),
+     'film, videó, Nándorfehérvár, Hunyadi, déli harangszó, Mohács, II. Lajos → video', ''),
     # fix358 (12-10): ének 7–8 és vizuális 6–8 – a kerettanterv témái (kvintkör, barokk–XX. század, térábrázolás).
     ("kvintkor", {"enek"}, 7, 8,
      'KVINTKÖR – interaktív kvintkör (kívül a dúr, belül a párhuzamos moll hangnemek). 5 kör: „melyik dúrnak van 2 ♯ az előjegyzésében?”, „melyiknek 3 ♭?”, „mi a D-dúr párhuzamos mollja?” – a gyerek a körön koppint; a végén az előjegyzés hangjai is kiíródnak (fisz, cisz …; b, esz …). Opcionális "max": a legtöbb előjegyzés (2–6):\n'
