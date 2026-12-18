@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 19', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+  hu: {title: 'TutorIA-város · váz 20', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
     help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', kidGo: 'Tanulni megyek!', enter: 'Belépek', exit: 'Kilépés a városba', computers: 'Számítógépek', pcSoon: 'Itt hamarosan a számítógépen is tanulhatsz!', lend: 'Kölcsönzés', lendSoon: 'Szia! Hamarosan könyvet is kölcsönözhetsz, és hazaviheted.', libHi: 'Szia! Sétálj az olvasóasztalhoz vagy a számítógépekhez, és ott válaszd ki, mit tanulsz.',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
@@ -781,6 +781,9 @@ function badgeTex(emo, label) { const c = document.createElement('canvas'); c.wi
   g.font = '110px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emo, 128, 122);
   g.font = '800 30px Nunito,system-ui'; const tw = g.measureText(label).width + 28; g.fillStyle = '#17342C'; g.beginPath(); g.roundRect(128 - tw / 2, 262, tw, 36, 18); g.fill(); g.fillStyle = '#fff'; g.fillText(label, 128, 281);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+// tantárgy-ikonok a kicsik kártyáihoz (a TANTÁRGYAT mutatja, nem az épületet)
+const SUBJ_ICONS = [[/matemat/, '🔢'], [/magyar|lengua cast/, '📚'], [/idegen|extranj/, '🌍'], [/etika|valores/, '🤝'], [/enek|music|artistica/, '🎵'], [/vizual/, '🎨'], [/technika/, '🛠️'], [/testnev|fisica/, '⚽'], [/kornyezet|conocimiento/, '🌳'], [/digit/, '💻'], [/tortenel/, '🏰'], [/termeszet/, '🔬'], [/biolog/, '🦋'], [/kemia/, '⚗️'], [/fizika/, '⚡'], [/foldrajz/, '🗺️'], [/drama/, '🎭'], [/hon/, '🏺'], [/allampolg/, '🏛️']];
+const subjIcon = n => { const k = (n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const f = SUBJ_ICONS.find(([r]) => r.test(k)); return f ? f[1] : '📘'; };
 function kidBar() { if (grade > 2) return;
   const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'kidgo'; btn.textContent = '🎒'; btn.title = t('kidGo');
   btn.style.cssText = 'position:fixed;right:16px;bottom:96px;z-index:7;width:96px;height:96px;border-radius:50%;border:5px solid #fff;background:#F59E0B;font-size:50px;box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer;animation:kidp 1.6s ease-in-out infinite';
@@ -788,8 +791,8 @@ function kidBar() { if (grade > 2) return;
   btn.onclick = () => { if (mode !== 'city') return; const ov = document.createElement('div'); ov.id = 'kidmenu'; ov.style.cssText = 'position:fixed;inset:0;z-index:40;background:rgba(23,52,44,.88);display:flex;flex-wrap:wrap;gap:16px;align-content:center;justify-content:center;padding:20px;overflow:auto';
     const seen = new Set(), cols = ['#2F8FD8', '#8A5CD6', '#F59E0B', '#0EA5B7', '#5B6CE0', '#D9467F', '#22A06B', '#E07B39'];
     for (const b of BUILDINGS) { const s = subjFor(b.id); if (!s.length || seen.has(s[0].n)) continue; seen.add(s[0].n);
-      const c = document.createElement('button'); c.type = 'button'; c.style.cssText = `width:150px;height:150px;border-radius:28px;border:5px solid #fff;background:${cols[seen.size % cols.length]};color:#fff;font:800 17px Nunito,system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)`;
-      const e = document.createElement('span'); e.style.fontSize = '64px'; e.textContent = b.emo || '📘'; const n = document.createElement('span'); n.textContent = s[0].n.split(/[ -]/)[0]; if (n.textContent.length > 11) n.style.fontSize = '13px'; c.append(e, n);
+      const c = document.createElement('button'); c.type = 'button'; c.style.cssText = `width:160px;height:170px;border-radius:28px;border:5px solid #fff;background:${cols[seen.size % cols.length]};color:#fff;font:800 17px Nunito,system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)`;
+      const e = document.createElement('span'); e.style.fontSize = '60px'; e.textContent = subjIcon(s[0].n); const n = document.createElement('span'); n.textContent = s[0].n; n.style.cssText = 'font-size:' + (s[0].n.length > 14 ? 13 : 16) + 'px;line-height:1.1;text-align:center;padding:0 6px'; const w = document.createElement('span'); w.textContent = '📍 ' + loc(b); w.style.cssText = 'font-size:12px;opacity:.9'; c.append(e, n, w);
       c.onclick = () => { ov.remove(); badgeGo(b); }; ov.append(c); }
     const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.style.cssText = 'position:fixed;top:14px;right:18px;width:56px;height:56px;border-radius:50%;border:0;background:#fff;font-size:26px;cursor:pointer'; x.onclick = () => ov.remove(); ov.append(x);
     document.body.append(ov); };
