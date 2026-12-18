@@ -3038,6 +3038,33 @@
         return true;
     }
 
+    /* 2026-12-18: a táblán lévő feladat felolvasható szövege (hangos mód):
+       cím + utasítás + a választógombok felirata. A „Kész"/„Ellenőrzés"
+       jellegű gombokat kihagyjuk. */
+    function feladatFelolvasasSzoveg() {
+        try {
+            if (!munkater || munkater.hidden) { return ''; }
+            var es = (document.documentElement.lang || '').indexOf('es') === 0;
+            var reszek = [];
+            var cim = (munkaterCim && munkaterCim.textContent || '').trim();
+            var ut = (munkaterUtasitas && munkaterUtasitas.textContent || '').trim();
+            if (cim) { reszek.push(cim); }
+            if (ut && ut !== cim) { reszek.push(ut); }
+            var kihagy = /^(kész|ellenőr|tovább|küldés|listo|comprobar|siguiente|enviar|✓|✔)/i;
+            var opc = [];
+            Array.prototype.forEach.call(munkaterTest.querySelectorAll('button'), function (b) {
+                var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+                if (!t || t.length > 40 || kihagy.test(t)) { return; }
+                if (b.offsetParent === null) { return; }
+                if (opc.indexOf(t) === -1) { opc.push(t); }
+            });
+            if (opc.length >= 2 && opc.length <= 8) {
+                reszek.push((es ? 'Puedes elegir: ' : 'Ezek közül választhatsz: ') + opc.join(', ') + '.');
+            }
+            return reszek.join(' ');
+        } catch (e) { return ''; }
+    }
+
     /* A személyes-adat szűrő kitakarta a gyerek üzenetéből a címet/telefont:
        a buborékban is a kitakart szöveg álljon (2026-10-28). */
     function sajatUzenetFrissit(szoveg) {
@@ -16703,11 +16730,19 @@
                     updateVocabulary(res.data.vocabulary, res.data.current_topic);
                     updateGamification(res.data.xp, res.data.game_level, res.data.coins, res.data.penztarca);
                     setVoiceUi('idle');
-                    if (!reply.trim()) {
+                    /* 2026-12-18 (Sándor kérése): hangos módban a FELADATOT is
+                       felolvassuk (cím + utasítás + a választható lehetőségek),
+                       mert egy 6 éves még nem tud olvasni. */
+                    var beszed = reply;
+                    if (res.data.feladat) {
+                        var fsz = feladatFelolvasasSzoveg();
+                        if (fsz) { beszed = (beszed.trim() ? beszed + ' ' : '') + fsz; }
+                    }
+                    if (!beszed.trim()) {
                         setVoiceUi('idle');
                         return;
                     }
-                    return playTts(reply).catch(function () {
+                    return playTts(beszed).catch(function () {
                         setVoiceUi('idle');
                     });
                 })

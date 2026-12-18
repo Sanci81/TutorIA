@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 14', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+  hu: {title: 'TutorIA-város · váz 15', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
     help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
@@ -594,7 +594,7 @@ $('viewbtn').onclick = () => { view = view === 'drone' ? 'eye' : 'drone'; applyL
 $('wherebtn').onclick = () => {
   const l = $('wlist'); l.innerHTML = '';
   const subs = REAL || SUBJECTS[L].filter(s => grade >= s.g[0] && grade <= s.g[1]);
-  for (const s of subs) for (const bid of s.b) { const b = BUILDINGS.find(x => x.id === bid); const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = '<b></b><span></span>'; bt.children[0].textContent = s.n; bt.children[1].textContent = loc(b); bt.onclick = () => { $('where').classList.remove('show'); goTo(b.door.x, b.door.z); }; l.append(bt); }
+  for (const s of subs) for (const bid of s.b) { const b = BUILDINGS.find(x => x.id === bid); const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = '<b></b><span></span>'; bt.children[0].textContent = s.n; bt.children[1].textContent = loc(b); bt.onclick = () => { $('where').classList.remove('show'); goTo(b.door.x, b.door.z + b.face * 1.3); }; l.append(bt); }
   for (const sid of Object.keys(SHOPS)) { const shop = BUILDINGS.find(x => x.id === sid); const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = '<b></b><span></span>'; bt.children[0].textContent = '🛒 ' + loc(shop); bt.children[1].textContent = SHOPS[sid].items.map(k => ITEMS[k][0]).join(' '); bt.onclick = () => { $('where').classList.remove('show'); goTo(shop.door.x, shop.door.z); }; l.append(bt); }
   { const h = BUILDINGS.find(x => x.id === 'otthon'); const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = '<b></b><span></span>'; bt.children[0].textContent = '🏠 ' + loc(h); bt.children[1].textContent = t('dinner'); bt.onclick = () => { $('where').classList.remove('show'); goTo(h.door.x, h.door.z); }; l.append(bt); }
   $('wtitle').textContent = t('where') + ' · ' + t('gradeN')(grade); $('wclose').textContent = t('close'); $('where').classList.add('show');
@@ -663,17 +663,27 @@ $('lang').onclick = $('slang').onclick = () => { L = L === 'hu' ? 'es' : 'hu'; a
 
 // a figurát takaró épület áttetszővé válik (a kamera nem repül fel, nem kerül oldalra)
 function prepFade() { for (const b of BUILDINGS) if (b.grp) { b.mats = []; b.grp.traverse(o => { if (o.isMesh && !o.material.map) { o.material = o.material.clone(); o.material.transparent = true; b.mats.push(o.material); } }); b.fade = 1; } }
+function blocks(b, cx, cy, cz) { const p = player.position; for (let k = 0.08; k < 0.95; k += 0.06) { const x = cx + (p.x - cx) * k, y = cy + (1 - cy) * k, z = cz + (p.z - cz) * k; if (y < b.h + 1 && Math.abs(x - b.x) < b.w / 2 + 0.3 && Math.abs(z - b.z) < b.d / 2 + 0.3) return true; } return false; }
+function occludedAt(yaw) { const p = player.position, D = camDist; const cx = p.x - Math.sin(yaw) * D, cz = p.z - Math.cos(yaw) * D; return BUILDINGS.some(b => b.mats && blocks(b, cx, camH, cz)); }
+// ha ház takarja a figurát: a kamera LASSAN, simán a legközelebbi szabad oldalra fordul (cél egyszer választva, nem ugrál); áttetsző csak, ha nincs szabad oldal
+let rotT = null, occT = 0;
+function camSteer(dt, moving) {
+  if (userHold > 0) { rotT = null; occT = 0; return; }
+  if (rotT === null) { if (occludedAt(camYaw)) { occT += dt; if (occT > 0.5) { for (const o of [0.5, -0.5, 1, -1, 1.5, -1.5, 2.1, -2.1, Math.PI]) if (!occludedAt(camYaw + o)) { rotT = camYaw + o; break; } occT = 0; } } else occT = 0; }
+  if (rotT === null && nearDoor && !moving && !path.length) { const w = nearDoor.face === 1 ? Math.PI : 0; let d = Math.atan2(Math.sin(w - camYaw), Math.cos(w - camYaw)); if (Math.abs(d) > 0.05) rotT = camYaw + d; }   // ajtó előtt: a kamera az utca felől mutatja a bejáratot
+  if (rotT !== null) { const d = rotT - camYaw, st = Math.sign(d) * Math.min(Math.abs(d), dt * 1.1); camYaw += st; if (Math.abs(d) < 0.01) rotT = null; }
+}
 function updFade(dt) { const p = player.position, c = camera.position;
   for (const b of BUILDINGS) { if (!b.mats) continue; let hit = false;
-    for (let k = 0.08; k < 0.95 && !hit; k += 0.06) { const x = c.x + (p.x - c.x) * k, y = c.y + (1 - c.y) * k, z = c.z + (p.z - c.z) * k; if (y < b.h + 1 && Math.abs(x - b.x) < b.w / 2 + 0.3 && Math.abs(z - b.z) < b.d / 2 + 0.3) hit = true; }
+    hit = rotT === null && blocks(b, c.x, c.y, c.z);   // forgás közben nem halványít
     const tgt = hit ? 0.22 : 1; if (Math.abs(b.fade - tgt) > 0.01) { b.fade += (tgt - b.fade) * Math.min(1, dt * 6); for (const m of b.mats) { m.opacity = b.fade; m.depthWrite = b.fade > 0.9; } } } }
 let autoEnter = null;
-function kidBar() { if (grade > 2) return; const opts = BUILDINGS.filter(b => subjFor(b.id).length || SHOPS[b.id] || b.id === 'otthon'); const seen = new Set();
-  const bar = document.createElement('div'); bar.id = 'kidbar'; bar.style.cssText = 'position:fixed;right:10px;bottom:70px;z-index:6;display:flex;gap:8px;overflow-x:auto;max-width:calc(100vw - 170px);padding:6px';
-  for (const b of opts) { const key = (subjFor(b.id)[0] || {}).n || b.id; if (seen.has(key) && !SHOPS[b.id]) continue; seen.add(key);
-    const bt = document.createElement('button'); bt.type = 'button'; bt.style.cssText = 'flex:0 0 auto;min-width:78px;height:78px;border-radius:20px;border:3px solid #fff;background:#2F8FD8;color:#fff;font:800 12px Nunito,system-ui;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px';
-    const e = document.createElement('span'); e.style.fontSize = '30px'; e.textContent = b.emo || '🏠'; const n = document.createElement('span'); n.textContent = (subjFor(b.id)[0] || {}).n || loc(b); bt.append(e, n);
-    bt.onclick = () => { goTo(b.door.x, b.door.z); autoEnter = b; }; bar.append(bt); }
+function kidBar() { if (grade > 2) return; const opts = BUILDINGS.filter(b => subjFor(b.id).length); const seen = new Set();
+  const bar = document.createElement('div'); bar.id = 'kidbar'; bar.style.cssText = 'position:fixed;right:10px;bottom:70px;z-index:6;display:flex;gap:8px;overflow-x:auto;max-width:calc(100vw - 170px);padding:6px;flex-wrap:wrap;justify-content:flex-end';
+  for (const b of opts) { const key = (subjFor(b.id)[0] || {}).n || b.id; if (seen.has(key)) continue; seen.add(key);
+    const bt = document.createElement('button'); bt.type = 'button'; bt.style.cssText = 'flex:0 0 auto;width:74px;height:74px;border-radius:18px;padding:2px;overflow:hidden;border:3px solid #fff;background:#2F8FD8;color:#fff;font:800 10.5px/1.1 Nunito,system-ui;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px';
+    const e = document.createElement('span'); e.style.fontSize = '30px'; e.textContent = b.emo || '🏠'; const n = document.createElement('span'); n.textContent = ((subjFor(b.id)[0] || {}).n || loc(b)).split(/[ -]/)[0]; bt.append(e, n);
+    bt.onclick = () => { goTo(b.door.x, b.door.z + b.face * 1.3); autoEnter = b; }; bar.append(bt); }
   document.body.append(bar); }
 // ===================== CIKLUS =====================
 function resize() { const w = app.clientWidth, h = app.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 68 : 55; camera.updateProjectionMatrix(); }
@@ -711,7 +721,7 @@ let camYaw = player.rotation.y; camera.position.set(player.position.x, 8, player
 let walkT = 0, nudged = false;
 function nudge() { const opts = BUILDINGS.filter(b => subjFor(b.id).length); if (!opts.length) return; const b = opts[(Math.random() * opts.length) | 0], s = subjFor(b.id)[0];
   let el = $('nudge'); if (!el) { el = document.createElement('div'); el.id = 'nudge'; el.style.cssText = 'position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:6;background:#fff;border:3px solid #2F8FD8;border-radius:16px;padding:10px 14px;font:600 15px Nunito,system-ui;box-shadow:0 8px 24px rgba(0,0,0,.2);display:flex;gap:10px;align-items:center;max-width:92vw'; document.body.append(el); }
-  el.innerHTML = ''; const tx = document.createElement('span'); tx.textContent = (L === 'es' ? `📚 ¿Aprendemos algo? En ${loc(b)} te espera: ${s.n}` : `📚 Tanuljunk egy kicsit! A(z) ${loc(b)} épületben vár: ${s.n}`); const go = document.createElement('button'); go.type = 'button'; go.textContent = L === 'es' ? 'Llévame' : 'Vigyél oda'; go.style.cssText = 'background:#2F8FD8;color:#fff;border:0;border-radius:10px;padding:8px 12px;font:700 14px Nunito,system-ui;cursor:pointer'; go.onclick = () => { el.remove(); goTo(b.door.x, b.door.z); }; const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.style.cssText = 'background:none;border:0;font-size:18px;cursor:pointer'; x.onclick = () => el.remove(); el.append(tx, go, x); }
+  el.innerHTML = ''; const tx = document.createElement('span'); tx.textContent = (L === 'es' ? `📚 ¿Aprendemos algo? En ${loc(b)} te espera: ${s.n}` : `📚 Tanuljunk egy kicsit! A(z) ${loc(b)} épületben vár: ${s.n}`); const go = document.createElement('button'); go.type = 'button'; go.textContent = L === 'es' ? 'Llévame' : 'Vigyél oda'; go.style.cssText = 'background:#2F8FD8;color:#fff;border:0;border-radius:10px;padding:8px 12px;font:700 14px Nunito,system-ui;cursor:pointer'; go.onclick = () => { el.remove(); goTo(b.door.x, b.door.z + b.face * 1.3); }; const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.style.cssText = 'background:none;border:0;font-size:18px;cursor:pointer'; x.onclick = () => el.remove(); el.append(tx, go, x); }
 let lastBrake = -99, pv = 0, pdir = 0;
 const carAt = (x, z) => cars.some(c => { const ax = c.userData.ax, dx = Math.abs(x - c.position.x), dz = Math.abs(z - c.position.z); return ax === 'x' ? dx < 2.3 && dz < 1.3 : dx < 1.3 && dz < 2.3; });
 function tick() {
@@ -765,7 +775,7 @@ function tick() {
       // akadály a figura mögött? a kamera legfeljebb a falig jön közel (min. 3,5 m), ha ennél közelebb a fal, a tető fölé emelkedik és onnan néz le – simán, ugrálás nélkül
       camDist += (D - camDist) * Math.min(1, dt * 3); camH += ((2.6 + camDist * 0.58) * tilt - camH) * Math.min(1, dt * 3);
       camPos.set(p.x - fx * camDist, camH, p.z - fz * camDist); camLook.lerp(tmp.set(p.x + fx * 2, 0.8, p.z + fz * 2), Math.min(1, dt * 3)); camera.position.lerp(camPos, Math.min(1, dt * 1.6)); }
-    camera.lookAt(camLook); if (view === 'drone') updFade(dt);
+    camera.lookAt(camLook); if (view === 'drone') { camSteer(dt, moving); updFade(dt); }
     { let ch = false; const cx = camera.position.x, cz = camera.position.z, px = p.x, pz = p.z, vx = px - cx, vz = pz - cz, L2 = vx * vx + vz * vz || 1;
       for (let i = 0; i < TREE.N; i++) { const tx = trees[i][0], tz = trees[i][1]; let k = ((tx - cx) * vx + (tz - cz) * vz) / L2;
         const hide = view === 'drone' && k > 0.45 && k < 0.97 && Math.hypot(cx + vx * k - tx, cz + vz * k - tz) < 1.5 ? 1 : 0;
