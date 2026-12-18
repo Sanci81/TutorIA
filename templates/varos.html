@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>TutorIA-város</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<meta name="claude:search" content="Egy 3D-s óceánparti tanulóváros működési váza (9.): forgatható kamera, kevesebb lámpa, felfedező sarok, pálmás part és erdő, évfolyamválasztás, szem- és drónnézet, utak autókkal, a gyerekfigura sétál, kistérképen tájékozódik, boltban, piacon és cukrászdában vásárol a napi bevásárlólista szerint, pénzt oszt be, ruhát vesz, kártyát ragaszt albumba, és a zebránál közlekedni tanul, a Hova menjek gombbal odavezetteti magát egy tantárgy épületéhez, belép, leül, és oldalt kinyíló chat-panelben tanul. Magyar és spanyol nyelvű, egyszerű próbaformákkal, olyan mint egy oktató városjáték.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#bfe3ff;font-family:"Trebuchet MS",system-ui,sans-serif;color:#2b2b2b;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:fixed;inset:0}#app canvas{display:block;touch-action:none}
+.top{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:5}
+.pill{pointer-events:auto;background:rgba(255,255,255,.94);border-radius:999px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-weight:700;border:0;font:inherit;font-weight:700}
+#ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lang{cursor:pointer;color:#2a6f97}
+#mini{position:fixed;top:60px;right:10px;width:180px;height:152px;border-radius:14px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:zoom-in;z-index:4}
+#wherebtn{position:fixed;top:220px;right:10px;cursor:pointer;z-index:4}
+.hide{display:none!important}
+.bottom{position:fixed;left:10px;right:10px;bottom:10px;text-align:center;pointer-events:none}
+#help,#demo{display:inline-block;font-size:12px;padding:5px 10px;border-radius:8px;margin-top:6px}#help{background:rgba(255,255,255,.88)}#demo{background:rgba(43,43,43,.75);color:#fff}
+.big{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);border:0;border-radius:16px;padding:14px 22px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:#e76f51;box-shadow:0 6px 0 #b4533a;cursor:pointer;display:none;max-width:92vw;z-index:4}
+.big.show{display:block}#exit{background:#264653;box-shadow:0 6px 0 #142a33;bottom:auto;top:62px;left:10px;transform:none}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;z-index:6}
+#panel.open{transform:none}
+.phead{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid #e6ecf0}#ptitle{font-weight:800;font-size:17px;flex:1}#pai{font-size:12px;background:#e8f4fb;color:#2a6f97;border-radius:6px;padding:2px 7px}
+#pclose{border:0;background:#eef2f5;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:10px 12px;border-radius:14px;line-height:1.4;font-size:16px}.msg.t{background:#f1f5f8;align-self:flex-start}.msg.me{background:#2a9d8f;color:#fff;align-self:flex-end}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.opts button{flex:1;min-width:80px;border:2px solid #d8e2ea;background:#fff;border-radius:12px;padding:10px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.opts .good{border-color:#2a9d8f;background:#e3f6f3}.opts .bad{border-color:#e76f51;background:#fdecea}
+.pfoot{display:flex;gap:8px;padding:12px;border-top:1px solid #e6ecf0}#inp{flex:1;font:inherit;font-size:16px;border:2px solid #d8e2ea;border-radius:12px;padding:10px}#send{border:0;background:#2a9d8f;color:#fff;border-radius:12px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+#chatbtn{position:fixed;right:14px;bottom:80px;cursor:pointer;z-index:5}
+.modal{position:fixed;inset:0;background:rgba(20,30,40,.45);display:none;align-items:center;justify-content:center;z-index:7;padding:12px}.modal.show{display:flex}
+.card{background:#fff;border-radius:20px;padding:16px;max-width:96vw;max-height:92vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0;width:min(640px,90vw)}#wlist button{text-align:left;border:2px solid #d8e2ea;background:#f7fafc;border-radius:12px;padding:10px;font:inherit;cursor:pointer}#wlist b{display:block}#wlist span{font-size:13px;color:#6b7785}
+.cbtn{border:0;background:#264653;color:#fff;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;float:right}
+#bigcv{display:block;border-radius:12px;cursor:pointer;margin-bottom:10px}
+
+#coinbox.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.15)}}
+#viewbtn{position:fixed;top:262px;right:10px;cursor:pointer;z-index:4}#albumbtn{position:fixed;top:304px;right:10px;cursor:pointer;z-index:4}
+#joy{position:fixed;left:22px;bottom:64px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:4;touch-action:none;display:grid;place-items:center;cursor:grab}
+#knob{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;transition:transform .05s}
+#oldpad{position:fixed;left:14px;bottom:70px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;z-index:4}
+#pad button{border:0;border-radius:14px;background:rgba(255,255,255,.9);font-size:22px;box-shadow:0 3px 10px rgba(0,0,0,.15);cursor:pointer;touch-action:none;user-select:none}
+#pu{grid-column:2}#pl{grid-column:1;grid-row:2}#pd{grid-column:2;grid-row:2}#pr{grid-column:3;grid-row:2}
+.sc{width:min(520px,92vw)}.sc h2{margin:0 0 6px;font-size:24px}.sc h3{margin:16px 0 8px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:2px solid #d8e2ea;background:#f7fafc;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}.chips button.on{border-color:#2a9d8f;background:#e3f6f3}
+#splainmsg{font-size:13px;color:#6b7785;min-height:18px;margin-top:6px}#spocket{font-size:13px;color:#6b7785}
+.go{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;font-weight:800;color:#fff;background:#e76f51;cursor:pointer}
+#slang{float:right;border:0;background:#eef2f5;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;color:#2a6f97;cursor:pointer}
+#pcard{width:200px;height:260px;margin:14px auto;border-radius:18px;background:linear-gradient(160deg,#fff4dc,#f4c66b);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:flip .6s}
+@keyframes flip{from{transform:rotateY(90deg) scale(.6)}to{transform:none}}.big-e{font-size:90px}.cn{font-weight:800;font-size:18px;margin-top:8px;text-align:center}
+#agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;width:min(560px,86vw)}
+.slot{aspect-ratio:3/4;border:2px dashed #c9d3db;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a5b0ba;font-weight:800;font-size:26px}
+.slot.full{border:2px solid #f4c66b;background:#fff8e6;color:#2b2b2b}.slot small{font-size:11px;text-align:center;padding:0 4px}.slot.flash{animation:pop .8s 2}
+.card .cbtn{margin-top:4px}
+@media(max-width:600px){#help{display:none}}
+#needs{position:fixed;top:60px;left:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:60vw;z-index:4;font-size:14px}#needs b{background:#fff;border-radius:8px;padding:2px 6px}#needs b.ok{background:#e3f6f3}#needs b.no{background:#fdecea}
+#toast{position:fixed;top:104px;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.3s;max-width:min(92vw,520px);background:#fff8e1;border:2px solid #f2c14e;border-radius:14px;padding:10px 14px;font-weight:700;pointer-events:none;z-index:8}#toast.show{opacity:1;transform:translate(-50%,0)}
+#kbtns{display:flex;flex-direction:column;gap:8px;margin:12px 0}#kbtns button{border:2px solid #d8e2ea;background:#f7fafc;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-align:left}#kbtns .good{border-color:#2a9d8f;background:#e3f6f3}#kbtns .bad{border-color:#e76f51;background:#fdecea}
+#kres{font-weight:700;min-height:22px}
+
+/* kezdőképernyő a főoldal csempéinek stílusában */
+#startm{background:linear-gradient(160deg,rgba(34,129,102,.55),rgba(15,42,30,.65))}
+#startm .sc{font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;border-radius:28px;padding:22px 20px 20px;width:min(560px,94vw);border:3px solid #E9DFCB;background:#FFFDF8}
+#startm h2{font-weight:900;font-size:26px;color:#17342C;margin:0}#startm .sub{color:#4D665D;font-weight:700;margin:2px 0 6px;font-size:14px}
+#startm h3{font-weight:800;color:#17342C;font-size:17px;text-align:center;margin:16px 0 10px}
+#sgrades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#sgrades button{display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-radius:16px;color:#fff;padding:12px 4px;min-height:76px;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .12s}
+#sgrades button:hover{transform:translateY(-3px)}#sgrades button b{font-size:30px;line-height:1;font-weight:900}#sgrades button span{font-size:12.5px;font-weight:700;opacity:.92;margin-top:3px}
+#sgrades button.on{outline:4px solid #17342C;outline-offset:2px;transform:translateY(-3px)}
+#sgrades .g1{background:#2F8FD8}#sgrades .g2{background:#8A5CD6}#sgrades .g3{background:#F59E0B}#sgrades .g4{background:#0EA5B7}#sgrades .g5{background:#5B6CE0}#sgrades .g6{background:#D9467F}#sgrades .g7{background:#22A06B}#sgrades .g8{background:#E07B39}
+#startm .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#startm .modes button{border:2px solid #E9DFCB;background:#FFF8EC;border-radius:18px;padding:14px 10px;font-family:inherit;font-weight:800;font-size:16px;color:#17342C;cursor:pointer;box-shadow:0 4px 0 #E9C98E;text-align:center}
+#startm .modes button.on{border-color:#22A06B;background:#EEF7F2;box-shadow:0 4px 0 #17734C}
+#startm .modes small{display:block;font-weight:700;font-size:12.5px;color:#4D665D;margin-top:4px}
+#startm .go{background:#22A06B;box-shadow:0 5px 0 #17734C;border-radius:18px;font-family:inherit;font-weight:900;font-size:20px;margin-top:18px}
+#spocket{text-align:center;margin-top:10px;font-weight:700}
+@media(max-width:420px){#sgrades{grid-template-columns:repeat(4,1fr);gap:7px}#sgrades button{min-height:66px}#sgrades button b{font-size:24px}}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-size:20px;font-weight:700;background:#bfe3ff;z-index:9}
+</style></head><body>
+<div id="app"></div>
+<div class="top"><div class="pill" id="ttl">TutorIA-város</div><div class="pill" id="coinbox">🪙 <span id="clabel">Érme</span>: <span id="coins">0</span></div><button class="pill" id="lang" type="button">ES</button></div>
+<div class="pill" id="needs"></div><div id="toast"></div><canvas id="mini" width="180" height="152"></canvas>
+<button class="pill" id="wherebtn" type="button">🧭</button><button class="pill" id="viewbtn" type="button">👁️</button><button class="pill" id="albumbtn" type="button">📒</button><div id="joy"><div id="knob"></div></div>
+<button class="big" id="enter" type="button"></button>
+<button class="big" id="exit" type="button"></button>
+<button class="pill hide" id="chatbtn" type="button">💬 Chat</button>
+<div class="bottom"><div id="help"></div><br><div id="demo"></div></div>
+<aside id="panel"><div class="phead"><div><div id="ptitle"></div><span id="pai"></span></div><span style="flex:1"></span><button id="pclose" type="button" aria-label="Bezárás">›</button></div><div id="msgs"></div><div class="pfoot"><input id="inp" type="text"><button id="send" type="button">Küldés</button></div></aside>
+<div class="modal" id="where"><div class="card"><b id="wtitle" style="font-size:20px"></b><div id="wlist"></div><button class="cbtn" id="wclose" type="button"></button></div></div>
+<div class="modal" id="bigmap"><div class="card"><canvas id="bigcv"></canvas><button class="cbtn" id="mclose" type="button"></button></div></div>
+<div class="modal" id="startm"><div class="card sc"><button id="slang" type="button"></button><h2 id="sname"></h2><div class="sub" id="ssub"></div><h3 id="sgrade"></h3><div id="sgrades"></div><h3 id="smode"></h3><div class="modes"><button id="scity" type="button" class="on"></button><button id="splain" type="button"></button></div><div id="splainmsg"></div><div id="spocket"></div><button class="go" id="sgo" type="button"></button></div></div>
+<div class="modal" id="kreszm"><div class="card sc"><h2 id="ktitle"></h2><p id="ktext" style="font-size:17px;line-height:1.45"></p><div id="kbtns"></div><div id="kres"></div></div></div>
+<div class="modal" id="packm"><div class="card" style="text-align:center"><b id="ptitle2" style="font-size:22px"></b><div id="pcard"></div><button class="go" id="stick" type="button"></button></div></div>
+<div class="modal" id="albumm"><div class="card"><b id="atitle" style="font-size:20px"></b><div id="agrid"></div><button class="cbtn" id="aclose" type="button"></button></div></div>
+<div id="loading">🏘️ …</div>
+<script>window.VAROS_CFG = {{ cfg|tojson }};</script>
+<script src="{{ url_for('static', filename='varos/varos.js') }}?v=1"></script>
+</body></html>

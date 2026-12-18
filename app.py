@@ -3995,6 +3995,55 @@ def select_tasks(child_id: int):
     )
 
 
+@app.route("/children/<int:child_id>/varos", methods=["GET"])
+@login_required
+def child_varos(child_id: int):
+    """TutorIA-város (próba). A gyerek SAJÁT évfolyamának tantárgyai épületekben.
+
+    A tantárgylista PONTOSAN úgy készül, mint a tantárgyválasztó oldalon
+    (select_tasks); az óra a meglévő chat oldalon fut (subject/mode/language
+    paraméterekkel), így a lecke, a percek és az érmék ugyanazok, mint a sima
+    tanulásnál. Ez az útvonal csak hozzáadás, meglévő kódot nem módosít.
+    """
+    kapu = _gyerek_kapu(child_id)
+    if kapu:
+        return kapu
+    child = database.get_child_by_id(child_id, session["parent_id"])
+    if not child:
+        abort(404)
+    _sync_switch_on_child_change(child)
+
+    grade_num = _active_grade(child)
+    child_curr = _active_curriculum()
+    subject_options = []
+    if child_curr == "HU":
+        subject_options = get_hu_subjects_for_grade(grade_num)
+    elif grade_num <= 6:
+        try:
+            _curr, subject_options = get_subject_options_for_ui(
+                child_curr, _active_grade_str(child), child.get("region") or "base", g.lang
+            )
+        except Exception as exc:
+            logger.error("child_varos: subject options failed for child %s: %s", child_id, exc)
+            subject_options = []
+    try:
+        erme = int((database.get_wallet(child_id) or {}).get("erme", 0))
+    except Exception:
+        erme = 0
+
+    cfg = {
+        "childId": child_id,
+        "curr": child_curr,
+        "grade": grade_num,
+        "lang": g.lang,
+        "subjects": [{"value": o["value"], "label": o["label"]} for o in subject_options],
+        "chatBase": url_for("child_chat", child_id=child_id),
+        "three": url_for("static", filename="varos/three.module.min.js"),
+        "coins": erme,
+    }
+    return render_template("varos.html", cfg=cfg)
+
+
 @app.route("/children/<int:child_id>/tasks/generate", methods=["POST"])
 @login_required
 def generate_tasks(child_id: int):
