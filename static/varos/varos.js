@@ -583,7 +583,7 @@ function showAlbum(flash) {
   $('atitle').textContent = t('albumT') + ` (${album.length}/${CARDS[L].length})`; $('aclose').textContent = t('close'); $('albumm').classList.add('show');
 }
 $('albumbtn').onclick = () => showAlbum(false); $('aclose').onclick = () => $('albumm').classList.remove('show');
-function leave() { if (current && current.face) { player.rotation.y = current.face === 1 ? 0 : Math.PI; camYaw = player.rotation.y; userHold = 0; player.position.z += current.face * 1.4; /* kilép a járdára; a kamera az utca felől néz rá */ const p = player.position, D = 8.5 * zoom; camOff = 0; camDist = D; camH = (2.6 + D * 0.58) * tilt; camera.position.set(p.x - Math.sin(camYaw) * D, camH, p.z - Math.cos(camYaw) * D); camLook.set(p.x, 0.8, p.z); }   // kilépéskor háttal az ajtónak, a kamera az utca felől
+function leave() { if (current && current.face) { player.rotation.y = current.face === 1 ? 0 : Math.PI; camYaw = player.rotation.y; userHold = 0; player.position.z += current.face * 0.6; /* kilép a járdára; a kamera az utca felől néz rá */ const p = player.position, D = 8.5 * zoom; camOff = 0; camDist = D; camH = (2.6 + D * 0.58) * tilt; camera.position.set(p.x - Math.sin(camYaw) * D, camH, p.z - Math.cos(camYaw) * D); camLook.set(p.x, 0.8, p.z); }   // kilépéskor háttal az ajtónak, a kamera az utca felől
   mode = 'city'; current = null; $('exit').classList.remove('show'); for (const id of ['mini', 'wherebtn', 'viewbtn', 'joy']) $(id).classList.remove('hide'); openChat(false); $('chatbtn').classList.add('hide'); nearDoor = null; }
 $('exit').onclick = leave; $('pclose').onclick = () => openChat(false); $('chatbtn').onclick = () => openChat(true);
 $('enter').onclick = () => { if (nearDoor) enter(nearDoor); };
