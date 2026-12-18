@@ -5,8 +5,8 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 16', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
-    help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba',
+  hu: {title: 'TutorIA-város · váz 17', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+    help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba', computers: 'Számítógépek', pcSoon: 'Itt hamarosan a számítógépen is tanulhatsz!', lend: 'Kölcsönzés', lendSoon: 'Szia! Hamarosan könyvet is kölcsönözhetsz, és hazaviheted.', libHi: 'Szia! Sétálj az olvasóasztalhoz vagy a számítógépekhez, és ott válaszd ki, mit tanulsz.',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
     eye: '👁️ Szemnézet', drone: 'Drónnézet', album: '📒 Album', start: 'Indulás a városba', grade: 'Hányadik osztályos vagy?', gradeN: n => `${n}. osztály`,
@@ -22,7 +22,7 @@ const T = {
     lifeT: 'Esti bevásárlás (pénzbeosztás)', life: 'Anya kért kenyeret és tejet estére. Ennyi érméd van – mire jut?', lifeOk: 'Ügyes! Megvan, ami kellett, és maradt is. +3 érme 🪙',
     pocket: 'Kezdő zsebpénz: 15 érme'},
   es: {title: 'Ciudad TutorIA · esqueleto 12', coins: 'Monedas', demo: 'Esqueleto de prueba – formas simples; la ciudad final usará modelos 3D',
-    help: 'Flechas o arrastra el círculo de abajo: moverse · o toca donde quieras ir', enter: 'Entrar', exit: 'Salir a la ciudad',
+    help: 'Flechas o arrastra el círculo de abajo: moverse · o toca donde quieras ir', enter: 'Entrar', exit: 'Salir a la ciudad', computers: 'Ordenadores', pcSoon: '¡Pronto podrás aprender también en el ordenador!', lend: 'Préstamo', lendSoon: '¡Hola! Pronto podrás llevarte libros prestados a casa.', libHi: '¡Hola! Camina hasta la mesa de lectura o los ordenadores y elige allí qué aprendes.',
     where: '¿Adónde voy?', close: 'Cerrar', ai: '🤖 Profesor IA', send: 'Enviar', ph: 'Escribe al profesor…',
     mock: 'En la versión final aquí responde el profesor real de TutorIA, según el currículo, por escrito o en voz alta.',
     eye: '👁️ Primera persona', drone: 'Vista dron', album: '📒 Álbum', start: 'Entrar en la ciudad', grade: '¿En qué curso estás?', gradeN: n => `${n}º de Primaria`,
@@ -501,7 +501,98 @@ const QUICK = { // gyors próbakérdések a vázhoz, nyelvenként
 };
 const CARDS = {hu: [['👑', 'Mátyás király'], ['📐', 'Pitagorasz'], ['✒️', 'Petőfi Sándor'], ['⛵', 'Kolumbusz'], ['🔭', 'Galilei'], ['🧪', 'Marie Curie'], ['🎻', 'Liszt Ferenc'], ['🏰', 'Hunyadi János'], ['💡', 'Edison'], ['🌍', 'Magellán'], ['🎨', 'Munkácsy'], ['🦁', 'Oroszlán']],
   es: [['👑', 'Isabel la Católica'], ['📐', 'Pitágoras'], ['✒️', 'Cervantes'], ['⛵', 'Colón'], ['🔭', 'Galileo'], ['🧪', 'Marie Curie'], ['🎻', 'Albéniz'], ['🏰', 'El Cid'], ['💡', 'Edison'], ['🌍', 'Elcano'], ['🎨', 'Velázquez'], ['🦁', 'León']]};
+// ===================== BEJÁRHATÓ KÖNYVTÁR (első belső tér) =====================
+// Egyszerű próbaformák: a Tripo-modellek (polc, asztal zöld lámpával, pult, számítógépes asztal…) később ugyanide kerülnek.
+// A gyerek bejárja a termet; az olvasóasztalnál / a számítógépnél választja ki, mit tanul.
+const inside = new THREE.Scene(); inside.background = new THREE.Color(0x2a2420); lights(inside, 14);
+inside.add(new THREE.AmbientLight(0xffe7c4, 0.35));
+const ig = new THREE.Group(); inside.add(ig);
+let icols = [], ispots = [], curSpot = null, cityPos = new THREE.Vector3(), cityYaw = 0, insideB = null;
+const icol = (x, z, w, d, tall) => icols.push({x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, tall});
+const iblocked = (x, z) => icols.some(c => x > c.x0 - 0.35 && x < c.x1 + 0.35 && z > c.z0 - 0.35 && z < c.z1 + 0.35);
+function buildLibrary(b) {
+  ig.clear(); icols = []; ispots = [];
+  const W = 12, Dz = 10, H = 4.4, wood = M(0x7a4e2d), dark = M(0x4a2e1c), cream = M(0xefe4cf), green = M(0x2f6b45);
+  // padló (parketta-csíkok), falak lambériával, mennyezeti gerendák
+  for (let i = -W; i < W; i += 1.2) ig.add(mesh(new THREE.BoxGeometry(1.18, 0.1, 2 * Dz), M(((i / 1.2) | 0) % 2 ? 0x9a6a44 : 0x8c5f3c), i + 0.6, -0.05, 0, false));
+  const wall = (x, z, w, d) => { ig.add(mesh(new THREE.BoxGeometry(w, H, d), cream, x, H / 2, z)); ig.add(mesh(new THREE.BoxGeometry(w + 0.02, 1.1, d + 0.02), wood, x, 0.55, z, false)); icol(x, z, w, d, true); };
+  wall(0, -Dz, 2 * W, 0.3); wall(-W, 0, 0.3, 2 * Dz); wall(W, 0, 0.3, 2 * Dz); wall(-6.75, Dz, 10.5, 0.3); wall(6.75, Dz, 10.5, 0.3);   // bejárat középen
+  for (let x = -W + 2; x < W; x += 4) ig.add(mesh(new THREE.BoxGeometry(0.35, 0.35, 2 * Dz), dark, x, H - 0.2, 0, false));
+  ig.add(mesh(new THREE.BoxGeometry(5, 0.02, 7), M(0x8e2f35), 1, 0.02, 1, false));   // nagy szőnyeg
+  // könyvespolc-sorok (bal oldal), kétoldalas, színes könyvekkel; köztük széles folyosó
+  const books = [], bookCols = [0xb23a48, 0x2f5d8a, 0x3d7a4f, 0xd9a441, 0x6b4c9a, 0x8c5a2b, 0x1f7a7a, 0xc96f3b];
+  const shelfRow = (z) => { const x0 = -W + 0.6, len = 7.6, cx = x0 + len / 2; ig.add(mesh(new THREE.BoxGeometry(len, 2.8, 0.7), wood, cx, 1.4, z)); ig.add(mesh(new THREE.BoxGeometry(len + 0.2, 0.15, 0.85), dark, cx, 2.87, z));
+    for (let lv = 0; lv < 5; lv++) for (const side of [-1, 1]) { let x = x0 + 0.15; while (x < x0 + len - 0.3) { const w = 0.1 + ((x * 37 + lv * 11 + side) % 7 + 7) % 7 * 0.015, h = 0.32 + (((x * 53 + lv) % 5 + 5) % 5) * 0.04; books.push([x + w / 2, 0.22 + lv * 0.53 + h / 2, z + side * 0.36, w, h, bookCols[Math.abs((x * 91 + lv * 7 + side * 3) | 0) % 8]]); x += w + 0.01; } }
+    icol(cx, z, len, 0.8); };
+  for (const z of [-8, -4.8, -1.6, 1.6]) shelfRow(z);
+  { const bm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 0.24), new THREE.MeshStandardMaterial({roughness: 0.8, flatShading: true}), books.length), o = new THREE.Object3D(), c = new THREE.Color();
+    books.forEach(([x, y, z, w, h, col], i) => { o.position.set(x, y, z); o.scale.set(w, h, 1); o.updateMatrix(); bm.setMatrixAt(i, o.matrix); bm.setColorAt(i, c.set(col)); }); ig.add(bm); }
+  ig.add(mesh(new THREE.BoxGeometry(0.08, 3, 0.08), M(0xb08d57), -6, 1.5, -3.2)); ig.add(mesh(new THREE.BoxGeometry(0.08, 3, 0.08), M(0xb08d57), -5.4, 1.5, -3.2));   // gördülő létra
+  for (let k = 0; k < 7; k++) ig.add(mesh(new THREE.BoxGeometry(0.6, 0.05, 0.08), M(0xb08d57), -5.7, 0.3 + k * 0.4, -3.2, false));
+  // olvasóasztalok zöld lámpákkal
+  const table = (x, z) => { ig.add(mesh(new THREE.BoxGeometry(4.2, 0.12, 1.5), wood, x, 0.95, z)); for (const [dx, dz] of [[-1.9, -0.6], [1.9, -0.6], [-1.9, 0.6], [1.9, 0.6]]) ig.add(mesh(new THREE.BoxGeometry(0.12, 0.95, 0.12), dark, x + dx, 0.47, z + dz));
+    for (const dx of [-1, 1]) { ig.add(mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.06, 12), M(0xc9a24a), x + dx, 1.04, z)); ig.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), M(0xc9a24a), x + dx, 1.25, z));
+      const shade = mesh(new THREE.CylinderGeometry(0.1, 0.32, 0.2, 16, 1, true), new THREE.MeshStandardMaterial({color: 0x1f7a44, emissive: 0x1f7a44, emissiveIntensity: 0.5, side: THREE.DoubleSide}), x + dx, 1.45, z); shade.rotation.z = Math.PI / 2; ig.add(shade);
+      const pl = new THREE.PointLight(0xfff0c8, 1.2, 4); pl.position.set(x + dx, 1.3, z); ig.add(pl); }
+    ig.add(mesh(new THREE.BoxGeometry(0.5, 0.04, 0.35), M(0xf4ecd8), x - 0.3, 1.03, z + 0.3)); ig.add(mesh(new THREE.BoxGeometry(0.35, 0.18, 0.25), M(0xb23a48), x + 0.4, 1.1, z - 0.3));
+    for (const dx of [-1.3, 0, 1.3]) for (const s of [-1, 1]) { ig.add(mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), green, x + dx, 0.55, z + s * 1.15)); ig.add(mesh(new THREE.BoxGeometry(0.5, 0.6, 0.08), wood, x + dx, 0.85, z + s * 1.4)); }
+    icol(x, z, 4.4, 1.6); };
+  table(1.5, -3.5); table(1.5, 2.5);
+  // kölcsönzőpult + könyvtáros
+  ig.add(mesh(new THREE.BoxGeometry(3.4, 1.1, 1.1), wood, 7.5, 0.55, 6)); ig.add(mesh(new THREE.BoxGeometry(3.6, 0.08, 1.3), dark, 7.5, 1.14, 6));
+  ig.add(mesh(new THREE.BoxGeometry(0.7, 0.45, 0.05), M(0x22262d), 8.3, 1.42, 6.3)); ig.add(mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.08, 12), M(0xc9a24a), 6.8, 1.22, 6.1)); icol(7.5, 6, 3.6, 1.3);
+  { const lib = chibi({shirt: 0x6b4c9a, pants: 0x2b2b3a, hair: 0x8a8a8a}); lib.position.set(7.5, 0, 5); lib.rotation.y = Math.PI; ig.add(lib); }
+  // számítógépes terem (hátul jobbra), ajtónyílással
+  for (const [x, w] of [[5.25, 2.5], [10.75, 2.5]]) { ig.add(mesh(new THREE.BoxGeometry(w, H, 0.25), M(0xdfe7ee), x, H / 2, -2.2)); icol(x, -2.2, w, 0.25, true); }
+  ig.add(mesh(new THREE.BoxGeometry(0.25, H, 7.8), M(0xdfe7ee), 4, H / 2, -6.1)); icol(4, -6.1, 0.25, 7.8, true);
+  for (const x of [6, 8.3, 10.6]) for (const z of [-8.6, -5.2]) { ig.add(mesh(new THREE.BoxGeometry(1.6, 0.08, 0.8), M(0xd8c3a0), x, 0.8, z)); ig.add(mesh(new THREE.BoxGeometry(0.08, 0.8, 0.7), M(0x9aa3ad), x - 0.7, 0.4, z)); ig.add(mesh(new THREE.BoxGeometry(0.08, 0.8, 0.7), M(0x9aa3ad), x + 0.7, 0.4, z));
+    ig.add(mesh(new THREE.BoxGeometry(0.8, 0.5, 0.05), M(0x1d2330), x, 1.15, z - 0.25)); ig.add(mesh(new THREE.PlaneGeometry(0.72, 0.42), new THREE.MeshStandardMaterial({color: 0x5aa9e6, emissive: 0x3d8fd0, emissiveIntensity: 0.8}), x, 1.15, z - 0.22));
+    ig.add(mesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), M(0x2f6fb4), x, 0.5, z + 0.7)); icol(x, z, 1.6, 0.9); }
+  // olvasósarok: fotelek, állólámpa, növények
+  for (const [x, z, r] of [[-9.5, 7, 0.4], [-7.3, 7.6, -0.4]]) { const a = new THREE.Group(); a.position.set(x, 0, z); a.rotation.y = r; a.add(mesh(new THREE.BoxGeometry(1.1, 0.5, 1), green, 0, 0.35, 0)); a.add(mesh(new THREE.BoxGeometry(1.1, 0.9, 0.25), green, 0, 0.8, -0.45)); for (const s of [-1, 1]) a.add(mesh(new THREE.BoxGeometry(0.2, 0.7, 1), green, s * 0.55, 0.5, 0)); ig.add(a); icol(x, z, 1.2, 1.2); }
+  ig.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.8, 8), M(0x2b2b2b), -11, 0.9, 8.8)); ig.add(mesh(new THREE.ConeGeometry(0.3, 0.35, 16, 1, true), new THREE.MeshStandardMaterial({color: 0xf3e2b0, emissive: 0xf3d58a, emissiveIntensity: 0.6, side: THREE.DoubleSide}), -11, 1.9, 8.8));
+  for (const [x, z] of [[-11, -9.2], [11, 9], [3.5, 9], [-3.5, 9]]) { ig.add(mesh(new THREE.CylinderGeometry(0.3, 0.24, 0.5, 12), M(0xd9c7a8), x, 0.25, z)); ig.add(mesh(new THREE.IcosahedronGeometry(0.55, 0), M(0x3d8a4a), x, 0.95, z)); icol(x, z, 0.7, 0.7); }
+  // helyek, ahol tanulni lehet (a szerver tantárgyai szerint)
+  const subs = subjFor(b.id), digi = subs.find(s => /digit|inform/i.test(s.n)), rest = subs.filter(s => s !== digi);
+  const spot = (x, z, label, act) => ispots.push({x, z, label, act});
+  if (rest[0]) spot(1.5, -1.9, '📖 ' + rest[0].n, () => sitLesson(rest[0]));
+  if (rest[1]) spot(1.5, 4.1, '📖 ' + rest[1].n, () => sitLesson(rest[1]));
+  for (let i = 2; i < rest.length; i++) spot(-2.6, -3.2 + (i - 2) * 3.2, '📚 ' + rest[i].n, () => sitLesson(rest[i]));
+  spot(8.3, -3.6, '💻 ' + (digi ? digi.n : t('computers')), () => digi ? sitLesson(digi) : (openChat(true), $('msgs').innerHTML = '', addMsg('t', t('pcSoon'))));
+  spot(7.5, 4.4, '🛎️ ' + t('lend'), () => { openChat(true); $('msgs').innerHTML = ''; addMsg('t', t('lendSoon')); });
+  if (!subs.length && factsFor(b.id)) spot(1.5, -1.9, '💡 ' + t('moreFact'), () => { openChat(true); $('msgs').innerHTML = ''; lessonChat(b); });
+}
+function sitLesson(s) { openChat(true); $('msgs').innerHTML = ''; addMsg('t', t('today'));
+  const foreign = /idegen|extranjera/i.test((s.value || '') + ' ' + s.n);
+  const modes = lang => addRow([[t('voiceLesson'), () => openLesson(s, 'voice', lang)], [t('chatLesson'), () => openLesson(s, 'chat', lang)]]);
+  addMsg('me', s.n);
+  if (!REAL) { addMsg('t', t('next')(s.n)); return; }
+  if (foreign) { addMsg('t', t('whichLang')); addRow((L === 'es' ? [['angol', 'Inglés'], ['nemet', 'Alemán'], ['francia', 'Francés']] : [['angol', 'Angol'], ['nemet', 'Német'], ['spanyol', 'Spanyol']]).map(([v, n]) => [n, () => { addMsg('me', n); modes(v); }])); }
+  else modes(null); }
+function enterInside(b) {
+  mode = 'inside'; current = b; insideB = b; buildLibrary(b); cityPos.copy(player.position); cityYaw = camYaw;
+  inside.add(player); player.position.set(0, 0, 8.6); player.rotation.y = Math.PI; camYaw = Math.PI; camera.position.set(0, 5.5, 13); camLook.set(0, 0.8, 7);
+  $('enter').classList.remove('show'); $('exit').classList.add('show'); for (const id of ['mini', 'wherebtn', 'viewbtn']) $(id).classList.add('hide'); $('joy').classList.remove('hide');
+  $('ptitle').textContent = loc(b); $('pai').textContent = t('ai'); $('msgs').innerHTML = ''; addMsg('t', t('libHi')); openChat(false); walkT = 0; curSpot = null; }
+function tickInside(dt) {
+  let ix = (keys['arrowright'] || keys['d'] ? 1 : 0) - (keys['arrowleft'] || keys['a'] ? 1 : 0) + joy.x, iy = (keys['arrowup'] || keys['w'] ? 1 : 0) - (keys['arrowdown'] || keys['s'] ? 1 : 0) + joy.y;
+  const im = Math.min(1, Math.hypot(ix, iy)); let moving = false;
+  if (im > 0.15 && !$('panel').classList.contains('open')) { const want = camYaw + Math.atan2(-ix, iy); let dr = want - player.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); player.rotation.y += dr * Math.min(1, dt * 7);
+    const sp = 2.6 * im * dt, nx = player.position.x + Math.sin(player.rotation.y) * sp, nz = player.position.z + Math.cos(player.rotation.y) * sp;
+    if (!iblocked(nx, player.position.z)) player.position.x = nx; if (!iblocked(player.position.x, nz)) player.position.z = nz; moving = true; }
+  if (player.position.z > 9.6) { leave(); return; }   // kisétált az ajtón
+  animate(player, moving, dt);
+  if (moving) { let dy = player.rotation.y - camYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); camYaw += dy * Math.min(1, dt * 1.8); }
+  const p = player.position, fx = Math.sin(camYaw), fz = Math.cos(camYaw); let dist = 5.5;
+  for (let s = 1; s <= 14; s++) { const d = s * 0.4, x = p.x - fx * d, z = p.z - fz * d; if (Math.abs(x) > 11.6 || Math.abs(z) > 9.6 || icols.some(c => c.tall && x > c.x0 - 0.3 && x < c.x1 + 0.3 && z > c.z0 - 0.3 && z < c.z1 + 0.3)) { dist = Math.max(1.6, d - 0.4); break; } }
+  camera.position.lerp(tmp.set(p.x - fx * dist, 2.2 + dist * 0.75, p.z - fz * dist), Math.min(1, dt * 4)); camLook.lerp(tmp.set(p.x + fx * 1.5, 0.9, p.z + fz * 1.5), Math.min(1, dt * 5)); camera.lookAt(camLook);
+  let sp = null; for (const s of ispots) if (Math.hypot(p.x - s.x, p.z - s.z) < 1.5) sp = s;
+  if (sp !== curSpot) { curSpot = sp; const el = $('enter'); if (sp) { el.textContent = sp.label; el.classList.add('show'); } else el.classList.remove('show'); }
+  renderer.render(inside, camera);
+}
+
 function enter(b) {
+  if (b.id === 'konyvtar') return enterInside(b);
   mode = 'room'; current = b; buildRoom(b); $('enter').classList.remove('show'); $('exit').classList.add('show');
   for (const id of ['mini', 'wherebtn', 'viewbtn', 'joy']) $(id).classList.add('hide');
   $('ptitle').textContent = loc(b); $('pai').textContent = SHOPS[b.id] ? '🛒' : t('ai'); $('msgs').innerHTML = '';
@@ -583,10 +674,11 @@ function showAlbum(flash) {
   $('atitle').textContent = t('albumT') + ` (${album.length}/${CARDS[L].length})`; $('aclose').textContent = t('close'); $('albumm').classList.add('show');
 }
 $('albumbtn').onclick = () => showAlbum(false); $('aclose').onclick = () => $('albumm').classList.remove('show');
-function leave() { if (current && current.face) { player.rotation.y = current.face === 1 ? 0 : Math.PI; camYaw = player.rotation.y; userHold = 0; player.position.z += current.face * 0.6; /* kilép a járdára; a kamera az utca felől néz rá */ const p = player.position, D = 8.5 * zoom; camOff = 0; camDist = D; camH = (2.6 + D * 0.58) * tilt; camera.position.set(p.x - Math.sin(camYaw) * D, camH, p.z - Math.cos(camYaw) * D); camLook.set(p.x, 0.8, p.z); }   // kilépéskor háttal az ajtónak, a kamera az utca felől
+function leave() { if (mode === 'inside') { city.add(player); player.position.copy(cityPos); camYaw = cityYaw; curSpot = null; }
+  if (current && current.face) { player.rotation.y = current.face === 1 ? 0 : Math.PI; camYaw = player.rotation.y + Math.PI; userHold = 0; player.position.z += current.face * 0.6; /* kilép a járdára; a kamera az utca felől néz rá */ const p = player.position, D = 8.5 * zoom; camOff = 0; camDist = D; camH = (2.6 + D * 0.58) * tilt; camera.position.set(p.x - Math.sin(camYaw) * D, camH, p.z - Math.cos(camYaw) * D); camLook.set(p.x, 0.8, p.z); }   // kilépéskor háttal az ajtónak, a kamera az utca felől
   mode = 'city'; current = null; $('exit').classList.remove('show'); for (const id of ['mini', 'wherebtn', 'viewbtn', 'joy']) $(id).classList.remove('hide'); openChat(false); $('chatbtn').classList.add('hide'); nearDoor = null; }
 $('exit').onclick = leave; $('pclose').onclick = () => openChat(false); $('chatbtn').onclick = () => openChat(true);
-$('enter').onclick = () => { if (nearDoor) enter(nearDoor); };
+$('enter').onclick = () => { if (mode === 'inside') { if (curSpot) curSpot.act(); return; } if (nearDoor) enter(nearDoor); };
 $('send').onclick = () => { const v = $('inp').value.trim(); if (!v) return; addMsg('me', v); $('inp').value = ''; addMsg('t', t('mock')); };
 $('inp').addEventListener('keydown', e => { if (e.key === 'Enter') $('send').click(); });
 $('viewbtn').onclick = () => { view = view === 'drone' ? 'eye' : 'drone'; applyLang(); };
@@ -683,7 +775,7 @@ function kidBar() { if (grade > 2) return; const opts = BUILDINGS.filter(b => su
   for (const b of opts) { const key = (subjFor(b.id)[0] || {}).n || b.id; if (seen.has(key)) continue; seen.add(key);
     const bt = document.createElement('button'); bt.type = 'button'; bt.style.cssText = 'flex:0 0 auto;width:74px;height:74px;border-radius:18px;padding:2px;overflow:hidden;border:3px solid #fff;background:#2F8FD8;color:#fff;font:800 10.5px/1.1 Nunito,system-ui;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px';
     const e = document.createElement('span'); e.style.fontSize = '30px'; e.textContent = b.emo || '🏠'; const n = document.createElement('span'); n.textContent = ((subjFor(b.id)[0] || {}).n || loc(b)).split(/[ -]/)[0]; bt.append(e, n);
-    bt.onclick = () => { goTo(b.door.x, b.door.z + b.face * 1.3); autoEnter = b; }; bar.append(bt); }
+    bt.onclick = () => { if (mode !== 'city') return; if (Math.hypot(player.position.x - b.door.x, player.position.z - b.door.z) < 2.4) { enter(b); return; } goTo(b.door.x, b.door.z + b.face * 1.3); autoEnter = b; }; bar.append(bt); }
   document.body.append(bar); }
 // ===================== CIKLUS =====================
 function resize() { const w = app.clientWidth, h = app.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 68 : 55; camera.updateProjectionMatrix(); }
@@ -739,7 +831,7 @@ function tick() {
     const onZeb = EX.some(x => EZ.some(z => (Math.abs(px - x) < RW / 2 && Math.abs(Math.abs(pz - z) - (RW / 2 + 1.4)) < 1.3) || (Math.abs(pz - z) < RW / 2 && Math.abs(Math.abs(px - x) - (RW / 2 + 1.4)) < 1.3)));
     if (!onZeb) { lastBrake = time; lastWarn = time; toast(t('carStop')); } }
   for (const w of walkers) { const v = w.userData.v, nx = w.position.x + (v.axis === 'x' ? v.d * 1.2 : 0), nz = w.position.z + (v.axis === 'z' ? v.d * 1.2 : 0), ok = mayStep(w.position.x, w.position.z, nx, nz); if (ok) w.position[v.axis] += v.d * 1.2 * dt; if (Math.abs(w.position[v.axis] - (v.axis === 'x' ? 20 : 0)) > 36) v.d *= -1; w.rotation.y = v.axis === 'z' ? (v.d > 0 ? 0 : Math.PI) : (v.d > 0 ? Math.PI / 2 : -Math.PI / 2); animate(w, ok, dt); }
-  if (mode === 'room') {
+  if (mode === 'inside') { tickInside(dt); } else if (mode === 'room') {
     animate(player, false, dt, true);
     const wide = innerWidth > 760; camera.position.lerp(tmp.set(wide ? 1.6 : 0, 2.2, 3.2), Math.min(1, dt * 3)); camera.lookAt(wide ? 1.6 : 0, 1.4, -4);
     renderer.render(room, camera);
