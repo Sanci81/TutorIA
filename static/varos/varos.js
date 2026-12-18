@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 15', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+  hu: {title: 'TutorIA-város · váz 16', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
     help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
@@ -704,7 +704,7 @@ const KEY = CFG ? 'tutoria_varos_c' + CFG.childId + '_' + L : 'tutoria_varos_v12
 function save() { try { localStorage.setItem(KEY, JSON.stringify({coins, album, solved, day, bought, eatenH, eatenS, outfit, kreszDone, grade, L})); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return; coins = d.coins ?? coins; (d.album || []).forEach(x => album.push(x)); Object.assign(solved, d.solved || {}); day = d.day || 1; bought = d.bought || {}; eatenH = d.eatenH || 0; eatenS = d.eatenS || 0; kreszDone = !!d.kreszDone; grade = d.grade || grade; L = d.L || L; if (d.outfit) { if (d.outfit.cap) wear(d.outfit.cap); if (d.outfit.shirt) wear(d.outfit.shirt); } } catch (e) {} }
 load();
-const clock = new THREE.Clock(); let nearDoor = null; prepFade(); applyLang(); if (CFG) { $('lang').style.display = 'none'; mode = 'city'; setCoins(coins); refreshSigns(); renderNeeds(); kidBar(); } else $('startm').classList.add('show');
+const clock = new THREE.Clock(); let nearDoor = null; applyLang(); if (CFG) { $('lang').style.display = 'none'; mode = 'city'; setCoins(coins); refreshSigns(); renderNeeds(); kidBar(); } else $('startm').classList.add('show');
 let zoom = 1; const setZoom = z => { zoom = Math.max(0.45, Math.min(3.2, z)); };
 addEventListener('wheel', e => { if (mode !== 'city' || e.target !== renderer.domElement) return; e.preventDefault(); setZoom(zoom * (e.deltaY > 0 ? 1.12 : 0.89)); }, {passive: false});
 { const pts = new Map(); let d0 = 0, z0 = 1, moved = false, sx0 = 0, sy0 = 0; const cv = renderer.domElement;
@@ -766,16 +766,18 @@ function tick() {
     animate(player, moving, dt); player.visible = view === 'drone';
     // a drón lassan, simán fordul a figura mögé (nincs „hullámvasút”)
     userHold = Math.max(0, userHold - dt);
-    if (view === 'eye') { let dy = player.rotation.y - camYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); camYaw += dy * Math.min(1, dt * (view === 'eye' ? 20 : 0.9)); }
+    if (view === 'eye' || (moving && userHold <= 0)) { let dy = player.rotation.y - camYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); camYaw += dy * Math.min(1, dt * (view === 'eye' ? 20 : 2.2)); }   // drón: mint aki a gyerek után megy – mögé fordul, vele együtt kanyarodik
     const D = 8.5 * zoom; camOff = 0;
     if (Math.abs(dragYaw) > 1e-4) { const k = dragYaw * Math.min(1, dt * 6); camYaw += k; dragYaw -= k; }
     const a = camYaw + camOff, fx = Math.sin(a), fz = Math.cos(a), p = player.position;
     if (view === 'eye') { camPos.set(p.x + Math.sin(player.rotation.y) * 0.15, 1.5, p.z + Math.cos(player.rotation.y) * 0.15); camLook.set(p.x + Math.sin(player.rotation.y) * 10, 1.3, p.z + Math.cos(player.rotation.y) * 10); camera.position.lerp(camPos, Math.min(1, dt * 14)); }
     else { // a kamera mindig a szabad oldalról nézi a figurát (ha mögötte fal van, oldalra kerül), magasság = dőlés
       // akadály a figura mögött? a kamera legfeljebb a falig jön közel (min. 3,5 m), ha ennél közelebb a fal, a tető fölé emelkedik és onnan néz le – simán, ugrálás nélkül
-      camDist += (D - camDist) * Math.min(1, dt * 3); camH += ((2.6 + camDist * 0.58) * tilt - camH) * Math.min(1, dt * 3);
+      // „rugós kar”: ha fal van a figura mögött, a kamera közelebb jön (a fal elé), sosem megy át rajta és nem repül fel
+      let d0 = 0; for (let s = 1; s <= D * 2.5 && !d0; s++) { const d = s * 0.4, x = p.x - fx * d, z = p.z - fz * d; if (inB(x, z)) d0 = d; }
+      const want = d0 ? Math.max(1.4, d0 - 0.6) : D; camDist += (want - camDist) * Math.min(1, dt * (want < camDist ? 10 : 2)); camH += ((2.2 + camDist * 0.62) * tilt - camH) * Math.min(1, dt * 6);
       camPos.set(p.x - fx * camDist, camH, p.z - fz * camDist); camLook.lerp(tmp.set(p.x + fx * 2, 0.8, p.z + fz * 2), Math.min(1, dt * 3)); camera.position.lerp(camPos, Math.min(1, dt * 1.6)); }
-    camera.lookAt(camLook); if (view === 'drone') { camSteer(dt, moving); updFade(dt); }
+    camera.lookAt(camLook);
     { let ch = false; const cx = camera.position.x, cz = camera.position.z, px = p.x, pz = p.z, vx = px - cx, vz = pz - cz, L2 = vx * vx + vz * vz || 1;
       for (let i = 0; i < TREE.N; i++) { const tx = trees[i][0], tz = trees[i][1]; let k = ((tx - cx) * vx + (tz - cz) * vz) / L2;
         const hide = view === 'drone' && k > 0.45 && k < 0.97 && Math.hypot(cx + vx * k - tx, cz + vz * k - tz) < 1.5 ? 1 : 0;
