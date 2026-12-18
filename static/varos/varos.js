@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 13', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+  hu: {title: 'TutorIA-város · váz 14', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
     help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
@@ -273,7 +273,7 @@ const TREE = (() => {   // többrészes lombkorona + fenyők; egy fa elrejthető
   for (let i = 0; i < N; i++) set(i, true);
   return {N, set, hidden: new Uint8Array(N), flush() { meshes.forEach(m => m.instanceMatrix.needsUpdate = true); }};
 })();
-for (const [x, z] of trees) if (x > AX0 - 1 && x < AX1 + 1 && z > AZ0 - 1 && z < AZ1 + 1) addCol(x, z, 0.6, 0.6);                    // a fákon és lámpaoszlopokon nem lehet átmenni
+for (const [x, z] of trees) if (x > AX0 - 1 && x < AX1 + 1 && z > AZ0 - 1 && z < AZ1 + 1) addCol(x, z, 0.9, 0.9);                    // a fákon és lámpaoszlopokon nem lehet átmenni
 for (const [x, z] of lamps) addCol(x, z, 0.3, 0.3);
 inst(new THREE.CylinderGeometry(0.06, 0.08, 4, 8), M(0x3b3f4a), lamps.map(p => [p[0], 2.15, p[1]]), true);
 inst(new THREE.SphereGeometry(0.22, 10, 8), M(0xfff2b0, {emissive: 0xffe9a0, emissiveIntensity: 0.6}), lamps.map(p => [p[0], 4.2, p[1]]));
@@ -525,12 +525,13 @@ function lessonChat(b) {
   addMsg('t', t('quick') + ' ' + q[0]);
   addRow(q[1].map((o, i) => [o, bt => { addMsg('me', o); if (i === q[2]) { bt.classList.add('good'); if (!solved[L + b.id]) { solved[L + b.id] = 1; save(); addMsg('t', t('goodSticker')); } else addMsg('t', t('done')); } else { bt.classList.add('bad'); addMsg('t', t('again')); } }]));
 }
-function openLesson(s, mdl, lang) {
+function openLesson(s, mdl, lang) { try { openLesson0(s, mdl, lang); } catch (e) { console.error(e); location.href = CFG.chatBase + '?subject=' + encodeURIComponent(s.value) + '&mode=' + encodeURIComponent(mdl) + (lang ? '&language=' + encodeURIComponent(lang) : ''); } }
+function openLesson0(s, mdl, lang) {
   const url = CFG.chatBase + '?subject=' + encodeURIComponent(s.value) + '&mode=' + encodeURIComponent(mdl) + (lang ? '&language=' + encodeURIComponent(lang) : '');
   const ov = document.createElement('div'); ov.id = 'lessonov'; ov.style.cssText = 'position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column';
   const bar = document.createElement('div'); bar.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 12px;background:#17342C;color:#fff;font:700 15px Nunito,system-ui';
   const back = document.createElement('button'); back.type = 'button'; back.textContent = '🏙️ ' + t('backCity'); back.style.cssText = 'background:#2F8FD8;color:#fff;border:0;border-radius:12px;padding:10px 16px;font:800 15px Nunito,system-ui;cursor:pointer';
-  const tt = document.createElement('span'); tt.textContent = loc(current) + ' · ' + s.n; bar.append(back, tt);
+  const tt = document.createElement('span'); tt.textContent = (current ? loc(current) + ' · ' : '') + s.n; bar.append(back, tt);
   const fr = document.createElement('iframe'); fr.src = url; fr.title = s.n; fr.style.cssText = 'flex:1;border:0;width:100%'; fr.allow = 'microphone; autoplay';
   ov.append(bar, fr); document.body.append(ov); const prev = mode; mode = 'lesson';
   back.onclick = () => { ov.remove(); mode = prev; };
@@ -666,6 +667,14 @@ function updFade(dt) { const p = player.position, c = camera.position;
   for (const b of BUILDINGS) { if (!b.mats) continue; let hit = false;
     for (let k = 0.08; k < 0.95 && !hit; k += 0.06) { const x = c.x + (p.x - c.x) * k, y = c.y + (1 - c.y) * k, z = c.z + (p.z - c.z) * k; if (y < b.h + 1 && Math.abs(x - b.x) < b.w / 2 + 0.3 && Math.abs(z - b.z) < b.d / 2 + 0.3) hit = true; }
     const tgt = hit ? 0.22 : 1; if (Math.abs(b.fade - tgt) > 0.01) { b.fade += (tgt - b.fade) * Math.min(1, dt * 6); for (const m of b.mats) { m.opacity = b.fade; m.depthWrite = b.fade > 0.9; } } } }
+let autoEnter = null;
+function kidBar() { if (grade > 2) return; const opts = BUILDINGS.filter(b => subjFor(b.id).length || SHOPS[b.id] || b.id === 'otthon'); const seen = new Set();
+  const bar = document.createElement('div'); bar.id = 'kidbar'; bar.style.cssText = 'position:fixed;right:10px;bottom:70px;z-index:6;display:flex;gap:8px;overflow-x:auto;max-width:calc(100vw - 170px);padding:6px';
+  for (const b of opts) { const key = (subjFor(b.id)[0] || {}).n || b.id; if (seen.has(key) && !SHOPS[b.id]) continue; seen.add(key);
+    const bt = document.createElement('button'); bt.type = 'button'; bt.style.cssText = 'flex:0 0 auto;min-width:78px;height:78px;border-radius:20px;border:3px solid #fff;background:#2F8FD8;color:#fff;font:800 12px Nunito,system-ui;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px';
+    const e = document.createElement('span'); e.style.fontSize = '30px'; e.textContent = b.emo || '🏠'; const n = document.createElement('span'); n.textContent = (subjFor(b.id)[0] || {}).n || loc(b); bt.append(e, n);
+    bt.onclick = () => { goTo(b.door.x, b.door.z); autoEnter = b; }; bar.append(bt); }
+  document.body.append(bar); }
 // ===================== CIKLUS =====================
 function resize() { const w = app.clientWidth, h = app.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 68 : 55; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -685,7 +694,7 @@ const KEY = CFG ? 'tutoria_varos_c' + CFG.childId + '_' + L : 'tutoria_varos_v12
 function save() { try { localStorage.setItem(KEY, JSON.stringify({coins, album, solved, day, bought, eatenH, eatenS, outfit, kreszDone, grade, L})); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return; coins = d.coins ?? coins; (d.album || []).forEach(x => album.push(x)); Object.assign(solved, d.solved || {}); day = d.day || 1; bought = d.bought || {}; eatenH = d.eatenH || 0; eatenS = d.eatenS || 0; kreszDone = !!d.kreszDone; grade = d.grade || grade; L = d.L || L; if (d.outfit) { if (d.outfit.cap) wear(d.outfit.cap); if (d.outfit.shirt) wear(d.outfit.shirt); } } catch (e) {} }
 load();
-const clock = new THREE.Clock(); let nearDoor = null; prepFade(); applyLang(); if (CFG) { $('lang').style.display = 'none'; mode = 'city'; setCoins(coins); refreshSigns(); renderNeeds(); } else $('startm').classList.add('show');
+const clock = new THREE.Clock(); let nearDoor = null; prepFade(); applyLang(); if (CFG) { $('lang').style.display = 'none'; mode = 'city'; setCoins(coins); refreshSigns(); renderNeeds(); kidBar(); } else $('startm').classList.add('show');
 let zoom = 1; const setZoom = z => { zoom = Math.max(0.45, Math.min(3.2, z)); };
 addEventListener('wheel', e => { if (mode !== 'city' || e.target !== renderer.domElement) return; e.preventDefault(); setZoom(zoom * (e.deltaY > 0 ? 1.12 : 0.89)); }, {passive: false});
 { const pts = new Map(); let d0 = 0, z0 = 1, moved = false, sx0 = 0, sy0 = 0; const cv = renderer.domElement;
@@ -708,6 +717,7 @@ const carAt = (x, z) => cars.some(c => { const ax = c.userData.ax, dx = Math.abs
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updLights(time); moveCars(dt, mode === 'city' ? [player.position.x, player.position.z] : null);
+  { const kb = $('kidbar'); if (kb) kb.style.display = mode === 'city' ? 'flex' : 'none'; }
   if (mode === 'city' && !path.length) { walkT += dt; if (walkT > 180) { walkT = 0; nudge(); } }
   for (const b of boats) b.position.y = Math.sin(time * 1.5 + b.position.z) * 0.08;
   if (mode === 'city' && !kreszDone && !kreszOpen && Math.abs(player.position.z - ZZ) < 1.4 && Math.abs(Math.abs(player.position.x - ZX) - (RW / 2 + 0.9)) < 1) openKresz();
@@ -739,6 +749,7 @@ function tick() {
       if (Math.abs(pv) > 0.03) { const sp = 3.1 * pv * dt, nx = player.position.x + Math.sin(player.rotation.y) * sp, nz = player.position.z + Math.cos(player.rotation.y) * sp;
         if (!blockedAt(nx, player.position.z) && !carAt(nx, player.position.z)) player.position.x = nx; if (!blockedAt(player.position.x, nz) && !carAt(player.position.x, nz)) player.position.z = nz; moving = true; }
       let nd = null; for (const b of doors) if (Math.hypot(player.position.x - b.door.x, player.position.z - b.door.z) < 2.2) nd = b;
+      if (autoEnter && nd === autoEnter && !path.length) { const b = autoEnter; autoEnter = null; enter(b); }
       if (nd !== nearDoor) { nearDoor = nd; const el = $('enter'); if (nd) { const s = subjFor(nd.id); el.textContent = `${t('enter')}: ${loc(nd)}` + (SHOPS[nd.id] ? ' 🛒' : s.length ? ' · ' + s.map(x => x.n).join(', ') : ''); el.classList.add('show'); } else el.classList.remove('show'); }
       marker.rotation.z += dt * 2; drawMap($('mini'), false);
     }
@@ -757,7 +768,7 @@ function tick() {
     camera.lookAt(camLook); if (view === 'drone') updFade(dt);
     { let ch = false; const cx = camera.position.x, cz = camera.position.z, px = p.x, pz = p.z, vx = px - cx, vz = pz - cz, L2 = vx * vx + vz * vz || 1;
       for (let i = 0; i < TREE.N; i++) { const tx = trees[i][0], tz = trees[i][1]; let k = ((tx - cx) * vx + (tz - cz) * vz) / L2;
-        const hide = (view === 'drone' && k > -0.35 && k < 1.08 && Math.hypot(cx + vx * k - tx, cz + vz * k - tz) < 2.6) || Math.hypot(cx - tx, cz - tz) < 2.8 ? 1 : 0;
+        const hide = view === 'drone' && k > 0.45 && k < 0.97 && Math.hypot(cx + vx * k - tx, cz + vz * k - tz) < 1.5 ? 1 : 0;
         if (hide !== TREE.hidden[i]) { TREE.hidden[i] = hide; TREE.set(i, !hide); ch = true; } }
       if (ch) TREE.flush(); }
     sun.position.set(p.x + 30, 50, p.z + 20); sun.target.position.set(p.x, 0, p.z);
