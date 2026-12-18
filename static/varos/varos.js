@@ -5,8 +5,8 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 18', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
-    help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba', computers: 'Számítógépek', pcSoon: 'Itt hamarosan a számítógépen is tanulhatsz!', lend: 'Kölcsönzés', lendSoon: 'Szia! Hamarosan könyvet is kölcsönözhetsz, és hazaviheted.', libHi: 'Szia! Sétálj az olvasóasztalhoz vagy a számítógépekhez, és ott válaszd ki, mit tanulsz.',
+  hu: {title: 'TutorIA-város · váz 19', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+    help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', kidGo: 'Tanulni megyek!', enter: 'Belépek', exit: 'Kilépés a városba', computers: 'Számítógépek', pcSoon: 'Itt hamarosan a számítógépen is tanulhatsz!', lend: 'Kölcsönzés', lendSoon: 'Szia! Hamarosan könyvet is kölcsönözhetsz, és hazaviheted.', libHi: 'Szia! Sétálj az olvasóasztalhoz vagy a számítógépekhez, és ott válaszd ki, mit tanulsz.',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
     eye: '👁️ Szemnézet', drone: 'Drónnézet', album: '📒 Album', start: 'Indulás a városba', grade: 'Hányadik osztályos vagy?', gradeN: n => `${n}. osztály`,
@@ -22,7 +22,7 @@ const T = {
     lifeT: 'Esti bevásárlás (pénzbeosztás)', life: 'Anya kért kenyeret és tejet estére. Ennyi érméd van – mire jut?', lifeOk: 'Ügyes! Megvan, ami kellett, és maradt is. +3 érme 🪙',
     pocket: 'Kezdő zsebpénz: 15 érme'},
   es: {title: 'Ciudad TutorIA · esqueleto 12', coins: 'Monedas', demo: 'Esqueleto de prueba – formas simples; la ciudad final usará modelos 3D',
-    help: 'Flechas o arrastra el círculo de abajo: moverse · o toca donde quieras ir', enter: 'Entrar', exit: 'Salir a la ciudad', computers: 'Ordenadores', pcSoon: '¡Pronto podrás aprender también en el ordenador!', lend: 'Préstamo', lendSoon: '¡Hola! Pronto podrás llevarte libros prestados a casa.', libHi: '¡Hola! Camina hasta la mesa de lectura o los ordenadores y elige allí qué aprendes.',
+    help: 'Flechas o arrastra el círculo de abajo: moverse · o toca donde quieras ir', kidGo: '¡Voy a aprender!', enter: 'Entrar', exit: 'Salir a la ciudad', computers: 'Ordenadores', pcSoon: '¡Pronto podrás aprender también en el ordenador!', lend: 'Préstamo', lendSoon: '¡Hola! Pronto podrás llevarte libros prestados a casa.', libHi: '¡Hola! Camina hasta la mesa de lectura o los ordenadores y elige allí qué aprendes.',
     where: '¿Adónde voy?', close: 'Cerrar', ai: '🤖 Profesor IA', send: 'Enviar', ph: 'Escribe al profesor…',
     mock: 'En la versión final aquí responde el profesor real de TutorIA, según el currículo, por escrito o en voz alta.',
     eye: '👁️ Primera persona', drone: 'Vista dron', album: '📒 Álbum', start: 'Entrar en la ciudad', grade: '¿En qué curso estás?', gradeN: n => `${n}º de Primaria`,
@@ -486,7 +486,6 @@ function goTo(x, z) { walkT = 0; const p = findPath(player.position.x, player.po
 function tapGo(e) {
   if (mode !== 'city') return; const r = renderer.domElement.getBoundingClientRect();
   v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(v2, camera);
-  const bh = ray.intersectObjects(badges, false); if (bh.length) { badgeGo(bh[0].object.userData.b); return; }   // koppintás a lebegő jelvényre → odamegy és belép
   if (ray.ray.intersectPlane(plane, hit)) goTo(hit.x, hit.z);
 }
 function blockedAt(x, z) { if (x < COAST + 1 || x > GX1 || z < GZ0 || z > GZ1) return true; return colliders.some(c => x > c.x0 - 0.35 && x < c.x1 + 0.35 && z > c.z0 - 0.35 && z < c.z1 + 0.35); }
@@ -782,10 +781,19 @@ function badgeTex(emo, label) { const c = document.createElement('canvas'); c.wi
   g.font = '110px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emo, 128, 122);
   g.font = '800 30px Nunito,system-ui'; const tw = g.measureText(label).width + 28; g.fillStyle = '#17342C'; g.beginPath(); g.roundRect(128 - tw / 2, 262, tw, 36, 18); g.fill(); g.fillStyle = '#fff'; g.fillText(label, 128, 281);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-function kidBar() { const big = grade <= 2, seen = new Set();
-  for (const b of BUILDINGS) { const s = subjFor(b.id); if (!s.length) continue; const key = s[0].n; if (seen.has(key)) continue; seen.add(key);
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: badgeTex(b.emo || '📘', s[0].n.split(/[ -]/)[0]), depthTest: false, transparent: true}));
-    const sc = big ? 5.2 : 3.4; sp.scale.set(sc, sc * 300 / 256, 1); sp.position.set(b.x, b.h + sc * 0.75 + 1.2, b.z); sp.renderOrder = 10; sp.userData.b = b; sp.userData.y0 = sp.position.y; city.add(sp); badges.push(sp); } }
+function kidBar() { if (grade > 2) return;
+  const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'kidgo'; btn.textContent = '🎒'; btn.title = t('kidGo');
+  btn.style.cssText = 'position:fixed;right:16px;bottom:96px;z-index:7;width:96px;height:96px;border-radius:50%;border:5px solid #fff;background:#F59E0B;font-size:50px;box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer;animation:kidp 1.6s ease-in-out infinite';
+  const st = document.createElement('style'); st.textContent = '@keyframes kidp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}'; document.head.append(st);
+  btn.onclick = () => { if (mode !== 'city') return; const ov = document.createElement('div'); ov.id = 'kidmenu'; ov.style.cssText = 'position:fixed;inset:0;z-index:40;background:rgba(23,52,44,.88);display:flex;flex-wrap:wrap;gap:16px;align-content:center;justify-content:center;padding:20px;overflow:auto';
+    const seen = new Set(), cols = ['#2F8FD8', '#8A5CD6', '#F59E0B', '#0EA5B7', '#5B6CE0', '#D9467F', '#22A06B', '#E07B39'];
+    for (const b of BUILDINGS) { const s = subjFor(b.id); if (!s.length || seen.has(s[0].n)) continue; seen.add(s[0].n);
+      const c = document.createElement('button'); c.type = 'button'; c.style.cssText = `width:150px;height:150px;border-radius:28px;border:5px solid #fff;background:${cols[seen.size % cols.length]};color:#fff;font:800 17px Nunito,system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)`;
+      const e = document.createElement('span'); e.style.fontSize = '64px'; e.textContent = b.emo || '📘'; const n = document.createElement('span'); n.textContent = s[0].n.split(/[ -]/)[0]; if (n.textContent.length > 11) n.style.fontSize = '13px'; c.append(e, n);
+      c.onclick = () => { ov.remove(); badgeGo(b); }; ov.append(c); }
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.style.cssText = 'position:fixed;top:14px;right:18px;width:56px;height:56px;border-radius:50%;border:0;background:#fff;font-size:26px;cursor:pointer'; x.onclick = () => ov.remove(); ov.append(x);
+    document.body.append(ov); };
+  document.body.append(btn); }
 function badgeGo(b) { if (mode !== 'city') return; if (grade <= 2) { const s = subjFor(b.id); kidTarget = s.length ? s[0].n : null; } if (Math.hypot(player.position.x - b.door.x, player.position.z - b.door.z) < 2.4) { enter(b); return; } goTo(b.door.x, b.door.z + b.face * 1.3); autoEnter = b; }
 // ===================== CIKLUS =====================
 function resize() { const w = app.clientWidth, h = app.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 68 : 55; camera.updateProjectionMatrix(); }
@@ -807,12 +815,12 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify({coins, album, 
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return; coins = d.coins ?? coins; (d.album || []).forEach(x => album.push(x)); Object.assign(solved, d.solved || {}); day = d.day || 1; bought = d.bought || {}; eatenH = d.eatenH || 0; eatenS = d.eatenS || 0; kreszDone = !!d.kreszDone; grade = d.grade || grade; L = d.L || L; if (d.outfit) { if (d.outfit.cap) wear(d.outfit.cap); if (d.outfit.shirt) wear(d.outfit.shirt); } } catch (e) {} }
 load();
 const clock = new THREE.Clock(); let nearDoor = null; applyLang(); if (CFG) { $('lang').style.display = 'none'; mode = 'city'; setCoins(coins); refreshSigns(); renderNeeds(); kidBar(); } else $('startm').classList.add('show');
-let zoom = 1; const setZoom = z => { zoom = Math.max(0.45, Math.min(3.2, z)); };
-addEventListener('wheel', e => { if (mode !== 'city' || e.target !== renderer.domElement) return; e.preventDefault(); setZoom(zoom * (e.deltaY > 0 ? 1.12 : 0.89)); }, {passive: false});
+let zoom = 1, zoomT = 1; const setZoom = z => { zoomT = Math.max(0.6, Math.min(2.6, z)); };
+addEventListener('wheel', e => { if (mode !== 'city' || e.target !== renderer.domElement) return; e.preventDefault(); setZoom(zoomT * Math.exp(Math.max(-0.12, Math.min(0.12, e.deltaY * 0.0012)))); }, {passive: false});
 { const pts = new Map(); let d0 = 0, z0 = 1, moved = false, sx0 = 0, sy0 = 0; const cv = renderer.domElement;
   cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [p, q] = [...pts.values()]; d0 = Math.hypot(p[0] - q[0], p[1] - q[1]); z0 = zoom; moved = true; } else { moved = false; sx0 = e.clientX; sy0 = e.clientY; } });
   cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const old = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size === 1 && moved && mode === 'city' && view === 'drone') { dragYaw -= (e.clientX - old[0]) * 0.0045; tilt = Math.max(0.45, Math.min(2.2, tilt + (e.clientY - old[1]) * 0.003)); userHold = 4; }   /* húzás: forgatás (mint a Google Maps) */ if (pts.size === 2 && d0) { const [p, q] = [...pts.values()]; setZoom(z0 * d0 / Math.max(20, Math.hypot(p[0] - q[0], p[1] - q[1]))); } else if (Math.hypot(e.clientX - sx0, e.clientY - sy0) > 10) moved = true; });
+    if (pts.size === 1 && moved && mode === 'city' && view === 'drone') { camYaw -= Math.max(-0.05, Math.min(0.05, (e.clientX - old[0]) * 0.0025)); tilt = Math.max(0.7, Math.min(1.8, tilt + (e.clientY - old[1]) * 0.002)); userHold = 4; }   /* húzás: forgatás (mint a Google Maps) */ if (pts.size === 2 && d0) { const [p, q] = [...pts.values()]; setZoom(z0 * d0 / Math.max(20, Math.hypot(p[0] - q[0], p[1] - q[1]))); } else if (Math.hypot(e.clientX - sx0, e.clientY - sy0) > 10) moved = true; });
   const up = e => { const was = pts.size; pts.delete(e.pointerId); if (pts.size < 2) d0 = 0; if (was === 1 && !moved) tapGo(e); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); moved = true; }); }
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tmp = new THREE.Vector3();
 let camH = 7.5, camDist = 8.5, camOff = 0, offT = 0, tilt = 1, userHold = 0, dragYaw = 0;
@@ -829,7 +837,7 @@ const carAt = (x, z) => cars.some(c => { const ax = c.userData.ax, dx = Math.abs
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updLights(time); moveCars(dt, mode === 'city' ? [player.position.x, player.position.z] : null);
-  { const tb = Math.sin(time * 2.2) * 0.25; for (const s of badges) s.position.y = s.userData.y0 + tb; }
+  { const kg = $('kidgo'); if (kg) kg.style.display = mode === 'city' ? '' : 'none'; }
   if (mode === 'city' && !path.length) { walkT += dt; if (walkT > 180) { walkT = 0; nudge(); } }
   for (const b of boats) b.position.y = Math.sin(time * 1.5 + b.position.z) * 0.08;
   if (mode === 'city' && !kreszDone && !kreszOpen && Math.abs(player.position.z - ZZ) < 1.4 && Math.abs(Math.abs(player.position.x - ZX) - (RW / 2 + 0.9)) < 1) openKresz();
@@ -859,7 +867,8 @@ function tick() {
       if (want !== null) { let dr = want - player.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); player.rotation.y += dr * Math.min(1, dt * 5); if (Math.abs(dr) > 1.4) spd *= 0.3; }
       pv += (spd - pv) * Math.min(1, dt * (Math.abs(spd) > Math.abs(pv) ? 3.5 : 6));
       if (Math.abs(pv) > 0.03) { const sp = 3.1 * pv * dt, nx = player.position.x + Math.sin(player.rotation.y) * sp, nz = player.position.z + Math.cos(player.rotation.y) * sp;
-        if (!blockedAt(nx, player.position.z) && !carAt(nx, player.position.z)) player.position.x = nx; if (!blockedAt(player.position.x, nz) && !carAt(player.position.x, nz)) player.position.z = nz; moving = true; }
+        const stuck = blockedAt(player.position.x, player.position.z);   // ha beszorult, szabadon kiléphet
+        if ((stuck || !blockedAt(nx, player.position.z)) && !carAt(nx, player.position.z)) player.position.x = nx; if ((stuck || !blockedAt(player.position.x, nz)) && !carAt(player.position.x, nz)) player.position.z = nz; moving = true; }
       let nd = null; for (const b of doors) if (Math.hypot(player.position.x - b.door.x, player.position.z - b.door.z) < 2.2) nd = b;
       if (autoEnter && nd === autoEnter && !path.length) { const b = autoEnter; autoEnter = null; enter(b); }
       if (nd !== nearDoor) { nearDoor = nd; const el = $('enter'); if (nd) { const s = subjFor(nd.id); el.textContent = `${t('enter')}: ${loc(nd)}` + (SHOPS[nd.id] ? ' 🛒' : s.length ? ' · ' + s.map(x => x.n).join(', ') : ''); el.classList.add('show'); } else el.classList.remove('show'); }
@@ -869,7 +878,7 @@ function tick() {
     // a drón lassan, simán fordul a figura mögé (nincs „hullámvasút”)
     userHold = Math.max(0, userHold - dt);
     if (view === 'eye' || (moving && userHold <= 0)) { let dy = player.rotation.y - camYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); camYaw += dy * Math.min(1, dt * (view === 'eye' ? 20 : 2.2)); }   // drón: mint aki a gyerek után megy – mögé fordul, vele együtt kanyarodik
-    const D = 8.5 * zoom; camOff = 0;
+    zoom += (zoomT - zoom) * Math.min(1, dt * 4); const D = 8.5 * zoom; camOff = 0;
     if (Math.abs(dragYaw) > 1e-4) { const k = dragYaw * Math.min(1, dt * 6); camYaw += k; dragYaw -= k; }
     const a = camYaw + camOff, fx = Math.sin(a), fz = Math.cos(a), p = player.position;
     if (view === 'eye') { camPos.set(p.x + Math.sin(player.rotation.y) * 0.15, 1.5, p.z + Math.cos(player.rotation.y) * 0.15); camLook.set(p.x + Math.sin(player.rotation.y) * 10, 1.3, p.z + Math.cos(player.rotation.y) * 10); camera.position.lerp(camPos, Math.min(1, dt * 14)); }
