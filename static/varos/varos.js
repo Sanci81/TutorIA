@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 17', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+  hu: {title: 'TutorIA-város · váz 18', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
     help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba', computers: 'Számítógépek', pcSoon: 'Itt hamarosan a számítógépen is tanulhatsz!', lend: 'Kölcsönzés', lendSoon: 'Szia! Hamarosan könyvet is kölcsönözhetsz, és hazaviheted.', libHi: 'Szia! Sétálj az olvasóasztalhoz vagy a számítógépekhez, és ott válaszd ki, mit tanulsz.',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
@@ -486,6 +486,7 @@ function goTo(x, z) { walkT = 0; const p = findPath(player.position.x, player.po
 function tapGo(e) {
   if (mode !== 'city') return; const r = renderer.domElement.getBoundingClientRect();
   v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(v2, camera);
+  const bh = ray.intersectObjects(badges, false); if (bh.length) { badgeGo(bh[0].object.userData.b); return; }   // koppintás a lebegő jelvényre → odamegy és belép
   if (ray.ray.intersectPlane(plane, hit)) goTo(hit.x, hit.z);
 }
 function blockedAt(x, z) { if (x < COAST + 1 || x > GX1 || z < GZ0 || z > GZ1) return true; return colliders.some(c => x > c.x0 - 0.35 && x < c.x1 + 0.35 && z > c.z0 - 0.35 && z < c.z1 + 0.35); }
@@ -507,7 +508,7 @@ const CARDS = {hu: [['👑', 'Mátyás király'], ['📐', 'Pitagorasz'], ['✒�
 const inside = new THREE.Scene(); inside.background = new THREE.Color(0x2a2420); lights(inside, 14);
 inside.add(new THREE.AmbientLight(0xffe7c4, 0.35));
 const ig = new THREE.Group(); inside.add(ig);
-let icols = [], ispots = [], curSpot = null, cityPos = new THREE.Vector3(), cityYaw = 0, insideB = null;
+let kidTarget = null, glide = null, icols = [], ispots = [], curSpot = null, cityPos = new THREE.Vector3(), cityYaw = 0, insideB = null;
 const icol = (x, z, w, d, tall) => icols.push({x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, tall});
 const iblocked = (x, z) => icols.some(c => x > c.x0 - 0.35 && x < c.x1 + 0.35 && z > c.z0 - 0.35 && z < c.z1 + 0.35);
 function buildLibrary(b) {
@@ -554,11 +555,11 @@ function buildLibrary(b) {
   for (const [x, z] of [[-11, -9.2], [11, 9], [3.5, 9], [-3.5, 9]]) { ig.add(mesh(new THREE.CylinderGeometry(0.3, 0.24, 0.5, 12), M(0xd9c7a8), x, 0.25, z)); ig.add(mesh(new THREE.IcosahedronGeometry(0.55, 0), M(0x3d8a4a), x, 0.95, z)); icol(x, z, 0.7, 0.7); }
   // helyek, ahol tanulni lehet (a szerver tantárgyai szerint)
   const subs = subjFor(b.id), digi = subs.find(s => /digit|inform/i.test(s.n)), rest = subs.filter(s => s !== digi);
-  const spot = (x, z, label, act) => ispots.push({x, z, label, act});
-  if (rest[0]) spot(1.5, -1.9, '📖 ' + rest[0].n, () => sitLesson(rest[0]));
-  if (rest[1]) spot(1.5, 4.1, '📖 ' + rest[1].n, () => sitLesson(rest[1]));
-  for (let i = 2; i < rest.length; i++) spot(-2.6, -3.2 + (i - 2) * 3.2, '📚 ' + rest[i].n, () => sitLesson(rest[i]));
-  spot(8.3, -3.6, '💻 ' + (digi ? digi.n : t('computers')), () => digi ? sitLesson(digi) : (openChat(true), $('msgs').innerHTML = '', addMsg('t', t('pcSoon'))));
+  const spot = (x, z, label, act, s, via) => ispots.push({x, z, label, act, s, via});
+  if (rest[0]) spot(1.5, -1.9, '📖 ' + rest[0].n, () => sitLesson(rest[0]), rest[0], [[-1.4, 6], [-1.4, -1.9]]);
+  if (rest[1]) spot(1.5, 4.1, '📖 ' + rest[1].n, () => sitLesson(rest[1]), rest[1], [[1.5, 6]]);
+  for (let i = 2; i < rest.length; i++) spot(-2.6, -3.2 + (i - 2) * 3.2, '📚 ' + rest[i].n, () => sitLesson(rest[i]), rest[i], [[-2.6, 6]]);
+  spot(8.3, -3.6, '💻 ' + (digi ? digi.n : t('computers')), () => digi ? sitLesson(digi) : (openChat(true), $('msgs').innerHTML = '', addMsg('t', t('pcSoon'))), digi, [[4.6, 7.4], [4.6, -1], [8.3, -1]]);
   spot(7.5, 4.4, '🛎️ ' + t('lend'), () => { openChat(true); $('msgs').innerHTML = ''; addMsg('t', t('lendSoon')); });
   if (!subs.length && factsFor(b.id)) spot(1.5, -1.9, '💡 ' + t('moreFact'), () => { openChat(true); $('msgs').innerHTML = ''; lessonChat(b); });
 }
@@ -573,11 +574,14 @@ function enterInside(b) {
   mode = 'inside'; current = b; insideB = b; buildLibrary(b); cityPos.copy(player.position); cityYaw = camYaw;
   inside.add(player); player.position.set(0, 0, 8.6); player.rotation.y = Math.PI; camYaw = Math.PI; camera.position.set(0, 5.5, 13); camLook.set(0, 0.8, 7);
   $('enter').classList.remove('show'); $('exit').classList.add('show'); for (const id of ['mini', 'wherebtn', 'viewbtn']) $(id).classList.add('hide'); $('joy').classList.remove('hide');
-  $('ptitle').textContent = loc(b); $('pai').textContent = t('ai'); $('msgs').innerHTML = ''; addMsg('t', t('libHi')); openChat(false); walkT = 0; curSpot = null; }
+  $('ptitle').textContent = loc(b); $('pai').textContent = t('ai'); $('msgs').innerHTML = ''; addMsg('t', t('libHi')); openChat(false); walkT = 0; curSpot = null;
+  if (kidTarget) { const sp = ispots.find(s => s.s && s.s.n === kidTarget) || ispots.find(s => s.s); kidTarget = null; if (sp) glide = {pts: [...(sp.via || []), [sp.x, sp.z]], sp}; } }
 function tickInside(dt) {
   let ix = (keys['arrowright'] || keys['d'] ? 1 : 0) - (keys['arrowleft'] || keys['a'] ? 1 : 0) + joy.x, iy = (keys['arrowup'] || keys['w'] ? 1 : 0) - (keys['arrowdown'] || keys['s'] ? 1 : 0) + joy.y;
   const im = Math.min(1, Math.hypot(ix, iy)); let moving = false;
-  if (im > 0.15 && !$('panel').classList.contains('open')) { const want = camYaw + Math.atan2(-ix, iy); let dr = want - player.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); player.rotation.y += dr * Math.min(1, dt * 7);
+  if (glide) { const [gx, gz] = glide.pts[0], dx = gx - player.position.x, dz = gz - player.position.z, d = Math.hypot(dx, dz);   // automata séta (kicsik)
+    if (d < 0.15) { glide.pts.shift(); if (!glide.pts.length) { const sp = glide.sp; glide = null; sp.act(); } } else { player.rotation.y = Math.atan2(dx, dz); const st = Math.min(d, 2.4 * dt); player.position.x += dx / d * st; player.position.z += dz / d * st; moving = true; } }
+  else if (im > 0.15 && !$('panel').classList.contains('open')) { const want = camYaw + Math.atan2(-ix, iy); let dr = want - player.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); player.rotation.y += dr * Math.min(1, dt * 7);
     const sp = 2.6 * im * dt, nx = player.position.x + Math.sin(player.rotation.y) * sp, nz = player.position.z + Math.cos(player.rotation.y) * sp;
     if (!iblocked(nx, player.position.z)) player.position.x = nx; if (!iblocked(player.position.x, nz)) player.position.z = nz; moving = true; }
   if (player.position.z > 9.6) { leave(); return; }   // kisétált az ajtón
@@ -605,6 +609,7 @@ function lessonChat(b) {
   const subs = subjFor(b.id);
   if (!subs.length && factsFor(b.id)) { const f = factsFor(b.id), mg = minGrade(b.id); addMsg('t', t('explore')(mg)); let k = 0; const show = () => { addMsg('t', '💡 ' + f[k % f.length]); k++; }; show(); addRow([[t('moreFact'), () => show()]]); return; }
   if (!subs.length) { if (b.id === 'otthon') return; const mg = minGrade(b.id); addMsg('t', mg ? t('closed')(SUBJECTS[L].find(s => s.b.includes(b.id)).n, mg) : t('nothere')); return; }
+  if (REAL && grade <= 2 && kidTarget) { const s = subs.find(x => x.n === kidTarget) || subs[0]; kidTarget = null; sitLesson(s); return; }
   if (REAL) { addMsg('t', t('today')); for (const s of subs) { const foreign = /idegen|extranjera/i.test(s.value + ' ' + s.n);
       addRow([[s.n, () => { addMsg('me', s.n);
         const modes = lang => addRow([[t('voiceLesson'), () => openLesson(s, 'voice', lang)], [t('chatLesson'), () => openLesson(s, 'chat', lang)]]);
@@ -770,13 +775,18 @@ function updFade(dt) { const p = player.position, c = camera.position;
     hit = rotT === null && blocks(b, c.x, c.y, c.z);   // forgás közben nem halványít
     const tgt = hit ? 0.22 : 1; if (Math.abs(b.fade - tgt) > 0.01) { b.fade += (tgt - b.fade) * Math.min(1, dt * 6); for (const m of b.mats) { m.opacity = b.fade; m.depthWrite = b.fade > 0.9; } } } }
 let autoEnter = null;
-function kidBar() { if (grade > 2) return; const opts = BUILDINGS.filter(b => subjFor(b.id).length); const seen = new Set();
-  const bar = document.createElement('div'); bar.id = 'kidbar'; bar.style.cssText = 'position:fixed;right:10px;bottom:70px;z-index:6;display:flex;gap:8px;overflow-x:auto;max-width:calc(100vw - 170px);padding:6px;flex-wrap:wrap;justify-content:flex-end';
-  for (const b of opts) { const key = (subjFor(b.id)[0] || {}).n || b.id; if (seen.has(key)) continue; seen.add(key);
-    const bt = document.createElement('button'); bt.type = 'button'; bt.style.cssText = 'flex:0 0 auto;width:74px;height:74px;border-radius:18px;padding:2px;overflow:hidden;border:3px solid #fff;background:#2F8FD8;color:#fff;font:800 10.5px/1.1 Nunito,system-ui;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px';
-    const e = document.createElement('span'); e.style.fontSize = '30px'; e.textContent = b.emo || '🏠'; const n = document.createElement('span'); n.textContent = ((subjFor(b.id)[0] || {}).n || loc(b)).split(/[ -]/)[0]; bt.append(e, n);
-    bt.onclick = () => { if (mode !== 'city') return; if (Math.hypot(player.position.x - b.door.x, player.position.z - b.door.z) < 2.4) { enter(b); return; } goTo(b.door.x, b.door.z + b.face * 1.3); autoEnter = b; }; bar.append(bt); }
-  document.body.append(bar); }
+const badges = [];
+function badgeTex(emo, label) { const c = document.createElement('canvas'); c.width = 256; c.height = 300; const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(128, 118, 106, 0, 7); g.fill(); g.lineWidth = 14; g.strokeStyle = '#2F8FD8'; g.stroke();
+  g.beginPath(); g.moveTo(98, 214); g.lineTo(158, 214); g.lineTo(128, 252); g.closePath(); g.fillStyle = '#2F8FD8'; g.fill();
+  g.font = '110px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emo, 128, 122);
+  g.font = '800 30px Nunito,system-ui'; const tw = g.measureText(label).width + 28; g.fillStyle = '#17342C'; g.beginPath(); g.roundRect(128 - tw / 2, 262, tw, 36, 18); g.fill(); g.fillStyle = '#fff'; g.fillText(label, 128, 281);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function kidBar() { const big = grade <= 2, seen = new Set();
+  for (const b of BUILDINGS) { const s = subjFor(b.id); if (!s.length) continue; const key = s[0].n; if (seen.has(key)) continue; seen.add(key);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: badgeTex(b.emo || '📘', s[0].n.split(/[ -]/)[0]), depthTest: false, transparent: true}));
+    const sc = big ? 5.2 : 3.4; sp.scale.set(sc, sc * 300 / 256, 1); sp.position.set(b.x, b.h + sc * 0.75 + 1.2, b.z); sp.renderOrder = 10; sp.userData.b = b; sp.userData.y0 = sp.position.y; city.add(sp); badges.push(sp); } }
+function badgeGo(b) { if (mode !== 'city') return; if (grade <= 2) { const s = subjFor(b.id); kidTarget = s.length ? s[0].n : null; } if (Math.hypot(player.position.x - b.door.x, player.position.z - b.door.z) < 2.4) { enter(b); return; } goTo(b.door.x, b.door.z + b.face * 1.3); autoEnter = b; }
 // ===================== CIKLUS =====================
 function resize() { const w = app.clientWidth, h = app.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 68 : 55; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -819,7 +829,7 @@ const carAt = (x, z) => cars.some(c => { const ax = c.userData.ax, dx = Math.abs
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updLights(time); moveCars(dt, mode === 'city' ? [player.position.x, player.position.z] : null);
-  { const kb = $('kidbar'); if (kb) kb.style.display = mode === 'city' ? 'flex' : 'none'; }
+  { const tb = Math.sin(time * 2.2) * 0.25; for (const s of badges) s.position.y = s.userData.y0 + tb; }
   if (mode === 'city' && !path.length) { walkT += dt; if (walkT > 180) { walkT = 0; nudge(); } }
   for (const b of boats) b.position.y = Math.sin(time * 1.5 + b.position.z) * 0.08;
   if (mode === 'city' && !kreszDone && !kreszOpen && Math.abs(player.position.z - ZZ) < 1.4 && Math.abs(Math.abs(player.position.x - ZX) - (RW / 2 + 0.9)) < 1) openKresz();
