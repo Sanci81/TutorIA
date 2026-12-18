@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 12', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+  hu: {title: 'TutorIA-város · váz 13', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
     help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', enter: 'Belépek', exit: 'Kilépés a városba',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
@@ -354,7 +354,7 @@ function moveCars(dt, ped) { pedBrake = false; if (ped && !roadAt(ped[0], ped[1]
 // --------- a belépős épületek ---------
 const doors = [], signs = [];
 for (const b of BUILDINGS) {
-  const g = new THREE.Group(); g.position.set(b.x, 0, b.z); g.rotation.y = b.face === 1 ? 0 : Math.PI; city.add(g);
+  const g = new THREE.Group(); g.position.set(b.x, 0, b.z); g.rotation.y = b.face === 1 ? 0 : Math.PI; city.add(g); b.grp = g;
   if (b.kind === 'stadium') {
     g.add(mesh(new THREE.CylinderGeometry(b.w / 2, b.w / 2 + 0.4, b.h, 24, 1, true), M(0xd9c9a6, {side: THREE.DoubleSide}), 0, b.h / 2, 0)); g.children[0].scale.z = b.d / b.w;
     const f = mesh(new THREE.CylinderGeometry(b.w / 2 - 0.6, b.w / 2 - 0.6, 0.1, 24), M(0x6fbf5a), 0, 0.12, 0, false); f.scale.z = b.d / b.w; g.add(f);
@@ -482,7 +482,7 @@ const joy = {x: 0, y: 0};
   const end = e => { if (e.pointerId !== id) return; id = null; joy.x = joy.y = 0; knob.style.transform = ''; }; base.addEventListener('pointerup', end); base.addEventListener('pointercancel', end); }
 const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), v2 = new THREE.Vector2(), hit = new THREE.Vector3();
 const marker = mesh(new THREE.RingGeometry(0.35, 0.5, 24), new THREE.MeshBasicMaterial({color: 0xffffff}), 0, 0.2, 0, false); marker.rotation.x = -Math.PI / 2; marker.visible = false; city.add(marker);
-function goTo(x, z) { const p = findPath(player.position.x, player.position.z, x, z); if (p) { path = p; marker.position.set(x, 0.2, z); marker.visible = true; } }
+function goTo(x, z) { walkT = 0; const p = findPath(player.position.x, player.position.z, x, z); if (p) { path = p; marker.position.set(x, 0.2, z); marker.visible = true; } }
 function tapGo(e) {
   if (mode !== 'city') return; const r = renderer.domElement.getBoundingClientRect();
   v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(v2, camera);
@@ -582,7 +582,7 @@ function showAlbum(flash) {
   $('atitle').textContent = t('albumT') + ` (${album.length}/${CARDS[L].length})`; $('aclose').textContent = t('close'); $('albumm').classList.add('show');
 }
 $('albumbtn').onclick = () => showAlbum(false); $('aclose').onclick = () => $('albumm').classList.remove('show');
-function leave() { if (current && current.face) { player.rotation.y = current.face === 1 ? 0 : Math.PI; camYaw = player.rotation.y + Math.PI; userHold = 6; player.position.z += current.face * 1.4; /* kilép a járdára; a kamera az utca felől néz rá */ const p = player.position, D = 8.5 * zoom; camOff = 0; camDist = D; camH = (2.6 + D * 0.58) * tilt; camera.position.set(p.x - Math.sin(camYaw) * D, camH, p.z - Math.cos(camYaw) * D); camLook.set(p.x, 0.8, p.z); }   // kilépéskor háttal az ajtónak, a kamera az utca felől
+function leave() { if (current && current.face) { player.rotation.y = current.face === 1 ? 0 : Math.PI; camYaw = player.rotation.y; userHold = 0; player.position.z += current.face * 1.4; /* kilép a járdára; a kamera az utca felől néz rá */ const p = player.position, D = 8.5 * zoom; camOff = 0; camDist = D; camH = (2.6 + D * 0.58) * tilt; camera.position.set(p.x - Math.sin(camYaw) * D, camH, p.z - Math.cos(camYaw) * D); camLook.set(p.x, 0.8, p.z); }   // kilépéskor háttal az ajtónak, a kamera az utca felől
   mode = 'city'; current = null; $('exit').classList.remove('show'); for (const id of ['mini', 'wherebtn', 'viewbtn', 'joy']) $(id).classList.remove('hide'); openChat(false); $('chatbtn').classList.add('hide'); nearDoor = null; }
 $('exit').onclick = leave; $('pclose').onclick = () => openChat(false); $('chatbtn').onclick = () => openChat(true);
 $('enter').onclick = () => { if (nearDoor) enter(nearDoor); };
@@ -660,6 +660,12 @@ function applyLang() {
 }
 $('lang').onclick = $('slang').onclick = () => { L = L === 'hu' ? 'es' : 'hu'; applyLang(); };
 
+// a figurát takaró épület áttetszővé válik (a kamera nem repül fel, nem kerül oldalra)
+function prepFade() { for (const b of BUILDINGS) if (b.grp) { b.mats = []; b.grp.traverse(o => { if (o.isMesh && !o.material.map) { o.material = o.material.clone(); o.material.transparent = true; b.mats.push(o.material); } }); b.fade = 1; } }
+function updFade(dt) { const p = player.position, c = camera.position;
+  for (const b of BUILDINGS) { if (!b.mats) continue; let hit = false;
+    for (let k = 0.08; k < 0.95 && !hit; k += 0.06) { const x = c.x + (p.x - c.x) * k, y = c.y + (1 - c.y) * k, z = c.z + (p.z - c.z) * k; if (y < b.h + 1 && Math.abs(x - b.x) < b.w / 2 + 0.3 && Math.abs(z - b.z) < b.d / 2 + 0.3) hit = true; }
+    const tgt = hit ? 0.22 : 1; if (Math.abs(b.fade - tgt) > 0.01) { b.fade += (tgt - b.fade) * Math.min(1, dt * 6); for (const m of b.mats) { m.opacity = b.fade; m.depthWrite = b.fade > 0.9; } } } }
 // ===================== CIKLUS =====================
 function resize() { const w = app.clientWidth, h = app.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 68 : 55; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -679,7 +685,7 @@ const KEY = CFG ? 'tutoria_varos_c' + CFG.childId + '_' + L : 'tutoria_varos_v12
 function save() { try { localStorage.setItem(KEY, JSON.stringify({coins, album, solved, day, bought, eatenH, eatenS, outfit, kreszDone, grade, L})); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return; coins = d.coins ?? coins; (d.album || []).forEach(x => album.push(x)); Object.assign(solved, d.solved || {}); day = d.day || 1; bought = d.bought || {}; eatenH = d.eatenH || 0; eatenS = d.eatenS || 0; kreszDone = !!d.kreszDone; grade = d.grade || grade; L = d.L || L; if (d.outfit) { if (d.outfit.cap) wear(d.outfit.cap); if (d.outfit.shirt) wear(d.outfit.shirt); } } catch (e) {} }
 load();
-const clock = new THREE.Clock(); let nearDoor = null; applyLang(); if (CFG) { $('lang').style.display = 'none'; mode = 'city'; setCoins(coins); refreshSigns(); renderNeeds(); } else $('startm').classList.add('show');
+const clock = new THREE.Clock(); let nearDoor = null; prepFade(); applyLang(); if (CFG) { $('lang').style.display = 'none'; mode = 'city'; setCoins(coins); refreshSigns(); renderNeeds(); } else $('startm').classList.add('show');
 let zoom = 1; const setZoom = z => { zoom = Math.max(0.45, Math.min(3.2, z)); };
 addEventListener('wheel', e => { if (mode !== 'city' || e.target !== renderer.domElement) return; e.preventDefault(); setZoom(zoom * (e.deltaY > 0 ? 1.12 : 0.89)); }, {passive: false});
 { const pts = new Map(); let d0 = 0, z0 = 1, moved = false, sx0 = 0, sy0 = 0; const cv = renderer.domElement;
@@ -702,7 +708,7 @@ const carAt = (x, z) => cars.some(c => { const ax = c.userData.ax, dx = Math.abs
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updLights(time); moveCars(dt, mode === 'city' ? [player.position.x, player.position.z] : null);
-  if (mode === 'city') { walkT += dt; if (walkT > 120) { walkT = 0; nudge(); } }
+  if (mode === 'city' && !path.length) { walkT += dt; if (walkT > 180) { walkT = 0; nudge(); } }
   for (const b of boats) b.position.y = Math.sin(time * 1.5 + b.position.z) * 0.08;
   if (mode === 'city' && !kreszDone && !kreszOpen && Math.abs(player.position.z - ZZ) < 1.4 && Math.abs(Math.abs(player.position.x - ZX) - (RW / 2 + 0.9)) < 1) openKresz();
   if (mode === 'city' && time - lastWarn > 20) { const px = player.position.x, pz = player.position.z;
@@ -739,20 +745,16 @@ function tick() {
     animate(player, moving, dt); player.visible = view === 'drone';
     // a drón lassan, simán fordul a figura mögé (nincs „hullámvasút”)
     userHold = Math.max(0, userHold - dt);
-    if ((moving && userHold <= 0) || view === 'eye') { let dy = player.rotation.y - camYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); camYaw += dy * Math.min(1, dt * (view === 'eye' ? 20 : 0.9)); }
+    if (view === 'eye') { let dy = player.rotation.y - camYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); camYaw += dy * Math.min(1, dt * (view === 'eye' ? 20 : 0.9)); }
     const D = 8.5 * zoom; camOff = 0;
     if (Math.abs(dragYaw) > 1e-4) { const k = dragYaw * Math.min(1, dt * 6); camYaw += k; dragYaw -= k; }
     const a = camYaw + camOff, fx = Math.sin(a), fz = Math.cos(a), p = player.position;
     if (view === 'eye') { camPos.set(p.x + Math.sin(player.rotation.y) * 0.15, 1.5, p.z + Math.cos(player.rotation.y) * 0.15); camLook.set(p.x + Math.sin(player.rotation.y) * 10, 1.3, p.z + Math.cos(player.rotation.y) * 10); camera.position.lerp(camPos, Math.min(1, dt * 14)); }
     else { // a kamera mindig a szabad oldalról nézi a figurát (ha mögötte fal van, oldalra kerül), magasság = dőlés
       // akadály a figura mögött? a kamera legfeljebb a falig jön közel (min. 3,5 m), ha ennél közelebb a fal, a tető fölé emelkedik és onnan néz le – simán, ugrálás nélkül
-      let d0 = 0, hb = 0; for (let s = 1; s <= D * 2 && !d0; s++) { const d = s * 0.5, x = p.x - fx * d, z = p.z - fz * d; for (const c of (bigCols || (bigCols = colliders.filter(c => c.x1 - c.x0 > 2)))) if (c.h && x > c.x0 - 0.5 && x < c.x1 + 0.5 && z > c.z0 - 0.5 && z < c.z1 + 0.5) { d0 = d; hb = c.h; break; } }
-      const want = d0 ? Math.max(3.5, Math.min(D, d0 - 0.6)) : D, over = d0 && d0 - 0.6 < 3.5;
-      camDist += (want - camDist) * Math.min(1, dt * 1.8);
-      const w0 = Math.max(0.8, Math.min(d0, camDist) - 0.5), clear = d0 ? ((hb + 0.6) * camDist - 1.0 * Math.max(0, camDist - w0)) / w0 : 0;   // ennyire kell fölé menni, hogy a tető ne takarja a figurát
-      camH += (Math.min(30, Math.max((2.6 + camDist * 0.58) * tilt, over ? clear : 0)) - camH) * Math.min(1, dt * 1.8);
+      camDist += (D - camDist) * Math.min(1, dt * 3); camH += ((2.6 + camDist * 0.58) * tilt - camH) * Math.min(1, dt * 3);
       camPos.set(p.x - fx * camDist, camH, p.z - fz * camDist); camLook.lerp(tmp.set(p.x + fx * 2, 0.8, p.z + fz * 2), Math.min(1, dt * 3)); camera.position.lerp(camPos, Math.min(1, dt * 1.6)); }
-    camera.lookAt(camLook);
+    camera.lookAt(camLook); if (view === 'drone') updFade(dt);
     { let ch = false; const cx = camera.position.x, cz = camera.position.z, px = p.x, pz = p.z, vx = px - cx, vz = pz - cz, L2 = vx * vx + vz * vz || 1;
       for (let i = 0; i < TREE.N; i++) { const tx = trees[i][0], tz = trees[i][1]; let k = ((tx - cx) * vx + (tz - cz) * vz) / L2;
         const hide = (view === 'drone' && k > -0.35 && k < 1.08 && Math.hypot(cx + vx * k - tx, cz + vz * k - tz) < 2.6) || Math.hypot(cx - tx, cz - tz) < 2.8 ? 1 : 0;
