@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 
 // ===================== SZÖVEGEK (HU / ES) =====================
 const T = {
-  hu: {title: 'TutorIA-város · váz 22', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
+  hu: {title: 'TutorIA-város · váz 23', coins: 'Érme', demo: 'Működési váz – egyszerű próbaformák; a végleges város 3D-modellekből készül',
     help: 'Nyilak vagy a bal alsó kör húzása: mozgás · vagy koppints oda, ahova mennél', kidGo: 'Tanulni megyek!', busGo: n => `🚌 Felszállok a ${n}-es buszra (jegy: 2 érme)`, busWhere: 'Hova utazol?', busWait: 'Várd meg a buszt a megállóban! 🚏', busOn: 'Felszálltál, a jegy 2 érme. Jó utat! 🚌', busArrived: n => `Megérkeztél: ${n} 🚌`, noMoney: 'Nincs elég pénzed a jegyre.', enter: 'Belépek', exit: 'Kilépés a városba', computers: 'Számítógépek', pcSoon: 'Itt hamarosan a számítógépen is tanulhatsz!', lend: 'Kölcsönzés', lendSoon: 'Szia! Hamarosan könyvet is kölcsönözhetsz, és hazaviheted.', libHi: 'Szia! Sétálj az olvasóasztalhoz vagy a számítógépekhez, és ott válaszd ki, mit tanulsz.',
     where: 'Hova menjek?', close: 'Bezárás', ai: '🤖 AI-tanító', send: 'Küldés', ph: 'Írj a tanítónak…',
     mock: 'A kész változatban itt a valódi TutorIA-tanító válaszol, a kerettanterv szerint, írásban vagy hangosan.',
@@ -142,6 +142,18 @@ for (const b of BUILDINGS) {
   b.door = {x: b.x, z: edge - b.face * 0.2};
 }
 
+// körforgalmak: ezekben a kereszteződésekben nincs lámpa, az autók körbe mennek, és elsőbbséget adnak a körben haladóknak
+const RB = [[RX[2], RZ[1]], [RX[1], RZ[2]]], RBR = 1.95, RBO = Math.sqrt(RBR * RBR - (RW / 4) ** 2);
+const rbAt = (x, z) => RB.find(r => Math.abs(r[0] - x) < 0.01 && Math.abs(r[1] - z) < 0.01);
+const TAU = Math.PI * 2, angM = v => ((v % TAU) + TAU) % TAU;
+// út menti parkolóhelyek a boltok, a mozi és a piac előtt: ide állnak be az autók, az utas kiszáll, és bemegy
+const PARK = [];
+for (const [id, dx] of [['konyvtar', 0], ['bank', 0], ['mozi', 3.5], ['ruhabolt', 1.5], ['szuper', 0], ['szuper', 6]]) { const b = BUILDINGS.find(q => q.id === id); if (!b) continue;
+  const rz = b.face === 1 ? (b.zr ? b.zr[1] : RZ[b.row + 1]) : (b.zr ? b.zr[0] : RZ[b.row]), sgn = b.face === 1 ? -1 : 1, dir = b.face === 1 ? -1 : 1;
+  PARK.push({x: b.door.x + dx, z: rz + sgn * (RW / 2 + 0.85), lane: rz + dir * RW / 4, dir, b, car: null}); }
+const VAN = {x: RX[1] - RW / 2 - 0.95, z: RZ[1] - RW / 2 - 1.4 - 3.9};   // a KRESZ-jelenet kisbusza: az út mellett, öbölben parkol (eddig a sávban állt, és belehajtottak az autók)
+const inBay = (x, z, m = 0) => PARK.some(p => Math.abs(x - p.x) < 3.4 + m && Math.abs(z - p.z) < 1.5 + m) || (Math.abs(x - VAN.x) < 1.6 + m && Math.abs(z - VAN.z) < 3.4 + m);
+
 // ===================== RENDERER, SEGÉDEK =====================
 const app = $('app');
 const renderer = new THREE.WebGLRenderer({antialias: true});
@@ -209,7 +221,7 @@ for (let c = 0; c < EX.length - 1; c++) for (let r = 0; r < EZ.length - 1; r++) 
     const gx = vert ? ax + inw * 0.75 : ax + S0 + SL / 2, gz = vert ? az + S0 + SL / 2 : az + inw * 0.75;
     city.add(mesh(new THREE.BoxGeometry(vert ? 1.3 : SL, 0.2, vert ? SL : 1.3), stripM, gx, 0.1, gz, false));
     city.add(mesh(new THREE.BoxGeometry(vert ? 0.12 : SL, 0.24, vert ? SL : 0.12), curbM, vert ? ax + inw * 1.46 : gx, 0.12, vert ? gz : az + inw * 1.46, false));
-    let k = 0; for (let s = S0 + 1.6; s < len - S0 - 1; s += 6, k++) { const px = vert ? ax + inw * 0.75 : ax + s, pz = vert ? az + s : az + inw * 0.75; if (!BUS_STOPS.some(b => Math.hypot(b.x - px, b.z - pz) < 3.4)) (k % 2 ? lamps : trees).push([px, pz]); } }
+    let k = 0; for (let s = S0 + 1.6; s < len - S0 - 1; s += 6, k++) { const px = vert ? ax + inw * 0.75 : ax + s, pz = vert ? az + s : az + inw * 0.75; if (!BUS_STOPS.some(b => Math.hypot(b.x - px, b.z - pz) < 3.4)) if (!inBay(px, pz)) (k % 2 ? lamps : trees).push([px, pz]); } }
   if (isPark(c, r)) { // park: tó, sétaút, fák, padok
     const pw = x1 - x0 - 2 * SW, pd = z1 - z0 - 2 * SW, pond = c === EX.length - 2 && r === 2; parks.push({x0: x0 + SW, x1: x1 - SW, z0: z0 + SW, z1: z1 - SW, cx, cz, pw, pd, pond});
     if (pond) { const p = mesh(new THREE.CylinderGeometry(1, 1, 0.12, 40), M(0x5fb0de, {roughness: 0.15, flatShading: false}), cx, 0.2, cz, false); p.scale.set(pw * 0.26, 1, pd * 0.22); city.add(p);
@@ -314,9 +326,9 @@ const pedTex = go => { const c = document.createElement('canvas'); c.width = c.h
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({map: t, side: THREE.DoubleSide}); };
 const PED = {x: [pedTex(false), pedTex(true)], z: [pedTex(false), pedTex(true)]};   // gyalogos lámpa: piros álló / zöld sétáló emberke   // gyalogos lámpa (az adott úton való átkeléshez)
 const poleM = M(0x2f333b);
-const litAt = (x, z) => RX.includes(x) && RZ.includes(z);   // lámpás kereszteződés (a külső gyűrűben nincs lámpa)
+const litAt = (x, z) => RX.includes(x) && RZ.includes(z) && !rbAt(x, z);   // lámpás kereszteződés (a külső gyűrűben nincs lámpa)
 const poles = [];   // [x, z, autós irány, autós fej forgatása, [gyalogos irány, forgatás]...]
-for (const x of RX) for (const z of RZ) for (const ox of [-1, 1]) for (const oz of [-1, 1]) {
+for (const x of RX) for (const z of RZ) if (!rbAt(x, z)) for (const ox of [-1, 1]) for (const oz of [-1, 1]) {
   const cax = ox * oz < 0 ? 'x' : 'z';
   poles.push([x + ox * (RW / 2 + 0.4), z + oz * (RW / 2 + 0.4), cax, cax === 'x' ? (ox > 0 ? Math.PI / 2 : -Math.PI / 2) : (oz > 0 ? 0 : Math.PI),
     [['z', ox > 0 ? -Math.PI / 2 : Math.PI / 2], ['x', oz > 0 ? Math.PI : 0]]]);
@@ -347,11 +359,11 @@ function updLights(time) { const tt = time % 20; lightPhase = tt < 7 ? 0 : tt < 
 const greenFor = ax => ax === 'x' ? lightPhase === 0 : lightPhase === 2;
 // tanító zebra (KRESZ): a kezdőpont melletti függőleges úton; parkoló kisbusz takarja a kilátást
 const ZX = RX[1], ZZ = RZ[1] - RW / 2 - 1.4;
-{ const van = new THREE.Group(); van.add(mesh(new THREE.BoxGeometry(1.8, 2.3, 4.6), M(0xf4f1e6, {roughness: 0.5}), 0, 1.35, 0)); van.add(mesh(new THREE.BoxGeometry(1.7, 0.8, 0.1), M(0x9fd4ff, {roughness: 0.1}), 0, 1.8, -2.31)); for (const [x, z] of [[-0.9, -1.5], [0.9, -1.5], [-0.9, 1.5], [0.9, 1.5]]) { const w = mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 12), M(0x222222), x, 0.36, z); w.rotation.z = Math.PI / 2; van.add(w); } van.position.set(ZX - RW / 4 - 0.2, 0, ZZ - 3.7); city.add(van); addCol(ZX - RW / 4 - 0.2, ZZ - 3.7, 1.8, 4.6); }
+{ const van = new THREE.Group(); van.add(mesh(new THREE.BoxGeometry(1.8, 2.3, 4.6), M(0xf4f1e6, {roughness: 0.5}), 0, 1.35, 0)); van.add(mesh(new THREE.BoxGeometry(1.7, 0.8, 0.1), M(0x9fd4ff, {roughness: 0.1}), 0, 1.8, -2.31)); for (const [x, z] of [[-0.9, -1.5], [0.9, -1.5], [-0.9, 1.5], [0.9, 1.5]]) { const w = mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 12), M(0x222222), x, 0.36, z); w.rotation.z = Math.PI / 2; van.add(w); } van.position.set(VAN.x, 0.2, VAN.z); city.add(van); addCol(VAN.x, VAN.z, 1.8, 4.6); city.add(mesh(new THREE.BoxGeometry(1.95, 0.22, 5.2), M(0x55585e, {roughness: 0.9}), VAN.x, 0.11, VAN.z, false)); }
 const cars = [];
 // vízszintes utak: kelet felé a déli sáv, nyugat felé az északi; függőlegesek: dél felé a nyugati, észak felé a keleti sáv (jobbkéz-szabály)
-EZ.forEach((z, ri) => { for (const dir of [1, -1]) for (let n = 0; n < 2; n++) { const c = car(carCols[(ri * 3 + n + (dir > 0 ? 0 : 4)) % 7]); c.userData = {ax: 'x', dir, lane: z + dir * RW / 4, sp: 7}; c.position.set(AX0 + ((ri * 37 + n * 61 + (dir > 0 ? 0 : 29)) % (AX1 - AX0)), 0, z + dir * RW / 4); c.rotation.y = dir > 0 ? 0 : Math.PI; city.add(c); cars.push(c); } });
-EX.forEach((x, ci) => { if (x === ZX) return; for (const dir of [1, -1]) { const c = car(carCols[(ci * 2 + (dir > 0 ? 1 : 5)) % 7]); c.userData = {ax: 'z', dir, lane: x - dir * RW / 4, sp: 7}; c.position.set(x - dir * RW / 4, 0, AZ0 + ((ci * 41 + (dir > 0 ? 7 : 53)) % (AZ1 - AZ0))); c.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2; city.add(c); cars.push(c); } });
+EZ.forEach((z, ri) => { for (const dir of [1, -1]) for (let n = 0; n < 2; n++) { const c = car(carCols[(ri * 3 + n + (dir > 0 ? 0 : 4)) % 7]); c.userData = {ax: 'x', dir, lane: z + dir * RW / 4, sp: 7}; { const L0 = EX[0] + RW / 2 + 12, L1 = EX[EX.length - 1] - RW / 2 - 12; let sx = L0 + ((ri * 37 + n * 61 + (dir > 0 ? 0 : 29)) % (L1 - L0)); if (RB.some(r => Math.abs(r[1] - z) < 1 && Math.abs(r[0] - sx) < 7)) sx += 9; c.position.set(sx, 0, z + dir * RW / 4); } c.rotation.y = dir > 0 ? 0 : Math.PI; city.add(c); cars.push(c); } });
+EX.forEach((x, ci) => { if (x === ZX) return; for (const dir of [1, -1]) { const c = car(carCols[(ci * 2 + (dir > 0 ? 1 : 5)) % 7]); c.userData = {ax: 'z', dir, lane: x - dir * RW / 4, sp: 7}; { const L0 = EZ[0] + RW / 2 + 12, L1 = EZ[EZ.length - 1] - RW / 2 - 12; let sz = L0 + ((ci * 41 + (dir > 0 ? 7 : 53)) % (L1 - L0)); if (RB.some(r => Math.abs(r[0] - x) < 1 && Math.abs(r[1] - sz) < 7)) sz += 9; c.position.set(x - dir * RW / 4, 0, sz); } c.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2; city.add(c); cars.push(c); } });
 const vcar = car(0xd62828); vcar.userData = {ax: 'z', dir: -1, lane: ZX + RW / 4, sp: 7, loop: true}; vcar.position.set(ZX + RW / 4, 0, AZ1); vcar.rotation.y = Math.PI / 2; city.add(vcar); cars.push(vcar);
 // --- buszok és megállók ---
 function busMesh(col) { const g = new THREE.Group(); g.add(mesh(new THREE.BoxGeometry(8, 2.4, 2.1), M(col, {roughness: 0.45}), 0, 1.55, 0)); g.add(mesh(new THREE.BoxGeometry(8.02, 0.7, 2.12), M(0xcfe6f2, {roughness: 0.1}), 0, 2.05, 0)); g.add(mesh(new THREE.BoxGeometry(0.05, 1.2, 1.8), M(0xcfe6f2, {roughness: 0.1}), 4.01, 1.9, 0)); g.add(mesh(new THREE.BoxGeometry(8, 0.12, 2.1), M(0xffffff), 0, 2.8, 0));
@@ -365,30 +377,91 @@ for (const s of BUS_STOPS) { const g = new THREE.Group(); g.position.set(s.x, 0.
   for (const x of [-1.5, 1.5]) g.add(mesh(new THREE.BoxGeometry(0.08, 2.4, 0.08), M(0x5b6770), x, 1.2, 0.7)); g.add(mesh(new THREE.BoxGeometry(2.2, 0.1, 0.45), M(0xb07a4f), 0, 0.5, 0.45));
   const c = document.createElement('canvas'); c.width = c.height = 128; const x2 = c.getContext('2d'); x2.fillStyle = '#2F8FD8'; x2.fillRect(0, 0, 128, 128); x2.font = '84px system-ui'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillText('🚌', 64, 70);
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; g.add(mesh(new THREE.BoxGeometry(0.08, 2.8, 0.08), M(0x5b6770), 1.9, 1.4, -0.2)); const sg = mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshBasicMaterial({map: tx, side: THREE.DoubleSide}), 1.9, 2.9, -0.2, false); g.add(sg); }
+for (const [cx, cz] of RB) {   // körforgalom: kis füves sziget virágokkal, fehér körfelfestés, kék tábla
+  city.add(mesh(new THREE.CylinderGeometry(0.78, 0.86, 0.26, 24), M(0xbdb6a8), cx, 0.13, cz, false)); city.add(mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.28, 24), M(0x6fbf5a), cx, 0.15, cz, false));
+  for (let i = 0; i < 6; i++) { const t = i / 6 * TAU; city.add(mesh(new THREE.SphereGeometry(0.12, 8, 6), M([0xf28482, 0xf6bd60, 0xffffff][i % 3]), cx + Math.cos(t) * 0.42, 0.34, cz + Math.sin(t) * 0.42, false)); }
+  city.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 6), M(0x8a8f99), cx, 0.9, cz, false));
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sg = sc.getContext('2d'); sg.fillStyle = '#1f6fd1'; sg.beginPath(); sg.arc(64, 64, 62, 0, 7); sg.fill(); sg.strokeStyle = '#fff'; sg.lineWidth = 10;
+  for (let i = 0; i < 3; i++) { const t0 = i * 2.09 + 0.3; sg.beginPath(); sg.arc(64, 64, 34, t0, t0 + 1.4); sg.stroke(); const ex = 64 + Math.cos(t0 + 1.4) * 34, ey = 64 + Math.sin(t0 + 1.4) * 34; sg.fillStyle = '#fff'; sg.beginPath(); sg.arc(ex, ey, 9, 0, 7); sg.fill(); }
+  const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; for (const r of [0, Math.PI / 2]) { const p = mesh(new THREE.CircleGeometry(0.34, 24), new THREE.MeshBasicMaterial({map: st, side: THREE.DoubleSide}), cx, 1.6, cz, false); p.rotation.y = r; city.add(p); }
+  const ring = mesh(new THREE.RingGeometry(RBR + RW / 4 - 0.06, RBR + RW / 4, 48), new THREE.MeshBasicMaterial({color: 0xffffff}), cx, 0.162, cz, false); ring.rotation.x = -Math.PI / 2; city.add(ring); }
+for (const p of PARK) {   // parkolóöböl: aszfalt, fehér keret, P tábla
+  city.add(mesh(new THREE.BoxGeometry(5.4, 0.22, 1.8), M(0x55585e, {roughness: 0.9}), p.x, 0.11, p.z, false));
+  for (const ox of [-2.7, 2.7]) city.add(mesh(new THREE.BoxGeometry(0.1, 0.225, 1.8), M(0xffffff), p.x + ox, 0.112, p.z, false));
+  const pc = document.createElement('canvas'); pc.width = pc.height = 64; const pg = pc.getContext('2d'); pg.fillStyle = '#1f6fd1'; pg.fillRect(0, 0, 64, 64); pg.fillStyle = '#fff'; pg.font = 'bold 48px system-ui'; pg.textAlign = 'center'; pg.textBaseline = 'middle'; pg.fillText('P', 32, 35);
+  const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; const sx = p.x - 3.1, sz = p.z + Math.sign(p.z - p.lane) * 0.7;
+  city.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 2, 6), M(0x8a8f99), sx, 1, sz, false)); const pl = mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({map: pt, side: THREE.DoubleSide}), sx, 2.1, sz, false); pl.rotation.y = Math.PI / 2; city.add(pl); }
+const riders = [];   // a parkoló autóból kiszálló / oda visszasétáló emberek
+function rider(from, to, onDone) { const c = chibi({shirt: [0xe76f51, 0x2a9d8f, 0xe9c46a, 0x6d597a, 0x457b9d][(Math.random() * 5) | 0], pants: [0x264653, 0x4a4e69, 0x6b705c][(Math.random() * 3) | 0], hair: [0x2b2b2b, 0x8a5a2b, 0xd4a373][(Math.random() * 3) | 0]});
+  c.scale.setScalar(PS); c.position.set(from.x, 0.17, from.z); city.add(c); riders.push({c, to, onDone}); }
+function tickRiders(dt) { for (let i = riders.length - 1; i >= 0; i--) { const r = riders[i], dx = r.to.x - r.c.position.x, dz = r.to.z - r.c.position.z, d = Math.hypot(dx, dz);
+  if (d < 0.15) { city.remove(r.c); riders.splice(i, 1); if (r.onDone) r.onDone(); continue; } const s = Math.min(d, 1.25 * dt); r.c.position.x += dx / d * s; r.c.position.z += dz / d * s; r.c.rotation.y = Math.atan2(dx, dz); animate(r.c, true, dt); } }
+const headTo = (hx, hz) => Math.atan2(-hz, hx);   // menetirány → az autó forgatása
+const rbExits = (cx, cz) => [{ax: 'x', dir: 1, x: cx + RBO, z: cz + RW / 4}, {ax: 'x', dir: -1, x: cx - RBO, z: cz - RW / 4}, {ax: 'z', dir: 1, x: cx - RW / 4, z: cz + RBO}, {ax: 'z', dir: -1, x: cx + RW / 4, z: cz - RBO}].map(e => ({...e, th: Math.atan2(e.z - cz, e.x - cx)}));
+const rbClear = (cx, cz, th, c) => !cars.some(o => { if (o === c) return false; const pp = o.userData.rbPend; if (pp && pp.cx === cx && pp.cz === cz) return true; const r = o.userData.rb; if (r && r.cx === cx && r.cz === cz) { const d = angM(r.th - th); return d < 2.7 || d > TAU - 2.6; }
+  return false; });
+function tickRing(c, u, dt, ped) { const r = u.rb; let go = true;
+  for (const o of cars) if (o !== c && o.userData.rb && o.userData.rb.cx === r.cx && o.userData.rb.cz === r.cz) { const d = angM(r.th - o.userData.rb.th); if (d > 0 && d < 2.6) go = false; }   // előtte a körben (a kis körben legfeljebb 2 autó fér el)
+  for (const o of cars) { const pp = o.userData.rbPend; if (o !== c && pp && pp.cx === r.cx && pp.cz === r.cz) { const d = angM(r.th - pp.th); if (d > 0.05 && d < 2.6) go = false; } }   // a már behajtó autót beengedi
+  const blocked = ex => cars.some(o => o !== c && o.userData.ax === ex.ax && Math.abs(o.userData.lane - (ex.ax === 'x' ? ex.z : ex.x)) < 0.5 && (o.position[ex.ax] - (ex.ax === 'x' ? ex.x : ex.z)) * ex.dir > -0.5 && (o.position[ex.ax] - (ex.ax === 'x' ? ex.x : ex.z)) * ex.dir < (o.userData.half || 1.8) + 2 * (u.half || 1.8) + 3.4 + ((o.userData.v || 0) < 1 ? 3 : 0));
+  let ex = r.exit, left = angM(r.th - ex.th);
+  if (left < 0.5 && blocked(ex) && u.loop) go = false;
+  else if (left < 0.5 && blocked(ex)) { const nx = rbExits(r.cx, r.cz).filter(e => !(e.ax === ex.ax && e.dir === ex.dir)).sort((p, q) => angM(r.th - p.th) - angM(r.th - q.th))[0]; r.exit = ex = nx; left = angM(r.th - ex.th); }   // ha a kijáratnál dugó van, még egy kört megy (mint a valóságban) (ne álljon a zebrán); álló sor előtt nem hajt ki
+  if (ped && Math.hypot(ped[0] - c.position.x, ped[1] - c.position.z) < 2.9) go = false;
+  if (ped && left < 0.6 && Math.hypot(ped[0] - ex.x, ped[1] - ex.z) < 4.2) go = false;   // a kijárat zebráján gyalogos: vár
+  u.v = (u.v || 0) + ((go ? Math.min(u.sp, 3.2) : 0) - (u.v || 0)) * Math.min(1, dt * (go ? 2 : 6));
+  const dth = Math.min(u.v * dt / RBR, left); r.th -= dth;
+  c.position.x = r.cx + Math.cos(r.th) * RBR; c.position.z = r.cz + Math.sin(r.th) * RBR; c.rotation.y = headTo(Math.sin(r.th), -Math.cos(r.th));
+  if (go && (angM(r.th - ex.th) < 0.02 || dth >= left - 1e-6)) { u.rb = null; u.ax = ex.ax; u.dir = ex.dir; u.lane = ex.ax === 'x' ? ex.z : ex.x; c.position.set(ex.x, 0, ex.z); c.rotation.y = ex.ax === 'x' ? (ex.dir > 0 ? 0 : Math.PI) : (ex.dir > 0 ? -Math.PI / 2 : Math.PI / 2); } }
+function tickPark(c, u, dt, ped) { const p = u.park, s = p.s, sm = k => k * k * (3 - 2 * k);
+  if (ped && (p.ph === 'in' || p.ph === 'out') && Math.hypot(ped[0] - c.position.x, ped[1] - c.position.z) < 3 && (p.pw = (p.pw || 0) + dt) < 4) return;   // gyalogos mellette: megvárja (legfeljebb pár mp-ig)
+  if (p.ph === 'in') { p.k = Math.min(1, p.k + dt / 2.2); const e = sm(p.k); c.position.x = s.x; c.position.z = s.lane + (s.z - s.lane) * e; c.rotation.y = (s.dir > 0 ? 0 : Math.PI) + Math.sin(Math.PI * p.k) * 0.35 * Math.sign(s.z - s.lane) * -s.dir;
+    if (p.k >= 1) { p.ph = 'park'; u.ax = 'park'; u.v = 0; const side = {x: s.x - s.dir * 0.4, z: s.z + Math.sign(s.z - s.lane) * 1.25}; rider(side, {x: s.b.door.x + (Math.random() - 0.5), z: s.b.door.z}, null); p.t = 9 + Math.random() * 9; } }
+  else if (p.ph === 'park') { p.t -= dt; if (p.t <= 0 && !p.back) { p.back = true; rider({x: s.b.door.x, z: s.b.door.z}, {x: s.x - s.dir * 0.4, z: s.z + Math.sign(s.z - s.lane) * 1.25}, () => { p.ph = 'wait'; }); } }
+  else if (p.ph === 'wait') { p.ww = (p.ww || 0) + dt; if (!cars.some(o => o !== c && !o.userData.park && Math.hypot(o.position.x - s.x, o.position.z - s.lane) < 4.5) && p.ww > 15 || !cars.some(o => o !== c && ((o.userData.ax === 'x' && Math.abs(o.userData.lane - s.lane) < 0.5 && (o.position.x - s.x) * s.dir > -11 && (o.position.x - s.x) * s.dir < 6) || (!o.userData.park && Math.hypot(o.position.x - s.x, o.position.z - s.lane) < 6.5)))) { p.ph = 'out'; p.k = 1; u.ax = 'x'; u.lane = s.lane; u.dir = s.dir; } }
+  else if (p.ph === 'out') { p.k = Math.max(0, p.k - dt / 2.2); const e = sm(p.k); c.position.z = s.lane + (s.z - s.lane) * e; c.rotation.y = (s.dir > 0 ? 0 : Math.PI) + Math.sin(Math.PI * p.k) * 0.35 * Math.sign(s.z - s.lane) * s.dir;
+    if (p.k <= 0) { c.position.z = s.lane; c.rotation.y = s.dir > 0 ? 0 : Math.PI; u.park = null; s.car = null; u.v = 0; u.parkCool = 25; } } }
 let pedBrake = false, pedList = [];
-function moveCars(dt, ped) { pedBrake = false; if (ped && !roadAt(ped[0], ped[1])) ped = null;   // járdán álló gyalogos miatt nem kell megállni
+function moveCars(dt, ped) { tickRiders(dt); pedBrake = false; const pedAll = ped; if (ped && !roadAt(ped[0], ped[1])) ped = null;   // járdán álló gyalogos miatt nem kell megállni
   for (const c of cars) { if (c.userData.ut) { const t = c.userData.ut; t.k = Math.min(1, t.k + dt / 1.6); const e = t.k * t.k * (3 - 2 * t.k), oth = t.ax === 'x' ? 'z' : 'x';
       c.position[oth] = t.l0 + (t.l1 - t.l0) * e; c.rotation.y = t.r0 + t.dr * e; c.position[t.ax] = t.p0 - c.userData.dir * Math.sin(Math.PI * e) * 1.6; if (t.k >= 1) c.userData.ut = null; continue; }
+    if (c.userData.rb) { tickRing(c, c.userData, dt, ped); continue; } if (c.userData.park) { tickPark(c, c.userData, dt, pedAll); continue; } if (c.userData.parkCool) c.userData.parkCool = Math.max(0, c.userData.parkCool - dt);
     const u = c.userData, axis = u.ax, other = axis === 'x' ? 'z' : 'x', pos = c.position[axis], stops = axis === 'x' ? EX : EZ, cross = axis === 'x' ? EZ : EX; let go = true;
     const crossC = cross.reduce((b, v) => Math.abs(v - u.lane) < Math.abs(b - u.lane) ? v : b, cross[0]);   // ezen az úton halad
+    let enterRb = null;
     for (const s of stops) { const ahead = (s - u.dir * (RW / 2 + 3 + (u.half || 1.8)) - pos) * u.dir;   // stopvonal a zebra ELŐTT (az autó orra nem lóg rá)
-      const lit = axis === 'x' ? litAt(s, crossC) : litAt(crossC, s);
-      if (lit && !greenFor(axis) && ahead > 0 && ahead < 1.5) go = false;                                   // pirosnál, sárgánál megáll a stopvonalnál
+      const lit = axis === 'x' ? litAt(s, crossC) : litAt(crossC, s), rb = axis === 'x' ? rbAt(s, crossC) : rbAt(crossC, s);
+      if (rb) { const cx = rb[0], cz = rb[1];
+        const ent = axis === 'x' ? {x: cx - u.dir * RBO, z: cz + u.dir * RW / 4} : {x: cx - u.dir * RW / 4, z: cz - u.dir * RBO}, th = Math.atan2(ent.z - cz, ent.x - cx), dd = (s - pos) * u.dir;
+        const clear = u.bus ? !cars.some(o => o !== c && ((o.userData.rb && o.userData.rb.cx === cx && o.userData.rb.cz === cz) || (o.userData.rbPend && o.userData.rbPend.cx === cx && o.userData.rbPend.cz === cz))) : rbClear(cx, cz, th, c);
+        if (ped && ahead > 0 && ahead < 2.5) { const pa = ped[axis === 'x' ? 0 : 1], po = ped[axis === 'x' ? 1 : 0]; if (Math.abs(po - crossC) < RW / 2 + 0.6 && [-1, 1].some(q => Math.abs(pa - (s + q * (RW / 2 + 1.4))) < 1.4)) go = false; }
+        if (!u.rbPend && dd > RBO && ahead < 1.5) { if (clear && go) u.rbPend = {cx, cz, th}; else go = false; }   // a stopvonalnál vár, amíg a körben szabad az út
+        if (u.rbPend && u.rbPend.cx === cx && u.rbPend.cz === cz) { if (!u.bus && dd > 0 && dd <= RBO + 0.12) enterRb = {cx, cz, th, ent}; if (u.bus && dd < -(RBO + (u.half || 1.8))) u.rbPend = null; }   // a busz egyenesen áthajt a kis szigeten
+        continue; }
+      if (lit && !greenFor(axis) && ahead > 0 && ahead < 1.5) go = false;
+      if (lit && !greenFor(axis) && ahead <= 0 && (s - pos) * u.dir > RW / 2 + (u.half || 1.8) + 1.6 && (u.v || 0) < 0.8) go = false;   // a stopvonal után megállt autó csak zöldnél indul újra                                   // pirosnál, sárgánál megáll a stopvonalnál
       if (!lit && axis === 'z' && ahead > 0 && ahead < 1.5) for (const o of cars) if (o.userData.ax === 'x' && Math.abs(o.userData.lane - s) < RW / 2 + 0.5) { const dd = (crossC - o.position.x) * o.userData.dir; if (dd > -RW / 2 - 2.2 && dd < 15) go = false; }   // lámpa nélkül: elsőbbségadás
       if (ped && ahead > 0 && ahead < 2.5) { const pa = ped[axis === 'x' ? 0 : 1], po = ped[axis === 'x' ? 1 : 0];   // gyalogos a zebrán → elsőbbség
         if (Math.abs(po - crossC) < RW / 2 + 0.6 && [-1, 1].some(q => Math.abs(pa - (s + q * (RW / 2 + 1.4))) < 1.4)) go = false; }
       if (ahead > 0 && ahead < 1.5) { const exitC = s + u.dir * (RW / 2 + 2.6 + 2 * (u.half || 1.8) + 0.6);   // csak akkor hajt be, ha a kereszteződés+zebra UTÁN van helye (nem áll meg a zebrán)
         for (const o of cars) if (o !== c && o.userData.ax === axis && Math.abs(o.userData.lane - u.lane) < 0.5 && (o.position[axis] - s) * u.dir > 0 && (o.position[axis] - u.dir * (o.userData.half || 1.8) - exitC) * u.dir < 0) go = false; }
       if (ahead > 0 && ahead < 1.5) for (const o of cars) if (o.userData.ax === other && Math.abs(o.position[axis] - s) < RW / 2 + (o.userData.half || 1.8) && Math.abs(o.position[other] - crossC) < RW / 2 + 2.2) go = false; } // foglalt kereszteződésbe nem hajt be
-    for (const o of cars) if (o !== c && o.userData.ax === axis && Math.abs(o.userData.lane - u.lane) < 0.5) { const d = (o.position[axis] - pos) * u.dir; if (d > 0 && d < (u.half || 1.8) + (o.userData.half || 1.8) + 1.8) go = false; } // követési távolság
+    for (const o of cars) if (o !== c && o.userData.ax === axis && (Math.abs(o.userData.lane - u.lane) < 0.5 || (o.userData.ut && Math.abs(o.userData.ut.l0 - u.lane) < 0.5))) { const d = (o.position[axis] - pos) * u.dir; if (d > 0 && d < (u.half || 1.8) + (o.userData.half || 1.8) + 1.8) go = false; } // követési távolság
     if (ped) { const d = (ped[axis === 'x' ? 0 : 1] - pos) * u.dir, side = Math.abs(ped[axis === 'x' ? 1 : 0] - u.lane); if (d > -1.2 - (u.half || 1.8) + 1.8 && d < 4.2 + (u.half || 1.8) && side < 1.9) { go = false; if (u.v > 1.5 && d < 5) pedBrake = true; } } // gyalogos előtte → fékez
     if (u.bus) { for (const st of BUS_STOPS) if (st.line === u.bus) { const dd = (st.x - pos) * u.dir; if (dd > 0 && dd < 0.8 && u.last !== st) { go = false; u.wait = (u.wait || 0) + dt; if (u.wait > 4) { u.last = st; u.wait = 0; } } } }   // megállóban 4 mp-et vár
+    if (go && enterRb) { const ex = rbExits(enterRb.cx, enterRb.cz).filter(e => !(e.ax === axis && e.dir === -u.dir)), straight = ex.find(e => e.ax === axis && e.dir === u.dir);
+      const pick = (u.bus || u.loop || Math.random() < 0.45) ? straight : ex[(Math.random() * ex.length) | 0];
+      u.rb = {cx: enterRb.cx, cz: enterRb.cz, th: enterRb.th, exit: pick}; u.ax = 'rb'; u.rbPend = null; u.v = Math.min(u.v || 0, 3.2); c.position.set(enterRb.ent.x, 0, enterRb.ent.z); continue; }   // behajt a körforgalomba
+    if (!u.bus && !u.loop && !u.parkCool && axis === 'x' && (u.half || 1.8) <= 1.8) for (const p of PARK.filter(q => q.dir === u.dir && Math.abs(q.lane - u.lane) < 0.3 && (q.x - pos) * u.dir > -0.5).sort((q, w) => (q.x - w.x) * u.dir).slice(0, 1)) if (!p.car) { const d = (p.x - pos) * u.dir;   // beáll a parkolóba
+      const behind = cars.some(o => o !== c && o.userData.ax === 'x' && Math.abs(o.userData.lane - u.lane) < 0.3 && (pos - o.position.x) * u.dir > 0 && (pos - o.position.x) * u.dir < 30);   // csak akkor áll be, ha nem tartja fel a mögötte jövőt
+      if (d > 0 && d < 9 && u.pk !== p) { u.pk = p; u.pkYes = Math.random() < 0.5 && !behind; } if (u.pk === p && u.pkYes && behind && d > 1) u.pkYes = false; if (u.pk === p && u.pkYes && d > -0.5) { if (d < 3) u.v = Math.max(0, Math.min(u.v || 0, 0.8 + d)); if (d <= 0.25 && !cars.some(o => o !== c && Math.abs(o.position.x - p.x) < 6 && Math.abs(o.position.z - (p.lane + p.z) / 2) < 2.2)) { p.car = c; u.park = {s: p, ph: 'in', k: 0}; u.v = 0; c.position.x = p.x; } } }
+    if (u.park) continue;
     u.v = (u.v || 0) + ((go ? u.sp : 0) - (u.v || 0)) * Math.min(1, dt * (go ? 1.5 : 5)); c.position[axis] += u.dir * u.v * dt;
     const ends = axis === 'x' ? EX : EZ, lo = ends[0] + RW / 2 + 10, hi = ends[ends.length - 1] - RW / 2 - 10;   /* a szélső kereszteződés ELŐTT fordul meg */   // a város szélén megfordul (nem megy ki a vízbe)
-    if (u.loop && c.position[axis] < lo) { if (!cars.some(o => o !== c && Math.abs(o.position.x - c.position.x) < 6 && Math.abs(o.position.z - hi) < 6)) c.position[axis] = hi; u.v = 0; continue; }   // csak szabad helyre ugrik vissza
+    if (u.loop && c.position[axis] < lo) { if (!cars.some(o => o !== c && Math.abs(o.position.x - c.position.x) < 6 && Math.abs(o.position.z - hi) < 6)) c.position[axis] = hi; else c.position[axis] = lo - 0.05; u.v = 0; continue; }   // vár, de nem kúszik tovább   // csak szabad helyre ugrik vissza
     if ((u.dir > 0 && c.position[axis] > hi) || (u.dir < 0 && c.position[axis] < lo)) {
       const nl = crossC + (axis === 'x' ? -u.dir : u.dir) * RW / 4;   // a szemközti sáv: csak akkor fordul meg, ha ott szabad a hely
-      if (cars.some(o => o !== c && o.userData.ax === axis && Math.abs(o.userData.lane - nl) < 0.5 && Math.abs(o.position[axis] - c.position[axis]) < 7)) { u.v = 0; c.position[axis] -= u.dir * u.v * dt; continue; }
+      if (cars.some(o => o !== c && o.userData.ax === axis && Math.abs(o.userData.lane - nl) < 0.5 && Math.abs(o.position[axis] - c.position[axis]) < 7)) { u.v = 0; c.position[axis] = u.dir > 0 ? Math.min(c.position[axis], hi + 0.3) : Math.max(c.position[axis], lo - 0.3); continue; }   // vár a fordulással, de nem kúszik előre
       const l0 = c.position[other], r0 = c.rotation.y; u.dir = -u.dir; u.lane = crossC + (axis === 'x' ? u.dir : -u.dir) * RW / 4; const r1 = axis === 'x' ? (u.dir > 0 ? 0 : Math.PI) : (u.dir > 0 ? -Math.PI / 2 : Math.PI / 2);
       u.ut = {k: 0, l0, l1: u.lane, r0, dr: Math.atan2(Math.sin(r1 - r0), Math.cos(r1 - r0)) || Math.PI, ax: axis, p0: c.position[axis]}; u.v = 0; }   // lassú, ív menti visszafordulás (nem hirtelen)
   }
@@ -517,6 +590,7 @@ function mayStep(x, z, nx, nz) { const now = roadAt(x, z), nxt = roadAt(nx, nz);
   const rx = EX.reduce((b, v) => Math.abs(v - nx) < Math.abs(b - nx) ? v : b, EX[0]), rz = EZ.reduce((b, v) => Math.abs(v - nz) < Math.abs(b - nz) ? v : b, EZ[0]);
   if (litAt(rx, rz)) return nxt === 'x' ? pedGo.x : pedGo.z;
   // lámpa nélküli zebra: csak akkor lép le, ha a közelben nem közeledik autó (balra-jobbra néz)
+  if (cars.some(c => c.userData.ax === 'rb' && Math.hypot(c.position.x - nx, c.position.z - nz) < 4.5)) return false;
   return !cars.some(c => { const u = c.userData; if (u.ax !== (nxt === 'x' ? 'x' : 'z')) return false; const along = nxt === 'x' ? nx - c.position.x : nz - c.position.z, side = nxt === 'x' ? Math.abs(c.position.z - rz) : Math.abs(c.position.x - rx); return side < RW && along * u.dir > -3 && along * u.dir < 16 && (u.v || 0) > 0.3; }); }
 let mode = 'start', view = 'drone', current = null, coins = 15, path = [];
 const solved = {}, album = []; let pending = null;
@@ -897,7 +971,7 @@ function nudge() { const opts = BUILDINGS.filter(b => subjFor(b.id).length); if 
   let el = $('nudge'); if (!el) { el = document.createElement('div'); el.id = 'nudge'; el.style.cssText = 'position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:6;background:#fff;border:3px solid #2F8FD8;border-radius:16px;padding:10px 14px;font:600 15px Nunito,system-ui;box-shadow:0 8px 24px rgba(0,0,0,.2);display:flex;gap:10px;align-items:center;max-width:92vw'; document.body.append(el); }
   el.innerHTML = ''; const tx = document.createElement('span'); tx.textContent = (L === 'es' ? `📚 ¿Aprendemos algo? En ${loc(b)} te espera: ${s.n}` : `📚 Tanuljunk egy kicsit! A(z) ${loc(b)} épületben vár: ${s.n}`); const go = document.createElement('button'); go.type = 'button'; go.textContent = L === 'es' ? 'Llévame' : 'Vigyél oda'; go.style.cssText = 'background:#2F8FD8;color:#fff;border:0;border-radius:10px;padding:8px 12px;font:700 14px Nunito,system-ui;cursor:pointer'; go.onclick = () => { el.remove(); goTo(b.door.x, b.door.z + b.face * 1.3); }; const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.style.cssText = 'background:none;border:0;font-size:18px;cursor:pointer'; x.onclick = () => el.remove(); el.append(tx, go, x); }
 let lastBrake = -99, pv = 0, pdir = 0;
-const carAt = (x, z) => cars.some(c => { const ax = c.userData.ax, h = (c.userData.half || 1.8) + 0.5, w = c.userData.bus ? 1.6 : 1.3, dx = Math.abs(x - c.position.x), dz = Math.abs(z - c.position.z); return ax === 'x' ? dx < h && dz < w : dx < w && dz < h; });
+const carAt = (x, z) => cars.some(c => { if (c.userData.ax === 'rb') return Math.hypot(x - c.position.x, z - c.position.z) < 2.1; const ax = c.userData.ax === 'park' ? 'x' : c.userData.ax, h = (c.userData.half || 1.8) + 0.5, w = c.userData.bus ? 1.6 : 1.3, dx = Math.abs(x - c.position.x), dz = Math.abs(z - c.position.z); return ax === 'x' ? dx < h && dz < w : dx < w && dz < h; });
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updLights(time); moveCars(dt, mode === 'city' && !(ride && ride.state === 'on') ? [player.position.x, player.position.z] : null);

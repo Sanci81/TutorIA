@@ -1,0 +1,530 @@
+{
+ "tantargy_fajl": "Kornyezetismeret_1_4.json",
+ "tantargy": "Környezetismeret",
+ "evfolyam": 4,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Tájékozódás a térben: alaprajz és térkép",
+   "ujjlenyomat": "de1d2d8cd7436c58",
+   "lepesek": [
+    {
+     "cim": "Fő világtájak",
+     "mit": "Ismeri az északot, délt, keletet, nyugatot.",
+     "epul": [],
+     "pelda": "Délben a Nap délen áll; a térkép teteje észak.",
+     "kerdes": "Merre kel fel a Nap?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Merre kel fel a Nap?” Opciók: [„keleten”, „nyugaton”, „északon”].",
+     "gyakorlo": [
+      {
+       "feladat": "irany",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„É”, „észak”], [„D”, „dél”], [„K”, „kelet”], [„Ny”, „nyugat”] ]."
+      }
+     ]
+    },
+    {
+     "cim": "Mellékvilágtájak",
+     "mit": "Ismeri az ÉK, DK, DNy, ÉNy irányt.",
+     "epul": [
+      1
+     ],
+     "pelda": "Észak és kelet között van az északkelet (ÉK).",
+     "kerdes": "Mi van dél és nyugat között?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Dél és nyugat között:” Opciók: [„délnyugat”, „északkelet”, „délkelet”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: az ÉK észak és kelet között van (igaz); a DNy észak és nyugat között van (hamis)."
+      },
+      {
+       "feladat": "irany",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Alaprajz",
+     "mit": "Alaprajzot olvas és készít.",
+     "epul": [],
+     "pelda": "Az osztályterem alaprajza felülnézetből mutatja a padokat, ajtót, táblát.",
+     "kerdes": "Az alaprajz milyen nézetből készül?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Az alaprajz…” Opciók: [„felülnézet”, „oldalnézet”, „elölnézet”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Az alaprajzon a pad téglalap. Miért?” Opciók: [„mert felülről nézzük”, „mert oldalról nézzük”]."
+      },
+      {
+       "feladat": "terkep",
+       "feladat_mit": "lepes: 4, kockak: 8, honnan: Iskola, hova: Park."
+      }
+     ]
+    },
+    {
+     "cim": "Térkép és jelei",
+     "mit": "A térkép színeit és jeleit érti, útvonalat tervez.",
+     "epul": [
+      3
+     ],
+     "pelda": "Zöld: alföld, barna: hegység, kék: víz; a jelmagyarázat mutatja a jeleket.",
+     "kerdes": "Milyen színnel jelölik a térképen a vizet?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Milyen színű a víz a térképen?” Opciók: [„kék”, „barna”, „zöld”].",
+     "gyakorlo": [
+      {
+       "feladat": "terkep",
+       "feladat_mit": "lepes: 5, kockak: 9, honnan: Kisfalu, hova: Tóváros."
+      },
+      {
+       "feladat": "domb",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Hazánk, Magyarország",
+   "ujjlenyomat": "0817ea49da8bd1a7",
+   "lepesek": [
+    {
+     "cim": "Magyarország helye",
+     "mit": "Tudja, hol van hazánk, és kik a szomszédai.",
+     "epul": [],
+     "pelda": "Magyarország Közép-Európában van, a Kárpát-medencében; tengere nincs.",
+     "kerdes": "Van-e Magyarországnak tengerpartja?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Van-e Magyarországnak tengerpartja?” Opciók: [„nincs”, „van”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik szomszédunk?” Opciók: [„Ausztria”, „Spanyolország”, „Franciaország”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: Magyarország a Kárpát-medencében van (igaz); Magyarország szigetország (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Nagy tájak, folyók",
+     "mit": "Megnevezi a nagy tájakat és a két nagy folyót.",
+     "epul": [
+      1
+     ],
+     "pelda": "Nagy tájak pl.: Alföld, Dunántúl, Északi-középhegység. A két nagy folyó a Duna és a Tisza; a legnagyobb tó a Balaton.",
+     "kerdes": "Melyik hazánk legnagyobb tava?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik hazánk legnagyobb tava?” Opciók: [„Balaton”, „Velencei-tó”, „Tisza-tó”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„legnagyobb tó”, „Balaton”], [„a fővároson átfolyik”, „Duna”], [„a legmagasabb csúcs”, „Kékes”] ]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Hol a legmagasabb pontunk, a Kékes?” Opciók: [„a Mátrában”, „az Alföldön”, „a Balatonnál”]."
+      }
+     ]
+    },
+    {
+     "cim": "Főváros, megyék",
+     "mit": "Tudja: a főváros Budapest; az ország 19 megyére és a fővárosra tagolódik.",
+     "epul": [
+      1
+     ],
+     "pelda": "Budapest a főváros; minden megyének van megyeszékhelye (pl. Baranya – Pécs).",
+     "kerdes": "Melyik Hajdú-Bihar megye székhelye?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Hajdú-Bihar megye székhelye?” Opciók: [„Debrecen”, „Szeged”, „Győr”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„Csongrád-Csanád”, „Szeged”], [„Baranya”, „Pécs”], [„Győr-Moson-Sopron”, „Győr”] ]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „hány megye van Magyarországon” (19)"
+      }
+     ]
+    },
+    {
+     "cim": "Település",
+     "mit": "Megkülönbözteti a falut, várost, fővárost.",
+     "epul": [
+      3
+     ],
+     "pelda": "Kisebb település a falu, nagyobb a város; Budapest a főváros.",
+     "kerdes": "Mi Budapest?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Budapest…” Opciók: [„főváros”, „falu”, „megye”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„város”, „falu jellemzője”], elemek: sok emelet, villamos, kis lélekszám, tanya közel, metró."
+      },
+      {
+       "feladat": "kivolt",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Az erdő életközössége",
+   "ujjlenyomat": "08efddc0b0199920",
+   "lepesek": [
+    {
+     "cim": "Az erdő szintjei",
+     "mit": "Ismeri az erdő szintjeit.",
+     "epul": [],
+     "pelda": "Lombkorona, cserjeszint, gyepszint, avar (talaj).",
+     "kerdes": "Melyik szinten él a szarvasgomba?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Hol él a gomba nagy része?” Opciók: [„a talajban, avarban”, „a lombkoronában”].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„lombkoronaszint”, „cserjeszint”, „gyepszint”, „talaj, avar”] (fentről lefelé)."
+      },
+      {
+       "feladat": "elohely",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Erdei növények",
+     "mit": "Felismer erdei fákat, cserjéket.",
+     "epul": [
+      1
+     ],
+     "pelda": "Tölgy, bükk, gyertyán – lombhullató; fenyő – örökzöld.",
+     "kerdes": "Melyik örökzöld?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik örökzöld?” Opciók: [„lucfenyő”, „tölgy”, „bükk”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„lombhullató”, „örökzöld”], elemek: tölgy, lucfenyő, bükk, erdeifenyő, nyír."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„makk”, „tölgy”], [„bükkmakk”, „bükk”], [„toboz”, „fenyő”] ]."
+      }
+     ]
+    },
+    {
+     "cim": "Erdei állatok",
+     "mit": "Erdei állatok életmódját ismeri.",
+     "epul": [
+      1
+     ],
+     "pelda": "A harkály fát kopogtat, a mókus télire elteszi a makkot, a róka ragadozó.",
+     "kerdes": "Mit eszik a harkály?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mit eszik a harkály?” Opciók: [„a fa kérge alatt élő rovarokat”, „füvet”, „halat”].",
+     "gyakorlo": [
+      {
+       "feladat": "gerinces",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„növényevő”, „ragadozó”], elemek: őz, róka, nyúl, farkas, szarvas, bagoly."
+      }
+     ]
+    },
+    {
+     "cim": "Kapcsolatok az erdőben",
+     "mit": "Táplálékláncot állít össze.",
+     "epul": [
+      3
+     ],
+     "pelda": "Makk → egér → bagoly.",
+     "kerdes": "Rakd össze: fű → nyúl → …?",
+     "feladat": "tapl",
+     "feladat_mit": "lanc: [[„🌾”,„fű”],[„🐰”,„nyúl”],[„🦊”,„róka”]].",
+     "gyakorlo": [
+      {
+       "feladat": "tapl",
+       "feladat_mit": "lanc: [[„🌰”,„makk”],[„🐭”,„egér”],[„🦉”,„bagoly”]]."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[„eltűnnek a rókák”, „elszaporodnak a nyulak”], [„kivágják az erdőt”, „eltűnik az állatok élőhelye”]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "A mező, a rét és a mesterséges életközösségek",
+   "ujjlenyomat": "75b6b55c5303958e",
+   "lepesek": [
+    {
+     "cim": "A rét élővilága",
+     "mit": "Rétek jellemző élőlényeit ismeri.",
+     "epul": [],
+     "pelda": "Pipacs, margaréta, méh, sáska, mezei nyúl.",
+     "kerdes": "Melyik rovar porozza be a virágot?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik rovar porozza be a virágokat?” Opciók: [„méh”, „pók”, „csiga”].",
+     "gyakorlo": [
+      {
+       "feladat": "rovar",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„rovar”, „nem rovar”], elemek: méh, pók, sáska, csiga, katica, giliszta."
+      }
+     ]
+    },
+    {
+     "cim": "Természetes és mesterséges",
+     "mit": "Megkülönbözteti a természetes és a mesterséges életközösséget.",
+     "epul": [
+      1
+     ],
+     "pelda": "A rét magától alakul ki (természetes); a kert, a szántó az ember műve (mesterséges).",
+     "kerdes": "Melyik mesterséges életközösség?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik mesterséges?” Opciók: [„gyümölcsöskert”, „rét”, „erdő”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„természetes”, „mesterséges”], elemek: rét, kukoricaföld, erdő, park, tó, szőlőskert."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a kertet az ember gondozza (igaz); a rét csak ember munkájával marad meg (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Alkalmazkodás",
+     "mit": "Észreveszi, hogyan alkalmazkodnak az élőlények.",
+     "epul": [
+      2
+     ],
+     "pelda": "A vakond lapátszerű lába ásásra való; a sáska hosszú lába ugrásra.",
+     "kerdes": "Mire való a vakond lapátos lába?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mire való a vakond lapátos lába?” Opciók: [„ásásra”, „úszásra”, „repülésre”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„vakond lába”, „ásás”], [„sáska lába”, „ugrás”], [„kacsa lába”, „úszás”] ]."
+      },
+      {
+       "feladat": "elohely",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "A víz és a vízpart élővilága, tápláléklánc",
+   "ujjlenyomat": "e7815f0f496288c7",
+   "lepesek": [
+    {
+     "cim": "Vízi és vízparti élőlények",
+     "mit": "Felismeri a vízparti élővilágot.",
+     "epul": [],
+     "pelda": "Nád, gyékény, fűz; béka, kacsa, gém, hal.",
+     "kerdes": "Melyik vízparti növény?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik vízparti növény?” Opciók: [„nád”, „kaktusz”, „búza”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„vízben él”, „szárazföldön él”], elemek: ponty, mókus, csuka, szarvas, kagyló."
+      },
+      {
+       "feladat": "uszik",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Tápláléklánc",
+     "mit": "Termelő → növényevő → ragadozó sorrendet állít.",
+     "epul": [
+      1
+     ],
+     "pelda": "Hínár → ponty → gém.",
+     "kerdes": "Állítsd össze: vízinövény → … → gólya!",
+     "feladat": "tapl",
+     "feladat_mit": "lanc: [[„🌿”,„vízinövény”],[„🐸”,„béka”],[„🦩”,„gólya”]].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„alga”, „vízibolha”, „kishal”, „csuka”]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A táplálékláncban mi az első?” Opciók: [„növény”, „ragadozó”]."
+      }
+     ]
+    },
+    {
+     "cim": "Táplálékhálózat, védelem",
+     "mit": "Érti, hogy a láncok összefonódnak, és mi árt a víznek.",
+     "epul": [
+      2
+     ],
+     "pelda": "Ha a vízbe szemét kerül, a halak elpusztulnak, és a gémnek sem lesz tápláléka.",
+     "kerdes": "Mi történik a gémmel, ha elfogynak a halak?",
+     "feladat": "okozat",
+     "feladat_mit": "parok: [[„elfogynak a halak”, „a gém nem talál ennivalót”], [„szennyezik a vizet”, „elpusztulnak a halak”]].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a szemét a vízben árt az élőlényeknek (igaz); a béka csak a szárazföldön él (hamis)."
+      },
+      {
+       "feladat": "tapl",
+       "feladat_mit": "lanc: [[„🌱”,„alga”],[„🐟”,„hal”],[„🦦”,„vidra”]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Testünk és egészségünk",
+   "ujjlenyomat": "ec435702538a062c",
+   "lepesek": [
+    {
+     "cim": "Testrészek és szervek",
+     "mit": "Megnevezi a fő testrészeket és belső szerveket.",
+     "epul": [],
+     "pelda": "A szív pumpálja a vért, a tüdővel lélegzünk, a gyomor emészt.",
+     "kerdes": "Mi pumpálja a vért?",
+     "feladat": "szervek",
+     "feladat_mit": "szervek: [„szív”, „tüdő”, „gyomor”, „máj”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„szív”, „vérkeringés”], [„tüdő”, „légzés”], [„gyomor”, „emésztés”], [„agy”, „gondolkodás”] ]."
+      },
+      {
+       "feladat": "testresz",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Egészséges táplálkozás",
+     "mit": "Összeállít egy egészséges étkezést.",
+     "epul": [
+      1
+     ],
+     "pelda": "Sok zöldség és gyümölcs, teljes kiőrlésű pékáru, víz; kevés cukor.",
+     "kerdes": "Melyik az egészségesebb uzsonna?",
+     "feladat": "tanyer",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik az egészségesebb ital?” Opciók: [„víz”, „cukros üdítő”]."
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„naponta”, „csak ritkán”], elemek: alma, cukorka, sárgarépa, chips, teljes kiőrlésű kenyér."
+      }
+     ]
+    },
+    {
+     "cim": "Mozgás és pihenés",
+     "mit": "Tudja, miért fontos a mozgás és az alvás.",
+     "epul": [
+      1
+     ],
+     "pelda": "Mozgáskor gyorsabban ver a szív; egy kisiskolásnak kb. 9–11 óra alvás kell.",
+     "kerdes": "Mi történik a pulzussal futás után?",
+     "feladat": "pulzus",
+     "feladat_mit": "mozgas: „20 terpeszugrás”.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Kb. mennyit aludjon egy 9 éves?” Opciók: [„9–11 órát”, „3–4 órát”, „15 órát”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a rendszeres mozgás erősíti a szívet (igaz); elég hetente egyszer mozogni (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Egészségvédő szokások",
+     "mit": "Ismeri a betegségek megelőzésének módjait.",
+     "epul": [
+      3
+     ],
+     "pelda": "Kézmosás szappannal, fogmosás naponta kétszer, réteges öltözködés.",
+     "kerdes": "Mikor mossunk kezet?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mikor kell biztosan kezet mosni?” Opciók: [„étkezés előtt és WC után”, „csak este”, „soha”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: naponta kétszer mosunk fogat (igaz); a kézmosáshoz elég a víz szappan nélkül (hamis)."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„benedvesítem a kezem”, „beszappanozom”, „alaposan dörzsölöm”, „leöblítem”, „megtörlöm”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

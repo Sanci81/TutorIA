@@ -1,0 +1,522 @@
+{
+ "tantargy_fajl": "conocimiento",
+ "tantargy": "Conocimiento del Medio",
+ "evfolyam": 5,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Ciencia con rigor",
+   "ujjlenyomat": "33b6793169899f94",
+   "lepesek": [
+    {
+     "cim": "Variables",
+     "mit": "Distingue variable independiente, dependiente y controlada.",
+     "epul": [],
+     "pelda": "¿Influye la temperatura del agua en lo que tarda el azúcar en disolverse? Cambio la temperatura (independiente), mido el tiempo (dependiente), misma cantidad de azúcar (controlada).",
+     "kerdes": "En ese experimento, ¿qué mides?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué mides?» Opciones: [«el tiempo de disolución», «la cantidad de azúcar», «el color del vaso»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la variable controlada no se cambia (verdadero); se cambian todas las variables a la vez (falso)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«agua más caliente», «el azúcar se disuelve antes»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Grupo de control",
+     "mit": "Usa un grupo de control para comparar.",
+     "epul": [
+      1
+     ],
+     "pelda": "Una planta con abono y otra igual sin abono (control).",
+     "kerdes": "¿Para qué sirve la planta sin abono?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «La planta sin abono sirve para…» Opciones: [«comparar», «nada», «decorar»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: sin grupo de control no sabemos si el abono funciona (verdadero)."
+      },
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: «Altura (cm)», adatok: [[«con abono»,14],[«sin abono»,9]]."
+      }
+     ]
+    },
+    {
+     "cim": "Precisión y revisión",
+     "mit": "Repite medidas y deja que otros revisen.",
+     "epul": [
+      2
+     ],
+     "pelda": "Mido tres veces: 12, 13, 12 cm → media 12,3 cm; un compañero lo comprueba.",
+     "kerdes": "¿Por qué repetir la medida?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Por qué repetir la medida?» Opciones: [«para ser más precisos», «para perder tiempo»].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «media de 12, 13, 14» (13)"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: otro equipo puede repetir mi experimento (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "La vida: células y funciones",
+   "ujjlenyomat": "5c630cb8d8475e09",
+   "lepesek": [
+    {
+     "cim": "La célula",
+     "mit": "Sabe que todos los seres vivos están hechos de células.",
+     "epul": [],
+     "pelda": "La célula es la unidad más pequeña con vida; se ve con microscopio.",
+     "kerdes": "¿Qué instrumento usamos para ver células?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Para ver células usamos…» Opciones: [«el microscopio», «el telescopio», «la regla»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: todos los seres vivos tienen células (verdadero); una piedra tiene células (falso)."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«núcleo», «controla la célula»], [«membrana», «la envuelve»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Los reinos",
+     "mit": "Clasifica seres vivos en reinos.",
+     "epul": [
+      1
+     ],
+     "pelda": "Animales, plantas, hongos, protoctistas y bacterias (moneras).",
+     "kerdes": "¿A qué reino pertenece la seta?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«animal», «planta», «hongo»], elementos: seta, lince, encina, champiñón, águila, romero.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «La levadura es…» Opciones: [«un hongo», «una planta»]."
+      },
+      {
+       "feladat": "gerinces",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Funciones vitales",
+     "mit": "Nutrición, relación y reproducción.",
+     "epul": [
+      2
+     ],
+     "pelda": "Relación: el girasol se orienta al sol; reproducción: la gallina pone huevos.",
+     "kerdes": "¿Qué función es «la planta crece hacia la luz»?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: ««La planta crece hacia la luz» es función de…» Opciones: [«relación», «reproducción», «nutrición»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«comer», «nutrición»], [«reaccionar al frío», «relación»], [«poner huevos», «reproducción»]]."
+      },
+      {
+       "feladat": "ciklus",
+       "feladat_mit": "allat: lepke."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Cuerpo humano y salud avanzada",
+   "ujjlenyomat": "c6ab676960deacfc",
+   "lepesek": [
+    {
+     "cim": "Aparato locomotor",
+     "mit": "Huesos, músculos y articulaciones.",
+     "epul": [],
+     "pelda": "Los huesos sostienen, los músculos mueven, las articulaciones permiten doblar (rodilla).",
+     "kerdes": "¿Qué permite doblar la rodilla?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Doblar la rodilla es posible gracias a…» Opciones: [«la articulación», «el estómago»].",
+     "gyakorlo": [
+      {
+       "feladat": "testresz",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los músculos mueven los huesos (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Sistema nervioso",
+     "mit": "El cerebro recibe información y da órdenes.",
+     "epul": [
+      1
+     ],
+     "pelda": "Si toco algo muy caliente, retiro la mano: es un reflejo.",
+     "kerdes": "¿Qué órgano coordina el cuerpo?",
+     "feladat": "szervek",
+     "feladat_mit": "szervek: [«agy», «szív», «tüdő», «gyomor»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Retirar la mano del fuego es un…» Opciones: [«reflejo», «sueño»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los nervios llevan mensajes (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Hábitos saludables",
+     "mit": "Relaciona hábitos con la salud de los aparatos.",
+     "epul": [
+      1,
+      2
+     ],
+     "pelda": "Ejercicio fortalece músculos y corazón; buena postura cuida la espalda.",
+     "kerdes": "¿Qué cuida la espalda?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué cuida la espalda?» Opciones: [«llevar la mochila con las dos asas», «llevarla colgando de un lado»].",
+     "gyakorlo": [
+      {
+       "feladat": "pulzus",
+       "feladat_mit": "mozgas: «20 saltos»."
+      },
+      {
+       "feladat": "tanyer",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Materia, energía y electricidad",
+   "ujjlenyomat": "58afb2e76b268fd5",
+   "lepesek": [
+    {
+     "cim": "Corriente eléctrica",
+     "mit": "Monta circuitos en serie y en paralelo.",
+     "epul": [],
+     "pelda": "En serie, si una bombilla se funde se apagan todas; en paralelo, no.",
+     "kerdes": "Si una bombilla se funde en serie, ¿qué pasa?",
+     "feladat": "aramkor",
+     "feladat_mit": "kapcsolas: soros.",
+     "gyakorlo": [
+      {
+       "feladat": "aramkor",
+       "feladat_mit": "kapcsolas: parhuzamos."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «En una casa, los enchufes están en…» Opciones: [«paralelo», «serie»]."
+      }
+     ]
+    },
+    {
+     "cim": "Conductores y aislantes",
+     "mit": "Clasifica materiales.",
+     "epul": [
+      1
+     ],
+     "pelda": "Cobre y aluminio conducen; plástico y madera aíslan.",
+     "kerdes": "¿Qué material es aislante?",
+     "feladat": "vezeto",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«conductor», «aislante»], elementos: cobre, plástico, hierro, madera, aluminio, goma."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los cables tienen plástico para protegernos (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Ahorro y eficiencia",
+     "mit": "Propone formas de ahorrar energía.",
+     "epul": [
+      2
+     ],
+     "pelda": "Bombillas LED gastan menos; apagar aparatos en espera.",
+     "kerdes": "¿Qué ahorra más energía?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué ahorra energía?» Opciones: [«bombillas LED», «dejar la luz encendida»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«renovable», «no renovable»], elementos: solar, eólica, gas, carbón, hidráulica."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: apagar la tele en vez de dejarla en espera ahorra energía (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Programación y pensamiento computacional",
+   "ujjlenyomat": "f226cf7cc9597a57",
+   "lepesek": [
+    {
+     "cim": "Descomposición",
+     "mit": "Divide un problema grande en partes.",
+     "epul": [],
+     "pelda": "Hacer un videojuego: personaje, escenario, reglas, puntos.",
+     "kerdes": "Ordena los pasos de crear un juego.",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«idea», «dividir en partes», «programar cada parte», «probar», «mejorar»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Descomponer es…» Opciones: [«dividir un problema en partes», «borrar el programa»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los problemas grandes se resuelven mejor por partes (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Variables",
+     "mit": "Usa una variable para guardar un dato (puntos).",
+     "epul": [
+      1
+     ],
+     "pelda": "puntos = 0; cada moneda: puntos = puntos + 1.",
+     "kerdes": "Si puntos = 3 y coges 2 monedas, ¿cuántos puntos?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «+», a: 3, b: 2 (5)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «puntos = 5; puntos = puntos − 2. ¿Cuánto vale puntos?» Opciones: [«3», «7», «5»]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Una variable es…» Opciones: [«un lugar donde guardar un dato», «un error»]."
+      }
+     ]
+    },
+    {
+     "cim": "Depuración",
+     "mit": "Encuentra y corrige errores.",
+     "epul": [
+      2
+     ],
+     "pelda": "El personaje no salta: faltaba la orden «al pulsar espacio, salta».",
+     "kerdes": "¿Qué haces cuando el programa falla?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El programa falla:» Opciones: [«busco el error paso a paso», «lo tiro»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«falta una orden», «el personaje no salta»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: depurar es corregir errores (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Geografía e historia del mundo hispano",
+   "ujjlenyomat": "5d0ca290de410e28",
+   "lepesek": [
+    {
+     "cim": "España en Europa y el mundo hispano",
+     "mit": "Sitúa España y los países hispanohablantes.",
+     "epul": [],
+     "pelda": "Se habla español en España y en gran parte de América (México, Argentina, Colombia…).",
+     "kerdes": "¿En qué continente está México?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «México está en…» Opciones: [«América», «Europa», «Asia»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«Madrid», «España»], [«Buenos Aires», «Argentina»], [«Ciudad de México», «México»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: en Argentina se habla español (verdadero); en Brasil la lengua oficial es el español (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Migraciones",
+     "mit": "Entiende por qué las personas migran.",
+     "epul": [
+      1
+     ],
+     "pelda": "Muchas personas emigraron de España a América y hoy otras llegan a España buscando trabajo.",
+     "kerdes": "¿Por qué migra la gente?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Se migra para…» Opciones: [«buscar trabajo o seguridad», «aburrirse»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«no hay trabajo», «las familias emigran»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: España ha sido país de emigrantes y de inmigrantes (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Edad Contemporánea y patrimonio",
+     "mit": "Sitúa la Edad Contemporánea y el patrimonio compartido.",
+     "epul": [
+      1
+     ],
+     "pelda": "La Edad Contemporánea empieza a finales del siglo XVIII (1789) y llega hasta hoy.",
+     "kerdes": "¿En qué edad vivimos?",
+     "feladat": "korszak",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "szazad",
+       "feladat_mit": "evek: [1789, 1492, 1978, 711]."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«Prehistoria», «Edad Antigua», «Edad Media», «Edad Moderna», «Edad Contemporánea»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Ciudadanía activa",
+   "ujjlenyomat": "0a0f34ae8480719d",
+   "lepesek": [
+    {
+     "cim": "Democracia",
+     "mit": "Sabe que en democracia se vota y se respetan las normas.",
+     "epul": [],
+     "pelda": "En la asamblea de clase votamos y gana la opción con más votos.",
+     "kerdes": "¿Cómo se decide en democracia?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «En democracia se decide…» Opciones: [«votando», «por la fuerza»].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «25 votos: 14 a favor, ¿en contra?» (11)"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: todos los votos valen lo mismo (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Instituciones",
+     "mit": "Conoce ayuntamiento, comunidad autónoma, Gobierno, Cortes.",
+     "epul": [
+      1
+     ],
+     "pelda": "El ayuntamiento gobierna el municipio; las Cortes hacen las leyes.",
+     "kerdes": "¿Quién gobierna tu pueblo?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Quién gobierna el municipio?» Opciones: [«el ayuntamiento», «el colegio»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«ayuntamiento», «municipio»], [«Cortes», «hacen leyes»], [«Gobierno», «gobierna España»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el alcalde dirige el ayuntamiento (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Derechos humanos y participación",
+     "mit": "Participa de forma responsable.",
+     "epul": [
+      2
+     ],
+     "pelda": "Todas las personas tienen derechos: educación, salud, opinar.",
+     "kerdes": "¿Qué es participar?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Participar es…» Opciones: [«dar mi opinión y colaborar», «no hacer nada»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los derechos humanos son para todas las personas (verdadero)."
+      },
+      {
+       "feladat": "skala",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

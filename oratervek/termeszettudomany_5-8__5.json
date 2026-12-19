@@ -1,0 +1,615 @@
+{
+ "tantargy_fajl": "termeszettudomany_5-8.json",
+ "tantargy": "Természettudomány",
+ "evfolyam": 5,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Anyagok és tulajdonságaik",
+   "ujjlenyomat": "a36fed0459529699",
+   "lepesek": [
+    {
+     "cim": "Halmazállapotok",
+     "mit": "Szilárd, folyékony, légnemű anyagok jellemzői.",
+     "epul": [],
+     "pelda": "A szilárd anyagnak saját alakja van; a folyadék felveszi az edény alakját; a gáz kitölti a teret.",
+     "kerdes": "Melyik tölti ki az egész rendelkezésre álló teret?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik tölti ki a teret?” Opciók: [„a gáz”, „a szilárd test”, „a folyadék”].",
+     "gyakorlo": [
+      {
+       "feladat": "allapot",
+       "feladat_mit": "cel: gőz."
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„szilárd”, „folyékony”, „légnemű”], elemek: vas, olaj, oxigén, jég, higany, vízgőz."
+      }
+     ]
+    },
+    {
+     "cim": "Halmazállapot-változások",
+     "mit": "Olvadás, fagyás, párolgás, forrás, lecsapódás.",
+     "epul": [
+      1
+     ],
+     "pelda": "A víz 0 °C-on fagy, normál légnyomáson 100 °C-on forr.",
+     "kerdes": "Hány fokon forr a víz normál légnyomáson?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „a víz forráspontja (°C)” (100)",
+     "gyakorlo": [
+      {
+       "feladat": "vizkor",
+       "feladat_mit": "csapadek: hó."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a lecsapódás gázból folyadék lesz (igaz); az olvadáshoz hőt kell elvonni (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Anyagok tulajdonságai",
+     "mit": "Keménység, rugalmasság, oldhatóság, vezetés.",
+     "epul": [
+      1
+     ],
+     "pelda": "A só oldódik vízben, a homok nem; a réz jól vezeti az áramot és a hőt.",
+     "kerdes": "Melyik oldódik vízben?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik oldódik vízben?” Opciók: [„só”, „homok”, „kavics”].",
+     "gyakorlo": [
+      {
+       "feladat": "vezeto",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "uszik",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Keverékek szétválasztása",
+     "mit": "Szűrés, ülepítés, bepárlás, mágnes.",
+     "epul": [
+      3
+     ],
+     "pelda": "Homokos víz: szűrés; sós víz: bepárlás; vasreszelék és homok: mágnes.",
+     "kerdes": "Hogyan választod szét a sót és a vizet?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Só és víz szétválasztása:” Opciók: [„bepárlással”, „mágnessel”, „szűréssel”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„homokos víz”, „szűrés”], [„sós víz”, „bepárlás”], [„vas és homok”, „mágnes”] ]."
+      },
+      {
+       "feladat": "magnes",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Mérések, mértékegységek, mérőeszközök",
+   "ujjlenyomat": "d8580dfedca5de3f",
+   "lepesek": [
+    {
+     "cim": "Mennyiségek és mértékegységek",
+     "mit": "Hosszúság, tömeg, térfogat, idő, hőmérséklet.",
+     "epul": [],
+     "pelda": "Hosszúság: m; tömeg: kg; térfogat: m³, liter; idő: s; hőmérséklet: °C.",
+     "kerdes": "Mi a tömeg mértékegysége?",
+     "feladat": "parosit",
+     "feladat_mit": "Párok: [ [„hosszúság”, „m”], [„tömeg”, „kg”], [„idő”, „s”], [„hőmérséklet”, „°C”] ].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „1 liter hány dm³?” Opciók: [„1”, „10”, „1000”]."
+      },
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: -12."
+      }
+     ]
+    },
+    {
+     "cim": "Mérőeszközök használata",
+     "mit": "A megfelelő eszközt használja, és pontosan olvas le.",
+     "epul": [
+      1
+     ],
+     "pelda": "Mérőhenger: a folyadék alsó ívét olvassuk le; hőmérő: szemmagasságban.",
+     "kerdes": "Mivel mérsz pontosan 50 ml vizet?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „50 ml vízhez:” Opciók: [„mérőhengerrel”, „vonalzóval”, „stopperrel”].",
+     "gyakorlo": [
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: 23."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a mérőhengert szemmagasságból olvassuk le (igaz)."
+      }
+     ]
+    },
+    {
+     "cim": "Mérési hiba, átlag",
+     "mit": "Többször mér, átlagot számol.",
+     "epul": [
+      2
+     ],
+     "pelda": "Mérések: 12,2 s; 12,4 s; 12,3 s → átlag 12,3 s.",
+     "kerdes": "Mennyi a 10, 12, 14 cm-es mérések átlaga?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „(10 + 12 + 14) : 3” (12)",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: több mérés átlaga pontosabb (igaz)."
+      },
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: „Napi középhőmérséklet”, adatok: [[„H”,8],[„K”,11],[„Sz”,9]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Megfigyelés, kísérletezés, tapasztalás",
+   "ujjlenyomat": "c08c02571ba63feb",
+   "lepesek": [
+    {
+     "cim": "Megfigyelés és kérdés",
+     "mit": "Megfigyelésből kérdést és feltevést fogalmaz.",
+     "epul": [],
+     "pelda": "Megfigyelés: a napos ablakpárkányon gyorsabban szárad a ruha. Feltevés: a meleg gyorsítja a párolgást.",
+     "kerdes": "Mi a feltevés (hipotézis)?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik hipotézis?” Opciók: [„A meleg gyorsítja a párolgást.”, „Szeretem a napot.”, „Mi a párolgás?”].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„megfigyelés”, „kérdés”, „feltevés”, „kísérlet”, „következtetés”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a kísérlet ellenőrzi a feltevést (igaz)."
+      }
+     ]
+    },
+    {
+     "cim": "Kísérlet egyetlen változóval",
+     "mit": "Csak egy dolgot változtat.",
+     "epul": [
+      1
+     ],
+     "pelda": "Két egyforma pohár víz, egyik napon, másik árnyékban – csak a hely különbözik.",
+     "kerdes": "Mit változtatsz a párolgásos kísérletben?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mi változik?” Opciók: [„a hely (nap/árnyék)”, „a víz mennyisége is”, „minden”].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[„napon van a pohár”, „gyorsabban párolog”]]."
+      },
+      {
+       "feladat": "arnyek",
+       "feladat_mit": "napszak: reggel."
+      }
+     ]
+    },
+    {
+     "cim": "Biztonság és következtetés",
+     "mit": "Betartja a balesetvédelmet, és a mérésekből következtet.",
+     "epul": [
+      2
+     ],
+     "pelda": "Védőszemüveg, haj összefogva; a következtetés a mért adatokra épül.",
+     "kerdes": "Mi a legfontosabb nyílt lángnál?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Nyílt lángnál:” Opciók: [„felnőtt felügyelete és összefogott haj”, „egyedül kísérletezni”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a következtetést az adatokból vonjuk le (igaz); kísérlet közben szabad enni (hamis)."
+      },
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: „Elpárolgott víz (ml)”, adatok: [[„napon”,30],[„árnyékban”,10]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Tájékozódás az időben",
+   "ujjlenyomat": "cc81861825a4d5c7",
+   "lepesek": [
+    {
+     "cim": "Időegységek",
+     "mit": "Átváltja az időegységeket.",
+     "epul": [],
+     "pelda": "1 óra = 60 perc = 3600 s; 1 nap = 24 óra.",
+     "kerdes": "Hány másodperc 2 perc?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „2 · 60” (120)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „3 nap hány óra” (72)"
+      },
+      {
+       "feladat": "naptar",
+       "feladat_mit": "ho: 3, nap: 4, plusz: 9."
+      }
+     ]
+    },
+    {
+     "cim": "A Föld mozgásai és az idő",
+     "mit": "Forgás → nap; keringés → év.",
+     "epul": [
+      1
+     ],
+     "pelda": "A Föld 24 óra alatt fordul meg a tengelye körül, kb. 365 nap alatt kerüli meg a Napot.",
+     "kerdes": "Mi okozza a nappalok és éjszakák váltakozását?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Nappal és éjszaka oka:” Opciók: [„a Föld forgása”, „a Föld keringése”, „a Hold”].",
+     "gyakorlo": [
+      {
+       "feladat": "hold",
+       "feladat_mit": "fazis: telihold."
+      },
+      {
+       "feladat": "bolygo",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Időszalag",
+     "mit": "Eseményeket időrendbe tesz.",
+     "epul": [
+      1
+     ],
+     "pelda": "A nagyszülők gyerekkora → szüleim születése → az én születésem.",
+     "kerdes": "Rakd időrendbe a napszakokat!",
+     "feladat": "sorrend",
+     "feladat_mit": "elemek: [„hajnal”, „reggel”, „dél”, „délután”, „este”, „éjfél”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: az időszalagon balra a régebbi események vannak (igaz)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik hosszabb?” Opciók: [„egy évtized”, „egy év”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Alapvető térképészeti ismeretek",
+   "ujjlenyomat": "6234fedf69dc4e7e",
+   "lepesek": [
+    {
+     "cim": "Égtájak és tájolás",
+     "mit": "Térképet tájol iránytűvel.",
+     "epul": [],
+     "pelda": "Az iránytű tűje északra mutat; a térkép teteje általában észak.",
+     "kerdes": "Merre mutat az iránytű tűje?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Az iránytű tűje…” Opciók: [„észak felé”, „dél felé”, „kelet felé”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„É”, „észak”], [„D”, „dél”], [„K”, „kelet”], [„Ny”, „nyugat”] ]."
+      },
+      {
+       "feladat": "arnyek",
+       "feladat_mit": "napszak: reggel."
+      }
+     ]
+    },
+    {
+     "cim": "Méretarány",
+     "mit": "Méretarány alapján valódi távolságot számol.",
+     "epul": [
+      1
+     ],
+     "pelda": "1 : 100 000 → 1 cm a térképen 1 km a valóságban.",
+     "kerdes": "1 : 100 000-es térképen 4 cm hány km?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „4 cm · 100 000 = … km” (4)",
+     "gyakorlo": [
+      {
+       "feladat": "terkep",
+       "feladat_mit": "lepes: 5, kockak: 9, honnan: Kisfalu, hova: Tóváros."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „1 : 50 000-en 2 cm hány km?” Opciók: [„1 km”, „2 km”, „10 km”]."
+      }
+     ]
+    },
+    {
+     "cim": "Térképjelek, színek",
+     "mit": "Felismeri a domborzati színeket és jeleket.",
+     "epul": [
+      1
+     ],
+     "pelda": "Zöld: alföld, sárga: dombság, barna: hegység, kék: víz.",
+     "kerdes": "Mit jelöl a barna szín?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Barna szín:” Opciók: [„hegység”, „alföld”, „tó”].",
+     "gyakorlo": [
+      {
+       "feladat": "domb",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„zöld”, „alföld”], [„barna”, „hegység”], [„kék”, „víz”] ]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Topográfiai alapismeretek",
+   "ujjlenyomat": "f166a48f14a3c3be",
+   "lepesek": [
+    {
+     "cim": "Magyarország nagytájai",
+     "mit": "Megnevezi a nagytájakat.",
+     "epul": [],
+     "pelda": "Alföld, Kisalföld, Nyugat-magyarországi peremvidék, Dunántúli-dombság, Dunántúli-középhegység, Északi-középhegység.",
+     "kerdes": "Melyik a legnagyobb nagytájunk?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Legnagyobb nagytájunk:” Opciók: [„Alföld”, „Kisalföld”, „Északi-középhegység”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„Kékes”, „Mátra”], [„Balaton”, „Dunántúl”], [„Hortobágy”, „Alföld”] ]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a Kékes a legmagasabb pontunk (igaz)."
+      }
+     ]
+    },
+    {
+     "cim": "Folyók, tavak",
+     "mit": "Elhelyezi a fő vizeket.",
+     "epul": [
+      1
+     ],
+     "pelda": "Duna, Tisza, Dráva, Rába; Balaton, Velencei-tó, Fertő.",
+     "kerdes": "Melyik folyó szeli ketté Budapestet?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Budapesten átfolyik:” Opciók: [„Duna”, „Tisza”, „Rába”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„folyó”, „tó”], elemek: Tisza, Balaton, Dráva, Velencei-tó, Rába, Fertő."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a Tisza hazánk második leghosszabb folyója (igaz)."
+      }
+     ]
+    },
+    {
+     "cim": "Városok",
+     "mit": "Elhelyezi a nagyobb városokat.",
+     "epul": [
+      1
+     ],
+     "pelda": "Debrecen (Alföld, kelet), Szeged (a Tisza mentén), Pécs (Mecsek), Győr (Kisalföld).",
+     "kerdes": "Melyik város van a Mecsek lábánál?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „A Mecsek lábánál:” Opciók: [„Pécs”, „Győr”, „Debrecen”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„Szeged”, „Tisza”], [„Győr”, „Kisalföld”], [„Pécs”, „Mecsek”] ]."
+      },
+      {
+       "feladat": "terkep",
+       "feladat_mit": "lepes: 4, kockak: 8, honnan: Győr, hova: Pécs."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Gyakorlati jellegű térképészeti ismeretek (Az iskola környékének megismerése során, terepi munkában)",
+   "ujjlenyomat": "f570395a7dfc35f1",
+   "lepesek": [
+    {
+     "cim": "Az iskola környéke",
+     "mit": "Alaprajzot, térképvázlatot készít.",
+     "epul": [],
+     "pelda": "Felülnézetből rajzoljuk az iskolát, utcákat, jelmagyarázattal.",
+     "kerdes": "Milyen nézetből készül a térképvázlat?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Térképvázlat nézete:” Opciók: [„felülnézet”, „oldalnézet”].",
+     "gyakorlo": [
+      {
+       "feladat": "terkep",
+       "feladat_mit": "lepes: 4, kockak: 8, honnan: Iskola, hova: Park."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a jelmagyarázat megmutatja a jelek jelentését (igaz)."
+      }
+     ]
+    },
+    {
+     "cim": "Útvonal leírása",
+     "mit": "Égtájakkal és távolsággal leír egy útvonalat.",
+     "epul": [
+      1
+     ],
+     "pelda": "Az iskolától 300 m-t megyünk északra, majd 200 m-t keletre a parkig.",
+     "kerdes": "Mennyi az út, ha 300 m észak, aztán 200 m kelet?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „+”, a: 300, b: 200 (500)",
+     "gyakorlo": [
+      {
+       "feladat": "terkep",
+       "feladat_mit": "lepes: 3, kockak: 6, honnan: Iskola, hova: Uszoda."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Ha északra mész, és jobbra fordulsz, merre haladsz?” Opciók: [„kelet”, „nyugat”]."
+      }
+     ]
+    },
+    {
+     "cim": "Terepi megfigyelés",
+     "mit": "Megfigyeléseit rögzíti a vázlaton.",
+     "epul": [
+      2
+     ],
+     "pelda": "A térképvázlatra jelöljük a fákat, buszmegállót, zebrát.",
+     "kerdes": "Mit jelöl egy zöld kör a vázlaton (jelmagyarázat: fa)?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Zöld kör (jelmagyarázat szerint):” Opciók: [„fa”, „buszmegálló”].",
+     "gyakorlo": [
+      {
+       "feladat": "kresz",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: terepen jegyzetelünk és fényképezünk (igaz)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t7",
+   "temakor": "A növények testfelépítése",
+   "ujjlenyomat": "23ecddd12554d517",
+   "lepesek": [
+    {
+     "cim": "A növény részei",
+     "mit": "Gyökér, szár, levél, virág, termés.",
+     "epul": [],
+     "pelda": "A gyökér vizet szív fel, a szár szállít, a levél táplálékot készít.",
+     "kerdes": "Melyik rész szívja fel a vizet?",
+     "feladat": "parosit",
+     "feladat_mit": "Párok: [ [„gyökér”, „vízfelvétel”], [„szár”, „szállítás”], [„levél”, „táplálékkészítés”], [„virág”, „szaporodás”] ].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik rész szívja fel a vizet?” Opciók: [„gyökér”, „virág”, „termés”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a levél zöld színe a klorofilltól van (igaz); a virág szívja fel a vizet (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Fotoszintézis",
+     "mit": "A levél fényből, vízből, szén-dioxidból cukrot és oxigént készít.",
+     "epul": [
+      1
+     ],
+     "pelda": "Napfény + víz + szén-dioxid → cukor + oxigén.",
+     "kerdes": "Milyen gázt bocsát ki a növény a fotoszintézis során?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Fotoszintézisnél kibocsátott gáz:” Opciók: [„oxigén”, „szén-dioxid”, „hélium”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a fotoszintézishez fény kell (igaz); a növény éjjel is fotoszintetizál fény nélkül (hamis)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[„nincs fény”, „a növény nem tud táplálékot készíteni”]]."
+      }
+     ]
+    },
+    {
+     "cim": "Virágtól a termésig",
+     "mit": "Beporzás, termés, mag.",
+     "epul": [
+      2
+     ],
+     "pelda": "A méh átviszi a virágport; a virágból termés lesz, benne mag.",
+     "kerdes": "Ki porozza be a virágokat?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Ki porozza be a virágokat?” Opciók: [„méh”, „vakond”, „hal”].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„virág”, „beporzás”, „termés”, „mag”, „új növény”]."
+      },
+      {
+       "feladat": "rovar",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

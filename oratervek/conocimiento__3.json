@@ -1,0 +1,519 @@
+{
+ "tantargy_fajl": "conocimiento",
+ "tantargy": "Conocimiento del Medio",
+ "evfolyam": 3,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "El método científico",
+   "ujjlenyomat": "f5908371f552aefc",
+   "lepesek": [
+    {
+     "cim": "Pregunta e hipótesis",
+     "mit": "Formula una pregunta investigable y una hipótesis.",
+     "epul": [],
+     "pelda": "Pregunta: ¿Se evapora antes el agua al sol? Hipótesis: sí, porque hace más calor.",
+     "kerdes": "¿Cuál es una hipótesis?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cuál es una hipótesis?» Opciones: [«Creo que la planta crecerá más con luz», «¿Qué es una planta?», «Me gustan las plantas»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«pregunta», «hipótesis», «experimento», «medición», «conclusión»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: una hipótesis se comprueba con un experimento (verdadero); la conclusión va antes del experimento (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Variables",
+     "mit": "Cambia solo una cosa en un experimento.",
+     "epul": [
+      1
+     ],
+     "pelda": "Dos plantas iguales: una con luz, otra a oscuras; lo demás igual (agua, tierra).",
+     "kerdes": "Si comparo luz/oscuridad, ¿qué debe ser igual en las dos plantas?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué debe ser igual?» Opciones: [«el agua y la tierra», «la luz», «nada»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«la planta no recibe luz», «se pone amarilla»], [«el agua está al sol», «se evapora antes»]]."
+      },
+      {
+       "feladat": "allapot",
+       "feladat_mit": "cel: gőz."
+      }
+     ]
+    },
+    {
+     "cim": "Medir, concluir, comunicar",
+     "mit": "Mide, anota en una tabla y saca una conclusión.",
+     "epul": [
+      2
+     ],
+     "pelda": "Planta con luz: 12 cm; a oscuras: 5 cm → la luz ayuda a crecer.",
+     "kerdes": "¿Qué gráfico usarías para comparar dos alturas?",
+     "feladat": "diagram",
+     "feladat_mit": "cim: «Altura de las plantas», adatok: [[«☀️»,12],[«🌑»,5]].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Conclusión correcta:» Opciones: [«La luz ayuda a crecer», «Las plantas no necesitan luz»]."
+      },
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: 22."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Los ecosistemas",
+   "ujjlenyomat": "c7762c4db764883a",
+   "lepesek": [
+    {
+     "cim": "¿Qué es un ecosistema?",
+     "mit": "Seres vivos + el medio en el que viven.",
+     "epul": [],
+     "pelda": "Una charca: agua, piedras, ranas, algas, insectos.",
+     "kerdes": "¿Qué forma parte del medio físico?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«ser vivo», «medio físico»], elementos: rana 🐸, agua 💧, alga 🌿, piedra 🪨, insecto 🐞, sol ☀️.",
+     "gyakorlo": [
+      {
+       "feladat": "elohely",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la luz del sol forma parte del ecosistema (verdadero); un ecosistema solo tiene animales (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Cadena alimentaria",
+     "mit": "Ordena productor → consumidores.",
+     "epul": [
+      1
+     ],
+     "pelda": "Hierba → conejo → zorro.",
+     "kerdes": "Completa: hierba → … → zorro.",
+     "feladat": "tapl",
+     "feladat_mit": "lanc: [[«🌾»,«hierba»],[«🐰»,«conejo»],[«🦊»,«zorro»]].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Quién es el productor?» Opciones: [«la planta», «el zorro», «el conejo»]."
+      },
+      {
+       "feladat": "tapl",
+       "feladat_mit": "lanc: [[«🌿»,«alga»],[«🐟»,«pez»],[«🦅»,«águila pescadora»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Adaptación",
+     "mit": "Explica cómo se adaptan los seres vivos.",
+     "epul": [
+      1
+     ],
+     "pelda": "El camello guarda grasa en la joroba; el pez respira con branquias.",
+     "kerdes": "¿Para qué sirven las branquias del pez?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Para qué sirven las branquias?» Opciones: [«para respirar en el agua», «para nadar más rápido», «para ver»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«hace mucho frío», «los osos hibernan»], [«no hay agua en el desierto», «el cactus la guarda»]]."
+      },
+      {
+       "feladat": "gerinces",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "El cuerpo humano por dentro",
+   "ujjlenyomat": "ea2d3571217c665a",
+   "lepesek": [
+    {
+     "cim": "Aparato digestivo",
+     "mit": "Sigue el camino de los alimentos.",
+     "epul": [],
+     "pelda": "Boca → esófago → estómago → intestino delgado → intestino grueso.",
+     "kerdes": "Ordena el camino del alimento.",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«boca», «esófago», «estómago», «intestino delgado», «intestino grueso»].",
+     "gyakorlo": [
+      {
+       "feladat": "szervek",
+       "feladat_mit": "szervek: [«szív», «tüdő», «gyomor», «máj»]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Dónde se mezcla el alimento con jugos?» Opciones: [«estómago», «pulmón», «corazón»]."
+      }
+     ]
+    },
+    {
+     "cim": "Respiración y circulación",
+     "mit": "Relaciona pulmones y corazón.",
+     "epul": [
+      1
+     ],
+     "pelda": "Los pulmones toman oxígeno; el corazón lo envía con la sangre a todo el cuerpo.",
+     "kerdes": "¿Qué órgano bombea la sangre?",
+     "feladat": "szervek",
+     "feladat_mit": "szervek: [«szív», «tüdő», «gyomor», «máj»].",
+     "gyakorlo": [
+      {
+       "feladat": "pulzus",
+       "feladat_mit": "mozgas: «20 saltos»."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«corazón», «bombea sangre»], [«pulmones», «respirar»], [«estómago», «digerir»]]."
+      }
+     ]
+    },
+    {
+     "cim": "La nutrición",
+     "mit": "Une digestión, respiración y circulación.",
+     "epul": [
+      2
+     ],
+     "pelda": "Los nutrientes y el oxígeno llegan a las células por la sangre.",
+     "kerdes": "¿Qué lleva la sangre a todo el cuerpo?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «La sangre lleva…» Opciones: [«nutrientes y oxígeno», «solo agua», «pensamientos»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la sangre transporta oxígeno (verdadero); el estómago bombea la sangre (falso)."
+      },
+      {
+       "feladat": "tanyer",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Materia y energía",
+   "ujjlenyomat": "7461ca98b9214f75",
+   "lepesek": [
+    {
+     "cim": "Cambios de estado",
+     "mit": "Nombra fusión, solidificación, evaporación, condensación.",
+     "epul": [],
+     "pelda": "El hielo se funde (fusión); el vaho del espejo es condensación.",
+     "kerdes": "¿Cómo se llama el paso de líquido a gas?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Líquido → gas:» Opciones: [«evaporación», «fusión», «solidificación»].",
+     "gyakorlo": [
+      {
+       "feladat": "allapot",
+       "feladat_mit": "cel: víz."
+      },
+      {
+       "feladat": "vizkor",
+       "feladat_mit": "csapadek: eső."
+      }
+     ]
+    },
+    {
+     "cim": "Fuentes de energía",
+     "mit": "Distingue renovables y no renovables.",
+     "epul": [
+      1
+     ],
+     "pelda": "Sol y viento son renovables; petróleo y carbón, no.",
+     "kerdes": "¿Cuál es renovable?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«renovable», «no renovable»], elementos: sol ☀️, viento 🌬️, petróleo 🛢️, carbón ⚫, agua 💧.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué energía usa un molino de viento?» Opciones: [«eólica», «solar», «nuclear»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el sol es una fuente renovable (verdadero); el carbón nunca se acaba (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Máquinas simples",
+     "mit": "Explica la palanca.",
+     "epul": [
+      2
+     ],
+     "pelda": "Con una palanca larga levantamos más peso con menos fuerza.",
+     "kerdes": "¿Con qué palanca cuesta menos levantar una piedra?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué palanca cuesta menos?» Opciones: [«la de brazo largo», «la de brazo corto», «igual»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué es una palanca?» Opciones: [«un balancín», «una rueda», «una cuerda»]."
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«máquina simple», «no»], elementos: palanca, polea, rampa, manzana, tijeras."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Tecnología y programación",
+   "ujjlenyomat": "341420b1465946cd",
+   "lepesek": [
+    {
+     "cim": "Algoritmo y secuencia",
+     "mit": "Escribe instrucciones en orden.",
+     "epul": [],
+     "pelda": "Lavarse los dientes: coger cepillo, poner pasta, cepillar, enjuagar.",
+     "kerdes": "Ordena los pasos de plantar una semilla.",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«hacer un agujero», «poner la semilla», «tapar con tierra», «regar»].",
+     "gyakorlo": [
+      {
+       "feladat": "kepsor",
+       "feladat_mit": "sorozat: noveny."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el orden de las instrucciones importa (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Bucles",
+     "mit": "Usa repeticiones para acortar un programa.",
+     "epul": [
+      1
+     ],
+     "pelda": "«Avanza, avanza, avanza, avanza» = «repite 4 veces: avanza».",
+     "kerdes": "¿Cómo acortas «gira, gira, gira, gira»?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: ««gira» 4 veces seguidas:» Opciones: [«repite 4 veces: gira», «gira 1 vez», «borra todo»].",
+     "gyakorlo": [
+      {
+       "feladat": "carroll",
+       "feladat_mit": "a: «es animal», b: «vuela» – elementos: pájaro (1,1), perro (1,0), avión (0,1), mesa (0,0)."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: un bucle repite instrucciones (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Depurar",
+     "mit": "Encuentra y corrige el error de un programa.",
+     "epul": [
+      2
+     ],
+     "pelda": "El robot choca: falta «gira a la derecha» antes de avanzar.",
+     "kerdes": "Si el robot no llega a la meta, ¿qué haces?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El robot no llega:» Opciones: [«busco el paso que falla y lo corrijo», «lo dejo así», «borro todo»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«falta un giro», «el robot choca»], [«sobra un paso», «se pasa de la meta»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: equivocarse y corregir es parte de programar (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "España: paisajes y sociedad",
+   "ujjlenyomat": "d29f88d5fdb8d14e",
+   "lepesek": [
+    {
+     "cim": "Relieve de España",
+     "mit": "Reconoce montañas, ríos y costas principales.",
+     "epul": [],
+     "pelda": "Montañas: Pirineos, Sistema Central; ríos: Ebro, Tajo, Guadalquivir.",
+     "kerdes": "¿Qué río pasa por Sevilla?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué río pasa por Sevilla?» Opciones: [«Guadalquivir», «Ebro», «Duero»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«Pirineos», «cordillera»], [«Ebro», «río»], [«Mediterráneo», «mar»]]."
+      },
+      {
+       "feladat": "domb",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Clima y paisaje",
+     "mit": "Relaciona clima y paisaje.",
+     "epul": [
+      1
+     ],
+     "pelda": "Norte: clima oceánico, verde y lluvioso; sur: mediterráneo, veranos secos y calurosos.",
+     "kerdes": "¿Cómo es el verano en Andalucía?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Verano en Andalucía:» Opciones: [«caluroso y seco», «frío y lluvioso»].",
+     "gyakorlo": [
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: 38."
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«oceánico (norte)», «mediterráneo (sur)»], elementos: mucha lluvia, veranos secos, prados verdes, olivos."
+      }
+     ]
+    },
+    {
+     "cim": "Comunidades autónomas",
+     "mit": "Sabe que España se organiza en comunidades autónomas.",
+     "epul": [],
+     "pelda": "España tiene 17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla).",
+     "kerdes": "¿En qué comunidad está Arcos de la Frontera?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿En qué comunidad está Arcos de la Frontera?» Opciones: [«Andalucía», «Galicia», «Aragón»].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «comunidades autónomas» (17)"
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«Sevilla», «Andalucía»], [«Barcelona», «Cataluña»], [«Santiago», «Galicia»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Convivencia y derechos",
+   "ujjlenyomat": "f46b0230e3a98040",
+   "lepesek": [
+    {
+     "cim": "Derechos y deberes",
+     "mit": "Distingue un derecho de un deber.",
+     "epul": [],
+     "pelda": "Derecho: ir a la escuela. Deber: respetar a los compañeros.",
+     "kerdes": "¿Es un derecho o un deber «cuidar el material»?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«derecho», «deber»], elementos: jugar, cuidar el material, ir a la escuela, respetar turnos, recibir atención médica.",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: todos los niños tienen derecho a la educación (verdadero); los derechos son solo para adultos (falso)."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: tengo el deber de respetar a mis compañeros (verdadero); puedo romper el material del aula (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Normas",
+     "mit": "Explica para qué sirven las normas.",
+     "epul": [
+      1
+     ],
+     "pelda": "Levantar la mano permite que todos hablen por turnos.",
+     "kerdes": "¿Para qué sirve la norma de levantar la mano?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Para qué sirve levantar la mano?» Opciones: [«para hablar por turnos», «para molestar», «para nada»].",
+     "gyakorlo": [
+      {
+       "feladat": "kresz",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«todos hablan a la vez», «nadie se entiende»], [«respetamos el turno», «nos escuchamos»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Igualdad",
+     "mit": "Reconoce situaciones de igualdad y desigualdad.",
+     "epul": [
+      2
+     ],
+     "pelda": "Todos pueden jugar al fútbol, sean niños o niñas.",
+     "kerdes": "¿Qué es justo?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué es justo?» Opciones: [«que todos puedan jugar», «que solo jueguen los mayores», «que juegue solo uno»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Un niño nuevo no tiene con quién jugar. ¿Qué haces?» Opciones: [«lo invito a jugar», «no le hago caso»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: las niñas y los niños tienen los mismos derechos (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

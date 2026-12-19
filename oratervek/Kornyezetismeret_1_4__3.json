@@ -1,0 +1,476 @@
+{
+ "tantargy_fajl": "Kornyezetismeret_1_4.json",
+ "tantargy": "Környezetismeret",
+ "evfolyam": 3,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Élő és élettelen a környezetünkben",
+   "ujjlenyomat": "8eb5d25ada15bea8",
+   "lepesek": [
+    {
+     "cim": "Élő vagy élettelen?",
+     "mit": "Az élőlény táplálkozik, lélegzik, növekszik, szaporodik.",
+     "epul": [],
+     "pelda": "A kutya élő (eszik, nő, kölykei lesznek); a kő élettelen.",
+     "kerdes": "Élő vagy élettelen a fenyőfa?",
+     "feladat": "csoport",
+     "feladat_mit": "Csoportok: [„élő”, „élettelen”], elemek: fenyőfa 🌲, kő 🪨, katica 🐞, labda ⚽, gomba 🍄, víz 💧.",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a növény élőlény, mert táplálkozik és nő (igaz); a felhő élőlény, mert mozog (hamis)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik NEM jellemző minden élőlényre?” Opciók: [„tud járni”, „növekszik”, „táplálkozik”]."
+      }
+     ]
+    },
+    {
+     "cim": "Növény, állat, ember",
+     "mit": "Az élőlényeket csoportokba sorolja.",
+     "epul": [
+      1
+     ],
+     "pelda": "A pipacs növény, a sün állat, a gyerek ember.",
+     "kerdes": "Melyik állat: tulipán, mókus, tölgy?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik állat?” Opciók: [„mókus”, „tulipán”, „tölgy”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„növény”, „állat”], elemek: pipacs 🌺, sün 🦔, búza 🌾, csiga 🐌, alma fa 🌳, béka 🐸."
+      },
+      {
+       "feladat": "gerinces",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Érzékszervek",
+     "mit": "Megnevezi az öt érzékszervet és mit érzékelnek.",
+     "epul": [],
+     "pelda": "Szemmel látunk, füllel hallunk, orral szagolunk, nyelvvel ízlelünk, bőrrel tapintunk.",
+     "kerdes": "Melyik érzékszervvel érezzük, hogy a citrom savanyú?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „A citrom savanyúságát mivel érezzük?” Opciók: [„nyelvvel”, „füllel”, „szemmel”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„szem”, „látás”], [„fül”, „hallás”], [„orr”, „szaglás”], [„nyelv”, „ízlelés”], [„bőr”, „tapintás”] ]."
+      },
+      {
+       "feladat": "testresz",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Tulajdonságok megfigyelése",
+     "mit": "Tárgyakat érzékelhető tulajdonság szerint jellemez.",
+     "epul": [
+      3
+     ],
+     "pelda": "A kő kemény, nehéz, érdes; a toll puha, könnyű.",
+     "kerdes": "Melyik tulajdonság illik a jégre?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik illik a jégre?” Opciók: [„hideg és kemény”, „meleg és puha”, „ragacsos”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„kemény”, „puha”], elemek: kő, vatta, fakocka, párna, kulcs, szivacs."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a jég hideg és kemény (igaz); a vatta nehéz és kemény (hamis)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Mérünk: hosszúság, tömeg, űrtartalom, idő",
+   "ujjlenyomat": "f41cba5d7eef74a0",
+   "lepesek": [
+    {
+     "cim": "Mérőeszközök",
+     "mit": "A mennyiséghez a jó mérőeszközt választja.",
+     "epul": [],
+     "pelda": "Hosszúság: vonalzó, mérőszalag; tömeg: mérleg; űrtartalom: mérőpohár; idő: óra.",
+     "kerdes": "Mivel méred meg, mennyi tej fér a bögrébe?",
+     "feladat": "parosit",
+     "feladat_mit": "Párok: [ [„hosszúság”, „mérőszalag”], [„tömeg”, „mérleg”], [„űrtartalom”, „mérőpohár”], [„idő”, „stopperóra”] ].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mivel mérjük a lázat?” Opciók: [„hőmérővel”, „vonalzóval”, „mérleggel”]."
+      },
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: 37."
+      }
+     ]
+    },
+    {
+     "cim": "Mérőszám és mértékegység",
+     "mit": "Tudja, hogy a mérés eredménye szám + mértékegység.",
+     "epul": [
+      1
+     ],
+     "pelda": "A pad hossza 120 cm: 120 a mérőszám, cm a mértékegység.",
+     "kerdes": "Melyik a mértékegység ebben: 5 liter?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „5 liter – mi a mértékegység?” Opciók: [„liter”, „5”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „2 m hány cm?” Opciók: [„200 cm”, „20 cm”, „2000 cm”]."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„cm”, „hosszúság”], [„kg”, „tömeg”], [„l”, „űrtartalom”], [„perc”, „idő”] ]."
+      }
+     ]
+    },
+    {
+     "cim": "Becslés és mérés",
+     "mit": "Előbb becsül, aztán mér, és összeveti.",
+     "epul": [
+      2
+     ],
+     "pelda": "Becslés: a tábla kb. 3 m; mérés: 3 m 20 cm – közel volt.",
+     "kerdes": "Kb. mennyi idő alatt mosol fogat?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Fogmosás kb. mennyi ideig tart?” Opciók: [„2–3 perc”, „2–3 óra”, „2–3 másodperc”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Egy pohárba kb. mennyi víz fér?” Opciók: [„2 dl”, „2 l”, „20 l”]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Kb. milyen hosszú a tanterem?” Opciók: [„8 m”, „8 cm”, „8 km”]."
+      }
+     ]
+    },
+    {
+     "cim": "Hőmérséklet",
+     "mit": "Leolvassa a hőmérőt, ismeri a °C-t.",
+     "epul": [
+      1
+     ],
+     "pelda": "0 °C-on megfagy a víz; testhőmérséklet kb. 36–37 °C.",
+     "kerdes": "Hány fok van, ha a hőmérő 0 alatt 4 fokot mutat?",
+     "feladat": "homero",
+     "feladat_mit": "fok: -4.",
+     "gyakorlo": [
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: 22."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a víz 0 °C-on fagy meg (igaz); nyáron −10 °C szokott lenni (hamis)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Halmazállapotok és változásaik",
+   "ujjlenyomat": "14ffba23437b81a1",
+   "lepesek": [
+    {
+     "cim": "A három halmazállapot",
+     "mit": "Megkülönbözteti a szilárd, folyékony, légnemű anyagot.",
+     "epul": [],
+     "pelda": "Jég – szilárd, víz – folyékony, gőz – légnemű.",
+     "kerdes": "Milyen halmazállapotú a tej?",
+     "feladat": "csoport",
+     "feladat_mit": "Csoportok: [„szilárd”, „folyékony”, „légnemű”], elemek: jég 🧊, tej 🥛, gőz 💨, kő 🪨, olaj 🫗, levegő 🌬️.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik légnemű?” Opciók: [„a lufiban lévő levegő”, „a víz”, „a jég”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a folyadék felveszi az edény alakját (igaz); a kő folyékony (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Olvadás és fagyás",
+     "mit": "Megfigyeli: melegben olvad, hidegben fagy.",
+     "epul": [
+      1
+     ],
+     "pelda": "A jégkocka a pohárban elolvad; télen a pocsolya befagy.",
+     "kerdes": "Mi történik a fagylalttal a napon?",
+     "feladat": "allapot",
+     "feladat_mit": "cel: víz.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A víz megfagy, és jég lesz. Ez…” Opciók: [„fagyás”, „olvadás”, „párolgás”]."
+      },
+      {
+       "feladat": "allapot",
+       "feladat_mit": "cel: jég."
+      }
+     ]
+    },
+    {
+     "cim": "Párolgás, forrás, lecsapódás",
+     "mit": "Ismeri a víz és a gőz közötti átalakulásokat.",
+     "epul": [
+      2
+     ],
+     "pelda": "A kiteregetett ruha megszárad (párolgás); a hideg ablakon pára (lecsapódás).",
+     "kerdes": "Mi történik, amikor a hideg tükör bepárásodik?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „A hideg tükör bepárásodik. Ez…” Opciók: [„lecsapódás”, „olvadás”, „fagyás”].",
+     "gyakorlo": [
+      {
+       "feladat": "allapot",
+       "feladat_mit": "cel: gőz."
+      },
+      {
+       "feladat": "vizkor",
+       "feladat_mit": "csapadek: eső."
+      }
+     ]
+    },
+    {
+     "cim": "A víz körforgása",
+     "mit": "Elmondja a víz körforgását.",
+     "epul": [
+      3
+     ],
+     "pelda": "Napfény → párolgás → felhő → eső → patak, tó → újra párolgás.",
+     "kerdes": "Rakd sorba a víz körforgását!",
+     "feladat": "vizkor",
+     "feladat_mit": "csapadek: eső.",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„a víz elpárolog”, „felhő lesz”, „eső esik”, „összegyűlik a tóban”]."
+      },
+      {
+       "feladat": "vizkor",
+       "feladat_mit": "csapadek: hó."
+      }
+     ]
+    },
+    {
+     "cim": "Égés – biztonságosan",
+     "mit": "Tudja, mi kell az égéshez, és hogyan oltjuk.",
+     "epul": [],
+     "pelda": "Az égéshez éghető anyag, levegő és hő kell; ha letakarjuk a gyertyát, elalszik (nincs levegő).",
+     "kerdes": "Miért alszik el a lefedett gyertya?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Miért alszik el a pohárral lefedett gyertya?” Opciók: [„elfogy a levegő”, „kihűl a pohár”, „elfárad”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: gyufával felnőtt nélkül nem játszunk (igaz); az égéshez nem kell levegő (hamis)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[„letakarjuk a lángot”, „elalszik”], [„a jég melegbe kerül”, „elolvad”]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Az idő: napszakok, hónapok, évszakok",
+   "ujjlenyomat": "8351542ebc638cf7",
+   "lepesek": [
+    {
+     "cim": "Napszakok",
+     "mit": "Sorba rendezi a napszakokat.",
+     "epul": [],
+     "pelda": "Hajnal, reggel, délelőtt, dél, délután, este, éjszaka.",
+     "kerdes": "Rakd sorba a napszakokat!",
+     "feladat": "sorrend",
+     "feladat_mit": "elemek: [„reggel”, „délelőtt”, „dél”, „délután”, „este”].",
+     "gyakorlo": [
+      {
+       "feladat": "arnyek",
+       "feladat_mit": "napszak: reggel."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mikor a legrövidebb az árnyékunk?” Opciók: [„délben”, „reggel”, „este”]."
+      }
+     ]
+    },
+    {
+     "cim": "Hónapok és évszakok",
+     "mit": "Évszakokhoz rendeli a hónapokat.",
+     "epul": [
+      1
+     ],
+     "pelda": "Tavasz: március, április, május; nyár: június, július, augusztus…",
+     "kerdes": "Melyik évszakban van október?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Október melyik évszak?” Opciók: [„ősz”, „tél”, „nyár”].",
+     "gyakorlo": [
+      {
+       "feladat": "evszak",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„tavasz”, „nyár”, „ősz”, „tél”], elemek: április, július, november, január, május, szeptember."
+      }
+     ]
+    },
+    {
+     "cim": "A naptár",
+     "mit": "Naptárban tájékozódik.",
+     "epul": [
+      2
+     ],
+     "pelda": "Egy évben 12 hónap, 365 (szökőévben 366) nap van.",
+     "kerdes": "Ha ma március 4. van, melyik nap lesz 9 nap múlva?",
+     "feladat": "naptar",
+     "feladat_mit": "ho: 3, nap: 4, plusz: 9.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „hány hónap egy év” (12)"
+      },
+      {
+       "feladat": "naptar",
+       "feladat_mit": "ho: 5, nap: 20, plusz: -6."
+      }
+     ]
+    },
+    {
+     "cim": "A Föld mozgása",
+     "mit": "Tudja: a Föld forgása okozza a nappalt és éjszakát, keringése az évszakokat.",
+     "epul": [
+      1
+     ],
+     "pelda": "A Föld 1 nap alatt fordul meg a tengelye körül, 1 év alatt kerüli meg a Napot.",
+     "kerdes": "Mennyi idő alatt kerüli meg a Föld a Napot?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „A Föld a Napot mennyi idő alatt kerüli meg?” Opciók: [„1 év”, „1 nap”, „1 hónap”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a Föld forgása miatt van nappal és éjszaka (igaz); a Nap kering a Föld körül (hamis)."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„a Föld forgása”, „nappal és éjszaka”], [„a Föld keringése”, „évszakok”] ]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Növekedés és fejlődés",
+   "ujjlenyomat": "fb816c120d0a9ba1",
+   "lepesek": [
+    {
+     "cim": "Életszakaszok",
+     "mit": "Sorba rendezi az ember életszakaszait.",
+     "epul": [],
+     "pelda": "Csecsemő, kisgyerek, iskolás, kamasz, felnőtt, idős.",
+     "kerdes": "Rakd sorba az életszakaszokat!",
+     "feladat": "sorrend",
+     "feladat_mit": "elemek: [„csecsemő”, „kisgyerek”, „iskolás”, „felnőtt”, „idős”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik életszakaszban vagy most?” Opciók: [„iskolás”, „csecsemő”, „idős”]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Ki a legidősebb?” Opciók: [„a nagypapa”, „a testvérem”, „én”]."
+      }
+     ]
+    },
+    {
+     "cim": "A növény fejlődése",
+     "mit": "Ismeri a mag csírázását és a növény fejlődését.",
+     "epul": [
+      1
+     ],
+     "pelda": "Babszem → csíra → szár és levél → virág → termés (benne új mag).",
+     "kerdes": "Mi kell a mag csírázásához?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mi kell a babszem csírázásához?” Opciók: [„víz, levegő, meleg”, „csak sötét”, „só”].",
+     "gyakorlo": [
+      {
+       "feladat": "ciklus",
+       "feladat_mit": "allat: lepke."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„mag”, „csíra”, „kis növény”, „virág”, „termés”]."
+      }
+     ]
+    },
+    {
+     "cim": "Állatok fejlődése",
+     "mit": "Megkülönböztet közvetlen és átalakulásos fejlődést.",
+     "epul": [
+      2
+     ],
+     "pelda": "A béka: pete → ebihal → béka. A lepke: pete → hernyó → báb → lepke.",
+     "kerdes": "Mi jön a hernyó után a lepke fejlődésében?",
+     "feladat": "ciklus",
+     "feladat_mit": "allat: lepke.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mi az ebihal?” Opciók: [„a béka lárvája”, „egy hal”, „egy rovar”]."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elemek: [„pete”, „ebihal”, „béka”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,607 @@
+{
+ "tantargy_fajl": "matematicas",
+ "tantargy": "Matemáticas",
+ "evfolyam": 6,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Números enteros y racionales",
+   "ujjlenyomat": "e590032dd5246569",
+   "lepesek": [
+    {
+     "cim": "Números negativos",
+     "mit": "Usa negativos en temperaturas, plantas, saldos.",
+     "epul": [],
+     "pelda": "−5 °C es 5 grados bajo cero; el sótano −2.",
+     "kerdes": "Marca −7 °C.",
+     "feladat": "homero",
+     "feladat_mit": "fok: -7.",
+     "gyakorlo": [
+      {
+       "feladat": "lift",
+       "feladat_mit": "indul: 2, lepes: -5."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué temperatura es más fría?» Opciones: [«−8 °C», «−3 °C», «0 °C»]."
+      }
+     ]
+    },
+    {
+     "cim": "Fracciones equivalentes",
+     "mit": "Simplifica y amplía fracciones.",
+     "epul": [],
+     "pelda": "6/9 = 2/3 (dividiendo entre 3).",
+     "kerdes": "¿Qué fracción es igual a 2/3?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Igual a 2/3?» Opciones: [«4/6», «3/4», «2/6»].",
+     "gyakorlo": [
+      {
+       "feladat": "tortfal",
+       "feladat_mit": "k1: 1, n1: 2, n2: 4."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «12/16 = 3/…» (4)"
+      }
+     ]
+    },
+    {
+     "cim": "Porcentajes",
+     "mit": "Relaciona porcentaje, fracción y decimal.",
+     "epul": [
+      2
+     ],
+     "pelda": "50 % = 1/2 = 0,5; 25 % = 1/4 = 0,25.",
+     "kerdes": "¿Cuánto es el 25 % de 300?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «300 : 4» (75)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«50 %», «1/2»], [«25 %», «1/4»], [«10 %», «1/10»]]."
+      },
+      {
+       "feladat": "szazalek",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Notación de potencias",
+     "mit": "Escribe números grandes con potencias de 10.",
+     "epul": [],
+     "pelda": "3.000.000 = 3 × 10⁶.",
+     "kerdes": "¿Cuánto es 10⁴?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «10⁴» (10000)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «5 × 10³ =» Opciones: [«5.000», «500», «50.000»]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «2⁵» (32)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Cálculo eficiente y resolución de problemas",
+   "ujjlenyomat": "018d1a72fe668821",
+   "lepesek": [
+    {
+     "cim": "Cálculo mental",
+     "mit": "Elige atajos de cálculo mental.",
+     "epul": [],
+     "pelda": "99 × 6 = 100 × 6 − 6 = 594.",
+     "kerdes": "Calcula mentalmente 49 × 4.",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «50 × 4 − 4» (196)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «25 × 16» (400)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «1.000 − 375» (625)"
+      }
+     ]
+    },
+    {
+     "cim": "Estimar",
+     "mit": "Estima para comprobar si un resultado es razonable.",
+     "epul": [
+      1
+     ],
+     "pelda": "Si 4 × 198 da 392, está mal: ≈ 800.",
+     "kerdes": "¿Es razonable 4 × 198 = 392?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿4 × 198 = 392?» Opciones: [«No, ≈ 800», «Sí»].",
+     "gyakorlo": [
+      {
+       "feladat": "kerekit",
+       "feladat_mit": "szam: 198, hely: 100."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «*», a: 4, b: 198 (792)"
+      }
+     ]
+    },
+    {
+     "cim": "Problemas de varios pasos",
+     "mit": "Resuelve problemas de dos o tres operaciones.",
+     "epul": [
+      1,
+      2
+     ],
+     "pelda": "Excursión: 25 alumnos × 12 € + autobús 150 € = 450 €.",
+     "kerdes": "4 entradas de 18,50 € y 4 palomitas de 4,50 €. ¿Total?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «4 × 18,50 + 4 × 4,50» (92)",
+     "gyakorlo": [
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: egesz, a: 74, b: 18."
+      },
+      {
+       "feladat": "fejlab",
+       "feladat_mit": "fej: 8, nyul: 3."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Proporcionalidad y porcentajes",
+   "ujjlenyomat": "06f8b11d6487c627",
+   "lepesek": [
+    {
+     "cim": "Regla de tres directa",
+     "mit": "Resuelve con regla de tres directa.",
+     "epul": [],
+     "pelda": "3 kg → 4,50 €; 5 kg → 4,50 : 3 × 5 = 7,50 €.",
+     "kerdes": "Si 4 bolígrafos cuestan 6 €, ¿cuánto cuestan 10?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «6 : 4 × 10» (15)",
+     "gyakorlo": [
+      {
+       "feladat": "aranyos",
+       "feladat_mit": "kor: 4."
+      },
+      {
+       "feladat": "recept",
+       "feladat_mit": "fo: 10."
+      }
+     ]
+    },
+    {
+     "cim": "Porcentaje de una cantidad",
+     "mit": "Calcula el tanto por ciento de una cantidad.",
+     "epul": [
+      1
+     ],
+     "pelda": "El 15 % de 80 = 80 × 15 : 100 = 12.",
+     "kerdes": "¿Cuánto es el 15 % de 80?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «80 × 15 : 100» (12)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «20 % de 450» (90)"
+      },
+      {
+       "feladat": "szazalek",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Aumentos y descuentos",
+     "mit": "Calcula el precio final tras un aumento o descuento.",
+     "epul": [
+      2
+     ],
+     "pelda": "Un abrigo de 120 € con un 20 % de descuento cuesta 96 €.",
+     "kerdes": "Un abrigo de 80 € tiene un 25 % de descuento. ¿Precio final?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «80 − 80 × 25 : 100» (60)",
+     "gyakorlo": [
+      {
+       "feladat": "akcio",
+       "feladat_mit": "ar: 150, szazalek: 20."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Subir un 10 % y luego bajar un 10 %: el precio final es…» Opciones: [«menor que el inicial», «igual», «mayor»]."
+      }
+     ]
+    },
+    {
+     "cim": "Escala",
+     "mit": "Usa escalas en mapas y planos.",
+     "epul": [
+      1
+     ],
+     "pelda": "1 : 200 → 1 cm del plano son 2 m.",
+     "kerdes": "En un plano 1 : 100, una mesa mide 2 cm. ¿Cuánto mide de verdad?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «2 cm × 100 = … m» (2)",
+     "gyakorlo": [
+      {
+       "feladat": "terkep",
+       "feladat_mit": "lepes: 5, kockak: 9, honnan: Pueblo A, hova: Pueblo B."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «1 : 100.000, 3 cm son…» Opciones: [«3 km», «30 km», «300 m»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Medida: superficie, volumen y tiempo",
+   "ujjlenyomat": "ad03da6c0efb59df",
+   "lepesek": [
+    {
+     "cim": "Área del triángulo",
+     "mit": "Área = base × altura : 2.",
+     "epul": [],
+     "pelda": "Base 10 cm, altura 6 cm → 30 cm².",
+     "kerdes": "¿Área de un triángulo de base 8 y altura 5?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «8 × 5 : 2» (20)",
+     "gyakorlo": [
+      {
+       "feladat": "terulet",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «base 12, altura 7» (42)"
+      }
+     ]
+    },
+    {
+     "cim": "Área del círculo",
+     "mit": "Área = π × r² (π ≈ 3,14).",
+     "epul": [],
+     "pelda": "r = 5 cm → 3,14 × 25 = 78,5 cm².",
+     "kerdes": "¿Área del círculo de radio 10 cm?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «3,14 × 10²» (314)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «longitud de la circunferencia de radio 5 (2 × 3,14 × 5)» (31,4)"
+      },
+      {
+       "feladat": "kor",
+       "feladat_mit": "resz: sugar."
+      }
+     ]
+    },
+    {
+     "cim": "Volumen del prisma",
+     "mit": "Volumen = área de la base × altura.",
+     "epul": [
+      1
+     ],
+     "pelda": "Base 12 cm², altura 5 cm → 60 cm³.",
+     "kerdes": "¿Volumen de un prisma de base 15 cm² y altura 4 cm?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «*», a: 15, b: 4 (60)",
+     "gyakorlo": [
+      {
+       "feladat": "halo",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «cubo de 3 cm» (27)"
+      }
+     ]
+    },
+    {
+     "cim": "Husos horarios",
+     "mit": "Calcula diferencias horarias.",
+     "epul": [],
+     "pelda": "Cuando en Madrid son las 12:00, en Londres son las 11:00.",
+     "kerdes": "Si en Madrid son las 15:00 y en Nueva York es 6 horas menos, ¿qué hora es allí?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «15 − 6» (9)",
+     "gyakorlo": [
+      {
+       "feladat": "ora",
+       "feladat_mit": "ora: 9, perc: 0."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Madrid 12:00, Londres…» Opciones: [«11:00», «13:00», «12:00»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Geometría en el plano y en el espacio",
+   "ujjlenyomat": "83bf0112ee42f349",
+   "lepesek": [
+    {
+     "cim": "Semejanza",
+     "mit": "Reconoce figuras semejantes (misma forma, otro tamaño).",
+     "epul": [],
+     "pelda": "Ampliar al doble: lados × 2, área × 4.",
+     "kerdes": "Un rectángulo de 3 × 4 se amplía al triple. ¿Cuántas veces mayor es su área?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «3²» (9)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Ampliamos un cuadrado de lado 2 al doble. ¿Área nueva?» Opciones: [«16», «8», «4»]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Una foto ampliada al doble…» Opciones: [«tiene la misma forma», «se deforma»]."
+      }
+     ]
+    },
+    {
+     "cim": "Pitágoras intuitivo",
+     "mit": "Comprueba Pitágoras con cuadrados sobre los lados.",
+     "epul": [],
+     "pelda": "Catetos 3 y 4: 9 + 16 = 25 → hipotenusa 5.",
+     "kerdes": "Catetos 6 y 8, ¿hipotenusa?",
+     "feladat": "pitagorasz",
+     "feladat_mit": "kor: 4.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «√(5² + 12²)» (13)"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: 3² + 4² = 5² (verdadero); 2² + 3² = 4² (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Desarrollos de cuerpos",
+     "mit": "Reconoce el desarrollo plano de un cuerpo.",
+     "epul": [],
+     "pelda": "El desarrollo del cubo son 6 cuadrados.",
+     "kerdes": "¿Cuántos cuadrados tiene el desarrollo de un cubo?",
+     "feladat": "halo",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «caras del cubo» (6)"
+      },
+      {
+       "feladat": "test",
+       "feladat_mit": "test: gula, kerdes: lap."
+      }
+     ]
+    },
+    {
+     "cim": "Giro y traslación",
+     "mit": "Distingue giros y traslaciones.",
+     "epul": [],
+     "pelda": "Un giro de 90° gira la figura; la traslación solo la desplaza.",
+     "kerdes": "¿Cuántos grados gira el minutero en 15 minutos?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «360 : 4» (90)",
+     "gyakorlo": [
+      {
+       "feladat": "tukor",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: al trasladar, la figura no cambia de tamaño (verdadero); al girar cambia el tamaño (falso)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Álgebra sencilla",
+   "ujjlenyomat": "e73dec80b994446f",
+   "lepesek": [
+    {
+     "cim": "Expresiones algebraicas",
+     "mit": "Traduce enunciados a expresiones.",
+     "epul": [],
+     "pelda": "«El triple de un número más 5» = 3x + 5.",
+     "kerdes": "¿Qué expresión es «la mitad de un número menos 4»?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: ««la mitad de un número menos 4»» Opciones: [«x/2 − 4», «(x − 4)/2», «2x − 4»].",
+     "gyakorlo": [
+      {
+       "feladat": "fgep",
+       "feladat_mit": "szorzo: 3, hozzaad: 5."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «3x + 5 si x = 4» (17)"
+      }
+     ]
+    },
+    {
+     "cim": "Ecuaciones sencillas",
+     "mit": "Resuelve ecuaciones de primer grado sencillas.",
+     "epul": [
+      1
+     ],
+     "pelda": "3x + 4 = 19 → 3x = 15 → x = 5.",
+     "kerdes": "Resuelve 2x + 7 = 21.",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «2x + 7 = 21, x» (7)",
+     "gyakorlo": [
+      {
+       "feladat": "merleg",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «5x − 3 = 22, x» (5)"
+      }
+     ]
+    },
+    {
+     "cim": "Generalizar un patrón",
+     "mit": "Encuentra la fórmula de un patrón.",
+     "epul": [
+      1
+     ],
+     "pelda": "Cuadrados con palillos: 4, 7, 10… → 3n + 1.",
+     "kerdes": "¿Cuántos palillos para 6 cuadrados (4, 7, 10, …)?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «3 × 6 + 1» (19)",
+     "gyakorlo": [
+      {
+       "feladat": "fgep",
+       "feladat_mit": "szorzo: 3, hozzaad: 1."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «término 10 de 2, 5, 8…» (29)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Estadística, azar y pensamiento crítico",
+   "ujjlenyomat": "cef717174b5e1504",
+   "lepesek": [
+    {
+     "cim": "Media, mediana y moda",
+     "mit": "Calcula las tres medidas.",
+     "epul": [],
+     "pelda": "2, 4, 5, 7, 9: media 5,4, mediana 5, moda — (no se repite).",
+     "kerdes": "¿Cuál es la mediana de 2, 9, 4, 7, 5?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «ordenados 2, 4, 5, 7, 9: el central» (5)",
+     "gyakorlo": [
+      {
+       "feladat": "atlag",
+       "feladat_mit": "tornyok: [2,4,6,8]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «moda de 3, 5, 5, 6» (5)"
+      }
+     ]
+    },
+    {
+     "cim": "Gráficos engañosos",
+     "mit": "Detecta gráficos que engañan.",
+     "epul": [],
+     "pelda": "Si el eje vertical no empieza en 0, una pequeña diferencia parece enorme.",
+     "kerdes": "¿Por qué puede engañar un gráfico cuyo eje empieza en 90?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Eje vertical desde 90: ¿qué pasa?» Opciones: [«exagera las diferencias», «no pasa nada»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: un eje que no empieza en 0 puede exagerar diferencias (verdadero)."
+      },
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: «Votos», adatok: [[«A»,92],[«B»,95],[«C»,93]]."
+      }
+     ]
+    },
+    {
+     "cim": "Probabilidad compuesta",
+     "mit": "Cuenta casos con dos monedas o dos dados.",
+     "epul": [],
+     "pelda": "Dos monedas: CC, CX, XC, XX → P(dos caras) = 1/4.",
+     "kerdes": "Con dos dados, ¿cuántos resultados posibles hay?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «6 × 6» (36)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Dos monedas, ¿P(dos caras)?» Opciones: [«1/4», «1/2», «1/3»]."
+      },
+      {
+       "feladat": "zsak",
+       "feladat_mit": "zsakok: [[1,1],[2,5],[4,3]]."
+      }
+     ]
+    },
+    {
+     "cim": "Muestra representativa",
+     "mit": "Valora si una muestra representa a toda la población.",
+     "epul": [],
+     "pelda": "Preguntar solo a 6.º A no representa a todo el colegio.",
+     "kerdes": "¿Qué muestra es más representativa?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Más representativa?» Opciones: [«10 alumnos de cada curso», «todo un equipo de fútbol»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: una muestra debe parecerse a la población (verdadero)."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «de 50 encuestados, 20 eligen fútbol: %» (40)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

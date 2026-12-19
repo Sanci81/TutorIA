@@ -1,0 +1,568 @@
+{
+ "tantargy_fajl": "matematika_5-8.json",
+ "tantargy": "Matematika",
+ "evfolyam": 7,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Halmazok, számhalmazok",
+   "ujjlenyomat": "178d80e0c8cf6f10",
+   "lepesek": [
+    {
+     "cim": "Halmazműveletek",
+     "mit": "Metszetet, uniót, különbséget képez.",
+     "epul": [],
+     "pelda": "A = {1, 2, 3, 4}, B = {3, 4, 5}: A ∩ B = {3, 4}, A ∪ B = {1, 2, 3, 4, 5}, A \\ B = {1, 2}.",
+     "kerdes": "A = {2, 4, 6, 8}, B = {4, 8, 12}. Hány eleme van A ∩ B-nek?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „|{4, 8}|” (2)",
+     "gyakorlo": [
+      {
+       "feladat": "venn",
+       "feladat_mit": "a: „páros”, b: „3-mal osztható” – elemek: 6 (1,1), 4 (1,0), 9 (0,1), 12 (1,1), 7 (0,0)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A = {1, 2, 3}, B = {3, 4}. A ∪ B = ?” Opciók: [„{1, 2, 3, 4}”, „{3}”, „{1, 2}”]."
+      }
+     ]
+    },
+    {
+     "cim": "Számhalmazok",
+     "mit": "Elhelyezi a számot: természetes, egész, racionális.",
+     "epul": [
+      1
+     ],
+     "pelda": "−3 egész, de nem természetes; 2/5 racionális, de nem egész.",
+     "kerdes": "Melyik racionális, de nem egész?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik racionális, de nem egész?” Opciók: [„−3/4”, „−5”, „12”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„természetes”, „egész, de nem természetes”, „racionális, de nem egész”], elemek: 7, −3, 0,5, 0, −2/3, 15."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: minden egész szám racionális (igaz); minden racionális szám egész (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Elemszám, logikai szita",
+     "mit": "Két halmaz uniójának elemszámát kiszámolja.",
+     "epul": [
+      2
+     ],
+     "pelda": "25 diák: 15 focizik, 12 úszik, 6 mindkettőt → 15 + 12 − 6 = 21 sportol, 4 egyiket sem.",
+     "kerdes": "30 diákból 18 angolos, 14 németes, 5 mindkettő. Hány diák nem tanul egyiket sem?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „30 − (18 + 14 − 5)” (3)",
+     "gyakorlo": [
+      {
+       "feladat": "venn",
+       "feladat_mit": "a: „focizik”, b: „úszik” – elemek: Anna (1,1), Bence (1,0), Csilla (0,1), Dani (0,0)."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „20 + 15 − 7” (28)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Matematikai logika, kombinatorika, gráfok",
+   "ujjlenyomat": "f23451c055e837db",
+   "lepesek": [
+    {
+     "cim": "Logikai kifejezések",
+     "mit": "„és”, „vagy”, „ha…akkor” állítások igazságát eldönti.",
+     "epul": [],
+     "pelda": "„Ha egy szám osztható 4-gyel, akkor páros” – igaz; a megfordítása hamis (6).",
+     "kerdes": "Igaz-e: „Ha egy szám páros, akkor osztható 4-gyel”?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Ha egy szám páros, akkor osztható 4-gyel?” Opciók: [„hamis, pl. 6”, „igaz”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: ha egy szám osztható 9-cel, akkor 3-mal is (igaz); ha osztható 3-mal, akkor 9-cel is (hamis)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mi a tagadása: Van piros autó?” Opciók: [„Egyik autó sem piros.”, „Minden autó piros.”]."
+      }
+     ]
+    },
+    {
+     "cim": "Permutációk, variációk",
+     "mit": "Sorrendeket és kiválasztásokat összeszámol.",
+     "epul": [],
+     "pelda": "5 futó 1–3. helye: 5 · 4 · 3 = 60 lehetőség.",
+     "kerdes": "Hányféleképpen ülhet le 4 ember 4 székre?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „4 · 3 · 2 · 1” (24)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „6 futó, 1–2. hely” (30)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „3 sapka × 2 sál: hányféle párosítás” (6)"
+      }
+     ]
+    },
+    {
+     "cim": "Kiválasztás sorrend nélkül",
+     "mit": "Ha nem számít a sorrend, osztja az ismétléseket.",
+     "epul": [
+      2
+     ],
+     "pelda": "5 emberből 2 fős csapat: 5 · 4 : 2 = 10.",
+     "kerdes": "6 emberből hány 2 fős pár választható?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „6 · 5 : 2” (15)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mikor kell 2-vel osztani?” Opciók: [„ha a sorrend nem számít”, „mindig”]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „7 csapat, mindenki mindenkivel 1 meccs” (21)"
+      }
+     ]
+    },
+    {
+     "cim": "Gráfok",
+     "mit": "Csúcsok, élek, fokszám; fokszámösszeg = 2 · élek száma.",
+     "epul": [
+      3
+     ],
+     "pelda": "4 csúcs, mindenki mindenkivel összekötve: 6 él, minden fokszám 3, összeg 12 = 2 · 6.",
+     "kerdes": "Egy gráfban a fokszámok: 2, 3, 3, 2. Hány éle van?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „(2 + 3 + 3 + 2) : 2” (5)",
+     "gyakorlo": [
+      {
+       "feladat": "graf",
+       "feladat_mit": "kor: 4."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a fokszámösszeg mindig páros (igaz); lehet 3 páratlan fokú csúcs (hamis)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Számelméleti ismeretek, hatvány, négyzetgyök",
+   "ujjlenyomat": "7a1c9af90c945d1e",
+   "lepesek": [
+    {
+     "cim": "Prímtényezős felbontás",
+     "mit": "Számot prímek szorzatára bont.",
+     "epul": [],
+     "pelda": "60 = 2 · 2 · 3 · 5 = 2² · 3 · 5.",
+     "kerdes": "Mi a 36 prímtényezős felbontása?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „36 = ?” Opciók: [„2² · 3²”, „4 · 9”, „2 · 3 · 6”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „2³ · 5” (40)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik prím osztója a 91-nek?” Opciók: [„7”, „3”, „11”]."
+      }
+     ]
+    },
+    {
+     "cim": "LNKO, LKKT",
+     "mit": "Legnagyobb közös osztót és legkisebb közös többszöröst keres.",
+     "epul": [
+      1
+     ],
+     "pelda": "12 = 2² · 3, 18 = 2 · 3²: LNKO = 6, LKKT = 36.",
+     "kerdes": "Mennyi a 8 és 12 legkisebb közös többszöröse?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „lkkt(8; 12)” (24)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „lnko(24; 36)” (12)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Két busz 12 és 18 percenként indul, együtt 8:00-kor. Mikor legközelebb együtt?” Opciók: [„8:36”, „8:30”, „9:00”]."
+      }
+     ]
+    },
+    {
+     "cim": "Hatványozás",
+     "mit": "Hatványt értelmez és kiszámol.",
+     "epul": [],
+     "pelda": "2⁵ = 2 · 2 · 2 · 2 · 2 = 32; 10³ = 1 000; (−2)³ = −8.",
+     "kerdes": "Mennyi 3⁴?",
+     "feladat": "hatvany",
+     "feladat_mit": "kor: 5.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „(−3)²” (9)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „5³” (125)"
+      }
+     ]
+    },
+    {
+     "cim": "Hatványozás azonosságai",
+     "mit": "Azonos alapú hatványokat szoroz, oszt.",
+     "epul": [
+      3
+     ],
+     "pelda": "2³ · 2⁴ = 2⁷; 5⁶ : 5² = 5⁴.",
+     "kerdes": "Mennyi 2³ · 2² (hatványként)?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „2³ · 2² = ?” Opciók: [„2⁵”, „2⁶”, „4⁵”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „7⁸ : 7³ = ?” Opciók: [„7⁵”, „7¹¹”, „1⁵”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: (2³)² = 2⁶ (igaz); 2³ + 2³ = 2⁶ (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Négyzetgyök",
+     "mit": "Négyzetszámok négyzetgyökét megadja.",
+     "epul": [
+      3
+     ],
+     "pelda": "√49 = 7, mert 7² = 49; √0,25 = 0,5.",
+     "kerdes": "Mennyi √144?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „√144” (12)",
+     "gyakorlo": [
+      {
+       "feladat": "hatvany",
+       "feladat_mit": "kor: 5."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „√50 két egész szám közé esik:” Opciók: [„7 és 8”, „5 és 6”, „24 és 25”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Arányosság, százalékszámítás",
+   "ujjlenyomat": "b2b9cb1c08653859",
+   "lepesek": [
+    {
+     "cim": "Egyenes és fordított arányosság",
+     "mit": "Felismeri és alkalmazza mindkét arányosságot.",
+     "epul": [],
+     "pelda": "Egyenes: hányados állandó; fordított: szorzat állandó.",
+     "kerdes": "5 munkás 12 nap alatt végez. 6 munkás hány nap alatt?",
+     "feladat": "aranyos",
+     "feladat_mit": "kor: 4.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „5 · 12 : 6” (10)"
+      },
+      {
+       "feladat": "recept",
+       "feladat_mit": "fo: 10."
+      }
+     ]
+    },
+    {
+     "cim": "Arányos osztás",
+     "mit": "Mennyiséget adott arányban oszt fel.",
+     "epul": [
+      1
+     ],
+     "pelda": "60 000 Ft 2 : 3 arányban: 5 rész, egy rész 12 000 → 24 000 és 36 000.",
+     "kerdes": "120 cukrot 3 : 5 arányban osztunk. Mennyi a kisebb rész?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „120 : 8 · 3” (45)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „90 kg, 4 : 5 arány, nagyobb rész” (50)"
+      },
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: resz, a: 120, b: 45."
+      }
+     ]
+    },
+    {
+     "cim": "Százalékszámítás",
+     "mit": "Százalékértéket, alapot, százalékot számol.",
+     "epul": [],
+     "pelda": "A 800 15%-a 120; ha 30 a 20%, akkor az alap 150.",
+     "kerdes": "Ha 45 Ft a 15%, mennyi az alap (100%)?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „45 : 15 · 100” (300)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „24 hány %-a a 80-nak” (30)"
+      },
+      {
+       "feladat": "szazalek",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Árváltozás",
+     "mit": "Százalékos növekedést és csökkenést számol.",
+     "epul": [
+      3
+     ],
+     "pelda": "20 000 Ft-os cipő 25%-kal olcsóbb: 20 000 · 0,75 = 15 000 Ft.",
+     "kerdes": "Egy 12 000 Ft-os kabát 20%-kal olcsóbb. Mennyi az új ár?",
+     "feladat": "akcio",
+     "feladat_mit": "ar: 12000, szazalek: 20.",
+     "gyakorlo": [
+      {
+       "feladat": "akcio",
+       "feladat_mit": "ar: 8500, szazalek: 10."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Ha egy ár 10%-ot nő, majd 10%-ot csökken, az eredeti árhoz képest…” Opciók: [„kisebb lesz”, „ugyanannyi”, „nagyobb lesz”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Szöveges feladatok előkészítése",
+   "ujjlenyomat": "f42f5edaf1b961c4",
+   "lepesek": [
+    {
+     "cim": "Betűs kifejezés",
+     "mit": "Szövegből betűs kifejezést ír fel.",
+     "epul": [],
+     "pelda": "„Egy szám háromszorosánál 5-tel több”: 3x + 5.",
+     "kerdes": "Melyik kifejezés: „egy szám felénél 4-gyel kevesebb”?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „egy szám felénél 4-gyel kevesebb” Opciók: [„x/2 − 4”, „(x − 4)/2”, „2x − 4”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„a szám kétszerese”, „2x”], [„a szám és 3 összege”, „x + 3”], [„a szám négyzete”, „x²”] ]."
+      },
+      {
+       "feladat": "fgep",
+       "feladat_mit": "szorzo: 3, hozzaad: 5."
+      }
+     ]
+    },
+    {
+     "cim": "Helyettesítési érték",
+     "mit": "Betű helyére számot ír, és kiszámolja.",
+     "epul": [
+      1
+     ],
+     "pelda": "x = 4 esetén 3x − 2 = 10.",
+     "kerdes": "Mennyi 2a + 7, ha a = −3?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „2 · (−3) + 7” (1)",
+     "gyakorlo": [
+      {
+       "feladat": "fgep",
+       "feladat_mit": "szorzo: 2, hozzaad: 7."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „x² − 1, x = 5” (24)"
+      }
+     ]
+    },
+    {
+     "cim": "Összevonás",
+     "mit": "Egynemű tagokat összevon.",
+     "epul": [
+      1
+     ],
+     "pelda": "3x + 5 + 2x − 1 = 5x + 4.",
+     "kerdes": "Mennyi 4a + 3 − a + 2 összevonva?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „4a + 3 − a + 2 = ?” Opciók: [„3a + 5”, „5a + 5”, „8a”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „2x + 3y + x = ?” Opciók: [„3x + 3y”, „6xy”, „3x + y”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 2x + 3x = 5x (igaz); 2x + 3 = 5x (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Egyenlet mérleggel",
+     "mit": "Egyszerű egyenletet a mérleg-elvvel megold.",
+     "epul": [
+      3
+     ],
+     "pelda": "3x + 4 = 19: mindkét oldalból 4 → 3x = 15 → x = 5.",
+     "kerdes": "Oldd meg: 2x + 7 = 21!",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „2x + 7 = 21, x” (7)",
+     "gyakorlo": [
+      {
+       "feladat": "merleg",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „5x − 3 = 22, x” (5)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Szöveges feladatok",
+   "ujjlenyomat": "57622b00d486a38f",
+   "lepesek": [
+    {
+     "cim": "Egyenlet felírása szövegből",
+     "mit": "Szöveges feladathoz egyenletet ír fel.",
+     "epul": [],
+     "pelda": "„Egy szám háromszorosa 12-vel több a számnál”: 3x = x + 12 → x = 6.",
+     "kerdes": "Melyik egyenlet: „Egy szám kétszereséhez 9-et adva 25-öt kapunk”?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „kétszereséhez 9-et adva 25” Opciók: [„2x + 9 = 25”, „2(x + 9) = 25”, „x + 9 = 50”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „2x + 9 = 25, x” (8)"
+      },
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: tobb, a: 8, b: 9."
+      }
+     ]
+    },
+    {
+     "cim": "Életkoros feladatok",
+     "mit": "Életkor-feladatot egyenlettel old meg.",
+     "epul": [
+      1
+     ],
+     "pelda": "Apa 3-szor annyi idős, mint a fia, együtt 48: 4x = 48, x = 12.",
+     "kerdes": "Anya 26 évvel idősebb a lányánál, együtt 50 évesek. Hány éves a lány?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „x + x + 26 = 50, x” (12)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „x + 3x = 60, x” (15)"
+      },
+      {
+       "feladat": "fejlab",
+       "feladat_mit": "fej: 12, nyul: 5."
+      }
+     ]
+    },
+    {
+     "cim": "Mozgásos feladatok",
+     "mit": "Út–idő–sebesség feladatot old meg.",
+     "epul": [
+      1
+     ],
+     "pelda": "Két autó szemben 60 és 90 km/h-val, 300 km-ről: 150 km/h-val közelednek, 2 óra múlva találkoznak.",
+     "kerdes": "Egy kerékpáros 18 km/h-val 2,5 óráig halad. Mekkora utat tesz meg?",
+     "feladat": "sebesseg",
+     "feladat_mit": "kor: 4.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „18 · 2,5” (45)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „300 : (60 + 90)” (2)"
+      }
+     ]
+    },
+    {
+     "cim": "Ellenőrzés és szöveges válasz",
+     "mit": "Az eredményt a szövegben ellenőrzi, választ ír.",
+     "epul": [
+      2
+     ],
+     "pelda": "Lány 12, anya 38: 38 − 12 = 26 ✓, 12 + 38 = 50 ✓.",
+     "kerdes": "Jó-e: a lány 13, az anya 37 (különbség 26, összeg 50)?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Lány 13, anya 37 – megfelel?” Opciók: [„nem, a különbség csak 24”, „igen”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 38 − 12 = 26 (igaz); 37 − 13 = 26 (hamis)."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „12 + 26” (38)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

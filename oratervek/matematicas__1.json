@@ -1,0 +1,682 @@
+{
+ "tantargy_fajl": "matematicas",
+ "tantargy": "Matemáticas",
+ "evfolyam": 1,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Los números hasta el 99",
+   "ujjlenyomat": "8af5e108471c76dc",
+   "lepesek": [
+    {
+     "cim": "Contar hasta 20",
+     "mit": "Cuenta objetos con seguridad y sabe que el último número dice cuántos hay.",
+     "epul": [],
+     "pelda": "⭐⭐⭐⭐⭐⭐⭐: uno, dos… siete. Hay siete estrellas.",
+     "kerdes": "¿Cuántas manzanas hay: 🍎🍎🍎🍎🍎🍎🍎🍎🍎?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «¿Cuántas manzanas hay: 🍎🍎🍎🍎🍎🍎🍎🍎🍎?» (9)",
+     "gyakorlo": [
+      {
+       "feladat": "strigula",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "becsles",
+       "feladat_mit": "n: 18."
+      }
+     ]
+    },
+    {
+     "cim": "Decenas y unidades",
+     "mit": "Agrupa de diez en diez y separa decenas y unidades.",
+     "epul": [
+      1
+     ],
+     "pelda": "34 palillos: 3 paquetes de 10 y 4 sueltos → 3 decenas y 4 unidades.",
+     "kerdes": "¿Cuántas decenas y unidades tiene el 57?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿El 57 tiene…?» Opciones: [«5 decenas y 7 unidades», «7 decenas y 5 unidades», «57 decenas»].",
+     "gyakorlo": [
+      {
+       "feladat": "helyiertek",
+       "feladat_mit": "szam: 57."
+      },
+      {
+       "feladat": "szoroban",
+       "feladat_mit": "szamok: [46, 70]."
+      }
+     ]
+    },
+    {
+     "cim": "Leer y escribir números",
+     "mit": "Lee y escribe números hasta 99.",
+     "epul": [
+      2
+     ],
+     "pelda": "Cuarenta y ocho = 48; noventa = 90.",
+     "kerdes": "¿Cómo se escribe «sesenta y tres»?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «sesenta y tres» (63)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«treinta y uno», «31»], [«setenta», «70»], [«doce», «12»]]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Cuál es el 19?» Opciones: [«diecinueve», «noventa y uno», «nueve»]."
+      }
+     ]
+    },
+    {
+     "cim": "La recta numérica",
+     "mit": "Sitúa números en la recta y nombra el anterior y el siguiente.",
+     "epul": [
+      1
+     ],
+     "pelda": "El 40 está entre el 39 y el 41; el 50 está en medio de 0 y 100.",
+     "kerdes": "¿Qué número va justo después del 69?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «69 + 1» (70)",
+     "gyakorlo": [
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [64,65,66,67,68,69], hiany: [2,4]."
+      },
+      {
+       "feladat": "beka",
+       "feladat_mit": "start: 12, lepes: 5, irany: elore."
+      }
+     ]
+    },
+    {
+     "cim": "Mayor que, menor que",
+     "mit": "Compara números con <, > e =.",
+     "epul": [
+      2
+     ],
+     "pelda": "Primero miramos las decenas: 42 > 38 porque 4 decenas > 3 decenas.",
+     "kerdes": "¿Qué signo va entre 56 y 65?",
+     "feladat": "krokodil",
+     "feladat_mit": "parok: [[56,65],[70,47],[33,33],[89,98]].",
+     "gyakorlo": [
+      {
+       "feladat": "krokodil",
+       "feladat_mit": "max: 100."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena de menor a mayor: 45, 54, 9, 90."
+      }
+     ]
+    },
+    {
+     "cim": "Números ordinales",
+     "mit": "Usa primero, segundo, tercero… hasta décimo.",
+     "epul": [],
+     "pelda": "En la carrera: 🐶 primero, 🐱 segundo, 🐰 tercero.",
+     "kerdes": "🚗🚌🚲🚂: ¿en qué lugar está la bici (desde la izquierda)?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «🚗🚌🚲🚂 – ¿en qué lugar está la bici?» Opciones: [«tercero», «segundo», «cuarto»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué viene después de cuarto?» Opciones: [«quinto», «tercero», «sexto»]."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena: primero, tercero, segundo, cuarto."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Sumar y restar hasta 20",
+   "ujjlenyomat": "da05a3f409463643",
+   "lepesek": [
+    {
+     "cim": "Sumar es juntar",
+     "mit": "Entiende la suma como juntar o añadir.",
+     "epul": [],
+     "pelda": "En el autobús van 6 niños y suben 3: 6 + 3 = 9.",
+     "kerdes": "Hay 7 globos y me dan 5 más. ¿Cuántos tengo?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «+», a: 7, b: 5 (12)",
+     "gyakorlo": [
+      {
+       "feladat": "beka",
+       "feladat_mit": "start: 7, lepes: 5, irany: elore."
+      },
+      {
+       "feladat": "kockak",
+       "feladat_mit": "cel: 9, db: 2."
+      }
+     ]
+    },
+    {
+     "cim": "Restar es quitar",
+     "mit": "Entiende la resta como quitar o comparar.",
+     "epul": [
+      1
+     ],
+     "pelda": "Tengo 12 galletas y me como 4: 12 − 4 = 8.",
+     "kerdes": "Hay 15 pájaros y se van 6. ¿Cuántos quedan?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «-», a: 15, b: 6 (9)",
+     "gyakorlo": [
+      {
+       "feladat": "beka",
+       "feladat_mit": "start: 15, lepes: 6, irany: hatra."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «-», a: 11, b: 3 (8)"
+      }
+     ]
+    },
+    {
+     "cim": "Parejas que suman 10",
+     "mit": "Sabe las parejas que forman 10.",
+     "epul": [
+      1
+     ],
+     "pelda": "7 + 3 = 10; 6 + 4 = 10. En el marco de diez, faltan 3 huecos si hay 7.",
+     "kerdes": "¿Cuánto le falta al 6 para llegar a 10?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «6 + … = 10» (4)",
+     "gyakorlo": [
+      {
+       "feladat": "szamkocka",
+       "feladat_mit": "osszeg: 10, db: 2."
+      },
+      {
+       "feladat": "cseresznye",
+       "feladat_mit": "feladatok: [[8,5],[7,6]]."
+      }
+     ]
+    },
+    {
+     "cim": "Los dobles",
+     "mit": "Usa los dobles para calcular rápido.",
+     "epul": [
+      3
+     ],
+     "pelda": "6 + 6 = 12, así que 6 + 7 = 13.",
+     "kerdes": "¿Cuánto es 7 + 8? (piensa en 7 + 7)",
+     "feladat": "szam",
+     "feladat_mit": "jel: «+», a: 7, b: 8 (15)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «+», a: 9, b: 9 (18)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué doble ayuda con 5 + 6?» Opciones: [«5 + 5», «6 + 7», «3 + 3»]."
+      }
+     ]
+    },
+    {
+     "cim": "Pasar de la decena",
+     "mit": "Suma pasando por el 10.",
+     "epul": [
+      3
+     ],
+     "pelda": "8 + 5: primero 8 + 2 = 10, luego 10 + 3 = 13.",
+     "kerdes": "¿Cuánto es 9 + 6?",
+     "feladat": "cseresznye",
+     "feladat_mit": "feladatok: [[9,6],[8,7],[7,5]].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «+», a: 8, b: 6 (14)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «-», a: 13, b: 5 (8)"
+      }
+     ]
+    },
+    {
+     "cim": "Problemas del día a día",
+     "mit": "Elige si hay que sumar o restar en un problema oral.",
+     "epul": [
+      2,
+      5
+     ],
+     "pelda": "«Me dan más» → sumar; «pierdo, regalo, se va» → restar.",
+     "kerdes": "«Tenía 14 cromos y regalé 5.» ¿Qué operación?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Tenía 14 cromos y regalé 5. ¿Qué operación?» Opciones: [«14 − 5», «14 + 5», «5 − 14»].",
+     "gyakorlo": [
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: resz, a: 14, b: 5."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «-», a: 14, b: 5 (9)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Medimos con palmos, pasos y vasos",
+   "ujjlenyomat": "da40689327338316",
+   "lepesek": [
+    {
+     "cim": "Largo y corto",
+     "mit": "Compara longitudes colocando los objetos uno al lado del otro.",
+     "epul": [],
+     "pelda": "Ponemos el lápiz junto a la goma, con un extremo alineado: el lápiz sobresale, es más largo.",
+     "kerdes": "¿Qué es más largo: una cuchara o un alfiler?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué es más largo?» Opciones: [«cuchara», «alfiler»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena de corto a largo: alfiler, lápiz, regla, escoba."
+      },
+      {
+       "feladat": "gemkapocs",
+       "feladat_mit": "hossz: 5."
+      }
+     ]
+    },
+    {
+     "cim": "Medir con palmos y clips",
+     "mit": "Mide con unidades no convencionales y cuenta cuántas caben.",
+     "epul": [
+      1
+     ],
+     "pelda": "La mesa mide 6 palmos; el lápiz, 5 clips.",
+     "kerdes": "¿Cuántos clips mide el lápiz?",
+     "feladat": "gemkapocs",
+     "feladat_mit": "hossz: 6.",
+     "gyakorlo": [
+      {
+       "feladat": "gemkapocs",
+       "feladat_mit": "hossz: 4."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿La puerta mide unos…?» Opciones: [«10 palmos», «1 palmo», «1000 palmos»]."
+      }
+     ]
+    },
+    {
+     "cim": "Pesado y ligero",
+     "mit": "Compara pesos con una balanza.",
+     "epul": [],
+     "pelda": "La balanza baja del lado más pesado: ladrillo y globo – baja el ladrillo.",
+     "kerdes": "¿Qué pesa más: la sandía o la manzana?",
+     "feladat": "nehezebb",
+     "feladat_mit": "parok: [[«dinnye»,«alma»],[«lufi»,«tegla»]].",
+     "gyakorlo": [
+      {
+       "feladat": "nehezebb",
+       "feladat_mit": "parok: [[«eger»,«elefant»],[«konyv»,«toll»]]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «El lado izquierdo de la balanza está abajo. ¿Cuál pesa más?» Opciones: [«el izquierdo», «el derecho»]."
+      }
+     ]
+    },
+    {
+     "cim": "Lleno y vacío",
+     "mit": "Compara capacidades: dónde cabe más.",
+     "epul": [],
+     "pelda": "En el cubo cabe más agua que en el vaso.",
+     "kerdes": "¿Dónde cabe más agua: en la bañera o en la taza?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Dónde cabe más agua?» Opciones: [«bañera», «taza»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena de menos a más: cuchara, vaso, cubo, bañera."
+      },
+      {
+       "feladat": "urmertek",
+       "feladat_mit": "cel: 4."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Figuras planas y cuerpos",
+   "ujjlenyomat": "e4b38cfa00164269",
+   "lepesek": [
+    {
+     "cim": "Figuras planas",
+     "mit": "Reconoce círculo, cuadrado, triángulo y rectángulo.",
+     "epul": [],
+     "pelda": "El triángulo tiene 3 lados; el cuadrado, 4 lados iguales.",
+     "kerdes": "¿Cuántos lados tiene el triángulo?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «lados del triángulo» (3)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«3 lados», «triángulo»], [«4 lados iguales», «cuadrado»], [«sin esquinas», «círculo»]]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué figura es una rueda?» Opciones: [«círculo», «cuadrado», «triángulo»]."
+      }
+     ]
+    },
+    {
+     "cim": "Figura o cuerpo",
+     "mit": "Distingue lo plano (figura) de lo que tiene volumen (cuerpo).",
+     "epul": [
+      1
+     ],
+     "pelda": "Un círculo es plano; una pelota es una esfera.",
+     "kerdes": "¿Una lata es una figura plana o un cuerpo?",
+     "feladat": "alakzat",
+     "feladat_mit": "elemek: kor, negyzet, henger, kocka, haromszog, gomb.",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«figura plana», «cuerpo»], elementos: círculo, cubo, triángulo, esfera, cuadrado, cilindro."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué cuerpo rueda?» Opciones: [«esfera», «cubo»]."
+      }
+     ]
+    },
+    {
+     "cim": "Dentro, fuera, encima, debajo",
+     "mit": "Describe posiciones.",
+     "epul": [],
+     "pelda": "El gato está debajo de la mesa; la pelota, dentro de la caja.",
+     "kerdes": "Si el libro está sobre la mesa, ¿está encima o debajo?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El libro está sobre la mesa. ¿Encima o debajo?» Opciones: [«encima», «debajo»].",
+     "gyakorlo": [
+      {
+       "feladat": "robot",
+       "feladat_mit": "nehezseg: 1."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «🐶🐱🐰: ¿quién está a la derecha del gato?» Opciones: [«el conejo», «el perro»]."
+      }
+     ]
+    },
+    {
+     "cim": "Construir con bloques",
+     "mit": "Cuenta los bloques de una construcción sencilla.",
+     "epul": [
+      3
+     ],
+     "pelda": "Una torre de 3 pisos con 2 bloques en cada piso tiene 6 bloques.",
+     "kerdes": "Una torre tiene 4 pisos de 2 bloques. ¿Cuántos bloques?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «+», a: 4, b: 4 (8)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué cuerpo es un dado?» Opciones: [«cubo», «esfera», «cilindro»]."
+      },
+      {
+       "feladat": "alakzat",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Series y patrones",
+   "ujjlenyomat": "0e0f92b8a55522c7",
+   "lepesek": [
+    {
+     "cim": "Series de repetición",
+     "mit": "Descubre qué se repite y continúa la serie.",
+     "epul": [],
+     "pelda": "Rojo, azul, rojo, azul… sigue rojo.",
+     "kerdes": "Rojo, rojo, azul, rojo, rojo, azul… ¿qué sigue?",
+     "feladat": "mintasor",
+     "feladat_mit": "minta: [«piros», «piros», «kek»].",
+     "gyakorlo": [
+      {
+       "feladat": "mintasor",
+       "feladat_mit": "minta: [«sarga», «zold»]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «🔺🔵🔺🔵… ¿qué sigue?» Opciones: [«🔺», «🔵», «🟩»]."
+      }
+     ]
+    },
+    {
+     "cim": "Series numéricas",
+     "mit": "Continúa series que suben de 2 en 2, de 5 en 5, de 10 en 10.",
+     "epul": [
+      1
+     ],
+     "pelda": "2, 4, 6, 8… sube de 2 en 2. 10, 20, 30… sube de 10 en 10.",
+     "kerdes": "¿Qué número sigue: 5, 10, 15, 20, …?",
+     "feladat": "sorozat",
+     "feladat_mit": "sor: [5,10,15,20,25,30], hiany: [3,5].",
+     "gyakorlo": [
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [2,4,6,8,10,12], hiany: [2,4]."
+      },
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [20,18,16,14,12,10], hiany: [1,3]."
+      }
+     ]
+    },
+    {
+     "cim": "Inventa tu patrón",
+     "mit": "Crea un patrón propio y explica la regla.",
+     "epul": [
+      2
+     ],
+     "pelda": "Mi patrón: 🍎🍌🍌🍎🍌🍌 – una manzana, dos plátanos.",
+     "kerdes": "¿Cuál es la regla de 🐶🐱🐱🐶🐱🐱?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Regla de 🐶🐱🐱🐶🐱🐱?» Opciones: [«un perro, dos gatos», «dos perros, un gato», «no hay regla»].",
+     "gyakorlo": [
+      {
+       "feladat": "mintasor",
+       "feladat_mit": "minta: [«piros», «kek», «sarga»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: 3, 6, 9, 12 sube de 3 en 3 (verdadero); 10, 20, 30 sube de 5 en 5 (falso)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Recogemos datos y hacemos un gráfico",
+   "ujjlenyomat": "b08f5d4cd1871b27",
+   "lepesek": [
+    {
+     "cim": "Recuento con palotes",
+     "mit": "Cuenta con palotes y anota.",
+     "epul": [],
+     "pelda": "Fruta favorita: 🍎 ||||, 🍌 |||, 🍐 ||.",
+     "kerdes": "¿Qué animal sale más veces?",
+     "feladat": "strigula",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "strigula",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «|||| || – ¿cuántos son?» Opciones: [«6», «5», «7»]."
+      }
+     ]
+    },
+    {
+     "cim": "Tablas de datos",
+     "mit": "Lee datos en una tabla sencilla.",
+     "epul": [
+      1
+     ],
+     "pelda": "Lunes 3, martes 5, miércoles 2 libros leídos: el martes se leyeron más.",
+     "kerdes": "Lunes 3 y martes 5 libros. ¿Cuántos más el martes?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «-», a: 5, b: 3 (2)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Gatos 4, perros 7, peces 2. ¿Qué mascota gana?» Opciones: [«perros», «gatos», «peces»]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «+», a: 4, b: 7 (11)"
+      }
+     ]
+    },
+    {
+     "cim": "Gráfico de barras",
+     "mit": "Lee un gráfico de barras: la barra más alta es la más frecuente.",
+     "epul": [
+      2
+     ],
+     "pelda": "La barra del plátano llega al 7, la de la pera al 3.",
+     "kerdes": "Manzana 5, pera 3, plátano 7. ¿Cuál es la fruta favorita?",
+     "feladat": "diagram",
+     "feladat_mit": "cim: «Fruta favorita», adatok: [[«🍎»,5],[«🍐»,3],[«🍌»,7]].",
+     "gyakorlo": [
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: «Color favorito», adatok: [[«🔴»,4],[«🔵»,6],[«🟢»,2]]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «-», a: 7, b: 3 (4)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Las matemáticas y yo",
+   "ujjlenyomat": "0e47f3675f40adb2",
+   "lepesek": [
+    {
+     "cim": "El error me ayuda",
+     "mit": "Ve el error como una pista para aprender.",
+     "epul": [],
+     "pelda": "Si 8 + 5 me sale 12, compruebo con los dedos: 13. ¡Ya sé dónde fallé!",
+     "kerdes": "Luis dice que 9 + 4 = 12. ¿Qué hacemos?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Luis dice que 9 + 4 = 12. ¿Qué hacemos?» Opciones: [«Comprobarlo juntos: es 13», «Reírnos», «Dejarlo así»].",
+     "gyakorlo": [
+      {
+       "feladat": "allitas",
+       "feladat_mit": "szoveg: «9 + 4 = 13», igaz: true."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: equivocarse es parte de aprender (verdadero); pedir ayuda está mal (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Explico cómo lo pensé",
+     "mit": "Explica con palabras su estrategia.",
+     "epul": [
+      1
+     ],
+     "pelda": "«Hice 7 + 5 así: 7 + 3 = 10 y luego 2 más, 12.»",
+     "kerdes": "¿Cuál es una buena forma de explicar 6 + 6?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cómo explicas 6 + 6?» Opciones: [«Es el doble de 6: 12», «Porque sí», «Lo copié»].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «+», a: 6, b: 6 (12)"
+      },
+      {
+       "feladat": "kockak",
+       "feladat_mit": "cel: 12, db: 2."
+      }
+     ]
+    },
+    {
+     "cim": "Jugamos por turnos",
+     "mit": "Respeta turnos y escucha en un juego matemático.",
+     "epul": [
+      1
+     ],
+     "pelda": "En el juego de los dados, cada uno tira una vez y sumamos los puntos.",
+     "kerdes": "Tú sacas 4 y tu compañero 5. ¿Cuántos puntos juntos?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «+», a: 4, b: 5 (9)",
+     "gyakorlo": [
+      {
+       "feladat": "szamkocka",
+       "feladat_mit": "osszeg: 9, db: 2."
+      },
+      {
+       "feladat": "esely",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

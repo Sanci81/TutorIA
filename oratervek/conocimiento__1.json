@@ -1,0 +1,521 @@
+{
+ "tantargy_fajl": "conocimiento",
+ "tantargy": "Conocimiento del Medio",
+ "evfolyam": 1,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Aprendo a observar como un científico",
+   "ujjlenyomat": "8c0909609f3a7a8c",
+   "lepesek": [
+    {
+     "cim": "Observo con atención",
+     "mit": "Observa y describe lo que ve.",
+     "epul": [],
+     "pelda": "Con la lupa veo que la hoja tiene rayitas (nervios).",
+     "kerdes": "¿Qué usamos para ver cosas muy pequeñas?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué usamos para ver cosas pequeñas?» Opciones: [«una lupa», «una cuchara», «un balón»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: con la lupa las cosas se ven más grandes (verdadero); la lupa sirve para oír (falso)."
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«se ve bien sin lupa», «mejor con lupa»], elementos: elefante, hormiga, árbol, granito de arena."
+      }
+     ]
+    },
+    {
+     "cim": "Comparo",
+     "mit": "Compara dos cosas: igual y diferente.",
+     "epul": [
+      1
+     ],
+     "pelda": "La manzana y la naranja son frutas (igual); una es roja y otra naranja (diferente).",
+     "kerdes": "¿Qué tienen igual la manzana y la naranja?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Manzana y naranja: ¿qué tienen igual?» Opciones: [«las dos son frutas», «las dos son azules»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«grande», «pequeño»], elementos: elefante 🐘, hormiga 🐜, árbol 🌳, botón."
+      },
+      {
+       "feladat": "evszak",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Pregunto",
+     "mit": "Hace preguntas sobre lo que observa.",
+     "epul": [
+      2
+     ],
+     "pelda": "«¿Por qué la hoja es verde?» es una buena pregunta de científico.",
+     "kerdes": "¿Cuál es una pregunta de científico?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cuál es una pregunta?» Opciones: [«¿Por qué flota el corcho?», «El corcho flota.»].",
+     "gyakorlo": [
+      {
+       "feladat": "uszik",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szovegertes",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Los seres vivos y yo",
+   "ujjlenyomat": "101eb874fa7725bf",
+   "lepesek": [
+    {
+     "cim": "Vivo o no vivo",
+     "mit": "Distingue seres vivos de cosas no vivas.",
+     "epul": [],
+     "pelda": "El perro nace, crece y come: está vivo. La piedra no.",
+     "kerdes": "¿El árbol es un ser vivo?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«ser vivo», «no vivo»], elementos: perro 🐶, piedra 🪨, árbol 🌳, coche 🚗, flor 🌸, mesa.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué está vivo?» Opciones: [«la flor», «la piedra», «la silla»]."
+      },
+      {
+       "feladat": "kepsor",
+       "feladat_mit": "sorozat: noveny."
+      }
+     ]
+    },
+    {
+     "cim": "Plantas y animales",
+     "mit": "Distingue plantas y animales.",
+     "epul": [
+      1
+     ],
+     "pelda": "La margarita es una planta; el gato es un animal.",
+     "kerdes": "¿El caracol es planta o animal?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El caracol es…» Opciones: [«animal», «planta»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«planta», «animal»], elementos: rosa 🌹, pez 🐟, árbol 🌳, pájaro 🐦, cactus 🌵."
+      },
+      {
+       "feladat": "elohely",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Qué necesitan para vivir",
+     "mit": "Sabe que los seres vivos necesitan agua, alimento, aire y luz.",
+     "epul": [
+      2
+     ],
+     "pelda": "La planta del aula necesita agua y luz; si no la regamos, se seca.",
+     "kerdes": "¿Qué necesita una planta?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué necesita una planta?» Opciones: [«agua y luz», «golosinas», «televisión»].",
+     "gyakorlo": [
+      {
+       "feladat": "ciklus",
+       "feladat_mit": "allat: lepke."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los animales necesitan comer (verdadero); las plantas viven sin agua (falso)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Mi cuerpo y mis sentidos",
+   "ujjlenyomat": "c667ad9428a8c0d5",
+   "lepesek": [
+    {
+     "cim": "Partes del cuerpo",
+     "mit": "Nombra cabeza, tronco, brazos y piernas.",
+     "epul": [],
+     "pelda": "Cabeza, tronco y extremidades (brazos y piernas).",
+     "kerdes": "Toca la parte del cuerpo con la que caminamos.",
+     "feladat": "testresz",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Con qué caminamos?» Opciones: [«las piernas», «las orejas»]."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«cabeza», «pensar»], [«manos», «coger»], [«piernas», «caminar»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Los cinco sentidos",
+     "mit": "Relaciona cada sentido con su órgano.",
+     "epul": [
+      1
+     ],
+     "pelda": "Vemos con los ojos, oímos con los oídos, olemos con la nariz, saboreamos con la lengua, tocamos con la piel.",
+     "kerdes": "¿Con qué oímos?",
+     "feladat": "parosit",
+     "feladat_mit": "Pares: [[«ojos», «ver»], [«oídos», «oír»], [«nariz», «oler»], [«lengua», «saborear»], [«piel», «tocar»]].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Con qué olemos una flor?» Opciones: [«la nariz», «los pies»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: con la piel notamos el frío y el calor (verdadero); vemos con las orejas (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Higiene y comida sana",
+     "mit": "Conoce hábitos de higiene y alimentación sana.",
+     "epul": [
+      2
+     ],
+     "pelda": "Me lavo las manos antes de comer; como fruta en el almuerzo.",
+     "kerdes": "¿Qué almuerzo es más sano?",
+     "feladat": "tanyer",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Cuándo nos lavamos las manos?» Opciones: [«antes de comer», «nunca»]."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«mojar las manos», «poner jabón», «frotar», «aclarar», «secar»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Materiales, fuerzas y movimiento",
+   "ujjlenyomat": "61b1ccbc0288ebc0",
+   "lepesek": [
+    {
+     "cim": "Duro y blando",
+     "mit": "Compara materiales.",
+     "epul": [],
+     "pelda": "La piedra es dura; la almohada es blanda.",
+     "kerdes": "¿La esponja es dura o blanda?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«duro», «blando»], elementos: piedra 🪨, almohada, llave 🔑, algodón, esponja, madera.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué es duro?» Opciones: [«una piedra», «una almohada»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el algodón es blando (verdadero); el hierro es blando (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Empujar y tirar",
+     "mit": "Mueve objetos empujando o tirando.",
+     "epul": [
+      1
+     ],
+     "pelda": "Empujo el carro; tiro de la cuerda.",
+     "kerdes": "Para abrir un cajón, ¿empujas o tiras?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Abrir un cajón:» Opciones: [«tirar», «empujar»].",
+     "gyakorlo": [
+      {
+       "feladat": "magnes",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«empujar», «tirar»], elementos: carrito, cuerda, puerta al entrar, cometa."
+      }
+     ]
+    },
+    {
+     "cim": "Flota o se hunde",
+     "mit": "Predice si un objeto flota.",
+     "epul": [
+      1
+     ],
+     "pelda": "El corcho y la hoja flotan; la piedra y la llave se hunden.",
+     "kerdes": "¿La pelota de plástico flota o se hunde?",
+     "feladat": "uszik",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué se hunde?» Opciones: [«una piedra», «un corcho»]."
+      },
+      {
+       "feladat": "uszik",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Aparatos digitales con cuidado",
+   "ujjlenyomat": "0aa7aaac79cb6867",
+   "lepesek": [
+    {
+     "cim": "Aparatos digitales",
+     "mit": "Reconoce tableta, ordenador, ratón.",
+     "epul": [],
+     "pelda": "Con el ratón movemos la flecha del ordenador.",
+     "kerdes": "¿Para qué sirve el ratón?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El ratón sirve para…» Opciones: [«mover la flecha en la pantalla», «comer queso»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«ratón», «mover la flecha»], [«teclado», «escribir»], [«pantalla», «ver»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la tableta se usa con cuidado (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Pido permiso",
+     "mit": "Pide permiso a un adulto antes de usar un aparato o internet.",
+     "epul": [
+      1
+     ],
+     "pelda": "Antes de usar la tableta pregunto a papá o mamá.",
+     "kerdes": "¿Qué haces si una página te pide tu nombre?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Una página pide tu nombre:» Opciones: [«aviso a un adulto», «lo escribo enseguida»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Un desconocido te escribe y te pide una foto:» Opciones: [«aviso a un adulto», «se la envío»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: mi contraseña no se la digo a desconocidos (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Tiempo de pantalla",
+     "mit": "Sabe que hay que descansar de las pantallas.",
+     "epul": [
+      2
+     ],
+     "pelda": "Después de un rato con la tableta, salgo a jugar o leo un cuento.",
+     "kerdes": "¿Qué es mejor después de un rato con la tableta?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Después de la tableta…» Opciones: [«jugar fuera o leer», «seguir toda la tarde»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«con pantalla», «sin pantalla»], elementos: dibujar en papel, videojuego, jugar al balón, ver dibujos, leer un cuento."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: mucho rato de pantalla cansa los ojos (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Mi casa, mi calle, mi pueblo",
+   "ujjlenyomat": "9524d1bf0d1caa3a",
+   "lepesek": [
+    {
+     "cim": "Mi familia",
+     "mit": "Nombra a los miembros de la familia.",
+     "epul": [],
+     "pelda": "Mamá, papá, hermanos, abuelos…",
+     "kerdes": "¿Quién es el padre de tu madre?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El padre de tu madre es tu…» Opciones: [«abuelo», «tío», «hermano»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«familia», «no familia»], elementos: abuela, prima, cartero, hermano."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los abuelos son los padres de nuestros padres (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Oficios",
+     "mit": "Relaciona oficios con su trabajo.",
+     "epul": [
+      1
+     ],
+     "pelda": "El médico cura; el panadero hace pan; el bombero apaga fuegos.",
+     "kerdes": "¿Quién apaga los incendios?",
+     "feladat": "parosit",
+     "feladat_mit": "Pares: [[«médico», «cura»], [«panadero», «hace pan»], [«bombero», «apaga fuegos»], [«maestra», «enseña»]].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Quién apaga los incendios?» Opciones: [«el bombero», «el panadero»]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Quién enseña en la escuela?» Opciones: [«la maestra», «el bombero»]."
+      }
+     ]
+    },
+    {
+     "cim": "Normas de la calle",
+     "mit": "Conoce normas de convivencia y seguridad vial.",
+     "epul": [
+      2
+     ],
+     "pelda": "Cruzamos por el paso de cebra con el semáforo en verde.",
+     "kerdes": "¿Cuándo cruzas la calle?",
+     "feladat": "kresz",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Semáforo del peatón en rojo:» Opciones: [«espero», «cruzo corriendo»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: saludar a los vecinos es una norma de convivencia (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Cuido el planeta desde pequeño",
+   "ujjlenyomat": "dc857c1e56bca7bf",
+   "lepesek": [
+    {
+     "cim": "La basura en su sitio",
+     "mit": "Tira la basura a la papelera.",
+     "epul": [],
+     "pelda": "En el patio, los papeles van a la papelera, no al suelo.",
+     "kerdes": "¿Dónde se tira un papel?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Dónde tiras un papel?» Opciones: [«en la papelera», «en el suelo»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: tirar basura al río daña a los peces (verdadero)."
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«cuida el planeta», «no lo cuida»], elementos: tirar papel a la papelera, dejar el grifo abierto, reciclar, pisar las flores."
+      }
+     ]
+    },
+    {
+     "cim": "Reciclar",
+     "mit": "Separa residuos en los contenedores.",
+     "epul": [
+      1
+     ],
+     "pelda": "Amarillo: envases; azul: papel; verde: vidrio.",
+     "kerdes": "¿En qué contenedor va el periódico?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«amarillo», «azul», «verde»], elementos: lata, periódico, botella de vidrio, brik, cartón.",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«amarillo», «envases»], [«azul», «papel»], [«verde», «vidrio»]]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Una lata va al contenedor…» Opciones: [«amarillo», «verde»]."
+      }
+     ]
+    },
+    {
+     "cim": "Ahorrar agua y cuidar la naturaleza",
+     "mit": "Aplica hábitos de ahorro.",
+     "epul": [
+      2
+     ],
+     "pelda": "Cierro el grifo mientras me cepillo los dientes.",
+     "kerdes": "¿Qué ahorra agua?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué ahorra agua?» Opciones: [«cerrar el grifo al cepillarme», «dejar el grifo abierto»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: arrancar flores del parque cuida la naturaleza (falso); una ducha corta ahorra agua (verdadero)."
+      },
+      {
+       "feladat": "evszak",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,558 @@
+{
+ "tantargy_fajl": "matematicas",
+ "tantargy": "Matemáticas",
+ "evfolyam": 3,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Números hasta 9.999 y su valor",
+   "ujjlenyomat": "d9e16d0486e6df55",
+   "lepesek": [
+    {
+     "cim": "La unidad de millar",
+     "mit": "Sabe que 1 millar = 10 centenas = 1.000 unidades.",
+     "epul": [],
+     "pelda": "4.305 = 4 millares + 3 centenas + 0 decenas + 5 unidades.",
+     "kerdes": "¿Cuántas centenas hay en un millar?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «1.000 : 100» (10)",
+     "gyakorlo": [
+      {
+       "feladat": "helyiertek",
+       "feladat_mit": "szam: 347."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Cuánto vale el 6 en 6.215?» Opciones: [«6.000», «600», «6»]."
+      }
+     ]
+    },
+    {
+     "cim": "Leer y descomponer",
+     "mit": "Lee, escribe y descompone números de cuatro cifras.",
+     "epul": [
+      1
+     ],
+     "pelda": "Siete mil cuarenta = 7.040 = 7.000 + 40.",
+     "kerdes": "Escribe con cifras: tres mil doscientos cinco.",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «tres mil doscientos cinco» (3205)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«dos mil ocho», «2.008»], [«dos mil ochenta», «2.080»], [«dos mil ochocientos», «2.800»]]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «5.000 + 400 + 7» (5407)"
+      }
+     ]
+    },
+    {
+     "cim": "Comparar y ordenar",
+     "mit": "Compara números mirando primero los millares.",
+     "epul": [
+      2
+     ],
+     "pelda": "4.305 > 3.999 porque 4 millares > 3 millares.",
+     "kerdes": "¿Qué signo va entre 6.081 y 6.810?",
+     "feladat": "krokodil",
+     "feladat_mit": "parok: [[6081,6810],[4999,5000],[7300,7300]].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena de menor a mayor: 2.900, 9.200, 2.090, 9.020."
+      },
+      {
+       "feladat": "szamvonal",
+       "feladat_mit": "max: 10000, szamok: [6400, 2300]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Multiplicar y dividir",
+   "ujjlenyomat": "7cd3bd643cd3b9ce",
+   "lepesek": [
+    {
+     "cim": "Las tablas",
+     "mit": "Recuerda todas las tablas de multiplicar.",
+     "epul": [],
+     "pelda": "7 × 8 = 56; 9 × 6 = 54.",
+     "kerdes": "¿Cuánto es 8 × 7?",
+     "feladat": "villam",
+     "feladat_mit": "tablak: [6, 7, 8, 9].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «*», a: 9, b: 7 (63)"
+      },
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 6, oszlop: 7."
+      }
+     ]
+    },
+    {
+     "cim": "Multiplicar por una cifra",
+     "mit": "Multiplica en columna por una cifra.",
+     "epul": [
+      1
+     ],
+     "pelda": "236 × 4: 6 × 4 = 24, llevo 2… = 944.",
+     "kerdes": "Calcula 318 × 3.",
+     "feladat": "szamolo",
+     "feladat_mit": "jel: «*», a: 318, b: 3.",
+     "gyakorlo": [
+      {
+       "feladat": "szamolo",
+       "feladat_mit": "jel: «*», a: 147, b: 6."
+      },
+      {
+       "feladat": "racsszorzas",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Dividir es repartir",
+     "mit": "Entiende la división como reparto en partes iguales.",
+     "epul": [
+      1
+     ],
+     "pelda": "24 caramelos entre 6 niños: 24 : 6 = 4 cada uno, porque 6 × 4 = 24.",
+     "kerdes": "Repartimos 35 cromos entre 5 amigos. ¿Cuántos para cada uno?",
+     "feladat": "suti",
+     "feladat_mit": "keksz: 15, gyerek: 5.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «:», a: 35, b: 5 (7)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «:», a: 56, b: 8 (7)"
+      }
+     ]
+    },
+    {
+     "cim": "Problemas de multiplicar y dividir",
+     "mit": "Elige multiplicar o dividir en un problema.",
+     "epul": [
+      2,
+      3
+     ],
+     "pelda": "«Cada caja tiene 6 huevos; hay 8 cajas» → 6 × 8 = 48.",
+     "kerdes": "42 alumnos en grupos de 6. ¿Cuántos grupos?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «:», a: 42, b: 6 (7)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: ««Cada bolsa tiene 9 canicas; hay 4 bolsas.» ¿Operación?» Opciones: [«4 × 9», «9 − 4», «9 : 4»]."
+      },
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: egesz, a: 24, b: 18."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Las fracciones más sencillas",
+   "ujjlenyomat": "2862fe45fb8c93c9",
+   "lepesek": [
+    {
+     "cim": "Mitad, tercio y cuarto",
+     "mit": "Reconoce la mitad, el tercio y el cuarto de una unidad.",
+     "epul": [],
+     "pelda": "Una pizza en 4 partes iguales: cada trozo es un cuarto (1/4).",
+     "kerdes": "Colorea 3/4 de la pizza.",
+     "feladat": "pizza",
+     "feladat_mit": "osztas: 4, cel: 3.",
+     "gyakorlo": [
+      {
+       "feladat": "pizza",
+       "feladat_mit": "osztas: 3, cel: 1."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«1/2», «mitad»], [«1/3», «tercio»], [«1/4», «cuarto»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Numerador y denominador",
+     "mit": "Sabe qué indica cada número de la fracción.",
+     "epul": [
+      1
+     ],
+     "pelda": "En 2/5, el 5 dice en cuántas partes se divide y el 2 cuántas se toman.",
+     "kerdes": "En 3/8, ¿qué número indica las partes que tomamos?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «En 3/8, ¿qué indica las partes tomadas?» Opciones: [«el 3 (numerador)», «el 8 (denominador)»].",
+     "gyakorlo": [
+      {
+       "feladat": "pizza",
+       "feladat_mit": "osztas: 8, cel: 3."
+      },
+      {
+       "feladat": "tortcmp",
+       "feladat_mit": "a: [1,2], b: [1,4]."
+      }
+     ]
+    },
+    {
+     "cim": "Fracción de una cantidad",
+     "mit": "Calcula la mitad, el tercio o el cuarto de un número.",
+     "epul": [
+      2
+     ],
+     "pelda": "1/3 de 12 = 12 : 3 = 4.",
+     "kerdes": "¿Cuánto es 1/4 de 20?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «:», a: 20, b: 4 (5)",
+     "gyakorlo": [
+      {
+       "feladat": "suti",
+       "feladat_mit": "keksz: 12, gyerek: 3."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «1/2 de 18» (9)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Longitud, masa y capacidad",
+   "ujjlenyomat": "ad72a75cdc968afc",
+   "lepesek": [
+    {
+     "cim": "Metro y centímetro",
+     "mit": "Mide en m y cm y convierte.",
+     "epul": [],
+     "pelda": "1 m = 100 cm; la mesa mide 1 m 20 cm = 120 cm.",
+     "kerdes": "¿Cuántos cm son 3 m?",
+     "feladat": "mertek",
+     "feladat_mit": "ertek: 3, tol: m, ig: cm.",
+     "gyakorlo": [
+      {
+       "feladat": "vonalzo",
+       "feladat_mit": "targy: ceruza, hossz: 7.5"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué mide unos 2 m?» Opciones: [«una puerta», «un lápiz», «un campo de fútbol»]."
+      }
+     ]
+    },
+    {
+     "cim": "Kilogramo y gramo",
+     "mit": "Pesa en kg y g.",
+     "epul": [],
+     "pelda": "1 kg = 1.000 g; un paquete de arroz pesa 1 kg.",
+     "kerdes": "¿Cuántos gramos son 2 kg?",
+     "feladat": "mertek",
+     "feladat_mit": "ertek: 2, tol: kg, ig: g.",
+     "gyakorlo": [
+      {
+       "feladat": "merlegkg",
+       "feladat_mit": "celok: [1300, 750]."
+      },
+      {
+       "feladat": "nehezebb",
+       "feladat_mit": "parok: [[«konyv»,«toll»],[«dinnye»,«alma»]]."
+      }
+     ]
+    },
+    {
+     "cim": "El litro",
+     "mit": "Mide capacidades en litros.",
+     "epul": [],
+     "pelda": "Una botella grande de agua tiene 1 litro; un vaso, menos.",
+     "kerdes": "¿Qué tiene más de 1 litro?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué tiene más de 1 litro?» Opciones: [«una bañera», «un vaso», «una cuchara»].",
+     "gyakorlo": [
+      {
+       "feladat": "urmertek",
+       "feladat_mit": "cel: 7."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena de menos a más: cuchara, vaso, botella de 1 l, cubo."
+      }
+     ]
+    },
+    {
+     "cim": "Estimar antes de medir",
+     "mit": "Estima y después comprueba.",
+     "epul": [
+      1,
+      2,
+      3
+     ],
+     "pelda": "Estimo que el aula mide 8 m; mido: 7 m 60 cm. ¡Casi!",
+     "kerdes": "¿Cuánto puede pesar una manzana?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Una manzana pesa unos…» Opciones: [«200 g», «20 kg», «2 g»].",
+     "gyakorlo": [
+      {
+       "feladat": "becsles",
+       "feladat_mit": "n: 38."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«distancia entre ciudades», «km»], [«peso de una manzana», «g»], [«agua de una piscina», «litros»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Polígonos, perímetro y planos",
+   "ujjlenyomat": "bbf2d5542fef7872",
+   "lepesek": [
+    {
+     "cim": "Polígonos",
+     "mit": "Reconoce polígonos, lados y vértices.",
+     "epul": [],
+     "pelda": "El pentágono tiene 5 lados y 5 vértices.",
+     "kerdes": "¿Cuántos vértices tiene un hexágono?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «vértices del hexágono» (6)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«3 lados», «triángulo»], [«4 lados», «cuadrilátero»], [«5 lados», «pentágono»], [«6 lados», «hexágono»]]."
+      },
+      {
+       "feladat": "alakzat",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Perímetro",
+     "mit": "Suma los lados para hallar el perímetro.",
+     "epul": [
+      1
+     ],
+     "pelda": "Un rectángulo de 5 cm y 3 cm: 5 + 3 + 5 + 3 = 16 cm.",
+     "kerdes": "¿Cuál es el perímetro de un cuadrado de 7 cm de lado?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «*», a: 4, b: 7 (28)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «6 + 4 + 6 + 4» (20)"
+      },
+      {
+       "feladat": "terulet",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Planos y coordenadas sencillas",
+     "mit": "Localiza en una cuadrícula con fila y columna.",
+     "epul": [],
+     "pelda": "En el plano del aula, la pizarra está en (2, 5): columna 2, fila 5.",
+     "kerdes": "¿Dónde está el punto (3, 2)?",
+     "feladat": "koordinata",
+     "feladat_mit": "x: 3, y: 2.",
+     "gyakorlo": [
+      {
+       "feladat": "robot",
+       "feladat_mit": "nehezseg: 2."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «En (4, 1), ¿qué número dice la columna (horizontal)?» Opciones: [«el 4», «el 1»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Igualdades y números desconocidos",
+   "ujjlenyomat": "37d2103192b3b820",
+   "lepesek": [
+    {
+     "cim": "La igualdad como balanza",
+     "mit": "Entiende el signo = como equilibrio.",
+     "epul": [],
+     "pelda": "8 + 4 = 10 + 2: los dos lados valen 12.",
+     "kerdes": "¿Es verdad que 6 + 5 = 4 + 7?",
+     "feladat": "allitas",
+     "feladat_mit": "szoveg: «6 + 5 = 4 + 7», igaz: true.",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: 9 + 3 = 10 + 2 (verdadero); 7 + 7 = 15 (falso)."
+      },
+      {
+       "feladat": "merleg",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "El número que falta",
+     "mit": "Encuentra el número desconocido.",
+     "epul": [
+      1
+     ],
+     "pelda": "… + 15 = 40 → 25, porque 25 + 15 = 40.",
+     "kerdes": "¿Qué número falta: 7 × … = 56?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «7 × … = 56» (8)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «… − 120 = 300» (420)"
+      },
+      {
+       "feladat": "kockak",
+       "feladat_mit": "cel: 14, db: 3."
+      }
+     ]
+    },
+    {
+     "cim": "Comprobar",
+     "mit": "Comprueba sustituyendo el número.",
+     "epul": [
+      2
+     ],
+     "pelda": "Si … = 8 en 7 × … = 56: 7 × 8 = 56 ✓.",
+     "kerdes": "Ana dice que en … + 38 = 90 falta el 62. ¿Es correcto?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿… + 38 = 90 → 62?» Opciones: [«No, es 52», «Sí»].",
+     "gyakorlo": [
+      {
+       "feladat": "allitas",
+       "feladat_mit": "szoveg: «52 + 38 = 90», igaz: true."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «… + 38 = 90» (52)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Gráficos, media y azar",
+   "ujjlenyomat": "265a03f1366342c8",
+   "lepesek": [
+    {
+     "cim": "Gráficos de barras y de líneas",
+     "mit": "Lee gráficos de barras y de líneas.",
+     "epul": [],
+     "pelda": "El gráfico de líneas muestra cómo cambia algo en el tiempo.",
+     "kerdes": "¿Qué deporte prefieren más?",
+     "feladat": "diagram",
+     "feladat_mit": "cim: «Deporte favorito», adatok: [[«⚽»,9],[«🏀»,5],[«🏊»,6]].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Enero 30 l, febrero 45 l, marzo 20 l de lluvia. ¿Qué mes llovió más?» Opciones: [«febrero», «enero», «marzo»]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Para ver cómo cambia la temperatura en el día uso un gráfico de…» Opciones: [«líneas», «sectores»]."
+      }
+     ]
+    },
+    {
+     "cim": "El dato más frecuente",
+     "mit": "Encuentra la moda.",
+     "epul": [
+      1
+     ],
+     "pelda": "Notas 7, 8, 8, 9, 8: la moda es 8.",
+     "kerdes": "¿Cuál es el dato más frecuente: 3, 5, 5, 6, 5, 2?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «moda» (5)",
+     "gyakorlo": [
+      {
+       "feladat": "strigula",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué es la moda?» Opciones: [«el dato que más se repite», «el dato mayor»]."
+      }
+     ]
+    },
+    {
+     "cim": "Más y menos probable",
+     "mit": "Compara probabilidades sencillas.",
+     "epul": [],
+     "pelda": "5 bolas rojas y 1 azul: es más probable sacar roja.",
+     "kerdes": "¿De qué bolsa es más probable sacar roja?",
+     "feladat": "esely",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: con un dado es más probable sacar un número par que el 6 (verdadero); sacar 7 es posible (falso)."
+      },
+      {
+       "feladat": "kocka",
+       "feladat_mit": "szam: 6."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

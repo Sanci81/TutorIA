@@ -1,0 +1,685 @@
+{
+ "tantargy_fajl": "matematicas",
+ "tantargy": "Matemáticas",
+ "evfolyam": 2,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Los números hasta el 999",
+   "ujjlenyomat": "48e13772e99e8ba5",
+   "lepesek": [
+    {
+     "cim": "Centenas, decenas y unidades",
+     "mit": "Descompone números de tres cifras.",
+     "epul": [],
+     "pelda": "347 = 3 centenas + 4 decenas + 7 unidades = 300 + 40 + 7.",
+     "kerdes": "¿Qué número es 5 centenas, 0 decenas y 8 unidades?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «500 + 0 + 8» (508)",
+     "gyakorlo": [
+      {
+       "feladat": "helyiertek",
+       "feladat_mit": "szam: 347."
+      },
+      {
+       "feladat": "szoroban",
+       "feladat_mit": "szamok: [508, 760]."
+      }
+     ]
+    },
+    {
+     "cim": "Valor posicional",
+     "mit": "Sabe cuánto vale una cifra según su lugar.",
+     "epul": [
+      1
+     ],
+     "pelda": "En 727, el primer 7 vale 700 y el último vale 7.",
+     "kerdes": "¿Cuánto vale el 4 en 349?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cuánto vale el 4 en 349?» Opciones: [«40», «4», «400»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «En 905, ¿qué cifra vale 900?» Opciones: [«el 9», «el 0», «el 5»]."
+      },
+      {
+       "feladat": "helyiertek",
+       "feladat_mit": "szam: 905."
+      }
+     ]
+    },
+    {
+     "cim": "Leer y escribir hasta 999",
+     "mit": "Lee y escribe números de tres cifras.",
+     "epul": [
+      1
+     ],
+     "pelda": "Trescientos nueve = 309; setecientos diez = 710.",
+     "kerdes": "Escribe con cifras: cuatrocientos veintitrés.",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «cuatrocientos veintitrés» (423)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«seiscientos siete», «607»], [«seiscientos setenta», «670»], [«setenta y seis», «76»]]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «ochocientos ocho» (808)"
+      }
+     ]
+    },
+    {
+     "cim": "Ordenar de mayor a menor",
+     "mit": "Compara y ordena números de tres cifras.",
+     "epul": [
+      2
+     ],
+     "pelda": "Primero comparamos centenas: 472 < 527; si son iguales, las decenas: 438 > 429.",
+     "kerdes": "¿Qué signo va entre 608 y 680?",
+     "feladat": "krokodil",
+     "feladat_mit": "parok: [[608,680],[399,401],[750,750],[912,219]].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena de mayor a menor: 290, 902, 209, 920."
+      },
+      {
+       "feladat": "szamvonal",
+       "feladat_mit": "max: 1000, szamok: [820, 150]."
+      }
+     ]
+    },
+    {
+     "cim": "Aproximar a la decena",
+     "mit": "Redondea a la decena más cercana.",
+     "epul": [
+      2
+     ],
+     "pelda": "347 ≈ 350 (por el 7); 342 ≈ 340.",
+     "kerdes": "¿Cuánto es 563 aproximado a la decena?",
+     "feladat": "kerekit",
+     "feladat_mit": "szam: 563, hely: 10.",
+     "gyakorlo": [
+      {
+       "feladat": "kerekit",
+       "feladat_mit": "szam: 345, hely: 10."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «798 a la decena:» Opciones: [«800», «790», «700»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Sumar y restar llevando",
+   "ujjlenyomat": "ce8c24c6a43c3906",
+   "lepesek": [
+    {
+     "cim": "Sumar sin llevar",
+     "mit": "Suma en columna sin llevadas.",
+     "epul": [],
+     "pelda": "234 + 152: unidades 4 + 2 = 6, decenas 3 + 5 = 8, centenas 2 + 1 = 3 → 386.",
+     "kerdes": "Calcula 421 + 365.",
+     "feladat": "szamolo",
+     "feladat_mit": "jel: «+», a: 421, b: 365.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «+», a: 340, b: 205 (545)"
+      },
+      {
+       "feladat": "irasbeli",
+       "feladat_mit": "muveletek: [[421,«+»,365]]."
+      }
+     ]
+    },
+    {
+     "cim": "Sumar llevando",
+     "mit": "Suma con llevadas: si una columna pasa de 9, se lleva 1.",
+     "epul": [
+      1
+     ],
+     "pelda": "456 + 378: 6 + 8 = 14, escribo 4 y llevo 1; 5 + 7 + 1 = 13, escribo 3 y llevo 1; 4 + 3 + 1 = 8 → 834.",
+     "kerdes": "Calcula 563 + 248.",
+     "feladat": "irasbeli",
+     "feladat_mit": "muveletek: [[563,«+»,248],[389,«+»,457]].",
+     "gyakorlo": [
+      {
+       "feladat": "szamolo",
+       "feladat_mit": "jel: «+», a: 389, b: 457."
+      },
+      {
+       "feladat": "szamolo",
+       "feladat_mit": "jel: «+», a: 276, b: 145."
+      }
+     ]
+    },
+    {
+     "cim": "Restar llevando",
+     "mit": "Resta con llevadas.",
+     "epul": [
+      2
+     ],
+     "pelda": "702 − 365: a 2 no le puedo quitar 5, pido prestado… resultado 337.",
+     "kerdes": "Calcula 805 − 467.",
+     "feladat": "irasbeli",
+     "feladat_mit": "muveletek: [[805,«-»,467],[640,«-»,285]].",
+     "gyakorlo": [
+      {
+       "feladat": "szamolo",
+       "feladat_mit": "jel: «-», a: 532, b: 278."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «-», a: 900, b: 450 (450)"
+      }
+     ]
+    },
+    {
+     "cim": "Comprobar el resultado",
+     "mit": "Comprueba una resta con una suma.",
+     "epul": [
+      3
+     ],
+     "pelda": "432 − 159 = 273 porque 273 + 159 = 432.",
+     "kerdes": "¿Con qué compruebas 520 − 180 = 340?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cómo compruebas 520 − 180 = 340?» Opciones: [«340 + 180», «340 − 180», «520 + 340»].",
+     "gyakorlo": [
+      {
+       "feladat": "allitas",
+       "feladat_mit": "szoveg: «273 + 159 = 432», igaz: true."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «+», a: 340, b: 180 (520)"
+      }
+     ]
+    },
+    {
+     "cim": "Problemas de dos pasos",
+     "mit": "Resuelve problemas con dos operaciones.",
+     "epul": [
+      2,
+      3
+     ],
+     "pelda": "«Tenía 500 €, gasto 180 € y luego 120 €.» 500 − 180 = 320; 320 − 120 = 200 €.",
+     "kerdes": "En la tienda de clase compras por 2,50 € y 1,50 €. Pagas con 5 €. ¿Cuánto te devuelven?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «5 − 2,50 − 1,50» (1)",
+     "gyakorlo": [
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: egesz, a: 250, b: 175."
+      },
+      {
+       "feladat": "penz",
+       "feladat_mit": "osszeg: 3.45"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Empiezan las tablas: 2, 5 y 10",
+   "ujjlenyomat": "85bfefee1d2fac12",
+   "lepesek": [
+    {
+     "cim": "Multiplicar es sumar repetido",
+     "mit": "Entiende la multiplicación como suma de grupos iguales.",
+     "epul": [],
+     "pelda": "3 platos con 4 fresas: 4 + 4 + 4 = 3 × 4 = 12.",
+     "kerdes": "5 platos con 2 manzanas. ¿Cuántas manzanas?",
+     "feladat": "csop",
+     "feladat_mit": "n: 5, k: 2.",
+     "gyakorlo": [
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 3, oszlop: 5."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «2 + 2 + 2 + 2 = … × 2» (4)"
+      }
+     ]
+    },
+    {
+     "cim": "Tabla del 2 y el doble",
+     "mit": "Sabe la tabla del 2 y que multiplicar por 2 es el doble.",
+     "epul": [
+      1
+     ],
+     "pelda": "2 × 7 = 14, el doble de 7.",
+     "kerdes": "¿Cuánto es 2 × 9?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «*», a: 2, b: 9 (18)",
+     "gyakorlo": [
+      {
+       "feladat": "villam",
+       "feladat_mit": "tablak: [2]."
+      },
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [2,4,6,8,10,12], hiany: [2,4]."
+      }
+     ]
+    },
+    {
+     "cim": "Tabla del 5 y del 10",
+     "mit": "Sabe las tablas del 5 y del 10.",
+     "epul": [
+      1
+     ],
+     "pelda": "5 × 6 = 30; 10 × 6 = 60 (el 6 con un cero).",
+     "kerdes": "¿Cuánto es 5 × 8?",
+     "feladat": "villam",
+     "feladat_mit": "tablak: [5, 10].",
+     "gyakorlo": [
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [5,10,15,20,25,30], hiany: [1,4]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «*», a: 10, b: 7 (70)"
+      }
+     ]
+    },
+    {
+     "cim": "Mitad",
+     "mit": "Calcula la mitad de números pares.",
+     "epul": [
+      2
+     ],
+     "pelda": "La mitad de 18 es 9, porque 9 + 9 = 18.",
+     "kerdes": "¿Cuál es la mitad de 40?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «:», a: 40, b: 2 (20)",
+     "gyakorlo": [
+      {
+       "feladat": "suti",
+       "feladat_mit": "keksz: 12, gyerek: 2."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «:», a: 16, b: 2 (8)"
+      }
+     ]
+    },
+    {
+     "cim": "Saltos en la recta",
+     "mit": "Multiplica con saltos iguales en la recta numérica.",
+     "epul": [
+      1,
+      3
+     ],
+     "pelda": "4 saltos de 5: 5, 10, 15, 20 → 4 × 5 = 20.",
+     "kerdes": "3 saltos de 10 desde el 0, ¿dónde llegas?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «*», a: 3, b: 10 (30)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «6 saltos de 2, ¿dónde llegas?» Opciones: [«12», «8», «62»]."
+      },
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 4, oszlop: 5."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "El reloj, el calendario y el dinero",
+   "ujjlenyomat": "1b8b7460d6f63ecc",
+   "lepesek": [
+    {
+     "cim": "En punto y media",
+     "mit": "Lee la hora en punto y la media.",
+     "epul": [],
+     "pelda": "Aguja corta en el 3 y larga en el 12: las tres en punto. Larga en el 6: las tres y media.",
+     "kerdes": "Aguja corta en el 8 y larga en el 12. ¿Qué hora es?",
+     "feladat": "ora",
+     "feladat_mit": "ora: 8, perc: 0.",
+     "gyakorlo": [
+      {
+       "feladat": "ora",
+       "feladat_mit": "ora: 4, perc: 30."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Dónde está la aguja larga a las y media?» Opciones: [«en el 6», «en el 12», «en el 3»]."
+      }
+     ]
+    },
+    {
+     "cim": "Días, semanas y meses",
+     "mit": "Usa el calendario: 7 días son una semana, 12 meses un año.",
+     "epul": [],
+     "pelda": "Si hoy es lunes 4, el lunes siguiente es el 11.",
+     "kerdes": "Si hoy es miércoles, ¿qué día será mañana?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Hoy es miércoles. ¿Mañana?» Opciones: [«jueves», «martes», «viernes»].",
+     "gyakorlo": [
+      {
+       "feladat": "naptar",
+       "feladat_mit": "ho: 3, nap: 4, plusz: 9."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Ordena: enero, marzo, febrero, abril."
+      }
+     ]
+    },
+    {
+     "cim": "Euros y céntimos",
+     "mit": "Reconoce monedas y billetes y paga una cantidad.",
+     "epul": [],
+     "pelda": "1 € = 100 céntimos. 2,50 € = 2 € + 50 céntimos.",
+     "kerdes": "Paga 3,45 €.",
+     "feladat": "penz",
+     "feladat_mit": "osszeg: 3.45",
+     "gyakorlo": [
+      {
+       "feladat": "penz",
+       "feladat_mit": "osszeg: 1.20"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Cuántos céntimos tiene 1 euro?» Opciones: [«100», «10», «1000»]."
+      }
+     ]
+    },
+    {
+     "cim": "El cambio",
+     "mit": "Calcula lo que te devuelven.",
+     "epul": [
+      3
+     ],
+     "pelda": "Compro por 3 € y pago con 5 €: me devuelven 2 €.",
+     "kerdes": "Compras un cuento de 6 € y pagas con 10 €. ¿Cuánto te devuelven?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «-», a: 10, b: 6 (4)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «-», a: 5, b: 3 (2)"
+      },
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: resz, a: 10, b: 6."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Líneas, ángulos y simetría",
+   "ujjlenyomat": "77617fea0265a9d6",
+   "lepesek": [
+    {
+     "cim": "Recta y curva",
+     "mit": "Distingue líneas rectas y curvas.",
+     "epul": [],
+     "pelda": "El borde de la regla es recto; el arco iris es curvo.",
+     "kerdes": "¿El borde de una puerta es recto o curvo?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El borde de una puerta es…» Opciones: [«recto», «curvo»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«recta», «curva»], elementos: regla 📏, aro ⭕, lápiz ✏️, plátano 🍌."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el círculo tiene lados rectos (falso); el cuadrado tiene lados rectos (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Izquierda y derecha, giros",
+     "mit": "Describe recorridos con giros a la izquierda y a la derecha.",
+     "epul": [
+      1
+     ],
+     "pelda": "El robot: avanza 2, gira a la derecha, avanza 1.",
+     "kerdes": "¿Cuántos pasos da el robot si avanza 3 y luego 2?",
+     "feladat": "robot",
+     "feladat_mit": "nehezseg: 1.",
+     "gyakorlo": [
+      {
+       "feladat": "robot",
+       "feladat_mit": "nehezseg: 2."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Si giras dos veces a la derecha (media vuelta), ¿hacia dónde miras?» Opciones: [«hacia atrás», «hacia delante»]."
+      }
+     ]
+    },
+    {
+     "cim": "Simetría",
+     "mit": "Encuentra el eje de simetría doblando.",
+     "epul": [
+      1
+     ],
+     "pelda": "Doblamos una mariposa por la mitad: las dos alas coinciden.",
+     "kerdes": "¿Cuántos ejes de simetría tiene un corazón?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «ejes de simetría del corazón» (1)",
+     "gyakorlo": [
+      {
+       "feladat": "tengely",
+       "feladat_mit": "alak: sziv."
+      },
+      {
+       "feladat": "tukor",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Patrones y la máquina de números",
+   "ujjlenyomat": "3036e67989800ad2",
+   "lepesek": [
+    {
+     "cim": "¿Qué regla tiene la serie?",
+     "mit": "Descubre la regla de una serie creciente o decreciente.",
+     "epul": [],
+     "pelda": "3, 6, 9, 12 → suma 3. 40, 36, 32 → resta 4.",
+     "kerdes": "¿Cuál es la regla de 5, 10, 15, 20?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «5, 10, 15, 20 – ¿regla?» Opciones: [«+5», «+10», «×2»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [3,6,9,12,15,18], hiany: [2,4]."
+      },
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [40,36,32,28,24,20], hiany: [1,3]."
+      }
+     ]
+    },
+    {
+     "cim": "La máquina de números",
+     "mit": "Encuentra la regla de una tabla de entrada y salida.",
+     "epul": [
+      1
+     ],
+     "pelda": "Entra 2, sale 7; entra 5, sale 10 → la regla es +5.",
+     "kerdes": "Entra 3 → 6, entra 4 → 8, entra 6 → 12. ¿Qué sale si entra 7?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «regla ×2; 7 → …» (14)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «10 → 7, 8 → 5, 15 → 12. ¿Regla?» Opciones: [«−3», «+3», «:2»]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «regla +9; 21 → …» (30)"
+      }
+     ]
+    },
+    {
+     "cim": "El número que falta",
+     "mit": "Encuentra el número que falta en una igualdad.",
+     "epul": [
+      2
+     ],
+     "pelda": "… + 8 = 15 → 7, porque 7 + 8 = 15.",
+     "kerdes": "… − 6 = 20. ¿Qué número falta?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «… − 6 = 20» (26)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «4 × … = 20» (5)"
+      },
+      {
+       "feladat": "kockak",
+       "feladat_mit": "cel: 11, db: 2."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Datos, gráficos y azar",
+   "ujjlenyomat": "c7781edccb3e5861",
+   "lepesek": [
+    {
+     "cim": "Tabla de recuento",
+     "mit": "Recoge datos con palotes y los cuenta.",
+     "epul": [],
+     "pelda": "Mascotas: 🐶 ||||, 🐱 |||, 🐰 ||.",
+     "kerdes": "¿Qué mascota tiene más votos?",
+     "feladat": "strigula",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "strigula",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «|||| | – ¿cuántos?» Opciones: [«6», «5», «4»]."
+      }
+     ]
+    },
+    {
+     "cim": "Gráfico de barras",
+     "mit": "Interpreta un gráfico de barras.",
+     "epul": [
+      1
+     ],
+     "pelda": "La barra más alta es la mascota más votada.",
+     "kerdes": "Perros 7, gatos 5, peces 2. ¿Cuántos votos más tienen los perros que los peces?",
+     "feladat": "diagram",
+     "feladat_mit": "cim: «Mascotas», adatok: [[«🐶»,7],[«🐱»,5],[«🐟»,2]].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: «-», a: 7, b: 2 (5)"
+      },
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: «Deporte favorito», adatok: [[«⚽»,8],[«🏀»,4],[«🏊»,3]]."
+      }
+     ]
+    },
+    {
+     "cim": "Seguro, posible, imposible",
+     "mit": "Usa seguro, posible e imposible.",
+     "epul": [],
+     "pelda": "Con un dado normal, sacar 7 es imposible; sacar un número entre 1 y 6 es seguro.",
+     "kerdes": "En la bolsa hay 3 bolas rojas y 2 azules. Sacar una azul es…",
+     "feladat": "esely",
+     "feladat_mit": "korok: [[«kek»,[[«piros»,3],[«kek»,2]]]].",
+     "gyakorlo": [
+      {
+       "feladat": "esely",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: sacar 7 con un dado es imposible (verdadero); que mañana salga el sol es imposible (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "¿Qué es más probable?",
+     "mit": "Compara qué suceso es más probable.",
+     "epul": [
+      3
+     ],
+     "pelda": "8 bolas rojas y 1 azul: es más probable sacar roja.",
+     "kerdes": "5 rojas y 1 amarilla. ¿Qué es más probable?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «5 rojas y 1 amarilla. ¿Qué es más probable?» Opciones: [«roja», «amarilla», «igual»].",
+     "gyakorlo": [
+      {
+       "feladat": "esely",
+       "feladat_mit": "korok: [[«sarga»,[[«piros»,5],[«sarga»,1]]]]."
+      },
+      {
+       "feladat": "kombinacio",
+       "feladat_mit": "felso: [«piros»,«kek»], also: [«zold»,«sarga»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

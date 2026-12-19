@@ -1,0 +1,1232 @@
+{
+ "tantargy_fajl": "Matematika_1_4.json",
+ "tantargy": "Matematika",
+ "evfolyam": 2,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Alapműveletek értelmezése",
+   "ujjlenyomat": "0db17b5fa9e89e0b",
+   "lepesek": [
+    {
+     "cim": "Összeadás: hozzáteszünk",
+     "mit": "Az összeadást „hozzátevésként” és „egyesítésként” érti.",
+     "epul": [],
+     "pelda": "A buszon 12-en ülnek, felszáll 5: 12 + 5 = 17.",
+     "kerdes": "Egy kosárban 23 alma, egy másikban 4. Hány alma van összesen?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „+”, a: 23, b: 4 (27)",
+     "gyakorlo": [
+      {
+       "feladat": "beka",
+       "feladat_mit": "start: 8, lepes: 6, irany: elore."
+      },
+      {
+       "feladat": "cseresznye",
+       "feladat_mit": "feladatok: [[9,4],[7,5]]."
+      }
+     ]
+    },
+    {
+     "cim": "Kivonás: elveszünk, összehasonlítunk",
+     "mit": "A kivonást elvételként és különbségként is érti.",
+     "epul": [
+      1
+     ],
+     "pelda": "18 lufiból kidurran 6: 18 − 6 = 12. Kati 15, Bence 9 éves: 15 − 9 = 6 évvel idősebb Kati.",
+     "kerdes": "Egy 30 oldalas könyvből elolvastál 12 oldalt. Hány oldal van még hátra?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „-”, a: 30, b: 12 (18)",
+     "gyakorlo": [
+      {
+       "feladat": "beka",
+       "feladat_mit": "start: 15, lepes: 7, irany: hatra."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „Ági 14, Laci 8 matricát gyűjtött. Mennyivel több Ágié?” (6)"
+      }
+     ]
+    },
+    {
+     "cim": "Szorzás: egyenlő csoportok",
+     "mit": "A szorzást egyenlő tagok összeadásaként érti.",
+     "epul": [
+      1
+     ],
+     "pelda": "3 tányéron 4-4 eper: 4 + 4 + 4 = 3 · 4 = 12.",
+     "kerdes": "5 tányéron 2-2 alma. Hány alma van összesen?",
+     "feladat": "csop",
+     "feladat_mit": "n: 5, k: 2.",
+     "gyakorlo": [
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 3, oszlop: 5."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „2 + 2 + 2 + 2 = … · 2” (4)"
+      }
+     ]
+    },
+    {
+     "cim": "Osztás: egyenlő részekre",
+     "mit": "Az osztást egyenlő részekre osztásként és bennfoglalásként érti.",
+     "epul": [
+      3
+     ],
+     "pelda": "12 kekszet 3 gyerek kap egyformán: 12 : 3 = 4. 12 kekszből hány 4-es csomag lesz? 12 : 4 = 3.",
+     "kerdes": "15 kekszet 5 gyerek kap egyformán. Mennyi jut egynek?",
+     "feladat": "suti",
+     "feladat_mit": "keksz: 15, gyerek: 5.",
+     "gyakorlo": [
+      {
+       "feladat": "suti",
+       "feladat_mit": "keksz: 12, gyerek: 4."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „:”, a: 20, b: 5 – „20 cukor, 5-ösével zacskóba: hány zacskó?” (4)"
+      }
+     ]
+    },
+    {
+     "cim": "Melyik művelet kell?",
+     "mit": "Szöveges helyzethez kiválasztja a megfelelő műveletet.",
+     "epul": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "pelda": "„Mindegyik … kap” → osztás; „háromszor annyi” → szorzás; „még kap” → összeadás.",
+     "kerdes": "„4 gyereknek 5-5 cukrot adunk.” Melyik művelet adja meg, hány cukor kell?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „4 gyereknek 5-5 cukrot adunk. Melyik művelet?” Opciók: [„4 · 5”, „4 + 5”, „5 − 4”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„még kap 3-at”, „+”], [„elad 3-at”, „−”], [„3-szor annyi”, „·”], [„3 felé osztja”, „:”] ]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 4, b: 5 (20)"
+      }
+     ]
+    },
+    {
+     "cim": "Szorzótábla: 2, 5, 10",
+     "mit": "Kívülről tudja a 2-es, 5-ös, 10-es szorzótáblát.",
+     "epul": [
+      3
+     ],
+     "pelda": "5 · 2 = 10; 7 · 5 = 35; 6 · 10 = 60.",
+     "kerdes": "Mennyi 8 · 5?",
+     "feladat": "villam",
+     "feladat_mit": "tablak: [2, 5, 10].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 9, b: 2 (18)"
+      },
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [5,10,15,20,25,30], hiany: [1,4]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Alapműveletek tulajdonságai",
+   "ujjlenyomat": "058bf9bd13cfb9b3",
+   "lepesek": [
+    {
+     "cim": "A tagok felcserélhetők",
+     "mit": "Tudja, hogy az összeadás tagjai felcserélhetők.",
+     "epul": [],
+     "pelda": "3 + 9 = 9 + 3 = 12; a nagyobb számtól könnyebb indulni.",
+     "kerdes": "Igaz-e: 7 + 15 = 15 + 7?",
+     "feladat": "allitas",
+     "feladat_mit": "szoveg: „7 + 15 = 15 + 7”, igaz: true.",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 4 + 8 = 8 + 4 (igaz); 9 − 3 = 3 − 9 (hamis); 2 · 5 = 5 · 2 (igaz)."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „6 + 37 = 37 + …” (6)"
+      }
+     ]
+    },
+    {
+     "cim": "A tényezők felcserélhetők",
+     "mit": "Tudja, hogy a szorzás tényezői is felcserélhetők.",
+     "epul": [
+      1
+     ],
+     "pelda": "3 sor, 4 oszlop = 4 sor, 3 oszlop: 12 négyzet mindkettőben.",
+     "kerdes": "Ha 4 · 6 = 24, mennyi 6 · 4?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „4 · 6 = 24, tehát 6 · 4 = …” (24)",
+     "gyakorlo": [
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 4, oszlop: 6."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 3 · 7 = 7 · 3 (igaz); 10 : 2 = 2 : 10 (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Csoportosítás összeadásnál",
+     "mit": "Három számot ügyesen csoportosítva ad össze.",
+     "epul": [
+      1
+     ],
+     "pelda": "8 + 7 + 2 = 8 + 2 + 7 = 10 + 7 = 17.",
+     "kerdes": "Számold ki ügyesen: 6 + 9 + 4!",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „6 + 9 + 4” (19)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „15 + 8 + 5” (28)"
+      },
+      {
+       "feladat": "kockak",
+       "feladat_mit": "cel: 12, db: 3."
+      }
+     ]
+    },
+    {
+     "cim": "Összeadás és kivonás kapcsolata",
+     "mit": "Az összeadást kivonással ellenőrzi (és fordítva).",
+     "epul": [
+      1
+     ],
+     "pelda": "25 + 8 = 33, ezért 33 − 8 = 25 és 33 − 25 = 8.",
+     "kerdes": "Ha 40 + 7 = 47, mennyi 47 − 7?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „40 + 7 = 47, tehát 47 − 7 = …” (40)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyikkel ellenőrizhető 52 − 9 = 43?” Opciók: [„43 + 9”, „43 − 9”, „52 + 9”]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „… + 6 = 31” (25)"
+      }
+     ]
+    },
+    {
+     "cim": "Szorzás és osztás kapcsolata",
+     "mit": "Egy szorzásból két osztást is felír.",
+     "epul": [
+      2
+     ],
+     "pelda": "3 · 5 = 15, ezért 15 : 3 = 5 és 15 : 5 = 3.",
+     "kerdes": "Ha 4 · 5 = 20, mennyi 20 : 4?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „:”, a: 20, b: 4 (5)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„2 · 6 = 12”, „12 : 2 = 6”], [„5 · 3 = 15”, „15 : 5 = 3”], [„10 · 4 = 40”, „40 : 10 = 4”] ]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „… · 5 = 35” (7)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Szóbeli számolási eljárások",
+   "ujjlenyomat": "e64d240740025ddb",
+   "lepesek": [
+    {
+     "cim": "Tízesek összeadása",
+     "mit": "Kerek tízeseket ad össze és von ki.",
+     "epul": [],
+     "pelda": "30 + 40 = 70, mert 3 tízes + 4 tízes = 7 tízes.",
+     "kerdes": "Mennyi 50 + 30?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „+”, a: 50, b: 30 (80)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „-”, a: 90, b: 40 (50)"
+      },
+      {
+       "feladat": "penz",
+       "feladat_mit": "osszeg: 70."
+      }
+     ]
+    },
+    {
+     "cim": "Kétjegyű + egyjegyű, átlépés nélkül",
+     "mit": "Tízesátlépés nélkül ad össze és von ki.",
+     "epul": [
+      1
+     ],
+     "pelda": "43 + 5 = 48 (az egyesek: 3 + 5 = 8). 67 − 4 = 63.",
+     "kerdes": "Mennyi 52 + 6?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „+”, a: 52, b: 6 (58)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „-”, a: 79, b: 5 (74)"
+      },
+      {
+       "feladat": "helyiertek",
+       "feladat_mit": "szam: 58."
+      }
+     ]
+    },
+    {
+     "cim": "Tízesátlépés 10-re pótlással",
+     "mit": "Tízesátlépésnél előbb kiegészít a kerek tízesig.",
+     "epul": [
+      2
+     ],
+     "pelda": "38 + 5: előbb 38 + 2 = 40, aztán 40 + 3 = 43.",
+     "kerdes": "Mennyi 47 + 6?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „+”, a: 47, b: 6 (53)",
+     "gyakorlo": [
+      {
+       "feladat": "cseresznye",
+       "feladat_mit": "feladatok: [[8,6],[9,7]]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „+”, a: 29, b: 4 (33)"
+      }
+     ]
+    },
+    {
+     "cim": "Kivonás tízesátlépéssel",
+     "mit": "Kivonásnál előbb a kerek tízesig megy le.",
+     "epul": [
+      3
+     ],
+     "pelda": "52 − 7: előbb 52 − 2 = 50, aztán 50 − 5 = 45.",
+     "kerdes": "Mennyi 63 − 8?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „-”, a: 63, b: 8 (55)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „-”, a: 41, b: 6 (35)"
+      },
+      {
+       "feladat": "beka",
+       "feladat_mit": "start: 13, lepes: 5, irany: hatra."
+      }
+     ]
+    },
+    {
+     "cim": "Két kétjegyű szám",
+     "mit": "Két kétjegyű számot tízesekre és egyesekre bontva ad össze.",
+     "epul": [
+      3
+     ],
+     "pelda": "34 + 25 = 30 + 20 + 4 + 5 = 50 + 9 = 59.",
+     "kerdes": "Mennyi 46 + 32?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „+”, a: 46, b: 32 (78)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „-”, a: 85, b: 43 (42)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „+”, a: 38, b: 24 (62)"
+      }
+     ]
+    },
+    {
+     "cim": "Becslés és ellenőrzés",
+     "mit": "Kerekítve becsül, aztán ellenőrzi a pontos eredményt.",
+     "epul": [
+      5
+     ],
+     "pelda": "49 + 31 ≈ 50 + 30 = 80, a pontos eredmény is 80.",
+     "kerdes": "Kb. mennyi 58 + 21? Melyik a legjobb becslés?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „58 + 21 ≈ ?” Opciók: [„kb. 80”, „kb. 60”, „kb. 100”].",
+     "gyakorlo": [
+      {
+       "feladat": "kerekit",
+       "feladat_mit": "szam: 58, hely: 10."
+      },
+      {
+       "feladat": "allitas",
+       "feladat_mit": "szoveg: „39 + 41 = 80”, igaz: true."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Fejben számolás",
+   "ujjlenyomat": "ff0219e893039819",
+   "lepesek": [
+    {
+     "cim": "Pótlás 100-ig",
+     "mit": "Megmondja, mennyi hiányzik a kerek tízesig vagy 100-ig.",
+     "epul": [],
+     "pelda": "64 + 6 = 70; 70 + 30 = 100.",
+     "kerdes": "Mennyi hiányzik 73-ból 100-ig?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „73 + … = 100” (27)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „56 + … = 60” (4)"
+      },
+      {
+       "feladat": "szamkocka",
+       "feladat_mit": "osszeg: 20, db: 3."
+      }
+     ]
+    },
+    {
+     "cim": "Kétszerese, fele",
+     "mit": "Számok kétszeresét és felét fejben kiszámolja.",
+     "epul": [],
+     "pelda": "A 18 kétszerese 36, a 18 fele 9.",
+     "kerdes": "Mennyi a 40 fele?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „:”, a: 40, b: 2 (20)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 2, b: 35 (70)"
+      },
+      {
+       "feladat": "pizza",
+       "feladat_mit": "osztas: 2, cel: 1."
+      }
+     ]
+    },
+    {
+     "cim": "Szorzótábla 3, 4",
+     "mit": "Tudja a 3-as és 4-es szorzótáblát.",
+     "epul": [],
+     "pelda": "3 · 6 = 18; 4 · 7 = 28.",
+     "kerdes": "Mennyi 4 · 6?",
+     "feladat": "villam",
+     "feladat_mit": "tablak: [3, 4].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 3, b: 9 (27)"
+      },
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [4,8,12,16,20,24], hiany: [2,5]."
+      }
+     ]
+    },
+    {
+     "cim": "Bennfoglaló osztás fejben",
+     "mit": "A szorzótáblából visszafelé osztást számol.",
+     "epul": [
+      3
+     ],
+     "pelda": "Hányszor van meg a 4 a 28-ban? 7-szer, mert 7 · 4 = 28.",
+     "kerdes": "Mennyi 24 : 3?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „:”, a: 24, b: 3 (8)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „:”, a: 35, b: 5 (7)"
+      },
+      {
+       "feladat": "suti",
+       "feladat_mit": "keksz: 18, gyerek: 3."
+      }
+     ]
+    },
+    {
+     "cim": "Műveleti sorrend két lépésben",
+     "mit": "Két műveletet balról jobbra végez, a szorzást előbb.",
+     "epul": [
+      1,
+      3
+     ],
+     "pelda": "20 − 4 + 3 = 16 + 3 = 19. 2 + 3 · 4 = 2 + 12 = 14.",
+     "kerdes": "Mennyi 5 + 2 · 3?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „5 + 2 · 3” (11)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „30 − 10 + 5” (25)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyiket számoljuk előbb: 4 + 3 · 2?” Opciók: [„a szorzást”, „az összeadást”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Alkotás térben és síkon",
+   "ujjlenyomat": "5c0c01629f8b652d",
+   "lepesek": [
+    {
+     "cim": "Építés kockákból",
+     "mit": "Kockákból építményt épít minta alapján.",
+     "epul": [],
+     "pelda": "Egy 2 emeletes tornyot 2 · 2 alapból építünk: 8 kocka kell.",
+     "kerdes": "Hány kocka kell egy 3 kockából álló, 2 emeletes falhoz?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „*”, a: 3, b: 2 (6)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik test a dobókocka?” Opciók: [„kocka”, „gömb”, „henger”]."
+      },
+      {
+       "feladat": "alakzat",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Síkidomok és testek",
+     "mit": "Megkülönbözteti a lapos síkidomot a térbeli testtől.",
+     "epul": [
+      1
+     ],
+     "pelda": "A kör lapos (síkidom), a labda gömb (test).",
+     "kerdes": "A konzervdoboz síkidom vagy test?",
+     "feladat": "alakzat",
+     "feladat_mit": "elemek: kor, negyzet, henger, kocka, haromszog, gomb.",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„síkidom”, „test”], elemek: kör, téglatest, háromszög, gömb, négyzet, kúp."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik test gurul?” Opciók: [„gömb”, „kocka”, „téglatest”]."
+      }
+     ]
+    },
+    {
+     "cim": "Síkidomok rajzolása",
+     "mit": "Négyzetrácson egyszerű síkidomot rajzol.",
+     "epul": [
+      2
+     ],
+     "pelda": "Négyzetrácson egy 3 × 3-as négyzet és egy 4 × 2-es téglalap.",
+     "kerdes": "Hány kis négyzetből áll egy 4 × 2-es téglalap?",
+     "feladat": "racs",
+     "feladat_mit": "sor: 2, oszlop: 4.",
+     "gyakorlo": [
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 3, oszlop: 3."
+      },
+      {
+       "feladat": "terulet",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Tükrös alakzatok",
+     "mit": "Tükrös alakzatot készít hajtogatással, nyírással.",
+     "epul": [
+      2
+     ],
+     "pelda": "A papírt félbehajtjuk, kivágunk egy fél szívet – kinyitva egész szív.",
+     "kerdes": "Melyik tükrös: a pillangó vagy a csiga háza?",
+     "feladat": "tukor",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "tengely",
+       "feladat_mit": "alak: sziv."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik betű tükrös?” Opciók: [„A”, „F”, „G”]."
+      }
+     ]
+    },
+    {
+     "cim": "Mintázat készítése",
+     "mit": "Szabály szerint síkidomokból mintát rak ki.",
+     "epul": [
+      3
+     ],
+     "pelda": "Kör, négyzet, kör, négyzet – ismétlődő minta.",
+     "kerdes": "Mi jön: ▲■▲■▲ …?",
+     "feladat": "mintasor",
+     "feladat_mit": "minta: [„piros”, „kek”, „kek”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „▲■▲■▲ … mi jön?” Opciók: [„■”, „▲”, „●”]."
+      },
+      {
+       "feladat": "mintasor",
+       "feladat_mit": "minta: [„zold”, „sarga”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Alakzatok geometriai tulajdonságai",
+   "ujjlenyomat": "80d1104050f0170f",
+   "lepesek": [
+    {
+     "cim": "Síkidomok nevei",
+     "mit": "Felismeri a kört, háromszöget, négyzetet, téglalapot.",
+     "epul": [],
+     "pelda": "A négyzet minden oldala egyenlő; a téglalap szemközti oldalai egyenlők.",
+     "kerdes": "Hány oldala van a háromszögnek?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „A háromszög oldalainak száma” (3)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„3 oldal”, „háromszög”], [„4 egyenlő oldal”, „négyzet”], [„nincs csúcsa”, „kör”] ]."
+      },
+      {
+       "feladat": "alakzat",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Oldal, csúcs",
+     "mit": "Megszámolja a sokszögek oldalait és csúcsait.",
+     "epul": [
+      1
+     ],
+     "pelda": "A téglalapnak 4 oldala és 4 csúcsa van.",
+     "kerdes": "Hány csúcsa van az ötszögnek?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „Az ötszög csúcsainak száma” (5)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyiknek van 4 csúcsa?” Opciók: [„négyzet”, „háromszög”, „kör”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a kör nem sokszög (igaz); a háromszögnek 4 csúcsa van (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Testek: kocka, téglatest",
+     "mit": "Megkülönbözteti a kockát és a téglatestet.",
+     "epul": [],
+     "pelda": "A kocka minden lapja egyforma négyzet; a téglatest lapjai téglalapok.",
+     "kerdes": "Hány lapja van a kockának?",
+     "feladat": "test",
+     "feladat_mit": "test: kocka, kerdes: lap.",
+     "gyakorlo": [
+      {
+       "feladat": "test",
+       "feladat_mit": "test: teglatest, kerdes: el."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A cipősdoboz milyen test?” Opciók: [„téglatest”, „gömb”, „kúp”]."
+      }
+     ]
+    },
+    {
+     "cim": "Hosszúság mérése cm-ben",
+     "mit": "Vonalzóval cm-re pontosan mér.",
+     "epul": [
+      1
+     ],
+     "pelda": "A ceruza 0-tól 9-ig ér: 9 cm.",
+     "kerdes": "Milyen hosszú a ceruza a vonalzón?",
+     "feladat": "vonalzo",
+     "feladat_mit": "targy: ceruza, hossz: 8.",
+     "gyakorlo": [
+      {
+       "feladat": "vonalzo",
+       "feladat_mit": "targy: radir, hossz: 4."
+      },
+      {
+       "feladat": "mertek",
+       "feladat_mit": "ertek: 2, tol: m, ig: cm."
+      }
+     ]
+    },
+    {
+     "cim": "Kerület négyzetrácson",
+     "mit": "Körbejárja a síkidomot, és összeadja az oldalait.",
+     "epul": [
+      2,
+      4
+     ],
+     "pelda": "Egy 3 × 2-es téglalap kerülete: 3 + 2 + 3 + 2 = 10 egység.",
+     "kerdes": "Mennyi egy 4 × 1-es téglalap kerülete?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „4 + 1 + 4 + 1” (10)",
+     "gyakorlo": [
+      {
+       "feladat": "terulet",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „négyzet, oldala 5: kerület” (20)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Transzformációk",
+   "ujjlenyomat": "33333a340300b7d9",
+   "lepesek": [
+    {
+     "cim": "Tükörkép",
+     "mit": "Felismeri a tükörképet.",
+     "epul": [],
+     "pelda": "A pillangó két szárnya egymás tükörképe.",
+     "kerdes": "Melyik képen tükrös a figura?",
+     "feladat": "tukor",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "tengely",
+       "feladat_mit": "alak: sziv."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a négyzet tükrös (igaz); a 7-es szám tükrös (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Tükörtengely",
+     "mit": "Megtalálja a tükörtengelyt.",
+     "epul": [
+      1
+     ],
+     "pelda": "A négyzetnek 4 tükörtengelye van, a szívnek 1.",
+     "kerdes": "Hány tükörtengelye van a szívnek?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „a szív tükörtengelyei” (1)",
+     "gyakorlo": [
+      {
+       "feladat": "tengely",
+       "feladat_mit": "alak: sziv."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik betűnek van függőleges tükörtengelye?” Opciók: [„M”, „F”, „R”]."
+      }
+     ]
+    },
+    {
+     "cim": "Tükrözés négyzetrácson",
+     "mit": "Négyzetrácson tükrözi az alakzatot.",
+     "epul": [
+      2
+     ],
+     "pelda": "Egy kiszínezett kocka a tengelytől 2-re balra van – a tükörképe 2-re jobbra.",
+     "kerdes": "Ha egy kocka a tengelytől 3 mezőre balra van, hova kerül a tükörképe?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „A kocka 3 mezőre balra van a tengelytől. Hol a tükörképe?” Opciók: [„3 mezőre jobbra”, „1 mezőre jobbra”, „3 mezőre balra”].",
+     "gyakorlo": [
+      {
+       "feladat": "tukor",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "tukor",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Eltolás",
+     "mit": "Felismeri, hogy eltolásnál az alakzat nem fordul meg.",
+     "epul": [
+      1
+     ],
+     "pelda": "Egy háromszöget 4 mezővel jobbra tolunk: ugyanúgy áll, csak arrébb.",
+     "kerdes": "Eltolásnál megfordul-e az alakzat?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Eltolásnál megfordul-e az alakzat?” Opciók: [„nem, csak arrébb kerül”, „igen, tükörkép lesz”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: eltolás után ugyanakkora (igaz); eltolás után kisebb lesz (hamis)."
+      },
+      {
+       "feladat": "robot",
+       "feladat_mit": "nehezseg: 1."
+      }
+     ]
+    },
+    {
+     "cim": "Nagyítás, kicsinyítés",
+     "mit": "Négyzetrácson kétszeresére nagyít.",
+     "epul": [
+      3
+     ],
+     "pelda": "Egy 2 × 1-es téglalap kétszeresre nagyítva 4 × 2-es.",
+     "kerdes": "Ha egy 3 × 2-es téglalapot kétszeresére nagyítunk, mekkora lesz?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „3 × 2-es téglalap kétszeresre nagyítva?” Opciók: [„6 × 4”, „5 × 4”, „6 × 2”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 2, b: 3 – az egyik oldal (6)"
+      },
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 4, oszlop: 6."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t7",
+   "temakor": "Tájékozódás térben és síkon",
+   "ujjlenyomat": "905bc2b334cf541c",
+   "lepesek": [
+    {
+     "cim": "Jobbra, balra, előtte, mögötte",
+     "mit": "Helyesen használja a helyzetviszonyokat.",
+     "epul": [],
+     "pelda": "A labda a szék alatt van; a macska a kutya mellett, jobbra.",
+     "kerdes": "🐶🐱🐰: ki van a cica jobb oldalán?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „🐶🐱🐰 – ki van a cica jobb oldalán?” Opciók: [„nyúl”, „kutya”, „senki”].",
+     "gyakorlo": [
+      {
+       "feladat": "irany",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik a jobb kezed: amelyikkel…” Opciók: [„a legtöbben írnak”, „mindig a bal”]."
+      }
+     ]
+    },
+    {
+     "cim": "Útvonal leírása",
+     "mit": "Lépésekkel leír egy útvonalat (2 előre, 1 jobbra).",
+     "epul": [
+      1
+     ],
+     "pelda": "A robot: előre, előre, jobbra fordul, előre – eljut a csillaghoz.",
+     "kerdes": "Hány lépés a robot útja, ha 3 előre, aztán 2 jobbra megy?",
+     "feladat": "robot",
+     "feladat_mit": "nehezseg: 1.",
+     "gyakorlo": [
+      {
+       "feladat": "robot",
+       "feladat_mit": "nehezseg: 2."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „+”, a: 3, b: 2 – lépések (5)"
+      }
+     ]
+    },
+    {
+     "cim": "Sor és oszlop",
+     "mit": "Táblázatban sorral és oszloppal megad egy mezőt.",
+     "epul": [
+      1
+     ],
+     "pelda": "A sakktáblán a B3 mező: B oszlop, 3. sor.",
+     "kerdes": "Melyik mezőn van a csillag, ha a 2. sor 3. oszlopában?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „A csillag a 2. sor 3. oszlopában van. Hogyan írjuk?” Opciók: [„2. sor, 3. oszlop”, „3. sor, 2. oszlop”].",
+     "gyakorlo": [
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 2, oszlop: 3."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik az első sor?” Opciók: [„a legfelső”, „a legalsó”]."
+      }
+     ]
+    },
+    {
+     "cim": "Térkép olvasása",
+     "mit": "Egyszerű alaprajzon eligazodik.",
+     "epul": [
+      3
+     ],
+     "pelda": "Az osztályterem alaprajzán az ajtó lent, a tábla fent van.",
+     "kerdes": "Az alaprajzon a tábla fent van. Merre van a tábla, ha az ajtóban állsz és befelé nézel?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Az ajtóban állva befelé nézel, a tábla fent van a rajzon. Merre van?” Opciók: [„előtted”, „mögötted”].",
+     "gyakorlo": [
+      {
+       "feladat": "irany",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "robot",
+       "feladat_mit": "nehezseg: 2."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t8",
+   "temakor": "Összefüggések, kapcsolatok, szabályszerűségek felismerése",
+   "ujjlenyomat": "468ded3d836c731e",
+   "lepesek": [
+    {
+     "cim": "Szabály felismerése sorozatban",
+     "mit": "Megtalálja a számsorozat szabályát.",
+     "epul": [],
+     "pelda": "3, 6, 9, 12 – mindig 3-mal nő.",
+     "kerdes": "Mi a szabály: 5, 10, 15, 20?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „5, 10, 15, 20 – mi a szabály?” Opciók: [„+5”, „+10”, „·2”].",
+     "gyakorlo": [
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [3,6,9,12,15,18], hiany: [2,4]."
+      },
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [40,36,32,28,24,20], hiany: [1,3]."
+      }
+     ]
+    },
+    {
+     "cim": "Gép: bemenet – kimenet",
+     "mit": "Egy „számgép” szabályát kitalálja értékpárokból.",
+     "epul": [
+      1
+     ],
+     "pelda": "A gép: 2 → 7, 5 → 10, 8 → 13. A szabály: +5.",
+     "kerdes": "A gép: 3 → 6, 4 → 8, 6 → 12. Mit ad ki a 7-re?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „szabály: ·2; 7 → …” (14)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „10 → 7, 8 → 5, 15 → 12. Mi a szabály?” Opciók: [„−3”, „+3”, „:2”]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „szabály: +9; 21 → …” (30)"
+      }
+     ]
+    },
+    {
+     "cim": "Hiányzó szám",
+     "mit": "Kitalálja a hiányzó tagot egyszerű egyenletben.",
+     "epul": [
+      2
+     ],
+     "pelda": "… + 8 = 15 → 7, mert 7 + 8 = 15.",
+     "kerdes": "… − 6 = 20. Mi a hiányzó szám?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „… − 6 = 20” (26)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „4 · … = 32” (8)"
+      },
+      {
+       "feladat": "kockak",
+       "feladat_mit": "cel: 11, db: 2."
+      }
+     ]
+    },
+    {
+     "cim": "Relációk: <, >, =",
+     "mit": "Műveletes alakokat is összehasonlít.",
+     "epul": [
+      3
+     ],
+     "pelda": "25 + 5 = 30, a 31 nagyobb: 25 + 5 < 31.",
+     "kerdes": "Melyik jel kell: 40 − 8 … 30?",
+     "feladat": "krokodil",
+     "feladat_mit": "parok: [[32,30],[45,54],[60,60]].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 3 · 5 > 14 (igaz); 20 − 7 = 12 (hamis)."
+      },
+      {
+       "feladat": "krokodil",
+       "feladat_mit": "max: 100."
+      }
+     ]
+    },
+    {
+     "cim": "Szabály a táblázatban",
+     "mit": "Táblázat hiányzó elemét a szabály alapján kitölti.",
+     "epul": [
+      2
+     ],
+     "pelda": "Egy kerékpárnak 2 kereke van: 1 → 2, 2 → 4, 3 → 6, 4 → 8.",
+     "kerdes": "Egy kutyának 4 lába van. Hány lába van 5 kutyának?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „*”, a: 5, b: 4 (20)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „1 háromszög: 3 oldal; 6 háromszög: …” (18)"
+      },
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [4,8,12,16,20,24], hiany: [3,5]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t9",
+   "temakor": "Adatok megfigyelése",
+   "ujjlenyomat": "1750d9f8350e37f8",
+   "lepesek": [
+    {
+     "cim": "Adatok gyűjtése strigulával",
+     "mit": "Strigulával megszámol és lejegyez.",
+     "epul": [],
+     "pelda": "Ki milyen állatot szeret? 🐶 ||||, 🐱 |||, 🐰 ||.",
+     "kerdes": "Melyikből van a legtöbb?",
+     "feladat": "strigula",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "strigula",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „|||| | – hány?” Opciók: [„6”, „5”, „4”]."
+      }
+     ]
+    },
+    {
+     "cim": "Táblázat olvasása",
+     "mit": "Egyszerű táblázatból adatot olvas ki.",
+     "epul": [
+      1
+     ],
+     "pelda": "Hétfő 3, kedd 5, szerda 2 könyv – kedden olvastak a legtöbbet.",
+     "kerdes": "Kedden 5, szerdán 2 könyvet. Mennyivel többet kedden?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „-”, a: 5, b: 2 (3)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Hétfő 4, kedd 7, szerda 6 – melyik nap volt a legtöbb?” Opciók: [„kedd”, „hétfő”, „szerda”]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „+”, a: 4, b: 7 – hétfő és kedd együtt (11)"
+      }
+     ]
+    },
+    {
+     "cim": "Oszlopdiagram",
+     "mit": "Oszlopdiagramról leolvas.",
+     "epul": [
+      2
+     ],
+     "pelda": "A legmagasabb oszlop a legtöbbet jelenti.",
+     "kerdes": "Kedvenc gyümölcs: alma 5, körte 3, banán 7. Melyik a legkedveltebb?",
+     "feladat": "diagram",
+     "feladat_mit": "cim: „Kedvenc gyümölcs”, adatok: [[„🍎”,5],[„🍐”,3],[„🍌”,7]].",
+     "gyakorlo": [
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: „Kedvenc szín”, adatok: [[„🔴”,4],[„🔵”,6],[„🟢”,2]]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „-”, a: 7, b: 3 – banán és körte különbsége (4)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t10",
+   "temakor": "Valószínűségi gondolkodás",
+   "ujjlenyomat": "4d2ec25e2c0f19c4",
+   "lepesek": [
+    {
+     "cim": "Biztos, lehetetlen, lehetséges",
+     "mit": "A három szót helyesen használja.",
+     "epul": [],
+     "pelda": "Ha csak piros golyó van a zsákban: pirosat húzni biztos, kéket lehetetlen.",
+     "kerdes": "A zsákban 3 piros és 2 kék golyó van. Kéket húzni…?",
+     "feladat": "esely",
+     "feladat_mit": "korok: [[„kek”,[[„piros”,3],[„kek”,2]]]].",
+     "gyakorlo": [
+      {
+       "feladat": "esely",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Holnap kedd lesz, ha ma hétfő van:” Opciók: [„biztos”, „lehetetlen”, „lehetséges”]."
+      }
+     ]
+    },
+    {
+     "cim": "Melyik valószínűbb?",
+     "mit": "Összehasonlítja, melyik esemény fordul elő gyakrabban.",
+     "epul": [
+      1
+     ],
+     "pelda": "8 piros, 1 kék golyó: pirosat valószínűbb húzni.",
+     "kerdes": "5 piros és 1 sárga golyó. Melyiket valószínűbb húzni?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „5 piros, 1 sárga golyó. Melyik valószínűbb?” Opciók: [„piros”, „sárga”, „egyforma”].",
+     "gyakorlo": [
+      {
+       "feladat": "esely",
+       "feladat_mit": "korok: [[„sarga”,[[„piros”,5],[„sarga”,1]]]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: kockadobásnál 7-et dobni lehetetlen (igaz); 6-ot dobni biztos (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Kísérlet: kockadobás",
+     "mit": "Kísérletet végez, és lejegyzi az eredményeket.",
+     "epul": [
+      2
+     ],
+     "pelda": "10-szer dobunk: a 6-os 2-szer jött ki.",
+     "kerdes": "Kockával dobva melyik szám jöhet ki?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Dobókockával melyik NEM jöhet ki?” Opciók: [„7”, „1”, „6”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Hány pötty van a dobókocka legnagyobb oldalán?” Opciók: [„6”, „5”, „7”]."
+      },
+      {
+       "feladat": "strigula",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Hányféleképpen?",
+     "mit": "Egyszerű esetekben összeszámolja a lehetőségeket.",
+     "epul": [
+      1
+     ],
+     "pelda": "2 póló (piros, kék) és 2 nadrág (fekete, barna): 4-féleképpen öltözhetek fel.",
+     "kerdes": "3 fagyi-ízből 1 gombócot választasz. Hányféleképpen?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „3 íz, 1 gombóc: hányféle?” (3)",
+     "gyakorlo": [
+      {
+       "feladat": "kombinacio",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „2 sapka, 3 sál: hányféle párosítás?” (6)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

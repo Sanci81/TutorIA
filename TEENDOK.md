@@ -2526,3 +2526,23 @@ Tervezett elemek:
 - NYITOTT: körforgalom (autók kanyarodjanak a kereszteződésekben is); út menti parkolás, ahol emberek kiszállnak és bemennek a boltba/moziba; élő, „okos város” mozgás (gyalogosok, napszak).
 - NYITOTT: kicsiknek (1–2. o.) egyetlen nagy „▶ Kezdjük” gomb, ami magától a következő órát nyitja + a kártyák felolvasása (HANG – Sándor OK-ja kell).
 - NYITOTT: Mozi és Állatkert tantárgy-kiosztása (most az állatkert Környezetismeret/Conocimiento; a mozi még üres – mit tanuljunk ott?).
+
+## 2026-12-19 éjjel – a 4 nagy feladat (Sándor: „csináld meg mind a 4-et”)
+- KÉSZ 2026-12-19 (fix367): HU/ES VÁLTÁS HIBA (12-16). Az ok a kódból: belépés után a vezérlőpulton, gyerek megnyitása ELŐTT váltott nyelvet a szülő → a váltás nem mentődött a gyerekhez, és a tantárgyak megnyitásakor a _sync_switch_on_child_change visszaállította a gyerek RÉGI tantervét. Javítás (app.py): a kézi választást megjegyezzük (session „kezi_tanterv”), és a következő gyereknél ez győz + a gyerekhez is elmentjük. Mindkét oldalt érinti (közös kód). ELLENŐRIZNI: be-, kilépés után ES → HU vált a vezérlőpulton, aztán tantárgy → magyar lecke.
+- KÉSZ 2026-12-19 (fix368): 4 ÚJ FELADAT, főleg 7–8. osztálynak (app.py + chat.html):
+  · Feladat-próba „koord” – koordináta-rendszer, pont lerakása és leolvasása (HU 6–8, ES 5–6. curso, ES-ben csak az első síknegyed)
+  · Feladat-próba „aranyos” – egyenes/fordított arányosság táblázattal (HU 6–8, ES 5–6. curso)
+  · Feladat-próba „sebesseg” – út, idő, sebesség, mozgó járművel (csak HU: fizika + matek 7–8; az ES tananyagban nincs)
+  · Feladat-próba „suruseg” – sűrűség, tömeg, úszik vagy elmerül (csak HU: fizika 7–8, természettudomány 6)
+  Új címke: „fizika” (fizika és természettudomány tantárgy). Tesztelve külön próbaoldalon (mind a 6 változat végigjátszva, 0 hiba).
+- KÉSZ 2026-12-19: VÁROS v23 (varos.js, varos.html ?v=13): 2 körforgalom (lámpa nélkül, elsőbbségadás, a kis körben max. 2 autó, a busz egyenesen áthajt), 6 út menti parkolóöböl (könyvtár, bank, mozi, ruhabolt, 2× szupermarket): az autó beáll, az utas kiszáll és bemegy, később visszajön, az autó kiáll. A KRESZ-kisbusz kikerült a sávból egy öbölbe (eddig belehajtottak az autók). Javítva: piroson a stopvonal után megállt autó nem indul újra; a hurokautó nem kúszik; az autók nem a város szélén születnek. Ellenőrző: 3 × 10 perc, 0 hiba.
+- KÉSZ 2026-12-19: ÓRATERVEK – MATEMATIKA MINDEN ÉVFOLYAMRA, MINDKÉT OLDALON (oratervek/ mappa): HU 1–8. osztály minden témaköre (eddig csak 16 témakörnek volt terve, most mind a 78-nak), ES 1–6. curso minden témaköre (42). Minden lépéshez illő, az évfolyamon ténylegesen elérhető feladattípus (géppel ellenőrizve). A tanterv szövegének ujjlenyomatával: ha a tanterv változik, a terv magától kikapcsol.
+- NYITOTT: óratervek a többi tantárgyhoz (magyar, környezet, történelem, természettudományok, Lengua, Conocimiento …) – ugyanígy, tantárgyanként.
+- NYITOTT: város – a busz a pálya végén megfordulva a „rossz” oldali megállókban is megáll (régi); több gyalogos, napszakok.
+- KÉSZ 2026-12-19 (01:20–02:00): ÓRATERVEK – KÖRNYEZETISMERET 3–4. osztály (11 témakör) és a párja a spanyol oldalon: CONOCIMIENTO 3.º curso (7 témakör). Csak a tervek kerültek be, a programhoz nem nyúltam. Ha a tanterv szövege változik, a terv magától kikapcsol.
+- KÉSZ 2026-12-19 (01:40): ÓRATERVEK – CONOCIMIENTO 4.º curso (7 témakör), a Környezetismeret 4. párja.
+- KÉSZ 2026-12-19 (01:55): ÓRATERVEK – CONOCIMIENTO 1.º curso (7 témakör). A magyar oldalon 1–2. osztályban nincs Környezetismeret a tantervben, ezért ennek nincs magyar párja.
+- KÉSZ 2026-12-19 (02:00): ÓRATERVEK – CONOCIMIENTO 2.º curso (7 témakör). A Conocimiento 1–4. évfolyam így kész.
+- KÉSZ 2026-12-19 (02:10): ÓRATERVEK – CONOCIMIENTO 5–6.º curso (14 témakör). A Conocimiento 1–6. évfolyam összes óraterve kész.
+- KÉSZ 2026-12-19 (02:00): ÓRATERVEK – TERMÉSZETTUDOMÁNY 5. osztály (8 témakör).
+- NYITOTT: Természettudomány 6., ezután Környezetismeret 1–2 / Conocimiento 1–2, majd magyar nyelv és irodalom / Lengua.

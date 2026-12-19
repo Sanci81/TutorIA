@@ -4,7 +4,7 @@
  "evfolyam": 8,
  "nyelv": null,
  "keszult": "2026-12-01",
- "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére)",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére) + claude (2026-12-19: a többi témakör)",
  "temakorok": [
   {
    "temakor_id": "t0",
@@ -187,6 +187,424 @@
      ]
     }
    ]
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Síkbeli alakzatok",
+   "ujjlenyomat": "7071cb77b1b3284d",
+   "lepesek": [
+    {
+     "cim": "Pitagorasz-tétel",
+     "mit": "Derékszögű háromszögben kiszámolja a hiányzó oldalt.",
+     "epul": [],
+     "pelda": "Befogók 6 és 8: c² = 36 + 64 = 100, c = 10.",
+     "kerdes": "Befogók 5 és 12. Mekkora az átfogó?",
+     "feladat": "pitagorasz",
+     "feladat_mit": "kor: 4.",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „√(9² + 12²)” (15)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „átfogó 13, egyik befogó 5, a másik” (12)"
+      }
+     ]
+    },
+    {
+     "cim": "Sokszögek szögei",
+     "mit": "Kiszámolja a sokszög belső szögeinek összegét.",
+     "epul": [],
+     "pelda": "n-szög: (n − 2) · 180°. Hatszög: 720°; szabályos hatszög egy szöge 120°.",
+     "kerdes": "Mennyi az ötszög belső szögeinek összege?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „(5 − 2) · 180” (540)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „szabályos nyolcszög egy szöge” (135)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Hány átlója van egy hatszögnek?” Opciók: [„9”, „6”, „12”]."
+      }
+     ]
+    },
+    {
+     "cim": "Kör kerülete, területe",
+     "mit": "Kiszámolja a kör kerületét és területét (π ≈ 3,14).",
+     "epul": [],
+     "pelda": "r = 5 cm: K = 2 · 3,14 · 5 = 31,4 cm; T = 3,14 · 25 = 78,5 cm².",
+     "kerdes": "Mennyi a 10 cm sugarú kör területe (π ≈ 3,14)?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „3,14 · 10²” (314)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „d = 20 cm, kerület (π ≈ 3,14)” (62,8)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „r = 3 cm, kerület (π ≈ 3,14)” (18,84)"
+      }
+     ]
+    },
+    {
+     "cim": "Háromszög, trapéz területe",
+     "mit": "Alap · magasság képlettel számol.",
+     "epul": [],
+     "pelda": "Háromszög: a · m / 2; trapéz: (a + c) · m / 2.",
+     "kerdes": "Mennyi a háromszög területe, ha a = 10 cm, m = 6 cm?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „10 · 6 : 2” (30)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „trapéz: (8 + 4) · 5 : 2” (30)"
+      },
+      {
+       "feladat": "terulet",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Transzformációk, szerkesztések",
+   "ujjlenyomat": "a38ac8b1f4e26900",
+   "lepesek": [
+    {
+     "cim": "Középpontos tükrözés",
+     "mit": "Pontot tükröz egy középpontra.",
+     "epul": [],
+     "pelda": "A tükörkép a középpont túloldalán, ugyanolyan távol van.",
+     "kerdes": "Ha P 4 cm-re van O-tól, milyen messze van P' a P-től?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „*”, a: 4, b: 2 (8)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik középpontosan szimmetrikus?” Opciók: [„paralelogramma”, „szabályos háromszög”, „deltoid”]."
+      },
+      {
+       "feladat": "koordinata",
+       "feladat_mit": "x: -3, y: 2."
+      }
+     ]
+    },
+    {
+     "cim": "Eltolás, elforgatás",
+     "mit": "Vektorral eltol, adott szöggel elforgat.",
+     "epul": [
+      1
+     ],
+     "pelda": "Egy négyzetet 90°-kal elforgatva önmagába megy át.",
+     "kerdes": "Hány fokos elforgatás viszi önmagába a szabályos háromszöget (0°-on kívül, legkisebb)?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „360 : 3” (120)",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: eltolásnál az alakzat nem változik meg (igaz); elforgatásnál a távolságok megváltoznak (hamis)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Az órán a nagymutató 15 perc alatt hány fokot fordul?” Opciók: [„90°”, „15°”, „180°”]."
+      }
+     ]
+    },
+    {
+     "cim": "Hasonlóság, nagyítás",
+     "mit": "Arányosan nagyít, és tudja: terület a négyzetével változik.",
+     "epul": [
+      2
+     ],
+     "pelda": "Kétszeres nagyítás: oldalak ·2, terület ·4.",
+     "kerdes": "Egy 3 cm × 4 cm-es téglalapot háromszorosára nagyítunk. Hányszorosa lesz a területe?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „3²” (9)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „1 : 100 000 méretarányú térképen 3 cm hány km?” Opciók: [„3 km”, „30 km”, „300 m”]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „2-szeres nagyítás: terület hányszorosa” (4)"
+      }
+     ]
+    },
+    {
+     "cim": "Szerkesztések",
+     "mit": "Nevezetes szerkesztések lépéseit sorba rendezi.",
+     "epul": [],
+     "pelda": "60°-os szög: szabályos háromszöget szerkesztünk körzővel.",
+     "kerdes": "Rakd sorba: 60°-os szög szerkesztése!",
+     "feladat": "sorrend",
+     "feladat_mit": "elemek: [„félegyenes a csúcsból”, „körív a csúcsból”, „ugyanakkora körív a metszéspontból”, „a csúcs és az új metszéspont összekötése”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik szög szerkeszthető körzővel és vonalzóval?” Opciók: [„30°”, „20°”, „50°”]."
+      },
+      {
+       "feladat": "szogmero",
+       "feladat_mit": "szog: 60."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Térgeometria",
+   "ujjlenyomat": "3c7a661622e61ace",
+   "lepesek": [
+    {
+     "cim": "Hasáb, henger",
+     "mit": "Kiszámolja a hasáb és henger térfogatát: alapterület · magasság.",
+     "epul": [],
+     "pelda": "Henger: r = 3 cm, m = 10 cm → V = 3,14 · 9 · 10 ≈ 282,6 cm³.",
+     "kerdes": "Egy háromszög alapú hasáb alapterülete 12 cm², magassága 5 cm. Mennyi a térfogata?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „*”, a: 12, b: 5 (60)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „henger r = 2, m = 5 (π ≈ 3,14)” (62,8)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Hány lapja van egy háromszög alapú hasábnak?” Opciók: [„5”, „6”, „3”]."
+      }
+     ]
+    },
+    {
+     "cim": "Gúla, kúp",
+     "mit": "Tudja: gúla, kúp térfogata az alapterület · magasság harmada.",
+     "epul": [
+      1
+     ],
+     "pelda": "Gúla: T = 9 cm², m = 6 cm → V = 18 cm³.",
+     "kerdes": "Mennyi a gúla térfogata, ha T = 15 cm², m = 4 cm?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „15 · 4 : 3” (20)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Hány éle van egy négyzet alapú gúlának?” Opciók: [„8”, „5”, „12”]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Ugyanakkora alap és magasság mellett a kúp térfogata a hengerének…” Opciók: [„harmada”, „fele”, „kétszerese”]."
+      }
+     ]
+    },
+    {
+     "cim": "Felszín",
+     "mit": "Kiszámolja a téglatest és henger felszínét.",
+     "epul": [
+      1
+     ],
+     "pelda": "Kocka a = 3 cm: A = 6 · 9 = 54 cm².",
+     "kerdes": "Mennyi a 4 cm élű kocka felszíne?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „6 · 4²” (96)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „téglatest 1 × 2 × 3, felszín” (22)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „téglatest 2 × 3 × 5, felszín” (62)"
+      }
+     ]
+    },
+    {
+     "cim": "Gömb",
+     "mit": "Felismeri a gömböt, és a hétköznapi testeket.",
+     "epul": [],
+     "pelda": "A labda gömb, a konzervdoboz henger, a tölcsér kúp.",
+     "kerdes": "Melyik test a földgömb?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik test a földgömb?” Opciók: [„gömb”, „henger”, „kúp”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„konzervdoboz”, „henger”], [„tölcsér”, „kúp”], [„piramis”, „gúla”], [„dobókocka”, „kocka”] ]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a kúpnak egy köralapja van (igaz); a hengernek három lapja van – két alap és egy palást (igaz); a gömbnek van éle (hamis)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Leíró statisztika",
+   "ujjlenyomat": "944d0a3e46f9f579",
+   "lepesek": [
+    {
+     "cim": "Adatsokaság jellemzése",
+     "mit": "Átlagot, mediánt, móduszt számol.",
+     "epul": [],
+     "pelda": "3, 5, 5, 7, 10: átlag 6, medián 5, módusz 5.",
+     "kerdes": "Mennyi a medián: 2, 9, 4, 7, 5?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „rendezve: 2, 4, 5, 7, 9 – a középső” (5)",
+     "gyakorlo": [
+      {
+       "feladat": "atlag",
+       "feladat_mit": "tornyok: [2,4,6,8]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „átlag: 4, 6, 8, 10” (7)"
+      }
+     ]
+    },
+    {
+     "cim": "Diagramok összehasonlítása",
+     "mit": "Megítéli, melyik diagram alkalmas és mit torzít.",
+     "epul": [
+      1
+     ],
+     "pelda": "Ha a függőleges tengely nem 0-ról indul, kicsi különbség is nagynak látszik.",
+     "kerdes": "Melyik diagram jó az arányok (részek az egészből) mutatására?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mire jó a kördiagram?” Opciók: [„részek az egészhez viszonyítva”, „időbeli változás”].",
+     "gyakorlo": [
+      {
+       "feladat": "tablazat",
+       "feladat_mit": "fejlec: [„Hónap”,„Eladás”], ertekek: [[„Jan”,120],[„Feb”,150],[„Már”,90]]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Időbeli változás bemutatására melyik a legjobb?” Opciók: [„vonaldiagram”, „kördiagram”]."
+      }
+     ]
+    },
+    {
+     "cim": "Szórás szemléletesen",
+     "mit": "Összeveti két adatsor ingadozását (terjedelem).",
+     "epul": [
+      1
+     ],
+     "pelda": "A: 5, 5, 5; B: 1, 5, 9 – átlaguk ugyanaz (5), de a B jobban ingadozik.",
+     "kerdes": "Melyik adatsor ingadozik jobban: 6, 7, 8 vagy 2, 7, 12?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik ingadozik jobban?” Opciók: [„2, 7, 12”, „6, 7, 8”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „terjedelem: 2, 7, 12” (10)"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: két adatsornak lehet ugyanaz az átlaga, de más a terjedelme (igaz)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Valószínűség-számítás",
+   "ujjlenyomat": "1ebabbe41f39412d",
+   "lepesek": [
+    {
+     "cim": "Klasszikus valószínűség",
+     "mit": "Kedvező / összes eset arányával számol.",
+     "epul": [],
+     "pelda": "Kockával páros: 3 kedvező / 6 összes = 1/2.",
+     "kerdes": "Mennyi a valószínűsége, hogy kockával 5-nél nagyobbat dobunk?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „P(5-nél nagyobb) kockadobásnál?” Opciók: [„1/6”, „1/3”, „5/6”].",
+     "gyakorlo": [
+      {
+       "feladat": "zsak",
+       "feladat_mit": "zsakok: [[2,4],[3,1],[1,5]]."
+      },
+      {
+       "feladat": "kocka",
+       "feladat_mit": "szam: 6."
+      }
+     ]
+    },
+    {
+     "cim": "Két esemény",
+     "mit": "Két dobás eseményeit táblázattal összeszámolja.",
+     "epul": [
+      1
+     ],
+     "pelda": "Két kocka: 36 kimenet; összeg 7: 6 kedvező → 1/6.",
+     "kerdes": "Két pénzérme: mennyi a valószínűsége, hogy mindkettő fej?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Két érme, mindkettő fej?” Opciók: [„1/4”, „1/2”, „1/3”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „két kocka kimeneteinek száma” (36)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Két kockával az összeg 12 valószínűsége?” Opciók: [„1/36”, „1/12”, „1/6”]."
+      }
+     ]
+    },
+    {
+     "cim": "Relatív gyakoriság és valószínűség",
+     "mit": "Sok kísérletnél a relatív gyakoriság a valószínűség körül ingadozik.",
+     "epul": [
+      1
+     ],
+     "pelda": "600 dobásból kb. 100 hatos várható (1/6).",
+     "kerdes": "300 dobásnál kb. hány 6-ost vársz?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „300 : 6” (50)",
+     "gyakorlo": [
+      {
+       "feladat": "kocka",
+       "feladat_mit": "szam: 6."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 6 dobásból biztosan lesz egy 6-os (hamis); sok dobásnál kb. minden 6. lesz 6-os (igaz)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
   }
  ]
 }

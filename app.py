@@ -887,6 +887,16 @@ def set_language(lang_code):
                 database.update_child_curriculum(child_id, session["parent_id"], curriculum)
             except Exception:
                 pass  # nem kritikus, ha nem sikerül
+            session.pop("kezi_tanterv", None)
+        elif session.get("parent_id"):
+            # fix367 (12-19): HU/ES VÁLTÁS GYEREK NÉLKÜL. Belépés után a szülő
+            # még nem nyitott meg gyereket (nincs chat_child_id), és a
+            # vezérlőpulton átvált (pl. ES → HU). Eddig ez a gyereknél NEM
+            # mentődött, ezért amikor utána megnyitotta a tantárgyakat, a
+            # _sync_switch_on_child_change a gyerek RÉGI (spanyol) tantervét
+            # állította vissza – és a spanyol lecke nyílt meg. Most a kézi
+            # választást megjegyezzük, és a következő gyereknél ez győz.
+            session["kezi_tanterv"] = "ES" if lang_code == "es" else "HU"
 
     old_curriculum = _active_curriculum()
     new_curriculum = "ES" if lang_code == "es" else "HU"
@@ -1233,6 +1243,17 @@ def _sync_switch_on_child_change(child: dict) -> None:
         return
     session["last_child_id"] = child_id
     saved = child.get("curriculum")
+    # fix367 (12-19): ha a szülő gyerek nélkül váltott HU/ES között (lásd
+    # set_language), az ő KÉZI választása erősebb a gyerek régi mentésénél.
+    # Ezt elmentjük a gyerekhez is, és csak egyszer használjuk fel.
+    kezi = session.pop("kezi_tanterv", None)
+    if kezi in ("HU", "ES") and _csomag_engedi_tantervet(kezi):
+        if kezi != saved and session.get("parent_id"):
+            try:
+                database.update_child_curriculum(child_id, session["parent_id"], kezi)
+            except Exception:
+                pass  # nem kritikus
+        saved = kezi
     # MÁSODIK AJTÓ. A gyerekhez elmentett tanterv is átállíthatná a nyelvet,
     # megkerülve a felső kapcsoló ellenőrzését. Ha a fiók egy tantervhez
     # tartozik, itt sem léphetünk át a másikra.
@@ -7847,6 +7868,19 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
             "¿Dónde está el punto de fuga? Tócalo." if es_tanterv else "Hol van az enyészpont? Koppints rá!")}
 
     # ══ fix359 (12-11): 7–8. osztály – matek (Pitagorasz, hatvány/gyök, gráf), magyar (összetett mondat, műfaj). fix364: pitagorasz, osszetett, mufaj a spanyol oldalon is. ══
+    # ══ fix368 (12-19): koord, aranyos (HU + ES), sebesseg, suruseg (csak HU). A tartalmat a felület adja. ══
+    if tipus in ("koord", "aranyos", "sebesseg", "suruseg"):
+        if es_tanterv and tipus in ("sebesseg", "suruseg"):
+            return None   # a spanyol tananyagban nincs (Sándor szabálya: csak ami benne van)
+        try:
+            kor = int(adat.get("kor") or 4)
+        except (TypeError, ValueError):
+            kor = 4
+        kerd = {"koord": ("Koordináta-rendszer", "Ejes de coordenadas"),
+                "aranyos": ("Egyenes vagy fordított arányosság?", "¿Proporcionalidad directa o inversa?"),
+                "sebesseg": ("Út, idő, sebesség", ""), "suruseg": ("Sűrűség", "")}[tipus][1 if es_tanterv else 0]
+        return {"tipus": tipus, "kor": max(3, min(6, kor)), "kerdes": _rov(adat.get("kerdes"), 120) or kerd}
+
     if tipus in ("pitagorasz", "hatvany", "graf", "osszetett", "mufaj", "vegyjel", "keplet", "oldat"):
         try:
             kor = int(adat.get("kor") or 0)
@@ -12717,6 +12751,38 @@ _DM_FELULETEK = [
      '   <FELADAT>{"tipus":"egyenlet","bal":["CH4","O2"],"jobb":["CO2","H2O"]}</FELADAT>',
      '',
      'kémiai egyenlet rendezése            → egyenlet', 'ajustar ecuación química           → egyenlet'),
+    # ══ fix368 (12-19, Sándor: „csináld meg mind a 4-et”): ÚJ FELADATOK A 7–8. OSZTÁLYNAK (TEENDOK 12-01).
+    #    Feladat-próba: „koord”, „aranyos” (HU + ES 5–6. curso), „sebesseg”, „suruseg” (csak HU). ══
+    ("koord", {"matek"}, 6, 8,
+     'KOORDINÁTA-RENDSZER – négyzetrácsos koordináta-rendszer (−5…5). Felváltva: a gyerek odakoppint, ahol az A(3; −2) pont van, '
+     'illetve egy kirajzolt pont koordinátáit választja ki (a tipikus hibák – felcserélt x és y, rossz előjel – a válaszok között). '
+     'A „💡” gomb elmagyarázza a sorrendet (előbb x, aztán y). Opcionális "kor" (3–6):\n'
+     '   <FELADAT>{"tipus":"koord","kor":4}</FELADAT>',
+     'EJES DE COORDENADAS – cuadrícula del primer cuadrante (0…8). Por turnos: el niño toca donde está el punto A(3, 2), '
+     'o elige las coordenadas de un punto dibujado (entre las opciones, el error típico de cambiar x e y). '
+     'El botón «💡» explica el orden (primero x, después y). "kor" opcional (3–6):\n'
+     '   <FELADAT>{"tipus":"koord","kor":4}</FELADAT>',
+     'koordináta-rendszer, pont koordinátái, x és y tengely → koord', 'coordenadas, ejes cartesianos, punto (x, y) → koord'),
+    ("aranyos", {"matek"}, 6, 8,
+     'EGYENES ÉS FORDÍTOTT ARÁNYOSSÁG – hétköznapi táblázat (alma kg–ár, munkás–nap, pizzaszelet–gyerek, sebesség–idő), egy hiányzó értékkel. '
+     'Előbb eldönti, egyenes vagy fordított arányosság, aztán kiszámolja a hiányzót (egyenesnél a hányados, fordítottnál a szorzat állandó; „💡” gomb). Opcionális "kor" (3–6):\n'
+     '   <FELADAT>{"tipus":"aranyos","kor":4}</FELADAT>',
+     'PROPORCIONALIDAD DIRECTA E INVERSA – tabla de la vida diaria (kg de manzanas–precio, obreros–días, trozos de pizza–niños) con un valor que falta. '
+     'Primero decide si es directa o inversa; después calcula el que falta (en la directa el cociente es constante, en la inversa el producto; botón «💡»). "kor" opcional (3–6):\n'
+     '   <FELADAT>{"tipus":"aranyos","kor":4}</FELADAT>',
+     'egyenes / fordított arányosság, arányossági táblázat → aranyos', 'proporcionalidad directa / inversa, tabla de proporcionalidad → aranyos'),
+    ("sebesseg", {"fizika", "matek"}, 7, 8,
+     'ÚT, IDŐ, SEBESSÉG – egy jármű (autó, vonat, kerékpár, futó, úszó…) végigmegy a pályán; felváltva a sebességet (v = s ÷ t), '
+     'az utat (s = v · t) vagy az időt (t = s ÷ v) kell kiszámolni, helyes mértékegységgel (km/h, m/s). „💡 Hogyan számoljam?” gomb. Opcionális "kor" (3–6):\n'
+     '   <FELADAT>{"tipus":"sebesseg","kor":4}</FELADAT>',
+     '',
+     'sebesség, út, idő, átlagsebesség, v = s/t → sebesseg', ''),
+    ("suruseg", {"fizika"}, 7, 8,
+     'SŰRŰSÉG – egy test (fa, jég, parafa, alumínium, vas, réz, ólom, viasz, kő) a mérlegen, a térfogata kiírva. Felváltva: sűrűség kiszámítása (ρ = m ÷ V), '
+     'tömeg a sűrűségből (m = ρ · V), és „úszik vagy elmerül?” – ekkor a test a vízbe esik (kisebb sűrűség mint 1 g/cm³ → úszik). Opcionális "kor" (3–6):\n'
+     '   <FELADAT>{"tipus":"suruseg","kor":4}</FELADAT>',
+     '',
+     'sűrűség, tömeg, térfogat, úszik vagy elmerül → suruseg', ''),
 ]
 
 
@@ -12736,6 +12802,9 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
         c.add("kornyezet")
     if "kemia" in s or "quimica" in s:
         c.add("kemia")
+    # fix368: saját fizika-címke (sebesség, sűrűség) – a 6. osztályos természettudományban is van sűrűség.
+    if ("fizika" in s or "termeszettudomany" in s) and not testnev:
+        c.add("fizika")
     if any(k in s for k in ("magyar nyelv", "irodalom", "lengua")):
         c.add("magyar")
     if any(k in s for k in ("enek", "zene", "music", "artistic")):
@@ -12760,7 +12829,8 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
 
 # fix364 (Sándor 12-14: „mindig párhuzamosan, de csak ha benne van a tananyagban”): ahol a spanyol tananyag
 # MÁS évfolyamon tanítja ugyanazt, itt a spanyol évfolyam – PONTOSAN (a szokásos ±1 tűrés nélkül).
-_DM_ES_EVF = {"pitagorasz": (6, 6), "osszetett": (5, 6), "mufaj": (5, 6)}
+_DM_ES_EVF = {"pitagorasz": (6, 6), "osszetett": (5, 6), "mufaj": (5, 6),
+              "koord": (5, 6), "aranyos": (5, 6)}   # fix368: LOMLOE 5.º–6.º coordenadas / proporcionalidad
 
 
 def _dm_evf_ok(f, grade, es: bool) -> bool:

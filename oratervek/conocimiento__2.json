@@ -1,0 +1,518 @@
+{
+ "tantargy_fajl": "conocimiento",
+ "tantargy": "Conocimiento del Medio",
+ "evfolyam": 2,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Investigo y explico",
+   "ujjlenyomat": "9912a61c771c7fdf",
+   "lepesek": [
+    {
+     "cim": "Pregunta e hipótesis",
+     "mit": "Hace una pregunta y piensa qué pasará.",
+     "epul": [],
+     "pelda": "Pregunta: ¿germina la judía sin agua? Hipótesis: creo que no.",
+     "kerdes": "¿Cuál es una hipótesis?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cuál es una hipótesis?» Opciones: [«Creo que sin agua no germina», «¿Qué es una judía?»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«pregunta», «hipótesis», «experimento», «conclusión»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: una hipótesis es lo que creo que pasará (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Experimento y registro",
+     "mit": "Hace un experimento sencillo y anota los datos.",
+     "epul": [
+      1
+     ],
+     "pelda": "Dos judías: una con agua, otra sin agua; cada día anoto si ha germinado.",
+     "kerdes": "¿Qué judía germinará?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué judía germinará?» Opciones: [«la que tiene agua», «la que no tiene agua»].",
+     "gyakorlo": [
+      {
+       "feladat": "kepsor",
+       "feladat_mit": "sorozat: noveny."
+      },
+      {
+       "feladat": "diagram",
+       "feladat_mit": "cim: «Altura (cm)», adatok: [[«con agua»,6],[«sin agua»,0]]."
+      }
+     ]
+    },
+    {
+     "cim": "Conclusión",
+     "mit": "Explica qué ha aprendido.",
+     "epul": [
+      2
+     ],
+     "pelda": "Conclusión: las semillas necesitan agua para germinar.",
+     "kerdes": "¿Qué conclusión sacamos?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Conclusión:» Opciones: [«las semillas necesitan agua», «las semillas no necesitan nada»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: una conclusión se basa en lo observado (verdadero)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«la semilla tiene agua», «germina»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Plantas y animales de mi entorno",
+   "ujjlenyomat": "21ccc485f3c81c29",
+   "lepesek": [
+    {
+     "cim": "Vertebrados e invertebrados",
+     "mit": "Clasifica animales con o sin esqueleto interno.",
+     "epul": [],
+     "pelda": "El perro tiene huesos (vertebrado); el caracol no (invertebrado).",
+     "kerdes": "¿La mariposa es vertebrado?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«vertebrado», «invertebrado»], elementos: perro 🐶, caracol 🐌, pez 🐟, mariposa 🦋, pájaro 🐦, araña 🕷️.",
+     "gyakorlo": [
+      {
+       "feladat": "gerinces",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué animal tiene huesos?» Opciones: [«el gato», «la lombriz»]."
+      }
+     ]
+    },
+    {
+     "cim": "Partes de la planta",
+     "mit": "Nombra raíz, tallo, hojas, flor y fruto.",
+     "epul": [
+      1
+     ],
+     "pelda": "La raíz toma agua; las hojas fabrican alimento con la luz; la flor da el fruto.",
+     "kerdes": "¿Qué parte toma el agua de la tierra?",
+     "feladat": "parosit",
+     "feladat_mit": "Pares: [[«raíz», «toma agua»], [«tallo», «sostiene»], [«hojas», «fabrican alimento»], [«flor», «da el fruto»]].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué parte toma el agua?» Opciones: [«la raíz», «la flor»]."
+      },
+      {
+       "feladat": "kepsor",
+       "feladat_mit": "sorozat: noveny."
+      }
+     ]
+    },
+    {
+     "cim": "Hábitat y ciclo de vida",
+     "mit": "Relaciona animales con su hábitat y su ciclo.",
+     "epul": [
+      1,
+      2
+     ],
+     "pelda": "La rana vive en la charca: huevo → renacuajo → rana.",
+     "kerdes": "¿Qué viene después de la oruga?",
+     "feladat": "ciklus",
+     "feladat_mit": "allat: lepke.",
+     "gyakorlo": [
+      {
+       "feladat": "elohely",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "tapl",
+       "feladat_mit": "lanc: [[«🌾»,«hierba»],[«🐰»,«conejo»],[«🦊»,«zorro»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Cuido mi salud",
+   "ujjlenyomat": "75e06657ce2fc8c5",
+   "lepesek": [
+    {
+     "cim": "Alimentación equilibrada",
+     "mit": "Elige alimentos para un plato equilibrado.",
+     "epul": [],
+     "pelda": "Mucha fruta y verdura, legumbres, pan; poca bollería.",
+     "kerdes": "¿Qué comer todos los días?",
+     "feladat": "tanyer",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«a diario», «de vez en cuando»], elementos: fruta, golosinas, verduras, pasteles, legumbres."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Bebida más sana?» Opciones: [«agua», «refresco»]."
+      }
+     ]
+    },
+    {
+     "cim": "Descanso y ejercicio",
+     "mit": "Sabe que dormir y moverse es salud.",
+     "epul": [
+      1
+     ],
+     "pelda": "Un niño de tu edad duerme unas 10 horas; jugar al aire libre fortalece el cuerpo.",
+     "kerdes": "¿Cuántas horas duerme un niño de 7 años?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Un niño de 7 años duerme unas…» Opciones: [«10 horas», «3 horas»].",
+     "gyakorlo": [
+      {
+       "feladat": "pulzus",
+       "feladat_mit": "mozgas: «20 saltos»."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: hacer ejercicio es bueno para el corazón (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Prevención",
+     "mit": "Evita accidentes y enfermedades con buenos hábitos.",
+     "epul": [
+      2
+     ],
+     "pelda": "Lavarse las manos, abrigarse en invierno, usar casco en bici.",
+     "kerdes": "¿Qué te protege en la bici?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «En la bici me protege…» Opciones: [«el casco», «las gafas de sol»].",
+     "gyakorlo": [
+      {
+       "feladat": "kresz",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«mojar», «enjabonar», «frotar», «aclarar», «secar»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Materia, luz y sonido",
+   "ujjlenyomat": "5109ac42d0965071",
+   "lepesek": [
+    {
+     "cim": "Sólido, líquido y gas",
+     "mit": "Distingue los tres estados.",
+     "epul": [],
+     "pelda": "Hielo sólido, agua líquida, vapor gas.",
+     "kerdes": "¿En qué estado está la leche?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«sólido», «líquido», «gas»], elementos: hielo 🧊, leche 🥛, vapor 💨, piedra 🪨, zumo 🧃.",
+     "gyakorlo": [
+      {
+       "feladat": "allapot",
+       "feladat_mit": "cel: víz."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué pasa con el hielo al sol?» Opciones: [«se derrite», «se hace piedra»]."
+      }
+     ]
+    },
+    {
+     "cim": "Luz y sombra",
+     "mit": "Explica la sombra: un objeto tapa la luz.",
+     "epul": [],
+     "pelda": "Con la linterna, la mano hace sombra en la pared.",
+     "kerdes": "¿Cuándo es más corta tu sombra?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cuándo es más corta la sombra?» Opciones: [«al mediodía», «por la mañana temprano», «al atardecer»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «La sombra aparece cuando…» Opciones: [«un objeto tapa la luz», «hay mucho ruido»]."
+      },
+      {
+       "feladat": "arnyek",
+       "feladat_mit": "napszak: reggel."
+      }
+     ]
+    },
+    {
+     "cim": "Sonido fuerte y suave",
+     "mit": "Distingue sonidos fuertes y suaves, agudos y graves.",
+     "epul": [],
+     "pelda": "El trueno suena fuerte; un susurro, suave.",
+     "kerdes": "¿Qué sonido es suave?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué sonido es suave?» Opciones: [«un susurro», «un trueno», «una sirena»].",
+     "gyakorlo": [
+      {
+       "feladat": "poharak",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«fuerte», «suave»], elementos: trueno, susurro, tambor, pajarito, sirena."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Creo con herramientas digitales",
+   "ujjlenyomat": "3dcf17e84398102f",
+   "lepesek": [
+    {
+     "cim": "Paso a paso",
+     "mit": "Ordena los pasos de una tarea.",
+     "epul": [],
+     "pelda": "Hacer un dibujo: elegir, dibujar, colorear, guardar.",
+     "kerdes": "Ordena los pasos para lavarte los dientes.",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«coger el cepillo», «poner pasta», «cepillar», «enjuagar»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué es una secuencia?» Opciones: [«pasos en orden», «un dibujo»]."
+      },
+      {
+       "feladat": "kepsor",
+       "feladat_mit": "sorozat: noveny."
+      }
+     ]
+    },
+    {
+     "cim": "Instrucciones para un robot",
+     "mit": "Da órdenes simples: avanza, gira.",
+     "epul": [
+      1
+     ],
+     "pelda": "«Avanza 2, gira a la derecha, avanza 1» y el robot llega a la estrella.",
+     "kerdes": "El robot avanza 3 casillas y luego 1 más. ¿Cuántas en total?",
+     "feladat": "szam",
+     "feladat_mit": "jel: «+», a: 3, b: 1 (4)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Para ir a la derecha el robot debe…» Opciones: [«girar a la derecha», «dormir»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el orden de las órdenes importa (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Diseño y mejoro",
+     "mit": "Diseña algo sencillo y lo mejora si falla.",
+     "epul": [
+      2
+     ],
+     "pelda": "Si mi dibujo digital no se guarda, repito el paso de guardar.",
+     "kerdes": "Si el robot se choca, ¿qué hago?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El robot se choca:» Opciones: [«cambio una orden y pruebo otra vez», «me rindo»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: equivocarse ayuda a mejorar (verdadero)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«falta un giro», «el robot choca»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Antes y ahora",
+   "ujjlenyomat": "187eb016552486c9",
+   "lepesek": [
+    {
+     "cim": "Pasado y presente",
+     "mit": "Compara cómo se vivía antes y ahora.",
+     "epul": [],
+     "pelda": "Antes se lavaba la ropa a mano; ahora con lavadora.",
+     "kerdes": "¿Cómo se lavaba la ropa antes?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Antes la ropa se lavaba…» Opciones: [«a mano», «con lavadora»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«antes», «ahora»], elementos: carta, tableta, vela, bombilla, móvil, carro de caballos."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los abuelos no tenían móvil de niños (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Línea del tiempo",
+     "mit": "Ordena momentos en una línea del tiempo.",
+     "epul": [
+      1
+     ],
+     "pelda": "Bebé → empiezo el cole → ahora.",
+     "kerdes": "Ordena tu vida.",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«nací», «aprendí a andar», «empecé el cole», «ahora»].",
+     "gyakorlo": [
+      {
+       "feladat": "idorend",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué pasó antes?» Opciones: [«nací», «empecé el cole»]."
+      }
+     ]
+    },
+    {
+     "cim": "Memoria familiar",
+     "mit": "Aprende de los mayores preguntando.",
+     "epul": [
+      2
+     ],
+     "pelda": "Preguntamos al abuelo a qué jugaba de pequeño.",
+     "kerdes": "¿A quién preguntarías cómo era el pueblo hace 60 años?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿A quién preguntas?» Opciones: [«a un abuelo», «a un bebé»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los objetos antiguos nos cuentan cómo se vivía (verdadero)."
+      },
+      {
+       "feladat": "kivolt",
+       "feladat_mit": "—"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Retos del mundo que me rodea",
+   "ujjlenyomat": "62d7edb7bd931230",
+   "lepesek": [
+    {
+     "cim": "Veo un problema",
+     "mit": "Reconoce un problema cercano.",
+     "epul": [],
+     "pelda": "En el aula hay papeles en el suelo: es un problema.",
+     "kerdes": "¿Qué es un problema en el aula?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué es un problema?» Opciones: [«papeles tirados en el suelo», «una planta bonita»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«problema», «no es problema»], elementos: grifo goteando, luz encendida sin nadie, clase ordenada, basura en el patio."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«el grifo gotea», «se pierde agua»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Propongo soluciones",
+     "mit": "Busca una solución.",
+     "epul": [
+      1
+     ],
+     "pelda": "Ponemos una papelera más y nos turnamos para recoger.",
+     "kerdes": "Si el grifo gotea, ¿qué hacemos?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El grifo gotea:» Opciones: [«avisar a un adulto para arreglarlo», «dejarlo»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: apagar la luz al salir ahorra energía (verdadero)."
+      },
+      {
+       "feladat": "szovegertes",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Cooperamos",
+     "mit": "Trabaja en equipo y asume responsabilidades.",
+     "epul": [
+      2
+     ],
+     "pelda": "Cada uno tiene un encargo: regar la planta, repartir material.",
+     "kerdes": "¿Qué es cooperar?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Cooperar es…» Opciones: [«ayudarnos para lograrlo juntos», «hacerlo solo y no ayudar»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«ayuda al equipo», «no ayuda»], elementos: repartir el material, esconder las tijeras, regar la planta, escuchar a los demás."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: cumplir mi encargo es ser responsable (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

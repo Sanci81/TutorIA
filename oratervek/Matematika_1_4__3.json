@@ -4,7 +4,7 @@
  "evfolyam": 3,
  "nyelv": null,
  "keszult": "2026-10-30",
- "keszito_modell": "gpt-5.4",
+ "keszito_modell": "gpt-5.4 + claude (2026-12-19: a többi témakör)",
  "temakorok": [
   {
    "temakor_id": "t0",
@@ -250,6 +250,1147 @@
      "A 10. lépés feladat_mit mezőjében a „Hat?” opciót „6-nál nagyobb?” formára javítottam, hogy a kérdésnek értelmes, általánosító alternatívái legyenek.",
      "A 10. lépés gyakorló valaszt feladatában az „Él?” opciót „Négylábú?” kérdésre cseréltem, mert állatokra gondolva az „Él?” nem szűkít jól, így nem jó barkochbakérdés."
     ],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Rendszerezés, rendszerképzés",
+   "ujjlenyomat": "f422b65f3f533d52",
+   "lepesek": [
+    {
+     "cim": "Két szempont szerinti rendezés",
+     "mit": "Elemeket két szempont szerint táblázatba rendez.",
+     "epul": [],
+     "pelda": "Gombok: szín (piros/kék) × méret (kicsi/nagy) – négy rekesz.",
+     "kerdes": "A nagy piros gomb melyik rekeszbe kerül?",
+     "feladat": "carroll",
+     "feladat_mit": "a: „páros”, b: „50-nél nagyobb” – számok: 64, 12, 75, 33, 88, 41.",
+     "gyakorlo": [
+      {
+       "feladat": "venn",
+       "feladat_mit": "a: „páros”, b: „3-mal osztható” – elemek: 6, 4, 9, 12, 8, 3, 7."
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„nagy piros”, „kicsi piros”, „kék”], elemek: 🔴 nagy, 🔴 kicsi, 🔵 nagy, 🔵 kicsi."
+      }
+     ]
+    },
+    {
+     "cim": "Halmazábra részei",
+     "mit": "Megnevezi, mi kerül a halmazábra közös részébe és a kívül eső részbe.",
+     "epul": [
+      1
+     ],
+     "pelda": "A: páros számok, B: 10-nél nagyobbak. A 12 a közös részbe, a 7 kívülre kerül.",
+     "kerdes": "A: páros, B: 20-nál nagyobb. Hova kerül a 24?",
+     "feladat": "venn",
+     "feladat_mit": "a: „páros”, b: „20-nál nagyobb” – elemek: 24 (1,1), 8 (1,0), 25 (0,1), 5 (0,0), 30 (1,1).",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A: páros, B: 20-nál nagyobb. Hova kerül a 15?” Opciók: [„kívül, egyikbe sem”, „a közös részbe”, „csak A-ba”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a 30 páros és 20-nál nagyobb (igaz); a 25 páros (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Üres rész",
+     "mit": "Megindokolja, ha a halmazábra valamely része üres marad.",
+     "epul": [
+      2
+     ],
+     "pelda": "A: páros, B: páratlan – közös rész nincs, mert egy szám nem lehet egyszerre páros és páratlan.",
+     "kerdes": "A: 10-nél kisebb, B: 20-nál nagyobb. Lehet-e közös elemük?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „A: 10-nél kisebb, B: 20-nál nagyobb. Van közös elem?” Opciók: [„nincs, egy szám nem lehet mindkettő”, „van, pl. 15”].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: van olyan szám, ami páros és páratlan is (hamis); van olyan szám, ami páros és 5-tel osztható (igaz)."
+      },
+      {
+       "feladat": "venn",
+       "feladat_mit": "a: „páros”, b: „páratlan” – elemek: 2 (1,0), 3 (0,1), 8 (1,0), 9 (0,1)."
+      }
+     ]
+    },
+    {
+     "cim": "Sorba rendezés több szempont szerint",
+     "mit": "Egy sorozatot kitalált szabály szerint folytat, közé illeszt.",
+     "epul": [
+      1
+     ],
+     "pelda": "2, 5, 8, 11 – közé a 6,5 nem illik, de a 14 jön utána.",
+     "kerdes": "Melyik illik a sor végére: 7, 14, 21, 28, …?",
+     "feladat": "sorozat",
+     "feladat_mit": "sor: [7,14,21,28,35,42], hiany: [3,5].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „120, 110, 100, … (következő)” (90)"
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Rendezd növekvően: 405, 450, 54, 504."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Állítások",
+   "ujjlenyomat": "0853d68d79d37443",
+   "lepesek": [
+    {
+     "cim": "Igaz, hamis 1000-ig",
+     "mit": "Számokról szóló állítás igazságát eldönti.",
+     "epul": [],
+     "pelda": "„A 405 nagyobb, mint a 450.” – hamis, mert 0 tízes < 5 tízes.",
+     "kerdes": "Igaz-e: „300 + 70 = 370”?",
+     "feladat": "allitas",
+     "feladat_mit": "szoveg: „300 + 70 = 370”, igaz: true.",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 999 a legnagyobb háromjegyű szám (igaz); 100 kétjegyű (hamis); 7 · 8 = 56 (igaz)."
+      },
+      {
+       "feladat": "allitas",
+       "feladat_mit": "szoveg: „A 640 páratlan.”, igaz: false."
+      }
+     ]
+    },
+    {
+     "cim": "Minden, van olyan, egyik sem",
+     "mit": "Logikai szavakkal fogalmazott állítást ellenőriz.",
+     "epul": [
+      1
+     ],
+     "pelda": "„Minden páros szám osztható 2-vel” – igaz. „Van olyan páratlan szám, ami osztható 2-vel” – hamis.",
+     "kerdes": "Igaz-e: „Van olyan háromjegyű szám, ami kisebb 100-nál”?",
+     "feladat": "igazhamis",
+     "feladat_mit": "állítások: van olyan háromjegyű szám, ami kisebb 100-nál (hamis); minden 10-zel osztható szám 5-tel is osztható (igaz); egyik páros szám sem végződik 7-re (igaz).",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „12, 18, 24 – melyik igaz?” Opciók: [„mindegyik osztható 6-tal”, „egyik sem páros”, „van köztük páratlan”]."
+      },
+      {
+       "feladat": "allitas",
+       "feladat_mit": "szoveg: „Minden négyzet téglalap is.”, igaz: true."
+      }
+     ]
+    },
+    {
+     "cim": "Tagadás",
+     "mit": "Állítást tagad: mi az ellentéte?",
+     "epul": [
+      2
+     ],
+     "pelda": "„Minden gyerek itt van.” tagadása: „Van, aki nincs itt.” (nem az, hogy „senki sincs itt”).",
+     "kerdes": "Mi a tagadása: „Minden alma piros”?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mi a tagadása: Minden alma piros?” Opciók: [„Van olyan alma, ami nem piros.”, „Egyik alma sem piros.”, „Minden alma zöld.”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mi a tagadása: Van piros labda?” Opciók: [„Egyik labda sem piros.”, „Minden labda piros.”]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: a „Minden macska fekete” tagadása: „Van nem fekete macska” (igaz)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Problémamegoldás",
+   "ujjlenyomat": "bae2479b30142c43",
+   "lepesek": [
+    {
+     "cim": "A probléma megértése",
+     "mit": "Saját szavaival elmondja, mit kell kideríteni.",
+     "epul": [],
+     "pelda": "„Egy 3 m-es szalagból 4 dm-es darabokat vágunk.” Kérdés: hány darab lesz? Előbb: 3 m = 30 dm.",
+     "kerdes": "Mit kell először átváltani: 2 m szalagból 5 dm-es darabok?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „2 m szalagból 5 dm-es darabokat vágunk. Mit váltsunk át előbb?” Opciók: [„a 2 m-t dm-re”, „az 5 dm-t km-re”, „semmit”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „2 m = … dm” (20)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „:”, a: 20, b: 5 – hány darab (4)"
+      }
+     ]
+    },
+    {
+     "cim": "Rajz segít",
+     "mit": "Ábrát készít a feladathoz.",
+     "epul": [
+      1
+     ],
+     "pelda": "„Kati 6 évvel idősebb Peti-nél, együtt 20 évesek.” Szalagrajz: Peti □, Kati □ + 6 → 2 □ = 14, □ = 7.",
+     "kerdes": "Ketten együtt 18 évesek, Anna 4 évvel idősebb. Hány éves a fiatalabb?",
+     "feladat": "szalag",
+     "feladat_mit": "fajta: tobb, a: 7, b: 4.",
+     "gyakorlo": [
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: resz, a: 25, b: 9."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „□ + □ + 4 = 18, □ = ?” (7)"
+      }
+     ]
+    },
+    {
+     "cim": "Visszafelé számolás",
+     "mit": "A végeredményből visszafelé jut el a kezdethez.",
+     "epul": [
+      1
+     ],
+     "pelda": "Gondoltam egy számot, megdupláztam, hozzáadtam 5-öt: 25. Vissza: 25 − 5 = 20, 20 : 2 = 10.",
+     "kerdes": "Gondoltam egy számot, hozzáadtam 30-at, kétszereztem: 100. Mi volt?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „(… + 30) · 2 = 100” (20)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „(… − 4) · 3 = 21” (11)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Visszafelé melyik művelettel kezdesz, ha a végén ·2 volt?” Opciók: [„:2”, „·2”, „+2”]."
+      }
+     ]
+    },
+    {
+     "cim": "Ellenőrzés és becslés",
+     "mit": "Becsléssel ellenőrzi, hogy reális-e az eredmény.",
+     "epul": [
+      1
+     ],
+     "pelda": "Ha 3 könyv 450 Ft-ba kerül egyenként, 1350 Ft-nak kell kijönnie – kb. 3 · 500 = 1500, tehát jó nagyságrend.",
+     "kerdes": "Bence szerint 4 · 198 = 392. Lehet ez jó?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Bence szerint 4 · 198 = 392. Lehet jó?” Opciók: [„nem, kb. 4 · 200 = 800”, „igen”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 4, b: 198 (792)"
+      },
+      {
+       "feladat": "kerekit",
+       "feladat_mit": "szam: 198, hely: 100."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Szöveges feladatok megoldása",
+   "ujjlenyomat": "cf601513440bcf6e",
+   "lepesek": [
+    {
+     "cim": "Adatok kigyűjtése",
+     "mit": "Kigyűjti az ismert adatokat és a kérdést.",
+     "epul": [],
+     "pelda": "„Egy busz 45 utassal indul, a megállóban 12 leszáll, 8 felszáll.” Adatok: 45, 12 le, 8 fel. Kérdés: hányan vannak most?",
+     "kerdes": "Hányan vannak a buszon?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „45 − 12 + 8” (41)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik adat fölösleges: A 7 éves Zoli 350 Ft-ot kap, 120-at elkölt. Mennyi marad?” Opciók: [„7 éves”, „350”, „120”]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „-”, a: 350, b: 120 (230)"
+      }
+     ]
+    },
+    {
+     "cim": "Terv: melyik művelet?",
+     "mit": "Kiválasztja a megoldáshoz szükséges műveleteket.",
+     "epul": [
+      1
+     ],
+     "pelda": "„8 doboz, mindegyikben 24 ceruza” → szorzás: 8 · 24.",
+     "kerdes": "„96 cukrot 8 gyerek kap egyformán.” Melyik művelet?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „96 cukrot 8 gyerek kap egyformán. Melyik művelet?” Opciók: [„96 : 8”, „96 · 8”, „96 − 8”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „:”, a: 96, b: 8 (12)"
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„egyformán szétosztja”, „:”], [„ennyiszer annyi”, „·”], [„ennyivel több”, „+”], [„ennyivel kevesebb”, „−”] ]."
+      }
+     ]
+    },
+    {
+     "cim": "Kétlépéses feladat",
+     "mit": "Két egymás utáni lépésben old meg.",
+     "epul": [
+      2
+     ],
+     "pelda": "„3 füzet 150 Ft, egy toll 220 Ft. Mennyit fizetünk?” 3 · 150 = 450, 450 + 220 = 670 Ft.",
+     "kerdes": "2 fagyi 280 Ft-ért, egy üdítő 350 Ft. Mennyit fizetünk?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „2 · 280 + 350” (910)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „1000 − 3 · 250” (250)"
+      },
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: egesz, a: 280, b: 350."
+      }
+     ]
+    },
+    {
+     "cim": "Válasz és ellenőrzés",
+     "mit": "Mondatban felel, és visszahelyettesítéssel ellenőriz.",
+     "epul": [
+      3
+     ],
+     "pelda": "Válasz: „670 Ft-ot fizetünk.” Ellenőrzés: 670 − 220 = 450, 450 : 3 = 150. ✓",
+     "kerdes": "Melyik a jó válasz a 2 fagyi + üdítő feladatra?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „2 fagyi (280 Ft) és 1 üdítő (350 Ft). Melyik a jó felelet?” Opciók: [„910 Ft-ot fizetünk.”, „630 Ft-ot fizetünk.”, „910.”].",
+     "gyakorlo": [
+      {
+       "feladat": "allitas",
+       "feladat_mit": "szoveg: „910 − 350 = 560, és 560 : 2 = 280”, igaz: true."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „4 · 125 + 75” (575)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Szám és valóság kapcsolata",
+   "ujjlenyomat": "362ee2cfef2bfced",
+   "lepesek": [
+    {
+     "cim": "Mennyiségek 1000-ig",
+     "mit": "Elképzeli, mekkora a 100 és az 1000.",
+     "epul": [],
+     "pelda": "Egy 100-as tábla 100 négyzet; 10 ilyen tábla 1000.",
+     "kerdes": "Hány 100-as van az 1000-ben?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „:”, a: 1000, b: 100 (10)",
+     "gyakorlo": [
+      {
+       "feladat": "szoroban",
+       "feladat_mit": "szamok: [100, 500, 999]."
+      },
+      {
+       "feladat": "becsles",
+       "feladat_mit": "n: 48."
+      }
+     ]
+    },
+    {
+     "cim": "Valamennyivel több, kevesebb",
+     "mit": "„Valamennyivel több/kevesebb” helyzetet számol.",
+     "epul": [
+      1
+     ],
+     "pelda": "Anna 250 Ft-ot gyűjtött, Bori 80 Ft-tal többet: 330 Ft.",
+     "kerdes": "Egy könyv 640 oldal, egy másik 150-nel kevesebb. Hány oldalas a második?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „-”, a: 640, b: 150 (490)",
+     "gyakorlo": [
+      {
+       "feladat": "szalag",
+       "feladat_mit": "fajta: tobb, a: 250, b: 80."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „+”, a: 375, b: 125 (500)"
+      }
+     ]
+    },
+    {
+     "cim": "Valahányszor annyi",
+     "mit": "Ennyiszer annyi, ennyied része helyzetet számol.",
+     "epul": [
+      2
+     ],
+     "pelda": "A toll 90 Ft, a könyv háromszor annyi: 270 Ft. A 270 harmada 90.",
+     "kerdes": "A ceruza 60 Ft, a füzet négyszer annyi. Mennyi a füzet?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „*”, a: 60, b: 4 (240)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „:”, a: 480, b: 4 (120)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik nagyobb: 200 harmada vagy 200 fele?” Opciók: [„a fele”, „a harmada”]."
+      }
+     ]
+    },
+    {
+     "cim": "Pénz 1000 Ft-ig",
+     "mit": "Összeget fizet ki címletekkel, visszajárót számol.",
+     "epul": [
+      1
+     ],
+     "pelda": "1000 Ft-ból 640 Ft-os vásárlás után 360 Ft jár vissza.",
+     "kerdes": "1000 Ft-tal fizetsz 730 Ft-ért. Mennyi jár vissza?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „-”, a: 1000, b: 730 (270)",
+     "gyakorlo": [
+      {
+       "feladat": "penz",
+       "feladat_mit": "osszeg: 785."
+      },
+      {
+       "feladat": "penz",
+       "feladat_mit": "osszeg: 420."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Számlálás, becslés",
+   "ujjlenyomat": "a1c0ba6ede04b281",
+   "lepesek": [
+    {
+     "cim": "Számlálás tízesével, százasával",
+     "mit": "Kerek tízesekkel és százasokkal oda-vissza számlál.",
+     "epul": [],
+     "pelda": "340, 350, 360 … ; 700, 600, 500 …",
+     "kerdes": "Mi jön: 870, 880, 890, …?",
+     "feladat": "sorozat",
+     "feladat_mit": "sor: [860,870,880,890,900,910], hiany: [3,5].",
+     "gyakorlo": [
+      {
+       "feladat": "sorozat",
+       "feladat_mit": "sor: [900,800,700,600,500,400], hiany: [2,4]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „490 + 10” (500)"
+      }
+     ]
+    },
+    {
+     "cim": "Kerekítés tízesre",
+     "mit": "Tízesre kerekít.",
+     "epul": [
+      1
+     ],
+     "pelda": "347 ≈ 350 (a 7 miatt felfelé); 342 ≈ 340.",
+     "kerdes": "Mennyi 563 tízesre kerekítve?",
+     "feladat": "kerekit",
+     "feladat_mit": "szam: 563, hely: 10.",
+     "gyakorlo": [
+      {
+       "feladat": "kerekit",
+       "feladat_mit": "szam: 345, hely: 10."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mennyi 798 tízesre kerekítve?” Opciók: [„800”, „790”, „700”]."
+      }
+     ]
+    },
+    {
+     "cim": "Kerekítés százasra",
+     "mit": "Százasra kerekít.",
+     "epul": [
+      2
+     ],
+     "pelda": "651 ≈ 700 (az 5 tízes miatt felfelé); 649 ≈ 600.",
+     "kerdes": "Mennyi 449 százasra kerekítve?",
+     "feladat": "kerekit",
+     "feladat_mit": "szam: 449, hely: 100.",
+     "gyakorlo": [
+      {
+       "feladat": "kerekit",
+       "feladat_mit": "szam: 750, hely: 100."
+      },
+      {
+       "feladat": "szamvonal",
+       "feladat_mit": "max: 1000, szamok: [450, 680]."
+      }
+     ]
+    },
+    {
+     "cim": "Becslés kerekítéssel",
+     "mit": "Művelet eredményét kerekített számokkal becsli.",
+     "epul": [
+      3
+     ],
+     "pelda": "298 + 405 ≈ 300 + 400 = 700.",
+     "kerdes": "Kb. mennyi 512 + 289?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „512 + 289 ≈ ?” Opciók: [„kb. 800”, „kb. 600”, „kb. 1000”].",
+     "gyakorlo": [
+      {
+       "feladat": "becsles",
+       "feladat_mit": "n: 55."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „+”, a: 512, b: 289 (801)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t7",
+   "temakor": "Számok rendezése",
+   "ujjlenyomat": "e4b6991f2f8064a3",
+   "lepesek": [
+    {
+     "cim": "Számok összehasonlítása 1000-ig",
+     "mit": "Háromjegyű számokat helyiérték szerint összehasonlít.",
+     "epul": [],
+     "pelda": "Előbb a százasokat nézzük: 472 < 527. Ha egyenlők, a tízeseket: 438 > 429.",
+     "kerdes": "Melyik a nagyobb: 608 vagy 680?",
+     "feladat": "krokodil",
+     "feladat_mit": "parok: [[608,680],[399,401],[750,750],[912,219]].",
+     "gyakorlo": [
+      {
+       "feladat": "krokodil",
+       "feladat_mit": "max: 1000."
+      },
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Rendezd növekvően: 608, 680, 86, 806."
+      }
+     ]
+    },
+    {
+     "cim": "Számegyenes 1000-ig",
+     "mit": "Megtalálja a szám helyét a számegyenesen.",
+     "epul": [
+      1
+     ],
+     "pelda": "A 370 a 300 és 400 közötti szakaszon, a 400-hoz közelebb van.",
+     "kerdes": "Hol van a 820?",
+     "feladat": "szamvonal",
+     "feladat_mit": "max: 1000, szamok: [820, 150, 470].",
+     "gyakorlo": [
+      {
+       "feladat": "szamvonal",
+       "feladat_mit": "max: 1000, szamok: [390, 610]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik két kerek százas közé esik a 538?” Opciók: [„500 és 600”, „400 és 500”, „530 és 540”]."
+      }
+     ]
+    },
+    {
+     "cim": "Szomszédok",
+     "mit": "Egyes, tízes, százas szomszédokat megad.",
+     "epul": [
+      2
+     ],
+     "pelda": "A 347 tízes szomszédai: 340 és 350; százas szomszédai: 300 és 400.",
+     "kerdes": "Mik a 562 százas szomszédai?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mik a 562 százas szomszédai?” Opciók: [„500 és 600”, „560 és 570”, „561 és 563”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mik a 789 tízes szomszédai?” Opciók: [„780 és 790”, „700 és 800”]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „a 999 rákövetkezője” (1000)"
+      }
+     ]
+    },
+    {
+     "cim": "Sorba rendezés",
+     "mit": "Több számot nagyság szerint sorba tesz.",
+     "epul": [
+      1
+     ],
+     "pelda": "345, 354, 435, 453, 534, 543 – ugyanazok a számjegyek, más sorrend.",
+     "kerdes": "Rendezd növekvően: 731, 137, 317, 713!",
+     "feladat": "sorrend",
+     "feladat_mit": "Rendezd növekvően: 731, 137, 317, 713.",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "Rendezd csökkenően: 290, 902, 209, 920."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik a legkisebb háromjegyű szám, amit a 3, 0, 5 jegyekből kirakhatunk?” Opciók: [„305”, „035”, „350”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t8",
+   "temakor": "Számok tulajdonságai",
+   "ujjlenyomat": "a24191d1e494ddfd",
+   "lepesek": [
+    {
+     "cim": "Páros, páratlan 1000-ig",
+     "mit": "Az utolsó jegyből eldönti, páros-e a szám.",
+     "epul": [],
+     "pelda": "A 386 páros, mert 6-ra végződik; a 573 páratlan.",
+     "kerdes": "Páros-e a 947?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Páros-e a 947?” Opciók: [„nem, mert 7-re végződik”, „igen”].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Csoportok: [„páros”, „páratlan”], elemek: 386, 573, 900, 101, 444, 777."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: minden 0-ra végződő szám páros (igaz); a 125 páros (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Többszörösök",
+     "mit": "Felismeri a 2, 5, 10 többszöröseit.",
+     "epul": [
+      1
+     ],
+     "pelda": "5-tel osztható: 0-ra vagy 5-re végződik (235, 640). 10-zel: 0-ra végződik.",
+     "kerdes": "Melyik osztható 5-tel?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik osztható 5-tel?” Opciók: [„435”, „432”, „438”].",
+     "gyakorlo": [
+      {
+       "feladat": "carroll",
+       "feladat_mit": "a: „5-tel osztható”, b: „páros” – számok: 40, 35, 12, 7, 100, 55."
+      },
+      {
+       "feladat": "venn",
+       "feladat_mit": "a: „2-vel osztható”, b: „5-tel osztható” – elemek: 10 (1,1), 4 (1,0), 15 (0,1), 7 (0,0)."
+      }
+     ]
+    },
+    {
+     "cim": "Római számok",
+     "mit": "Felismer és ír római számokat (I, V, X, L, C, D, M).",
+     "epul": [],
+     "pelda": "XIV = 14 (X + IV); XL = 40; CC = 200.",
+     "kerdes": "Mennyi a XXIV?",
+     "feladat": "romai",
+     "feladat_mit": "szam: 24.",
+     "gyakorlo": [
+      {
+       "feladat": "romai",
+       "feladat_mit": "szam: 49."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„L”, „50”], [„C”, „100”], [„D”, „500”], [„M”, „1000”] ]."
+      }
+     ]
+    },
+    {
+     "cim": "Szám többféle alakja",
+     "mit": "Egy számot műveletes alakban is felír.",
+     "epul": [
+      1
+     ],
+     "pelda": "600 = 300 + 300 = 2 · 300 = 1000 − 400.",
+     "kerdes": "Melyik egyenlő 480-nal?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik egyenlő 480-nal?” Opciók: [„500 − 20”, „400 + 800”, „4 · 20”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „6 · 80” (480)"
+      },
+      {
+       "feladat": "szamkocka",
+       "feladat_mit": "osszeg: 18, db: 3."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t9",
+   "temakor": "Számok helyi értékes alakja",
+   "ujjlenyomat": "cfe89efe4d72725f",
+   "lepesek": [
+    {
+     "cim": "Százas, tízes, egyes",
+     "mit": "Háromjegyű számot százasokra, tízesekre, egyesekre bont.",
+     "epul": [],
+     "pelda": "347 = 3 százas + 4 tízes + 7 egyes = 300 + 40 + 7.",
+     "kerdes": "Mennyi 5 százas + 0 tízes + 8 egyes?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „500 + 0 + 8” (508)",
+     "gyakorlo": [
+      {
+       "feladat": "helyiertek",
+       "feladat_mit": "szam: 347."
+      },
+      {
+       "feladat": "szoroban",
+       "feladat_mit": "szamok: [508, 760]."
+      }
+     ]
+    },
+    {
+     "cim": "Helyi érték, alaki érték",
+     "mit": "Megkülönbözteti a számjegy alaki és helyi értékét.",
+     "epul": [
+      1
+     ],
+     "pelda": "A 727-ben a két 7-es alaki értéke 7, de az egyik 700-at, a másik 7-et ér.",
+     "kerdes": "Mennyit ér a 4 a 349-ben?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Mennyit ér a 4 a 349-ben?” Opciók: [„40”, „4”, „400”].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A 905-ben melyik jegy ér 900-at?” Opciók: [„a 9”, „a 0”, „az 5”]."
+      },
+      {
+       "feladat": "helyiertek",
+       "feladat_mit": "szam: 905."
+      }
+     ]
+    },
+    {
+     "cim": "A nulla szerepe",
+     "mit": "Érti, hogy a 0 üres helyiértéket jelöl.",
+     "epul": [
+      1
+     ],
+     "pelda": "406: 4 százas, 0 tízes, 6 egyes – ha a 0-t elhagyjuk, 46 lenne.",
+     "kerdes": "Hogy írjuk: 7 százas és 3 egyes?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „7 százas és 3 egyes” (703)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „9 százas” (900)"
+      },
+      {
+       "feladat": "szoroban",
+       "feladat_mit": "szamok: [406, 70]."
+      }
+     ]
+    },
+    {
+     "cim": "Számok írása, olvasása",
+     "mit": "1000-ig helyesen ír és olvas számokat.",
+     "epul": [
+      3
+     ],
+     "pelda": "háromszázkilenc = 309; hétszáztíz = 710.",
+     "kerdes": "Írd számjegyekkel: négyszázhuszonhárom!",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „négyszázhuszonhárom” (423)",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„hatszázhét”, „607”], [„hatszázhetven”, „670”], [„hetvenhat”, „76”] ]."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „nyolcszáznyolc” (808)"
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t10",
+   "temakor": "Mérőeszköz használata, mérési módszerek",
+   "ujjlenyomat": "dad10f48f60ec2e9",
+   "lepesek": [
+    {
+     "cim": "Hosszúság: mm, cm, dm, m, km",
+     "mit": "Ismeri a hosszúság mértékegységeit és váltószámait.",
+     "epul": [],
+     "pelda": "1 m = 10 dm = 100 cm; 1 cm = 10 mm; 1 km = 1000 m.",
+     "kerdes": "Hány cm 3 m?",
+     "feladat": "mertek",
+     "feladat_mit": "ertek: 3, tol: m, ig: cm.",
+     "gyakorlo": [
+      {
+       "feladat": "mertek",
+       "feladat_mit": "ertek: 40, tol: mm, ig: cm."
+      },
+      {
+       "feladat": "vonalzo",
+       "feladat_mit": "targy: ceruza, hossz: 7.5."
+      }
+     ]
+    },
+    {
+     "cim": "Tömeg: g, dkg, kg",
+     "mit": "Ismeri a tömeg mértékegységeit.",
+     "epul": [],
+     "pelda": "1 kg = 100 dkg; 1 dkg = 10 g. Egy tábla csoki 10 dkg.",
+     "kerdes": "Hány dkg 1 kg 30 dkg?",
+     "feladat": "merlegkg",
+     "feladat_mit": "celok: [1300, 750].",
+     "gyakorlo": [
+      {
+       "feladat": "mertek",
+       "feladat_mit": "ertek: 2, tol: kg, ig: dkg."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik nehezebb: 1 kg toll vagy 1 kg vas?” Opciók: [„egyforma”, „a vas”, „a toll”]."
+      }
+     ]
+    },
+    {
+     "cim": "Űrtartalom: ml, cl, dl, l",
+     "mit": "Ismeri az űrtartalom mértékegységeit.",
+     "epul": [],
+     "pelda": "1 l = 10 dl = 100 cl = 1000 ml; egy pohár kb. 2 dl.",
+     "kerdes": "Hány dl 3 liter?",
+     "feladat": "mertek",
+     "feladat_mit": "ertek: 3, tol: l, ig: dl.",
+     "gyakorlo": [
+      {
+       "feladat": "urmertek",
+       "feladat_mit": "cel: 7."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Egy kanál orvosság inkább…” Opciók: [„5 ml”, „5 l”, „5 dl”]."
+      }
+     ]
+    },
+    {
+     "cim": "Idő: óra, perc, nap, hét, hónap, év",
+     "mit": "Időtartamot számol és órát olvas le.",
+     "epul": [],
+     "pelda": "1 óra = 60 perc; 1 nap = 24 óra; 1 év = 12 hónap.",
+     "kerdes": "Hány perc 2 óra?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „*”, a: 2, b: 60 (120)",
+     "gyakorlo": [
+      {
+       "feladat": "ora",
+       "feladat_mit": "ora: 4, perc: 45."
+      },
+      {
+       "feladat": "naptar",
+       "feladat_mit": "ho: 3, nap: 4, plusz: 9."
+      }
+     ]
+    },
+    {
+     "cim": "Mérés és becslés",
+     "mit": "Megbecsül, aztán mér, és a megfelelő egységet választja.",
+     "epul": [
+      1,
+      2,
+      3
+     ],
+     "pelda": "A tanterem hossza kb. 8 m – méterben mérjük, nem mm-ben.",
+     "kerdes": "Mivel mérnéd egy ceruza hosszát?",
+     "feladat": "valaszt",
+     "feladat_mit": "Kérdés: „Melyik mértékegységben mérnéd a ceruza hosszát?” Opciók: [„cm”, „km”, „kg”].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Párok: [ [„Budapest–Debrecen távolság”, „km”], [„egy alma tömege”, „dkg”], [„egy pohár víz”, „dl”] ]."
+      },
+      {
+       "feladat": "lift",
+       "feladat_mit": "indul: 2, lepes: -5."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t11",
+   "temakor": "Alapműveletek értelmezése",
+   "ujjlenyomat": "f8e2b7a536024cad",
+   "lepesek": [
+    {
+     "cim": "Szorzás jelentése",
+     "mit": "Szorzást egyenlő csoportokként és téglalap-rácsként értelmez.",
+     "epul": [],
+     "pelda": "6 · 4: 6 csoport 4-esével, vagy 6 sor, 4 oszlop.",
+     "kerdes": "Hány négyzet van egy 7 soros, 6 oszlopos táblában?",
+     "feladat": "racs",
+     "feladat_mit": "sor: 7, oszlop: 6.",
+     "gyakorlo": [
+      {
+       "feladat": "csop",
+       "feladat_mit": "n: 5, k: 4."
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 7, b: 6 (42)"
+      }
+     ]
+    },
+    {
+     "cim": "Osztás kétféle jelentése",
+     "mit": "Részekre osztást és bennfoglalást megkülönböztet.",
+     "epul": [
+      1
+     ],
+     "pelda": "24 almát 4 kosárba → 6 egy kosárba (részekre). 24 almából 4-esével → 6 kosár (bennfoglalás).",
+     "kerdes": "35 ceruzából 5-ösével csomagolunk. Hány csomag lesz?",
+     "feladat": "szam",
+     "feladat_mit": "jel: „:”, a: 35, b: 5 (7)",
+     "gyakorlo": [
+      {
+       "feladat": "suti",
+       "feladat_mit": "keksz: 24, gyerek: 6."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „„Hányszor van meg?” – ez melyik?” Opciók: [„bennfoglalás”, „részekre osztás”]."
+      }
+     ]
+    },
+    {
+     "cim": "Maradékos osztás",
+     "mit": "Maradékkal oszt, és a maradékot értelmezi.",
+     "epul": [
+      2
+     ],
+     "pelda": "17 : 5 = 3, maradék 2 (3 · 5 = 15, 17 − 15 = 2).",
+     "kerdes": "Mennyi a maradék: 26 : 4?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „26 : 4 maradéka” (2)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „29 : 6 = 4, maradék …” (5)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „30 gyerek, egy autóba 4 fér. Hány autó kell?” Opciók: [„8”, „7”, „7,5”]."
+      }
+     ]
+    },
+    {
+     "cim": "Szorzótábla 6–9",
+     "mit": "Gyorsan felidézi a 6–9-es szorzótáblát.",
+     "epul": [
+      1
+     ],
+     "pelda": "7 · 8 = 56; 9 · 6 = 54.",
+     "kerdes": "Mennyi 8 · 7?",
+     "feladat": "villam",
+     "feladat_mit": "tablak: [6, 7, 8, 9].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 9, b: 7 (63)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „:”, a: 54, b: 6 (9)"
+      }
+     ]
+    },
+    {
+     "cim": "Írásbeli összeadás és kivonás",
+     "mit": "Háromjegyű számokat írásban összead és kivon.",
+     "epul": [],
+     "pelda": "456 + 378: 6 + 8 = 14, leírom a 4-et, maradt 1…",
+     "kerdes": "Számold ki írásban: 563 + 248!",
+     "feladat": "irasbeli",
+     "feladat_mit": "muveletek: [[563,„+”,248],[702,„-”,365]].",
+     "gyakorlo": [
+      {
+       "feladat": "szamolo",
+       "feladat_mit": "jel: „-”, a: 805, b: 467."
+      },
+      {
+       "feladat": "szamolo",
+       "feladat_mit": "jel: „+”, a: 389, b: 457."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t12",
+   "temakor": "Alapműveletek tulajdonságai",
+   "ujjlenyomat": "ce10def44f07abb6",
+   "lepesek": [
+    {
+     "cim": "Felcserélhetőség, csoportosítás",
+     "mit": "Kihasználja a felcserélhetőséget és a csoportosítást.",
+     "epul": [],
+     "pelda": "25 · 7 · 4 = 25 · 4 · 7 = 100 · 7 = 700.",
+     "kerdes": "Számold ki ügyesen: 5 · 9 · 2!",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „5 · 9 · 2” (90)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „38 + 47 + 62” (147)"
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "állítások: 8 · 6 = 6 · 8 (igaz); 20 : 4 = 4 : 20 (hamis)."
+      }
+     ]
+    },
+    {
+     "cim": "Műveleti sorrend",
+     "mit": "Tudja: zárójel, aztán szorzás/osztás, aztán összeadás/kivonás.",
+     "epul": [
+      1
+     ],
+     "pelda": "4 + 6 · 5 = 4 + 30 = 34; (4 + 6) · 5 = 50.",
+     "kerdes": "Mennyi 20 − 3 · 4?",
+     "feladat": "muveletisor",
+     "feladat_mit": "kifejezesek: [„20 - 3 * 4”, „(8 + 2) * 6”].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „(15 − 5) · 3” (30)"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „36 : 6 + 4” (10)"
+      }
+     ]
+    },
+    {
+     "cim": "Szorzás tagonként",
+     "mit": "Összeget tagonként szoroz.",
+     "epul": [
+      2
+     ],
+     "pelda": "7 · 13 = 7 · 10 + 7 · 3 = 70 + 21 = 91.",
+     "kerdes": "Mennyi 6 · 14 tagonként?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „6 · 10 + 6 · 4” (84)",
+     "gyakorlo": [
+      {
+       "feladat": "racsszorzas",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 8, b: 12 (96)"
+      }
+     ]
+    },
+    {
+     "cim": "Műveletek kapcsolata",
+     "mit": "Ellenőriz a fordított művelettel.",
+     "epul": [
+      1
+     ],
+     "pelda": "56 : 7 = 8, mert 8 · 7 = 56.",
+     "kerdes": "Ha 9 · … = 72, mi a hiányzó szám?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: „9 · … = 72” (8)",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „… : 6 = 7” (42)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyikkel ellenőrzöd: 432 − 159 = 273?” Opciók: [„273 + 159”, „273 − 159”, „432 + 273”]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
     "gyanus_maradt": []
    }
   }

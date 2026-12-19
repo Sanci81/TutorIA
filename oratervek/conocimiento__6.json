@@ -1,0 +1,519 @@
+{
+ "tantargy_fajl": "conocimiento",
+ "tantargy": "Conocimiento del Medio",
+ "evfolyam": 6,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Proyecto de investigación",
+   "ujjlenyomat": "2fa2a7f5e41b4b57",
+   "lepesek": [
+    {
+     "cim": "Pregunta y metodología",
+     "mit": "Formula una pregunta de investigación y elige método.",
+     "epul": [],
+     "pelda": "¿Qué zona del colegio tiene más ruido? Método: medir con una app de decibelios en 3 lugares.",
+     "kerdes": "¿Qué es una buena pregunta de investigación?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Buena pregunta?» Opciones: [«¿Dónde hay más ruido en el colegio?», «¿Me gusta el ruido?»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«pregunta», «metodología», «recogida de datos», «análisis», «difusión»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: hay que decir cómo se tomaron los datos (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Análisis de datos",
+     "mit": "Analiza datos con gráficos y medias.",
+     "epul": [
+      1
+     ],
+     "pelda": "Comedor 75 dB, patio 70 dB, biblioteca 40 dB.",
+     "kerdes": "¿Dónde hay más ruido?",
+     "feladat": "diagram",
+     "feladat_mit": "cim: «Ruido (dB)», adatok: [[«comedor»,75],[«patio»,70],[«biblioteca»,40]].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «diferencia comedor–biblioteca» (35)"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Dónde conviene poner la zona de lectura?» Opciones: [«donde hay menos ruido», «en el comedor»]."
+      }
+     ]
+    },
+    {
+     "cim": "Difusión",
+     "mit": "Comunica los resultados.",
+     "epul": [
+      2
+     ],
+     "pelda": "Presentamos un póster con pregunta, método, resultados y conclusión.",
+     "kerdes": "¿Qué debe incluir el informe?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «El informe incluye…» Opciones: [«pregunta, método, resultados y conclusión», «solo dibujos»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: hay que citar las fuentes (verdadero)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «La conclusión debe…» Opciones: [«basarse en los datos», «inventarse»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Ecosistemas y cambio climático",
+   "ujjlenyomat": "2a09fd7492dd1456",
+   "lepesek": [
+    {
+     "cim": "Efecto invernadero",
+     "mit": "Explica el efecto invernadero.",
+     "epul": [],
+     "pelda": "Ciertos gases (como el CO₂) retienen el calor en la atmósfera, como el cristal de un invernadero.",
+     "kerdes": "¿Qué gas aumenta el efecto invernadero?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué gas?» Opciones: [«dióxido de carbono (CO₂)», «oxígeno», «helio»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«más CO₂», «la Tierra se calienta»], [«se talan bosques», «menos CO₂ absorbido»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los árboles absorben CO₂ (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Cambio climático",
+     "mit": "Conoce sus efectos.",
+     "epul": [
+      1
+     ],
+     "pelda": "Más olas de calor, sequías, deshielo de glaciares, subida del nivel del mar.",
+     "kerdes": "¿Cuál es un efecto del cambio climático?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Efecto del cambio climático:» Opciones: [«más sequías», «más dinosaurios»].",
+     "gyakorlo": [
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: 40."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el deshielo sube el nivel del mar (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Acción local",
+     "mit": "Propone acciones sostenibles.",
+     "epul": [
+      2
+     ],
+     "pelda": "Ir andando al cole, reciclar, ahorrar luz y agua, plantar árboles.",
+     "kerdes": "¿Qué acción ayuda?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«ayuda al clima», «no ayuda»], elementos: ir en bici, dejar luces encendidas, plantar árboles, tirar comida.",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué contamina menos?» Opciones: [«ir andando», «ir en coche solo»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: pequeñas acciones de muchos tienen efecto (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Salud, emociones y decisiones",
+   "ujjlenyomat": "96992d2456262944",
+   "lepesek": [
+    {
+     "cim": "Salud mental",
+     "mit": "Reconoce emociones y pide ayuda.",
+     "epul": [],
+     "pelda": "Estar triste es normal; si dura mucho, hablar con un adulto de confianza ayuda.",
+     "kerdes": "¿Qué haces si llevas días muy triste?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Días muy triste:» Opciones: [«hablarlo con un adulto de confianza», «no contarlo nunca»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: pedir ayuda es una muestra de fuerza (verdadero)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«hago deporte», «me siento mejor»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Adicciones",
+     "mit": "Conoce riesgos del tabaco, alcohol y pantallas.",
+     "epul": [
+      1
+     ],
+     "pelda": "El tabaco daña los pulmones; abusar de las pantallas quita sueño.",
+     "kerdes": "¿Qué órgano daña más el tabaco?",
+     "feladat": "szervek",
+     "feladat_mit": "szervek: [«tüdő», «szív», «gyomor», «agy»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el tabaco es perjudicial para la salud (verdadero); usar el móvil toda la noche ayuda a dormir (falso)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Antes de dormir es mejor…» Opciones: [«dejar el móvil», «jugar en el móvil»]."
+      }
+     ]
+    },
+    {
+     "cim": "Publicidad con espíritu crítico",
+     "mit": "Analiza anuncios.",
+     "epul": [
+      2
+     ],
+     "pelda": "«¡Con estas zapatillas correrás más rápido!» – es un mensaje para vender, no una prueba.",
+     "kerdes": "¿Qué busca un anuncio?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Un anuncio busca…» Opciones: [«que compres», «informarte siempre de la verdad»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: ««¡9 de cada 10 lo prefieren!» ¿Qué preguntas?» Opciones: [«¿quién lo dice y a cuántos preguntaron?», «nada, lo compro»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: algunos anuncios exageran (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Física y química cotidianas",
+   "ujjlenyomat": "cb7d31a938451eb7",
+   "lepesek": [
+    {
+     "cim": "Mezclas y disoluciones",
+     "mit": "Distingue mezcla y disolución y cómo separarlas.",
+     "epul": [],
+     "pelda": "Arena y agua: se separa filtrando. Sal en agua: disolución; se separa evaporando.",
+     "kerdes": "¿Cómo separas la sal del agua?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Separar sal y agua:» Opciones: [«evaporando el agua», «con un imán»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«mezcla (se ve)», «disolución (no se ve)»], elementos: arena y agua, sal en agua, lentejas y arroz, azúcar en leche."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«arena y agua», «filtrar»], [«sal y agua», «evaporar»], [«hierro y arena», «imán»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Reacción química",
+     "mit": "Reconoce cambios químicos.",
+     "epul": [
+      1
+     ],
+     "pelda": "Al quemar papel se forma ceniza: es un cambio químico (no se vuelve atrás). Derretir hielo es un cambio físico.",
+     "kerdes": "¿Qué es un cambio químico?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«cambio físico», «cambio químico»], elementos: derretir hielo, quemar papel, oxidarse un clavo, romper un vaso, cocinar un huevo.",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: cocinar un huevo es un cambio químico (verdadero)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «La oxidación del hierro es…» Opciones: [«química», «física»]."
+      }
+     ]
+    },
+    {
+     "cim": "Fuerza, presión, luz y sonido",
+     "mit": "Explica fenómenos cotidianos.",
+     "epul": [],
+     "pelda": "Un cuchillo afilado corta mejor (más presión); el sonido no viaja en el vacío.",
+     "kerdes": "¿Por qué corta mejor un cuchillo afilado?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Corta mejor porque…» Opciones: [«concentra la fuerza en menos superficie», «pesa más»].",
+     "gyakorlo": [
+      {
+       "feladat": "lezer",
+       "feladat_mit": "nehezseg: 2."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la luz viaja más rápido que el sonido (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Tecnología, datos y sociedad digital",
+   "ujjlenyomat": "f395799d9099e5e3",
+   "lepesek": [
+    {
+     "cim": "Identidad digital y privacidad",
+     "mit": "Protege sus datos personales.",
+     "epul": [],
+     "pelda": "No publico mi dirección ni mi colegio; uso contraseñas seguras.",
+     "kerdes": "¿Qué dato no debes publicar?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «No publiques…» Opciones: [«tu dirección», «tu color favorito»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Contraseña más segura?» Opciones: [«Gato!Luna-27», «1234», «mi nombre»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: no se comparte la contraseña con amigos (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Inteligencia artificial",
+     "mit": "Sabe qué es la IA y que puede equivocarse.",
+     "epul": [
+      1
+     ],
+     "pelda": "Una IA aprende de muchos datos; puede equivocarse, así que comprobamos lo que dice.",
+     "kerdes": "¿Qué haces con una respuesta de una IA?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Una respuesta de IA…» Opciones: [«la compruebo en otras fuentes», «la creo siempre»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la IA puede equivocarse (verdadero)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Para aprender, una IA usa…» Opciones: [«muchos datos», «magia»]."
+      }
+     ]
+    },
+    {
+     "cim": "Desinformación",
+     "mit": "Detecta noticias falsas.",
+     "epul": [
+      2
+     ],
+     "pelda": "Comprobar la fuente, la fecha y si otros medios lo cuentan.",
+     "kerdes": "¿Qué haces ante una noticia sorprendente?",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«mirar quién lo publica», «buscar la fecha», «comparar con otras fuentes», «decidir si compartir»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los titulares exagerados suelen ser sospechosos (verdadero)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: ««Reenvía esto a 10 amigos o pasará algo malo»:» Opciones: [«no lo reenvío, es un bulo», «lo reenvío»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "España y el mundo actual",
+   "ujjlenyomat": "83d420cc25ea2192",
+   "lepesek": [
+    {
+     "cim": "La Constitución",
+     "mit": "Sabe que la Constitución de 1978 es la ley principal.",
+     "epul": [],
+     "pelda": "La Constitución española de 1978 reconoce derechos y organiza el Estado.",
+     "kerdes": "¿De qué año es la Constitución española?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «año de la Constitución» (1978)",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la Constitución es la ley más importante (verdadero)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «La Constitución…» Opciones: [«reconoce derechos y deberes», «es un cuento»]."
+      }
+     ]
+    },
+    {
+     "cim": "La Unión Europea",
+     "mit": "Conoce la UE y el euro.",
+     "epul": [
+      1
+     ],
+     "pelda": "España es miembro de la UE desde 1986; muchos países usan el euro.",
+     "kerdes": "¿Qué moneda se usa en España?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Moneda de España:» Opciones: [«el euro», «el dólar»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«España», «Madrid»], [«Francia», «París»], [«Italia», «Roma»], [«Hungría», «Budapest»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: Hungría es miembro de la UE (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Globalización y diversidad",
+     "mit": "Valora la diversidad cultural.",
+     "epul": [
+      2
+     ],
+     "pelda": "Un móvil se diseña en un país y se monta en otro; en clase hay compañeros de muchos orígenes.",
+     "kerdes": "¿Qué es la diversidad cultural?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Diversidad cultural es…» Opciones: [«convivir personas de culturas distintas», «que todos sean iguales»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la diversidad enriquece (verdadero)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«comercio entre países», «productos de todo el mundo»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Retos del mundo y compromiso",
+   "ujjlenyomat": "7782dd343e9b3957",
+   "lepesek": [
+    {
+     "cim": "Los ODS",
+     "mit": "Conoce los Objetivos de Desarrollo Sostenible.",
+     "epul": [],
+     "pelda": "La ONU propuso 17 objetivos: fin de la pobreza, educación de calidad, acción por el clima…",
+     "kerdes": "¿Cuántos son los ODS?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «número de ODS» (17)",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Un ODS es…» Opciones: [«educación de calidad», «tener más juguetes»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: los ODS buscan un mundo más justo (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Desigualdad y cooperación",
+     "mit": "Reconoce desigualdades y cómo cooperar.",
+     "epul": [
+      1
+     ],
+     "pelda": "No todos los niños del mundo pueden ir a la escuela; las ONG cooperan.",
+     "kerdes": "¿Qué es cooperar?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Cooperar es…» Opciones: [«ayudarnos para mejorar», «competir siempre»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: en el mundo hay niños sin escuela (verdadero)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«hay agua potable», «menos enfermedades»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Acción ciudadana",
+     "mit": "Planifica una pequeña campaña.",
+     "epul": [
+      2
+     ],
+     "pelda": "Campaña de recogida de material escolar para otra escuela.",
+     "kerdes": "Ordena los pasos de una campaña solidaria.",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«elegir el reto», «planificar», «difundir», «realizar», «evaluar»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: evaluar ayuda a mejorar la próxima vez (verdadero)."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Una buena campaña…» Opciones: [«tiene un objetivo claro», «no tiene plan»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}

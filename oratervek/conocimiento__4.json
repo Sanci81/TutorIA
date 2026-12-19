@@ -1,0 +1,540 @@
+{
+ "tantargy_fajl": "conocimiento",
+ "tantargy": "Conocimiento del Medio",
+ "evfolyam": 4,
+ "nyelv": null,
+ "keszult": "2026-12-19",
+ "keszito_modell": "claude (kézzel, a kerettanterv szövege alapján; Sándor kérésére, 2026-12-19)",
+ "temakorok": [
+  {
+   "temakor_id": "t0",
+   "temakor": "Investigación y comunicación científica",
+   "ujjlenyomat": "fd4917e9aafb5543",
+   "lepesek": [
+    {
+     "cim": "Diseñar un experimento",
+     "mit": "Planifica un experimento cambiando una sola variable.",
+     "epul": [],
+     "pelda": "¿Influye la sal en la flotación de un huevo? Dos vasos iguales: uno con sal, otro sin sal.",
+     "kerdes": "¿Qué cambias en el experimento del huevo?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué variable cambias?» Opciones: [«la cantidad de sal», «el tamaño del vaso y la sal», «todo»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«pregunta», «hipótesis», «experimento», «registro de datos», «conclusión»]."
+      },
+      {
+       "feladat": "uszik",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Registro riguroso",
+     "mit": "Anota los datos en una tabla con unidades.",
+     "epul": [
+      1
+     ],
+     "pelda": "Día 1: 2 cm; día 3: 5 cm; día 5: 9 cm (altura de la planta).",
+     "kerdes": "¿Qué falta en «la planta mide 5»?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: ««La planta mide 5». ¿Qué falta?» Opciones: [«la unidad (cm)», «el color», «nada»].",
+     "gyakorlo": [
+      {
+       "feladat": "homero",
+       "feladat_mit": "fok: 18."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: hay que escribir siempre la unidad (verdadero); se puede cambiar un dato si no nos gusta (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Gráfico y comunicación",
+     "mit": "Representa resultados y los explica.",
+     "epul": [
+      2
+     ],
+     "pelda": "Un gráfico de barras muestra qué vaso tuvo más evaporación.",
+     "kerdes": "¿Qué vaso perdió más agua?",
+     "feladat": "diagram",
+     "feladat_mit": "cim: «Agua evaporada (ml)», adatok: [[«☀️ sol»,40],[«🌥️ sombra»,15],[«🏠 dentro»,10]].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Conclusión:» Opciones: [«Al sol se evapora más agua», «La sombra evapora más»]."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«más calor», «más evaporación»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t1",
+   "temakor": "Seres vivos y biodiversidad",
+   "ujjlenyomat": "b032c6a17de76aca",
+   "lepesek": [
+    {
+     "cim": "Biodiversidad",
+     "mit": "Explica qué es la biodiversidad.",
+     "epul": [],
+     "pelda": "Biodiversidad = la variedad de seres vivos de un lugar: plantas, animales, hongos…",
+     "kerdes": "¿Dónde hay más biodiversidad?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Dónde hay más biodiversidad?» Opciones: [«en un bosque», «en un aparcamiento»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«planta», «animal», «hongo»], elementos: encina, lince, champiñón, águila, romero, seta."
+      },
+      {
+       "feladat": "elohely",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Especies amenazadas",
+     "mit": "Conoce especies en peligro y por qué.",
+     "epul": [
+      1
+     ],
+     "pelda": "El lince ibérico estuvo a punto de extinguirse por la falta de conejos y la pérdida de su hábitat.",
+     "kerdes": "¿Qué animal ibérico estuvo en peligro de extinción?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué animal ibérico estuvo muy amenazado?» Opciones: [«lince ibérico», «gato doméstico», «gallina»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«se destruye su hábitat», «la especie desaparece»], [«se protege el espacio», «la población se recupera»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: la extinción es para siempre (verdadero); cazar especies protegidas está permitido (falso)."
+      }
+     ]
+    },
+    {
+     "cim": "Espacios protegidos",
+     "mit": "Sabe para qué sirven los parques naturales.",
+     "epul": [
+      2
+     ],
+     "pelda": "Doñana es un espacio protegido en Andalucía donde viven aves y el lince.",
+     "kerdes": "¿Para qué sirve un parque natural?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Para qué sirve un parque natural?» Opciones: [«para proteger la naturaleza», «para construir casas», «para cazar»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: Doñana es un espacio protegido (verdadero)."
+      },
+      {
+       "feladat": "tapl",
+       "feladat_mit": "lanc: [[«🌾»,«hierba»],[«🐰»,«conejo»],[«🐆»,«lince»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t2",
+   "temakor": "Salud y hábitos",
+   "ujjlenyomat": "ce0a0f000f747ec8",
+   "lepesek": [
+    {
+     "cim": "Nutrientes y dieta equilibrada",
+     "mit": "Clasifica alimentos y arma un menú equilibrado.",
+     "epul": [],
+     "pelda": "Plato equilibrado: mitad verduras y fruta, un cuarto cereales, un cuarto proteínas; agua para beber.",
+     "kerdes": "¿Qué es mejor para beber en la comida?",
+     "feladat": "tanyer",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«a diario», «de vez en cuando»], elementos: fruta, bollería, legumbres, golosinas, verduras."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué bebida es más sana?» Opciones: [«agua», «refresco azucarado»]."
+      }
+     ]
+    },
+    {
+     "cim": "Prevención de enfermedades",
+     "mit": "Conoce hábitos que previenen enfermedades.",
+     "epul": [
+      1
+     ],
+     "pelda": "Lavarse las manos, vacunarse, dormir bien, hacer ejercicio.",
+     "kerdes": "¿Cuándo hay que lavarse las manos?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Cuándo lavarse las manos?» Opciones: [«antes de comer y después del baño», «solo los domingos»].",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«mojar», «enjabonar», «frotar», «aclarar», «secar»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: dormir poco no afecta a la salud (falso); el ejercicio fortalece el corazón (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Salud emocional",
+     "mit": "Reconoce emociones y formas de gestionarlas.",
+     "epul": [],
+     "pelda": "Si estoy enfadado, respiro hondo y lo hablo con alguien de confianza.",
+     "kerdes": "¿Qué puedes hacer si estás muy triste?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Si estás muy triste…» Opciones: [«hablar con alguien de confianza», «guardarlo siempre», «romper algo»].",
+     "gyakorlo": [
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: todas las emociones son normales (verdadero); pedir ayuda es de débiles (falso)."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«respiro hondo», «me calmo»], [«lo hablo», «me siento mejor»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Primeros auxilios básicos",
+     "mit": "Sabe qué hacer ante una emergencia.",
+     "epul": [
+      3
+     ],
+     "pelda": "Ante una emergencia: mantener la calma, avisar a un adulto y llamar al 112.",
+     "kerdes": "¿A qué número se llama en una emergencia en España?",
+     "feladat": "szam",
+     "feladat_mit": "muvelet: «número de emergencias» (112)",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«mantener la calma», «avisar a un adulto», «llamar al 112», «explicar dónde estás»]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Pequeña herida: ¿qué haces primero?» Opciones: [«lavarla con agua», «ponerle tierra»]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t3",
+   "temakor": "Fuerzas, energía y máquinas",
+   "ujjlenyomat": "bec28ae5cb5497de",
+   "lepesek": [
+    {
+     "cim": "Fuerzas y efectos",
+     "mit": "Una fuerza puede mover, parar o deformar.",
+     "epul": [],
+     "pelda": "Empujar mueve el carro; apretar una pelota la deforma.",
+     "kerdes": "¿Qué hace una fuerza al chutar un balón?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Al chutar el balón la fuerza…» Opciones: [«lo pone en movimiento», «lo vuelve más pesado»].",
+     "gyakorlo": [
+      {
+       "feladat": "magnes",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«empujar», «tirar»], elementos: abrir un cajón, cerrar la puerta empujando, arrastrar una mochila, chutar."
+      }
+     ]
+    },
+    {
+     "cim": "Circuito eléctrico",
+     "mit": "Monta un circuito con pila, cable y bombilla.",
+     "epul": [
+      1
+     ],
+     "pelda": "La bombilla se enciende solo si el circuito está cerrado.",
+     "kerdes": "¿Cuándo se enciende la bombilla?",
+     "feladat": "aramkor",
+     "feladat_mit": "kapcsolas: soros.",
+     "gyakorlo": [
+      {
+       "feladat": "vezeto",
+       "feladat_mit": "—"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Qué material conduce la electricidad?» Opciones: [«el cobre», «el plástico», «la madera»]."
+      }
+     ]
+    },
+    {
+     "cim": "Energías renovables",
+     "mit": "Explica las energías renovables y la transformación de energía.",
+     "epul": [
+      2
+     ],
+     "pelda": "Placa solar: luz → electricidad; molino: viento → electricidad.",
+     "kerdes": "¿Qué energía produce una placa solar?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Placa solar: luz →» Opciones: [«electricidad», «sonido», «agua»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«renovable», «no renovable»], elementos: solar, eólica, petróleo, carbón, hidráulica."
+      },
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«molino», «eólica»], [«placa», «solar»], [«presa», «hidráulica»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t4",
+   "temakor": "Diseño y robótica",
+   "ujjlenyomat": "281f2fc67d0ce808",
+   "lepesek": [
+    {
+     "cim": "El reto de diseño",
+     "mit": "Define el problema antes de construir.",
+     "epul": [],
+     "pelda": "Reto: un comedero para pájaros con materiales reciclados.",
+     "kerdes": "¿Qué haces primero en un reto de diseño?",
+     "feladat": "sorrend",
+     "feladat_mit": "elementos: [«entender el problema», «idear», «construir un prototipo», «probar», «mejorar»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Un prototipo es…» Opciones: [«una primera versión para probar», «el producto final perfecto»]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: probar y mejorar es parte del diseño (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Sensores",
+     "mit": "Sabe qué detecta un sensor.",
+     "epul": [
+      1
+     ],
+     "pelda": "Un sensor de luz enciende la farola cuando oscurece.",
+     "kerdes": "¿Qué sensor usa la puerta automática del súper?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «La puerta automática detecta…» Opciones: [«movimiento», «sabor», «olor»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«sensor de luz», «farola»], [«sensor de movimiento», «puerta automática»], [«termostato», «calefacción»]]."
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«oscurece», «se enciende la farola»]]."
+      }
+     ]
+    },
+    {
+     "cim": "Condicionales",
+     "mit": "Usa «si… entonces…» al programar.",
+     "epul": [
+      2
+     ],
+     "pelda": "SI hay obstáculo ENTONCES gira; SI NO avanza.",
+     "kerdes": "El robot detecta una pared. ¿Qué hace con «si hay pared, gira»?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Con «si hay pared, gira», el robot ve una pared:» Opciones: [«gira», «sigue recto», «se apaga»].",
+     "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: ««Si llueve, coge paraguas». Hoy llueve:» Opciones: [«cojo paraguas», «no cojo nada»]."
+      },
+      {
+       "feladat": "carroll",
+       "feladat_mit": "a: «tiene ruedas», b: «tiene motor» – elementos: coche (1,1), bici (1,0), barco (0,1), mesa (0,0)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t5",
+   "temakor": "Historia de España: grandes etapas",
+   "ujjlenyomat": "c50e81fa0aecbf98",
+   "lepesek": [
+    {
+     "cim": "Las grandes etapas",
+     "mit": "Ordena Prehistoria, Edad Antigua, Media, Moderna y Contemporánea.",
+     "epul": [],
+     "pelda": "Prehistoria (cuevas de Altamira) → Antigua (romanos) → Media (castillos) → Moderna → Contemporánea.",
+     "kerdes": "Ordena las etapas.",
+     "feladat": "korszak",
+     "feladat_mit": "—",
+     "gyakorlo": [
+      {
+       "feladat": "sorrend",
+       "feladat_mit": "elementos: [«Prehistoria», «Edad Antigua», «Edad Media», «Edad Moderna», «Edad Contemporánea»]."
+      },
+      {
+       "feladat": "idorend",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Patrimonio de cada etapa",
+     "mit": "Relaciona monumentos con su etapa.",
+     "epul": [
+      1
+     ],
+     "pelda": "Altamira – Prehistoria; acueducto de Segovia – romanos; Alhambra – Edad Media.",
+     "kerdes": "¿De qué etapa es el acueducto de Segovia?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «Acueducto de Segovia:» Opciones: [«Edad Antigua (romanos)», «Prehistoria», «Edad Contemporánea»].",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«Altamira», «Prehistoria»], [«acueducto de Segovia», «Edad Antigua»], [«Alhambra», «Edad Media»]]."
+      },
+      {
+       "feladat": "kivolt",
+       "feladat_mit": "—"
+      }
+     ]
+    },
+    {
+     "cim": "Línea del tiempo",
+     "mit": "Sitúa hechos en la línea del tiempo.",
+     "epul": [
+      1
+     ],
+     "pelda": "1492: llegada de Colón a América, comienzo de la Edad Moderna.",
+     "kerdes": "¿En qué siglo está el año 1492?",
+     "feladat": "szazad",
+     "feladat_mit": "evek: [1492, 711, 1812, 1978].",
+     "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «siglo del año 1492» (15)"
+      },
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«los romanos llegan a Hispania», «se construyen calzadas»]]."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  },
+  {
+   "temakor_id": "t6",
+   "temakor": "Retos globales y consumo",
+   "ujjlenyomat": "75d6090adc4ca66a",
+   "lepesek": [
+    {
+     "cim": "Consumo responsable",
+     "mit": "Distingue necesidad y capricho.",
+     "epul": [],
+     "pelda": "Comprar lo necesario y reutilizar reduce residuos.",
+     "kerdes": "¿Qué es consumo responsable?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Qué es consumo responsable?» Opciones: [«comprar solo lo necesario», «comprar todo lo que veo»].",
+     "gyakorlo": [
+      {
+       "feladat": "csoport",
+       "feladat_mit": "Grupos: [«necesidad», «capricho»], elementos: agua, zapatillas de moda nuevas cada mes, comida, abrigo en invierno, golosinas."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: reutilizar ahorra recursos (verdadero)."
+      }
+     ]
+    },
+    {
+     "cim": "Residuos y reciclaje",
+     "mit": "Separa residuos en su contenedor.",
+     "epul": [
+      1
+     ],
+     "pelda": "Amarillo: envases; azul: papel; verde: vidrio; marrón: orgánico.",
+     "kerdes": "¿En qué contenedor va una botella de vidrio?",
+     "feladat": "csoport",
+     "feladat_mit": "Grupos: [«amarillo», «azul», «verde»], elementos: lata, periódico, botella de vidrio, brik, caja de cartón, tarro.",
+     "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«amarillo», «envases»], [«azul», «papel»], [«verde», «vidrio»]]."
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Las tres R son…» Opciones: [«reducir, reutilizar, reciclar», «romper, regalar, recoger»]."
+      }
+     ]
+    },
+    {
+     "cim": "Huella ecológica y comercio justo",
+     "mit": "Entiende el impacto de lo que consumimos.",
+     "epul": [
+      2
+     ],
+     "pelda": "Un producto que viaja miles de km gasta más energía; el comercio justo paga bien a quien produce.",
+     "kerdes": "¿Qué tiene menos huella: fruta local o fruta traída en avión?",
+     "feladat": "valaszt",
+     "feladat_mit": "Pregunta: «¿Menos huella?» Opciones: [«fruta local de temporada», «fruta traída en avión»].",
+     "gyakorlo": [
+      {
+       "feladat": "okozat",
+       "feladat_mit": "parok: [[«usamos el coche para todo», «más contaminación»], [«vamos andando», «menos huella»]]."
+      },
+      {
+       "feladat": "igazhamis",
+       "feladat_mit": "afirmaciones: el comercio justo paga un precio digno al productor (verdadero)."
+      }
+     ]
+    }
+   ],
+   "tenyellenorzes": {
+    "modell": "claude",
+    "javitasok": [],
+    "gyanus_maradt": []
+   }
+  }
+ ]
+}
