@@ -4717,6 +4717,30 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
 
     tipus = str(adat.get("tipus") or "").strip().lower()
 
+    # fix372 (12-20): Sándor döntése – írásbeli összeadásnál/kivonásnál
+    # MINDIG a meglévő oszlopos számoló (szamolo) jelenjen meg: a maradék a
+    # felső kis négyzetbe kerül, jobbról balra tölti ki. A régi, billentyűzetes
+    # „irasbeli” lépésenkénti felületet ezért ide irányítjuk át.
+    if tipus == "irasbeli":
+        _m = None
+        _ny = adat.get("muveletek")
+        if isinstance(_ny, list) and _ny and isinstance(_ny[0], (list, tuple)) and len(_ny[0]) == 3:
+            _m = list(_ny[0])
+        elif adat.get("a") is not None and adat.get("b") is not None:
+            _m = [adat.get("a"), adat.get("jel") or "+", adat.get("b")]
+        if _m is None:
+            _jegy = 4 if (grade or 3) >= 4 else 3
+            _lo, _hi = 10 ** (_jegy - 1), 10 ** _jegy - 1
+            _a, _b = random.randint(_lo, _hi), random.randint(_lo, _hi)
+            if random.random() < 0.5:
+                _m = [max(_a, _b), "-", min(_a, _b) if _a != _b else _lo]
+            else:
+                _m = [_a, "+", _b]
+        _j = str(_m[1]).strip()
+        _j = "-" if _j in ("-", "−", "–") else "+"
+        adat = {"tipus": "szamolo", "jel": _j, "a": _m[0], "b": _m[2]}
+        tipus = "szamolo"
+
     if tipus == "szamolo":
         _jel = _FELADAT_JELEK.get(str(adat.get("jel") or "").strip())
         # OSZTÁSNÁL AZ OSZLOPOS TÁBLA ÉRTELMETLEN. A 7200 : 100 nem oszlopos
@@ -15667,6 +15691,17 @@ def _call_ai_for_quiz(
     else:
         q_count = max(8, min(15, round(8 + (ora_szam / max_ora) * 7)))
     material = (topic_text or topic_name)[:10000]
+    # fix372 (12-20): Sándor tesztje – az „Írásbeli összeadás és kivonás”
+    # szintfelmérőjében SZORZÁS is volt, mert a szövegben „írásbeli
+    # műveletek” áll. Csak a témakör nevében szereplő anyagot kérdezzük.
+    if active_curr == "ES":
+        material = ("TEMA: " + str(topic_name) + ". REGLA ESTRICTA: pregunta SOLO lo que dice el nombre del tema. "
+                    "Si el tema es suma y resta, NO pongas multiplicaciones ni divisiones (y al revés). "
+                    "Nada de temas posteriores.\n\n" + material)
+    else:
+        material = ("TÉMAKÖR: " + str(topic_name) + ". SZIGORÚ SZABÁLY: CSAK azt kérdezd, ami a témakör nevében áll. "
+                    "Ha a témakör összeadás és kivonás, NE legyen benne szorzás vagy osztás (és fordítva). "
+                    "Későbbi témakör anyaga nem kerülhet bele.\n\n" + material)
 
     is_foreign_language = szokincs is not None or bool(language and language.strip())
 

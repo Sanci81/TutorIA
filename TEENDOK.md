@@ -2554,3 +2554,10 @@ Tervezett elemek:
 - [ ] suruseg: a képek nem jók; az „úszik/elmerül” résznél a kocka oldalról, félig lóg be az üvegbe – felülről kell beleesnie, és teljesen a vízbe/víz tetejére kerülnie.
 - [x] KÉSZ 12-19: koord (ES) ellenőrizve – a piros pöttyök Sándor rossz koppintásai voltak (x=6 oszlop), a feladat jól működik.
 - [ ] VÁROS: Sándor szerint kaotikus, nem életszerű; a körforgalom sablonos; a busz néha az út közepén megfordul. Döntés kell, hogyan tovább (lásd beszélgetés 12-19).
+
+## 2026-12-20 – Sándor próba-tesztje 2.
+- [x] KÉSZ 12-20 (fix372): írásbeli összeadás/kivonás az órán MINDIG a meglévő oszlopos számolóval jelenik meg (maradék a felső kis négyzetbe, jobbról balra). A billentyűzetes „irasbeli” lépésenkénti felületet a szerver átirányítja. (A Feladat-próbában az „irasbeli” név alatt még a régi látszik – azt nem kell használni.) HU+ES.
+- [x] KÉSZ 12-20 (fix372): szintfelmérő/leckezáró csak a témakör nevében szereplő anyagot kérdezheti (az „Írásbeli összeadás és kivonás” tesztben szorzás volt). HU+ES.
+- [ ] 3D-generátor: Sándornak a MESHY tetszik (és a Rodin), nem a Tripo. Előfizetés csak az ő OK-jával.
+- [ ] VÁROS ÁTÉPÍTÉS (Sándor 12-20): körforgalom maradjon, de valódi: NAGYOBB, közepén virágok/pálmafa; az autóknak CÉLJUK van (bolt, munka), odamennek, leparkolnak (út menti parkolás a boltoknál), aztán továbbmennek; NAPPAL/ESTE a valódi idő szerint, napkelte/napnyugta a hely szerint, este égnek a lámpák és az autók lámpái. GDPR: a helyet NEM GPS-ből, hanem a böngésző időzónájából számoljuk, semmit nem mentünk. Sándor küld fotót egy körforgalomról.
+- [ ] sebesseg: repülő égen, felhők, fel- és leszállás. suruseg: a kocka felülről essen a vízbe.
