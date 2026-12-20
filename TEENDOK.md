@@ -2546,3 +2546,11 @@ Tervezett elemek:
 - KÉSZ 2026-12-19 (02:10): ÓRATERVEK – CONOCIMIENTO 5–6.º curso (14 témakör). A Conocimiento 1–6. évfolyam összes óraterve kész.
 - KÉSZ 2026-12-19 (02:00): ÓRATERVEK – TERMÉSZETTUDOMÁNY 5. osztály (8 témakör).
 - NYITOTT: Természettudomány 6., ezután Környezetismeret 1–2 / Conocimiento 1–2, majd magyar nyelv és irodalom / Lengua.
+
+## 2026-12-19 este – Sándor próba-tesztje
+- [x] KÉSZ 12-19 (fix369): HU/ES váltás – a kézi választás most a munkamenet végéig MINDEN gyerekre érvényes (eddig csak az első megnyitott gyerekre; a második gyerek régi mentése visszaváltott spanyolra).
+- [x] KÉSZ 12-19 (fix370): aranyos – a jó „Egyenes / Fordított” gomb most kizöldül, kiírja „Igen, egyenes/fordított arányosság!”, és 1,6 mp múlva jön a szám. HU+ES.
+- [ ] sebesseg: a repülő autóúton megy – égbolt, felhők, fel- és leszállás kell (a többi jármű maradhat úton).
+- [ ] suruseg: a képek nem jók; az „úszik/elmerül” résznél a kocka oldalról, félig lóg be az üvegbe – felülről kell beleesnie, és teljesen a vízbe/víz tetejére kerülnie.
+- [x] KÉSZ 12-19: koord (ES) ellenőrizve – a piros pöttyök Sándor rossz koppintásai voltak (x=6 oszlop), a feladat jól működik.
+- [ ] VÁROS: Sándor szerint kaotikus, nem életszerű; a körforgalom sablonos; a busz néha az út közepén megfordul. Döntés kell, hogyan tovább (lásd beszélgetés 12-19).

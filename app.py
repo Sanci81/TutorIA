@@ -887,15 +887,12 @@ def set_language(lang_code):
                 database.update_child_curriculum(child_id, session["parent_id"], curriculum)
             except Exception:
                 pass  # nem kritikus, ha nem sikerül
-            session.pop("kezi_tanterv", None)
-        elif session.get("parent_id"):
-            # fix367 (12-19): HU/ES VÁLTÁS GYEREK NÉLKÜL. Belépés után a szülő
-            # még nem nyitott meg gyereket (nincs chat_child_id), és a
-            # vezérlőpulton átvált (pl. ES → HU). Eddig ez a gyereknél NEM
-            # mentődött, ezért amikor utána megnyitotta a tantárgyakat, a
-            # _sync_switch_on_child_change a gyerek RÉGI (spanyol) tantervét
-            # állította vissza – és a spanyol lecke nyílt meg. Most a kézi
-            # választást megjegyezzük, és a következő gyereknél ez győz.
+        if session.get("parent_id"):
+            # fix367 + fix369 (12-19): a szülő KÉZI választása a munkamenet
+            # végéig érvényes MINDEN gyerekre. Sándor tesztje: HU→ES→HU váltás
+            # után egy MÁSIK gyereket (4. osztályost) választott, és az ő régi
+            # mentése (ES) visszaváltotta az oldalt spanyolra. Most a
+            # _sync_switch_on_child_change ezt a kézi választást használja.
             session["kezi_tanterv"] = "ES" if lang_code == "es" else "HU"
 
     old_curriculum = _active_curriculum()
@@ -1245,8 +1242,9 @@ def _sync_switch_on_child_change(child: dict) -> None:
     saved = child.get("curriculum")
     # fix367 (12-19): ha a szülő gyerek nélkül váltott HU/ES között (lásd
     # set_language), az ő KÉZI választása erősebb a gyerek régi mentésénél.
-    # Ezt elmentjük a gyerekhez is, és csak egyszer használjuk fel.
-    kezi = session.pop("kezi_tanterv", None)
+    # Ezt elmentjük a gyerekhez is. fix369: NEM csak egyszer – a munkamenet
+    # végéig minden gyerekre érvényes (kijelentkezéskor törlődik a session).
+    kezi = session.get("kezi_tanterv")
     if kezi in ("HU", "ES") and _csomag_engedi_tantervet(kezi):
         if kezi != saved and session.get("parent_id"):
             try:
