@@ -6,7 +6,7 @@ from shapely.geometry import LineString, Polygon, Point, MultiPolygon, box
 from shapely.ops import unary_union, nearest_points, linemerge
 from shapely import affinity, set_precision, STRtree
 T, G, MER = [json.load(open(p)) for p in sys.argv[1:4]]
-JW, WO, FR = 5.2, 3.4, 5.5      # járda szélessége, a gyalogos vonal távolsága az út szélétől, saroklekerekítés sugara
+JW, WO, FR = 5.2, 3.4, 8.0      # járda szélessége, a gyalogos vonal távolsága az út szélétől, saroklekerekítés sugara
 half = lambda e: 3.25 if e['busz'] or e['oneway'] else 7.25 if e['kind'] == 'fo' else 6.0
 E = G['edges']
 def ell(rb, ex): return affinity.translate(affinity.rotate(affinity.scale(Point(0, 0).buffer(1, 64), rb['rx'] + ex, rb['ry'] + ex), rb['rot'], (0, 0), use_radians=True), rb['x'], rb['y'])
@@ -25,7 +25,7 @@ for e in E:
         if e[k]['type'] == 'j': nodes.setdefault(e[k]['id'], []).append((half(e), p))
 road += [Point(v[0][1]).buffer(max(h for h, _ in v), 24) for v in nodes.values()]
 road += [ell(rb, 12.5) for rb in G['RB']] + [LineString(l['pl']).buffer(1.7) for l in G['lanes'] if l['type'] != 'sav']
-A = closing(unary_union(road), FR); A = A.union(unary_union([closing(A, 10).intersection(ell(rb, 26)) for rb in G['RB']])) # körforgalomnál lágyabb sarkok
+A = closing(unary_union(road), FR)  # mindenhol ugyanaz a lekerekítés: nincs lépcső a szegélyen
 caps_a = unary_union([endrects(e, k, 12) for e in E for k in 'AB' if e[k]['type'] == 'kijarat']); A = A.difference(caps_a).simplify(.04)
 A = unary_union([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).buffer(-2).area > 25]) for p in polys(A)])
 isl = unary_union([ell(rb, 0) for rb in G['RB']])
@@ -207,7 +207,7 @@ for e in E:
         full = e['full'] if k == 'A' else e['full'][::-1]; stem = [full[0]] + [p for p in (e['pl'] if k == 'A' else e['pl'][::-1]) if (p[0] - c[0]) * d[0] + (p[1] - c[1]) * d[1] < 0 and math.dist(p, c) < 60][:1] + [c, (c[0] + d[0] * SW, c[1] + d[1] * SW)]
         arms.append(LineString(stem).buffer(h, cap_style='flat')); ends.append(rect_at(c, d, -SW, SW + 3.4, h + 3.5)); n = (-d[1], d[0])
         strips.append((e, c, n, LineString([(c[0] - n[0] * (h + 9), c[1] - n[1] * (h + 9)), (c[0] + n[0] * (h + 9), c[1] + n[1] * (h + 9))])))
-BP = unary_union(bp + arms); BP = closing(BP, FR); BP = BP.union(unary_union([closing(BP, 10).intersection(ell(G['RB'][i], 26)) for i in rbs]))
+BP = unary_union(bp + arms); BP = closing(BP, FR)
 band = BP.buffer(2.35, 24).difference(BP.buffer(.45, 24)); bend = unary_union([endrects(e, k, 14, .5, 30) for v in cnt.values() if len(v) == 1 for e, k in v] or [Point(0, 0).buffer(0)])
 band = band.difference(bend).difference(caps).difference(unary_union(ends))
 jarda0 = S.difference(A).difference(caps); green = band.intersection(jarda0); at = []; atk = []
@@ -244,6 +244,70 @@ def out(g): return [[[ [round(x, 2), round(y, 2)] for x, y in r.coords[:-1]] for
 nyers = lambda g: [[[ [round(x, 2), round(y, 2)] for x, y in r.coords[:-1]] for r in [p.exterior] + list(p.interiors)] for p in polys(g)]
 res = dict(aszfalt=out(aszf), jarda=out(jarda), bicikli=out(green), bicikliAt=out(atk), bicajAt=at, fu=nyers(ket(fu)), homok=nyers(ket(homok)), ovtalaj=nyers(ovt), kovezet=out(kov), setany=out(seta), gyalogut=out(gy), tilos=out(unary_union([S, kov, seta, gy])),
   zebrak=[dict(p=[round(v, 2) for v in ((z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2)], d=[round((z[1][k] - z[0][k]) / math.dist(*z), 4) for k in (0, 1)], h=half(e), el=e['id'], s=round(s, 1)) for e, s, z in zeb], tipus=TIP, pontok=PP, utak=LL, epuletek=ep)
+# ---- 7. járólapok: a szegéllyel PÁRHUZAMOSAN, egész lapokkal (szegélykő 0,45 + 5 sor × 0,95); a sarkokban íves, fuga nélküli sávok ----
+zstr = unary_union([z.buffer(2.6, cap_style='flat') for z in zl] + [Polygon()]); atb = atk.buffer(1.6); LAP = .95; runs = []; lampa = []
+def norm2(v): l = math.hypot(*v) or 1; return (v[0] / l, v[1] / l)
+bl = A.boundary.difference(caps.buffer(.3)); bl = linemerge(bl) if bl.geom_type != 'LineString' else bl; shapely.prepare(A); Abuf = A.buffer(-.02)
+for ln in getattr(bl, 'geoms', [bl]):
+    if ln.length < 3: continue
+    c = [ln.coords[0]]
+    for q in ln.coords[1:]:
+        if math.dist(q, c[-1]) > .12: c.append(q)
+    zart_ = math.dist(ln.coords[0], ln.coords[-1]) < .01
+    if zart_ and math.dist(c[0], c[-1]) < .2: c.pop()
+    n = len(c); seg = [norm2((c[(i + 1) % n][0] - c[i][0], c[(i + 1) % n][1] - c[i][1])) for i in range(n if zart_ else n - 1)]
+    # melyik oldalon van a járda
+    k0 = max(range(len(seg)), key=lambda i: math.dist(c[i], c[(i + 1) % n])); m = ((c[k0][0] + c[(k0 + 1) % n][0]) / 2, (c[k0][1] + c[(k0 + 1) % n][1]) / 2); sg = -1 if A.contains(Point(m[0] - seg[k0][1] * .3, m[1] + seg[k0][0] * .3)) else 1
+    N = []
+    for i in range(n):
+        a = seg[i - 1] if (i or zart_) else seg[0]; b = seg[i] if i < len(seg) else seg[-1]; t = norm2((a[0] + b[0], a[1] + b[1])); co = max(.5, t[0] * b[0] + t[1] * b[1]); N.append((-t[1] * sg / co, t[0] * sg / co))
+    def ext(p, nn):
+        if A.distance(Point(p[0] + nn[0] * JW, p[1] + nn[1] * JW)) > JW - .12: return JW
+        lo, hi = 0, JW
+        for _ in range(9):
+            t = (lo + hi) / 2
+            if A.distance(Point(p[0] + nn[0] * t, p[1] + nn[1] * t)) > t - .1: lo = t
+            else: hi = t
+        return lo
+    T_ = [ext(c[i], N[i]) for i in range(n)]; Q = [(c[i][0] + N[i][0] * JW, c[i][1] + N[i][1] * JW) for i in range(n)]
+    cls = []; 
+    for i in range(len(seg)):
+        j = (i + 1) % n; r = math.dist(Q[i], Q[j]) / max(.01, math.dist(c[i], c[j])); cls.append(1 if r < .72 or r > 1.6 else 0)
+    # szakaszok összevonása
+    st = 0
+    if zart_ and len(set(cls)) > 1: st = next(i for i in range(len(cls)) if cls[i] != cls[i - 1])
+    grp = []
+    for q in range(len(cls)):
+        i = (st + q) % n if zart_ else q
+        if grp and grp[-1][0] == cls[i]: grp[-1][1].append((i + 1) % n)
+        else: grp.append([cls[i], [i, (i + 1) % n]])
+    acc = 7
+    for k, ix in grp:
+        L = [0]
+        for a, b in zip(ix, ix[1:]): L.append(L[-1] + math.dist(c[a], c[b]))
+        if L[-1] < 1.4 and k == 0: k = 1
+        runs.append([k, [[round(c[i][0], 2), round(c[i][1], 2), round(N[i][0], 3), round(N[i][1], 3), round(T_[i], 2)] for i in ix]])
+        for a, b, la, lb in zip(ix, ix[1:], L, L[1:]):   # lámpák a szegélykőnél
+            s = la
+            while acc <= lb - s:
+                s += acc; acc = 24; u = (s - la) / max(.01, lb - la); x = c[a][0] + (c[b][0] - c[a][0]) * u; y = c[a][1] + (c[b][1] - c[a][1]) * u; nx, ny = N[a]; pp = Point(x + nx * .25, y + ny * .25)
+                if zstr.contains(pp) or atb.contains(pp) or T_[a] < 2: acc = 4; continue
+                lampa.append([round(pp.x, 2), round(pp.y, 2), round(math.atan2(-nx, -ny), 3), 0])
+            acc -= lb - s
+allv = unary_union([rings, plz] + soft); 
+def sor(gs, off, lep, fajta):
+    for g in flatl(gs):
+        s = lep / 2
+        while s < g.length - 1:
+            a, b = g.interpolate(max(0, s - .5)), g.interpolate(min(g.length, s + .5)); t = norm2((b.x - a.x, b.y - a.y))
+            for sd in (1, -1):
+                pp = Point((a.x + b.x) / 2 - t[1] * off * sd, (a.y + b.y) / 2 + t[0] * off * sd)
+                if allv.distance(pp) < off * .8 or S.contains(pp) or feet.distance(pp) < .5 or any(math.dist((pp.x, pp.y), q[:2]) < lep * .6 for q in lampa[-400:]): continue
+                lampa.append([round(pp.x, 2), round(pp.y, 2), round(math.atan2(t[1] * sd, -t[0] * sd), 3), fajta]); break
+            s += lep
+sor(alleys, 2.15, 15, 1); sor([set2], 2.7, 20, 1); sor(paths, 1.9, 24, 1)
+for k in range(6): lampa.append([round(T['PLAZA'][0] + 7.5 * math.cos(k * math.pi / 3 + .3), 2), round(T['PLAZA'][1] + 7.5 * math.sin(k * math.pi / 3 + .3), 2), 0, 1])
+res.update(jarolap=runs, lampak=lampa); print('járólap-szakasz', len(runs), 'sarok', sum(r[0] for r in runs), 'lámpa', len(lampa))
 # ellenőrzés: gyalogos vonal csak zebrán lehet az úttesten, és a rétegek nem fedik egymást
 hiba = 0; Ab = A.buffer(-.2); shapely.prepare(Ab)
 for i, j, t in LL:

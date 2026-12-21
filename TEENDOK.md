@@ -2656,3 +2656,18 @@ Tervezett elemek:
 - [x] Bódék a vízben álltak → a homokra kerültek; a mólón a deszkán járnak – KÉSZ 2026-12-21
 - [ ] A mellékutcák szélesebbek lettek (parkolósáv miatt); a házsorok ehhez igazodtak
 - [x] A gyereknek a zebránál 1,5 mp után elsőbbséget adnak az autók (minden járókelőnek NEM, mert attól a teszt szerint bedugul a város) – KÉSZ 2026-12-21
+
+### Város 3D – Sándor visszajelzése (12-21 23:31)
+- [x] Bevágás a járdaszegélyen a körforgalmaknál (a kétféle lekerekítés lépcsője volt) – KÉSZ 2026-12-21
+- [x] Járólapok a szegéllyel párhuzamosan, csak egész lapokkal; szegélykő; sarkokban íves sávok – KÉSZ 2026-12-21
+- [x] Körforgalom: igazi virágágyás (5 színes sor, sövény), új pálmák mindenhol – KÉSZ 2026-12-21
+- [x] A Színház arany kupolája helyett oszlopos homlokzat – KÉSZ 2026-12-21
+- [x] Emberek és a gyerek: rendes testalkat, arc, haj, ruha, járás – KÉSZ 2026-12-21 (végleges főszereplő: Meshy, ha kell)
+- [x] Autók, busz: rendes karosszéria, járatszám a buszon – KÉSZ 2026-12-21
+- [x] NAPPAL ÉS ESTE: a gép órája + időzónája szerint (GPS NÉLKÜL, semmit nem mentünk), napkelte/naplemente, csillagok; este utcai lámpák, ablakok, autólámpák – KÉSZ 2026-12-21. Próbához „🕐 Idő” gomb (a végleges oldalról le kell venni)
+- [ ] KÖVETKEZŐ: belépés az épületekbe → óra indul; a belső termeket Claude építi (tananyaghoz igazítva)
+- [ ] BUSZ: felszállás a megállóban, utazás, leszállás a célnál; TAXI: gyorsabb, de érmébe kerül (pénzköltés tanulása) – az érme-szabályt Sándorral egyeztetni
+- [ ] Boltok élővé tétele: Hipermarket (mint az Alcampo; saját kitalált névvel, NEM valódi márka), bevásárlóközpont, ruhabolt, pékség – vásárlás érmével
+- [ ] Közlekedési tudnivalók séta közben (zebra, körülnézés, biciklisáv)
+- [ ] Óceán: hullámok, hab a parton, vízbe menő gyerek ne lehessen
+- [ ] MESHY-LISTA: elsősorban a különleges épületek (vár, templom, városháza, színház, kórház, stadion stb.) + 6-8 háztípus; a pontos lista és promptok még hátravannak

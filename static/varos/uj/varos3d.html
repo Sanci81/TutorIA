@@ -14,10 +14,10 @@
 <div class="bar">
  <button onclick="walkMode()" style="background:#1f7a4d;color:#fff">🚶 Séta</button><button id="szem" onclick="this.textContent=setEye()?'🚁 Drónnézet':'👁️ Szemnézet'">👁️ Szemnézet</button><button onclick="setView('sziget')">🗺️ Az egész sziget</button><button onclick="setView('varos')">🏘️ Az egész város</button><button onclick="setView('ovaros')">🏰 Óváros</button><button onclick="setView('foter')">⛲ Főtér</button><button onclick="setView('kor')">🌴 Pálmás körforgalom</button>
  <button onclick="setView('allomas')">🚌 Pályaudvar</button><button onclick="setView('part')">🏖️ Part</button><button onclick="setView('lako')">🏠 Lakónegyed</button>
- <button onclick="setSpeed(window._s=(window._s||1)===1?3:1);this.textContent='Sebesség: '+window._s+'×'">Sebesség: 1×</button>
+ <button onclick="this.textContent='🕐 Idő: '+idoValt()">🕐 Idő: most</button><button onclick="setSpeed(window._s=(window._s||1)===1?3:1);this.textContent='Sebesség: '+window._s+'×'">Sebesség: 1×</button>
 </div>
 <div class="tip">Koppints oda, ahová menni szeretnél – a gyerek a járdán odasétál (zebrán átkel). Húzás: forgatás · görgő / két ujj: nagyítás</div>
 <script>window.THREE_URL = window.THREE_URL || '../three.module.min.js';</script>
-<script src="terv_adat.js?v=1221d"></script><script src="felulet_adat.js?v=1221d"></script><script src="utgraf.js?v=1221d"></script><script src="forgalom.js?v=1221d"></script><script>TERV.FELULET = FELULET; window.TERV = TERV;</script>
-<script src="varos3d.js?v=1221d"></script>
+<script src="terv_adat.js?v=1222a"></script><script src="felulet_adat.js?v=1222a"></script><script src="utgraf.js?v=1222a"></script><script src="forgalom.js?v=1222a"></script><script>TERV.FELULET = FELULET; window.TERV = TERV;</script>
+<script src="varos3d.js?v=1222a"></script>
 </body></html>
