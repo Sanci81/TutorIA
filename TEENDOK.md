@@ -2575,3 +2575,14 @@ Tervezett elemek:
 - A tervrajz vázlata: Claude outputs/varos_tervrajz.html (Sándor elküldött változata). KÖVETKEZŐ: Sándor jóváhagyása után 1. lépés = úthálózat-gráf a tervrajzból.
 - DÖNTÉS 12-20 (javítás): a 2. város (középiskola) az ÉSZAKI parton van, hegyi úton érhető el; a 3. város a délkeleti parton, onnan út a dűnékhez. Az 1. város kijáratai: észak → 2. város, kelet → 3. város/dűnék/reptér, dél → déli strandok. Szabály: NINCS zsákutca – minden utca mindkét vége másik útba fut (a tervrajz ezt automatikusan ellenőrzi).
 - [ ] KÖVETKEZŐ: Sándor OK-ja után 1. lépés = úthálózat-gráf (sávok, kereszteződések, körforgalmak) a tervrajz adataiból.
+
+## 2026-12-21 éjjel – VÁROS ÚJRAÉPÍTÉS, 1. LÉPÉS: úthálózat + forgalom (felülnézet)
+- [x] KÉSZ 12-21: ÚJ MOTOR a static/varos/uj/ mappában (a régi varos.js-hez NEM nyúltunk, a próba /varos oldal változatlan):
+  - terv_adat.js – a tervrajz adatai: csomópontok (NODES), utcák (STREETS: főút/mellékutca, bicikli, egyirányú), 6 körforgalom (Fő tér, óváros, keleti, kikötő, buszforduló, b2 5-ágú), buszjáratok (BUSLINES), épületek, part.
+  - utgraf.js – a tervből sávhálózat: jobb oldali közlekedés, kanyarívek, körforgalom-gyűrű (óramutatóval ellentétes), járdák, zebrák, gyalogutak, bicikliút; ELLENŐRZÉSEK: nincs zsákutca, utcák nem keresztezik egymást csomópont nélkül, minden sáv mindenhonnan elérhető, kanyarsugár ≥ 3, U-fordulás csak körforgalomban, busz csak főúton, gyalogos csak zebrán megy át úttesten, minden épület gyalog elérhető; az útra rajzolt épületeket szabad telekre teszi.
+  - forgalom.js – autók céllal (otthon ↔ munka/bolt, parkolás az út szélén), 3 busz körjárat megállókkal (buszforduló a pályaudvarnál), gyalogosok épülettől épületig; kereszteződés-foglalás, elsőbbségadás a körben, „ne állj be a kereszteződésbe”, zebránál megállás.
+  - forgalom_nezo.html – felülnézeti próba (nagyítás, húzás, sebesség).
+- [x] KÉSZ 12-21: TESZT eszkozok/varos_teszt/ (node sim_test.js <mp> <autó> <seed>; node ped_test.js <seed>): 6 különböző futás, összesen ~2,75 óra szimulált idő, 90–100 autó, 90 gyalogos: 0 ütközés, 0 elakadás (120 mp+), 0 gázolás.
+- Változás a tervrajzhoz képest (a teszt miatt): az a1 csomópont megszűnt (Fő tér–óvárosi körforgalom közvetlen út); a b2 5-ágú kereszteződés körforgalom lett (különben a mellékutcáról 2 percig sem lehetett kijönni); a buszpályaudvarnál buszforduló (kis körforgalom).
+- [ ] KÖVETKEZŐ (2. lépés): gyaloglás/irányítás a 3D-ben (koppintós séta a járdahálón, nem megy át falon/fán, kamera nem lóg falba, buszra fel/le az ajtónál), és az új motor bekötése a 3D városba (varos.js helyett/mellé) – Sándor OK-ja után.
+- [ ] Utána: 3. napirend valós idővel (napkelte/napnyugta Cádiz szélességén, lámpák), 4. part élete, 5. Meshy-modellek, és a házak/telkek kitöltése (most a háztömbök üresek).

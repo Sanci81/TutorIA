@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TutorIA Island – 1. város forgalma (1. lépés, felülnézet)</title>
+<style>
+ html,body{margin:0;height:100%;background:#1d2b36;font-family:"Segoe UI",Nunito,Arial,sans-serif;overflow:hidden}
+ canvas{display:block;width:100%;height:100%;touch-action:none}
+ .bar{position:fixed;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+ .bar button{border:none;border-radius:999px;padding:8px 13px;font-weight:800;background:#fff;color:#1d2b36;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+ .bar button.on{background:#1f7a4d;color:#fff}
+ .info{position:fixed;right:10px;top:10px;background:rgba(255,255,255,.93);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.5;z-index:2;max-width:270px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="bar"><button data-v="varos" class="on">Egész város</button><button data-v="foter">Fő tér</button><button data-v="kelet">Keleti körforgalom</button><button data-v="lako">Lakónegyed</button><button id="spd">Sebesség: 1×</button></div>
+<div class="info" id="info"></div>
+<script src="terv_adat.js"></script><script src="utgraf.js"></script><script src="forgalom.js"></script>
+<script>
+const G = UTGRAF.build(TERV), F = Forgalom(G, TERV, {cars: 90, peds: 90, seed: 7});
+const cv = document.getElementById('c'); let cx = cv.getContext('2d');
+let VW = 1280, VH = 720; function fit() { VW = cv.width = (window.FIX ? 1280 : innerWidth * devicePixelRatio); VH = cv.height = (window.FIX ? 720 : innerHeight * devicePixelRatio); }
+fit(); addEventListener('resize', fit);
+const VIEWS = {varos: [610, 400, 1.08], foter: [520, 385, 3.4], kelet: [760, 440, 4.0], lako: [880, 570, 3.2]};
+let view = VIEWS.varos.slice(), target = view.slice(), speed = 1;
+document.querySelectorAll('.bar button[data-v]').forEach(b => b.onclick = () => { document.querySelectorAll('.bar button[data-v]').forEach(x => x.classList.remove('on')); b.classList.add('on'); target = VIEWS[b.dataset.v].slice(); });
+document.getElementById('spd').onclick = e => { speed = speed === 1 ? 3 : speed === 3 ? 8 : 1; e.target.textContent = 'Sebesség: ' + speed + '×'; };
+// húzás, görgetés
+let drag = null; cv.onpointerdown = e => drag = [e.clientX, e.clientY, view[0], view[1]]; onpointerup = () => drag = null;
+onpointermove = e => { if (!drag) return; const k = baseScale() * view[2] / devicePixelRatio; view[0] = target[0] = drag[2] - (e.clientX - drag[0]) / k; view[1] = target[1] = drag[3] - (e.clientY - drag[1]) / k; };
+cv.onwheel = e => { e.preventDefault(); target[2] = view[2] = Math.max(.8, Math.min(9, view[2] * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); };
+const baseScale = () => Math.min(VW / 1200, VH / 800);
+// ---- statikus réteg (egyszer rajzoljuk) ----
+const U = G.util;
+function path(pl) { cx.beginPath(); cx.moveTo(pl[0][0], pl[0][1]); for (let i = 1; i < pl.length; i++) cx.lineTo(pl[i][0], pl[i][1]); }
+function smooth(pts, closed) { const n = pts.length, P = i => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))]; cx.beginPath(); cx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 0; i < (closed ? n : n - 1); i++) { const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2), t = .18; cx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * t, p1[1] + (p2[1] - p0[1]) * t, p2[0] - (p3[0] - p1[0]) * t, p2[1] - (p3[1] - p1[1]) * t, p2[0], p2[1]); } if (closed) cx.closePath(); }
+function ellPath(rb, extra) { cx.beginPath(); cx.ellipse(rb.x, rb.y, rb.rx + extra, rb.ry + extra, rb.rot, 0, Math.PI * 2); }
+function drawStatic() {
+  // óceán + szárazföld
+  const g = cx.createLinearGradient(0, 0, 400, 0); g.addColorStop(0, '#2b6fa8'); g.addColorStop(1, '#5aaad8'); cx.fillStyle = g; cx.fillRect(-400, -400, 2000, 1600);
+  smooth(TERV.ISLAND, true); cx.fillStyle = '#8fd0e8'; cx.fill(); cx.lineWidth = 30; cx.strokeStyle = '#8fd0e8'; cx.stroke();
+  smooth(TERV.ISLAND, true); cx.fillStyle = '#cfe3b3'; cx.fill();
+  smooth(TERV.BEACH, true); cx.fillStyle = '#f3e2b0'; cx.fill();
+  // járdák (széles világos sáv minden utca mentén)
+  cx.lineCap = 'round'; cx.lineJoin = 'round';
+  G.edges.forEach(e => { path(e.full); cx.strokeStyle = '#e4e0d6'; cx.lineWidth = e.kind === 'fo' ? 26 : 20; cx.stroke(); });
+  G.RB.forEach(rb => { ellPath(rb, 24); cx.fillStyle = '#e4e0d6'; cx.fill(); });
+  // gyalogutak, sétány
+  G.walk.links.forEach(k => { if (k.type !== 'gyalogut' && k.type !== 'setany' && k.type !== 'bejarat') return; const a = G.walk.nodes[k.a], b = G.walk.nodes[k.b]; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.strokeStyle = k.type === 'bejarat' ? '#e4e0d6' : '#e2c48a'; cx.lineWidth = k.type === 'bejarat' ? 3 : 4; cx.stroke(); });
+  // úttest
+  G.edges.forEach(e => { path(e.full); cx.strokeStyle = '#5b666e'; cx.lineWidth = e.kind === 'fo' ? 14.5 : 10.4; cx.stroke(); });
+  G.RB.forEach(rb => { ellPath(rb, 12); cx.fillStyle = '#5b666e'; cx.fill(); });
+  G.J.forEach(j => { cx.beginPath(); cx.arc(j.p[0], j.p[1], 9, 0, 7); cx.fillStyle = '#5b666e'; cx.fill(); });
+  // kanyarodó ívek alatti aszfalt
+  G.lanes.forEach(l => { if (l.type === 'sav' || l.type === 'gyuru') return; path(l.pl); cx.strokeStyle = '#5b666e'; cx.lineWidth = 6; cx.stroke(); });
+  // körforgalom közepe: fű, virágok, pálmák
+  G.RB.forEach(rb => { ellPath(rb, 0); cx.fillStyle = '#6fb34f'; cx.fill(); cx.lineWidth = 2.2; cx.strokeStyle = '#d98a8a'; cx.stroke();
+    if (rb.palma) { ellPath(rb, -rb.rx * .35); cx.strokeStyle = '#f2b23a'; cx.setLineDash([2, 2]); cx.lineWidth = 3; cx.stroke(); cx.setLineDash([]);
+      const n = rb.rx > 30 ? 5 : 2; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + .4, r = n > 2 ? rb.rx * .45 : rb.rx * .25; drawPalm(rb.x + Math.cos(a) * r, rb.y + Math.sin(a) * r * .8, rb.rx > 30 ? 6 : 4); } } });
+  // sávjelek: felezővonal szaggatott, sávok iránya
+  G.edges.forEach(e => { if (e.oneway) return; path(e.pl); cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = .5; cx.setLineDash([3, 3]); cx.stroke(); cx.setLineDash([]); });
+  G.edges.forEach(e => { if (!e.bike) return; const pl = e.full.map((p, i) => { const a = e.full[Math.max(0, i - 1)], b = e.full[Math.min(e.full.length - 1, i + 1)], d = U.dist(a, b) || 1; return [p[0] - (b[1] - a[1]) / d * 9.3, p[1] + (b[0] - a[0]) / d * 9.3]; }); path(pl); cx.strokeStyle = '#3fae5a'; cx.lineWidth = 1.6; cx.stroke(); });
+  // zebrák
+  G.zebras.forEach(z => { const a = z[0], b = z[1], d = U.dist(a, b), dx = (b[0] - a[0]) / d, dy = (b[1] - a[1]) / d; for (let t = 1.5; t < d - 1; t += 1.3) { cx.beginPath(); cx.moveTo(a[0] + dx * t - dy * 1.6, a[1] + dy * t + dx * 1.6); cx.lineTo(a[0] + dx * t + dy * 1.6, a[1] + dy * t - dx * 1.6); cx.strokeStyle = '#fff'; cx.lineWidth = .65; cx.stroke(); } });
+  // buszmegállók
+  G.bus.forEach(b => (b.stops || []).forEach(st => { const l = G.lanes[st.lane], t = U.tangentAt(l.pl, st.s), p = st.p; const q = [p[0] - t[1] * 6.2, p[1] + t[0] * 6.2]; cx.save(); cx.translate(q[0], q[1]); cx.rotate(Math.atan2(t[1], t[0])); cx.fillStyle = 'rgba(255,255,255,.95)'; cx.fillRect(-4, -1.1, 8, 2.2); cx.fillStyle = b.szin; cx.fillRect(-4, -1.1, 8, .7); cx.restore(); }));
+  // épületek
+  G.buildings.forEach(b => { const tan = !!b.targy; cx.save(); cx.translate(b.p[0], b.p[1]); cx.fillStyle = 'rgba(0,0,0,.18)'; roundRect(-7.5, -6, 17, 14, 2.5); cx.fill(); cx.fillStyle = tan ? '#fffdf6' : '#f7f7f4'; cx.strokeStyle = tan ? '#1f7a4d' : '#9aa5ad'; cx.lineWidth = tan ? 1.1 : .7; roundRect(-8.5, -7, 17, 14, 2.5); cx.fill(); cx.stroke();
+    cx.font = '9px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b.emo, 0, .5); cx.restore(); });
+}
+function roundRect(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
+function drawPalm(x, y, r) { cx.fillStyle = 'rgba(0,0,0,.2)'; cx.beginPath(); cx.arc(x + 1, y + 1, r * .55, 0, 7); cx.fill(); for (let i = 0; i < 7; i++) { const a = i * Math.PI * 2 / 7; cx.beginPath(); cx.ellipse(x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .5, r * .55, r * .2, a, 0, 7); cx.fillStyle = i % 2 ? '#2f8a3a' : '#3fa24a'; cx.fill(); } cx.beginPath(); cx.arc(x, y, r * .18, 0, 7); cx.fillStyle = '#7a5a2a'; cx.fill(); }
+let staticCanvas = null, staticScale = 0;
+function buildStatic(s) { const S = Math.min(6, Math.max(1.5, s)); if (staticCanvas && Math.abs(staticScale - S) < .01) return; staticScale = S; staticCanvas = document.createElement('canvas'); staticCanvas.width = 1300 * S; staticCanvas.height = 800 * S;
+  const keep = cx; const c2 = staticCanvas.getContext('2d'); c2.scale(S, S); window.cx2 = c2; cx = c2; drawStatic(); cx = keep; }
+// ---- dinamikus réteg ----
+function drawVehicle(v) { if (!v.p) return; const d = v.dir || [1, 0], r = [-d[1], d[0]], c = [v.p[0] + r[0] * v.lat, v.p[1] + r[1] * v.lat];
+  cx.save(); cx.translate(c[0], c[1]); cx.rotate(Math.atan2(d[1], d[0]));
+  const L = v.len, W = v.w; cx.fillStyle = 'rgba(0,0,0,.25)'; roundRect(-L / 2 + .3, -W / 2 + .4, L, W, .7); cx.fill();
+  cx.fillStyle = v.col; roundRect(-L / 2, -W / 2, L, W, v.kind === 'busz' ? .5 : .8); cx.fill();
+  if (v.kind === 'busz') { cx.fillStyle = '#fff'; cx.fillRect(-L / 2 + .6, -W / 2 + .35, L - 1.6, W - .7); cx.fillStyle = v.col; cx.fillRect(-L / 2 + .6, -.25, L - 1.6, .5); cx.fillStyle = '#9fd4ff'; cx.fillRect(L / 2 - 1, -W / 2 + .3, .7, W - .6); }
+  else { cx.fillStyle = 'rgba(160,210,255,.95)'; cx.fillRect(L * .1, -W / 2 + .25, L * .22, W - .5); cx.fillStyle = 'rgba(0,0,0,.18)'; cx.fillRect(-L * .3, -W / 2 + .3, L * .35, W - .6); }
+  const night = false; if (v.v < .2 && !v.parked && v.kind !== 'gy') { cx.fillStyle = '#ff3b30'; cx.fillRect(-L / 2 - .1, -W / 2 + .1, .3, .5); cx.fillRect(-L / 2 - .1, W / 2 - .6, .3, .5); }
+  cx.restore(); }
+function drawPed(p) { if (!p.vis) return; cx.beginPath(); cx.arc(p.p[0], p.p[1], .55, 0, 7); cx.fillStyle = p.col; cx.fill(); cx.beginPath(); cx.arc(p.p[0], p.p[1], .3, 0, 7); cx.fillStyle = '#f2c9a0'; cx.fill(); }
+function render() {
+  for (let i = 0; i < 3; i++) view[i] += (target[i] - view[i]) * (window.FIX ? 1 : .12);
+  const s = baseScale() * view[2]; cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#2b6fa8'; cx.fillRect(0, 0, VW, VH);
+  cx.setTransform(s, 0, 0, s, VW / 2 - view[0] * s, VH / 2 - view[1] * s);
+  buildStatic(s); cx.drawImage(staticCanvas, 0, 0, 1300, 800);
+  F.vehicles.forEach(v => { if (v.parked) drawVehicle(v); }); F.vehicles.forEach(v => { if (!v.parked && v.kind !== 'busz') drawVehicle(v); }); F.vehicles.forEach(v => { if (v.kind === 'busz') drawVehicle(v); });
+  F.peds.forEach(drawPed);
+  // feliratok nagyításnál
+  if (view[2] > 2.2) { cx.font = '3.2px "Segoe UI",sans-serif'; cx.textAlign = 'center'; G.buildings.forEach(b => { cx.lineWidth = .8; cx.strokeStyle = '#fff'; cx.strokeText(b.nev, b.p[0], b.p[1] + 11); cx.fillStyle = '#1d2b36'; cx.fillText(b.nev, b.p[0], b.p[1] + 11); }); }
+  if (window.FIX && window.CAPTION) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.font = '600 26px "Segoe UI",Arial,sans-serif'; const w = cx.measureText(window.CAPTION).width; cx.fillStyle = 'rgba(255,255,255,.93)'; roundRect(24, VH - 74, w + 36, 50, 14); cx.fill(); cx.fillStyle = '#1d2b36'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText(window.CAPTION, 42, VH - 49);
+    const st2 = F.stats; const t2 = 'Ütközés: ' + st2.collisions.length + '   Elakadás: ' + st2.stuck.length; cx.font = '600 20px "Segoe UI",Arial,sans-serif'; const w2 = cx.measureText(t2).width; cx.fillStyle = 'rgba(31,122,77,.93)'; roundRect(VW - w2 - 60, 24, w2 + 36, 42, 12); cx.fill(); cx.fillStyle = '#fff'; cx.fillText(t2, VW - w2 - 42, 45); }
+  const st = F.stats, mv = F.vehicles.filter(v => !v.parked).length, t = Math.floor(F.time);
+  document.getElementById('info').innerHTML = '<b>Forgalom-próba (felülnézet)</b><br>Szimulált idő: ' + Math.floor(t / 60) + ' perc ' + (t % 60) + ' mp<br>Úton: ' + mv + ' jármű, ' + F.peds.filter(p => p.vis).length + ' gyalogos<br>Célba ért autó: ' + st.arrived + ', buszmegállás: ' + st.busStops + '<br><b style="color:#1f7a4d">Ütközés: ' + st.collisions.length + ' · Elakadás: ' + st.stuck.length + '</b>';
+}
+let last = performance.now();
+function loop(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; for (let i = 0; i < speed; i++) F.step(dt); if (Math.floor(F.time * 2) % 2 === 0) F.checkCollisions(); render(); requestAnimationFrame(loop); }
+window.warm = n => { for (let i = 0; i < n; i++) F.step(.1); };
+window.frame = (vx, vy, vz, steps) => { view = [vx, vy, vz]; target = view.slice(); for (let i = 0; i < steps; i++) { F.step(1 / 30); if (i % 3 === 0) F.checkCollisions(); } render(); return cv.toDataURL('image/jpeg', .9); };
+if (!window.FIX) requestAnimationFrame(loop);
+</script></body></html>
