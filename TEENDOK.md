@@ -2608,3 +2608,15 @@ Tervezett elemek:
 - [x] KÉSZ 12-21 este: SÉTA – a gyerek figurája (iskolatáskával) az otthona előtt indul; koppintásra a legközelebbi járdapontra sétál, CSAK járdán/gyalogúton/sikátorban megy, úttesten csak zebrán kel át (vár, ha autó jön); ha egy tanulós épületre koppint, annak bejáratához megy; a kamera követi, és nem lóg bele a házakba. Gomb: „🚶 Séta”.
 - [ ] KÖVETKEZŐ: bemenni az épületekbe (a bejáratnál „Belépés” → a régi városhoz hasonlóan az óra indul) – ehhez a /varos route-ból kell a gyerek és a tantárgyak listája; utána nappal/este, Meshy-lista, repülős bevezető. A figura most egyszerű forma – a végleges Meshy-modellel lesz szép.
 - [ ] Buszra fel-/leszállás az ajtónál (a buszmegállóban) – még nincs.
+
+### Város 3D – Sándor visszajelzése a sétáról (12-21 21:13)
+- [x] Remegő/villogó kép (járda, homok, zebra): logaritmikus mélységpuffer, a kamera közelvágása nem változik folyton; a kamera ütközés-elhúzása sima, nem ugrál – KÉSZ 2026-12-21 (gépen ellenőrizni)
+- [x] Zebra belelógott a járdába: csak az úttesten van – KÉSZ 2026-12-21
+- [x] Körforgalom ágainál benyúló/hiányzó részek: a torkolatok aszfalttal kitöltve – KÉSZ 2026-12-21
+- [x] Hiányzó járdadarab a sarkoknál: a sarok-járda is kirajzolva – KÉSZ 2026-12-21
+- [x] Zöld sáv az út mellett = biciklisáv: fehér szegély és kerékpár-jelek, hogy felismerhető legyen – KÉSZ 2026-12-21
+- [x] Egyforma, „katonás” házak: pasztell falszínek és tetőárnyalatok (végleges: Meshy) – KÉSZ 2026-12-21
+- [x] A bábu lebegőnek tűnt: árnyékfolt alatta – KÉSZ 2026-12-21
+- [ ] A bábu cikcakkban megy (előre-hátra, plusz körök a zebra előtt) – az útvonal a járda belső pontjain kerül; javítani úgy, hogy a gyalogos-teszt 0 maradjon (egy próba 3 elütést okozott, visszavonva)
+- [ ] Lakónegyed → óváros gyalog túl hosszú: busz (felszállás) és bicikli a gyereknek
+- [ ] Biciklisáv kevés helyen van; több utcára
