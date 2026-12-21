@@ -2620,3 +2620,11 @@ Tervezett elemek:
 - [ ] A bábu cikcakkban megy (előre-hátra, plusz körök a zebra előtt) – az útvonal a járda belső pontjain kerül; javítani úgy, hogy a gyalogos-teszt 0 maradjon (egy próba 3 elütést okozott, visszavonva)
 - [ ] Lakónegyed → óváros gyalog túl hosszú: busz (felszállás) és bicikli a gyereknek
 - [ ] Biciklisáv kevés helyen van; több utcára
+
+### Város 3D – Sándor visszajelzése (12-21 21:32), MÉG NYITOTT
+- [ ] Kanyar belső sarkán kis járda-darab lóg be az útra (új sarok-járda rajz hibája)
+- [ ] Körforgalom bejáratánál most HIÁNYZIK egy járda-rész (a torkolat-kitöltés túl nagy)
+- [ ] Biciklisáv: csak egy szakaszon van, és a járda részének látszik, nem az úton – kell: az úton, több utcán (nem az egész városban)
+- [ ] A kép és főleg a bábu továbbra is rángatózik
+- [ ] A Piacra a bábu oldalról, az épület falán át megy be – a bejáratot az utca felőli oldalra kell tenni
+- [ ] DÖNTÉS (Sándor): kézi javítgatás folytatása VAGY átállás kész, illeszkedő út-elemekre (modulos csempék, pl. ingyenes Kenney-csomag) – Claude javaslata az utóbbi

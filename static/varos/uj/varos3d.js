@@ -303,7 +303,7 @@
     if (target === null) { const pt = new THREE.Vector3(); if (!ray.ray.intersectPlane(ground, pt)) return; let best = null, bd = 1e9; G.walk.nodes.forEach((q, i) => { if (bigComp !== null && G.walk.comp[i] !== bigComp) return; const d = (q[0] - pt.x) ** 2 + (q[1] - pt.z) ** 2; if (d < bd) { bd = d; best = i; } }); if (bd > 45 * 45) return; target = best; }
     F.goTo(player, target); const q = G.walk.nodes[target]; marker.position.set(q[0], .25, q[1]); marker.visible = true; if (!follow) window.walkMode(); }
   let camLimit = 1e9;
-  function applyCam() { if (follow) { cam.tx += (player.p[0] - cam.tx) * .15; cam.tz += (player.p[1] - cam.tz) * .15; }
+  function applyCam(dt) { if (follow) { const k = dt === undefined ? 1 : 1 - Math.exp(-dt * 9); cam.tx += (player.p[0] - cam.tx) * k; cam.tz += (player.p[1] - cam.tz) * k; }
     const cp = Math.cos(cam.pitch); camera.position.set(cam.tx + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist + 2, cam.tz + Math.cos(cam.yaw) * cp * cam.dist); camera.lookAt(cam.tx, follow ? 1.6 : 0, cam.tz);
     if (follow) { const head = new THREE.Vector3(cam.tx, 1.8, cam.tz), dir = camera.position.clone().sub(head); const L = dir.length(); dir.normalize(); ray.set(head, dir); ray.camera = camera; ray.far = L; const h = ray.intersectObjects(occluders, true)[0]; const want = h ? Math.max(2.5, h.distance - 1) : L; camLimit = want < camLimit ? want : camLimit + (want - camLimit) * .04; if (camLimit < L - .05) { camera.position.copy(head.clone().add(dir.multiplyScalar(camLimit))); camera.lookAt(cam.tx, 1.6, cam.tz); } ray.far = Infinity; } scene.fog.near = Math.max(600, cam.dist * .9); scene.fog.far = Math.max(3000, cam.dist * 3 + 2000);  }
   let drag = null, downAt = null; cv.addEventListener('pointerdown', e => { downAt = {x: e.clientX, y: e.clientY, t: performance.now()}; drag = {x: e.clientX, y: e.clientY, b: e.button, c: Object.assign({}, cam)}; goal = null; });
@@ -322,7 +322,7 @@
   let last = performance.now();
   function frame(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; for (let i = 0; i < speed; i++) F.step(dt);
     if (goal) { for (const k of ['tx', 'tz', 'dist', 'yaw', 'pitch']) cam[k] += (goal[k] - cam[k]) * .06; if (Math.abs(goal.dist - cam.dist) < .5) goal = null; }
-    updateDyn(); updatePlayer(dt); applyCam(); renderer.render(scene, camera); requestAnimationFrame(frame); }
+    updateDyn(); updatePlayer(dt); applyCam(dt); renderer.render(scene, camera); requestAnimationFrame(frame); }
   // rögzített képkockákhoz (videó)
   window.SHOT = (v, steps) => { for (let i = 0; i < steps; i++) { F.step(1 / 30); updatePlayer(1 / 30); } if (v.follow) { follow = true; cam.dist = v.dist; cam.yaw = v.yaw; cam.pitch = v.pitch; cam.tx = player.p[0]; cam.tz = player.p[1]; } else { follow = false; Object.assign(cam, v); } updateDyn(); updatePlayer(0); applyCam(); renderer.render(scene, camera); return cv.toDataURL('image/jpeg', .9); };
   window.WARM = n => { for (let i = 0; i < n; i++) F.step(.1); };
