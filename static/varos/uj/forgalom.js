@@ -33,15 +33,15 @@
     const zebraOn = L.map(() => []); zebra.forEach(z => z.hits.forEach(h => zebraOn[h.lane].push({z, s: h.s})));
     // ---- parkolóhelyek: az épületek melletti útszakaszokon, a menetirány jobb oldalán ----
     const spots = [];
-    G.buildings.forEach((b, bi) => { const nl = G.nearestLane(b.p); if (!nl || nl.d > 40) return; const l = L[nl.lane]; if (l.len < 30) return; const s = Math.max(12, Math.min(l.len - 12, nl.s));
+    G.buildings.forEach((b, bi) => { const nl = G.nearestLane(b.p, l => !l.busz); if (!nl || nl.d > 40) return; const l = L[nl.lane]; if (l.len < 30) return; const s = Math.max(12, Math.min(l.len - 12, nl.s));
       for (let k = 0; k < 2; k++) { const ss = s + (k ? -6 : 0); if (ss >= 12 && ss <= l.len - 12) spots.push({lane: l.id, s: ss, b: bi, used: null}); } });
     // járdaszéli parkolás minden mellékutcán (8,5 egységenként), a kereszteződésektől távol
-    const HOME = -1; L.forEach(l => { if (l.type !== 'sav' || l.kind !== 'mellek' || l.len < 30) return; for (let s = 12; s < l.len - 12; s += 8.5) spots.push({lane: l.id, s, b: HOME, used: null}); });
+    const HOME = -1; L.forEach(l => { if (l.type !== 'sav' || l.kind !== 'mellek' || l.len < 30 || l.busz) return; for (let s = 12; s < l.len - 12; s += 8.5) spots.push({lane: l.id, s, b: HOME, used: null}); });
     for (let i = spots.length - 1; i >= 0; i--) { if (spots.some((q, j) => j < i && q.lane === spots[i].lane && Math.abs(q.s - spots[i].s) < 7)) spots.splice(i, 1); }
     const homes = [HOME];
     const work = G.buildings.map((b, i) => i).filter(i => !/Otthon|Házak|Mólóétterem|Bódék/.test(G.buildings[i].nev) && spots.some(p => p.b === i || (p.b === -1 && dist(U.pointAt(L[p.lane].pl, p.s), G.buildings[i].p) < 75)));
     const vehicles = []; let vid = 0; const stats = {arrived: 0, collisions: [], stuck: [], busStops: 0, zebraStops: 0};
-    function pathTo(fromLane, toLane) { return G.route(fromLane, toLane, false); }
+    function pathTo(fromLane, toLane) { return G.route(fromLane, toLane, false, true); }
     spots.forEach(p => p.pos = U.pointAt(L[p.lane].pl, p.s));
     const nearSpots = G.buildings.map((b, bi) => spots.filter(p => p.b === bi || (p.b === HOME && dist(p.pos, b.p) < 75)));
     function freeSpot(bi) { const c = (bi === HOME ? spots.filter(p => p.b === HOME) : nearSpots[bi]).filter(p => !p.used); if (!c.length) return null; if (bi === HOME) return c[Math.floor(rnd() * c.length)];
@@ -139,7 +139,7 @@
         p.vis = true; if (!p.path || p.k >= p.path.length) { p.at = G.buildings[p.to].node; p.b = p.to; p.inside = 10 + rnd() * 60; return; }
         const st = p.path[p.k], a = W.nodes[p.k ? p.path[p.k - 1].n : p.at], b = W.nodes[st.n], seg = dist(a, b) || .01; const z = zebraOfLink.get(st.link);
         if (z && p.t === 0) { // zebrán csak akkor lép le, ha nincs közel autó
-          const danger = z.hits.some(h => approaching(h.lane, h.s)) || z.hits.some(h => onLane[h.lane].some(o => !o.parked && ((o.s < h.s && ((h.s - o.s < 6 + o.v * 1.2 + o.len / 2 && o.v > .3) || (h.s - o.s < 12 && o.waited > 3))) || (o.s >= h.s && o.s - h.s < o.len / 2 + 2.5))) || L[h.lane].prev.some(pid => onLane[pid].some(o => !o.parked && o.v > .3 && L[pid].len - o.s + h.s < 6 + o.v * 1.2 + o.len / 2))); if (danger) { p.p = a.slice(); return; } }
+          const danger = z.hits.some(h => approaching(h.lane, h.s)) || z.hits.some(h => onLane[h.lane].some(o => !o.parked && ((o.s < h.s && ((h.s - o.s < 6 + o.v * 1.2 + o.len / 2 && o.v > .3) || (h.s - o.s < 12 && o.waited > 3))) || (o.s >= h.s && o.s - h.s < o.len / 2 + 2.5) || Math.abs(o.s - h.s) < o.len / 2 + 1.5)) || L[h.lane].prev.some(pid => onLane[pid].some(o => !o.parked && o.v > .3 && L[pid].len - o.s + h.s < 6 + o.v * 1.2 + o.len / 2))); if (danger) { p.p = a.slice(); return; } }
         if (z) z.peds++;
         p.t += p.v * dt / seg; if (p.t >= 1) { p.t = 0; p.k++; }
         const t = Math.min(1, p.t); p.p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; });
@@ -153,10 +153,12 @@
         if (v.unpark > 0) { v.unpark -= dt; vmax = 3; v.lat = Math.max(0, v.lat - dt * 2); }
         v._zebra = false; v._why = ''; v._slow = false; v.wantFlag = false; let d = aheadDist(v, 40), dT = Infinity;
         if (v._slow) vmax = Math.min(vmax, v.kind === 'busz' ? 3.5 : 4.5);
+        // zebrán nem állunk meg: ha a megállási pont a zebrára esne, előtte állunk meg
+        if (d < 40) for (const z of zebraOn[v.lane]) { const stopC = v.s + Math.max(0, d); if (z.s > v.s + v.len / 2 - .5 && stopC + v.len / 2 > z.s - 2 && stopC - v.len / 2 < z.s + 2.5) { const g = z.s - v.s - v.len / 2 - 2; if (g > -.3 && g < d) { d = Math.max(0, g); v._why = 'zebra előtt vár'; } } }
         // körforgalomba behajtó: amíg nincs bent, enged a körben érkezőnek
         if (l.type === 'behajtas') { const r = l.len - v.s; if (v.s < l.yieldS && v.commit !== l.id) {           if (ringComing(l, v)) { const g = l.yieldS - v.s; if (g < d) { d = g; v._why = 'enged a körben'; } } } }
         // busz: megálló
-        if (v.kind === 'busz') { const st = (v.line.stops || []).find(st => st.lane === v.lane && st.s > v.s && !v.served.has(st)); if (st) { const g = st.s - v.s; dT = Math.min(dT, g); if (g < .6 && v.v < .3) { v.stopT += dt; if (v.stopT > 4) { v.served.add(st); v.stopT = 0; stats.busStops++; } } } }
+        if (v.kind === 'busz') { const st = (v.line.stops || []).find(st => st.lane === v.lane && st.s > v.s && !v.served.has(st)); if (st) { const g = st.s - v.s; dT = Math.min(dT, g); if (g < .6 && v.v < .3) { v.stopT += dt; if (v.stopT > (st.allomas ? 10 : 4)) { v.served.add(st); v.stopT = 0; stats.busStops++; } } } }
         // parkolás: a célhely előtt lassít, odaáll
         if (v.target && v.pi === v.path.length - 1) { const g = v.target.s - v.s; dT = Math.min(dT, g); if (g < .8 && v.v < .5) { v.s = v.target.s; v.parked = v.target; v.target = null; v.path = null; v.v = 0; v.lat = L[v.lane].kind === 'fo' ? 2.6 : 2.3; v.wait = 20 + rnd() * 60; stats.arrived++; return; } }
         const want = Math.min(vmax, Math.sqrt(Math.max(0, 2 * 4 * (d - GAP))), (dT < .35 ? 0 : Math.sqrt(4 * dT))); // biztonságos megállási távolság; célhelyre pontosan odaáll
