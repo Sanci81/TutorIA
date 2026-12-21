@@ -2632,3 +2632,9 @@ Tervezett elemek:
 - [x] Bábu „bevillan mögötte”: a bábu saját árnyéka villogott (túl kicsi az árnyéktérképhez) – a bábunak csak árnyékfoltja van – KÉSZ 2026-12-21
 - [x] Bábu cikcakk: az útvonal kisimítva (oda-vissza kitérők kivéve, úttestet nem keresztez, zebrát nem hagy ki); teszt: visszafordulások 3975 → 720 – KÉSZ 2026-12-21
 - [ ] A maradék kitérők oka: kevés a zebra (a sarkon körbe kell menni) és az épület-bejáratok messzi járdaponthoz kapcsolódnak – több zebra kell, és a bejáratot a legközelebbi járdához kötni
+
+### Város 3D – Sándor (12-21 22:26), NYITOTT – következő lépések sorrendben
+- [ ] Kamera: a régi város kameráját átvenni (drón-nézet, amely épület mögött átfordul/fölé emelkedik, + SZEMNÉZET). Most a kamera a tetőkön át nem lát, a bábu épület mögé kerül.
+- [ ] Bábu mögött „bevillan egy bábu”, közben a bábu akad – NEM az árnyék volt; oka még ismeretlen, felvétellel kivizsgálni
+- [ ] Gyalogos hálózat logikusan, ahogy egy ember menne: zebra ott, ahol a járda természetesen az úthoz ér; épület-bejárat a legközelebbi járdához; körforgalomnál ne menjen be a végére, aztán balra-jobbra
+- [ ] Úthálózat egyetlen összefüggő felületként újraszámolva (belógások, rések, biciklisáv az úton) – ezt Claude elvégzi, nem kell külön döntés
