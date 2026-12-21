@@ -50,7 +50,8 @@
   function inEll(rb, p, extra) { const c = Math.cos(-rb.rot), s = Math.sin(-rb.rot), dx = p[0] - rb.x, dy = p[1] - rb.y, x = dx * c - dy * s, y = dx * s + dy * c; return (x / (rb.rx + extra)) ** 2 + (y / (rb.ry + extra)) ** 2 < 1; }
   const wrap = a => { while (a <= -Math.PI) a += 2 * Math.PI; while (a > Math.PI) a -= 2 * Math.PI; return a; };
 
-  function build(T) {
+  function build(T, FEL) {
+    FEL = FEL || (T.FELULET === undefined ? null : T.FELULET);
     const errors = [], warns = [];
     const RB = T.ROUNDABOUTS.map((r, i) => ({i, x: r[0], y: r[1], rx: r[2], ry: r[3], rot: r[4] * Math.PI / 180, nev: r[5], palma: r[6], arms: []}));
     // ---------- csomópontok és utcák (a tervrajz úthálózata: NODES + STREETS) ----------
@@ -178,65 +179,16 @@
       for (let k = 0; k < lanes.length; k++) { const bb = laneBB[k]; if (bb[0] > bx1 || bb[2] < bx0 || bb[1] > by1 || bb[3] < by0) continue; const pl = lanes[k].pl;
         for (let i = 1; i < pl.length; i++) { if (segX(a, b, pl[i - 1], pl[i])) return true; } } return false; }
     function nearLane(p, r) { for (let k = 0; k < lanes.length; k++) { const bb = laneBB[k]; if (p[0] < bb[0] - r || p[0] > bb[2] + r || p[1] < bb[1] - r || p[1] > bb[3] + r) continue; if (closestOnPl(lanes[k].pl, p).d < r) return true; } return false; }
-    // ---------- gyalogos hálózat (járdák, zebrák, gyalogutak) ----------
-    const walk = {nodes: [], links: []}; const wn = p => { walk.nodes.push(p.slice()); return walk.nodes.length - 1; };
-    const wl = (a, b, type) => walk.links.push({a, b, type, len: dist(walk.nodes[a], walk.nodes[b])});
-    const sidewalks = [];
-    function walkPl(pl, type) { const ids = pl.map(p => wn(p)); for (let i = 1; i < ids.length; i++) wl(ids[i - 1], ids[i], type); return ids; }
-    edges.forEach(e => { const w = e.busz ? 7 : (e.kind === 'fo' ? WALK_MAIN : WALK_LOCAL);
-      [w, -w].forEach(o => { const pl = resample(offsetPl(e.pl, o), 4); const ids = walkPl(pl, 'jarda'); sidewalks.push({edge: e.id, ids, A: e.A, B: e.B, side: o > 0 ? 1 : -1, pl}); }); });
-    // a kereszteződésben a járdavégek összekötése: sarok (ugyanazon az oldalon) és zebra (az úttesten át)
-    const zebras = [];
-    J.forEach(j => { const ends = []; sidewalks.forEach(sw => { if (sw.A.type === 'j' && sw.A.id === j.id) ends.push({id: sw.ids[0], sw}); if (sw.B.type === 'j' && sw.B.id === j.id) ends.push({id: sw.ids[sw.ids.length - 1], sw}); });
-      for (let a = 0; a < ends.length; a++) for (let b = a + 1; b < ends.length; b++) { const pa = walk.nodes[ends[a].id], pb = walk.nodes[ends[b].id], d = dist(pa, pb);
-        if (ends[a].sw.edge === ends[b].sw.edge) { if (plLen(edges[ends[a].sw.edge].pl) < 28 || edges[ends[a].sw.edge].busz) continue; // rövid utcán nincs zebra (a másik végén van)
-          const inn = e => { const ids = e.sw.ids, k = e.id === ids[0] ? Math.min(2, ids.length - 1) : Math.max(0, ids.length - 3); return ids[k]; };
-          const za = inn(ends[a]), zb = inn(ends[b]); wl(za, zb, 'zebra'); zebras.push([walk.nodes[za], walk.nodes[zb]]); }
-        else if (d < 34) { // sarok: ív a két járdavonal metszéspontja felé (a kereszteződésen kívül)
-          const ia = ends[a], ib = ends[b]; const da = ia.id === ia.sw.ids[0] ? mul(tangentAt(ia.sw.pl, 0), -1) : tangentAt(ia.sw.pl, plLen(ia.sw.pl)); const db = ib.id === ib.sw.ids[0] ? tangentAt(ib.sw.pl, 0) : mul(tangentAt(ib.sw.pl, plLen(ib.sw.pl)), -1);
-          let k0 = d * .5, k1 = d * .5; const den = da[0] * db[1] - da[1] * db[0]; if (Math.abs(den) > .05) { const w = sub(pb, pa), t = (w[0] * db[1] - w[1] * db[0]) / den, u = (w[0] * da[1] - w[1] * da[0]) / den; if (t > 0 && u > 0 && t < 40 && u < 40) { k0 = t * .62; k1 = u * .62; } }
-          const pts = cubic(pa, add(pa, mul(da, k0)), sub(pb, mul(db, k1)), pb, 8); let okc = true; for (let i = 1; i < pts.length && okc; i++) if (crossesLane(pts[i - 1], pts[i]) || nearLane(pts[i], 2.6)) okc = false; if (!okc) continue; let prev = ia.id; for (let i = 1; i < pts.length - 1; i++) { const n = wn(pts[i]); wl(prev, n, 'sarok'); prev = n; } wl(prev, ib.id, 'sarok'); } } });
-    RB.forEach(rb => { // járda körben a körforgalom körül, zebrával minden ágon
-      const ring = []; for (let k = 0; k < 48; k++) ring.push(ell(rb, -Math.PI + k * 2 * Math.PI / 48, 12 + 8)); ring.push(ring[0]); const ids = walkPl(ring, 'jarda');
-      sidewalks.filter(sw => (sw.A.type === 'rb' && sw.A.id === rb.i) || (sw.B.type === 'rb' && sw.B.id === rb.i)).forEach(sw => { const end = (sw.A.type === 'rb' && sw.A.id === rb.i) ? sw.ids[0] : sw.ids[sw.ids.length - 1];
-        let best = null; ids.forEach(id => { const d = dist(walk.nodes[id], walk.nodes[end]); if (!best || d < best.d) best = {id, d}; }); wl(end, best.id, 'sarok'); });
-      // zebra az ágakon: a két oldal járdavége
-      const byEdge = {}; sidewalks.forEach(sw => { const at = (sw.A.type === 'rb' && sw.A.id === rb.i) ? 0 : (sw.B.type === 'rb' && sw.B.id === rb.i) ? 1 : -1; if (at < 0) return; (byEdge[sw.edge] = byEdge[sw.edge] || []).push(at ? sw.ids[Math.max(0, sw.ids.length - 5)] : sw.ids[Math.min(4, sw.ids.length - 1)]); });
-      Object.entries(byEdge).forEach(([eid, pr]) => { if (pr.length === 2 && plLen(edges[eid].pl) >= 28) { wl(pr[0], pr[1], 'zebra'); zebras.push([walk.nodes[pr[0]], walk.nodes[pr[1]]]); } }); });
-    // a térkép szélén a két járdát nem kötjük össze (ott elhagyja a várost)
-    function attach(p, type, maxd) { let best = null; walk.nodes.forEach((q, i) => { const d = dist(p, q); if (!best || d < best.d) best = {i, d}; }); const id = wn(p); if (best && best.d < (maxd || 120)) wl(id, best.i, type); else errors.push('Nem csatlakozik a járdához: ' + p.map(Math.round).join(',')); return id; }
-    // gyalogutak, óvárosi sétálóutcák
-    T.PED.concat(T.OLDTOWN_LANES.slice(1)).concat((T.OLDTOWN_ALLEYS || []).map(a => ({sikator: true, pts: a}))).forEach(pp0 => { const pp = pp0.pts || pp0; const linkType = pp0.sikator ? 'sikator' : 'gyalogut'; const pl = resample(smoothPts(pp), 4); const ids = walkPl(pl, linkType); [ids[0], ids[ids.length - 1]].forEach(id => { let best = null; walk.nodes.forEach((q, i) => { if (ids.includes(i)) return; const d = dist(q, walk.nodes[id]); if (!best || d < best.d) best = {i, d}; }); if (best && best.d < 25) wl(id, best.i, linkType); }); });
-    // a sikátorok kereszteződései: az egymáshoz 4 egységnél közelebbi sikátorpontokat összekötjük
-    { const sk = []; walk.links.forEach(k => { if (k.type === 'sikator') { sk.push(k.a, k.b); } }); const uniq = [...new Set(sk)];
-      for (let i = 0; i < uniq.length; i++) for (let j = i + 1; j < uniq.length; j++) { const a = uniq[i], b = uniq[j]; if (dist(walk.nodes[a], walk.nodes[b]) < 4 && !walk.links.some(k => (k.a === a && k.b === b) || (k.a === b && k.b === a))) wl(a, b, 'sikator'); } }
-    // part menti sétány
-    const setany = [[178,268],[158,326],[206,384],[184,432],[205,474]]; { const ids = walkPl(resample(smoothPts(setany), 4), 'setany'); [ids[0], ids[ids.length - 1]].forEach(id => { let best = null; walk.nodes.forEach((q, i) => { if (ids.includes(i)) return; const d = dist(q, walk.nodes[id]); if (!best || d < best.d) best = {i, d}; }); if (best && best.d < 60) wl(id, best.i, 'gyalogut'); }); }
-    // épületek bejárata
-    // épületek: ha úton állnak, a legközelebbi szabad telekre kerülnek (legalább 10 egységre minden sávtól)
-    const placed = [];
-    const freeAt = p => !nearLane(p, 10) && placed.every(q => dist(q, p) > 16) && p[0] > 140;
-    const buildings = T.B.map(b => { let p = [b[2], b[3]];
-      if (!freeAt(p)) { let best = null; for (let r = 4; r <= 60 && !best; r += 3) for (let a = 0; a < 24 && !best; a++) { const q = [p[0] + r * Math.cos(a * Math.PI / 12), p[1] + r * Math.sin(a * Math.PI / 12)]; if (freeAt(q)) best = q; }
-        if (best) { warns.push('Épület áthelyezve az útról: ' + b[1] + ' → ' + best.map(Math.round).join(',')); p = best; } else errors.push('Nincs hely az épületnek: ' + b[1]); }
-      placed.push(p); return {emo: b[0], nev: b[1], p, targy: b[4], node: attach(p, 'bejarat', 90)}; });
-    T.SHORE.forEach(s => buildings.push({emo: s[0], nev: s[1], p: s[4] ? [s[4], s[5]] : [s[2], s[3]], targy: '', node: attach(s[4] ? [s[4], s[5]] : [s[2], s[3]], 'bejarat', 140)}));
-    // ---- SZABÁLY: gyalogos csak zebrán megy át úttesten (gyalogutak, sétány, körforgalom körüli járda) ----
-    for (let i = walk.links.length - 1; i >= 0; i--) { const k = walk.links[i]; if (k.type === 'zebra') continue; const a = walk.nodes[k.a], bb = walk.nodes[k.b];
-      if (nearLane(a, 2.4) || nearLane(bb, 2.4)) { walk.links.splice(i, 1); continue; }
-      if (crossesLane(a, bb)) { if (k.len < 16 && (k.type === 'gyalogut' || k.type === 'sikator' || k.type === 'setany' || k.type === 'jarda')) { k.type = 'zebra'; zebras.push([a, bb]); } else walk.links.splice(i, 1); } }
-    // a bejáratot ott kötjük be, ahol nem kell úttesten átmenni
-    buildings.forEach(bd => { if (walk.links.some(k => k.a === bd.node || k.b === bd.node)) return; const p = walk.nodes[bd.node];
-      const cand = walk.nodes.map((q, i) => ({i, d: dist(p, q)})).filter(o => o.i !== bd.node && o.d < 140).sort((x, y) => x.d - y.d);
-      for (const c of cand.slice(0, 400)) { if (!crossesLane(p, walk.nodes[c.i])) { wl(bd.node, c.i, 'bejarat'); break; } } });
+    // ---------- gyalogos hálózat: a kész felületből (felulet_adat.js, készíti: eszkozok/varos_teszt/felulet.py) ----------
+    // A járda közepe = az aszfalt széle párhuzamosan eltolva, ezért sosem lóg az útra; átkelés csak zebrán; a bejárat az épület ajtaja előtt van.
+    if (!FEL) return {W, H, RB, J, edges, lanes, errors, warns}; // csak az úthálózat (a felület elkészítéséhez)
+    const walk = {nodes: FEL.pontok.map(p => p.slice()), links: FEL.utak.map(u => ({a: u[0], b: u[1], type: FEL.tipus[u[2]], len: dist(FEL.pontok[u[0]], FEL.pontok[u[1]])}))};
+    const zebras = walk.links.filter(k => k.type === 'zebra').map(k => [walk.nodes[k.a], walk.nodes[k.b]]);
+    const buildings = FEL.epuletek.map(b => ({emo: b.emo, nev: b.nev, p: b.p.slice(), targy: b.targy, node: b.pont, rot: b.rot}));
     // gyalogos összefüggőség
     const wadj = walk.nodes.map(() => []); walk.links.forEach(k => { wadj[k.a].push(k.b); wadj[k.b].push(k.a); });
     const comp = new Int32Array(walk.nodes.length).fill(-1); const csize = []; for (let i = 0; i < walk.nodes.length; i++) { if (comp[i] >= 0) continue; const c = csize.length; let n = 0; const q = [i]; comp[i] = c; while (q.length) { const x = q.pop(); n++; wadj[x].forEach(y => { if (comp[y] < 0) { comp[y] = c; q.push(y); } }); } csize.push(n); }
     const big = csize.indexOf(Math.max(...csize)); const ws = comp.map(c => c === big ? 1 : 0); walk.comp = comp; walk.big = big;
-    // ha egy bejárat kis szigetre került, a fő gyalogos hálózat legközelebbi, úttest-keresztezés nélküli pontjára kötjük
-    buildings.forEach(bd => { if (ws[bd.node]) return; const p = walk.nodes[bd.node];
-      const cand = walk.nodes.map((q, i) => ({i, d: dist(p, q)})).filter(o => ws[o.i] && o.d < 160).sort((x, y) => x.d - y.d);
-      for (const c of cand.slice(0, 600)) { if (!crossesLane(p, walk.nodes[c.i])) { wl(bd.node, c.i, 'bejarat'); ws[bd.node] = 1; break; } } });
     buildings.forEach(bd => { if (!ws[bd.node]) errors.push('GYALOG NEM ÉRHETŐ EL: ' + bd.nev); });
     const islands = walk.nodes.filter((_, i) => !ws[i]).length; if (islands) warns.push(islands + ' járdapont külön szigeten (pl. a térkép szélén)');
     // ---------- bicikli ----------

@@ -1,0 +1,211 @@
+# TutorIA Island: az úthálózatból EGYETLEN összefüggő felületet számol (aszfalt, járda, biciklisáv, sikátor, gyalogút),
+# és ugyanebből készíti a gyalogos hálózatot + az épületek helyét és bejáratát. Kimenet: felulet_adat.js
+# futtatás ebben a mappában: node graf_export.js terv.json ../../static/varos/uj/utgraf.js graf.json  &&  python3 felulet.py terv.json graf.json meret.json ../../static/varos/uj/felulet_adat.js   (pip install shapely)
+import json, math, sys, shapely
+from shapely.geometry import LineString, Polygon, Point, MultiPolygon, box
+from shapely.ops import unary_union, nearest_points, linemerge
+from shapely import affinity, set_precision, STRtree
+T, G, MER = [json.load(open(p)) for p in sys.argv[1:4]]
+JW, WO, FR = 5.2, 3.4, 5.5      # járda szélessége, a gyalogos vonal távolsága az út szélétől, saroklekerekítés sugara
+half = lambda e: 3.25 if e['busz'] or e['oneway'] else 7.25 if e['kind'] == 'fo' else 5.2
+E = G['edges']
+def ell(rb, ex): return affinity.translate(affinity.rotate(affinity.scale(Point(0, 0).buffer(1, 64), rb['rx'] + ex, rb['ry'] + ex), rb['rot'], (0, 0), use_radians=True), rb['x'], rb['y'])
+def rect_at(p, d, back, fwd, w): # p körül, d irányban
+    n = (-d[1], d[0]); return Polygon([(p[0] + d[0] * a + n[0] * b, p[1] + d[1] * a + n[1] * b) for a, b in ((-back, -w), (fwd, -w), (fwd, w), (-back, w))])
+def endrects(e, k, w, back=.6, fwd=16):
+    pl = e['full']; a, b = (pl[2], pl[0]) if k == 'A' else (pl[-3], pl[-1]); L = math.dist(a, b); return rect_at(b, ((b[0] - a[0]) / L, (b[1] - a[1]) / L), back, fwd, w)
+closing = lambda g, r: g.buffer(r, 16).buffer(-r, 16)
+opening = lambda g, r: g.buffer(-r, 8).buffer(r, 8)
+def polys(g): return [p for p in (getattr(g, 'geoms', [g])) if p.geom_type == 'Polygon' and p.area > .3]
+# ---- 1. aszfalt: minden út, körforgalom és kanyarív ÖSSZEGE, lekerekített sarkokkal ----
+road = [LineString(e['full']).buffer(half(e), 16, cap_style='flat') for e in E]
+nodes = {}
+for e in E:
+    for k, p in (('A', e['full'][0]), ('B', e['full'][-1])):
+        if e[k]['type'] == 'j': nodes.setdefault(e[k]['id'], []).append((half(e), p))
+road += [Point(v[0][1]).buffer(max(h for h, _ in v), 24) for v in nodes.values()]
+road += [ell(rb, 12.5) for rb in G['RB']] + [LineString(l['pl']).buffer(1.7) for l in G['lanes'] if l['type'] != 'sav']
+A = closing(unary_union(road), FR); caps_a = unary_union([endrects(e, k, 12) for e in E for k in 'AB' if e[k]['type'] == 'kijarat']); A = A.difference(caps_a)
+A = unary_union([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).buffer(-2).area > 25]) for p in polys(A)])
+isl = unary_union([ell(rb, 0) for rb in G['RB']])
+caps = unary_union([endrects(e, k, 24) for e in E for k in 'AB' if e[k]['type'] == 'kijarat'])
+S = A.buffer(JW, 24); S = unary_union([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area > 40]) for p in polys(S)]) # járda külső széle
+# ---- 2. épületek helye: a járdán kívül, ajtóval az utca felé ----
+line = lambda pts: LineString(smooth(pts))
+def smooth(pts):
+    n = len(pts); out = [tuple(pts[0])]; P = lambda i: pts[max(0, min(n - 1, i))]
+    for i in range(n - 1):
+        p0, p1, p2, p3 = P(i - 1), P(i), P(i + 1), P(i + 2); t = .18; c0 = [p1[k] + (p2[k] - p0[k]) * t for k in (0, 1)]; c1 = [p2[k] - (p3[k] - p1[k]) * t for k in (0, 1)]; m = max(4, math.ceil(math.dist(p1, p2) / 2))
+        for j in range(1, m + 1): u = j / m; v = 1 - u; out.append(tuple(v**3 * p1[k] + 3 * v * v * u * c0[k] + 3 * v * u * u * c1[k] + u**3 * p2[k] for k in (0, 1)))
+    return out
+rings = A.buffer(WO, 24).boundary.simplify(.04).difference(caps)
+rings = unary_union([g for g in getattr(rings, 'geoms', [rings]) if g.length > 45])
+alleys = [line(a) for a in T['OLDTOWN_ALLEYS']] + [line(a) for a in T['OLDTOWN_LANES'][1:]]
+peds = [line(a) for a in T['PED']]; setany = line(T['SETANY'])
+plaza = Point(T['PLAZA'][:2]).buffer(T['PLAZA'][2]); beach = Polygon(T['BEACH']).buffer(0); island = Polygon(T['ISLAND']).buffer(-6)
+FRONT = {'piac': 4.2, 'oszlop': 3, 'eloteto': 2.6}; BACK = {'uszoda': 4.5, 'templom': 5.2, 'eromu': 22}
+def foot(nev, p, rot):
+    w, d, roof = MER[nev]
+    if nev == 'Vár': return Point(p).buffer(21, 12)
+    sx = 1.35 if roof == 'eromu' else 1; g = box(-w / 2 * sx, -d / 2 - BACK.get(roof, 0), w / 2 * sx, d / 2 + FRONT.get(roof, 0)); c, s = math.cos(rot), math.sin(rot)
+    return affinity.affine_transform(g, [c, s, -s, c, p[0], p[1]])
+def door(nev, p, rot, ki):
+    w, d, roof = MER[nev]; r = 23.5 if nev == 'Vár' else d / 2 + FRONT.get(roof, 0) + ki; return (p[0] + math.sin(rot) * r, p[1] + math.cos(rot) * r)
+NAGY = {'Vár', 'Templom', 'Múzeum'}   # az óvárosi nagy épületekhez a sikátorok igazodnak
+hard = unary_union([S.buffer(.6), beach, isl]); placed = {}; loop = [e for e in E if e['busz']]; hard = hard.union(unary_union([Point(p).buffer(0) for p in [(0, 0)]] + [LineString([p for e in loop for p in e['full']]).convex_hull]))
+al_u = unary_union(alleys + peds).buffer(2.7).union(plaza.buffer(1)); order = sorted(T['B'], key=lambda b: (b[1] not in NAGY, -MER[b[1]][0] * MER[b[1]][1]))
+for b in order:
+    nev = b[1]
+    if nev == 'Buszpályaudvar': continue
+    block = unary_union([hard] + ([plaza.buffer(2)] if nev in NAGY else [al_u]) + [f.buffer(2.5) for _, _, f in placed.values()])
+    shapely.prepare(block); net = unary_union([rings, plaza.boundary] + ([] if nev in NAGY else alleys)).difference(unary_union([f for _, _, f in placed.values()]) if placed else Point(0, 0).buffer(0)); best = None
+    for r in range(0, 121, 3):
+        if best and best[0] <= r: break
+        for a in range(1 if r == 0 else 24):
+            p = (b[2] + r * math.cos(a * math.pi / 12), b[3] + r * math.sin(a * math.pi / 12)); q = nearest_points(Point(p), net)[1]; rot = math.atan2(q.x - p[0], q.y - p[1]); f = foot(nev, p, rot)
+            if not island.contains(f) or block.intersects(f): continue
+            dv = Point(door(nev, p, rot, .8)).distance(net); c = r + 1.2 * max(0, dv - 4) 
+            if best is None or c < best[0]: best = (c, p, rot, f)
+    if not best: raise SystemExit('Nincs hely: ' + nev)
+    placed[nev] = (best[1], best[2], best[3])
+    if nev in NAGY: al_u = al_u.difference(best[3].buffer(2.4))
+feet = unary_union([f for _, _, f in placed.values()]); nagyf = unary_union([placed[n][2] for n in NAGY]).buffer(3)
+# ---- 3. gyalogos vonalak ----
+AW = A.buffer(WO, 24)
+inner = AW.buffer(-.02)
+alleys = [a.difference(nagyf).difference(inner).difference(plaza.buffer(-3)) for a in alleys]; paths = [a.difference(inner).difference(feet.buffer(1.2)) for a in peds]; set2 = setany.difference(inner)
+plz = plaza.buffer(-3).boundary
+# zebrák: minden utca végén, a saroklekerekítés után; hosszú utcán középen is
+zeb = []; ringt = rings
+def across(e, s):
+    L = LineString(e['pl']); p = L.interpolate(s); a, b = L.interpolate(max(0, s - 1)), L.interpolate(min(L.length, s + 1)); l = math.dist((a.x, a.y), (b.x, b.y)); n = (-(b.y - a.y) / l, (b.x - a.x) / l); h = half(e); out = []
+    for sg in (1, -1):
+        x = ringt.intersection(LineString([(p.x, p.y), (p.x + n[0] * sg * (h + WO + 6), p.y + n[1] * sg * (h + WO + 6))]))
+        if x.is_empty: return None
+        q = min(getattr(x, 'geoms', [x]), key=lambda g: g.distance(p)); q = q if q.geom_type == 'Point' else q.interpolate(0); 
+        if abs(q.distance(p) - h - WO) > .3: return None
+        out.append((q.x, q.y))
+    return out
+for e in E:
+    if e['busz']: continue
+    L = LineString(e['pl']).length; got = []
+    def need(k): return {'j': 6, 'rb': 9, 'kijarat': 1e9}[e[k]['type']]
+    for k in 'AB':
+        s = need(k)
+        while s < L * .62:
+            z = across(e, s if k == 'A' else L - s)
+            if z and all(abs((s if k == 'A' else L - s) - g[0]) > 24 for g in got): got.append((s if k == 'A' else L - s, z)); break
+            if z: break
+            s += 1
+    if len(got) == 2 and abs(got[0][0] - got[1][0]) > 100:
+        m = (got[0][0] + got[1][0]) / 2; z = across(e, m); z and got.append((m, z))
+    for pd in peds + alleys + [setany]:
+        x = pd.intersection(LineString(e['pl']))
+        for g in getattr(x, 'geoms', [x]):
+            if g.is_empty or g.geom_type != 'Point': continue
+            s = LineString(e['pl']).project(g)
+            if 8 < s < L - 8 and all(abs(s - q[0]) > 22 for q in got):
+                z = across(e, s); z and got.append((s, z))
+    zeb += [(e, s, z) for s, z in got]
+    if not got: print('nincs zebra:', e['road'], round(L))
+net = [rings, plz] + alleys + paths + [set2] + [LineString(z) for _, _, z in zeb]
+flatl = lambda gs: [l for g in gs for l in (getattr(g, 'geoms', [g])) if l.geom_type == 'LineString' and l.length > .05]
+soft = flatl(alleys + paths + [set2]); extra = []
+def connect(pt, lines, maxd, avoid):  # a vonal végét a legközelebbi vonalhoz köti, úttest és épület érintése nélkül
+    c = sorted(((l.distance(pt), i) for i, l in enumerate(lines)), key=lambda t: t[0])
+    for d, i in c:
+        if d < .02: return True
+        if d > maxd: return False
+        q = nearest_points(pt, lines[i])[1]; k = LineString([pt, q])
+        if not k.intersects(avoid): extra.append(k); return True
+    return False
+avoidA = A.buffer(1).union(feet.buffer(-.3))
+for i, l in enumerate(soft):
+    others = flatl([rings, plz]) + soft[:i] + soft[i + 1:]
+    for pt in (Point(l.coords[0]), Point(l.coords[-1])): connect(pt, others, 45 if l.equals(set2) else 26, avoidA)
+walk0 = flatl([rings, plz]) + soft + extra; doors = {}
+for nev, (p, rot, f) in placed.items():
+    dp = Point(door(nev, p, rot, .8)); n0 = len(extra); av = A.buffer(1).union(unary_union([g for n, (_, _, g) in placed.items() if n != nev]))
+    if not connect(dp, walk0, 120, av): raise SystemExit('nincs bejárat: ' + nev)
+    doors[nev] = (dp, extra[n0:])
+shore = {}
+for s in T['SHORE']:
+    p = (s[4], s[5]) if len(s) > 4 else (s[2], s[3]); n0 = len(extra); assert connect(Point(p), walk0, 160, A.buffer(1)), s[1]; shore[len(shore)] = (s, p, extra[n0:])
+bus_p = None
+b = next(b for b in T['B'] if b[1] == 'Buszpályaudvar'); al = next(e for e in E if e['allomas']); L = LineString(al['pl']); m = L.interpolate(L.length / 2); q = nearest_points(m, rings)[1]; bus_p = (q.x, q.y)
+from shapely import union_all
+U = union_all([l for l in walk0 + extra + [LineString(z) for _, _, z in zeb]], grid_size=.01); U = linemerge(U)
+# ---- 4. gráf ----
+idx = {}; P = []; LK = {}; TIP = ['jarda', 'zebra', 'sikator', 'gyalogut', 'setany', 'bejarat']
+def nid(c):
+    k = (round(c[0], 2), round(c[1], 2))
+    if k not in idx: idx[k] = len(P); P.append(k)
+    return idx[k]
+al_t = unary_union(flatl(alleys) + [plz]).buffer(.05); st_t = set2.buffer(.05); rg_t = rings.buffer(.05); dr_t = unary_union([k for d in doors.values() for k in d[1]] or [Point(0, 0)]).buffer(.05); Ain = A.buffer(-.3)
+zl = [LineString(z) for _, _, z in zeb]; ztree = STRtree(zl)
+raw = []
+for l in getattr(U, 'geoms', [U]):
+    c = list(l.coords)
+    for a, b in zip(c, c[1:]):
+        if math.dist(a, b) > .001: raw.append((a, b))
+zset = set()
+for a, b in raw:
+    mid = Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    if Ain.contains(mid) :
+        i, j = nid(a), nid(b); LK[(min(i, j), max(i, j))] = 1; continue
+    t = 0 if rg_t.contains(mid) else 5 if dr_t.contains(mid) else 2 if al_t.contains(mid) else 4 if st_t.contains(mid) else 3
+    n = max(1, math.ceil(math.dist(a, b) / 6)); pr = nid(a)
+    for k in range(1, n + 1):
+        q = nid((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+        if q != pr: LK[(min(pr, q), max(pr, q))] = t
+        pr = q
+# csak a legnagyobb összefüggő rész marad
+adj = [[] for _ in P]
+for i, j in LK: adj[i].append(j); adj[j].append(i)
+comp = [-1] * len(P); sizes = []
+for i in range(len(P)):
+    if comp[i] >= 0: continue
+    q = [i]; comp[i] = len(sizes); n = 0
+    while q:
+        x = q.pop(); n += 1
+        for y in adj[x]:
+            if comp[y] < 0: comp[y] = comp[i]; q.append(y)
+    sizes.append(n)
+big = sizes.index(max(sizes)); print('gyalogos pontok', len(P), 'részek', sorted(sizes, reverse=True)[:8], 'zebra', len(zeb), sum(v == 1 for v in LK.values()))
+keep = [i for i in range(len(P)) if comp[i] == big]; mp = {o: n for n, o in enumerate(keep)}; PP = [P[i] for i in keep]; LL = [[mp[i], mp[j], t] for (i, j), t in LK.items() if comp[i] == big]
+def near(p): i = min(range(len(PP)), key=lambda i: math.dist(PP[i], p)); return i, math.dist(PP[i], p)
+ep = []
+for b in T['B']:
+    if b[1] == 'Buszpályaudvar': i, d = near(bus_p); ep.append(dict(emo=b[0], nev=b[1], p=[round(m.x, 2), round(m.y, 2)], targy=b[4], pont=i, rot=0)); continue
+    p, rot, f = placed[b[1]]; i, d = near((doors[b[1]][0].x, doors[b[1]][0].y))
+    if d > .1: print('BEJÁRAT NEM ELÉRHETŐ', b[1], d)
+    ep.append(dict(emo=b[0], nev=b[1], p=[round(v, 2) for v in p], targy=b[4], pont=i, rot=round(rot, 4)))
+    mv = math.dist(p, b[2:4]); mv > 25 and print('áthelyezve', b[1], round(mv))
+for k, (s, p, _) in shore.items():
+    i, d = near(p); d > .1 and print('part nem elérhető', s[1]); ep.append(dict(emo=s[0], nev=s[1], p=list(p), targy='', pont=i, rot=0))
+# ---- 5. rétegek (egymást nem fedik) ----
+bk = [e for e in E if e['bike']]; bp = [LineString(e['full']).buffer(half(e), 16, cap_style='flat') for e in bk]; cnt = {}
+for e in bk:
+    for k in 'AB':
+        if e[k]['type'] == 'j': cnt.setdefault(('j', e[k]['id']), []).append((e, k))
+        if e[k]['type'] == 'rb': bp.append(ell(G['RB'][e[k]['id']], 12.5))
+bp += [Point(v[0][0]['full'][0 if v[0][1] == 'A' else -1]).buffer(half(v[0][0]), 24) for v in cnt.values()]
+BP = closing(unary_union(bp), 3); band = BP.buffer(2.35, 24).difference(BP.buffer(.45, 24)); bend = unary_union([endrects(e, k, 14, .5, 30) for v in cnt.values() if len(v) == 1 for e, k in v] or [Point(0, 0).buffer(0)])
+band = band.difference(bend).difference(caps)
+jarda0 = S.difference(A).difference(caps); green = opening(band.intersection(jarda0), .45); atk = opening(band.intersection(A), .4)
+zstrip = unary_union([z.buffer(2.1, cap_style='flat') for z in zl]); atk = atk.difference(zstrip.buffer(.3)); atk = unary_union([p for p in polys(atk) if p.area > 6])
+jarda = jarda0.difference(green)
+kov = unary_union([a.buffer(2.5, 8) for a in flatl(alleys)] + [plaza]).difference(S).difference(feet)
+seta = set2.buffer(3).difference(S)
+gy = unary_union([l.buffer(1.6, 8) for l in flatl(paths)] + [k.buffer(1.3, 8) for k in extra]).difference(unary_union([S, kov, seta])).difference(feet.buffer(-.2))
+OV = Polygon([[215,150],[330,112],[440,118],[420,260],[345,305],[250,305],[212,232]]); kov = kov.union(gy.intersection(OV)); gy = gy.difference(OV)
+aszf = A.difference(isl.buffer(-.5))
+def out(g): return [[[ [round(x, 2), round(y, 2)] for x, y in r.coords[:-1]] for r in [p.exterior] + list(p.interiors)] for p in polys(g.simplify(.03))]
+res = dict(aszfalt=out(aszf), jarda=out(jarda), bicikli=out(green), bicikliAt=out(atk), kovezet=out(kov), setany=out(seta), gyalogut=out(gy), tilos=out(unary_union([S, kov, seta, gy])),
+  zebrak=[dict(p=[round(v, 2) for v in ((z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2)], d=[round((z[1][k] - z[0][k]) / math.dist(*z), 4) for k in (0, 1)], h=half(e), el=e['id'], s=round(s, 1)) for e, s, z in zeb], tipus=TIP, pontok=PP, utak=LL, epuletek=ep)
+# ellenőrzés: gyalogos vonal csak zebrán lehet az úttesten, és a rétegek nem fedik egymást
+hiba = 0; Ab = A.buffer(-.2); shapely.prepare(Ab)
+for i, j, t in LL:
+    if t != 1 and Ab.intersects(LineString([PP[i], PP[j]])): hiba += 1
+print('járdavonal az úttesten:', hiba, '| rés/átfedés aszfalt–járda:', round(aszf.intersection(jarda).area, 3), round(S.difference(unary_union([A, jarda, green])).difference(caps).area, 3))
+s = json.dumps(res, ensure_ascii=False, separators=(',', ':')); open(sys.argv[4], 'w').write('/* TutorIA Island – az utak, járdák, gyalogos utak kiszámolt felülete. NE szerkeszd kézzel: eszkozok/varos_teszt/felulet.py készíti. */\nvar FELULET = ' + s + ';\nif (typeof module !== "undefined") module.exports = FELULET;\n'); print('KB', len(s) // 1024)

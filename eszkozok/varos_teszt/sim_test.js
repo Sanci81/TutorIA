@@ -1,4 +1,4 @@
-const T=require('./terv.json'), G=require('../../static/varos/uj/utgraf.js').build(T), F=require('../../static/varos/uj/forgalom.js');
+const T=require('./terv.json'); T.FELULET=require('../../static/varos/uj/felulet_adat.js'); const G=require('../../static/varos/uj/utgraf.js').build(T), F=require('../../static/varos/uj/forgalom.js');
 const sec=+(process.argv[2]||600), f=F(G,T,{cars:+(process.argv[3]||60),peds:+(process.env.PEDS||90),seed:+(process.argv[4]||7)});
 console.log('parkolóhely',f.spots.length,'jármű',f.vehicles.length);
 for(let i=0;i<sec*10;i++){f.step(0.1); if(i%5===0)f.checkCollisions();}

@@ -12,7 +12,7 @@
 <canvas id="c"></canvas>
 <div class="bar"><button data-v="varos" class="on">Egész város</button><button data-v="foter">Fő tér</button><button data-v="kelet">Keleti körforgalom</button><button data-v="lako">Lakónegyed</button><button id="spd">Sebesség: 1×</button></div>
 <div class="info" id="info"></div>
-<script src="terv_adat.js"></script><script src="utgraf.js"></script><script src="forgalom.js"></script>
+<script src="terv_adat.js"></script><script src="felulet_adat.js"></script><script>TERV.FELULET = FELULET;</script><script src="utgraf.js"></script><script src="forgalom.js"></script>
 <script>
 const G = UTGRAF.build(TERV), F = Forgalom(G, TERV, {cars: 90, peds: 90, seed: 7});
 const cv = document.getElementById('c'); let cx = cv.getContext('2d');

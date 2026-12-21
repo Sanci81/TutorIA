@@ -2622,19 +2622,26 @@ Tervezett elemek:
 - [ ] Biciklisáv kevés helyen van; több utcára
 
 ### Város 3D – Sándor visszajelzése (12-21 21:32), MÉG NYITOTT
-- [ ] Kanyar belső sarkán kis járda-darab lóg be az útra (új sarok-járda rajz hibája)
-- [ ] Körforgalom bejáratánál most HIÁNYZIK egy járda-rész (a torkolat-kitöltés túl nagy)
-- [ ] Biciklisáv: csak egy szakaszon van, és a járda részének látszik, nem az úton – kell: az úton, több utcán (nem az egész városban)
-- [ ] A kép és főleg a bábu továbbra is rángatózik
-- [ ] A Piacra a bábu oldalról, az épület falán át megy be – a bejáratot az utca felőli oldalra kell tenni
-- [ ] DÖNTÉS (Sándor): kézi javítgatás folytatása VAGY átállás kész, illeszkedő út-elemekre (modulos csempék, pl. ingyenes Kenney-csomag) – Claude javaslata az utóbbi
+- [x] Kanyar belső sarkán kis járda-darab lóg be az útra (új sarok-járda rajz hibája) – KÉSZ 2026-12-21
+- [x] Körforgalom bejáratánál most HIÁNYZIK egy járda-rész (a torkolat-kitöltés túl nagy) – KÉSZ 2026-12-21
+- [x] Biciklisáv: csak egy szakaszon van, és a járda részének látszik, nem az úton – kell: az úton, több utcán (nem az egész városban) – KÉSZ 2026-12-21 (a járda része lett, összefüggő kör: part–belváros–körforgalmak–lakónegyed)
+- [x] A kép és főleg a bábu továbbra is rángatózik – KÉSZ 2026-12-21
+- [x] A Piacra a bábu oldalról, az épület falán át megy be – a bejáratot az utca felőli oldalra kell tenni – KÉSZ 2026-12-21
+- [x] DÖNTÉS (Sándor): kézi javítgatás folytatása VAGY átállás kész, illeszkedő út-elemekre (modulos csempék, pl. ingyenes Kenney-csomag) – Claude javaslata az utóbbi – KÉSZ 2026-12-21 (saját, egy darabból számolt felület lett; Kenney elvetve)
 - [x] Kenney City Kit (Roads) átnézve: NEM jó (négyzetrácsos, csak derékszögű, kis 4-ágú körforgalom, nincs biciklisáv) – elvetve 2026-12-21. Helyette: az úthálózat egyetlen összefüggő felületként (aszfalt = utak összege, járda = szélesebb sáv mínusz aszfalt) – Sándor döntésére vár
 - [x] Bábu „bevillan mögötte”: a bábu saját árnyéka villogott (túl kicsi az árnyéktérképhez) – a bábunak csak árnyékfoltja van – KÉSZ 2026-12-21
 - [x] Bábu cikcakk: az útvonal kisimítva (oda-vissza kitérők kivéve, úttestet nem keresztez, zebrát nem hagy ki); teszt: visszafordulások 3975 → 720 – KÉSZ 2026-12-21
-- [ ] A maradék kitérők oka: kevés a zebra (a sarkon körbe kell menni) és az épület-bejáratok messzi járdaponthoz kapcsolódnak – több zebra kell, és a bejáratot a legközelebbi járdához kötni
+- [x] A maradék kitérők oka: kevés a zebra (a sarkon körbe kell menni) és az épület-bejáratok messzi járdaponthoz kapcsolódnak – több zebra kell, és a bejáratot a legközelebbi járdához kötni – KÉSZ 2026-12-21
 
 ### Város 3D – Sándor (12-21 22:26), NYITOTT – következő lépések sorrendben
-- [ ] Kamera: a régi város kameráját átvenni (drón-nézet, amely épület mögött átfordul/fölé emelkedik, + SZEMNÉZET). Most a kamera a tetőkön át nem lát, a bábu épület mögé kerül.
-- [ ] Bábu mögött „bevillan egy bábu”, közben a bábu akad – NEM az árnyék volt; oka még ismeretlen, felvétellel kivizsgálni
-- [ ] Gyalogos hálózat logikusan, ahogy egy ember menne: zebra ott, ahol a járda természetesen az úthoz ér; épület-bejárat a legközelebbi járdához; körforgalomnál ne menjen be a végére, aztán balra-jobbra
-- [ ] Úthálózat egyetlen összefüggő felületként újraszámolva (belógások, rések, biciklisáv az úton) – ezt Claude elvégzi, nem kell külön döntés
+- [x] Kamera: a régi város kameráját átvenni (drón-nézet, amely épület mögött átfordul/fölé emelkedik, + SZEMNÉZET). Most a kamera a tetőkön át nem lát, a bábu épület mögé kerül. – KÉSZ 2026-12-21
+- [x] Bábu mögött „bevillan egy bábu”, közben a bábu akad – NEM az árnyék volt; oka még ismeretlen, felvétellel kivizsgálni – KÉSZ 2026-12-21 (OK: minden útpontnál egy képkockára visszaugrott az előző szakasz elejére; 302 ugrás → 0)
+- [x] Gyalogos hálózat logikusan, ahogy egy ember menne: zebra ott, ahol a járda természetesen az úthoz ér; épület-bejárat a legközelebbi járdához; körforgalomnál ne menjen be a végére, aztán balra-jobbra – KÉSZ 2026-12-21
+- [x] Úthálózat egyetlen összefüggő felületként újraszámolva (belógások, rések, biciklisáv az úton) – ezt Claude elvégzi, nem kell külön döntés – KÉSZ 2026-12-21
+
+### Város 3D – megjegyzések (12-21 éjjel)
+- Az utak/járdák/zebrák/bejáratok a static/varos/uj/felulet_adat.js-ben vannak; NEM kézzel kell szerkeszteni, hanem eszkozok/varos_teszt/felulet.py készíti a terv.json-ból.
+- [ ] Biciklisávon még nincsenek biciklisek; a gyereknek is lehetne biciklije (a hosszú utakhoz), és buszra szállás
+- [ ] Nagy forgalomnál (100 autó) a keleti körforgalomnál egy busz ritkán 2-2,5 percig vár, aztán magától továbbmegy
+- [ ] Buszpályaudvar közepe és a parkok üresek (pad, virág, játszótér) – a Meshy-házakkal együtt
+- [ ] KÖVETKEZŐ (Sándor sorrendje): belépés az épületekbe → nappal/éjszaka → Meshy-lista → repülős bevezető
