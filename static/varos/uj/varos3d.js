@@ -13,8 +13,8 @@
   renderer.setPixelRatio(window.FIX ? 1 : Math.min(2, devicePixelRatio));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#a9d4f2'); scene.fog = new THREE.Fog('#bfe0f5', 500, 1500);
-  const camera = new THREE.PerspectiveCamera(45, 16 / 9, 1.5, 4000);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#a9d4f2'); scene.fog = new THREE.Fog('#bfe0f5', 900, 4200);
+  const camera = new THREE.PerspectiveCamera(45, 16 / 9, 1.5, 9000);
   function size() { const w = window.FIX ? 1280 : innerWidth, h = window.FIX ? 720 : innerHeight; renderer.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px'; camera.aspect = w / h; camera.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
   scene.add(new THREE.HemisphereLight('#eaf6ff', '#8a9a6a', 1.15));
@@ -35,18 +35,38 @@
   // ---------- talaj, tenger, part ----------
   function shapeOf(pts) { const sh = new THREE.Shape(); pts.forEach((p, i) => i ? sh.lineTo(p[0], -p[1]) : sh.moveTo(p[0], -p[1])); return sh; }
   function smoothClosed(pts, n) { const out = [], N = pts.length; for (let i = 0; i < N; i++) { const p0 = pts[(i - 1 + N) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N]; for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t; out.push([.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3), .5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } } return out; }
+  function inPoly0(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+  function segDist0(p, a, b) { const ab = [b[0] - a[0], b[1] - a[1]], L2 = ab[0] * ab[0] + ab[1] * ab[1]; let t = L2 ? ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / L2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - ab[0] * t, p[1] - a[1] - ab[1] * t); }
   const flat = (geo, y) => { geo.rotateX(-Math.PI / 2); geo.translate(0, y, 0); return geo; };
-  const sea = new THREE.Mesh(flat(new THREE.PlaneGeometry(6000, 6000), -0.6), M('#2f86c4', {roughness: .25, metalness: .1})); sea.receiveShadow = true; scene.add(sea);
-  const shallow = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(smoothClosed(T.ISLAND.map(p => [p[0] - (p[0] < 600 ? 14 : 0), p[1]]), 8))), -0.45), M('#5fb8de', {roughness: .3})); scene.add(shallow);
+  const sea = new THREE.Mesh(flat(new THREE.PlaneGeometry(14000, 14000), -0.6), M('#2f86c4', {roughness: .25, metalness: .1})); sea.position.set(1800, 0, 150); sea.receiveShadow = true; scene.add(sea);
   const islandPts = smoothClosed(T.ISLAND, 8);
-  const land = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(islandPts)), 0), M('#a5c784', {map: grassT})); land.receiveShadow = true; scene.add(land);
+  const land = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(islandPts)), 0.02), M('#a5c784', {map: grassT})); land.visible = false; land.receiveShadow = true; scene.add(land);
   const beach = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(smoothClosed(T.BEACH, 6))), 0.03), M('#f0dfae')); beach.receiveShadow = true; scene.add(beach);
   // a sziget többi része kelet felé (hegyek a távolban)
-  { const geo = new THREE.PlaneGeometry(1100, 1800, 110, 180); geo.rotateX(-Math.PI / 2); const pa = geo.getAttribute('position'), cols = []; const c = new THREE.Color();
-    const nz = (x, z) => Math.sin(x * .011) * Math.cos(z * .009) * .5 + Math.sin(x * .023 + 1.3) * Math.sin(z * .019 + .7) * .3 + Math.sin(x * .051 + z * .043) * .15 + Math.cos(z * .031 - x * .017) * .2;
-    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i) + 1790, z = pa.getZ(i) + 400; const ramp = Math.max(0, Math.min(1, (x - 1290) / 420)); const h = Math.pow(ramp, 1.4) * (90 + 110 * (nz(x, z) + .6)) * (.75 + .25 * Math.sin(z * .004)); pa.setY(i, h - 0.2);
-      const t = h / 220; c.set(t < .25 ? '#9cbf72' : t < .55 ? '#a99a6e' : t < .8 ? '#9a8a6a' : '#c9c2b4'); cols.push(c.r, c.g, c.b); }
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, flatShading: true})); m.position.set(1790, 0, 400); m.receiveShadow = true; scene.add(m); }
+  // ---------- az egész TutorIA Island (a város a délnyugati csücsökben) ----------
+  const BIG = smoothClosed(T.SZIGET, 6);
+  { // sekély víz a part körül
+    const cxm = BIG.reduce((a, p) => a + p[0], 0) / BIG.length, czm = BIG.reduce((a, p) => a + p[1], 0) / BIG.length;
+    const off = BIG.map((p, i) => { const a = BIG[(i - 1 + BIG.length) % BIG.length], b = BIG[(i + 1) % BIG.length]; let nx = b[1] - a[1], nz = -(b[0] - a[0]); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; if ((p[0] - cxm) * nx + (p[1] - czm) * nz < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * 26, p[1] + nz * 26]; });
+    const sh = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(off)), -0.45), M('#5fb8de', {roughness: .3})); scene.add(sh);
+    const inn = BIG.map((p, i) => { const a = BIG[(i - 1 + BIG.length) % BIG.length], b = BIG[(i + 1) % BIG.length]; let nx = b[1] - a[1], nz = -(b[0] - a[0]); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; if ((p[0] - cxm) * nx + (p[1] - czm) * nz < 0) { nx = -nx; nz = -nz; } const k = p[0] < 400 && p[1] > -60 && p[1] < 800 ? 0 : 30; return [p[0] - nx * k, p[1] - nz * k]; });
+    const sand = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(BIG)), -0.02), M('#ecdcaa')); sand.receiveShadow = true; scene.add(sand);
+    const grass = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(inn)), 0.0), M('#a5c784', {map: grassT})); grass.receiveShadow = true; scene.add(grass); }
+  { // domborzat: a városban sík, kelet felé dombok és hegyek a sziget gerincén, körben homokos part
+    const X0 = 60, X1 = 3560, Z0 = -720, Z1 = 1020, ST = 18; const nx = Math.round((X1 - X0) / ST), nz = Math.round((Z1 - Z0) / ST);
+    const geo = new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
+    const pa = geo.getAttribute('position'), cols = [], uvs = [], c = new THREE.Color();
+    const edgeD = p => { let m = 1e9; for (let i = 0; i < BIG.length; i++) { const a = BIG[i], b = BIG[(i + 1) % BIG.length]; m = Math.min(m, segDist0(p, a, b)); } return m; };
+    const nzF = (x, z) => Math.sin(x * .006) * Math.cos(z * .007) * .5 + Math.sin(x * .013 + 1.3) * Math.sin(z * .011 + .7) * .3 + Math.sin(x * .031 + z * .027) * .15 + Math.cos(z * .019 - x * .009) * .2;
+    const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i), p = [x, z]; const inside = inPoly0(p, BIG); let h, col;
+      if (!inside) { h = -6; col = '#d9c89a'; }
+      else { const dc = edgeD(p); const outCity = Math.max(0, x - 1230) + Math.max(0, -20 - z) * .8 + Math.max(0, z - 830) * .8; const mask = sstep(120, 520, outCity) * sstep(40, 300, dc);
+        h = mask * (70 + 190 * Math.max(0, nzF(x, z) + .55)) - .6; if (h < 0) h = -.6;
+        col = dc < 34 && outCity > 30 ? '#ecdcaa' : h < 25 ? '#a5c784' : h < 70 ? '#9fb878' : h < 140 ? '#a8956c' : h < 200 ? '#9a8866' : '#d4cec2'; }
+      pa.setY(i, h); c.set(col); cols.push(c.r, c.g, c.b); uvs.push(x / 7, z / 7); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors: true, map: grassT, roughness: 1, flatShading: false})); m.receiveShadow = true; scene.add(m); }
   // ---------- szalagok (utak, járdák) ----------
   function ribbon(pl, w, y, off) { const pos = [], idx = []; off = off || 0;
     for (let i = 0; i < pl.length; i++) { const a = pl[Math.max(0, i - 1)], b = pl[Math.min(pl.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d;
@@ -65,7 +85,7 @@
     if (e.bike) { const L = U.plLen(e.pl); if (L > 30) { const pl = []; for (let s0 = 10; s0 <= L - 10; s0 += 2) pl.push(U.pointAt(e.pl, s0)); bike.push(ribbon(pl, 1.4, .17, 6.1)); } } });
   G.lanes.forEach(l => { if (l.type === 'kanyar' || l.type === 'behajtas' || l.type === 'kihajtas') asphC.push(ribbon(l.pl, 5.5, .11)); });
   G.J.forEach(j => { const inc = G.edges.filter(e => (e.A.type === 'j' && e.A.id === j.id) || (e.B.type === 'j' && e.B.id === j.id)); const onlyBus = inc.length && inc.every(e => e.busz || e.oneway);
-    asphD.push(disc(j.p[0], j.p[1], onlyBus ? 3.5 : 9, onlyBus ? 3.5 : 9, 0, .125)); });
+    const hw = Math.max(...inc.map(e => (e.busz || e.oneway ? 6.5 : e.kind === 'fo' ? 14.5 : 10.4) / 2)); asphD.push(disc(j.p[0], j.p[1], hw, hw, 0, .125)); });
   G.RB.forEach(rb => { sw.push(disc(rb.x, rb.y, rb.rx + 24, rb.ry + 24, rb.rot, .08)); asphD.push(disc(rb.x, rb.y, rb.rx + 12.5, rb.ry + 12.5, rb.rot, .125)); });
   mergeAdd(sw, JARDA); mergeAdd(asphC, ASF); mergeAdd(asphD, ASF); mergeAdd(asph, ASF); mergeAdd(marks, WHITE); mergeAdd(bike, ZOLD);
   // zebrák
@@ -207,9 +227,17 @@
   const palms = []; G.walk.links.forEach(k => { if (k.type !== 'setany' || rnd() > .35) return; const a = G.walk.nodes[k.a]; palms.push([a[0] + 4, a[1]]); });
   { const N = trees.length; const tr = new THREE.InstancedMesh(new THREE.CylinderGeometry(.25, .35, 3, 6), trunkMat, N), cr = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.4, 0), M('#ffffff', {flatShading: true}), N); tr.castShadow = cr.castShadow = true; const dm = new THREE.Object3D(), col = new THREE.Color();
     trees.forEach((p, i) => { const k = .8 + rnd() * .6; dm.position.set(p[0], 1.5 * k, p[1]); dm.scale.setScalar(k); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); tr.setMatrixAt(i, dm.matrix); dm.position.y = 4 * k; dm.scale.set(k * (.9 + rnd() * .3), k * (.8 + rnd() * .4), k * (.9 + rnd() * .3)); dm.updateMatrix(); cr.setMatrixAt(i, dm.matrix); cr.setColorAt(i, col.set(['#4f9a3e', '#3f8a3a', '#5aa548', '#6aa84f'][i % 4])); }); scene.add(tr, cr); }
-  palms.forEach(p => palm(p[0], p[1], 6 + rnd() * 3, 0));
+  const zebraMid = G.zebras.map(z => [(z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2]);
+  G.edges.forEach(e => { if (e.kind !== 'fo' || e.busz) return; const L = U.plLen(e.pl); for (let s0 = 14; s0 < L - 14; s0 += 17) { const p = U.pointAt(e.pl, s0), t = U.tangentAt(e.pl, s0); for (const side of [1, -1]) { const q = [p[0] - t[1] * 11.2 * side, p[1] + t[0] * 11.2 * side];
+      if (zebraMid.some(z => Math.hypot(z[0] - q[0], z[1] - q[1]) < 9)) continue; if (G.J.some(j => Math.hypot(j.p[0] - q[0], j.p[1] - q[1]) < 18)) continue; if (!houseFree(q, 1.2)) continue; palms.push(q); } } });
+  { const n = palms.length, K = 8; const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.2, .32, 1, 7), trunkMat, n); trunk.castShadow = true;
+    const lg = new THREE.PlaneGeometry(4.2, .9, 4, 1); { const pa = lg.getAttribute('position'); for (let i = 0; i < pa.count; i++) { const x = pa.getX(i); pa.setZ(i, -Math.pow(Math.max(0, x + 2.1) / 4.2, 2) * 1.4); } lg.translate(2.1, 0, 0); lg.rotateX(-Math.PI / 2 + .25); lg.computeVertexNormals(); }
+    const leaves = new THREE.InstancedMesh(lg, leafMat, n * K); leaves.castShadow = true; const dm = new THREE.Object3D();
+    palms.forEach((p, i) => { const h = 6 + rnd() * 3; dm.position.set(p[0], h / 2, p[1]); dm.rotation.set(0, 0, 0); dm.scale.set(1, h, 1); dm.updateMatrix(); trunk.setMatrixAt(i, dm.matrix); const r0 = rnd() * 6;
+      for (let k = 0; k < K; k++) { dm.position.set(p[0], h, p[1]); dm.rotation.set(0, r0 + k * Math.PI * 2 / K, 0); dm.scale.set(1, 1, 1); dm.updateMatrix(); leaves.setMatrixAt(i * K + k, dm.matrix); } });
+    scene.add(trunk, leaves); }
   // mólók, strand
-  G.buildings.forEach(b => { if (b.nev === 'Mólóétterem') { const pier = box(30, .6, 5, M('#a07a4f'), b.p[0] + 12, .4, b.p[1]); const r = box(12, 4, 9, M('#f6f3ec'), b.p[0] - 4, 2.6, b.p[1]); const rf = box(13, .4, 10, M('#2f6fd1'), b.p[0] - 4, 4.8, b.p[1]); const s = label('Mólóétterem', '🍽️'); s.position.set(b.p[0] - 4, 10, b.p[1]); scene.add(s); }
+  G.buildings.forEach(b => { if (b.nev === 'Mólóétterem') { let sx = b.p[0]; while (sx < b.p[0] + 200 && !inPoly0([sx, b.p[1]], BIG)) sx += 1; const pl = sx - b.p[0] + 6; const pier = box(pl, .6, 5, M('#a07a4f'), b.p[0] + pl / 2, .4, b.p[1]); const r = box(12, 4, 9, M('#f6f3ec'), b.p[0] - 4, 2.6, b.p[1]); const rf = box(13, .4, 10, M('#2f6fd1'), b.p[0] - 4, 4.8, b.p[1]); const s = label('Mólóétterem', '🍽️'); s.position.set(b.p[0] - 4, 10, b.p[1]); scene.add(s); }
     if (b.nev === 'Strand') { for (let i = 0; i < 10; i++) { const x = b.p[0] - 12 + rnd() * 20, z = b.p[1] - 30 + rnd() * 60; const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 2.6, 5), WHITE); pole.position.set(x, 1.3, z); scene.add(pole); const um = new THREE.Mesh(new THREE.ConeGeometry(1.6, .7, 8), M(['#e84a5f', '#f2b23a', '#2f6fd1', '#3aa76d'][i % 4])); um.position.set(x, 2.7, z); um.castShadow = true; scene.add(um); box(1.8, .1, .8, M('#ffffff'), x + 1.2, .2, z + .5); } }
     if (b.nev === 'Bódék') { for (let i = 0; i < 5; i++) { const z = b.p[1] - 16 + i * 8; box(4, 2.6, 3.4, M('#f6f3ec'), b.p[0], 1.3, z); const a = box(4.4, .2, 3.8, M(['#e84a5f', '#f2b23a', '#2f6fd1', '#3aa76d', '#b25fd6'][i]), b.p[0], 2.8, z); } } });
   // ---------- járművek, gyalogosok ----------
@@ -229,7 +257,7 @@
   const VIEWS = {varos: {tx: 600, tz: 420, dist: 720, yaw: -.35, pitch: .78}, foter: {tx: 345, tz: 222, dist: 60, yaw: .6, pitch: .4}, kor: {tx: 480, tz: 385, dist: 120, yaw: -.7, pitch: .42}, ovaros: {tx: 330, tz: 215, dist: 150, yaw: .9, pitch: .5},
     allomas: {tx: 570, tz: 385, dist: 70, yaw: -.3, pitch: .45}, part: {tx: 215, tz: 430, dist: 120, yaw: 1.9, pitch: .3}, lako: {tx: 900, tz: 560, dist: 140, yaw: -.9, pitch: .45}};
   let goal = null; window.setView = k => { goal = Object.assign({}, VIEWS[k]); };
-  function applyCam() { const cp = Math.cos(cam.pitch); camera.position.set(cam.tx + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist + 2, cam.tz + Math.cos(cam.yaw) * cp * cam.dist); camera.lookAt(cam.tx, 0, cam.tz); }
+  function applyCam() { const cp = Math.cos(cam.pitch); camera.position.set(cam.tx + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist + 2, cam.tz + Math.cos(cam.yaw) * cp * cam.dist); camera.lookAt(cam.tx, 0, cam.tz); const nn = Math.max(1.5, cam.dist * .012); if (Math.abs(camera.near - nn) > .2) { camera.near = nn; camera.updateProjectionMatrix(); } }
   let drag = null; cv.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, b: e.button, c: Object.assign({}, cam)}; goal = null; });
   addEventListener('pointerup', () => drag = null);
   addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
