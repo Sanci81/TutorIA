@@ -206,7 +206,7 @@
     // a térkép szélén a két járdát nem kötjük össze (ott elhagyja a várost)
     function attach(p, type, maxd) { let best = null; walk.nodes.forEach((q, i) => { const d = dist(p, q); if (!best || d < best.d) best = {i, d}; }); const id = wn(p); if (best && best.d < (maxd || 120)) wl(id, best.i, type); else errors.push('Nem csatlakozik a járdához: ' + p.map(Math.round).join(',')); return id; }
     // gyalogutak, óvárosi sétálóutcák
-    T.PED.concat(T.OLDTOWN_LANES.slice(1)).forEach(pp => { const pl = resample(smoothPts(pp), 4); const ids = walkPl(pl, 'gyalogut'); [ids[0], ids[ids.length - 1]].forEach(id => { let best = null; walk.nodes.forEach((q, i) => { if (ids.includes(i)) return; const d = dist(q, walk.nodes[id]); if (!best || d < best.d) best = {i, d}; }); if (best && best.d < 25) wl(id, best.i, 'gyalogut'); }); });
+    T.PED.concat(T.OLDTOWN_LANES.slice(1)).concat((T.OLDTOWN_ALLEYS || []).map(a => ({sikator: true, pts: a}))).forEach(pp0 => { const pp = pp0.pts || pp0; const linkType = pp0.sikator ? 'sikator' : 'gyalogut'; const pl = resample(smoothPts(pp), 4); const ids = walkPl(pl, linkType); [ids[0], ids[ids.length - 1]].forEach(id => { let best = null; walk.nodes.forEach((q, i) => { if (ids.includes(i)) return; const d = dist(q, walk.nodes[id]); if (!best || d < best.d) best = {i, d}; }); if (best && best.d < 25) wl(id, best.i, linkType); }); });
     // part menti sétány
     const setany = [[178,268],[158,326],[206,384],[184,432],[205,474]]; { const ids = walkPl(resample(smoothPts(setany), 4), 'setany'); [ids[0], ids[ids.length - 1]].forEach(id => { let best = null; walk.nodes.forEach((q, i) => { if (ids.includes(i)) return; const d = dist(q, walk.nodes[id]); if (!best || d < best.d) best = {i, d}; }); if (best && best.d < 60) wl(id, best.i, 'gyalogut'); }); }
     // épületek bejárata
@@ -221,7 +221,7 @@
     // ---- SZABÁLY: gyalogos csak zebrán megy át úttesten (gyalogutak, sétány, körforgalom körüli járda) ----
     for (let i = walk.links.length - 1; i >= 0; i--) { const k = walk.links[i]; if (k.type === 'zebra') continue; const a = walk.nodes[k.a], bb = walk.nodes[k.b];
       if (nearLane(a, 2.4) || nearLane(bb, 2.4)) { walk.links.splice(i, 1); continue; }
-      if (crossesLane(a, bb)) { if (k.len < 16 && (k.type === 'gyalogut' || k.type === 'setany' || k.type === 'jarda')) { k.type = 'zebra'; zebras.push([a, bb]); } else walk.links.splice(i, 1); } }
+      if (crossesLane(a, bb)) { if (k.len < 16 && (k.type === 'gyalogut' || k.type === 'sikator' || k.type === 'setany' || k.type === 'jarda')) { k.type = 'zebra'; zebras.push([a, bb]); } else walk.links.splice(i, 1); } }
     // a bejáratot ott kötjük be, ahol nem kell úttesten átmenni
     buildings.forEach(bd => { if (walk.links.some(k => k.a === bd.node || k.b === bd.node)) return; const p = walk.nodes[bd.node];
       const cand = walk.nodes.map((q, i) => ({i, d: dist(p, q)})).filter(o => o.i !== bd.node && o.d < 140).sort((x, y) => x.d - y.d);

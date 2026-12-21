@@ -2590,3 +2590,10 @@ Tervezett elemek:
 - [ ] Apró: a keleti körforgalomnál (R2) nagy forgalomban egy autó egyszer 2 percnél tovább várt a behajtásra – figyelni, ha a 3D-ben is előjön.
 - [ ] ÓVÁROS (Sándor 12-21): olyan legyen, mint Arcos vagy Ayamonte óvárosa – macskaköves, szűk sikátorok, kis boltok, fehér házak, virágok; szép és részletes, mert a gyerekeknek tetszenie kell. A 3D-s lépésben kidolgozni (most a tervrajzon csak 1 egyirányú utca + 2 sétálóutca).
 - [ ] 3D (2. lépés): az új úthálózat 3D-ben, a mostani város házaival/épületeivel; a háztömbök kitöltése (házak, parkok, kertek); Meshy-modellek csak később. Régi város: git címke „varos-regi-v23”.
+
+## 2026-12-21 délelőtt – VÁROS 3D, első változat
+- [x] KÉSZ 12-21: static/varos/uj/varos3d.html + varos3d.js – az új úthálózat 3D-ben: utak, járdák, zebrák, biciklisáv, körforgalmak pálmával és virággal, ~700 ház (óváros: fehér, fal-a-falhoz, macskaköves tér szökőkúttal; központ: 3–4 emeletes házak; lakónegyed: családi házak), ~1300 fa, tanulós épületek saját formával és névtáblával (vár dombon, templom toronnyal, városháza órával, színház kupolával, stadion, uszoda, állatkert, erőmű szélkerekekkel…), buszpályaudvar peronnal, mólóéttermek, strand napernyőkkel, bódék; autók, buszok, gyalogosok mozognak. Nézetek: egész város, óváros, Fő tér, pályaudvar, part, lakónegyed. Még NINCS: séta a bábuval, belépés az épületekbe, napszak.
+- Óváros sikátorai a terv_adat.js-ben (OLDTOWN_ALLEYS), főtér: PLAZA.
+- [ ] ÖTLET (Sándor 12-21): az első belépéskor a gyerek REPÜLŐVEL érkezik a szigetre (automatikus, nem ő irányít), leszáll a reptéren, buszra száll és bemegy a városba. Claude javaslata: csak az első alkalommal (átugorható), utána mindig az OTTHONÁBÓL indul (a gyereknek saját háza van a városban), a reptér az 1. város keleti kijáratánál. Döntés: Sándor.
+- [ ] Buszok: most 3 városi járat (kék 1, narancs 2, zöld 3); később 1 helyközi járat a reptérre és a 2–3. városba.
+- [ ] Meshy: a házformák listája a 3D-ből (óvárosi ház 3 változat, lakóház 2, családi ház 2, + a tanulós épületek) – a modelleket Sándor készíti; előtte az előfizetés árát egyeztetni.
