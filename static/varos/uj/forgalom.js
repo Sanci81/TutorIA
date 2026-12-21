@@ -135,13 +135,17 @@
       zebra.forEach(z => z.peds = 0);
       // gyalogosok
       peds.forEach(p => {
-        if (p.inside > 0) { p.inside -= dt; if (p.inside <= 0) { let to; do { to = Math.floor(rnd() * G.buildings.length); } while (to === p.b); p.path = walkPath(p.at, G.buildings[to].node); p.k = 0; p.t = 0; p.to = to; if (!p.path) p.inside = 20; } p.vis = false; return; }
-        p.vis = true; if (!p.path || p.k >= p.path.length) { p.at = G.buildings[p.to].node; p.b = p.to; p.inside = 10 + rnd() * 60; return; }
+        if (p.player) { p.vis = true; p.moving = false;
+          if (!p.path || p.k >= p.path.length) { if (p.path && p.path.length) p.at = p.path[p.path.length - 1].n; p.path = null; if (p.pending !== null && p.pending !== undefined) { p.path = walkPath(p.at, p.pending); p.k = 0; p.t = 0; p.pending = null; if (p.path && !p.path.length) p.path = null; } if (!p.path) { p.p = W.nodes[p.at].slice(); return; } }
+          if (p.t === 0 && p.pending !== null && p.pending !== undefined) { p.at = p.k ? p.path[p.k - 1].n : p.at; p.path = walkPath(p.at, p.pending); p.k = 0; p.pending = null; if (!p.path || !p.path.length) { p.path = null; return; } } }
+        if (p.inside > 0 && !p.player) { p.inside -= dt; if (p.inside <= 0) { let to; do { to = Math.floor(rnd() * G.buildings.length); } while (to === p.b); p.path = walkPath(p.at, G.buildings[to].node); p.k = 0; p.t = 0; p.to = to; if (!p.path) p.inside = 20; } p.vis = false; return; }
+        p.vis = true; if (!p.player && (!p.path || p.k >= p.path.length)) { p.at = G.buildings[p.to].node; p.b = p.to; p.inside = 10 + rnd() * 60; return; }
         const st = p.path[p.k], a = W.nodes[p.k ? p.path[p.k - 1].n : p.at], b = W.nodes[st.n], seg = dist(a, b) || .01; const z = zebraOfLink.get(st.link);
         if (z && p.t === 0) { // zebrán csak akkor lép le, ha nincs közel autó
           const danger = z.hits.some(h => approaching(h.lane, h.s)) || z.hits.some(h => onLane[h.lane].some(o => !o.parked && ((o.s < h.s && ((h.s - o.s < 6 + o.v * 1.2 + o.len / 2 && o.v > .3) || (h.s - o.s < 12 && o.waited > 3))) || (o.s >= h.s && o.s - h.s < o.len / 2 + 2.5) || Math.abs(o.s - h.s) < o.len / 2 + 1.5)) || L[h.lane].prev.some(pid => onLane[pid].some(o => !o.parked && o.v > .3 && L[pid].len - o.s + h.s < 6 + o.v * 1.2 + o.len / 2))); if (danger) { p.p = a.slice(); return; } }
-        if (z) z.peds++;
-        p.t += p.v * dt / seg; if (p.t >= 1) { p.t = 0; p.k++; }
+        if (z) z.peds++; if (p.player) p.moving = true;
+        p.t += p.v * dt / seg; if (p.t >= 1) { p.t = 0; if (p.player) p.at = st.n; p.k++; }
+        p.dir = [b[0] - a[0], b[1] - a[1]];
         const t = Math.min(1, p.t); p.p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; });
       // járművek
       vehicles.forEach(v => {
@@ -177,7 +181,9 @@
       return [[c[0] + d[0] * hl + r[0] * hw, c[1] + d[1] * hl + r[1] * hw], [c[0] + d[0] * hl - r[0] * hw, c[1] + d[1] * hl - r[1] * hw], [c[0] - d[0] * hl - r[0] * hw, c[1] - d[1] * hl - r[1] * hw], [c[0] - d[0] * hl + r[0] * hw, c[1] - d[1] * hl + r[1] * hw]]; }
     function sep(A, B) { for (const P of [A, B]) for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], n = [b[1] - a[1], a[0] - b[0]]; let amin = Infinity, amax = -Infinity, bmin = Infinity, bmax = -Infinity; A.forEach(q => { const x = q[0] * n[0] + q[1] * n[1]; amin = Math.min(amin, x); amax = Math.max(amax, x); }); B.forEach(q => { const x = q[0] * n[0] + q[1] * n[1]; bmin = Math.min(bmin, x); bmax = Math.max(bmax, x); }); if (amax < bmin || bmax < amin) return true; } return false; }
     function checkCollisions() { const mv = vehicles.filter(v => v.p); for (let i = 0; i < mv.length; i++) for (let j = i + 1; j < mv.length; j++) { const a = mv[i], b = mv[j]; if (dist(a.p, b.p) > 14) continue; if (!sep(corners(a), corners(b))) stats.collisions.push({t: Math.round(time * 10) / 10, a: a.id, b: b.id, p: a.p.map(Math.round), la: L[a.lane].type, lb: L[b.lane].type}); } }
-    return {step, vehicles, peds, zebra, spots, stats, checkCollisions, corners, get time() { return time; }};
+    function addPlayer(node) { const p = {id: peds.length, player: true, at: node, path: null, k: 0, t: 0, p: W.nodes[node].slice(), v: 3.2, inside: 0, col: '#e84a5f', pending: null, vis: true}; peds.push(p); return p; }
+    function goTo(p, node) { if (node === p.at && !p.path) return; p.pending = node; }
+    return {step, vehicles, peds, zebra, spots, stats, checkCollisions, corners, addPlayer, goTo, get time() { return time; }};
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = Forgalom; else root.Forgalom = Forgalom;
 })(this);
