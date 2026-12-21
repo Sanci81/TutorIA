@@ -14,12 +14,12 @@
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#a9d4f2'); scene.fog = new THREE.Fog('#bfe0f5', 900, 4200);
-  const camera = new THREE.PerspectiveCamera(45, 16 / 9, 1.5, 9000);
+  const camera = new THREE.PerspectiveCamera(45, 16 / 9, 1.5, 40000);
   function size() { const w = window.FIX ? 1280 : innerWidth, h = window.FIX ? 720 : innerHeight; renderer.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px'; camera.aspect = w / h; camera.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
   scene.add(new THREE.HemisphereLight('#eaf6ff', '#8a9a6a', 1.15));
   const sun = new THREE.DirectionalLight('#fff4e0', 2.2); sun.position.set(380, 420, 120); sun.target.position.set(620, 0, 420);
-  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const sc = sun.shadow.camera; sc.left = -560; sc.right = 560; sc.top = 560; sc.bottom = -560; sc.near = 50; sc.far = 1400; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.4;
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const sc = sun.shadow.camera; sc.left = -560; sc.right = 560; sc.top = 560; sc.bottom = -560; sc.near = 50; sc.far = 1400; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 1.2;
   scene.add(sun, sun.target);
   const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .9, metalness: 0}, o || {}));
   // ---------- textúrák (kódból rajzolt, nem kell letölteni) ----------
@@ -38,35 +38,49 @@
   function inPoly0(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function segDist0(p, a, b) { const ab = [b[0] - a[0], b[1] - a[1]], L2 = ab[0] * ab[0] + ab[1] * ab[1]; let t = L2 ? ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / L2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - ab[0] * t, p[1] - a[1] - ab[1] * t); }
   const flat = (geo, y) => { geo.rotateX(-Math.PI / 2); geo.translate(0, y, 0); return geo; };
-  const sea = new THREE.Mesh(flat(new THREE.PlaneGeometry(14000, 14000), -0.6), M('#2f86c4', {roughness: .25, metalness: .1})); sea.position.set(1800, 0, 150); sea.receiveShadow = true; scene.add(sea);
+  const sea = new THREE.Mesh(flat(new THREE.PlaneGeometry(60000, 60000), -0.6), M('#2f86c4', {roughness: .25, metalness: .1})); sea.position.set(5800, 0, -1800); sea.receiveShadow = true; scene.add(sea);
   const islandPts = smoothClosed(T.ISLAND, 8);
   const land = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(islandPts)), 0.02), M('#a5c784', {map: grassT})); land.visible = false; land.receiveShadow = true; scene.add(land);
   const beach = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(smoothClosed(T.BEACH, 6))), 0.03), M('#f0dfae')); beach.receiveShadow = true; scene.add(beach);
   // a sziget többi része kelet felé (hegyek a távolban)
   // ---------- az egész TutorIA Island (a város a délnyugati csücsökben) ----------
-  const BIG = smoothClosed(T.SZIGET, 6);
+  const BIG = smoothClosed(T.SZIGET, 6); let terrainH = () => 0;
   { // sekély víz a part körül
     const cxm = BIG.reduce((a, p) => a + p[0], 0) / BIG.length, czm = BIG.reduce((a, p) => a + p[1], 0) / BIG.length;
     const off = BIG.map((p, i) => { const a = BIG[(i - 1 + BIG.length) % BIG.length], b = BIG[(i + 1) % BIG.length]; let nx = b[1] - a[1], nz = -(b[0] - a[0]); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; if ((p[0] - cxm) * nx + (p[1] - czm) * nz < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * 26, p[1] + nz * 26]; });
     const sh = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(off)), -0.45), M('#5fb8de', {roughness: .3})); scene.add(sh);
-    const inn = BIG.map((p, i) => { const a = BIG[(i - 1 + BIG.length) % BIG.length], b = BIG[(i + 1) % BIG.length]; let nx = b[1] - a[1], nz = -(b[0] - a[0]); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; if ((p[0] - cxm) * nx + (p[1] - czm) * nz < 0) { nx = -nx; nz = -nz; } const k = p[0] < 400 && p[1] > -60 && p[1] < 800 ? 0 : 30; return [p[0] - nx * k, p[1] - nz * k]; });
+    const inn = BIG.map((p, i) => { const a = BIG[(i - 1 + BIG.length) % BIG.length], b = BIG[(i + 1) % BIG.length]; let nx = b[1] - a[1], nz = -(b[0] - a[0]); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; if ((p[0] - cxm) * nx + (p[1] - czm) * nz < 0) { nx = -nx; nz = -nz; } const k = p[0] < 400 && p[1] > -60 && p[1] < 800 ? 0 : 45; return [p[0] - nx * k, p[1] - nz * k]; });
     const sand = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(BIG)), -0.02), M('#ecdcaa')); sand.receiveShadow = true; scene.add(sand);
     const grass = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(inn)), 0.0), M('#a5c784', {map: grassT})); grass.receiveShadow = true; scene.add(grass); }
   { // domborzat: a városban sík, kelet felé dombok és hegyek a sziget gerincén, körben homokos part
-    const X0 = 60, X1 = 3560, Z0 = -720, Z1 = 1020, ST = 18; const nx = Math.round((X1 - X0) / ST), nz = Math.round((Z1 - Z0) / ST);
+    const X0 = -300, X1 = 12100, Z0 = -5600, Z1 = 2000, ST = 50; const nx = Math.round((X1 - X0) / ST), nz = Math.round((Z1 - Z0) / ST);
     const geo = new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
     const pa = geo.getAttribute('position'), cols = [], uvs = [], c = new THREE.Color();
     const edgeD = p => { let m = 1e9; for (let i = 0; i < BIG.length; i++) { const a = BIG[i], b = BIG[(i + 1) % BIG.length]; m = Math.min(m, segDist0(p, a, b)); } return m; };
-    const nzF = (x, z) => Math.sin(x * .006) * Math.cos(z * .007) * .5 + Math.sin(x * .013 + 1.3) * Math.sin(z * .011 + .7) * .3 + Math.sin(x * .031 + z * .027) * .15 + Math.cos(z * .019 - x * .009) * .2;
     const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const HILLS = T.SZIGET_HEGYEK || [];
+    const HGT = (x, z, dc) => { const cityD = Math.max(0, x - 1250) + Math.max(0, -60 - z) + Math.max(0, z - 880); const flatMask = sstep(250, 900, cityD) * sstep(60, 500, dc);
+      let hill = 0; for (const hh of HILLS) { const d2 = ((x - hh[0]) ** 2 + (z - hh[1]) ** 2) / (hh[2] * hh[2]); hill = Math.max(hill, Math.exp(-d2) * (260 + hh[2] * .25)); }
+      return flatMask * (hill * (.8 + .35 * nzF(x, z)) + 25 * (nzF(x * .7, z * .7) + 1)); };
+    terrainH = (x, z) => Math.max(0, HGT(x, z, edgeD([x, z])));
+    const nzF = (x, z) => Math.sin(x * .006) * Math.cos(z * .007) * .5 + Math.sin(x * .013 + 1.3) * Math.sin(z * .011 + .7) * .3 + Math.sin(x * .031 + z * .027) * .15 + Math.cos(z * .019 - x * .009) * .2;
+    const sstep0 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i), p = [x, z]; const inside = inPoly0(p, BIG); let h, col;
       if (!inside) { h = -6; col = '#d9c89a'; }
-      else { const dc = edgeD(p); const outCity = Math.max(0, x - 1230) + Math.max(0, -20 - z) * .8 + Math.max(0, z - 830) * .8; const mask = sstep(120, 520, outCity) * sstep(40, 300, dc);
-        h = mask * (70 + 190 * Math.max(0, nzF(x, z) + .55)) - .6; if (h < 0) h = -.6;
-        col = dc < 34 && outCity > 30 ? '#ecdcaa' : h < 25 ? '#a5c784' : h < 70 ? '#9fb878' : h < 140 ? '#a8956c' : h < 200 ? '#9a8866' : '#d4cec2'; }
+      else { const dc = edgeD(p); h = HGT(x, z, dc);
+        col = dc < 45 && !(x < 1250 && z > -60 && z < 860) ? '#ecdcaa' : h < 8 ? '#a5c784' : h < 60 ? '#9cb873' : h < 160 ? '#93a86a' : h < 260 ? '#a8956c' : h < 360 ? '#9a8866' : '#d9d3c7'; if (h < .3) h = -.6; }
       pa.setY(i, h); c.set(col); cols.push(c.r, c.g, c.b); uvs.push(x / 7, z / 7); }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors: true, map: grassT, roughness: 1, flatShading: false})); m.receiveShadow = true; scene.add(m); }
+  function roadOnTerrain(pts, w) { const pl = []; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 20); for (let k = 0; k < n; k++) pl.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } pl.push(pts[pts.length - 1]);
+    const pos = [], idx = []; pl.forEach((p, i) => { const a = pl[Math.max(0, i - 1)], b = pl[Math.min(pl.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d; const y = terrainH(p[0], p[1]) + .35;
+      pos.push(p[0] + nx * w / 2, y, p[1] + nz * w / 2, p[0] - nx * w / 2, y, p[1] - nz * w / 2); if (i) { const k = i * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, M('#5d676f')); m.receiveShadow = true; scene.add(m); }
+  ['FOUT', 'FOUT2', 'FOUT3', 'FOUT4'].forEach(k => T[k] && roadOnTerrain(T[k], 9));
+  [['VAROS2', '2. város – középiskola (később)'], ['VAROS3', '3. város – egyetem (később)']].forEach(([k, t]) => { const p = T[k]; if (!p) return; const y = terrainH(p[0], p[1]);
+    for (let i = 0; i < 40; i++) { const a = rnd() * 6.28, r = 30 + rnd() * 160; const x = p[0] + Math.cos(a) * r, z = p[1] + Math.sin(a) * r; const hh = 5 + rnd() * 6; const m = new THREE.Mesh(new THREE.BoxGeometry(9, hh, 9), M('#f2ede2')); m.position.set(x, terrainH(x, z) + hh / 2, z); m.rotation.y = rnd() * 3; m.castShadow = true; scene.add(m); const r2 = new THREE.Mesh(new THREE.ConeGeometry(7, 3, 4), M('#c4643f')); r2.position.set(x, terrainH(x, z) + hh + 1.5, z); r2.rotation.y = Math.PI / 4 + m.rotation.y; scene.add(r2); }
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,.92)'; g.beginPath(); g.roundRect(8, 16, 1008, 96, 40); g.fill(); g.fillStyle = '#1d2b36'; g.font = 'bold 54px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 512, 66);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tx})); sp.scale.set(520, 65, 1); sp.position.set(p[0], y + 160, p[1]); scene.add(sp); });
   // ---------- szalagok (utak, járdák) ----------
   function ribbon(pl, w, y, off) { const pos = [], idx = []; off = off || 0;
     for (let i = 0; i < pl.length; i++) { const a = pl[Math.max(0, i - 1)], b = pl[Math.min(pl.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d;
@@ -253,21 +267,21 @@
     F.peds.forEach((p, i) => { const vis = p.vis; dmP.position.set(p.p[0], vis ? .66 : -50, p.p[1]); dmP.scale.setScalar(1); dmP.updateMatrix(); pedBody.setMatrixAt(i, dmP.matrix); dmP.position.y = vis ? 1.42 : -50; dmP.updateMatrix(); pedHead.setMatrixAt(i, dmP.matrix); });
     pedBody.instanceMatrix.needsUpdate = pedHead.instanceMatrix.needsUpdate = true; turbines.forEach(h => h.rotation.z += .02); }
   // ---------- kamera (forgatás, nagyítás, mozgatás; nézetek) ----------
-  const cam = {tx: 520, tz: 300, dist: 260, yaw: -.6, pitch: .62};
-  const VIEWS = {varos: {tx: 600, tz: 420, dist: 720, yaw: -.35, pitch: .78}, foter: {tx: 345, tz: 222, dist: 60, yaw: .6, pitch: .4}, kor: {tx: 480, tz: 385, dist: 120, yaw: -.7, pitch: .42}, ovaros: {tx: 330, tz: 215, dist: 150, yaw: .9, pitch: .5},
+  const cam = {tx: 520, tz: 300, dist: 260, yaw: -.6, pitch: .62}; const MAXD = 14000;
+  const VIEWS = {sziget: {tx: 5200, tz: -1600, dist: 9500, yaw: -1.9, pitch: .75}, varos: {tx: 600, tz: 420, dist: 720, yaw: -.35, pitch: .78}, foter: {tx: 345, tz: 222, dist: 60, yaw: .6, pitch: .4}, kor: {tx: 480, tz: 385, dist: 120, yaw: -.7, pitch: .42}, ovaros: {tx: 330, tz: 215, dist: 150, yaw: .9, pitch: .5},
     allomas: {tx: 570, tz: 385, dist: 70, yaw: -.3, pitch: .45}, part: {tx: 215, tz: 430, dist: 120, yaw: 1.9, pitch: .3}, lako: {tx: 900, tz: 560, dist: 140, yaw: -.9, pitch: .45}};
   let goal = null; window.setView = k => { goal = Object.assign({}, VIEWS[k]); };
-  function applyCam() { const cp = Math.cos(cam.pitch); camera.position.set(cam.tx + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist + 2, cam.tz + Math.cos(cam.yaw) * cp * cam.dist); camera.lookAt(cam.tx, 0, cam.tz); const nn = Math.max(1.5, cam.dist * .012); if (Math.abs(camera.near - nn) > .2) { camera.near = nn; camera.updateProjectionMatrix(); } }
+  function applyCam() { const cp = Math.cos(cam.pitch); camera.position.set(cam.tx + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist + 2, cam.tz + Math.cos(cam.yaw) * cp * cam.dist); camera.lookAt(cam.tx, 0, cam.tz); scene.fog.near = Math.max(600, cam.dist * .9); scene.fog.far = Math.max(3000, cam.dist * 3 + 2000); const nn = Math.max(1.5, cam.dist * .012); if (Math.abs(camera.near - nn) > .2) { camera.near = nn; camera.updateProjectionMatrix(); } }
   let drag = null; cv.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, b: e.button, c: Object.assign({}, cam)}; goal = null; });
   addEventListener('pointerup', () => drag = null);
   addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (drag.b === 2 || e.shiftKey) { const s = cam.dist / 600; cam.tx = drag.c.tx - (Math.cos(cam.yaw) * dx - Math.sin(cam.yaw) * dy) * s * 1.6; cam.tz = drag.c.tz - (-Math.sin(cam.yaw) * dx - Math.cos(cam.yaw) * dy) * s * 1.6; }
     else { cam.yaw = drag.c.yaw - dx * .006; cam.pitch = Math.max(.12, Math.min(1.45, drag.c.pitch + dy * .004)); } });
   cv.addEventListener('contextmenu', e => e.preventDefault());
-  cv.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.max(18, Math.min(1100, cam.dist * (e.deltaY > 0 ? 1.12 : 1 / 1.12))); goal = null; }, {passive: false});
+  cv.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.max(18, Math.min(MAXD, cam.dist * (e.deltaY > 0 ? 1.12 : 1 / 1.12))); goal = null; }, {passive: false});
   // érintés: két ujj = nagyítás
   let pinch = null; cv.addEventListener('touchstart', e => { if (e.touches.length === 2) pinch = {d: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), dist: cam.dist}; }, {passive: true});
-  cv.addEventListener('touchmove', e => { if (pinch && e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); cam.dist = Math.max(18, Math.min(1100, pinch.dist * pinch.d / d)); drag = null; } }, {passive: true});
+  cv.addEventListener('touchmove', e => { if (pinch && e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); cam.dist = Math.max(18, Math.min(MAXD, pinch.dist * pinch.d / d)); drag = null; } }, {passive: true});
   cv.addEventListener('touchend', () => pinch = null);
   Object.assign(cam, VIEWS.varos);
   let speed = 1; window.setSpeed = s => speed = s;
