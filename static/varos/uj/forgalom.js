@@ -32,25 +32,23 @@
       if (t >= 0 && t <= 1 && u >= -.15 && u <= 1.15) { let s = 0; for (let k = 1; k < i; k++) s += dist(l.pl[k - 1], l.pl[k]); z.hits.push({lane: l.id, s: s + dist(a, b) * t}); break; } } }); });
     const zebraOn = L.map(() => []); zebra.forEach(z => z.hits.forEach(h => zebraOn[h.lane].push({z, s: h.s})));
     // ---- parkolóhelyek: az épületek melletti útszakaszokon, a menetirány jobb oldalán ----
-    const spots = [];
-    G.buildings.forEach((b, bi) => { const nl = G.nearestLane(b.p, l => !l.busz); if (!nl || nl.d > 40) return; const l = L[nl.lane]; if (l.len < 30) return; const s = Math.max(12, Math.min(l.len - 12, nl.s));
-      for (let k = 0; k < 2; k++) { const ss = s + (k ? -6 : 0); if (ss >= 12 && ss <= l.len - 12) spots.push({lane: l.id, s: ss, b: bi, used: null}); } });
-    // járdaszéli parkolás minden mellékutcán (8,5 egységenként), a kereszteződésektől távol
-    const HOME = -1; L.forEach(l => { if (l.type !== 'sav' || l.kind !== 'mellek' || l.len < 30 || l.busz) return; for (let s = 12; s < l.len - 12; s += 8.5) spots.push({lane: l.id, s, b: HOME, used: null}); });
-    for (let i = spots.length - 1; i >= 0; i--) { if (spots.some((q, j) => j < i && q.lane === spots[i].lane && Math.abs(q.s - spots[i].s) < 7)) spots.splice(i, 1); }
-    for (let i = spots.length - 1; i >= 0; i--) if (zebraOn[spots[i].lane].some(z => Math.abs(z.s - spots[i].s) < 6.5)) spots.splice(i, 1);
+    const HOME = -1, PLEN = 7.5; // PLEN: ennyi úton húzódik ki/be a parkolósávba
+    const spots = G.bays.filter(b => !b.allo).map(b => ({lane: b.lane, s: b.s, lat: b.lat, run: b.run, i: b.i, b: L[b.lane].kind === 'mellek' ? HOME : -2, used: null, szom: []}));
+    { const al = new Set(G.bays.filter(b => b.allo).map(b => b.run + ':' + b.i)); for (let k = spots.length - 1; k >= 0; k--) { const p = spots[k]; if (al.has(p.run + ':' + (p.i - 1)) || al.has(p.run + ':' + (p.i + 1))) spots.splice(k, 1); }
+      const by = new Map(spots.map(p => [p.run + ':' + p.i, p])); spots.forEach(p => [p.i - 1, p.i + 1].forEach(q => { const o = by.get(p.run + ':' + q); if (o) p.szom.push(o); })); }
+    const usable = p => !p.used && !p.szom.some(o => o.used); // előtte-mögötte is maradjon hely a ki- és beálláshoz
     const homes = [HOME];
-    const work = G.buildings.map((b, i) => i).filter(i => !/Otthon|Házak|Mólóétterem|Bódék/.test(G.buildings[i].nev) && spots.some(p => p.b === i || (p.b === -1 && dist(U.pointAt(L[p.lane].pl, p.s), G.buildings[i].p) < 75)));
+    const work = G.buildings.map((b, i) => i).filter(i => !/Otthon|Házak|Mólóétterem|Bódék/.test(G.buildings[i].nev) && spots.some(p => dist(U.pointAt(L[p.lane].pl, p.s), G.buildings[i].p) < 75));
     const vehicles = []; let vid = 0; const stats = {arrived: 0, collisions: [], stuck: [], busStops: 0, zebraStops: 0};
     function pathTo(fromLane, toLane) { return G.route(fromLane, toLane, false, true); }
     spots.forEach(p => p.pos = U.pointAt(L[p.lane].pl, p.s));
-    const nearSpots = G.buildings.map((b, bi) => spots.filter(p => p.b === bi || (p.b === HOME && dist(p.pos, b.p) < 75)));
-    function freeSpot(bi) { const c = (bi === HOME ? spots.filter(p => p.b === HOME) : nearSpots[bi]).filter(p => !p.used); if (!c.length) return null; if (bi === HOME) return c[Math.floor(rnd() * c.length)];
+    const nearSpots = G.buildings.map((b, bi) => spots.filter(p => dist(p.pos, b.p) < 75));
+    function freeSpot(bi) { const c = (bi === HOME ? spots.filter(p => p.b === HOME) : nearSpots[bi]).filter(usable); if (!c.length) return null; if (bi === HOME) return c[Math.floor(rnd() * c.length)];
       c.sort((a, b) => dist(a.pos, G.buildings[bi].p) - dist(b.pos, G.buildings[bi].p)); return c[Math.floor(rnd() * Math.min(3, c.length))]; }
     function newCar(home) {
       const hs = freeSpot(home); if (!hs) return null;
       const v = {id: vid++, kind: 'auto', len: CAR_LEN, w: 1.9, col: ['#d94c3d', '#2f6fd1', '#f2b23a', '#3aa76d', '#eeeeee', '#333b44', '#8e5bd6', '#e07a2e'][Math.floor(rnd() * 8)],
-        home, lane: hs.lane, s: hs.s, v: 0, path: null, pi: 0, parked: hs, wait: 2 + rnd() * 40, goal: null, waited: 0, lat: L[hs.lane].kind === 'fo' ? 2.6 : 2.3};
+        home, lane: hs.lane, s: hs.s, v: 0, path: null, pi: 0, parked: hs, wait: 2 + rnd() * 40, goal: null, waited: 0, lat: hs.lat, szog: 0};
       hs.used = v; v.p = U.pointAt(L[v.lane].pl, v.s); vehicles.push(v); return v; }
     function newBus(line, k) { const path = line.path, n = path.length; const start = Math.floor(k * n / 3) % n; const v = {id: vid++, kind: 'busz', len: BUS_LEN, w: 2.5, col: line.szin, line, lane: path[start], s: 0, v: 0, path, pi: start, loop: true, waited: 0, stopT: 0, lat: 0, served: new Set()};
       vehicles.push(v); return v; }
@@ -74,11 +72,11 @@
     function depart(v) {
       const target = v.goal === null ? work[Math.floor(rnd() * work.length)] : v.home; const sp = freeSpot(target); if (!sp) { v.wait = 5; return; }
       const r = pathTo(v.lane, sp.lane); if (!r) { v.wait = 10; return; }
-      if (r.length === 1 && sp.s <= v.s + 5) { v.wait = 5; return; }
+      if (r.length === 1 && sp.s <= v.s + 2 * PLEN + 3) { v.wait = 5; return; }
       const behind = (lid, extra) => onLane[lid].some(o => o !== v && !o.parked && ((lid === v.lane && o.s < v.s + o.len && v.s - o.s < 22) || (lid !== v.lane && L[lid].len - o.s + extra < 22)));
       if (behind(v.lane, 0) || L[v.lane].prev.some(pid => behind(pid, v.s) || L[pid].prev.some(pp => behind(pp, v.s + L[pid].len)))) { v.wait = 1.5; return; }
       if (onLane[v.lane].some(o => o !== v && !o.parked && o.s >= v.s && o.s - v.s < (o.len + v.len) / 2 + 2.5)) { v.wait = 1.5; return; } // közvetlenül előtte álló autó mellé nem hajt ki
-      v.parked.used = null; v.parked = null; v.path = r; v.pi = 0; v.target = sp; sp.used = v; v.goal = (v.goal === null ? target : null); v.v = 0; v.lat = 2.6; v.unpark = 1.5; }
+      v.parked.used = null; v.parked = null; v.path = r; v.pi = 0; v.target = sp; sp.used = v; v.goal = (v.goal === null ? target : null); v.v = 0; v.ki = {s: v.s, lat: v.lat}; }
     // ---- előttünk lévő akadály távolsága a saját útvonalunkon ----
     function aheadDist(v, look) {
       let d = Infinity, lane = v.lane, s = v.s, acc = 0, pi = v.pi;
@@ -89,7 +87,7 @@
         const l = L[lane];
         onLane[lane].forEach(o => { if (o === v || o.parked) return; const ds = o.s - s; if (ds > 0 || (ds === 0 && o.id < v.id)) { const gap = acc + ds - (o.len + v.len) / 2; if (gap < d && ds >= 0) { d = gap; v._why = 'előtte: ' + o.id; } } });
         // zebra: ha gyalogos megy át, megállunk előtte
-        zebraOn[lane].forEach(z => { if (z.z.peds > 0 && z.s > s + .5) { const gap = acc + z.s - s - 4 - v.len / 2; if (gap < d) { d = gap; v._zebra = true; v._why = 'zebra'; } } });
+        zebraOn[lane].forEach(z => { if ((z.z.peds > 0 || z.z.ker) && z.s > s + .5) { const gap = acc + z.s - s - 4 - v.len / 2; if (!z.z.peds && gap < v.v * v.v / 9 - .2) return; if (gap < d) { d = gap; v._zebra = true; v._why = 'zebra'; } } });
         if (d < Infinity) break;
         acc += l.len - s; s = 0;
         if (!v.path) break; pi++; if (pi >= v.path.length) { if (v.loop) pi = 0; else break; } lane = v.path[pi];
@@ -134,11 +132,28 @@
     G.bus.forEach((line, li) => { for (let k = 0; k < 2; k++) { const b = newBus(line, k * 1.5 + li * 0.4 + 0.2); onLane[b.lane].push(b); } });
     for (let i = 0; i < (opt.peds || 70); i++) newPed();
     let time = 0;
+    function iranyba(v) { const ln = L[v.lane], d = U.tangentAt(ln.pl, v.s), a = v.szog || 0, c = Math.cos(a), s = Math.sin(a), r = [-d[1], d[0]]; v.p = U.pointAt(ln.pl, v.s); v.r = r; v.dir = [d[0] * c + r[0] * s, d[1] * c + r[1] * s]; v.c = [v.p[0] + r[0] * v.lat, v.p[1] + r[1] * v.lat]; }
+    // ---- gyalogosok kikerülik egymást: jobbra tartanak, aki útban van, azt oldalt megkerülik; ha nincs hely, lelassítanak ----
+    const SAVOK = [.42, 0, -.42, .8, -.8], VAR = [0, .65, -.65, 1.25, -1.25];
+    function kikerul(dt) { const H = new Map(), key = (x, y) => Math.floor(x / 4) + ',' + Math.floor(y / 4);
+      peds.forEach(p => { if (!p.vis) { p.pos = null; p.off = undefined; return; } const l = p.dir ? Math.hypot(p.dir[0], p.dir[1]) : 0; const d = l > .001 ? [p.dir[0] / l, p.dir[1] / l] : (p.h || [1, 0]);
+        if (!p.pos) { p.pos = p.p.slice(); p.h = d; p.off = SAVOK[0]; p.hat = 0; } const k = Math.min(1, dt * 7); p.h = [p.h[0] + (d[0] - p.h[0]) * k, p.h[1] + (d[1] - p.h[1]) * k]; const m = Math.hypot(p.h[0], p.h[1]); p.h = m > .05 ? [p.h[0] / m, p.h[1] / m] : d; const q = key(p.pos[0], p.pos[1]); if (!H.has(q)) H.set(q, []); H.get(q).push(p); });
+      peds.forEach(p => { if (!p.pos) return; const h = p.h, n = [-h[1], h[0]], gx = Math.floor(p.pos[0] / 4), gy = Math.floor(p.pos[1] / 4), kozel = [];
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) (H.get((gx + i) + ',' + (gy + j)) || []).forEach(o => { if (o === p) return; const dx = o.pos[0] - p.p[0], dy = o.pos[1] - p.p[1], ox = o.pos[0] - p.pos[0], oy = o.pos[1] - p.pos[1]; kozel.push({o, el: ox * h[0] + oy * h[1], abs: dx * h[0] + dy * h[1], old: dx * n[0] + dy * n[1], szembe: o.h[0] * h[0] + o.h[1] * h[1] < -.3, all: !o.megy}); });
+        let bc = 1e9, bo = 0, bh = 0; p.fek = 1;
+        if (p.var) { // zebránál várók: egymás mellett, majd egymás mögött sorakoznak
+          for (let sor = 0; sor < 4; sor++) for (const c of VAR) { let k = sor * .8 + Math.abs(c) * .3 + Math.abs(c - (p.off || 0)) * .1 + Math.abs(sor * .75 - (p.hat || 0)) * .1; kozel.forEach(z => { if (Math.hypot(z.old - c, z.abs + sor * .75) < .6) k += 5; }); if (k < bc) { bc = k; bo = c; bh = sor * .75; } } }
+        else { const elore = p.player ? 4 : 3.2; for (const c of SAVOK) { let k = Math.abs(c - SAVOK[0]) * .5 + Math.abs(c - p.off) * .35; kozel.forEach(z => { if (z.el < -.5 || z.el > elore) return; const t = Math.abs(z.old - c); if (t < .72) k += (.72 - t) * (z.szembe || z.all ? 6 : z.o.v < p.v || z.o.fek < 1 ? 4 : 1.5) * (1.3 - Math.max(0, z.el) / elore); }); if (k < bc) { bc = k; bo = c; } }
+          kozel.forEach(z => { const t = Math.abs(z.old - p.off); if (z.el > 0 && z.el < 1.25 && t < .55) p.fek = Math.min(p.fek, z.szembe || z.all ? .3 : Math.max(.3, Math.min(1, z.o.v * (z.o.fek || 1) / p.v * .95))); }); }
+        const v = dt * 1.15; p.off += Math.max(-v, Math.min(v, bo - p.off)); p.hat = (p.hat || 0) + Math.max(-v, Math.min(v, bh - (p.hat || 0)));
+        const cx = p.p[0] + n[0] * p.off - h[0] * p.hat, cy = p.p[1] + n[1] * p.off - h[1] * p.hat, k = 1 - Math.exp(-dt * 9); p.uj = [p.pos[0] + (cx - p.pos[0]) * k, p.pos[1] + (cy - p.pos[1]) * k]; });
+      peds.forEach(p => { if (p.pos) p.pos = p.uj; }); }
     function step(dt) {
       time += dt;
-      zebra.forEach(z => z.peds = 0);
+      zebra.forEach(z => { z.peds = 0; z.ker = z.ujker || false; z.ujker = false; });
       // gyalogosok
       peds.forEach(p => {
+        p.var = false; p.megy = false;
         if (p.player) { p.vis = true; p.moving = false;
           if (!p.path || p.k >= p.path.length) { if (p.path && p.path.length) p.at = p.path[p.path.length - 1].n; p.path = null; if (p.pending !== null && p.pending !== undefined) { p.path = walkPath(p.at, p.pending); p.k = 0; p.t = 0; p.pending = null; if (p.path && !p.path.length) p.path = null; } if (!p.path) { p.p = W.nodes[p.at].slice(); return; } }
           if (p.t > 0 && !p.zeb && p.pending !== null && p.pending !== undefined && p.path[p.k]) { // séta közben új cél: azonnal fordul, nem megy el a szakasz végéig
@@ -148,11 +163,12 @@
         p.vis = true; if (!p.player && (!p.path || p.k >= p.path.length)) { p.at = G.buildings[p.to].node; p.b = p.to; p.inside = 10 + rnd() * 60; return; }
         const st = p.path[p.k], a = W.nodes[p.k ? p.path[p.k - 1].n : p.at], b = W.nodes[st.n], seg = dist(a, b) || .01; const z = zebraOfLink.get(st.link);
         if (z && p.t === 0) { // zebrán csak akkor lép le, ha nincs közel autó
-          const danger = z.hits.some(h => approaching(h.lane, h.s)) || z.hits.some(h => onLane[h.lane].some(o => !o.parked && ((o.s < h.s && ((h.s - o.s < 6 + o.v * 1.2 + o.len / 2 && o.v > .3) || (h.s - o.s < 12 && o.waited > 3))) || (o.s >= h.s && o.s - h.s < o.len / 2 + 2.5) || Math.abs(o.s - h.s) < o.len / 2 + 1.5)) || L[h.lane].prev.some(pid => onLane[pid].some(o => !o.parked && o.v > .3 && L[pid].len - o.s + h.s < 6 + o.v * 1.2 + o.len / 2))); if (danger) { p.p = a.slice(); return; } }
+          const danger = z.hits.some(h => approaching(h.lane, h.s)) || z.hits.some(h => onLane[h.lane].some(o => !o.parked && ((o.s < h.s && ((h.s - o.s < 6 + o.v * 1.2 + o.len / 2 && o.v > .3) || (h.s - o.s < 12 && o.waited > 3 && !z.ker))) || (o.s >= h.s && o.s - h.s < o.len / 2 + 2.5) || Math.abs(o.s - h.s) < o.len / 2 + 1.5)) || L[h.lane].prev.some(pid => onLane[pid].some(o => !o.parked && o.v > .3 && L[pid].len - o.s + h.s < 6 + o.v * 1.2 + o.len / 2))); if (danger) { p.p = a.slice(); p.dir = [b[0] - a[0], b[1] - a[1]]; p.var = true; p.varT = (p.varT || 0) + dt; if (p.player && p.varT > 1.5 && p.varT % 14 < 9) z.ujker = true; return; } p.varT = 0; } // a gyereknek 1,5 mp után elsőbbséget adnak az autók (időnként elengedi őket, hogy ne legyen dugó)
         if (z) z.peds++; if (p.player) p.moving = true;
-        p.dir = [b[0] - a[0], b[1] - a[1]]; p.zeb = !!z;
-        p.t += p.v * dt / seg; if (p.t >= 1) { p.t = 0; if (p.player) p.at = st.n; p.k++; p.p = b.slice(); return; } // pontosan az útpontra ér (nem ugrik vissza!)
+        p.dir = [b[0] - a[0], b[1] - a[1]]; p.zeb = !!z; p.megy = true; p.typ = W.links[st.link].type;
+        p.t += p.v * (p.fek === undefined ? 1 : p.fek) * dt / seg; if (p.t >= 1) { p.t = 0; if (p.player) p.at = st.n; p.k++; p.p = b.slice(); return; } // pontosan az útpontra ér (nem ugrik vissza!)
         const t = p.t; p.p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; });
+      kikerul(dt);
       // járművek
       vehicles.forEach(v => {
         if (v.parked) { v.wait -= dt; if (v.wait <= 0) depart(v); return; }
@@ -160,7 +176,9 @@
         if (v.resv !== undefined && v.resv !== null && v.lane !== v.resv) { if (v.v < .2) { v.resvT = (v.resvT || 0) + dt; if (v.resvT > 2) { const o = occ.get(v.resv); if (o) o.delete(v); v.resv = null; v.resvT = 0; } } else v.resvT = 0; }
         const l = L[v.lane];
         let vmax = l.kind === 'fo' ? 11 : 7; if (l.type === 'kanyar') vmax = l.fordul === 'egyenes' ? 8 : 5; if (l.type === 'gyuru' || l.type === 'behajtas' || l.type === 'kihajtas') vmax = 6; if (v.kind === 'busz') vmax = Math.min(vmax, 9);
-        if (v.unpark > 0) { v.unpark -= dt; vmax = 3; v.lat = Math.max(0, v.lat - dt * 2); }
+        v.szog = 0; // ki- és beállás a parkolósávba: ívben, a kocsi orra is fordul
+        if (v.ki) { const x = (v.s - v.ki.s) / PLEN; if (x >= 1 || x < 0) { v.lat = 0; v.ki = null; } else { v.lat = v.ki.lat * (1 - x * x * (3 - 2 * x)); v.szog = -Math.atan(v.ki.lat * 6 * x * (1 - x) / PLEN); vmax = Math.min(vmax, 3.5); } }
+        else if (v.target && v.path && v.pi === v.path.length - 1) { const x = 1 - (v.target.s - v.s) / PLEN; if (x > 0) { const y = Math.min(1, x); v.lat = v.target.lat * y * y * (3 - 2 * y); v.szog = Math.atan(v.target.lat * 6 * y * (1 - y) / PLEN); vmax = Math.min(vmax, 3.5); } }
         v._zebra = false; v._why = ''; v._slow = false; v.wantFlag = false; let d = aheadDist(v, 40), dT = Infinity;
         if (v._slow) vmax = Math.min(vmax, v.kind === 'busz' ? 3.5 : 4.5);
         // zebrán nem állunk meg: ha a megállási pont a zebrára esne, előtte állunk meg
@@ -170,7 +188,7 @@
         // busz: megálló
         if (v.kind === 'busz') { const st = (v.line.stops || []).find(st => st.lane === v.lane && st.s > v.s && !v.served.has(st)); if (st) { const g = st.s - v.s; dT = Math.min(dT, g); if (g < .6 && v.v < .3) { v.stopT += dt; if (v.stopT > (st.allomas ? 10 : 4)) { v.served.add(st); v.stopT = 0; stats.busStops++; } } } }
         // parkolás: a célhely előtt lassít, odaáll
-        if (v.target && v.pi === v.path.length - 1) { const g = v.target.s - v.s; dT = Math.min(dT, g); if (g < .8 && v.v < .5) { v.s = v.target.s; v.parked = v.target; v.target = null; v.path = null; v.v = 0; v.lat = L[v.lane].kind === 'fo' ? 2.6 : 2.3; v.wait = 20 + rnd() * 60; stats.arrived++; return; } }
+        if (v.target && v.pi === v.path.length - 1) { const g = v.target.s - v.s; dT = Math.min(dT, g); if (g < .8 && v.v < .5) { v.s = v.target.s; v.parked = v.target; v.target = null; v.path = null; v.v = 0; v.lat = v.parked.lat; v.szog = 0; v.wait = 20 + rnd() * 60; stats.arrived++; return; } }
         const want = Math.min(vmax, Math.sqrt(Math.max(0, 2 * 4 * (d - GAP))), (dT < .35 ? 0 : Math.sqrt(4 * dT))); // biztonságos megállási távolság; célhelyre pontosan odaáll
         v.v = want > v.v ? Math.min(want, v.v + 2.5 * dt) : Math.max(want, v.v - 7 * dt);
         if (v._zebra && v.v < .2) stats.zebraStops++;
@@ -179,11 +197,11 @@
         if (v.waited > 120 && !v.flagged) { v.flagged = true; stats.stuck.push({id: v.id, k: v.kind, t: Math.round(time), p: U.pointAt(l.pl, v.s).map(Math.round), lane: v.lane, type: l.type, why: v._why}); }
         while (v.s >= L[v.lane].len) { const over = v.s - L[v.lane].len; if (!v.path) { v.s = L[v.lane].len; break; } v.pi++; if (v.pi >= v.path.length) { if (v.loop) { v.pi = 0; v.served.clear(); } else { v.s = L[v.lane].len; v.pi--; break; } }
           setLane(v, v.path[v.pi]); v.s = over; }
-        const ln = L[v.lane]; v.p = U.pointAt(ln.pl, v.s); v.dir = U.tangentAt(ln.pl, v.s); });
-      vehicles.forEach(v => { if (v.parked || !v.p) { if (v.parked) { const ln = L[v.lane]; v.p = U.pointAt(ln.pl, v.s); v.dir = U.tangentAt(ln.pl, v.s); } } });
+        iranyba(v); });
+      vehicles.forEach(v => { if (v.parked) iranyba(v); });
     }
     // ---- ütközés-ellenőrzés (forgatott téglalapok) ----
-    function corners(v) { const d = v.dir || [1, 0], r = [-d[1], d[0]], c = [v.p[0] + r[0] * v.lat, v.p[1] + r[1] * v.lat]; const hl = v.len / 2, hw = v.w / 2;
+    function corners(v) { const d = v.dir || [1, 0], r = [-d[1], d[0]], c = v.c || v.p; const hl = v.len / 2, hw = v.w / 2;
       return [[c[0] + d[0] * hl + r[0] * hw, c[1] + d[1] * hl + r[1] * hw], [c[0] + d[0] * hl - r[0] * hw, c[1] + d[1] * hl - r[1] * hw], [c[0] - d[0] * hl - r[0] * hw, c[1] - d[1] * hl - r[1] * hw], [c[0] - d[0] * hl + r[0] * hw, c[1] - d[1] * hl + r[1] * hw]]; }
     function sep(A, B) { for (const P of [A, B]) for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], n = [b[1] - a[1], a[0] - b[0]]; let amin = Infinity, amax = -Infinity, bmin = Infinity, bmax = -Infinity; A.forEach(q => { const x = q[0] * n[0] + q[1] * n[1]; amin = Math.min(amin, x); amax = Math.max(amax, x); }); B.forEach(q => { const x = q[0] * n[0] + q[1] * n[1]; bmin = Math.min(bmin, x); bmax = Math.max(bmax, x); }); if (amax < bmin || bmax < amin) return true; } return false; }
     function checkCollisions() { const mv = vehicles.filter(v => v.p); for (let i = 0; i < mv.length; i++) for (let j = i + 1; j < mv.length; j++) { const a = mv[i], b = mv[j]; if (dist(a.p, b.p) > 14) continue; if (!sep(corners(a), corners(b))) stats.collisions.push({t: Math.round(time * 10) / 10, a: a.id, b: b.id, p: a.p.map(Math.round), la: L[a.lane].type, lb: L[b.lane].type}); } }

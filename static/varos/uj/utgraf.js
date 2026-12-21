@@ -10,7 +10,7 @@
 (function (root) {
   'use strict';
   const W = 1200, H = 800;
-  const OFF_MAIN = 3.5, OFF_LOCAL = 2.0;      // sáv középvonala az út közepétől
+  const OFF_MAIN = 2.9, OFF_LOCAL = 1.8;      // sáv középvonala az út közepétől
   const WALK_MAIN = 10.5, WALK_LOCAL = 7.6;      // járda középvonala az út közepétől
   const JR = 11;                               // ennyivel áll meg a sáv a kereszteződés közepe előtt
   const RING_W = 6;                            // körforgalom: a sáv a zöld sziget szélétől ennyire
@@ -191,9 +191,19 @@
     const big = csize.indexOf(Math.max(...csize)); const ws = comp.map(c => c === big ? 1 : 0); walk.comp = comp; walk.big = big;
     buildings.forEach(bd => { if (!ws[bd.node]) errors.push('GYALOG NEM ÉRHETŐ EL: ' + bd.nev); });
     const islands = walk.nodes.filter((_, i) => !ws[i]).length; if (islands) warns.push(islands + ' járdapont külön szigeten (pl. a térkép szélén)');
+    // ---------- parkolósáv: kijelölt helyek az út szélén (kereszteződéstől, zebrától, buszmegállótól távol) ----------
+    const FEL_UT = {fo: 7.25, mellek: 6.0}, BAY = 6; const parkLat = l => FEL_UT[l.kind] - 1.2 - (l.kind === 'fo' ? OFF_MAIN : OFF_LOCAL);
+    const bays = []; let pr = 4711; const prnd = () => { pr = (pr * 16807) % 2147483647; return pr / 2147483647; };
+    lanes.forEach(l => { if (l.type !== 'sav' || l.busz || edges[l.edge].oneway || edges[l.edge].ovaros || l.len < 32) return;
+      const tilt = [[-1, 13], [l.len - 13, l.len + 1]]; FEL.zebrak.forEach(z => { if (z.el !== l.edge) return; const s = closestOnPl(l.pl, z.p).s; tilt.push([s - 7.5, s + 5.5]); }); (FEL.bicajAt || []).forEach(z => { if (z.el !== l.edge) return; const s = closestOnPl(l.pl, z.p).s; tilt.push([s - 5, s + 5]); });
+      bus.forEach(b => (b.stops || []).forEach(st => { if (st.lane === l.id) tilt.push([st.s - 11, st.s + 11]); })); tilt.sort((a, b) => a[0] - b[0]);
+      let c = 0; const run = (a, b) => { const n = Math.floor((b - a) / BAY); if (n < 1) return; const s0 = (a + b - n * BAY) / 2; const id = bays.length; for (let i = 0; i < n; i++) bays.push({lane: l.id, s: s0 + (i + .5) * BAY, run: id, i, n, allo: false, lat: parkLat(l)}); };
+      tilt.forEach(t => { if (t[0] > c) run(c, t[0]); c = Math.max(c, t[1]); }); });
+    // néhány helyen mindig áll autó (a lakóké); a többi szabad az éppen érkezőknek
+    bays.forEach((b, k) => { if (prnd() < .3) b.allo = true; });
     // ---------- bicikli ----------
     const bike = edges.filter(e => e.bike || e.kind === 'mellek').map(e => e.id);
-    return {W, H, RB, J, edges, lanes, walk, zebras, buildings, bus, bike, errors, warns, route, nearestLane, crossesLane, util: {pointAt, plLen, dist, tangentAt, closestOnPl}};
+    return {W, H, RB, J, edges, lanes, walk, zebras, buildings, bus, bike, errors, warns, route, nearestLane, crossesLane, bays, util: {pointAt, plLen, dist, tangentAt, closestOnPl}};
   }
   const API = {build};
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.UTGRAF = API;

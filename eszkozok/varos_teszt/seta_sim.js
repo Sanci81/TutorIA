@@ -1,0 +1,6 @@
+// forgalom + folyamatosan sétáló gyerek
+const T=require('./terv.json'); T.FELULET=require('../../static/varos/uj/felulet_adat.js'); const G=require('../../static/varos/uj/utgraf.js').build(T), F=require('../../static/varos/uj/forgalom.js');
+const f=F(G,T,{cars:90,peds:110,seed:+process.argv[2]}), pl=f.addPlayer(G.buildings.find(b=>b.nev==='Otthon').node); const cel=G.buildings.map(b=>b.node); let ci=+process.argv[2], w=0, W=[], el=0;
+const inside=(c,p)=>{let s=0;for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4];const k=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);if(!s)s=Math.sign(k);else if(Math.sign(k)!==s)return false;}return true;};
+for(let i=0;i<18000;i++){ if(!pl.path&&pl.pending==null) f.goTo(pl,cel[(ci+=7)%cel.length]); f.step(.1); if(i%5==0)f.checkCollisions(); if(pl.var)w+=.1; else if(w){W.push(w);w=0;} if(pl.pos&&i%2==0)f.vehicles.forEach(v=>{if(!v.parked&&v.p&&Math.hypot(v.p[0]-pl.pos[0],v.p[1]-pl.pos[1])<8&&inside(f.corners(v),pl.pos))el++;}); }
+W.sort((a,b)=>b-a); console.log('mag',process.argv[2],'ütközés',f.stats.collisions.length,'elakadt',f.stats.stuck.length,'gyereket elütötte',el,'| várakozás',W.length+'x, leghosszabb',W.slice(0,4).map(x=>x.toFixed(0)).join(' '),'mp');

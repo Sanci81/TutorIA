@@ -2645,3 +2645,14 @@ Tervezett elemek:
 - [ ] Nagy forgalomnál (100 autó) a keleti körforgalomnál egy busz ritkán 2-2,5 percig vár, aztán magától továbbmegy
 - [ ] Buszpályaudvar közepe és a parkok üresek (pad, virág, játszótér) – a Meshy-házakkal együtt
 - [ ] KÖVETKEZŐ (Sándor sorrendje): belépés az épületekbe → nappal/éjszaka → Meshy-lista → repülős bevezető
+
+### Város 3D – Sándor visszajelzése (12-21 23:03)
+- Jónak jelölte: nem villan semmi a bábu mögött, körforgalom körüli séta, szemnézet, Piac bejárata.
+- [x] Kerékpáros átkelő a ZEBRA MELLETT, vele párhuzamosan (spanyol szabály: M-4.4, két sor fehér négyzet) – KÉSZ 2026-12-21
+- [x] Parkolósáv kijelölve az út szélén, a haladó autó/busz elfér mellette; az autók ívben állnak be és ki; néhány lakossági autó mindig ott áll – KÉSZ 2026-12-21
+- [x] Villogó fű: a fű, homok és kövezet egymáson feküdt; most kivágott, egymást nem fedő talaj – KÉSZ 2026-12-21
+- [x] Az emberek és a gyerek kikerülik egymást (jobbra tartanak, zebránál egymás mellett várnak) – KÉSZ 2026-12-21
+- [x] Járda: színes márványlapok (krém, rózsa, tengerzöld) – KÉSZ 2026-12-21
+- [x] Bódék a vízben álltak → a homokra kerültek; a mólón a deszkán járnak – KÉSZ 2026-12-21
+- [ ] A mellékutcák szélesebbek lettek (parkolósáv miatt); a házsorok ehhez igazodtak
+- [x] A gyereknek a zebránál 1,5 mp után elsőbbséget adnak az autók (minden járókelőnek NEM, mert attól a teszt szerint bedugul a város) – KÉSZ 2026-12-21
