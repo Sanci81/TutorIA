@@ -2628,3 +2628,7 @@ Tervezett elemek:
 - [ ] A kép és főleg a bábu továbbra is rángatózik
 - [ ] A Piacra a bábu oldalról, az épület falán át megy be – a bejáratot az utca felőli oldalra kell tenni
 - [ ] DÖNTÉS (Sándor): kézi javítgatás folytatása VAGY átállás kész, illeszkedő út-elemekre (modulos csempék, pl. ingyenes Kenney-csomag) – Claude javaslata az utóbbi
+- [x] Kenney City Kit (Roads) átnézve: NEM jó (négyzetrácsos, csak derékszögű, kis 4-ágú körforgalom, nincs biciklisáv) – elvetve 2026-12-21. Helyette: az úthálózat egyetlen összefüggő felületként (aszfalt = utak összege, járda = szélesebb sáv mínusz aszfalt) – Sándor döntésére vár
+- [x] Bábu „bevillan mögötte”: a bábu saját árnyéka villogott (túl kicsi az árnyéktérképhez) – a bábunak csak árnyékfoltja van – KÉSZ 2026-12-21
+- [x] Bábu cikcakk: az útvonal kisimítva (oda-vissza kitérők kivéve, úttestet nem keresztez, zebrát nem hagy ki); teszt: visszafordulások 3975 → 720 – KÉSZ 2026-12-21
+- [ ] A maradék kitérők oka: kevés a zebra (a sarkon körbe kell menni) és az épület-bejáratok messzi járdaponthoz kapcsolódnak – több zebra kell, és a bejáratot a legközelebbi járdához kötni

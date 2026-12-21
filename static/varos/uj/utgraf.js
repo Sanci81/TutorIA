@@ -241,7 +241,7 @@
     const islands = walk.nodes.filter((_, i) => !ws[i]).length; if (islands) warns.push(islands + ' járdapont külön szigeten (pl. a térkép szélén)');
     // ---------- bicikli ----------
     const bike = edges.filter(e => e.bike || e.kind === 'mellek').map(e => e.id);
-    return {W, H, RB, J, edges, lanes, walk, zebras, buildings, bus, bike, errors, warns, route, nearestLane, util: {pointAt, plLen, dist, tangentAt, closestOnPl}};
+    return {W, H, RB, J, edges, lanes, walk, zebras, buildings, bus, bike, errors, warns, route, nearestLane, crossesLane, util: {pointAt, plLen, dist, tangentAt, closestOnPl}};
   }
   const API = {build};
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.UTGRAF = API;

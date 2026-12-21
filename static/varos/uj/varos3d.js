@@ -279,7 +279,7 @@
     for (const x of [-.12, .12]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), M('#1d2b36')); e.position.set(x, 2.05, .31); fig.add(e); }
     const bp = new THREE.Mesh(new THREE.BoxGeometry(.5, .55, .22), bag); bp.position.set(0, 1.32, -.36); fig.add(bp);
     const blob = new THREE.Mesh(new THREE.CircleGeometry(.45, 20), new THREE.MeshBasicMaterial({color: '#000000', transparent: true, opacity: .28, depthWrite: false})); blob.rotation.x = -Math.PI / 2; blob.position.y = .09; fig.add(blob);
-    fig.traverse(o => { if (o.isMesh) o.castShadow = true; }); blob.castShadow = false; fig.userData = {legL, legR, armL, armR}; scene.add(fig); }
+    fig.traverse(o => { if (o.isMesh) o.castShadow = false; }); fig.userData = {legL, legR, armL, armR}; scene.add(fig); }
   const marker = new THREE.Mesh(new THREE.RingGeometry(.9, 1.3, 32), new THREE.MeshBasicMaterial({color: '#f2b23a', transparent: true, opacity: .9, depthWrite: false})); marker.rotation.x = -Math.PI / 2; marker.visible = false; scene.add(marker);
   let walkT = 0, figYaw = 0;
   function updatePlayer(dt) { fig.position.set(player.p[0], .12, player.p[1]); if (player.moving && player.dir && Math.hypot(player.dir[0], player.dir[1]) > .01) { const ty = Math.atan2(player.dir[0], player.dir[1]); let d = ty - figYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; figYaw += d * Math.min(1, dt * 10); }
