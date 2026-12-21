@@ -207,6 +207,9 @@
     function attach(p, type, maxd) { let best = null; walk.nodes.forEach((q, i) => { const d = dist(p, q); if (!best || d < best.d) best = {i, d}; }); const id = wn(p); if (best && best.d < (maxd || 120)) wl(id, best.i, type); else errors.push('Nem csatlakozik a járdához: ' + p.map(Math.round).join(',')); return id; }
     // gyalogutak, óvárosi sétálóutcák
     T.PED.concat(T.OLDTOWN_LANES.slice(1)).concat((T.OLDTOWN_ALLEYS || []).map(a => ({sikator: true, pts: a}))).forEach(pp0 => { const pp = pp0.pts || pp0; const linkType = pp0.sikator ? 'sikator' : 'gyalogut'; const pl = resample(smoothPts(pp), 4); const ids = walkPl(pl, linkType); [ids[0], ids[ids.length - 1]].forEach(id => { let best = null; walk.nodes.forEach((q, i) => { if (ids.includes(i)) return; const d = dist(q, walk.nodes[id]); if (!best || d < best.d) best = {i, d}; }); if (best && best.d < 25) wl(id, best.i, linkType); }); });
+    // a sikátorok kereszteződései: az egymáshoz 4 egységnél közelebbi sikátorpontokat összekötjük
+    { const sk = []; walk.links.forEach(k => { if (k.type === 'sikator') { sk.push(k.a, k.b); } }); const uniq = [...new Set(sk)];
+      for (let i = 0; i < uniq.length; i++) for (let j = i + 1; j < uniq.length; j++) { const a = uniq[i], b = uniq[j]; if (dist(walk.nodes[a], walk.nodes[b]) < 4 && !walk.links.some(k => (k.a === a && k.b === b) || (k.a === b && k.b === a))) wl(a, b, 'sikator'); } }
     // part menti sétány
     const setany = [[178,268],[158,326],[206,384],[184,432],[205,474]]; { const ids = walkPl(resample(smoothPts(setany), 4), 'setany'); [ids[0], ids[ids.length - 1]].forEach(id => { let best = null; walk.nodes.forEach((q, i) => { if (ids.includes(i)) return; const d = dist(q, walk.nodes[id]); if (!best || d < best.d) best = {i, d}; }); if (best && best.d < 60) wl(id, best.i, 'gyalogut'); }); }
     // épületek bejárata

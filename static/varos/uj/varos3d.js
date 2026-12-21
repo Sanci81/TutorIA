@@ -31,7 +31,7 @@
     const cw = w / cols, rh = h / rows; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const x = c * cw + cw * .28, y = r * rh + rh * .22, ww = cw * .44, hh = rh * .5;
       if (door && r === rows - 1 && c === Math.floor(cols / 2)) { g.fillStyle = door; g.fillRect(c * cw + cw * .3, r * rh + rh * .25, cw * .4, rh * .75); continue; }
       g.fillStyle = '#3d4b57'; g.fillRect(x, y, ww, hh); if (shutter) { g.fillStyle = shutter; g.fillRect(x - ww * .32, y, ww * .3, hh); g.fillRect(x + ww * 1.02, y, ww * .3, hh); } g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x, y, ww * .45, hh * .4); } }); }
-  const TEX = {ovaros: wallTex('#fbfaf6', 2, 2, '#2e6da4', '#2f7a4a'), ovaros2: wallTex('#fbf8f0', 2, 2, '#8a3b2a', null), ovaros3: wallTex('#f7f1e3', 3, 2, '#2f7a4a', '#2e6da4'), lakas: wallTex('#efe3c8', 4, 4, null, null), lakas2: wallTex('#f2f2ee', 4, 3, null, '#c98a3a'), csaladi: wallTex('#f7efe1', 2, 3, '#7a4a2a', null), csaladi2: wallTex('#eef3f6', 2, 2, '#2f6fd1', null)};
+  const TEX = {ovaros: wallTex('#fbfaf6', 2, 2, '#2e6da4', '#2f7a4a'), ovaros2: wallTex('#fbf8f0', 2, 2, '#8a3b2a', null), ovaros3: wallTex('#f7f1e3', 3, 2, '#2f7a4a', '#2e6da4'), lakas: wallTex('#efe3c8', 4, 4, null, null), lakas2: wallTex('#f2f2ee', 4, 3, null, '#c98a3a'), csaladi: wallTex('#f7efe1', 2, 3, '#7a4a2a', null), part: wallTex('#fdfbf6', 2, 2, '#2e86c1', '#2e86c1'), part2: wallTex('#fbf3e4', 2, 2, '#e07a2e', null), csaladi2: wallTex('#eef3f6', 2, 2, '#2f6fd1', null)};
   // ---------- talaj, tenger, part ----------
   function shapeOf(pts) { const sh = new THREE.Shape(); pts.forEach((p, i) => i ? sh.lineTo(p[0], -p[1]) : sh.moveTo(p[0], -p[1])); return sh; }
   function smoothClosed(pts, n) { const out = [], N = pts.length; for (let i = 0; i < N; i++) { const p0 = pts[(i - 1 + N) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N]; for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t; out.push([.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3), .5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } } return out; }
@@ -42,8 +42,11 @@
   const land = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(islandPts)), 0), M('#a5c784', {map: grassT})); land.receiveShadow = true; scene.add(land);
   const beach = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(smoothClosed(T.BEACH, 6))), 0.03), M('#f0dfae')); beach.receiveShadow = true; scene.add(beach);
   // a sziget többi része kelet felé (hegyek a távolban)
-  for (const h of [[1230, 60, 120, 55], [1330, 200, 150, 80], [1300, 700, 130, 60], [1420, 480, 170, 95], [1180, 880, 140, 40]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M('#a99877', {flatShading: true})); m.scale.set(h[2], h[3], h[2] * .8); m.position.set(h[0], -1, h[1]); m.receiveShadow = true; scene.add(m); }
-  const farLand = new THREE.Mesh(flat(new THREE.PlaneGeometry(900, 1400), -0.05), M('#b7c98f')); farLand.position.set(1500, 0, 400); scene.add(farLand);
+  { const geo = new THREE.PlaneGeometry(1100, 1800, 110, 180); geo.rotateX(-Math.PI / 2); const pa = geo.getAttribute('position'), cols = []; const c = new THREE.Color();
+    const nz = (x, z) => Math.sin(x * .011) * Math.cos(z * .009) * .5 + Math.sin(x * .023 + 1.3) * Math.sin(z * .019 + .7) * .3 + Math.sin(x * .051 + z * .043) * .15 + Math.cos(z * .031 - x * .017) * .2;
+    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i) + 1790, z = pa.getZ(i) + 400; const ramp = Math.max(0, Math.min(1, (x - 1290) / 420)); const h = Math.pow(ramp, 1.4) * (90 + 110 * (nz(x, z) + .6)) * (.75 + .25 * Math.sin(z * .004)); pa.setY(i, h - 0.2);
+      const t = h / 220; c.set(t < .25 ? '#9cbf72' : t < .55 ? '#a99a6e' : t < .8 ? '#9a8a6a' : '#c9c2b4'); cols.push(c.r, c.g, c.b); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, flatShading: true})); m.position.set(1790, 0, 400); m.receiveShadow = true; scene.add(m); }
   // ---------- szalagok (utak, járdák) ----------
   function ribbon(pl, w, y, off) { const pos = [], idx = []; off = off || 0;
     for (let i = 0; i < pl.length; i++) { const a = pl[Math.max(0, i - 1)], b = pl[Math.min(pl.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d;
@@ -54,15 +57,15 @@
     if (opt && opt.uvScale) { const uv = []; for (let i = 0; i < pos.length; i += 3) uv.push(pos[i] / opt.uvScale, pos[i + 2] / opt.uvScale); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); }
     const m = new THREE.Mesh(g, mat); m.receiveShadow = true; scene.add(m); return m; }
   function disc(x, z, rx, ry, rot, y) { const g = new THREE.CircleGeometry(1, 48); g.scale(rx, ry, 1); g.rotateZ(-rot); g.rotateX(-Math.PI / 2); g.translate(x, y, z); g.setIndex(g.getIndex() || null); return g; }
-  const ASF = M('#5d676f', {roughness: .95}), JARDA = M('#ddd8cc'), JARDA2 = M('#cfc9bb'), WHITE = M('#f6f6f2'), SARGA = M('#f2c94c'), ZOLD = M('#3fae5a'), KOVES = M('#e6dccb', {map: cobble}), SETANY = M('#e2cfa6', {map: cobble});
+  const ASF = M('#5d676f', {roughness: .95}), JARDA = M('#ddd8cc'), JARDA2 = M('#cfc9bb'), WHITE = M('#f6f6f2'), SARGA = M('#f2c94c'), ZOLD = M('#3fae5a'), KOVES = M('#f2ece0', {map: cobble}), SETANY = M('#e2cfa6', {map: cobble});
   const sw = [], asph = [], asphC = [], asphD = [], marks = [], bike = [];
   G.edges.forEach(e => { const wr = e.busz || e.oneway ? 6.5 : e.kind === 'fo' ? 14.5 : 10.4, ws = e.busz ? 15 : e.kind === 'fo' ? 26 : 20;
     sw.push(ribbon(e.full, ws, .08)); asph.push(ribbon(e.full, wr, .14));
     if (!e.oneway) { const L = U.plLen(e.pl); for (let s = 2; s < L - 2; s += 6) { const a = U.pointAt(e.pl, s), b = U.pointAt(e.pl, Math.min(L, s + 3)); marks.push(ribbon([a, b], .22, .18)); } }
-    if (e.bike) bike.push(ribbon(e.full, 1.6, .17, 9.1)); });
+    if (e.bike) { const L = U.plLen(e.pl); if (L > 30) { const pl = []; for (let s0 = 10; s0 <= L - 10; s0 += 2) pl.push(U.pointAt(e.pl, s0)); bike.push(ribbon(pl, 1.4, .17, 6.1)); } } });
   G.lanes.forEach(l => { if (l.type === 'kanyar' || l.type === 'behajtas' || l.type === 'kihajtas') asphC.push(ribbon(l.pl, 5.5, .11)); });
   G.J.forEach(j => { const inc = G.edges.filter(e => (e.A.type === 'j' && e.A.id === j.id) || (e.B.type === 'j' && e.B.id === j.id)); const onlyBus = inc.length && inc.every(e => e.busz || e.oneway);
-    sw.push(disc(j.p[0], j.p[1], onlyBus ? 7 : 15, onlyBus ? 7 : 15, 0, .08)); asphD.push(disc(j.p[0], j.p[1], onlyBus ? 3.5 : 9, onlyBus ? 3.5 : 9, 0, .125)); });
+    asphD.push(disc(j.p[0], j.p[1], onlyBus ? 3.5 : 9, onlyBus ? 3.5 : 9, 0, .125)); });
   G.RB.forEach(rb => { sw.push(disc(rb.x, rb.y, rb.rx + 24, rb.ry + 24, rb.rot, .08)); asphD.push(disc(rb.x, rb.y, rb.rx + 12.5, rb.ry + 12.5, rb.rot, .125)); });
   mergeAdd(sw, JARDA); mergeAdd(asphC, ASF); mergeAdd(asphD, ASF); mergeAdd(asph, ASF); mergeAdd(marks, WHITE); mergeAdd(bike, ZOLD);
   // zebrák
@@ -74,9 +77,10 @@
     const f1 = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.5, .8, 24), M('#e8e2d4')); f1.position.set(p[0], .5, p[1]); const f2 = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.7, .2, 24), M('#6ec3e8', {roughness: .2})); f2.position.set(p[0], .85, p[1]); const f3 = new THREE.Mesh(new THREE.CylinderGeometry(.35, .5, 2.4, 10), M('#e8e2d4')); f3.position.set(p[0], 1.6, p[1]); [f1, f2, f3].forEach(m => { m.castShadow = true; scene.add(m); }); }
   // buszpályaudvar: peron, tető
   G.edges.filter(e => e.allomas).forEach(e => { const l = e.fw, L0 = l.len; const P = (s0, o) => { const p = U.pointAt(l.pl, s0), t = U.tangentAt(l.pl, s0); return [p[0] - t[1] * o, p[1] + t[0] * o]; };
-    const pl = []; for (let s0 = L0 * .08; s0 <= L0 * .92; s0 += 2) pl.push(P(s0, 0)); const plat = new THREE.Mesh(ribbon(pl, 6, .35, -7), JARDA2); plat.receiveShadow = true; scene.add(plat);
-    const roof = new THREE.Mesh(ribbon(pl, 5.5, 4.2, -7.5), M('#8fb3cc', {side: THREE.DoubleSide, roughness: .4})); roof.castShadow = true; scene.add(roof);
-    for (let s0 = L0 * .1; s0 <= L0 * .9; s0 += 9) { const q = P(s0, -9.5); const post = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, 3.9, 6), M('#7a8791')); post.position.set(q[0], 2.2, q[1]); post.castShadow = true; scene.add(post); } });
+    const pl = []; for (let s0 = L0 * .08; s0 <= L0 * .92; s0 += 2) pl.push(P(s0, 0)); const plat = new THREE.Mesh(ribbon(pl, 6, .35, 7), JARDA2); plat.receiveShadow = true; scene.add(plat);
+    const roof = new THREE.Mesh(ribbon(pl, 5.5, 4.2, 7.5), M('#8fb3cc', {side: THREE.DoubleSide, roughness: .4})); roof.castShadow = true; scene.add(roof);
+    { const q = P(L0 * .5, 14), t = U.tangentAt(l.pl, L0 * .5); const hall = new THREE.Group(); box(16, 4.4, 6, M('#dfe9f1'), 0, 2.2, 0, 0, hall); box(14, 1.6, .2, M('#9cc8e6', {roughness: .2}), 0, 2.6, 3.05, 0, hall); box(17, .4, 7, M('#2f6fd1'), 0, 4.6, 0, 0, hall); const lb = label('Buszpályaudvar', '🚌'); lb.position.set(0, 9, 0); hall.add(lb); hall.position.set(q[0], 0, q[1]); hall.rotation.y = -Math.atan2(t[1], t[0]); scene.add(hall); }
+    for (let s0 = L0 * .1; s0 <= L0 * .9; s0 += 9) { const q = P(s0, 9.5); const post = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, 3.9, 6), M('#7a8791')); post.position.set(q[0], 2.2, q[1]); post.castShadow = true; scene.add(post); } });
   // ---------- körforgalmak: fű, virág, pálma ----------
   const leafMat = M('#3c9a3f', {side: THREE.DoubleSide}), trunkMat = M('#8b6a43');
   function palm(x, z, h, y0) { const g = new THREE.Group(); const segs = 6; let px = 0, pz = 0; for (let i = 0; i < segs; i++) { const t = new THREE.Mesh(new THREE.CylinderGeometry(.22, .3, h / segs + .05, 7), trunkMat); px += .12; t.position.set(px, (i + .5) * h / segs, pz); t.castShadow = true; g.add(t); }
@@ -89,11 +93,23 @@
     const n = Math.round(rb.rx * 4); const fg = new THREE.InstancedMesh(new THREE.SphereGeometry(.45, 6, 5), M('#ffffff'), n); const dm = new THREE.Object3D(); const col = new THREE.Color();
     for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, r = .72 + rnd() * .12; const x = Math.cos(a) * rb.rx * r, y = Math.sin(a) * rb.ry * r; const c = Math.cos(rb.rot), s = Math.sin(rb.rot); dm.position.set(rb.x + x * c - y * s, .75, rb.y + x * s + y * c); dm.scale.setScalar(.8 + rnd() * .6); dm.updateMatrix(); fg.setMatrixAt(i, dm.matrix); fg.setColorAt(i, col.set(FLOWERS[Math.floor(i / 3) % FLOWERS.length])); }
     scene.add(fg); const np = rb.rx > 30 ? 6 : rb.rx > 18 ? 3 : 1; for (let i = 0; i < np; i++) { const a = i / np * Math.PI * 2 + .3, r = np > 1 ? rb.rx * .42 : 0; palm(rb.x + Math.cos(a) * r, rb.y + Math.sin(a) * r * .85, 7 + rnd() * 3, .5); } });
+  const inPoly = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const OVAROS = [[215,150],[330,112],[440,118],[420,260],[345,305],[250,305],[212,232]], KOZPONT = [[400,255],[560,225],[690,250],[680,430],[620,560],[460,600],[365,520],[355,380]];
+  const laneSeg = []; G.lanes.forEach(l => { for (let i = 1; i < l.pl.length; i += 1) laneSeg.push([l.pl[i - 1], l.pl[i]]); });
+  const walkSeg = []; G.walk.links.forEach(k => { if (k.type === 'bejarat') return; walkSeg.push([G.walk.nodes[k.a], G.walk.nodes[k.b], k.type]); });
+  const grid = new Map(), GS = 20; const gkey = (x, z) => Math.floor(x / GS) + ',' + Math.floor(z / GS);
+  function addGrid(seg, tag) { const x0 = Math.min(seg[0][0], seg[1][0]), x1 = Math.max(seg[0][0], seg[1][0]), z0 = Math.min(seg[0][1], seg[1][1]), z1 = Math.max(seg[0][1], seg[1][1]); for (let gx = Math.floor(x0 / GS); gx <= Math.floor(x1 / GS); gx++) for (let gz = Math.floor(z0 / GS); gz <= Math.floor(z1 / GS); gz++) { const k = gx + ',' + gz; if (!grid.has(k)) grid.set(k, []); grid.get(k).push([seg, tag]); } }
+  laneSeg.forEach(s => addGrid(s, 'sav')); walkSeg.forEach(s => addGrid(s, s[2]));
+  function segDist(p, a, b) { const ab = [b[0] - a[0], b[1] - a[1]], L2 = ab[0] * ab[0] + ab[1] * ab[1]; let t = L2 ? ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / L2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - ab[0] * t, p[1] - a[1] - ab[1] * t); }
+  function clear(p, rLane, rWalk) { const gx = Math.floor(p[0] / GS), gz = Math.floor(p[1] / GS); const R = Math.ceil(Math.max(rLane, rWalk) / GS); for (let dx = -R; dx <= R; dx++) for (let dz = -R; dz <= R; dz++) { const a = grid.get((gx + dx) + ',' + (gz + dz)); if (!a) continue; for (const [s, t] of a) { const d = segDist(p, s[0], s[1]); if (t === 'sav' ? d < rLane : d < rWalk) return false; } } return true; }
+  const houses = []; const hgrid = new Map(); const hk = (x, z) => Math.floor(x / 16) + ',' + Math.floor(z / 16);
+  function houseFree(p, r) { const gx = Math.floor(p[0] / 16), gz = Math.floor(p[1] / 16); for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) { const a = hgrid.get((gx + dx) + ',' + (gz + dz)); if (a) for (const h of a) if (Math.hypot(h.x - p[0], h.z - p[1]) < h.r + r) return false; } return !landmarks.some(l => Math.hypot(l.p[0] - p[0], l.p[1] - p[1]) < l.r + r) && !G.RB.some(rb => Math.hypot((p[0] - rb.x) / (rb.rx + 26 + r), (p[1] - rb.y) / (rb.ry + 26 + r)) < 1) && !G.J.some(j => Math.hypot(p[0] - j.p[0], p[1] - j.p[1]) < 15 + r) && !(T.NODES.Tb && inPoly(p, [[T.NODES.b1.p[0] - 6, T.NODES.b1.p[1] - 4], [T.NODES.Tb.p[0] - 6, T.NODES.Tb.p[1] + 6], [T.NODES.Ta.p[0] + 6, T.NODES.Ta.p[1] + 6], [T.NODES.b1x.p[0] + 6, T.NODES.b1x.p[1] - 4]])) && inPoly(p, islandPts) && !inPoly(p, smoothClosed(T.BEACH, 6)) && p[0] < 1195 && p[1] > 5 && p[1] < 795; }
+  function addHouse(h) { houses.push(h); const k = hk(h.x, h.z); if (!hgrid.has(k)) hgrid.set(k, []); hgrid.get(k).push(h); }
   // ---------- épületek (tanulós és városi) ----------
   const STYLE = {
     'Vár': {w: 30, d: 26, h: 11, col: '#d8c7a3', roof: 'var'}, 'Templom': {w: 14, d: 22, h: 10, col: '#f6f3ec', roof: 'templom'}, 'Múzeum': {w: 22, d: 16, h: 9, col: '#efe6d2', roof: 'oszlop'},
     'Piac': {w: 20, d: 14, h: 5, col: '#e9d3a8', roof: 'piac'}, 'Cukrászda': {w: 9, d: 9, h: 6, col: '#ffd6e0', roof: 'eloteto', aw: '#e84a5f'}, 'Kikötő': {w: 12, d: 10, h: 6, col: '#e8eef2', roof: 'flat'},
-    'Szálloda': {w: 20, d: 16, h: 22, col: '#f4efe6', roof: 'flat'}, 'Városháza': {w: 26, d: 18, h: 12, col: '#f1e2c0', roof: 'ora'}, 'Könyvtár': {w: 22, d: 16, h: 10, col: '#e6d3b3', roof: 'oszlop'},
+    'Szálloda': {w: 20, d: 13, h: 11, col: '#f4efe6', roof: 'gable'}, 'Városháza': {w: 26, d: 18, h: 12, col: '#f1e2c0', roof: 'ora'}, 'Könyvtár': {w: 22, d: 16, h: 10, col: '#e6d3b3', roof: 'oszlop'},
     'Színház': {w: 24, d: 20, h: 13, col: '#e9c9a7', roof: 'kupola'}, 'Zeneiskola': {w: 16, d: 14, h: 10, col: '#d9e6f2', roof: 'gable'}, 'Műterem': {w: 14, d: 12, h: 8, col: '#f2e1f0', roof: 'ferde'},
     'Bank': {w: 16, d: 14, h: 12, col: '#e9e6df', roof: 'oszlop'}, 'Pékség': {w: 10, d: 10, h: 7, col: '#f6e2b8', roof: 'eloteto', aw: '#c98a3a'}, 'Mozi': {w: 22, d: 18, h: 10, col: '#3a3f6b', roof: 'flat'},
     'Buszpályaudvar': {w: 14, d: 10, h: 5, col: '#dfe9f1', roof: 'flat'}, 'Trafik (kártyák)': {w: 7, d: 7, h: 4, col: '#f3d36b', roof: 'eloteto', aw: '#2f6fd1'}, 'Ruhabolt': {w: 12, d: 10, h: 7, col: '#f7d9e8', roof: 'eloteto', aw: '#b25fd6'},
@@ -110,11 +126,12 @@
   function box(w, h, d, mat, x, y, z, ry, grp) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); if (ry) m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true; (grp || scene).add(m); return m; }
   function gableRoof(w, d, h, mat) { const g = new THREE.BufferGeometry(); const x = w / 2 + .4, z = d / 2 + .4; const v = [-x, 0, -z, x, 0, -z, x, 0, z, -x, 0, z, -x, h, 0, x, h, 0];
     const idx = [0, 1, 5, 0, 5, 4, 3, 4, 5, 3, 5, 2, 0, 4, 3, 1, 2, 5, 0, 3, 2, 0, 2, 1]; g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.castShadow = true; return m; }
-  const TEGLA = M('#c4643f'), TEGLA2 = M('#b55a3a'), FEHER = M('#f6f3ec'), KO = M('#d8c7a3'), UVEG = M('#9cc8e6', {roughness: .2, metalness: .2}), SOTET = M('#3d4b57');
+  const PLAIN = M('#f1ede4'); const TEGLA = M('#c4643f', {side: THREE.DoubleSide}), TEGLA2 = M('#b55a3a', {side: THREE.DoubleSide}), FEHER = M('#f6f3ec'), KO = M('#d8c7a3'), UVEG = M('#9cc8e6', {roughness: .2, metalness: .2}), SOTET = M('#3d4b57');
   function facing(p) { const nl = G.nearestLane(p); if (!nl) return 0; const q = U.pointAt(G.lanes[nl.lane].pl, nl.s); return Math.atan2(q[0] - p[0], q[1] - p[1]); }
   const hill = (T.B.find(b => b[1] === 'Vár')); let hillY = 0;
   if (hill) { const m = new THREE.Mesh(new THREE.CylinderGeometry(20, 34, 7, 28), M('#a5bf7e', {map: grassT})); const vb = G.buildings.find(b => b.nev === 'Vár'); m.position.set(vb.p[0], 3.4, vb.p[1]); m.receiveShadow = true; m.castShadow = true; scene.add(m); }
-  G.buildings.forEach(b => { const st = STYLE[b.nev]; if (!st) return; const g = new THREE.Group(); const wall = M(st.col); const H = st.h; let y0 = 0; if (b.nev === 'Vár') y0 = 6.8;
+  G.buildings.forEach(b => { const st = STYLE[b.nev]; if (!st || b.nev === 'Buszpályaudvar') return; const g = new THREE.Group(); const wall = M(st.col); const H = st.h; let y0 = 0; if (b.nev === 'Vár') y0 = 6.8;
+    { const rr = Math.hypot(st.w, st.d) / 2; const ok = q => clear(q, rr + 3, b.nev === 'Vár' ? 0 : 1.5) && houseFree(q, rr); if (!ok(b.p)) { let best = null; for (let r = 3; r <= 80 && !best; r += 3) for (let a = 0; a < 32 && !best; a++) { const q = [b.p[0] + r * Math.cos(a * Math.PI / 16), b.p[1] + r * Math.sin(a * Math.PI / 16)]; if (ok(q)) best = q; } if (best) b.p = best; } }
     if (b.nev === 'Mólóétterem' || b.nev === 'Strand' || b.nev === 'Bódék') return;
     if (st.roof === 'stadion') { const ring = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.05, H, 40, 1, true), M('#e6e6e6', {side: THREE.DoubleSide})); ring.scale.set(st.w / 2, 1, st.d / 2); ring.position.y = H / 2; ring.castShadow = true; g.add(ring); const pitch = new THREE.Mesh(new THREE.CircleGeometry(1, 40), M('#4caf50')); pitch.scale.set(st.w / 2 - 6, st.d / 2 - 6, 1); pitch.rotation.x = -Math.PI / 2; pitch.position.y = .3; g.add(pitch); const lines = box(st.w - 24, .05, .4, WHITE, 0, .35, 0, 0, g); }
     else if (st.roof === 'allatkert') { for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; box(.3, 2, 6, M('#8b6a43'), Math.cos(a) * st.w / 2, 1, Math.sin(a) * st.d / 2, -a, g); } for (let i = 0; i < 6; i++) { const t = tree(0, 0, 1); t.position.set((rnd() - .5) * st.w * .7, 0, (rnd() - .5) * st.d * .7); g.add(t); } const pond = new THREE.Mesh(new THREE.CircleGeometry(6, 24), M('#6ec3e8')); pond.rotation.x = -Math.PI / 2; pond.position.set(5, .2, 4); g.add(pond); box(8, 4, 6, M('#e9d3a8'), -10, 2, -8, 0, g); }
@@ -145,52 +162,42 @@
   const treeTrunks = [], treeCrowns = [];
   function tree(x, z, k) { const g = new THREE.Group(); const t = new THREE.Mesh(new THREE.CylinderGeometry(.25 * k, .35 * k, 3 * k, 6), trunkMat); t.position.y = 1.5 * k; t.castShadow = true; g.add(t); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4 * k, 0), M(rnd() < .5 ? '#4f9a3e' : '#3f8a3a', {flatShading: true})); c.position.y = 4 * k; c.castShadow = true; g.add(c); g.position.set(x, 0, z); return g; }
   // ---------- házak a telkeken ----------
-  const inPoly = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
-  const OVAROS = [[215,150],[330,112],[440,118],[420,260],[345,305],[250,305],[212,232]], KOZPONT = [[400,255],[560,225],[690,250],[680,430],[620,560],[460,600],[365,520],[355,380]];
-  const laneSeg = []; G.lanes.forEach(l => { for (let i = 1; i < l.pl.length; i += 1) laneSeg.push([l.pl[i - 1], l.pl[i]]); });
-  const walkSeg = []; G.walk.links.forEach(k => { if (k.type === 'bejarat') return; walkSeg.push([G.walk.nodes[k.a], G.walk.nodes[k.b], k.type]); });
-  const grid = new Map(), GS = 20; const gkey = (x, z) => Math.floor(x / GS) + ',' + Math.floor(z / GS);
-  function addGrid(seg, tag) { const x0 = Math.min(seg[0][0], seg[1][0]), x1 = Math.max(seg[0][0], seg[1][0]), z0 = Math.min(seg[0][1], seg[1][1]), z1 = Math.max(seg[0][1], seg[1][1]); for (let gx = Math.floor(x0 / GS); gx <= Math.floor(x1 / GS); gx++) for (let gz = Math.floor(z0 / GS); gz <= Math.floor(z1 / GS); gz++) { const k = gx + ',' + gz; if (!grid.has(k)) grid.set(k, []); grid.get(k).push([seg, tag]); } }
-  laneSeg.forEach(s => addGrid(s, 'sav')); walkSeg.forEach(s => addGrid(s, s[2]));
-  function segDist(p, a, b) { const ab = [b[0] - a[0], b[1] - a[1]], L2 = ab[0] * ab[0] + ab[1] * ab[1]; let t = L2 ? ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / L2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - ab[0] * t, p[1] - a[1] - ab[1] * t); }
-  function clear(p, rLane, rWalk) { const gx = Math.floor(p[0] / GS), gz = Math.floor(p[1] / GS); const R = Math.ceil(Math.max(rLane, rWalk) / GS); for (let dx = -R; dx <= R; dx++) for (let dz = -R; dz <= R; dz++) { const a = grid.get((gx + dx) + ',' + (gz + dz)); if (!a) continue; for (const [s, t] of a) { const d = segDist(p, s[0], s[1]); if (t === 'sav' ? d < rLane : d < rWalk) return false; } } return true; }
-  const houses = []; const hgrid = new Map(); const hk = (x, z) => Math.floor(x / 16) + ',' + Math.floor(z / 16);
-  function houseFree(p, r) { const gx = Math.floor(p[0] / 16), gz = Math.floor(p[1] / 16); for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) { const a = hgrid.get((gx + dx) + ',' + (gz + dz)); if (a) for (const h of a) if (Math.hypot(h.x - p[0], h.z - p[1]) < h.r + r) return false; } return !landmarks.some(l => Math.hypot(l.p[0] - p[0], l.p[1] - p[1]) < l.r + r) && inPoly(p, islandPts) && !inPoly(p, smoothClosed(T.BEACH, 6)) && p[0] < 1195 && p[1] > 5 && p[1] < 795; }
-  function addHouse(h) { houses.push(h); const k = hk(h.x, h.z); if (!hgrid.has(k)) hgrid.set(k, []); hgrid.get(k).push(h); }
   // utcák mentén (mindkét oldalon), az utcafronttal szemben
   function frontage(pl, halfRoad, kindOf) { const L = U.plLen(pl); [1, -1].forEach(side => { let s = 8; while (s < L - 8) { const tp = U.pointAt(pl, s), t = U.tangentAt(pl, s), n = [-t[1] * side, t[0] * side];
-        const k = kindOf([tp[0] + n[0] * (halfRoad + 10), tp[1] + n[1] * (halfRoad + 10)]); if (k === 'skip') { s += 4; continue; } const w = k === 'ovaros' ? 6 + rnd() * 3 : k === 'lakas' ? 12 + rnd() * 6 : 9 + rnd() * 3, d = k === 'ovaros' ? 8 + rnd() * 3 : k === 'lakas' ? 11 + rnd() * 4 : 9 + rnd() * 2;
-        const set = k === 'csaladi' ? 4.5 : .6; const c = [tp[0] + n[0] * (halfRoad + set + d / 2), tp[1] + n[1] * (halfRoad + set + d / 2)]; const r = Math.hypot(w, d) / 2 * (k === 'ovaros' ? .78 : .9);
-        if (clear(c, d / 2 + 3.6, k === 'ovaros' ? d / 2 + .6 : d / 2 + 1.2) && houseFree(c, r)) { const h = k === 'ovaros' ? 4.5 + rnd() * 3.5 : k === 'lakas' ? 9 + Math.floor(rnd() * 3) * 3.2 : 5 + rnd() * 1.5;
-          addHouse({x: c[0], z: c[1], w, d, h, r, rot: Math.atan2(-n[0], -n[1]), k}); s += w + (k === 'ovaros' ? .3 : k === 'lakas' ? 1.5 : 5 + rnd() * 3); } else s += 3; } }); }
-  const kindOf = p => inPoly(p, OVAROS) ? 'skip' : inPoly(p, KOZPONT) ? 'lakas' : 'csaladi';
+        const k = kindOf([tp[0] + n[0] * (halfRoad + 10), tp[1] + n[1] * (halfRoad + 10)]); if (k === 'skip') { s += 4; continue; } const w = k === 'ovaros' ? 6 + rnd() * 2 : k === 'part' ? 7 + rnd() * 2 : k === 'lakas' ? 12 + rnd() * 6 : 9 + rnd() * 3, d = k === 'ovaros' ? 8 + rnd() * 2 : k === 'part' ? 7 + rnd() * 2 : k === 'lakas' ? 11 + rnd() * 4 : 9 + rnd() * 2;
+        const set = k === 'csaladi' || k === 'part' ? 4.5 : .6; const c = [tp[0] + n[0] * (halfRoad + set + d / 2), tp[1] + n[1] * (halfRoad + set + d / 2)]; const r = Math.hypot(w, d) / 2 * (k === 'ovaros' ? .62 : .9);
+        if (clear(c, d / 2 + 3.6, k === 'ovaros' ? d / 2 + .4 : d / 2 + 1.2) && houseFree(c, r)) { const h = k === 'ovaros' ? 5 + Math.floor(rnd() * 2) * 2.6 + rnd() * .4 : k === 'part' ? 3.4 + Math.floor(rnd() * 2) * 2.4 : k === 'lakas' ? 9 + Math.floor(rnd() * 3) * 3.2 : 5 + rnd() * 1.5;
+          addHouse({x: c[0], z: c[1], w, d, h, r, rot: Math.atan2(-n[0], -n[1]), k, flat: k === 'ovaros' && rnd() < .4}); s += w + (k === 'ovaros' ? .15 : k === 'lakas' ? 1.5 : k === 'part' ? 6 + rnd() * 3 : 5 + rnd() * 3); } else s += 3; } }); }
+  const kindOf = p => inPoly(p, OVAROS) ? 'skip' : inPoly(p, KOZPONT) ? 'lakas' : p[0] < 345 ? 'part' : 'csaladi';
   G.walk.links.forEach(() => {});
-  // ÓVÁROS: sűrű, fal-a-falhoz beépítés a sikátorok között (mint Arcos vagy Ayamonte), kövezett talaj
-  { const ovPts = OVAROS; const g = new THREE.ShapeGeometry(shapeOf(smoothClosed(ovPts, 6))); g.rotateX(-Math.PI / 2); g.translate(0, .06, 0); const uv = []; const pa = g.getAttribute('position').array; for (let i = 0; i < pa.length; i += 3) uv.push(pa[i] / 5, pa[i + 2] / 5); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); const m = new THREE.Mesh(g, M('#ece4d4', {map: cobble})); m.receiveShadow = true; scene.add(m);
-    const alleys = []; G.walk.links.forEach(k => { if (k.type === 'sikator') alleys.push([G.walk.nodes[k.a], G.walk.nodes[k.b]]); });
-    const plaza = T.PLAZA;
-    for (let x = ovPts.reduce((a, p) => Math.min(a, p[0]), 1e9); x < ovPts.reduce((a, p) => Math.max(a, p[0]), 0); x += 7.2) for (let z = ovPts.reduce((a, p) => Math.min(a, p[1]), 1e9); z < ovPts.reduce((a, p) => Math.max(a, p[1]), 0); z += 7.2) {
-      const c = [x + (rnd() - .5) * 1.2, z + (rnd() - .5) * 1.2]; if (!inPoly(c, ovPts)) continue;
-      // a legközelebbi sikátor iránya szerint fordul
-      let best = 1e9, dir = 0; alleys.forEach(a => { const d = segDist(c, a[0], a[1]); if (d < best) { best = d; dir = Math.atan2(a[1][0] - a[0][0], a[1][1] - a[0][1]); } });
-      if (best < 4.6) continue; if (plaza && Math.hypot(c[0] - plaza[0], c[1] - plaza[1]) < plaza[2] + 4) continue;
-      if (!clear(c, 11, 3.2)) continue; if (!houseFree(c, 3.4)) continue;
-      const w = 7 + rnd() * .6, d = 7 + rnd() * .6; addHouse({x: c[0], z: c[1], w, d, h: 4.8 + Math.floor(rnd() * 3) * 2.2 + rnd() * .5, r: 3.4, rot: dir, k: 'ovaros', flat: rnd() < .45}); } }
+  // ÓVÁROS: sorházak a sikátorok és a tér mentén (mint Arcos vagy Ayamonte) a sikátorok között (mint Arcos vagy Ayamonte), kövezett talaj
+  { const ovPts = OVAROS; const g = new THREE.ShapeGeometry(shapeOf(smoothClosed(ovPts, 6))); g.rotateX(-Math.PI / 2); g.translate(0, .06, 0); const uv = []; const pa = g.getAttribute('position').array; for (let i = 0; i < pa.length; i += 3) uv.push(pa[i] / 5, pa[i + 2] / 5); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); const m = new THREE.Mesh(g, M('#d6c6a4', {map: cobble})); m.receiveShadow = true; scene.add(m);
+    (T.OLDTOWN_ALLEYS || []).forEach(al => frontage(smoothPl(al), 2.4, () => 'ovaros'));
+    // a tömbök belsejét is beépítjük (hátsó sorok), a legközelebbi sikátorhoz igazítva
+    { const al = []; G.walk.links.forEach(k => { if (k.type === 'sikator') al.push([G.walk.nodes[k.a], G.walk.nodes[k.b]]); });
+      const xs = ovPts.map(p => p[0]), zs = ovPts.map(p => p[1]);
+      for (let x = Math.min(...xs); x < Math.max(...xs); x += 4) for (let z = Math.min(...zs); z < Math.max(...zs); z += 4) { const c = [x, z]; if (!inPoly(c, ovPts)) continue;
+        let best = 1e9, dir = 0; al.forEach(a => { const d = segDist(c, a[0], a[1]); if (d < best) { best = d; dir = Math.atan2(a[1][0] - a[0][0], a[1][1] - a[0][1]); } });
+        if (best < 7.5) continue; if (T.PLAZA && Math.hypot(c[0] - T.PLAZA[0], c[1] - T.PLAZA[1]) < T.PLAZA[2] + 6) continue;
+        if (!clear(c, 9, 4.2)) continue; if (!houseFree(c, 3.2)) continue;
+        addHouse({x: c[0], z: c[1], w: 7, d: 7.5, h: 4.6 + Math.floor(rnd() * 2) * 2.6, r: 3.2, rot: dir, k: 'ovaros', flat: rnd() < .5}); } }
+    if (T.PLAZA) { const P0 = T.PLAZA, ring = []; for (let k = 0; k <= 40; k++) ring.push([P0[0] + Math.cos(k / 40 * Math.PI * 2) * (P0[2] + .5), P0[1] + Math.sin(k / 40 * Math.PI * 2) * (P0[2] + .5)]); frontage(ring, 0, () => 'ovaros'); } }
   G.edges.forEach(e => { if (e.busz) return; frontage(e.full, e.kind === 'fo' ? 13 : 10, kindOf); });
   function smoothPl(pts) { const out = []; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2); for (let k = 0; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } out.push(pts[pts.length - 1]); return out; }
   // házak kirajzolása példányosítva, típusonként
   function instHouses(list, wallMats, roofMat, gable) {
     if (!list.length) return; const groups = wallMats.map(() => []); list.forEach((h, i) => groups[i % wallMats.length].push(h)); const dm = new THREE.Object3D();
-    groups.forEach((gl, gi) => { if (!gl.length) return; const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), wallMats[gi], gl.length); im.castShadow = im.receiveShadow = true;
+    groups.forEach((gl, gi) => { if (!gl.length) return; const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), [wallMats[gi], wallMats[gi], PLAIN, PLAIN, wallMats[gi], wallMats[gi]], gl.length); im.castShadow = im.receiveShadow = true;
       gl.forEach((h, i) => { dm.position.set(h.x, h.h / 2, h.z); dm.rotation.set(0, h.rot, 0); dm.scale.set(h.w, h.h, h.d); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); scene.add(im); });
     const rg = new THREE.BufferGeometry(); if (gable) { const v = [-.55, 0, -.55, .55, 0, -.55, .55, 0, .55, -.55, 0, .55, -.55, 1, 0, .55, 1, 0]; rg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); rg.setIndex([0, 1, 5, 0, 5, 4, 3, 4, 5, 3, 5, 2, 0, 4, 3, 1, 2, 5]); rg.computeVertexNormals(); }
     const rm = new THREE.InstancedMesh(gable ? rg : new THREE.BoxGeometry(1.02, .4, 1.02), roofMat, list.length); rm.castShadow = true;
     list.forEach((h, i) => { dm.position.set(h.x, h.h + (gable ? 0 : .2), h.z); dm.rotation.set(0, h.rot + (h.w > h.d && gable ? 0 : Math.PI / 2 * 0), 0); dm.scale.set(h.w, gable ? Math.min(h.w, h.d) * .28 : 1, h.d); dm.updateMatrix(); rm.setMatrixAt(i, dm.matrix); }); scene.add(rm); }
-  const ov = houses.filter(h => h.k === 'ovaros'), la = houses.filter(h => h.k === 'lakas'), cs = houses.filter(h => h.k === 'csaladi');
+  const ov = houses.filter(h => h.k === 'ovaros'), la = houses.filter(h => h.k === 'lakas'), cs = houses.filter(h => h.k === 'csaladi'), pa2 = houses.filter(h => h.k === 'part');
   instHouses(ov.filter(h => !h.flat), [M('#ffffff', {map: TEX.ovaros}), M('#ffffff', {map: TEX.ovaros2}), M('#ffffff', {map: TEX.ovaros3})], TEGLA, true);
   instHouses(ov.filter(h => h.flat), [M('#ffffff', {map: TEX.ovaros2}), M('#ffffff', {map: TEX.ovaros})], M('#f4f1ea'), false);
   instHouses(la, [M('#ffffff', {map: TEX.lakas}), M('#ffffff', {map: TEX.lakas2})], M('#d9d4c8'), false);
   instHouses(cs, [M('#ffffff', {map: TEX.csaladi}), M('#ffffff', {map: TEX.csaladi2})], TEGLA2, true);
+  instHouses(pa2, [M('#ffffff', {map: TEX.part}), M('#ffffff', {map: TEX.part2})], TEGLA, true);
   // óvárosi virágcserepek a falakon (piros muskátli)
   { const n = Math.min(400, ov.length * 2); const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.35, 6, 5), M('#e53950'), n); const dm = new THREE.Object3D(); for (let i = 0; i < n; i++) { const h = ov[i % ov.length]; const side = (i % 2 ? 1 : -1) * h.w * .3; const fx = Math.sin(h.rot), fz = Math.cos(h.rot); const rx = Math.cos(h.rot), rz = -Math.sin(h.rot);
       dm.position.set(h.x + fx * (h.d / 2 + .25) + rx * side, 2.6 + (i % 3) * .1, h.z + fz * (h.d / 2 + .25) + rz * side); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); } scene.add(im); }
@@ -219,7 +226,7 @@
     pedBody.instanceMatrix.needsUpdate = pedHead.instanceMatrix.needsUpdate = true; turbines.forEach(h => h.rotation.z += .02); }
   // ---------- kamera (forgatás, nagyítás, mozgatás; nézetek) ----------
   const cam = {tx: 520, tz: 300, dist: 260, yaw: -.6, pitch: .62};
-  const VIEWS = {varos: {tx: 600, tz: 420, dist: 720, yaw: -.35, pitch: .78}, foter: {tx: 500, tz: 380, dist: 120, yaw: -.7, pitch: .42}, ovaros: {tx: 330, tz: 225, dist: 105, yaw: .9, pitch: .38},
+  const VIEWS = {varos: {tx: 600, tz: 420, dist: 720, yaw: -.35, pitch: .78}, foter: {tx: 345, tz: 222, dist: 60, yaw: .6, pitch: .4}, kor: {tx: 480, tz: 385, dist: 120, yaw: -.7, pitch: .42}, ovaros: {tx: 330, tz: 215, dist: 150, yaw: .9, pitch: .5},
     allomas: {tx: 570, tz: 385, dist: 70, yaw: -.3, pitch: .45}, part: {tx: 215, tz: 430, dist: 120, yaw: 1.9, pitch: .3}, lako: {tx: 900, tz: 560, dist: 140, yaw: -.9, pitch: .45}};
   let goal = null; window.setView = k => { goal = Object.assign({}, VIEWS[k]); };
   function applyCam() { const cp = Math.cos(cam.pitch); camera.position.set(cam.tx + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist + 2, cam.tz + Math.cos(cam.yaw) * cp * cam.dist); camera.lookAt(cam.tx, 0, cam.tz); }
