@@ -2451,7 +2451,7 @@ def _jogi_adatok() -> dict[str, str]:
 # A jogi oldalak frissítési dátuma. EGY helyen kell átírni (ISO alakban),
 # a magyar és a spanyol szöveg innen kapja a saját nyelvének megfelelő
 # formát – így nem fordulhat elő, hogy a spanyol oldalon magyar dátum áll.
-JOGI_FRISSITVE_ISO = "2026-11-06"
+JOGI_FRISSITVE_ISO = "2026-12-22"
 
 _HO_HU = ("január", "február", "március", "április", "május", "június",
           "július", "augusztus", "szeptember", "október", "november",
@@ -4114,6 +4114,8 @@ def _varos_uj_adat(child: dict) -> dict:
         "childId": child_id,
         "curr": child_curr,
         "grade": grade_num,
+        # A városi figura kezdő alakja a profilból (fiú / lány); más választásnál üres.
+        "figura": child.get("gyerek_neme") if child.get("gyerek_neme") in ("fiu", "lany") else "",
         "subjects": [{"value": o["value"], "label": o["label"]} for o in subject_options],
         "chatBase": url_for("child_chat", child_id=child_id),
         "allapot": url_for("child_varos_uj_allapot", child_id=child_id),

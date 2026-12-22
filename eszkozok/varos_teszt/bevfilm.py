@@ -8,7 +8,7 @@ ki = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     pg = b.new_page(viewport={'width': W, 'height': MA}); e = []; pg.on('pageerror', lambda x: e.append('HIBA ' + str(x)[:900])); pg.on('console', lambda m: e.append(m.text[:900]) if m.type == 'error' and '404' not in m.text else None)
-    pg.add_init_script('window.FIX=1; localStorage.setItem("varosuj_kinezet_1", JSON.stringify({fajta:"fiu",felso:"#e85048",haj:"#5d3a20",bor:"#f0c6a0"})); localStorage.setItem("varosuj_kinezet_0", localStorage.getItem("varosuj_kinezet_1"));')
+    pg.add_init_script(('window.FIXM=1;' if W < MA or W != 1280 else '') + 'window.FIX=1; localStorage.setItem("varosuj_kinezet_1", JSON.stringify({fajta:"fiu",felso:"#e85048",haj:"#5d3a20",bor:"#f0c6a0"})); localStorage.setItem("varosuj_kinezet_0", localStorage.getItem("varosuj_kinezet_1"));')
     pg.goto('http://127.0.0.1:8791/' + OLD); pg.wait_for_function('window.READY===true', timeout=150000); pg.evaluate('window.WARM && WARM(60)')
     pg.evaluate("""mod=>{window._bevMod=mod;window._bp=VAROS.bevezeto(true).then(()=>{window._bkesz=1}).catch(e=>{window._bhiba=String(e&&e.stack||e)});
       window.UGRIK=async n=>{const V=VAROS;for(let i=0;i<4000;i++){const h=V.bevHol||[0,0];if(h[0]>=n)return;if(V._bevRes&&V.belso.aktiv&&!window._bk){window._bk=1;V._bevRes();}const R=V.renderer.render;V.renderer.render=()=>{};if(V.helyette)V.helyette(.5,1000+i*50);V.renderer.render=R;await new Promise(r=>setTimeout(r,1));}};window.ODA=async(n,u)=>{const V=VAROS;const t0=performance.now();const kep=()=>new Promise(r=>setTimeout(r,0));let L=null;const R=V.renderer.render.bind(V.renderer);
@@ -20,6 +20,6 @@ with sync_playwright() as p:
         t = time.time(); r = pg.evaluate('a=>ODA(a[0],a[1])', [n, u]); print(n, u, r, round(time.time() - t, 1), 's'); d = base64.b64decode(pg.evaluate("(()=>{const V=VAROS;V.helyette&&V.helyette(.001,5000);return document.getElementById('c').toDataURL('image/jpeg',.9)})()").split(',')[1]) if n != 100 else pg.screenshot(type='jpeg', quality=88); ki.append(Image.open(io.BytesIO(d))); 
         if e: print('hibák:', e[:5]); e.clear()
     b.close()
-o = 2; w = 800; im = [k.resize((w, round(w * k.height / k.width))) for k in ki]; h = max(i.height for i in im); c = Image.new('RGB', (w * o, h * ((len(im) + 1) // 2)))
+o, w = (2, 800) if W > MA else (5, 320); im = [k.resize((w, round(w * k.height / k.width))) for k in ki]; h = max(i.height for i in im); c = Image.new('RGB', (w * o, h * ((len(im) + o - 1) // o)))
 for i, k in enumerate(im): c.paste(k, ((i % o) * w, (i // o) * h))
 c.save('/tmp/sz/kk.jpg', quality=87)

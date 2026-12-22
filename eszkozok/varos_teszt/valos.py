@@ -13,8 +13,8 @@ with sync_playwright() as p:
     while time.time() - t0 < MP:
         time.sleep(2.5); len(sys.argv) > 5 and pg.evaluate("[...document.querySelectorAll('button')].filter(b=>/Tovább|Siguiente/.test(b.textContent)&&!VAROS.belso.aktiv).forEach(b=>b.click())"); h = pg.evaluate("[VAROS.bevHol, VAROS.bevezetoMegy, VAROS.utazik, !!VAROS.belso.aktiv, (document.querySelector('.vj-p h2')||{}).textContent, VAROS.minoseg&&VAROS.minoseg()]"); 
         if (h[0] or [0])[0] != ut or h[4]: print(round(time.time() - t0), h); ut = (h[0] or [0])[0]
-        if h[3] and not pg.evaluate("window._kl||0"):
-            pg.screenshot(path='/tmp/sz/va_1.jpg', type='jpeg', quality=85); pg.evaluate("window._kl=1"); print('poggyász: a „Tovább” gomb'); pg.evaluate("[...document.querySelectorAll('button')].find(b=>/Tovább|Siguiente/.test(b.textContent)).click()")
+        if h[3] and pg.evaluate("(window._kl||0)<4"):
+            pg.screenshot(path='/tmp/sz/va_1.jpg', type='jpeg', quality=85); pg.evaluate("window._kl=(window._kl||0)+1"); print('poggyász: a „Tovább” gomb'); pg.evaluate("[...document.querySelectorAll('button')].find(b=>/Tovább|Siguiente/.test(b.textContent)).click()")
         if h[4] and ('haza' in h[4] or 'casa?' in h[4]): pg.evaluate("[...document.querySelectorAll('.vj-p button')].find(b=>/taxi/i.test(b.textContent)).click()")
         if h[4] and ('itthon' in h[4] or 'en casa' in h[4] or 'Otthon' in h[4]): pg.screenshot(path='/tmp/sz/va_2.jpg', type='jpeg', quality=85); break
         if len(sys.argv) > 5 and h[2] : pg.evaluate("[...document.querySelectorAll('button')].filter(b=>/Ugrás|Ir directo/.test(b.textContent)).forEach(b=>b.click())")

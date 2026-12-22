@@ -1,0 +1,7 @@
+# buszút a városban több cél felé: mennyi idő, van-e ütközés: python3 buszproba.py
+import json, subprocess
+js = """const V=VAROS,Q=V.jatek,F=V.F,out=[];Q.zar();V.kovet||window.walkMode();
+for(const [tol,ig] of [['otthon','konyvtar'],['konyvtar','varoshaza'],['buszpalya','otthon'],['otthon','allatkert'],['stadion','templom'],['kikoto','otthon']]){const a=tol==='otthon'?V.homeB:Q.EPID[tol],b=ig==='otthon'?V.homeB:Q.EPID[ig];Q.tedd(a.node);await V.utazas('busz',b,Q.tedd);if(!V.utazik){out.push([tol,ig,'nincs járat']);continue}
+let k=0,v=0,T=0,ug=0,x0=null,W=0;F.stats.collisions.length=0;while(V.utazik&&k<9000){const sp=V.rejtJarmu>=0||V.ules&&V.ules.rejt?1:5;for(let i=0;i<(sp>1?5:2);i++)F.step(.04);V.updatePlayer(.04);T+=.04;if(sp>1)W+=.04;V.updateDyn();const p=V.figP;if(x0&&Math.hypot(p[0]-x0[0],p[1]-x0[1])>40)ug++;x0=p.slice();if(k%5===0)F.checkCollisions();k++;if(k%40===0)await new Promise(r=>setTimeout(r,1))}
+await new Promise(r=>setTimeout(r,60));out.push([tol,ig,'összes mp: '+Math.round(T),'ebből várakozás: '+Math.round(W),'ugrás: '+ug,'ütközés: '+F.stats.collisions.length,V.utazik,V.rejtJarmu,Math.round(Math.hypot(V.figP[0]-V.G.walk.nodes[b.node][0],V.figP[1]-V.G.walk.nodes[b.node][1]))])}return out"""
+print(subprocess.run(['timeout', '280', 'python3', 'kep.py', json.dumps([["n", js, None]]), 'varos-uj?c=HU&g=4'], capture_output=True, text=True, cwd='/tmp/sz').stdout[:3000].replace('], [', '],\n ['))

@@ -17,7 +17,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u.startswith('/stub/chat'): ALL['log'].append(self.path); return self.ki('text/html; charset=utf-8', f'<html><body style="font:28px Arial;padding:40px;background:#eef7ff"><h1>TANÓRA (próba)</h1><p id="p">{q}</p><script>addEventListener("beforeunload",()=>navigator.sendBeacon("/stub/vege"))</script></body></html>'.encode())
         if u.startswith('/stub/'): return self.ki('text/html; charset=utf-8', f'<h1>{u}</h1>'.encode())
         if u == '/varos-uj':
-            m = dict(x.split('=') for x in q.split('&') if '=' in x); t = open('/tmp/sz/varos_uj.html').read(); c = cfg(m.get('c', 'HU'), int(m.get('g', 4)))
+            m = dict(x.split('=') for x in q.split('&') if '=' in x); t = open('/tmp/sz/varos_uj.html').read(); c = cfg(m.get('c', 'HU'), int(m.get('g', 4))); c['figura'] = m.get('f', '')
             import jinja2; t = jinja2.Template(t, autoescape=True).render(cfg=c, url_for=lambda n, **k: ('/' + k['filename'].replace('varos/', '', 1)) if n == 'static' else '/stub/' + n); return self.ki('text/html; charset=utf-8', t.encode())
         return super().do_GET()
     def do_POST(self):

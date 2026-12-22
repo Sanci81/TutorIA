@@ -2693,3 +2693,19 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] ADATVÉDELEM: a RÉGI város oldala (templates/varos.html) még a Google betűtípusát tölti; ha valaha a főoldalra megy, előtte ki kell cserélni.
 - [ ] 1–2. osztály: a városban a feliratok felolvasása (a hanghoz Sándor OK-ja kell).
 - [ ] Biciklisek a biciklisávon, bicikli a gyereknek; a buszpályaudvar közepe; helyközi busz; a 2–3. város.
+
+### TutorIA Island – figurák, repülés, reptér, busz (Sándor kérése 12-22 09:38), csak PRÓBÁN, HU + ES
+- [x] FIGURÁK teljesen újra: szép arc, fül, ujjas kéz, varrott póló (felemelt karnál is rendben), hátizsák pántokkal, 5 frizura (hátulról is), új séta, integetés, bőröndhúzás, emelés – a gyerek ÉS a város minden lakója – KÉSZ 2026-12-22. (Alaptest és csontváz: MakeHuman, CC0 közkincs; ruha, haj, mozgás saját. Készítő: eszkozok/varos_teszt/modell/ember2/mind.sh)
+- [x] „Ki vagyok?” helyett „Milyen legyen a figurád?” / „¿Cómo será tu personaje?”; a fiú/lány a profilban beállítottal indul; új sor: minta a pólón (8 féle) – KÉSZ 2026-12-22
+- [x] ADATVÉDELMI SZABÁLYZAT 4. pont: új bekezdés (a figura kinézete, a pecsétek és a tárgyak a böngészőben maradnak), HU + ES, dátum 2026-12-22 – KÉSZ 2026-12-22 (a főoldalra a várossal EGYÜTT menjen)
+- [x] REPÜLŐ: valódi utastér utasokkal, légiutas-kísérővel; leszállás után a gép lekanyarodik és begurul az állóhelyre, irányító inti be, lépcső áll oda; 10 utas száll le egymás után, a gyerek köztük; kijelölt zöld úton SÉTÁLNAK be – KÉSZ 2026-12-22
+- [x] TERMINÁL: látszik, ahogy a rakodó felteszi a bőröndöket a szalagra, és hol mennek vissza; pálmák, virágok, kávézó, virágbolt, ajándékbolt, autókölcsönző, játszósarok – KÉSZ 2026-12-22
+- [x] BŐRÖND: a gyerek kézben húzza, sétál – KÉSZ 2026-12-22
+- [x] TAXI: a taxik sorban állnak a terminál előtt; a sofőr beteszi a bőröndöt a csomagtartóba, a gyerek hátra ül; gomb: „Taxival megyek” / „Voy en taxi” – KÉSZ 2026-12-22
+- [x] BUSZ: a megállóban mások is várnak, sorban szállnak fel; belülről látszik az út a többi utassal (a városi buszon is, „Kívülről” gombbal váltható); egy buszút kb. fél perc – KÉSZ 2026-12-22
+- [x] Reptér kívülről: pálmasor, virágok, színes burkolat, „TutorIA Island” felirat, zászlók, emberek; az országút mellett pálmák, tábla, szembejövő autók – KÉSZ 2026-12-22
+- [x] GYORSÍTÁS: a reptéri jelenetekben 4–6-szor kevesebb a rajzolnivaló (a 12 km-re lévő várost ott nem rajzolja); a nagy adatfájlok tömörítve (eszkozok/varos_teszt/tomorit.py) – KÉSZ 2026-12-22
+- [ ] SÁNDOR PRÓBÁLJA KI: a bevezető taxival ÉS busszal, gépen és telefonon; utána a városi busz.
+- [ ] VÁRJUK Sándor képeit a városról (könyvtár és a többi épület: mi jó, mi nem).
+- [ ] SÁNDOR DÖNT: egyszerű mód a legkisebbeknek (1–2. osztály, a profil évfolyama szerint): nagy képes gombok, egyszerre 2–3 választás, nyíl mutatja az utat, minden felirat felolvasva (ez HANG: csak Sándor OK-jával), az óra alapból hangos.
+- [ ] Belső termek a reptéri csarnok színvonalára (több sarok, növény, szín): könyvtár, városháza, kórház, buszpályaudvar, rendőrség – most nagyok és üresek (Claude észrevétele 12-22).

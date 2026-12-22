@@ -17,8 +17,8 @@
 <div class="bal"><a href="{{ url_for('select_tasks', child_id=cfg.childId) }}">↩<span class="h"> {{ 'Asignaturas' if cfg.curr == 'ES' else 'Tantárgyak' }}</span></a><button type="button" id="tesztgomb" title="Teszt">🧪</button></div>
 <div id="teszt"></div>
 <script>window.VAROS_CFG = {{ cfg|tojson }}; window.AUTOK = 1; window.THREE_URL = "{{ url_for('static', filename='varos/three.module.min.js') }}";</script>
-{% for f in ['terv_adat', 'felulet_adat', 'utgraf', 'forgalom', 'ember_adat', 'ember', 'modell_adat', 'auto_adat', 'repulo_adat', 'modell', 'jatek_adat', 'belso', 'belso_butor', 'belso_termek', 'epulet', 'epulet2', 'szepseg', 'autok', 'elet', 'bevezeto', 'jatek', 'akciok', 'varos3d'] %}{% if f == 'varos3d' %}<script>TERV.FELULET = FELULET; window.TERV = TERV;</script>
-{% endif %}<script src="{{ url_for('static', filename='varos/uj/' ~ f ~ '.js') }}?v=1222f"></script>
+{% for f in ['kibont', 'terv_adat', 'felulet_adat', 'utgraf', 'forgalom', 'ember_adat', 'ember', 'modell_adat', 'auto_adat', 'repulo_adat', 'modell', 'jatek_adat', 'belso', 'belso_butor', 'belso_termek', 'epulet', 'epulet2', 'szepseg', 'autok', 'elet', 'repter', 'utasok', 'bevezeto', 'jatek', 'akciok', 'varos3d'] %}{% if f == 'varos3d' %}<script>TERV.FELULET = FELULET; window.TERV = TERV;</script>
+{% endif %}<script src="{{ url_for('static', filename='varos/uj/' ~ f ~ '.js') }}?v=1222g"></script>
 {% endfor %}<script>
  // teszt-menü (csak a próba idejére): idő, sebesség, nézetek
  (function () { var t = document.getElementById('teszt'), g = function (n, f) { var b = document.createElement('button'); b.textContent = n; b.onclick = function () { f(b); }; t.appendChild(b); };
