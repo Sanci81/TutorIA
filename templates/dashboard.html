@@ -13,6 +13,11 @@
   /* EGYEDI: a gyerekek kártyái kis „diákigazolványok" – színes fejjel */
   .fp.fp-dash .children-grid > *{border-radius:26px;overflow:hidden;border:0;
     box-shadow:0 2px 0 #F4EAD6,0 14px 30px rgba(22,58,46,.10)}
+  .fp.fp-dash .gy-varos small{display:block;font-weight:700;font-size:12.5px;opacity:.92;margin-top:2px}
+  .fp.fp-dash .gy-sima{display:block;text-align:center;margin-top:9px;padding:11px;border-radius:999px;
+    border:2px solid color-mix(in srgb, var(--gyszin) 45%, #fff);color:#29483d;font-weight:800;font-size:15px;
+    text-decoration:none;background:#fff}
+  .fp.fp-dash .gy-sima:hover{background:#f5faf7;text-decoration:none}
 </style>
 <div class="fo fp fp-szulo fp-dash">
 <section class="fp-sav">
@@ -146,9 +151,22 @@
                     </div>
                 </div>
 
+                {# TUTORIA ISLAND (2026-12-22, Sándor: „amikor kiválasztom a gyereket, akkor
+                   indul el a város… utána lehessen kiválasztani egy normál tanulás vagy
+                   városos tanulás”). Kikapcsolás: Railway → VAROS_KEZD=0. #}
+                {% if varos_kezd %}
+                <a class="gy-inditas gy-varos" href="{{ url_for('child_varos_uj', child_id=child['id']) }}">
+                    🏝️ {{ '¡A la ciudad!' if lang == 'es' else 'Irány a város!' }}
+                    <small>{{ 'aprender y jugar en TutorIA Island' if lang == 'es' else 'tanulás és játék a TutorIA Islanden' }}</small>
+                </a>
+                <a class="gy-sima" href="{{ url_for('select_tasks', child_id=child['id']) }}">
+                    📚 {{ 'Aprender sin la ciudad' if lang == 'es' else 'Tanulás város nélkül' }}
+                </a>
+                {% else %}
                 <a class="gy-inditas" href="{{ url_for('select_tasks', child_id=child['id']) }}">
                     {{ t('btn_generate_tasks') }}
                 </a>
+                {% endif %}
 
                 <div class="gy-also">
                     <a href="{{ url_for('child_album', child_id=child['id']) }}">{{ t('gy_album') }}</a>

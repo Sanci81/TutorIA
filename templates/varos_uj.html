@@ -9,17 +9,38 @@
  .bal{position:fixed;left:10px;top:10px;display:flex;gap:7px;z-index:20}
  .bal a,.bal button{border:0;border-radius:999px;padding:9px 14px;font:800 15px Nunito,"Segoe UI",Arial,sans-serif;background:rgba(255,255,255,.95);color:#1d2b36;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(20,40,60,.22)}
  #teszt{position:fixed;left:10px;top:58px;display:none;flex-direction:column;gap:6px;z-index:21} #teszt.be{display:flex} #teszt button{border:0;border-radius:12px;padding:8px 12px;font:800 13px Nunito,Arial,sans-serif;background:#1d2b36;color:#fff;cursor:pointer;text-align:left}
- #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:22px;font-weight:900;color:#1d2b36;background:linear-gradient(#7cc4ee,#d8effb);z-index:45} #load i{width:210px;height:10px;border-radius:9px;background:rgba(255,255,255,.6);overflow:hidden;display:block} #load i::after{content:"";display:block;height:100%;width:40%;border-radius:9px;background:#f2a93a;animation:tt 1.1s ease-in-out infinite alternate} @keyframes tt{to{transform:translateX(150%)}}
+ #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:22px;font-weight:900;color:#1d2b36;background:linear-gradient(#7cc4ee,#d8effb);z-index:45} #load i{width:210px;height:10px;border-radius:9px;background:rgba(255,255,255,.6);overflow:hidden;display:block} #load i u{display:block;height:100%;width:4%;border-radius:9px;background:#f2a93a;transition:width .25s} #load span{font-size:16px;font-weight:800;opacity:.85;text-align:center;padding:0 20px;max-width:420px} #load .ujra{border:0;border-radius:99px;padding:12px 26px;font:900 17px Nunito,Arial,sans-serif;background:#1f7a4d;color:#fff;cursor:pointer}
  @media(max-width:640px){.bal .h{display:none}.bal a,.bal button{font-size:13px;padding:7px 12px}}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="load"><div style="font-size:54px">🏝️</div>TutorIA Island<i></i></div>
-<div class="bal"><a href="{{ url_for('select_tasks', child_id=cfg.childId) }}">↩<span class="h"> {{ 'Asignaturas' if cfg.curr == 'ES' else 'Tantárgyak' }}</span></a><button type="button" id="tesztgomb" title="Teszt">🧪</button></div>
+<div id="load"><div style="font-size:54px">🏝️</div>TutorIA Island<i><u></u></i><span></span></div>
+<div class="bal"><a href="{{ url_for('select_tasks', child_id=cfg.childId) }}" title="{{ 'Aprender sin la ciudad' if cfg.curr == 'ES' else 'Tanulás város nélkül' }}">📚<span class="h"> {{ 'Asignaturas' if cfg.curr == 'ES' else 'Tantárgyak' }}</span></a><a href="{{ url_for('dashboard') }}" title="{{ 'Mis hijos, perfiles' if cfg.curr == 'ES' else 'Gyerekeim, profilok' }}">👪<span class="h"> {{ 'Perfiles' if cfg.curr == 'ES' else 'Profilok' }}</span></a><button type="button" id="tesztgomb" title="Teszt">🧪</button></div>
 <div id="teszt"></div>
-<script>window.VAROS_CFG = {{ cfg|tojson }}; window.AUTOK = 1; window.THREE_URL = "{{ url_for('static', filename='varos/three.module.min.js') }}";</script>
-{% for f in ['kibont', 'terv_adat', 'felulet_adat', 'utgraf', 'forgalom', 'ember_adat', 'ember', 'modell_adat', 'auto_adat', 'repulo_adat', 'modell', 'jatek_adat', 'belso', 'belso_butor', 'belso_termek', 'epulet', 'epulet2', 'szepseg', 'autok', 'elet', 'repter', 'utasok', 'bevezeto', 'jatek', 'akciok', 'varos3d'] %}{% if f == 'varos3d' %}<script>TERV.FELULET = FELULET; window.TERV = TERV;</script>
-{% endif %}<script src="{{ url_for('static', filename='varos/uj/' ~ f ~ '.js') }}?v=1222g"></script>
-{% endfor %}<script>
+<script>window.VAROS_CFG = {{ cfg|tojson }}; window.AUTOK = 1; window.VAROS_ALAP = "{{ url_for('static', filename='varos/') }}";</script>
+<script>
+ // BETÖLTÉS: egyetlen tömörített csomag jön le (kb. fele akkora, mint a külön fájlok), valódi haladásjelzővel.
+ // Ha a böngésző nem tudja kibontani, egyenként tölti be ugyanazokat a fájlokat.
+ (function () {
+  var A = "{{ url_for('static', filename='varos/uj/') }}", H = "{{ url_for('static', filename='varos/three.module.min.js') }}", V = '1222m', ES = {{ 'true' if cfg.curr == 'ES' else 'false' }};
+  var F = [{% for f in ['kibont', 'terv_adat', 'felulet_adat', 'elore_adat', 'utgraf', 'forgalom', 'ember_adat', 'ember', 'modell_adat', 'auto_adat', 'repulo_adat', 'modell', 'jatek_adat', 'kerdes_adat', 'noveny', 'belso', 'belso_butor', 'belso_termek', 'belso_uj', 'tuzolto', 'epulet', 'epulet2', 'utca_hely', 'bejaro', 'szepseg', 'utca', 'autok', 'jarmu', 'elet', 'repter', 'utasok', 'bevezeto', 'jatek', 'akciok', 'vasar', 'part', 'egyszeru', 'varos3d'] %}'{{ f }}'{{ '' if loop.last else ', ' }}{% endfor %}];
+  var L = document.getElementById('load'), sav = L.querySelector('u'), sz = L.querySelector('span'), be = function (p) { sav.style.width = Math.round(4 + 96 * Math.min(1, p)) + '%'; };
+  var SZ = ES ? ['Descargando la ciudad…', 'Construyendo casas y calles…', 'La gente se despierta…', '¡Casi listo!', 'No se ha podido cargar. Comprueba la conexión y vuelve a intentarlo.', 'Volver a intentar'] : ['Letöltöm a várost…', 'Épülnek a házak és az utcák…', 'Ébredeznek az emberek…', 'Mindjárt kész!', 'Most nem sikerült betölteni. Nézd meg, van-e internet, és próbáld újra!', 'Újra'];
+  // ha a készülék nem tud 3D-t rajzolni, a sima tanulás felé irányítjuk
+  try { if (!document.createElement('canvas').getContext('webgl2')) { L.querySelector('i').style.display = 'none'; sz.textContent = ES ? 'Este dispositivo no puede mostrar la ciudad en 3D. Puedes aprender igual en la página de asignaturas.' : 'Ez a készülék nem tudja megjeleníteni a 3D várost. A tantárgyaknál ugyanúgy tudsz tanulni!'; var q = document.querySelector('.bal a'); if (q) { var g = document.createElement('a'); g.className = 'ujra'; g.href = q.href; g.style.textDecoration = 'none'; g.textContent = ES ? 'Ir a las asignaturas' : 'Irány a tantárgyak!'; L.appendChild(g); } return; } } catch (e) {}
+  sz.textContent = SZ[0]; be(0);
+  window.TOLTES = function (p) { be(.55 + .45 * p); sz.textContent = SZ[p < .3 ? 1 : p < .8 ? 2 : 3]; };
+  function hiba() { sz.textContent = SZ[4]; var b = document.createElement('button'); b.textContent = SZ[5]; b.className = 'ujra'; b.onclick = function () { location.reload(); }; L.appendChild(b); }
+  function futtat(K) { var i = 0; (function kov() { if (i >= K.length) return; var s = document.createElement('script'); s.src = K[i]; s.onload = function () { i++; be(.5 + .05 * i / K.length); kov(); }; s.onerror = hiba; document.body.appendChild(s); })(); }
+  function egyenkent() { window.THREE_URL = H; futtat(F.map(function (f) { return A + f + '.js?v=' + V; })); }
+  if (!window.DecompressionStream || !window.ReadableStream || !window.fetch) return egyenkent();
+  fetch(A + 'csomag.bin?v=' + V).then(function (r) { if (!r.ok) throw new Error('csomag'); var n = +r.headers.get('content-length') || 2600000, k = 0, R = r.body.getReader(), D = [];
+    return (function olv() { return R.read().then(function (x) { if (x.done) return new Blob(D); D.push(x.value); k += x.value.length; be(.5 * Math.min(1, k / n)); return olv(); }); })(); })
+   .then(function (b) { return new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); })
+   .then(function (a) { var u = new Uint8Array(a), i = u.indexOf(10), fej = JSON.parse(new TextDecoder().decode(u.subarray(0, i))), o = i + 1, M = {}; fej.forEach(function (x) { M[x[0]] = URL.createObjectURL(new Blob([u.subarray(o, o + x[1])], {type: 'text/javascript'})); o += x[1]; }); if (F.some(function (f) { return !M[f]; }) || !M.three) throw new Error('hiányos csomag'); window.THREE_URL = M.three; return F.map(function (f) { return M[f]; }); })
+   .then(futtat, function (e) { console.warn('egyenkénti betöltés', e); egyenkent(); });
+ })();
+</script>
+<script>
  // teszt-menü (csak a próba idejére): idő, sebesség, nézetek
  (function () { var t = document.getElementById('teszt'), g = function (n, f) { var b = document.createElement('button'); b.textContent = n; b.onclick = function () { f(b); }; t.appendChild(b); };
   document.getElementById('tesztgomb').onclick = function () { t.classList.toggle('be'); };

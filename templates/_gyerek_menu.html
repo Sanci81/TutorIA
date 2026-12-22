@@ -36,6 +36,7 @@
 .gymenu a.gyg svg{width:17px;height:17px;fill:none;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round}
 .gyg-tanul{background:#e4f1e9;color:#14603b}      .gyg-tanul svg{stroke:#14603b}
+.gyg-varos{background:#dff1fb;color:#1c5f86}
 .gyg-album{background:#e6effa;color:#21618f}      .gyg-album svg{stroke:#21618f}
 .gyg-kartya{background:#f7ecfb;color:#6b3f92}     .gyg-kartya svg{stroke:#6b3f92}
 .gyg-bolt{background:#fdf0e2;color:#9a5e0c}       .gyg-bolt svg{stroke:#9a5e0c}
@@ -63,6 +64,7 @@
   .gymenu{flex-wrap:nowrap;gap:6px;padding:8px 10px}
   .gymenu .gyavatar{width:34px;height:34px}
   .gymenu a.gyg{padding:8px 9px;flex:none}
+  .gymenu a.gyg-varos{display:none}   /* kis telefonon nem fér ki; a tantárgyválasztó tetején ott a nagy városgomb */
   .gymenu .gyerme{padding:5px 10px 5px 6px;font-size:14px;gap:5px;flex:none}
   .gymenu .gyszulo{padding:8px 9px;flex:none}
 }
@@ -89,6 +91,8 @@
   {% endif %}
   <span class="gynev">{{ aktiv_gyerek.name }}</span>
 
+  {% if varos_kezd %}<a class="gyg gyg-varos" href="{{ url_for('child_varos_uj', child_id=aktiv_gyerek.id) }}" title="TutorIA Island">🏝️
+    <span>{{ 'Ciudad' if g.lang == 'es' else 'Város' }}</span></a>{% endif %}
   <a class="gyg gyg-tanul" href="{{ url_for('select_tasks', child_id=aktiv_gyerek.id) }}">
     <svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h7M8 11h7"/></svg>
     <span>{{ t('gy_tanulas') }}</span></a>

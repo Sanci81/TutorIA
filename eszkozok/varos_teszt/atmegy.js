@@ -1,5 +1,5 @@
 // hányszor ér össze két ember (0,45-nél közelebb a két középpont)
-const T=require('./terv.json'); T.FELULET=require('../../static/varos/uj/felulet_adat.js'); const G=require('../../static/varos/uj/utgraf.js').build(T), F=require('../../static/varos/uj/forgalom.js');
+const T=require('/tmp/sz/terv.json'); T.FELULET=require('/tmp/sz/felulet_adat.js'); const G=require('/tmp/sz/utgraf.js').build(T), F=require('/tmp/sz/forgalom.js');
 const f=F(G,T,{cars:60,peds:+(process.argv[2]||110),seed:+(process.argv[3]||7)}), pl=f.addPlayer(G.buildings.find(b=>b.nev==='Otthon').node); const cel=G.buildings.map(b=>b.node); let ci=0;
 let parok=0, ossz=0, jat=0, regi=0, talalk=new Set(), ut=0, ugr=0; const el=new Map();
 for(let i=0;i<18000;i++){ if(!pl.path&&pl.pending==null) f.goTo(pl,cel[(ci+=7)%cel.length]); f.step(.05); if(i<600)continue; const v=f.peds.filter(p=>p.pos);

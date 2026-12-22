@@ -29,6 +29,14 @@
         </div>
     </div>
 
+    {% if varos_kezd and subject_options %}
+    {# Vissza a városba: ugyanaz a tanulás, csak a TutorIA Islanden. #}
+    <a href="{{ url_for('child_varos_uj', child_id=child['id']) }}" style="display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 18px;border-radius:18px;background:linear-gradient(100deg,#7cc4ee,#d8effb);color:#17342c;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(30,90,130,.18)">
+        <span style="font-size:30px" aria-hidden="true">🏝️</span>
+        <span>{{ 'Aprender en la ciudad de TutorIA Island' if lang == 'es' else 'Tanulás a TutorIA Island városában' }}<small style="display:block;font-weight:700;opacity:.8">{{ 'Las mismas clases, pero paseando por la ciudad' if lang == 'es' else 'Ugyanezek az órák, csak közben a várost járod' }}</small></span>
+        <span style="margin-left:auto" aria-hidden="true">➜</span>
+    </a>
+    {% endif %}
     <div class="card select-tasks-card">
         {% if learning_summary %}
         <div class="learning-time-section">

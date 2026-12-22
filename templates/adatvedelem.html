@@ -87,7 +87,8 @@
     <tr><th>Dato</th><th>Finalidad</th></tr>
     <tr><td>Correo electrónico del progenitor</td><td>Inicio de sesión, recuperación de contraseña, avisos (informe semanal; si no hay clases en 7 días, un recordatorio, y otro a los 21 días, ninguno más). Base jurídica: interés legítimo. Puede darse de baja de los recordatorios con un clic desde el enlace del correo o en Mi cuenta (el informe semanal no cambia); el informe semanal se ajusta en Mi cuenta</td></tr>
     <tr><td>Contraseña (solo su huella cifrada, nunca el texto)</td><td>Inicio de sesión</td></tr>
-    <tr><td>Nombre de pila del menor, edad o fecha de nacimiento, curso, país</td><td>Adaptar el nivel y el currículo</td></tr>
+    <tr><td>Nombre de pila del menor, edad o fecha de nacimiento, curso, país (en España, también la comunidad autónoma)</td><td>Adaptar el nivel y el currículo</td></tr>
+    <tr><td>Figura acompañante elegida (niño, niña, robot o ninguna) – opcional</td><td>Qué dibujo aparece junto al chat y con qué figura empieza en TutorIA Island. No influye en lo que se enseña</td></tr>
     <tr><td>Mensajes del chat con el profesor de IA</td><td>Continuidad de la clase y seguimiento del progreso</td></tr>
     <tr><td>Voz grabada durante el modo hablado</td><td>Convertirla en texto. <strong>No se almacena</strong>: se transcribe y se descarta</td></tr>
     <tr><td>Minutos estudiados, resultados de los tests, temas completados</td><td>Progreso e informe a los progenitores</td></tr>
@@ -98,15 +99,29 @@
   necesarios para prestar el servicio — sin ellos no podemos crear la cuenta ni
   adaptar las clases al nivel del menor.</p>
 
-  <h2>4. Cookies</h2>
+  <h2>4. Cookies y datos guardados en su navegador</h2>
   <p>TutorIA <strong>no utiliza cookies de seguimiento, analítica ni publicidad</strong>.
-  Solo se usa una cookie técnica de sesión, imprescindible para mantener el inicio
-  de sesión. Por eso no verá ningún aviso de cookies.</p>
-  <p><strong>Ajustes del juego en el navegador.</strong> En la ciudad TutorIA Island, el
-  aspecto del personaje (pelo, tono de piel, camiseta), los sellos y los objetos comprados se
-  guardan en su navegador, en este dispositivo, y desaparecen al borrar los datos del
-  navegador. Nuestro servidor solo gestiona el número de monedas (al comprar, descuenta el
-  precio) y no recibe el aspecto del personaje.</p>
+  Hay una cookie técnica de sesión, imprescindible para mantener el inicio de sesión. Si usted
+  pide que no midamos su visita (véase más abajo), una segunda cookie recuerda únicamente esa
+  decisión durante 2 años. Ninguna de las dos sirve para seguirle, y por eso no verá ningún
+  aviso de cookies: la ley no exige consentimiento para lo que es imprescindible o para lo que
+  usted mismo ha pedido.</p>
+  <p><strong>Lo que recuerda su propio navegador.</strong> Estos datos se guardan solo en su
+  dispositivo (almacenamiento local), no nos los envía, y desaparecen al borrar los datos del navegador:</p>
+  <ul>
+    <li><strong>Ciudad TutorIA Island:</strong> el aspecto del personaje (pelo, tono de piel, camiseta),
+    los sellos y estrellas, las preguntas ya respondidas, las tareas del día, los objetos comprados con
+    monedas del juego, si el modo sencillo está activado y si suenan los sonidos de la ciudad (el mar, la
+    guitarra). El tono de piel es solo un dibujo que elige el niño: no preguntamos, no
+    recibimos ni deducimos nada sobre el origen de nadie.</li>
+    <li><strong>Página de la clase:</strong> que el niño ya ha visto el aviso «tu profesor es una
+    inteligencia artificial» y si ha cerrado la barra de conversación.</li>
+  </ul>
+  <p>Nuestro servidor solo gestiona el número de monedas (al comprar, descuenta el precio).
+  La ciudad muestra el día y la noche según el reloj y la zona horaria de su dispositivo:
+  no pide la ubicación. Pasear por la ciudad no cuenta como tiempo de estudio. En el modo sencillo,
+  la ciudad lee en voz alta frases fijas con una voz grabada de antemano o con la voz de su propio
+  dispositivo; no graba nada, no usa el micrófono y tampoco gasta minutos.</p>
   <p><strong>Medición de visitas.</strong> En las páginas públicas (inicio, planes,
   registro, preguntas frecuentes) – solo para visitantes sin sesión iniciada – contamos,
   sin nombre, sin dirección IP y sin cookies, cuántas personas abren la página, de dónde
@@ -124,7 +139,7 @@
   <table>
     <tr><th>Proveedor</th><th>Para qué</th><th>Dónde</th></tr>
     <tr><td>Railway</td><td>Alojamiento y base de datos</td><td>{{ railway_regio }}</td></tr>
-    <tr><td>OpenAI</td><td>Respuestas del profesor de IA y transcripción de voz</td><td>Estados Unidos</td></tr>
+    <tr><td>OpenAI</td><td>Respuestas del profesor de IA y transcripción de voz. Recibe el nombre de pila, la edad y el curso del niño y lo que escribe o dice en la clase; no recibe el correo ni los apellidos. Los teléfonos, direcciones y correos que el niño escriba los tapamos antes de enviarlos</td><td>Estados Unidos</td></tr>
     <tr><td>Microsoft Azure Speech</td><td>Lectura en voz alta</td><td>Unión Europea (Norte de Europa)</td></tr>
     <tr><td>Resend</td><td>Envío de correos: recuperación de contraseña e
         informe de progreso para los padres. Ve el correo del padre o madre
@@ -165,7 +180,9 @@
   retirada no afecta a la licitud del tratamiento realizado antes. La forma más
   sencilla es borrar la cuenta en <a href="{{ url_for('fiok') }}">Mi cuenta</a>.</p>
   <p>Si considera que no hemos atendido su solicitud, puede reclamar ante la
-  Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+  Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>)
+  o ante la autoridad de su país de residencia (en Hungría, la
+  <a href="https://www.naih.hu" rel="noopener">NAIH</a>).</p>
 
   <h2>8. Menores</h2>
   <p>El servicio está pensado para menores, pero siempre bajo la cuenta y la
@@ -209,7 +226,8 @@
     <tr><th>Adat</th><th>Miért</th></tr>
     <tr><td>A szülő e-mail-címe</td><td>Belépés, jelszó-helyreállítás, értesítések (heti jelentés; ha 7 napig nem volt tanulás, egy emlékeztető, 21 nap után még egy – több nem). Jogalap: jogos érdek. Az emlékeztetőről a levélben lévő linkkel vagy a Fiókom oldalon egy kattintással leiratkozhatsz (a heti jelentés ettől nem változik), a heti jelentést a Fiókom oldalon állíthatod</td></tr>
     <tr><td>Jelszó (csak titkosított lenyomata, a jelszó maga soha)</td><td>Belépés</td></tr>
-    <tr><td>A gyerek keresztneve, életkora vagy születési dátuma, osztálya, országa</td><td>A szint és a tanterv beállítása</td></tr>
+    <tr><td>A gyerek keresztneve, életkora vagy születési dátuma, osztálya, országa (Spanyolországban a tartomány is)</td><td>A szint és a tanterv beállítása</td></tr>
+    <tr><td>A választott kísérő figura (fiú, lány, robot vagy egyik sem) – nem kötelező</td><td>Melyik rajz áll a chat mellett, és milyen figurával indul a TutorIA Island városban. A tananyagot nem befolyásolja</td></tr>
     <tr><td>A chat üzenetei az AI-tanárral</td><td>Az óra folytonossága és a haladás követése</td></tr>
     <tr><td>Hangos módban felvett hang</td><td>Szöveggé alakítás. <strong>Nem tároljuk</strong>: leírás után eldobjuk</td></tr>
     <tr><td>Tanulási percek, tesztek eredményei, teljesített témakörök</td><td>Haladás és szülői jelentés</td></tr>
@@ -220,14 +238,28 @@
   nyújtásához viszont szükségesek — nélkülük nem tudunk fiókot létrehozni, és
   nem tudjuk a gyerek szintjére állítani a tanítást.</p>
 
-  <h2>4. Sütik</h2>
+  <h2>4. Sütik és a böngésződben tárolt adatok</h2>
   <p>A TutorIA <strong>nem használ követő, elemző vagy hirdetési sütit</strong>.
-  Egyetlen technikai munkamenet-süti van, ami a bejelentkezés fenntartásához
-  feltétlenül szükséges. Ezért nem is találkozol süti-figyelmeztetéssel.</p>
-  <p><strong>Játékbeállítások a böngészőben.</strong> A TutorIA Island városban a figura
-  kinézetét (haj, bőrszín, póló), a pecséteket és a megvett tárgyakat a böngésződ tárolja,
-  ezen az eszközön; a böngésző adatainak törlésével eltűnnek. A szerverünk csak az érmék
-  számát kezeli (vásárláskor levonja az árat), a figura kinézetét nem kapja meg.</p>
+  Egy technikai munkamenet-süti van, ami a bejelentkezés fenntartásához feltétlenül szükséges.
+  Ha azt kéred, hogy ne mérjük a látogatásodat (lásd lejjebb), egy második süti 2 évig csak ezt
+  a döntésedet jegyzi meg. Egyik sem alkalmas arra, hogy kövessünk, ezért nem találkozol
+  süti-figyelmeztetéssel: ami feltétlenül szükséges, vagy amit te magad kértél, ahhoz a törvény
+  nem kér külön hozzájárulást.</p>
+  <p><strong>Amit a saját böngésződ jegyez meg.</strong> Ezek csak a te készülékeden vannak
+  (helyi tároló), nekünk nem küldi el őket, és a böngésző adatainak törlésével eltűnnek:</p>
+  <ul>
+    <li><strong>TutorIA Island város:</strong> a figura kinézete (haj, bőrszín, póló), a pecsétek és
+    csillagok, a már megválaszolt kérdések, a napi feladatok, a játék érméin vett tárgyak, hogy be van-e
+    kapcsolva az egyszerű mód, és hogy szólnak-e a város hangjai (tenger, gitár). A bőrszín csak egy rajz, amit a gyerek választ: senkinek a származásáról nem kérdezünk, nem kapunk
+    és nem következtetünk ki semmit.</li>
+    <li><strong>A tanulóoldal:</strong> hogy a gyerek látta-e már „a tanárod mesterséges intelligencia”
+    tájékoztatót, és hogy be van-e csukva a beszélgetés sávja.</li>
+  </ul>
+  <p>A szerverünk csak az érmék számát kezeli (vásárláskor levonja az árat).
+  A város a készüléked órája és időzónája szerint mutatja a nappalt és az éjszakát, helymeghatározást
+  nem kér. A városban sétálás nem számít tanulási időnek. Egyszerű módban a város állandó mondatokat
+  olvas fel, előre felvett hangon vagy a készüléked saját hangján; semmit nem vesz fel, a mikrofont
+  nem használja, és percet sem fogyaszt.</p>
   <p><strong>Látogatottság mérése.</strong> A nyilvános oldalakon (főoldal, csomagok,
   regisztráció, GYIK) – csak be nem jelentkezett látogatónál – név, IP-cím és süti
   nélkül megszámoljuk, hányan nyitják meg az oldalt, honnan érkeznek, melyik gombra vagy
@@ -244,7 +276,7 @@
   <table>
     <tr><th>Szolgáltató</th><th>Mihez</th><th>Hol</th></tr>
     <tr><td>Railway</td><td>Üzemeltetés és adatbázis</td><td>{{ railway_regio }}</td></tr>
-    <tr><td>OpenAI</td><td>Az AI-tanár válaszai és a hang leírása</td><td>Egyesült Államok</td></tr>
+    <tr><td>OpenAI</td><td>Az AI-tanár válaszai és a hang leírása. A gyerek keresztnevét, korát, osztályát kapja meg, és amit az órán ír vagy mond; az e-mail-címet és a vezetéknevet nem. A beírt telefonszámot, címet, e-mailt küldés előtt eltakarjuk</td><td>Egyesült Államok</td></tr>
     <tr><td>Microsoft Azure Speech</td><td>Felolvasás</td><td>Európai Unió (Észak-Európa)</td></tr>
     <tr><td>Resend</td><td>E-mail küldés: jelszó-helyreállítás és a szülőnek
         szóló haladás-jelentés. A szülő e-mail címét és a gyerek
@@ -284,7 +316,8 @@
   törlése a <a href="{{ url_for('fiok') }}">Fiókom</a> oldalon.</p>
   <p>Ha úgy érzed, nem intéztük el a kérésedet, panasszal élhetsz a spanyol
   adatvédelmi hatóságnál (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>),
-  vagy a lakóhelyed szerinti tagállam hatóságánál.</p>
+  vagy a lakóhelyed szerinti tagállam hatóságánál (Magyarországon a
+  <a href="https://www.naih.hu" rel="noopener">NAIH</a>-nál).</p>
 
   <h2>8. Gyerekek</h2>
   <p>A szolgáltatás gyerekeknek készült, de mindig felnőtt fiókja alatt és

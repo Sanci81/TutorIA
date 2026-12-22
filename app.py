@@ -443,7 +443,7 @@ def _biztonsagi_fejlecek(resp):
                 elif ut.endswith((".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".ico", ".avif")):
                     if "max-age" not in (resp.headers.get("Cache-Control") or ""):
                         resp.headers["Cache-Control"] = "public, max-age=604800"
-                elif ut.endswith((".css", ".js")) and request.args.get("v"):
+                elif ut.endswith((".css", ".js", ".bin")) and request.args.get("v"):
                     resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     except Exception:
         pass
@@ -522,9 +522,16 @@ def _latogatas_esemeny(nev: str) -> None:
 _STATIK_V = (os.environ.get("RAILWAY_GIT_COMMIT_SHA") or str(int(time.time())))[:10]
 
 
+# TutorIA Island a gyerek kiválasztása után (Sándor, 2026-12-22: „szerintem lépjünk
+# be a városba egyből”). A Gyerekeim oldalon a nagy gomb a várost indítja, mellette
+# ott marad a „Tanulás város nélkül”. Az első gyerek felvétele után is a város jön.
+# Kikapcsolás kód nélkül: Railway → Variables → VAROS_KEZD=0 (akkor a régi indulás van).
+VAROS_KEZD = os.environ.get("VAROS_KEZD", "1").strip().lower() in ("1", "igen", "be", "true")
+
+
 @app.context_processor
 def _statik_verzio():
-    return {"statik_v": _STATIK_V, "proba_oldal": PROBA_OLDAL}
+    return {"statik_v": _STATIK_V, "proba_oldal": PROBA_OLDAL, "varos_kezd": VAROS_KEZD}
 
 
 @app.context_processor
@@ -3696,13 +3703,17 @@ def add_child():
         if country != "ES":
             region = None
 
-        database.create_child(
+        uj_id = database.create_child(
             session["parent_id"], name, birth_date, grade, country, region,
             curriculum=active_curriculum,
             grade_hu=grade_hu, grade_es=grade_es,
             gyerek_neme=neme or None,
             kabala_nev=kabala_nev or None,
         )
+        # Az ELSŐ gyerek után rögtön a város jön (a repülős megérkezéssel).
+        # Testvérnél marad a Gyerekeim oldal, hogy a szülő válasszon.
+        if VAROS_KEZD and meglevo == 0 and uj_id:
+            return redirect(url_for("child_varos_uj", child_id=uj_id))
         flash(i18n.t("flash_child_added", g.lang), "success")
         return redirect(url_for("dashboard"))
 
@@ -4088,8 +4099,8 @@ VAROS_ARAK: dict[str, int] = {
     "polo_zold": 30,
     # az otthonba
     "noveny": 12, "kep": 18, "szonyeg": 25, "akvarium": 40, "labda": 15,
-    # közlekedés (a busz ingyenes)
-    "taxi": 8,
+    # közlekedés (Sándor, 12-22: a busz se legyen ingyen, de olcsóbb a taxinál)
+    "busz": 2, "taxi": 8,
 }
 
 
@@ -4116,6 +4127,12 @@ def _varos_uj_adat(child: dict) -> dict:
         "grade": grade_num,
         # A városi figura kezdő alakja a profilból (fiú / lány); más választásnál üres.
         "figura": child.get("gyerek_neme") if child.get("gyerek_neme") in ("fiu", "lany") else "",
+        # EGYSZERŰ MÓD (Sándor, 12-22): 1–2. osztályban magától bekapcsol (nagy képes
+        # gombok, kevés választás, felolvasás). A városban bárki át tudja kapcsolni.
+        "egyszeru": grade_num <= 2,
+        # A legkisebbeknél (1. osztály, legfeljebb 7 év) csak hangos óra van.
+        "csakHang": _chat_interaction_profile(
+            _child_effective_age(child), grade_num) == _CHAT_PROFILE_VOICE_ONLY,
         "subjects": [{"value": o["value"], "label": o["label"]} for o in subject_options],
         "chatBase": url_for("child_chat", child_id=child_id),
         "allapot": url_for("child_varos_uj_allapot", child_id=child_id),
@@ -4400,7 +4417,80 @@ _FELADAT_NYIT = re.compile(r"[<\[]\s*F\s*E\s*L\s*A\s*D\s*A\s*T\s*[>\]]", re.IGNO
 _FELADAT_ZAR = re.compile(r"[<\[]\s*/\s*F\s*E\s*L\s*A\s*D\s*A\s*T\s*[>\]]", re.IGNORECASE)
 
 
+# CSUPASZ JSON (2026-12-22, Sándor képe, magyar óra): a modell a jelölő NÉLKÜL
+# írta ki a feladat leírását – {"tipus":"nevelo","szo":"alma"} –, és a gyerek a
+# nyers kódot látta. Az ilyen részt megkeressük: az elsőt jelölőbe tesszük (így
+# működő feladat lesz belőle), a többit és a hibásat töröljük a szövegből.
+_FELADAT_CSUPASZ = re.compile(
+    r"(?:```(?:json)?\s*)?\{\s*[\"“”„']\s*tipus\s*[\"“”']\s*:", re.IGNORECASE)
+_FELADAT_NYIT_VEGEN = re.compile(_FELADAT_NYIT.pattern + r"\s*$", re.IGNORECASE)
+
+
+def _json_vege(text: str, k: int) -> int | None:
+    """A k. helyen álló { záró párja UTÁNI hely (az idézőjeleken belüli nem számít)."""
+    mely, szoveg_ben, esc = 0, False, False
+    for q in range(k, len(text)):
+        ch = text[q]
+        if szoveg_ben:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                szoveg_ben = False
+            continue
+        if ch == '"':
+            szoveg_ben = True
+        elif ch == "{":
+            mely += 1
+        elif ch == "}":
+            mely -= 1
+            if mely == 0:
+                return q + 1
+    return None
+
+
+def _feladat_csupasz(text: str, *, torol: bool = False) -> str:
+    if not text or "tipus" not in text.lower():
+        return text
+    ki, pos, van = [], 0, bool(_FELADAT_NYIT.search(text))
+    while True:
+        m = _FELADAT_CSUPASZ.search(text, pos)
+        if not m:
+            ki.append(text[pos:])
+            break
+        k = text.index("{", m.start())
+        veg = _json_vege(text, k)
+        if _FELADAT_NYIT_VEGEN.search(text[:k]):      # rendes jelölőben áll
+            ki.append(text[pos:veg or k + 1])
+            pos = veg or k + 1
+            continue
+        ki.append(text[pos:m.start()])
+        if veg is None:                               # félbeszakadt kód: a sor végéig el
+            sor = text.find("\n", k)
+            pos = len(text) if sor < 0 else sor
+            continue
+        nyers = text[k:veg]
+        pos = veg
+        if m.group(0).startswith("```"):
+            z = re.match(r"\s*```", text[pos:])
+            pos += z.end() if z else 0
+        if torol or van:
+            continue
+        for probal in (nyers, re.sub(r"[“”„]", '"', nyers)):
+            try:
+                adat = json.loads(probal)
+            except Exception:                         # noqa: BLE001 – nem JSON: marad törölve
+                continue
+            if isinstance(adat, dict) and isinstance(adat.get("tipus"), str):
+                ki.append("<FELADAT>" + json.dumps(adat, ensure_ascii=False) + "</FELADAT>")
+                van = True
+            break
+    return re.sub(r"\n{3,}", "\n\n", "".join(ki))
+
+
 def _feladat_zar(text: str) -> str:
+    text = _feladat_csupasz(text)
     if not text or "F" not in text.upper() or not _FELADAT_NYIT.search(text):
         return text
     ki, pos, n = [], 0, len(text)
@@ -8204,6 +8294,17 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
         szo = _rov(adat.get("szo"), 24)
         kep = _rov(adat.get("kep"), 8)
         tobb = adat.get("tobb")
+        # Csak a szót adta meg a modell: magyarul és angolul a névelő kiszámolható.
+        if szo and not nevelo and mod in ("hu", "en"):
+            if mod == "hu":
+                nevelo = _hu_article(szo)
+            else:
+                _w = szo.strip().lower()
+                nevelo = ("an" if (_w[:1] in "aeiou" and not _w.startswith(
+                    ("uni", "use", "eu", "one", "once", "ufo"))) or _w.startswith(
+                    ("hour", "honest", "heir")) else "a")
+        elif nevelo and not szo:
+            nevelo = None                             # szó nélkül a feladat maga választ
         if nevelo is not None or szo is not None:
             if not nevelo or not szo:
                 return None
@@ -9467,6 +9568,7 @@ def _parse_chat_markers(text: str) -> tuple[str, bool, int | None, list[tuple[st
     clean = _CHAT_MARKER_VOCAB_EGY.sub(lambda m: m.group(1).strip(), clean)
     clean = _CHAT_MARKER_SVG.sub("", clean)
     clean = _CHAT_MARKER_FELADAT.sub("", clean)
+    clean = _feladat_csupasz(clean, torol=True)       # a régi, már elmentett üzenetekből is
     clean = _CHAT_MARKER_MONDD.sub("", clean)
     clean = _BARE_SVG_RE.sub("", clean)
     # A rajz körüli üres ```svg / ``` sorok eltakarítása

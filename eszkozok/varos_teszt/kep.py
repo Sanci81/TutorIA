@@ -1,5 +1,5 @@
 # python3 kep.py '[["nev","js (await is lehet)",{nézet}|"oldal"|null], ...]' [oldal] [szélesség] [magasság]
-import base64, sys, json, threading, functools, http.server, time
+import os, base64, sys, json, threading, functools, http.server, time
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import io
@@ -9,7 +9,10 @@ srv = stub.indit(8790)
 lep = json.loads(sys.argv[1]); ki = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    pg = b.new_page(viewport={'width': SZ, 'height': MA}); e = []; pg.on('pageerror', lambda x: e.append('HIBA ' + str(x)[:600])); pg.on('console', lambda m: e.append(m.text[:500]) if m.type == 'error' and '404' not in m.text else None)
+    MOB = os.environ.get('MOBIL')
+    pg = b.new_context(viewport={'width': SZ, 'height': MA}, device_scale_factor=float(os.environ.get('DPR', '2')), is_mobile=True, has_touch=True).new_page() if MOB else b.new_page(viewport={'width': SZ, 'height': MA}); MOB and pg.add_init_script('window.MOBTESZT=1;window.FIXM=1;')
+    if os.environ.get('INIT'): pg.add_init_script(os.environ['INIT'])
+    e = []; pg.on('pageerror', lambda x: e.append('HIBA ' + str(x)[:600])); pg.on('console', lambda m: e.append(m.text[:500]) if m.type == 'error' and '404' not in m.text else None)
     pg.add_init_script('window.FIX=1; window.BE=async(id,n)=>{const J=VAROS.jatek;J.zar();await VAROS.belso.nyit(id,J.EPID[id]);const K=VAROS.belso.K;K.p=(VAROS.belso.terem.D.be||[0,1]).slice();VAROS.belso.menj(K.p[0]+.01,K.p[1]);if(K.ut)K.p=K.ut[K.ut.length-1].slice();K.ut=null;K.yaw=Math.PI;for(let i=0;i<(n||8);i++)VAROS.belso.kep(.05,1000+i*50);return VAROS.renderer.info.render.triangles}'); t = time.time(); pg.goto('http://127.0.0.1:8790/' + OLD)
     try: pg.wait_for_function('window.READY===true', timeout=150000)
     except Exception as x: print('NEM TÖLTÖTT BE', str(x)[:200])

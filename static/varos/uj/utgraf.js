@@ -31,8 +31,8 @@
     return resample(out, 2);
   }
   function plLen(pl) { let s = 0; for (let i = 1; i < pl.length; i++) s += dist(pl[i - 1], pl[i]); return s; }
-  function resample(pl, step) { const L = plLen(pl); if (L < 1e-6) return [pl[0].slice()]; const n = Math.max(1, Math.round(L / step)), out = [];
-    for (let i = 0; i <= n; i++) out.push(pointAt(pl, L * i / n)); return out; }
+  function resample(pl, step) { const D = [0]; let L = 0; for (let i = 1; i < pl.length; i++) L += D[i] = dist(pl[i - 1], pl[i]); if (L < 1e-6) return [pl[0].slice()]; const n = Math.max(1, Math.round(L / step)), out = [];
+    kov: for (let i = 0; i <= n; i++) { let s = L * i / n; if (s <= 0) { out.push(pl[0].slice()); continue; } for (let j = 1; j < pl.length; j++) { const d = D[j]; if (s <= d) { const k = d ? s / d : 0; out.push([pl[j-1][0] + (pl[j][0] - pl[j-1][0]) * k, pl[j-1][1] + (pl[j][1] - pl[j-1][1]) * k]); continue kov; } s -= d; } out.push(pl[pl.length - 1].slice()); } return out; }
   function pointAt(pl, s) { if (s <= 0) return pl[0].slice(); for (let i = 1; i < pl.length; i++) { const d = dist(pl[i - 1], pl[i]); if (s <= d) { const k = d ? s / d : 0; return [pl[i-1][0] + (pl[i][0] - pl[i-1][0]) * k, pl[i-1][1] + (pl[i][1] - pl[i-1][1]) * k]; } s -= d; } return pl[pl.length - 1].slice(); }
   function sliceS(pl, s0, s1) { const out = [pointAt(pl, s0)]; let acc = 0; for (let i = 1; i < pl.length; i++) { acc += dist(pl[i - 1], pl[i]); if (acc > s0 + 1e-6 && acc < s1 - 1e-6) out.push(pl[i].slice()); } out.push(pointAt(pl, s1)); return out; }
   function tangentAt(pl, s) { const L = plLen(pl), a = pointAt(pl, Math.max(0, s - 1)), b = pointAt(pl, Math.min(L, s + 1)); return norm(sub(b, a)); }
@@ -183,6 +183,11 @@
     // A járda közepe = az aszfalt széle párhuzamosan eltolva, ezért sosem lóg az útra; átkelés csak zebrán; a bejárat az épület ajtaja előtt van.
     if (!FEL) return {W, H, RB, J, edges, lanes, errors, warns}; // csak az úthálózat (a felület elkészítéséhez)
     const walk = {nodes: FEL.pontok.map(p => p.slice()), links: FEL.utak.map(u => ({a: u[0], b: u[1], type: FEL.tipus[u[2]], len: dist(FEL.pontok[u[0]], FEL.pontok[u[1]])}))};
+    // PALLÓK a homokon: egyenes vonalban, a sétánytól a víz felé (a gyalogút pontjai rákerülnek a palló közepére)
+    const PALLO = []; { const N = walk.nodes, v = (ids, a, b) => ids.forEach((i, k) => { const u = ids.length > 1 ? k / (ids.length - 1) : 0; N[i] = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }), itt = (i, x, y) => N[i] && Math.hypot(N[i][0] - x, N[i][1] - y) < .6;
+      if (itt(187, 180, 450) && itt(9, 147, 342) && itt(501, 243, 520) && itt(165, 216, 566)) { v([190, 189, 188, 187], [187.6, 447.35], [163.2, 455.4]); v([191, 192, 193, 194, 195, 196], [187.8, 447.3], [173.5, 452]); v([9, 10, 11, 28, 25, 26, 27], [146, 342], [153, 342]); v([38, 37, 36, 35, 34, 33, 32, 31, 30, 29], [153.4, 342], [165.4, 341.6]); v([39, 40, 41], [156.5, 342.1], [165.6, 341.4]); v([504, 503, 502, 501], [236.4, 530.6], [238.3, 512.2]);
+        v([468, 467, 466, 465, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412], [241.5, 540.7], [215.2, 520.9]); v([170, 171], [215.8, 566.9], [212.6, 566]); v([172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186], [210.4, 566], [178.4, 566]); v([165, 166, 167, 168, 169], [216.2, 566.2], [210.4, 585.4]); v([326, 327, 328, 329], [211.0, 585.8], [212.8, 586.9]);
+        PALLO.push({nev: 'strand', P: [[188.6, 447.0], [161.4, 456.0]], w: 2.6, kor: 1, veg: 4.6}, {nev: 'molo1', P: [[166.0, 342], [142.5, 342]], w: 3.0, kor: 1, y: [.16, .16, .66]}, {nev: 'steg', P: [[243.0, 541.8], [213.4, 519.6]], w: 2.6, kor: 1, veg: 4.6, viz: 1}, {nev: 'bode', P: [N[397].slice(), [235.9, 531.6], [236.7, 528.4], [238.4, 510.2]], w: 2.5}, {nev: 'molo2', P: [[218.2, 566], [211.2, 566]], w: 3.0, y: [.16, .16, .66]}, {nev: 'ut2', P: [169, 329, 330, 331, 332, 333, 334, 335].map(i => N[i].slice()), w: 2.6}, {nev: 'molout', P: [[216.6, 564.9], [210.0, 586.8]], w: 2.5, kor: 1}); walk.links.forEach(k => { k.len = dist(N[k.a], N[k.b]); }); } }
     const zebras = walk.links.filter(k => k.type === 'zebra').map(k => [walk.nodes[k.a], walk.nodes[k.b]]);
     const buildings = FEL.epuletek.map(b => ({emo: b.emo, nev: b.nev, p: b.p.slice(), targy: b.targy, node: b.pont, rot: b.rot}));
     // gyalogos összefüggőség
@@ -203,7 +208,7 @@
     bays.forEach((b, k) => { if (prnd() < .3) b.allo = true; });
     // ---------- bicikli ----------
     const bike = edges.filter(e => e.bike || e.kind === 'mellek').map(e => e.id);
-    return {W, H, RB, J, edges, lanes, walk, zebras, buildings, bus, bike, errors, warns, route, nearestLane, crossesLane, bays, util: {pointAt, plLen, dist, tangentAt, closestOnPl}};
+    return {W, H, RB, J, edges, lanes, walk, PALLO, zebras, buildings, bus, bike, errors, warns, route, nearestLane, crossesLane, bays, util: {pointAt, plLen, dist, tangentAt, closestOnPl}};
   }
   const API = {build};
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.UTGRAF = API;

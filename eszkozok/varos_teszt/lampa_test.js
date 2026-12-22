@@ -1,0 +1,5 @@
+// a gyalogos lámpánál: hányszor lép le valaki piroson, mennyit vár a játékos
+const T=require('/tmp/sz/terv.json'); T.FELULET=require('/tmp/sz/felulet_adat.js'); const G=require('/tmp/sz/utgraf.js').build(T), F=require('/tmp/sz/forgalom.js'); const f=F(G,T,{cars:60,peds:90,seed:5});
+console.log('csomópont',f.csp.length,'lámpás',f.csp.filter(c=>c.lampa).length,'STOP',f.csp.flatMap(c=>c.karok).filter(k=>k.rang==='stop').length,'elsőbbség',f.csp.flatMap(c=>c.karok).filter(k=>k.rang==='enged').length,'főút',f.csp.flatMap(c=>c.karok).filter(k=>k.rang==='fo').length,'gyalogoslámpás zebra',f.zebra.filter(z=>z.kar).length);
+let at=0,piros=0; const L=G.lanes; for(let i=0;i<6000;i++){const e=f.vehicles.map(v=>[v.lane,v.s]); f.step(.1); f.vehicles.forEach((v,q)=>{const l0=e[q][0]; if(v.lane===l0) return; const k=f.csp.flatMap(c=>c.lampa?c.karok:[]).find(k=>k.lane===l0); if(!k) return; at++; if(f.jelzes(k)[0]==='P') piros++;});}
+console.log('áthaladás lámpánál',at,'pirosban a csomópontba ért (sárgán indult is)',piros);

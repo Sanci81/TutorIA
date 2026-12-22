@@ -2684,14 +2684,15 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Látvány: részletes házak, autók, buszok, fák (olajfa, narancs, mandulafenyő), 3D fű, nád, homok, hullámok habbal, deszkapalló, sziklák, szántóföldek; arcok mosollyal, pislogással – KÉSZ 2026-12-22
 - [x] Gyorsítás: csak az rajzolódik, ami a kamera előtt van (a háromszögek száma 30–46%-kal kevesebb); lassú gépen magától visszavesz – KÉSZ 2026-12-22
 - [ ] SÁNDOR PRÓBÁLJA KI: (1) egy valódi óra az új városból (hang, mikrofon, percek, érme), (2) mennyire folyamatos a kép a saját gépén és telefonon – ezt Claude nem tudta mérni.
-- [ ] SÁNDOR DÖNT: taxi ára 8 érme, busz ingyen; a hipermarket neve (Óriáskosár / La Gran Cesta); nyitvatartások; az emlékeztető ideje (2 perc).
-- [ ] SÁNDOR DÖNT: hol legyen a belépés a városba (pl. „Városban tanulok” gomb a tantárgyválasztón), és az első regisztráció után magától induljon-e. A főoldalra (main) semmi nem ment.
-- [ ] A 64 felfedezés tényeit és kérdéseit átnézni (static/varos/uj/jatek_adat.js, FEL).
+- [x] Busz ára 2 érme, taxi 8 – KÉSZ 2026-12-22 (Sándor: a busz se legyen ingyen)
+- [ ] SÁNDOR DÖNT: a hipermarket neve (Óriáskosár / La Gran Cesta); nyitvatartások; az emlékeztető ideje (2 perc).
+- [x] Belépés a városba: gyerek kiválasztása → „Irány a város!”, mellette „Tanulás város nélkül”; az első regisztráció után magától a város indul (Railway: VAROS_KEZD=0 kikapcsolja) – KÉSZ 2026-12-22. A főoldalra (main) semmi nem ment.
+- [x] A 64 felfedezés tényei és kérdései átnézve (static/varos/uj/jatek_adat.js, FEL) – KÉSZ 2026-12-22
 - [ ] A 🧪 teszt-menüt (idő, sebesség, nézetek, bevezető újra) levenni, mielőtt a főoldalra megy.
 - [ ] A bevezető és a pecsétek a böngészőben tárolódnak: másik gépen újraindulnak → később adatbázisba. ADATVÉDELEM: a „Ki vagyok?” figura bőrszíne most csak a böngészőben van; a gyerekhez kötve adatbázisba NE kerüljön.
 - [x] ADATVÉDELEM: az új város a saját szerverről tölti a Nunito betűt (nem a Google-től) – KÉSZ 2026-12-22
-- [ ] ADATVÉDELEM: a RÉGI város oldala (templates/varos.html) még a Google betűtípusát tölti; ha valaha a főoldalra megy, előtte ki kell cserélni.
-- [ ] 1–2. osztály: a városban a feliratok felolvasása (a hanghoz Sándor OK-ja kell).
+- [x] ADATVÉDELEM: a RÉGI város oldala (templates/varos.html) is a saját szerverről tölti a betűt, és a chat oldal konfettije is saját fájl (static/js/confetti.js): a gyerek böngészője nem kapcsolódik idegen céghez – KÉSZ 2026-12-22
+- [x] 1–2. osztály: a városban a feliratok felolvasása (Sándor OK-ja: 12-22) – KÉSZ 2026-12-22, a készülék saját hangjával, ingyen
 - [ ] Biciklisek a biciklisávon, bicikli a gyereknek; a buszpályaudvar közepe; helyközi busz; a 2–3. város.
 
 ### TutorIA Island – figurák, repülés, reptér, busz (Sándor kérése 12-22 09:38), csak PRÓBÁN, HU + ES
@@ -2706,6 +2707,48 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Reptér kívülről: pálmasor, virágok, színes burkolat, „TutorIA Island” felirat, zászlók, emberek; az országút mellett pálmák, tábla, szembejövő autók – KÉSZ 2026-12-22
 - [x] GYORSÍTÁS: a reptéri jelenetekben 4–6-szor kevesebb a rajzolnivaló (a 12 km-re lévő várost ott nem rajzolja); a nagy adatfájlok tömörítve (eszkozok/varos_teszt/tomorit.py) – KÉSZ 2026-12-22
 - [ ] SÁNDOR PRÓBÁLJA KI: a bevezető taxival ÉS busszal, gépen és telefonon; utána a városi busz.
-- [ ] VÁRJUK Sándor képeit a városról (könyvtár és a többi épület: mi jó, mi nem).
-- [ ] SÁNDOR DÖNT: egyszerű mód a legkisebbeknek (1–2. osztály, a profil évfolyama szerint): nagy képes gombok, egyszerre 2–3 választás, nyíl mutatja az utat, minden felirat felolvasva (ez HANG: csak Sándor OK-jával), az óra alapból hangos.
-- [ ] Belső termek a reptéri csarnok színvonalára (több sarok, növény, szín): könyvtár, városháza, kórház, buszpályaudvar, rendőrség – most nagyok és üresek (Claude észrevétele 12-22).
+- [x] Sándor képei a városról megjöttek (12-22 13:11), lásd lent – KÉSZ 2026-12-22
+- [x] Egyszerű mód a legkisebbeknek (1–2. osztály, a profil évfolyama szerint): nagy képes gombok, egyszerre 3 választás, nyíl mutatja az utat, felolvasás, az óra alapból hangos; a Füzetem alatt bárki átkapcsolja – KÉSZ 2026-12-22
+- [x] Belső termek élettel: minden teremben ablak valódi kilátással, növények, képek, mozgó emberek – KÉSZ 2026-12-22
+
+### TutorIA Island – Sándor átnézése (12-22 13:11, 10 kép), csak PRÓBÁN, minden HU + ES
+**Kész (2026-12-22):**
+- [x] MOBIL: a „Kész” gomb azonnal reagál, a gombok elférnek (álló és fekvő telefon), a város egyetlen tömörített csomagban töltődik (csomag.bin), telefonon egyszerűbb távoli autók, fák, emberek
+- [x] Óra: nem látszik nyers `{"tipus": …}` szöveg a buborékban
+- [x] „Belépek” gomb bent nem villog; a tűzoltóságból kilépve szabad a kihajtó
+- [x] Véletlen koppintás útközben: „Szeretnéd folytatni az utadat a … órára?” Igen / Nem
+- [x] Zebra: megáll, balra–jobbra–balra néz, sétálva megy át
+- [x] CSILLAGOK: minden látogatáskor ÚJ tudnivaló + ÚJ kérdés (113 új kártya, évfolyamonként 111–157 kérdés); ha mind megvan, pipa, másnap ismétlés (static/varos/uj/kerdes_adat.js – az első válasz a jó, a játék keveri)
+- [x] OTTHON: két szint, lépcső, külön konyha, nappali, fürdő, gyerekszoba, szülői szoba; alacsony ablakok, a valódi utca látszik
+- [x] HÁZAK: kővel kirakott bejáró minden háznál pontosan a járdáig, kerítések, részletes bokrok, ablakládák; a fű előre betöltve; körforgalmakban leveles sövény, igazi fű
+- [x] KÖNYVTÁR kívül-belül: teljes előtér a járdáig, oszlopok az ablakok között; bent gurulós létra, a falra merőleges polcok, mesefa, olvasó, gépelő, könyvet levevő emberek. (A színes dolgok a könyvtár előtt: óriás könyvszobrok – most feliratosak.)
+- [x] TŰZOLTÓSÁG: kihajtó, részletes tűzoltóautó, felszerelés, konyha, riasztás-gyakorlat (kabát, sisak)
+- [x] KERESZTEZŐDÉSEK: 10 helyen jelzőlámpa (gyalogos lámpával), 12 STOP, 12 elsőbbségadás, főút-táblák; az autók be is tartják (600 mp-es próbák: 0 ütközés, 0 elakadás)
+- [x] BUSZMEGÁLLÓK kőből, cseréptetővel, csempeképpel, menetrenddel; a busz a járda mellé húzódik (sárga felfestés), a váró emberek onnan szállnak fel
+- [x] Portugál csónakpadok a sétányon és a főtéren; zászlófüzér, virágcserepek az óvárosi ajtóknál
+- [x] STRAND: egyenes, hosszabb palló korláttal, új hullámok habbal, vitorlások, csónakok, bóják; az óceán hangja a parton, gitárzene a zenésznél (🔊 / 🔇 gomb fent)
+- [x] VÁSÁRLÁS láthatóan: odamegy, fizet, az eladó leveszi és átadja, a gyerek viszi (minden boltban)
+- [x] REPÜLŐS BEVEZETŐ: természetes haj, fordulás ívben, a rakodó két kézzel fog, nyíló repülőajtó, átlátszó buszablak, lépcső a busznál, a sofőr odamegy és beteszi a bőröndöt, kormányzott kerék, városrészek útközben, 3D erdő a hegyeken
+- [x] Indulás: gyerek kiválasztása → város vagy sima tanulás; a profil szerkesztése ott maradt
+- [x] A tanóra a városból HU 1–8. és ES 1–6. osztályban MINDEN tantárgyból elindul (kipróbálva: eszkozok/varos_teszt/ora_proba.py)
+- [x] JOGI ÁTNÉZÉS: süti-szöveg, böngészőben tárolt adatok, OpenAI-nak küldött adatok, kitalált boltok és érmék leírva (adatvedelem.html, feltetelek.html, HU + ES); adatkezelési nyilvántartás és DPIA-vázlat kiegészítve (jogi mappa)
+
+**NYITOTT – Sándor:**
+- [ ] ⚠️ FONTOS (jogi): elküldeni az OpenAI-nak a jogi/openai_zdr_kerelem.txt szövegét (https://openai.com/contact-sales/). Az OpenAI 13 év alatti gyerekek adatához „zero data retention” beállítást kér; addig ez nyitott hiányosság. (Az élő fő oldalra is igaz, nem csak a városra.)
+- [ ] Ingyenes EU-s jogi tanács a városhoz: a jogi/yea_varos.txt szövegét beküldeni a Your Europe Advice oldalán (europa.eu/youreurope/advice): érmék, böngészőben tárolt adatok, OpenAI, MI-rendelet.
+- [ ] DÖNTÉS: az OpenAI-nak a gyerek keresztneve helyett csak egy jelölő menjen-e (a nevet a mi oldalunk írná vissza). Kevesebb adat, de a tanár promptját érinti, előbb próbálni kell.
+- [ ] A DPIA-vázlat (jogi/DPIA_…) véglegesítése és aláírása a fizetés bekötése előtt.
+- [ ] HANG az egyszerű módhoz szebb (Noémi / Elvira) hangon: egyszer kb. 0,57 dollár, utána ingyen. Csak Sándor OK-jával: `python eszkozok/varos_teszt/hang_keszit.py --ar` (csak ár), majd `--ar` nélkül. Addig a készülék saját hangja olvas.
+- [ ] KIPRÓBÁLNI: valódi óra a városból telefonon és gépen (mikrofon, percek, érme), HU + ES.
+
+**NYITOTT – Claude, későbbre:**
+- [ ] Törvények figyelése félévente: EU KIDS ACT (COM(2026) 681), Digital Fairness Act (tervezet, 2026-11-11), a spanyol gyermekvédelmi törvény új változata. SZABÁLY addig is: érmét, tasakot, tárgyat SOHA nem lehet pénzért venni.
+- [ ] Leülni a csónakpadra, fagyizni a padon (Sándor ötlete)
+- [ ] Bicikli a gyereknek, biciklisek a biciklisávon; a buszpályaudvar közepe; helyközi busz; a 2–3. város
+- [ ] A pecsétek és a megválaszolt kérdések adatbázisba (most böngészőnként külön); a bőrszín NEM kerülhet oda
+
+**SZABÁLYOK annak, aki a várost módosítja:**
+- Új modul: a `varos_uj.html` és a `varos3d.html` fájllistájába is be kell írni; utána `csomagol.py` (csomag.bin) és a `V` verziószám léptetése, különben a gyerekek a régit látják. Az egész együtt: `bash kitesz.sh`.
+- Minden módosítás után FIX NÉLKÜL is be kell tölteni (toltido.py), nem csak teszt-módban.
+- Ha az úthálózat változik: `felulet.py`, majd `elore.py`, utána `sim_test.js`, `ped_test.js`, `lampa_test.js`.
+- Ha felolvasott szöveg változik: `hangok.py`, majd `hang_keszit.py`.
