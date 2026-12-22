@@ -1,6 +1,6 @@
 # TutorIA Island: az úthálózatból EGYETLEN összefüggő felületet számol (aszfalt, járda, biciklisáv, sikátor, gyalogút),
 # és ugyanebből készíti a gyalogos hálózatot + az épületek helyét és bejáratát. Kimenet: felulet_adat.js
-# futtatás ebben a mappában: node graf_export.js terv.json ../../static/varos/uj/utgraf.js graf.json  &&  python3 felulet.py terv.json graf.json meret.json ../../static/varos/uj/felulet_adat.js   (pip install shapely)
+# futtatás: python3 felulet.py terv.json graf.json meret.json felulet_adat.js      (pip install shapely)
 import json, math, sys, shapely
 from shapely.geometry import LineString, Polygon, Point, MultiPolygon, box
 from shapely.ops import unary_union, nearest_points, linemerge
@@ -237,7 +237,17 @@ for i, p in enumerate(bigp):
     a, b = bigp[i - 1], bigp[(i + 1) % N]; nx, nz = b[1] - a[1], -(b[0] - a[0]); l = math.hypot(nx, nz) or 1; nx /= l; nz /= l
     if (p[0] - cx) * nx + (p[1] - cz) * nz < 0: nx, nz = -nx, -nz
     k = 0 if p[0] < 400 and -60 < p[1] < 800 else 70; inn.append((p[0] - nx * k, p[1] - nz * k))
-BIG = Polygon(bigp).buffer(0); INN = Polygon(inn).buffer(0).intersection(BIG.buffer(-9)); STR = Polygon(zart(T['BEACH'], 6)).buffer(0); szaraz = BIG.union(STR); gy = gy.intersection(szaraz); seta = seta.intersection(szaraz); OVT = Polygon(zart(list(OV.exterior.coords)[:-1], 6)).buffer(0)
+BIG = Polygon(bigp).buffer(0)
+# homoksáv: változó szélességű, a városnál fokozatosan elkeskenyedik (nincs egyenes vágás)
+sst = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, (x - a) / (b - a)))); sav = []
+for i in range(N):
+    a, b = bigp[i], bigp[(i + 1) % N]; L = math.dist(a, b); kozel = min(a[0], b[0]) < 1500; m = max(1, math.ceil(L / (12 if kozel else 90)))
+    for j in range(m):
+        q = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in (j / m, (j + 1) / m)]; x, z = (q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2
+        w = 66 * max(sst(1300, 1700, x), sst(-20, -520, z), sst(770, 1290, z)) * (.72 + .28 * math.sin(x * .0043 + z * .0031))
+        if w > 1: sav.append(LineString(q).buffer(w, 8 if kozel else 5))
+sav = unary_union(sav); KZ = box(-600, -1500, 2300, 2300); sav = unary_union([sav.intersection(KZ).simplify(.35), sav.difference(KZ).simplify(2.5)]).buffer(.05)
+INN = BIG.difference(sav).buffer(0).intersection(BIG.buffer(-9)); STR = Polygon(zart(T['BEACH'], 6)).buffer(0); szaraz = BIG.union(STR); gy = gy.intersection(szaraz); seta = seta.intersection(szaraz); OVT = Polygon(zart(list(OV.exterior.coords)[:-1], 6)).buffer(0)
 fel = unary_union([aszf, isl, jarda, green, kov, seta, gy]); fel = fel.buffer(.01); ovt = OVT.intersection(BIG).difference(fel).difference(STR); homok = BIG.difference(INN).union(STR).difference(fel).difference(ovt); fu = INN.difference(unary_union([STR, fel, ovt]))
 VB = box(-600, -600, 1900, 1500); ket = lambda g: unary_union([]) if g.is_empty else MultiPolygon(polys(g.intersection(VB)) + polys(g.difference(VB)))
 def out(g): return [[[ [round(x, 2), round(y, 2)] for x, y in r.coords[:-1]] for r in [p.exterior] + list(p.interiors)] for p in polys(g)]

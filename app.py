@@ -4063,6 +4063,140 @@ def child_varos(child_id: int):
     return render_template("varos.html", cfg=cfg)
 
 
+# ── TutorIA Island: az új, élethű 3D város (próba, 2026-12-22) ──────────────
+# A gyerek besétál egy épületbe, és OTT a meglévő chat oldal nyílik meg. Így a
+# lecke, a haladás, a percek és az érmék ugyanazok, mint a sima tanulásnál.
+#
+# FONTOS (Sándor): a séta, a boltok és a játék NEM tanulási idő, tehát nem
+# fogy tőle az előfizetés kerete. Ez a rész soha nem hívja az
+# /api/learning/* végpontokat; percet csak a chat oldal mér, ott is csak
+# akkor, amikor a gyerek tényleg dolgozik.
+#
+# Az árat MINDIG a szerver mondja meg, nem a böngésző. Érmét itt nem lehet
+# szerezni, csak elkölteni: érme a tanulásért jár.
+VAROS_ARAK: dict[str, int] = {
+    # élelmiszer
+    "kenyer": 3, "kifli": 2, "csiga": 3, "tej": 3, "tojas": 4, "sajt": 5,
+    "alma": 2, "narancs": 2, "banan": 2, "repa": 2, "paradicsom": 2,
+    "hal": 6, "rizs": 3, "olaj": 6, "viz": 2, "gyumolcsle": 3,
+    # édesség
+    "csoki": 5, "fagyi": 5, "sutemeny": 6, "cukorka": 4,
+    # étterem
+    "leves": 6, "teszta": 9, "pizza": 10, "tapas": 8, "limonade": 4,
+    # ruha
+    "sapka_piros": 20, "sapka_kek": 20, "polo_sarga": 30, "polo_lila": 30,
+    "polo_zold": 30,
+    # az otthonba
+    "noveny": 12, "kep": 18, "szonyeg": 25, "akvarium": 40, "labda": 15,
+    # közlekedés (a busz ingyenes)
+    "taxi": 8,
+}
+
+
+def _varos_uj_adat(child: dict) -> dict:
+    """Az új város induló adatai. A tantárgylista ugyanaz, mint a választón."""
+    child_id = child["id"]
+    grade_num = _active_grade(child)
+    child_curr = _active_curriculum()
+    subject_options = []
+    if child_curr == "HU":
+        subject_options = get_hu_subjects_for_grade(grade_num)
+    elif grade_num <= 6:
+        try:
+            _curr, subject_options = get_subject_options_for_ui(
+                child_curr, _active_grade_str(child), child.get("region") or "base", g.lang
+            )
+        except Exception as exc:
+            logger.error("varos_uj: subject options failed for child %s: %s", child_id, exc)
+            subject_options = []
+    return {
+        "be": True,
+        "childId": child_id,
+        "curr": child_curr,
+        "grade": grade_num,
+        "subjects": [{"value": o["value"], "label": o["label"]} for o in subject_options],
+        "chatBase": url_for("child_chat", child_id=child_id),
+        "allapot": url_for("child_varos_uj_allapot", child_id=child_id),
+        "vasarlas": url_for("child_varos_uj_vasarlas", child_id=child_id),
+        "kartyabolt": url_for("child_shop", child_id=child_id),
+        "album": url_for("child_album", child_id=child_id),
+        "arak": VAROS_ARAK,
+        **_varos_uj_szamok(child_id),
+    }
+
+
+def _varos_uj_szamok(child_id: int) -> dict:
+    """Érme és a MA tényleg tanult percek (a chat oldal mérte)."""
+    try:
+        erme = int((database.get_wallet(child_id) or {}).get("erme", 0))
+    except Exception:
+        erme = 0
+    try:
+        perc = round(float(database.get_learning_time_today(child_id) or 0))
+    except Exception:
+        perc = 0
+    return {"erme": erme, "perc": perc}
+
+
+@app.route("/varos-uj", methods=["GET"])
+@login_required
+def varos_uj():
+    """Rövid cím: az éppen aktív (vagy az első) gyerek városába visz."""
+    gyerekek = database.get_children_for_parent(session["parent_id"]) or []
+    if not gyerekek:
+        return redirect(url_for("dashboard"))
+    sajat = [gy["id"] for gy in gyerekek]
+    for jelolt in (session.get("aktiv_gyerek"), session.get("last_child_id")):
+        if jelolt in sajat:
+            return redirect(url_for("child_varos_uj", child_id=jelolt))
+    return redirect(url_for("child_varos_uj", child_id=sajat[0]))
+
+
+@app.route("/children/<int:child_id>/varos-uj", methods=["GET"])
+@login_required
+def child_varos_uj(child_id: int):
+    """TutorIA Island – a gyerek saját évfolyamával és tantárgyaival."""
+    kapu = _gyerek_kapu(child_id)
+    if kapu:
+        return kapu
+    child = database.get_child_by_id(child_id, session["parent_id"])
+    if not child:
+        abort(404)
+    _sync_switch_on_child_change(child)
+    return render_template("varos_uj.html", cfg=_varos_uj_adat(child))
+
+
+@app.route("/children/<int:child_id>/varos-uj/allapot", methods=["GET"])
+@login_required
+def child_varos_uj_allapot(child_id: int):
+    """Óra után a város frissíti az érméket és a mai tanult perceket."""
+    if not database.get_child_by_id(child_id, session["parent_id"]):
+        abort(404)
+    return jsonify({"ok": True, **_varos_uj_szamok(child_id)})
+
+
+@app.route("/children/<int:child_id>/varos-uj/vasarlas", methods=["POST"])
+@login_required
+def child_varos_uj_vasarlas(child_id: int):
+    """Bolt, étterem, taxi: a kosár ára lejön a valódi pénztárcából."""
+    if not database.get_child_by_id(child_id, session["parent_id"]):
+        abort(404)
+    kosar = (request.get_json(silent=True) or {}).get("kosar")
+    if not isinstance(kosar, dict) or not kosar or len(kosar) > 20:
+        return jsonify({"ok": False, "hiba": "ures"}), 400
+    osszeg = 0
+    for mi, db_ in kosar.items():
+        if mi not in VAROS_ARAK or not isinstance(db_, int) or isinstance(db_, bool) or not 1 <= db_ <= 9:
+            return jsonify({"ok": False, "hiba": "ismeretlen"}), 400
+        osszeg += VAROS_ARAK[mi] * db_
+    # A spend_coins_wallet csak akkor von le, ha van elég: nincs mínusz.
+    if not database.spend_coins_wallet(child_id, osszeg):
+        szamok = _varos_uj_szamok(child_id)
+        return jsonify({"ok": False, "hiba": "keves", "hiany": osszeg - szamok["erme"], **szamok})
+    print(f"[VAROS] child={child_id} kosar={dict(kosar)} ar={osszeg}", flush=True)
+    return jsonify({"ok": True, "ar": osszeg, **_varos_uj_szamok(child_id)})
+
+
 @app.route("/children/<int:child_id>/tasks/generate", methods=["POST"])
 @login_required
 def generate_tasks(child_id: int):

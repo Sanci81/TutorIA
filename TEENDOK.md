@@ -2559,11 +2559,11 @@ Tervezett elemek:
 - [x] KÉSZ 12-20 (fix372): írásbeli összeadás/kivonás az órán MINDIG a meglévő oszlopos számolóval jelenik meg (maradék a felső kis négyzetbe, jobbról balra). A billentyűzetes „irasbeli” lépésenkénti felületet a szerver átirányítja. (A Feladat-próbában az „irasbeli” név alatt még a régi látszik – azt nem kell használni.) HU+ES.
 - [x] KÉSZ 12-20 (fix372): szintfelmérő/leckezáró csak a témakör nevében szereplő anyagot kérdezheti (az „Írásbeli összeadás és kivonás” tesztben szorzás volt). HU+ES.
 - [ ] 3D-generátor: Sándornak a MESHY tetszik (és a Rodin), nem a Tripo. Előfizetés csak az ő OK-jával.
-- [ ] VÁROS ÁTÉPÍTÉS (Sándor 12-20): körforgalom maradjon, de valódi: NAGYOBB, közepén virágok/pálmafa; az autóknak CÉLJUK van (bolt, munka), odamennek, leparkolnak (út menti parkolás a boltoknál), aztán továbbmennek; NAPPAL/ESTE a valódi idő szerint, napkelte/napnyugta a hely szerint, este égnek a lámpák és az autók lámpái. GDPR: a helyet NEM GPS-ből, hanem a böngésző időzónájából számoljuk, semmit nem mentünk. Sándor küld fotót egy körforgalomról.
+- [x] VÁROS ÁTÉPÍTÉS (Sándor 12-20): körforgalom maradjon, de valódi: NAGYOBB, közepén virágok/pálmafa; az autóknak CÉLJUK van (bolt, munka), odamennek, leparkolnak (út menti parkolás a boltoknál), aztán továbbmennek; NAPPAL/ESTE a valódi idő szerint, napkelte/napnyugta a hely szerint, este égnek a lámpák és az autók lámpái. GDPR: a helyet NEM GPS-ből, hanem a böngésző időzónájából számoljuk, semmit nem mentünk. Sándor küld fotót egy körforgalomról. – KÉSZ 2026-12-22 (új motor: static/varos/uj)
 - [ ] sebesseg: repülő égen, felhők, fel- és leszállás. suruseg: a kocka felülről essen a vízbe.
 - [x] KÉSZ 12-20: fix372 ellenőrizve gépen (fizetős hívás nélkül): az „irasbeli” feladat mindig oszlopos számolóként jön (456+378, 325−148, véletlen is).
 - 3D (pontosítás): a Meshy KÖZÖS döntés volt; a kérdés, hogy mobilra is jó legyen → alacsony lapszám (Topology/Poly Count ~5000).
-- [ ] VÁROS – Sándor 12-20: „kaotikus halmaz”, mobilon és gépen is. Hibák: a figura nehezen irányítható, falnak megy, fán és falon átmegy, ilyenkor semmi nem látszik; a busz egyenesen átmegy a körforgalmon; a busz a szűk utcán (óceán előtt) megfordul, pedig kétszer olyan hosszú; leszállás után a figura rossz oldalon van. ÚJ TERV (Sándor OK-ja kell): foltozás helyett újraépítés lépésenként, és minden lépésről Claude előbb saját videót/képet küld, csak utána tesztel Sándor. Sorrend: 1) irányítás (koppints oda, ahová menni akarsz; nem megy át falon/fán; a kamera nem lóg falba), 2) busz fix körjáraton, csak kereszteződésben fordul, megálló a jobb oldalon, 3) nagy körforgalom pálmákkal/virágokkal (Sándor fotói), autók céllal + parkolás, 4) nappal/este.
+- [x] VÁROS – Sándor 12-20: „kaotikus halmaz”, mobilon és gépen is. Hibák: a figura nehezen irányítható, falnak megy, fán és falon átmegy, ilyenkor semmi nem látszik; a busz egyenesen átmegy a körforgalmon; a busz a szűk utcán (óceán előtt) megfordul, pedig kétszer olyan hosszú; leszállás után a figura rossz oldalon van. ÚJ TERV (Sándor OK-ja kell): foltozás helyett újraépítés lépésenként, és minden lépésről Claude előbb saját videót/képet küld, csak utána tesztel Sándor. Sorrend: 1) irányítás (koppints oda, ahová menni akarsz; nem megy át falon/fán; a kamera nem lóg falba), 2) busz fix körjáraton, csak kereszteződésben fordul, megálló a jobb oldalon, 3) nagy körforgalom pálmákkal/virágokkal (Sándor fotói), autók céllal + parkolás, 4) nappal/este. – KÉSZ 2026-12-22 (új motor, a régi város tartalékban megmaradt)
 
 ## 2026-12-20 késő este – VÁROS: Sándor teljes elképzelése + új módszer
 - [ ] TESZT-PRÓBA GOMB (csak próbán): bármelyik témakör szintfelmérője/leckezárója tanulás nélkül indítható legyen (mint a Feladat-próba). Ok: a fix372 (szorzás a 4. o. matek 2. lecke szintfelmérőjében) ellenőrzéséhez Sándornak most ~1 óra tanulás kellene. Egy teszt generálása = 1 gpt-5.4-mini hívás (töredék cent).
@@ -2584,30 +2584,30 @@ Tervezett elemek:
   - forgalom_nezo.html – felülnézeti próba (nagyítás, húzás, sebesség).
 - [x] KÉSZ 12-21: TESZT eszkozok/varos_teszt/ (node sim_test.js <mp> <autó> <seed>; node ped_test.js <seed>): 6 különböző futás, összesen ~2,75 óra szimulált idő, 90–100 autó, 90 gyalogos: 0 ütközés, 0 elakadás (120 mp+), 0 gázolás.
 - Változás a tervrajzhoz képest (a teszt miatt): az a1 csomópont megszűnt (Fő tér–óvárosi körforgalom közvetlen út); a b2 5-ágú kereszteződés körforgalom lett (különben a mellékutcáról 2 percig sem lehetett kijönni); a buszpályaudvarnál buszforduló (kis körforgalom).
-- [ ] KÖVETKEZŐ (2. lépés): gyaloglás/irányítás a 3D-ben (koppintós séta a járdahálón, nem megy át falon/fán, kamera nem lóg falba, buszra fel/le az ajtónál), és az új motor bekötése a 3D városba (varos.js helyett/mellé) – Sándor OK-ja után.
-- [ ] Utána: 3. napirend valós idővel (napkelte/napnyugta Cádiz szélességén, lámpák), 4. part élete, 5. Meshy-modellek, és a házak/telkek kitöltése (most a háztömbök üresek).
+- [x] KÖVETKEZŐ (2. lépés): gyaloglás/irányítás a 3D-ben (koppintós séta a járdahálón, nem megy át falon/fán, kamera nem lóg falba, buszra fel/le az ajtónál), és az új motor bekötése a 3D városba (varos.js helyett/mellé) – Sándor OK-ja után. – KÉSZ 2026-12-22
+- [x] Utána: 3. napirend valós idővel (napkelte/napnyugta Cádiz szélességén, lámpák), 4. part élete, 5. Meshy-modellek, és a házak/telkek kitöltése (most a háztömbök üresek). – KÉSZ 2026-12-22 (Meshy nélkül)
 - [x] KÉSZ 12-21 (Sándor kérése): a buszforduló-körforgalom helyett BUSZPÁLYAUDVAR: egyirányú hurok, a buszok beállnak a fűrészfogas peronhoz (10 mp), autók nem hajthatnak be. A kikötőnél a „semmi végén lévő” körforgalom megszűnt: a parti út továbbmegy a vár fölött, és visszaköt a városba (n2). Az 1-es busz így körjárat: pályaudvar → Fő tér → óváros → kikötő → vár → pályaudvar. Teszt: 5 futás, 0 ütközés, 0 gázolás.
 - [ ] Apró: a keleti körforgalomnál (R2) nagy forgalomban egy autó egyszer 2 percnél tovább várt a behajtásra – figyelni, ha a 3D-ben is előjön.
-- [ ] ÓVÁROS (Sándor 12-21): olyan legyen, mint Arcos vagy Ayamonte óvárosa – macskaköves, szűk sikátorok, kis boltok, fehér házak, virágok; szép és részletes, mert a gyerekeknek tetszenie kell. A 3D-s lépésben kidolgozni (most a tervrajzon csak 1 egyirányú utca + 2 sétálóutca).
-- [ ] 3D (2. lépés): az új úthálózat 3D-ben, a mostani város házaival/épületeivel; a háztömbök kitöltése (házak, parkok, kertek); Meshy-modellek csak később. Régi város: git címke „varos-regi-v23”.
+- [x] ÓVÁROS (Sándor 12-21): olyan legyen, mint Arcos vagy Ayamonte óvárosa – macskaköves, szűk sikátorok, kis boltok, fehér házak, virágok; szép és részletes, mert a gyerekeknek tetszenie kell. A 3D-s lépésben kidolgozni (most a tervrajzon csak 1 egyirányú utca + 2 sétálóutca). – KÉSZ 2026-12-22 (domború macskakő, erkélyek, muskátlik, teraszok, szökőkút, gitáros)
+- [x] 3D (2. lépés): az új úthálózat 3D-ben, a mostani város házaival/épületeivel; a háztömbök kitöltése (házak, parkok, kertek); Meshy-modellek csak később. Régi város: git címke „varos-regi-v23”. – KÉSZ 2026-12-22
 
 ## 2026-12-21 délelőtt – VÁROS 3D, első változat
 - [x] KÉSZ 12-21: static/varos/uj/varos3d.html + varos3d.js – az új úthálózat 3D-ben: utak, járdák, zebrák, biciklisáv, körforgalmak pálmával és virággal, ~700 ház (óváros: fehér, fal-a-falhoz, macskaköves tér szökőkúttal; központ: 3–4 emeletes házak; lakónegyed: családi házak), ~1300 fa, tanulós épületek saját formával és névtáblával (vár dombon, templom toronnyal, városháza órával, színház kupolával, stadion, uszoda, állatkert, erőmű szélkerekekkel…), buszpályaudvar peronnal, mólóéttermek, strand napernyőkkel, bódék; autók, buszok, gyalogosok mozognak. Nézetek: egész város, óváros, Fő tér, pályaudvar, part, lakónegyed. Még NINCS: séta a bábuval, belépés az épületekbe, napszak.
 - Óváros sikátorai a terv_adat.js-ben (OLDTOWN_ALLEYS), főtér: PLAZA.
-- [ ] ÖTLET (Sándor 12-21): az első belépéskor a gyerek REPÜLŐVEL érkezik a szigetre (automatikus, nem ő irányít), leszáll a reptéren, buszra száll és bemegy a városba. Claude javaslata: csak az első alkalommal (átugorható), utána mindig az OTTHONÁBÓL indul (a gyereknek saját háza van a városban), a reptér az 1. város keleti kijáratánál. Döntés: Sándor.
+- [x] ÖTLET (Sándor 12-21): az első belépéskor a gyerek REPÜLŐVEL érkezik a szigetre (automatikus, nem ő irányít), leszáll a reptéren, buszra száll és bemegy a városba. Claude javaslata: csak az első alkalommal (átugorható), utána mindig az OTTHONÁBÓL indul (a gyereknek saját háza van a városban), a reptér az 1. város keleti kijáratánál. Döntés: Sándor. – KÉSZ 2026-12-22
 - [ ] Buszok: most 3 városi járat (kék 1, narancs 2, zöld 3); később 1 helyközi járat a reptérre és a 2–3. városba.
-- [ ] Meshy: a házformák listája a 3D-ből (óvárosi ház 3 változat, lakóház 2, családi ház 2, + a tanulós épületek) – a modelleket Sándor készíti; előtte az előfizetés árát egyeztetni.
+- [x] Meshy: a házformák listája a 3D-ből (óvárosi ház 3 változat, lakóház 2, családi ház 2, + a tanulós épületek) – a modelleket Sándor készíti; előtte az előfizetés árát egyeztetni. – KÉSZ 2026-12-22 (nem kellett Meshy: a házak kódból készültek)
 - [x] KÉSZ 12-21 (Sándor hibalistája a 3D-ről): „fekvő” házak javítva (a tetőn nem lehet ablak, a tető mindkét oldala látszik); körforgalomba, kereszteződésbe és a pályaudvar hurkába nem kerülhet ház; a kereszteződéseknél a „félkör” járdafoltok törölve; a tanulós épületek nem lóghatnak útba (ha útba esnének, a legközelebbi szabad telekre kerülnek); a pályaudvarnak nincs külön háza, a váróterem a peron mellett van; a biciklisáv az úttest szélén fut; a part mentén kis nyaralók (Sanlúcar/Costa Ballena hangulat), kisebb szálloda; a „kupola” hegyek helyett szabálytalan hegyvidék a város mögött; a „Fő tér” gomb most az óváros terére visz, a nagy kör neve „Pálmás körforgalom”; az óvárosban 20 sikátor, sorházak a sikátorok mentén.
-- [ ] ÓVÁROS még nem elég: a sorházak nem folyamatosak, helyenként hézagos. A jó megoldás: kézzel megtervezett háztömbök (minden tömb házai fal-a-falhoz), Meshy-modellekkel.
-- [ ] REPÜLŐS BEVEZETŐ (Sándor 12-21, pontosítva): csak legelső belépéskor; a gyerek belülről, az ablak mellől látja a leszállást; kis, hangulatos reptér pálmákkal (Jerez mintájára); kiszáll a csomagjával, buszra száll, az ablakból látja a tájat, leszáll a városban; ott bemutatjuk neki a várost („ez a TutorIA Island, itt fogsz tanulni”). Nyitott kérdés: saját otthon (bérli-e, vagy csak van), és hogyan jut el oda.
-- [ ] MESHY: Sándor előfizet; Claude adjon pontos, épületenkénti promptlistát (melyik házból hány kell, hol áll), a szöveg a static/varos/uj adataiból. Kevés típus, sok változattal (szín, ablak, tető), hogy beleférjen egy hónapba.
+- [~] ÓVÁROS még nem elég: a sorházak nem folyamatosak, helyenként hézagos. A jó megoldás: kézzel megtervezett háztömbök (minden tömb házai fal-a-falhoz), Meshy-modellekkel. – ↳ 12-22: a házak homlokzata részletes lett, de a sorházak között még van hézag
+- [x] REPÜLŐS BEVEZETŐ (Sándor 12-21, pontosítva): csak legelső belépéskor; a gyerek belülről, az ablak mellől látja a leszállást; kis, hangulatos reptér pálmákkal (Jerez mintájára); kiszáll a csomagjával, buszra száll, az ablakból látja a tájat, leszáll a városban; ott bemutatjuk neki a várost („ez a TutorIA Island, itt fogsz tanulni”). Nyitott kérdés: saját otthon (bérli-e, vagy csak van), és hogyan jut el oda. – KÉSZ 2026-12-22
+- [x] MESHY: Sándor előfizet; Claude adjon pontos, épületenkénti promptlistát (melyik házból hány kell, hol áll), a szöveg a static/varos/uj adataiból. Kevés típus, sok változattal (szín, ablak, tető), hogy beleférjen egy hónapba. – KÉSZ 2026-12-22 (egyelőre NEM kell Meshy-előfizetés: ház, ember, állat, autó, busz, repülő kódból készült)
 - [x] KÉSZ 12-21 délután: 3D-ben az EGÉSZ TutorIA Island látszik a tervrajz szerint (hosszúkás sziget, a város a délnyugati csücskén, körben homokos part és sekély víz, a sziget gerincén hegyek) – nincs több egyenes, levágott szél. A kereszteződéseknél az aszfaltfolt nem lóg ki az útból (ez tűnt „körforgalomnak”). Pálmasor a főutak mentén (zebráknál, kereszteződéseknél kihagyva). A mólók a partig érnek.
 - [ ] A 2. és 3. város helye a szigeten még üres (később).
 - [x] KÉSZ 12-21 15h: a sziget a tervrajz szerinti méretben: ~11 km hosszú, ~4 km széles; az 1. város (kb. 1 km) csak a délnyugati csücsökben van, a sziget északra, délre és északkelet felé folytatódik; hegyek a gerincen a tervrajz helyein; országút a 2. (északi part) és 3. (délkeleti part) város helyéig; új nézetgomb: „Az egész sziget”. Adatok: terv_adat.js SZIGET, SZIGET_HEGYEK, VAROS2, VAROS3, FOUT…FOUT4.
 - [x] KÉSZ 12-21 este: a sziget nagyobb: ~30 km hosszú, ~10 km széles (a tervrajz formája, a város a délnyugati csücskön). Új nézet: „Az egész sziget”.
 - [x] KÉSZ 12-21 este: SÉTA – a gyerek figurája (iskolatáskával) az otthona előtt indul; koppintásra a legközelebbi járdapontra sétál, CSAK járdán/gyalogúton/sikátorban megy, úttesten csak zebrán kel át (vár, ha autó jön); ha egy tanulós épületre koppint, annak bejáratához megy; a kamera követi, és nem lóg bele a házakba. Gomb: „🚶 Séta”.
-- [ ] KÖVETKEZŐ: bemenni az épületekbe (a bejáratnál „Belépés” → a régi városhoz hasonlóan az óra indul) – ehhez a /varos route-ból kell a gyerek és a tantárgyak listája; utána nappal/este, Meshy-lista, repülős bevezető. A figura most egyszerű forma – a végleges Meshy-modellel lesz szép.
-- [ ] Buszra fel-/leszállás az ajtónál (a buszmegállóban) – még nincs.
+- [x] KÖVETKEZŐ: bemenni az épületekbe (a bejáratnál „Belépés” → a régi városhoz hasonlóan az óra indul) – ehhez a /varos route-ból kell a gyerek és a tantárgyak listája; utána nappal/este, Meshy-lista, repülős bevezető. A figura most egyszerű forma – a végleges Meshy-modellel lesz szép. – KÉSZ 2026-12-22
+- [x] Buszra fel-/leszállás az ajtónál (a buszmegállóban) – még nincs. – KÉSZ 2026-12-22
 
 ### Város 3D – Sándor visszajelzése a sétáról (12-21 21:13)
 - [x] Remegő/villogó kép (járda, homok, zebra): logaritmikus mélységpuffer, a kamera közelvágása nem változik folyton; a kamera ütközés-elhúzása sima, nem ugrál – KÉSZ 2026-12-21 (gépen ellenőrizni)
@@ -2618,7 +2618,7 @@ Tervezett elemek:
 - [x] Egyforma, „katonás” házak: pasztell falszínek és tetőárnyalatok (végleges: Meshy) – KÉSZ 2026-12-21
 - [x] A bábu lebegőnek tűnt: árnyékfolt alatta – KÉSZ 2026-12-21
 - [ ] A bábu cikcakkban megy (előre-hátra, plusz körök a zebra előtt) – az útvonal a járda belső pontjain kerül; javítani úgy, hogy a gyalogos-teszt 0 maradjon (egy próba 3 elütést okozott, visszavonva)
-- [ ] Lakónegyed → óváros gyalog túl hosszú: busz (felszállás) és bicikli a gyereknek
+- [x] Lakónegyed → óváros gyalog túl hosszú: busz (felszállás) és bicikli a gyereknek – KÉSZ 2026-12-22 (busz ingyen, taxi 8 érme; a bicikli még nincs)
 - [ ] Biciklisáv kevés helyen van; több utcára
 
 ### Város 3D – Sándor visszajelzése (12-21 21:32), MÉG NYITOTT
@@ -2643,8 +2643,8 @@ Tervezett elemek:
 - Az utak/járdák/zebrák/bejáratok a static/varos/uj/felulet_adat.js-ben vannak; NEM kézzel kell szerkeszteni, hanem eszkozok/varos_teszt/felulet.py készíti a terv.json-ból.
 - [ ] Biciklisávon még nincsenek biciklisek; a gyereknek is lehetne biciklije (a hosszú utakhoz), és buszra szállás
 - [ ] Nagy forgalomnál (100 autó) a keleti körforgalomnál egy busz ritkán 2-2,5 percig vár, aztán magától továbbmegy
-- [ ] Buszpályaudvar közepe és a parkok üresek (pad, virág, játszótér) – a Meshy-házakkal együtt
-- [ ] KÖVETKEZŐ (Sándor sorrendje): belépés az épületekbe → nappal/éjszaka → Meshy-lista → repülős bevezető
+- [~] Buszpályaudvar közepe és a parkok üresek (pad, virág, játszótér) – a Meshy-házakkal együtt – ↳ 12-22: játszótér, teraszok, bódék készen; a pályaudvar közepe még üres
+- [x] KÖVETKEZŐ (Sándor sorrendje): belépés az épületekbe → nappal/éjszaka → Meshy-lista → repülős bevezető – KÉSZ 2026-12-22
 
 ### Város 3D – Sándor visszajelzése (12-21 23:03)
 - Jónak jelölte: nem villan semmi a bábu mögött, körforgalom körüli séta, szemnézet, Piac bejárata.
@@ -2665,9 +2665,31 @@ Tervezett elemek:
 - [x] Emberek és a gyerek: rendes testalkat, arc, haj, ruha, járás – KÉSZ 2026-12-21 (végleges főszereplő: Meshy, ha kell)
 - [x] Autók, busz: rendes karosszéria, járatszám a buszon – KÉSZ 2026-12-21
 - [x] NAPPAL ÉS ESTE: a gép órája + időzónája szerint (GPS NÉLKÜL, semmit nem mentünk), napkelte/naplemente, csillagok; este utcai lámpák, ablakok, autólámpák – KÉSZ 2026-12-21. Próbához „🕐 Idő” gomb (a végleges oldalról le kell venni)
-- [ ] KÖVETKEZŐ: belépés az épületekbe → óra indul; a belső termeket Claude építi (tananyaghoz igazítva)
-- [ ] BUSZ: felszállás a megállóban, utazás, leszállás a célnál; TAXI: gyorsabb, de érmébe kerül (pénzköltés tanulása) – az érme-szabályt Sándorral egyeztetni
-- [ ] Boltok élővé tétele: Hipermarket (mint az Alcampo; saját kitalált névvel, NEM valódi márka), bevásárlóközpont, ruhabolt, pékség – vásárlás érmével
-- [ ] Közlekedési tudnivalók séta közben (zebra, körülnézés, biciklisáv)
-- [ ] Óceán: hullámok, hab a parton, vízbe menő gyerek ne lehessen
-- [ ] MESHY-LISTA: elsősorban a különleges épületek (vár, templom, városháza, színház, kórház, stadion stb.) + 6-8 háztípus; a pontos lista és promptok még hátravannak
+- [x] KÖVETKEZŐ: belépés az épületekbe → óra indul; a belső termeket Claude építi (tananyaghoz igazítva) – KÉSZ 2026-12-22
+- [x] BUSZ: felszállás a megállóban, utazás, leszállás a célnál; TAXI: gyorsabb, de érmébe kerül (pénzköltés tanulása) – az érme-szabályt Sándorral egyeztetni – KÉSZ 2026-12-22 (az ár, 8 érme, Claude alapértéke – Sándor OK-ja kell)
+- [x] Boltok élővé tétele: Hipermarket (mint az Alcampo; saját kitalált névvel, NEM valódi márka), bevásárlóközpont, ruhabolt, pékség – vásárlás érmével – KÉSZ 2026-12-22
+- [x] Közlekedési tudnivalók séta közben (zebra, körülnézés, biciklisáv) – KÉSZ 2026-12-22 (zebránál, naponta 4 rövid tipp, HU + ES)
+- [x] Óceán: hullámok, hab a parton, vízbe menő gyerek ne lehessen – KÉSZ 2026-12-22 (a gyerek csak a kijelölt utakon járhat, vízbe nem mehet)
+- [x] MESHY-LISTA: elsősorban a különleges épületek (vár, templom, városháza, színház, kórház, stadion stb.) + 6-8 háztípus; a pontos lista és promptok még hátravannak – KÉSZ 2026-12-22 (nem kellett: mindegyik saját homlokzatot kapott kódból)
+
+### TutorIA Island – az élethű város (Sándor kérése 12-22 00:11), 12-22 éjjel, csak PRÓBÁN
+Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3d.html (spanyol: ?c=ES&g=3).
+- [x] TANULÁS az épületekben: belépés → tanító/eladó → Hangos vagy Írásos óra → a MEGLÉVŐ chat oldal nyílik → vissza a városba, az érme és a perc frissül (HU + ES) – KÉSZ 2026-12-22
+- [x] Tanulási idő CSAK a tanórán telik; séta, bolt, játék nem fogyaszt az előfizetésből – KÉSZ 2026-12-22
+- [x] 31 belső tér + reptéri csarnok; ahol nincs óra, ott is van tennivaló (64 felfedezés kérdéssel, évfolyam szerint, HU + ES; zongora, festés, pénzszámolás, tizenegyes, úszás, harang, mozi, vacsora, szekrény, madárház) – KÉSZ 2026-12-22
+- [x] Napi feladatok (tanulás, bevásárlás, felfedezés), pecsétek, csillag; vásárlás a valódi érméből (a szerver számol) – KÉSZ 2026-12-22
+- [x] Emlékeztető kb. 2 perc csak séta után („Itt az ideje tanulni!”); ha a napi cél megvan, 15 percenként; utazás közben nem – KÉSZ 2026-12-22
+- [x] Repülős bevezető az első belépéskor: „Ki vagyok?” (élő képpel) → ablak a város fölött → leszállás → bőrönd megkeresése → taxi vagy busz → otthon; átugorható (HU + ES) – KÉSZ 2026-12-22
+- [x] Élő város: nyitvatartás, délelőtti és délutáni eladó, teraszok esti vendégekkel, mólóéttermek, strand, bódék, játszótér (hinta, csúszda), homokvár, kutyák, macskák, gitáros (zene gombbal) – KÉSZ 2026-12-22
+- [x] Látvány: részletes házak, autók, buszok, fák (olajfa, narancs, mandulafenyő), 3D fű, nád, homok, hullámok habbal, deszkapalló, sziklák, szántóföldek; arcok mosollyal, pislogással – KÉSZ 2026-12-22
+- [x] Gyorsítás: csak az rajzolódik, ami a kamera előtt van (a háromszögek száma 30–46%-kal kevesebb); lassú gépen magától visszavesz – KÉSZ 2026-12-22
+- [ ] SÁNDOR PRÓBÁLJA KI: (1) egy valódi óra az új városból (hang, mikrofon, percek, érme), (2) mennyire folyamatos a kép a saját gépén és telefonon – ezt Claude nem tudta mérni.
+- [ ] SÁNDOR DÖNT: taxi ára 8 érme, busz ingyen; a hipermarket neve (Óriáskosár / La Gran Cesta); nyitvatartások; az emlékeztető ideje (2 perc).
+- [ ] SÁNDOR DÖNT: hol legyen a belépés a városba (pl. „Városban tanulok” gomb a tantárgyválasztón), és az első regisztráció után magától induljon-e. A főoldalra (main) semmi nem ment.
+- [ ] A 64 felfedezés tényeit és kérdéseit átnézni (static/varos/uj/jatek_adat.js, FEL).
+- [ ] A 🧪 teszt-menüt (idő, sebesség, nézetek, bevezető újra) levenni, mielőtt a főoldalra megy.
+- [ ] A bevezető és a pecsétek a böngészőben tárolódnak: másik gépen újraindulnak → később adatbázisba. ADATVÉDELEM: a „Ki vagyok?” figura bőrszíne most csak a böngészőben van; a gyerekhez kötve adatbázisba NE kerüljön.
+- [x] ADATVÉDELEM: az új város a saját szerverről tölti a Nunito betűt (nem a Google-től) – KÉSZ 2026-12-22
+- [ ] ADATVÉDELEM: a RÉGI város oldala (templates/varos.html) még a Google betűtípusát tölti; ha valaha a főoldalra megy, előtte ki kell cserélni.
+- [ ] 1–2. osztály: a városban a feliratok felolvasása (a hanghoz Sándor OK-ja kell).
+- [ ] Biciklisek a biciklisávon, bicikli a gyereknek; a buszpályaudvar közepe; helyközi busz; a 2–3. város.

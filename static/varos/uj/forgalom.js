@@ -7,7 +7,7 @@
   function Forgalom(G, T, opt) {
     opt = opt || {}; let seed = opt.seed || 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const U = G.util, L = G.lanes, dist = U.dist;
-    const CAR_LEN = 4.4, BUS_LEN = 11, GAP = 2.2;
+    const CAR_LEN = 4.4, BUS_LEN = 11, GAP = 2.2; const api = {elenk: 1}; // elenk: napszak szerinti élénkség (0–1)
     // ---- kereszteződés-ütközések előre kiszámolva: két ív ütközik, ha metszik egymást vagy ugyanabba a sávba futnak ----
     const conflicts = new Map();
     function crosses(a, b) { for (let i = 0; i < a.pl.length; i++) for (let j = 0; j < b.pl.length; j++) if (dist(a.pl[i], b.pl[j]) < 3.4) return true; return false; }
@@ -68,9 +68,20 @@
     const peds = [];
     const okB = G.buildings.map((b, i) => i).filter(i => G.walk.comp[G.buildings[i].node] === G.walk.comp[G.buildings[0].node] || true);
     function newPed() { const from = Math.floor(rnd() * G.buildings.length); const p = {id: peds.length, at: G.buildings[from].node, b: from, path: null, k: 0, t: 0, p: W.nodes[G.buildings[from].node].slice(), v: 1.2 + rnd() * .4, inside: rnd() * 30, col: ['#2b4c7e', '#a33', '#2a7a4a', '#7a4a2a', '#5a3d8a'][Math.floor(rnd() * 5)], cross: null}; peds.push(p); return p; }
+    // ---- SOFŐR: aki a munkahelyéhez vagy egy bolthoz ért, kiszáll, bemegy, majd visszajön, és csak akkor indul tovább ----
+    const jarN = (() => { const m = new Map(); return sp => { if (m.has(sp)) return m.get(sp); let b = -1, bd = 14; W.nodes.forEach((q, i) => { if (G.walk.comp[i] !== G.walk.comp[G.buildings[0].node]) return; const d = dist(q, sp.pos); if (d < bd && wadj[i].some(([, li]) => W.links[li].type === 'jarda')) { bd = d; b = i; } }); m.set(sp, b); return b; }; })();
+    const ajtoja = v => [v.c[0] + v.r[0] * 1.6, v.c[1] + v.r[1] * 1.6];
+    function kiszall(v) { if (v.goal === null || v.taxi) return; iranyba(v); const n = jarN(v.parked); if (n < 0) return; const p = peds.find(p => !p.player && !p.sofor && p.inside > 0 && !p.elo); if (!p) return; const b = G.buildings[v.goal], ut = walkPath(n, b.node); if (!ut || !ut.length || ut.reduce((a, k) => a + W.links[k.link].len, 0) > 170) return;
+      const a = ajtoja(v); Object.assign(p, {sofor: v, autoN: n, at: n, to: v.goal, path: ut, k: 0, t: 0, inside: 0, vissza: false, p: a.slice(), pos: null, elo: {a, b: W.nodes[n].slice(), t: 0}}); v.sofor = p; v.sofT = 0; v.wait = 1e9; stats.soforok = (stats.soforok || 0) + 1; }
+    function beszall(p) { const v = p.sofor; if (v) { v.sofor = null; v.wait = .8; } const x = Math.floor(rnd() * G.buildings.length); Object.assign(p, {sofor: null, vissza: false, elo: null, path: null, at: G.buildings[x].node, b: x, to: x, inside: 15 + rnd() * 60, vis: false}); }
+    // ---- TAXI és BUSZ a gyereknek: valódi jármű viszi, a közlekedési szabályok szerint ----
+    let taxi = null; function atrak(v, sp) { const a = onLane[v.lane], i = a.indexOf(v); if (i >= 0) a.splice(i, 1); if (v.parked) v.parked.used = null; if (v.target) v.target.used = null; Object.assign(v, {lane: sp.lane, s: sp.s, lat: sp.lat, parked: sp, target: null, path: null, pi: 0, v: 0, szog: 0, ki: null, wait: 1e9, cel: null, commit: null, resv: null}); sp.used = v; onLane[sp.lane].push(v); iranyba(v); }
+    function taxiUt(tol, ig) { if (!taxi) return null; const jo = q => spots.filter(p => usable(p) || p.used === taxi).map(p => [dist(p.pos, q), p]).sort((a, b) => a[0] - b[0]), A = jo(tol).slice(0, 7), B = jo(ig).slice(0, 9); let k = null; for (const [da, a] of A) for (const [db, b] of B) { if (a === b || a.szom.includes(b)) continue; const r = pathTo(a.lane, b.lane); if (!r || (r.length === 1 && b.s <= a.s + 2 * PLEN + 3)) continue; const h = r.reduce((x, l) => x + L[l].len, 0), c = da * 3 + db * 3 + h * .4; if (!k || c < k.c) k = {c, a, b, h}; } if (!k) return null; atrak(taxi, k.a); k.b.used = taxi; taxi.cel = k.b; taxi.wait = 1; taxi.megjott = false; return {v: taxi, tol: k.a.pos, ig: k.b.pos, h: k.h}; }
+    function buszUt(tol, ig) { let k = null; G.bus.forEach(l => (l.stops || []).forEach((a, i) => { const da = dist(a.p, tol); if (da > 260) return; l.stops.forEach((b, j) => { if (i === j) return; const c = da + dist(b.p, ig) + ((j - i + l.stops.length) % l.stops.length) * 9; if (!k || c < k.c) k = {c, l, a, b}; }); })); return k ? {line: k.l, a: k.a, b: k.b, buszok: vehicles.filter(v => v.kind === 'busz' && v.line === k.l)} : null; }
+    const allB = (v, st) => v.lane === st.lane && Math.abs(v.s - st.s) < .9 && v.v < .3;
     // ---- autó: következő cél ----
     function depart(v) {
-      const target = v.goal === null ? work[Math.floor(rnd() * work.length)] : v.home; const sp = freeSpot(target); if (!sp) { v.wait = 5; return; }
+      if (!v.taxi && rnd() > api.elenk) { v.wait = 8 + rnd() * 25; return; } const target = v.goal === null ? work[Math.floor(rnd() * work.length)] : v.home; const sp = v.cel || (v.taxi ? null : freeSpot(target)); if (!sp) { v.wait = 5; return; }
       const r = pathTo(v.lane, sp.lane); if (!r) { v.wait = 10; return; }
       if (r.length === 1 && sp.s <= v.s + 2 * PLEN + 3) { v.wait = 5; return; }
       const behind = (lid, extra) => onLane[lid].some(o => o !== v && !o.parked && ((lid === v.lane && o.s < v.s + o.len && v.s - o.s < 22) || (lid !== v.lane && L[lid].len - o.s + extra < 22)));
@@ -128,6 +139,7 @@
       v.lane = id; onLane[id].push(v); if (L[id].type === 'gyuru') v.commit = null; if (v.resv === id) { v.resv = null; v.resvT = 0; } const nl = L[id]; if (nl.type !== 'sav' && nl.type !== 'gyuru') { if (!occ.has(id)) occ.set(id, new Set()); occ.get(id).add(v); } }
     // ---- létrehozás ----
     const nCars = opt.cars || 60;
+    { const c = newCar(HOME); if (c) { c.home = HOME; c.taxi = true; c.col = '#f6f6f2'; c.wait = 1e9; onLane[c.lane].push(c); taxi = c; } }
     for (let i = 0; i < nCars; i++) { const c = newCar(rnd() < .75 ? HOME : work[Math.floor(rnd() * work.length)]); if (c) { c.home = HOME; onLane[c.lane].push(c); } }
     G.bus.forEach((line, li) => { for (let k = 0; k < 2; k++) { const b = newBus(line, k * 1.5 + li * 0.4 + 0.2); onLane[b.lane].push(b); } });
     for (let i = 0; i < (opt.peds || 70); i++) newPed();
@@ -159,7 +171,9 @@
           if (p.t > 0 && !p.zeb && p.pending !== null && p.pending !== undefined && p.path[p.k]) { // séta közben új cél: azonnal fordul, nem megy el a szakasz végéig
             const st = p.path[p.k], from = p.k ? p.path[p.k - 1].n : p.at, np = walkPath(st.n, p.pending); if (np) { if (np.length && np[0].n === from) { p.at = st.n; p.path = np; p.t = 1 - p.t; } else { p.at = from; p.path = [st].concat(np); } p.k = 0; p.pending = null; } }
           if (p.t === 0 && p.pending !== null && p.pending !== undefined) { p.at = p.k ? p.path[p.k - 1].n : p.at; p.path = walkPath(p.at, p.pending); p.k = 0; p.pending = null; if (!p.path || !p.path.length) { p.path = null; return; } } }
-        if (p.inside > 0 && !p.player) { p.inside -= dt; if (p.inside <= 0) { let to; do { to = Math.floor(rnd() * G.buildings.length); } while (to === p.b); p.path = walkPath(p.at, G.buildings[to].node); p.k = 0; p.t = 0; p.to = to; if (!p.path) p.inside = 20; } p.vis = false; return; }
+        if (p.elo) { const e = p.elo, h = dist(e.a, e.b) || .01; e.t += p.v * dt / h; const t = Math.min(1, e.t); p.p = [e.a[0] + (e.b[0] - e.a[0]) * t, e.a[1] + (e.b[1] - e.a[1]) * t]; p.dir = [e.b[0] - e.a[0], e.b[1] - e.a[1]]; p.vis = true; p.megy = true; p.typ = 'jarda'; p.zeb = false; if (e.t >= 1) { p.elo = null; if (e.vege) beszall(p); } return; }
+        if (p.inside > 0 && !p.player) { p.inside -= dt; if (p.inside <= 0 && p.sofor) { p.path = walkPath(p.at, p.autoN); p.k = 0; p.t = 0; p.vissza = true; if (!p.path) beszall(p); p.vis = false; return; } if (p.inside <= 0 && rnd() > api.elenk) p.inside = 8 + rnd() * 25; if (p.inside <= 0) { let to; do { to = Math.floor(rnd() * G.buildings.length); } while (to === p.b); p.path = walkPath(p.at, G.buildings[to].node); p.k = 0; p.t = 0; p.to = to; if (!p.path) p.inside = 20; } p.vis = false; return; }
+        if (p.sofor && p.vissza && (!p.path || p.k >= p.path.length)) { p.vis = true; p.path = null; p.elo = {a: W.nodes[p.autoN].slice(), b: ajtoja(p.sofor), t: 0, vege: true}; return; }
         p.vis = true; if (!p.player && (!p.path || p.k >= p.path.length)) { p.at = G.buildings[p.to].node; p.b = p.to; p.inside = 10 + rnd() * 60; return; }
         const st = p.path[p.k], a = W.nodes[p.k ? p.path[p.k - 1].n : p.at], b = W.nodes[st.n], seg = dist(a, b) || .01; const z = zebraOfLink.get(st.link);
         if (z && p.t === 0) { // zebrán csak akkor lép le, ha nincs közel autó
@@ -171,7 +185,7 @@
       kikerul(dt);
       // járművek
       vehicles.forEach(v => {
-        if (v.parked) { v.wait -= dt; if (v.wait <= 0) depart(v); return; }
+        if (v.parked) { v.wait -= dt; if (v.sofor) { v.sofT += dt; if (v.sofT > 480) { const p = v.sofor; beszall(p); } } if (v.wait <= 0) depart(v); return; }
         // foglalás feloldása: ha a megálló vonal előtt áll 2 mp-nél tovább, elengedi az ívet (ne zárja el a többieket)
         if (v.resv !== undefined && v.resv !== null && v.lane !== v.resv) { if (v.v < .2) { v.resvT = (v.resvT || 0) + dt; if (v.resvT > 2) { const o = occ.get(v.resv); if (o) o.delete(v); v.resv = null; v.resvT = 0; } } else v.resvT = 0; }
         const l = L[v.lane];
@@ -188,7 +202,7 @@
         // busz: megálló
         if (v.kind === 'busz') { const st = (v.line.stops || []).find(st => st.lane === v.lane && st.s > v.s && !v.served.has(st)); if (st) { const g = st.s - v.s; dT = Math.min(dT, g); if (g < .6 && v.v < .3) { v.stopT += dt; if (v.stopT > (st.allomas ? 10 : 4)) { v.served.add(st); v.stopT = 0; stats.busStops++; } } } }
         // parkolás: a célhely előtt lassít, odaáll
-        if (v.target && v.pi === v.path.length - 1) { const g = v.target.s - v.s; dT = Math.min(dT, g); if (g < .8 && v.v < .5) { v.s = v.target.s; v.parked = v.target; v.target = null; v.path = null; v.v = 0; v.lat = v.parked.lat; v.szog = 0; v.wait = 20 + rnd() * 60; stats.arrived++; return; } }
+        if (v.target && v.pi === v.path.length - 1) { const g = v.target.s - v.s; dT = Math.min(dT, g); if (g < .8 && v.v < .5) { v.s = v.target.s; v.parked = v.target; v.target = null; v.path = null; v.v = 0; v.lat = v.parked.lat; v.szog = 0; v.wait = 20 + rnd() * 60; stats.arrived++; if (v.taxi) { v.wait = 1e9; v.cel = null; v.megjott = true; v.goal = null; } else kiszall(v); return; } }
         const want = Math.min(vmax, Math.sqrt(Math.max(0, 2 * 4 * (d - GAP))), (dT < .35 ? 0 : Math.sqrt(4 * dT))); // biztonságos megállási távolság; célhelyre pontosan odaáll
         v.v = want > v.v ? Math.min(want, v.v + 2.5 * dt) : Math.max(want, v.v - 7 * dt);
         if (v._zebra && v.v < .2) stats.zebraStops++;
@@ -207,7 +221,7 @@
     function checkCollisions() { const mv = vehicles.filter(v => v.p); for (let i = 0; i < mv.length; i++) for (let j = i + 1; j < mv.length; j++) { const a = mv[i], b = mv[j]; if (dist(a.p, b.p) > 14) continue; if (!sep(corners(a), corners(b))) stats.collisions.push({t: Math.round(time * 10) / 10, a: a.id, b: b.id, p: a.p.map(Math.round), la: L[a.lane].type, lb: L[b.lane].type}); } }
     function addPlayer(node) { const p = {id: peds.length, player: true, at: node, path: null, k: 0, t: 0, p: W.nodes[node].slice(), v: 3.2, inside: 0, col: '#e84a5f', pending: null, vis: true}; peds.push(p); return p; }
     function goTo(p, node) { if (node === p.at && !p.path) return; p.pending = node; }
-    return {step, vehicles, peds, zebra, spots, stats, checkCollisions, corners, addPlayer, goTo, get time() { return time; }};
+    Object.assign(api, {step, vehicles, peds, zebra, spots, stats, checkCollisions, corners, addPlayer, goTo, taxiUt, buszUt, allB, get taxi() { return taxi; }}); Object.defineProperty(api, 'time', {get: () => time}); return api;
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = Forgalom; else root.Forgalom = Forgalom;
 })(this);
