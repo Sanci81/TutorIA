@@ -343,6 +343,10 @@ class ChildLearningTime(Base):
     szerver_perc: Mapped[float | None] = mapped_column(Float, nullable=True)
     utolso_lepes: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True)
+    # NAPI ÉRME (2026-12-23): ha ennél az óránál kapta meg a gyerek a nap első
+    # valódi tanulásáért járó érmét, itt áll, mennyit. Így naponta és
+    # tantárgyanként pontosan egyszer jár, és a puszta megnyitásért soha.
+    napi_erme: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -1490,7 +1494,9 @@ def ensure_learning_time_szerver_columns() -> None:
     for sql in ("ALTER TABLE child_learning_time ADD COLUMN IF NOT EXISTS "
                 "szerver_perc FLOAT",
                 "ALTER TABLE child_learning_time ADD COLUMN IF NOT EXISTS "
-                "utolso_lepes TIMESTAMP WITH TIME ZONE"):
+                "utolso_lepes TIMESTAMP WITH TIME ZONE",
+                "ALTER TABLE child_learning_time ADD COLUMN IF NOT EXISTS "
+                "napi_erme INTEGER"):
         try:
             with _get_engine().begin() as conn:
                 conn.execute(text(sql))
@@ -3091,6 +3097,37 @@ def end_learning_session(session_id: int, minutes: float,
         return False
     finally:
         db.close()
+
+
+def napi_erme_ad(session_id: int, perc_hatar: float, erme: int) -> int:
+    """A nap első valódi tanulásáért járó érme – ha most érte el a határt.
+
+    Az óra tantárgyából MA összegyűlt perceket nézi. Ha elérik a `perc_hatar`-t,
+    és ma ebből a tantárgyból még nem járt érme, megjegyzi az óra sorában és
+    jóváírja. Visszaadja a jóváírt érmét (0, ha most nem járt)."""
+    db = _session()
+    try:
+        ora = db.get(ChildLearningTime, session_id)
+        if not ora:
+            return 0
+        sorok = db.scalars(select(ChildLearningTime).where(
+            ChildLearningTime.child_id == ora.child_id,
+            ChildLearningTime.date == ora.date,
+            ChildLearningTime.subject == ora.subject)).all()
+        if sum(float(r.minutes or 0.0) for r in sorok) < perc_hatar:
+            return 0
+        if any(int(r.napi_erme or 0) > 0 for r in sorok):
+            return 0
+        gyerek = ora.child_id
+        ora.napi_erme = int(erme)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+    add_coins_wallet(gyerek, int(erme))
+    return int(erme)
 
 
 def get_learning_time_today(

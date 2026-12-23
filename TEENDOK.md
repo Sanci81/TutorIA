@@ -2752,3 +2752,21 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - Minden módosítás után FIX NÉLKÜL is be kell tölteni (toltido.py), nem csak teszt-módban.
 - Ha az úthálózat változik: `felulet.py`, majd `elore.py`, utána `sim_test.js`, `ped_test.js`, `lampa_test.js`.
 - Ha felolvasott szöveg változik: `hangok.py`, majd `hang_keszit.py`.
+
+### Tanítás és városi javítások – Sándor átnézése (12-23 11:07, 10 kép + 2 EU-s levél), csak PRÓBÁN, minden HU + ES
+**1. rész: TANÍTÁS (KÉSZ 2026-12-23):**
+- [x] ROSSZ VÁLASZTÓS FELADAT („Melyik szó jelenti azt, hogy iskola?” → messze / skuola / város): a hibát NEM a tanár, hanem a program saját pótló utasítása okozta („ugyanazon a nyelven írd, mint a kérdést”). Nyelvórán a pótolt lehetőségek most a tanult nyelven készülnek – KÉSZ 2026-12-23
+- [x] FELADAT-LEKTOR: a választós, igaz/hamis, csoportosítós és párosítós feladatot egy második AI-hívás átnézi, MIELŐTT a gyerek látja (rossz megoldás, rossz szó, két jó válasz). Javít, vagy a hibás feladat elmarad. Kapcsoló: `FELADAT_LEKTOR` (a próbán alapból be; a fő oldalon csak `FELADAT_LEKTOR=1` esetén). A naplóban: `[FELADAT-LEKTOR]` – KÉSZ 2026-12-23
+- [x] GYENGE ÁBRA („térképvázlat” egymásra csúszó feliratokkal): az AI által rajzolt ábrák az óra újranyitásakor visszajöttek; most ott is ki vannak szűrve – KÉSZ 2026-12-23
+- [x] HÁROM ÚJ FELADATTÍPUS (Feladat-próba neve): `alaprajz` (lakás alaprajza; HU 1–4., ES 1–4.), `terkepjel` (térképjelek, színek, égtájak; HU + ES 2–6.), `varosom` (a városom nyelvórán, útbaigazítással; angol, német, spanyol, francia, HU + ES 1–6.). Mindkét tananyagban szerepel a téma – KÉSZ 2026-12-23
+- [x] 10 ÉRME csak valódi tanulás után: 5 perc óra kell hozzá, tantárgyanként naponta egyszer (eddig a feladat puszta megnyitásáért is járt). Új oszlop: `child_learning_time.napi_erme` (magától létrejön) – KÉSZ 2026-12-23
+- [ ] KÉT HANGHIBA, Sándor OK-jára vár: (1) „8200 – 200” mínusz nélkül hangzik el; (2) a magyar „is” szót „iz”-nek ejti, mert a program angolnak jelöli. A terv: hang.py és app.py `_mark_foreign_segments`.
+- [ ] A TANÁR (modell): marad a GPT-5.4 mini. A Luna olcsóbb, de óránként több apró hibája volt; a feladat-lektorral együtt újra megmérhető (`tanar_teszt`, kb. 2–3 dollár, csak Sándor OK-jával).
+- [ ] KIPRÓBÁLNI: egy angolóra és egy környezetóra a próbán (új feladatok, nincs rossz lehetőség), HU + ES.
+
+**EU-s jogi válasz (Your Europe Advice, megjött 12-23):**
+- [x] Ár euróban elég (a magyar fogyasztónak sem kell forint), de mindig a TELJES, áfás ár álljon ott – ezzel a fix155 és fix157 „forint ár?” kérdése LEZÁRVA 2026-12-23
+- [ ] ELÁLLÁS: az arányos díj az ELTELT IDŐ szerint megy (így van az ÁSZF-ben is). A fix155–fix158 szakasz PERC-alapú számítása (felhasznált perc / csomag perc) ELAVULT, ne abból készüljön a program.
+- [ ] A magyar korhatár 16 év: a szülő járul hozzá (nálunk így van). A számlákat a törvényi ideig fióktörlés után is meg kell őrizni (fix158).
+- [ ] EMLÉKEZTETŐ E-MAIL: csak semleges rendszerüzenet lehet, reklám nélkül. A mostani szöveg („Hiányzik, hogy együtt tanuljunk…”) hívogató → Sándor döntsön: semleges szöveg VAGY külön feliratkozó pipa. A fő oldalra addig ne menjen.
+- [ ] Új jogi kérdések elküldése: jogi/yea_varos.txt (átírva 2026-12-23).

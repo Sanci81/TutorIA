@@ -8129,6 +8129,27 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
                 "sebesseg": ("Út, idő, sebesség", ""), "suruseg": ("Sűrűség", "")}[tipus][1 if es_tanterv else 0]
         return {"tipus": tipus, "kor": max(3, min(6, kor)), "kerdes": _rov(adat.get("kerdes"), 120) or kerd}
 
+    # ══ fix369 (2026-12-23): alaprajz, terkepjel (HU + ES), varosom (nyelvórán, mindkét oldalon).
+    #    A helyes választ a felület számolja ki a rajzból – a tanár csak a típust adja. ══
+    if tipus in ("alaprajz", "terkepjel", "varosom"):
+        try:
+            kor = int(adat.get("kor") or 0)
+        except (TypeError, ValueError):
+            kor = 0
+        kerd = {"alaprajz": ("Olvassuk az alaprajzot!", "¡Leemos el plano!"),
+                "terkepjel": ("Olvassuk a térképet!", "¡Leemos el mapa!"),
+                "varosom": ("A városom", "Mi ciudad")}[tipus][1 if es_tanterv else 0]
+        ki = {"tipus": tipus, "kor": kor if 3 <= kor <= 8 else (6 if tipus == "varosom" else 5),
+              "kerdes": _rov(adat.get("kerdes"), 120) or kerd}
+        if tipus == "varosom":
+            try:
+                szint = int(adat.get("szint") or 0)
+            except (TypeError, ValueError):
+                szint = 0
+            # 1 = szavak, 2 = mellett / szemben / között, 3 = útbaigazítás is
+            ki["szint"] = szint if 1 <= szint <= 3 else (1 if (grade or 4) <= 2 else 2 if (grade or 4) <= 4 else 3)
+        return ki
+
     if tipus in ("pitagorasz", "hatvany", "graf", "osszetett", "mufaj", "vegyjel", "keplet", "oldat"):
         try:
             kor = int(adat.get("kor") or 0)
@@ -8810,7 +8831,7 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
 # Bármi hiba esetén minden marad úgy, ahogy eddig volt.
 _VALASZTOS_KERDES = re.compile(
     r"\b(melyik\w*|igaz\s+vagy\s+hamis|mi\s+igaz|válaszd|valaszd|"
-    r"cu[áa]l(?:es)?|verdadero\s+o\s+falso|qu[ée]\s+opci[óo]n|elige)\b",
+    r"cu[áa]l(?:es)?|verdadero\s+o\s+falso|qu[ée]\s+(?:opci[óo]n|palabra|frase|oraci[óo]n)|elige)\b",
     re.IGNORECASE)
 
 _FELADAT_POTLAS_HU = (
@@ -8935,9 +8956,31 @@ def _csoport_potlas(reply_text: str, *, es: bool, idokorlat: float, grade=None, 
     return f
 
 
+def _potlas_nyelv(idegen: str | None, es: bool) -> str:
+    """Nyelvórán megmondja, MILYEN NYELVŰEK legyenek a válaszlehetőségek.
+    ÉLES HIBA, 2026-12-23 (Sándor képe, 4. o. angol): „Melyik szó jelenti azt, hogy
+    iskola?” alatt ez állt: messze / skuola / város. Az ok: a pótló utasítás azt mondta,
+    „ugyanazon a nyelven írd, mint a kérdést” – így MAGYAR szavak jöttek angolok helyett."""
+    lang = _normalize_chat_language(idegen)
+    if not lang:
+        return ""
+    if es:
+        n = _CHAT_LANGUAGE_DISPLAY[lang]["es"].lower()
+        return (f"\nATENCIÓN: es una clase de {n}. Si la pregunta pide QUÉ PALABRA significa algo "
+                f"(«¿Qué palabra significa \"escuela\"?»), las tres opciones deben ser palabras en {n}, bien escritas. "
+                f"Si la pregunta es qué SIGNIFICA una palabra en {n}, las opciones van en español. "
+                f"Esto anula la regla de usar el idioma de la pregunta.")
+    n = _CHAT_LANGUAGE_DISPLAY[lang]["hu"].lower()
+    return (f"\nFIGYELEM: ez {n} nyelvóra. Ha a kérdés azt kérdezi, MELYIK SZÓ jelent valamit "
+            f"(„Melyik szó jelenti azt, hogy iskola?”), mindhárom lehetőség {n} szó legyen, helyes írással. "
+            f"Ha azt kérdezi, MIT JELENT egy {n} szó, a lehetőségek magyarok legyenek. "
+            f"Ez felülírja azt a szabályt, hogy a kérdés nyelvén írd.")
+
+
 def _feladat_potlas(reply_text: str, *, es: bool, idokorlat: float,
                     grade: int | None = None,
-                    temakor: str | None = None) -> dict | None:
+                    temakor: str | None = None,
+                    idegen: str | None = None) -> dict | None:
     """Választós kérdéshez, ha a tanár kihagyta, válaszlehetőségeket kér."""
     if idokorlat < 3.0:
         return None
@@ -8954,7 +8997,7 @@ def _feladat_potlas(reply_text: str, *, es: bool, idokorlat: float,
             model=MODELL_SEGED,
             messages=[
                 {"role": "system",
-                 "content": _FELADAT_POTLAS_ES if es else _FELADAT_POTLAS_HU},
+                 "content": (_FELADAT_POTLAS_ES if es else _FELADAT_POTLAS_HU) + _potlas_nyelv(idegen, es)},
                 {"role": "user", "content": (reply_text or "")[:2500]},
             ],
         )
@@ -13043,6 +13086,40 @@ _DM_FELULETEK = [
      '   <FELADAT>{"tipus":"suruseg","kor":4}</FELADAT>',
      '',
      'sűrűség, tömeg, térfogat, úszik vagy elmerül → suruseg', ''),
+    # ══ fix369 (12-23, Sándor: „csináljunk újabb interaktív feladatokat”). Feladat-próba: „alaprajz”,
+    #    „terkepjel” (HU + ES), „varosom” (angol, német, spanyol, francia óra; HU + ES). ══
+    ("alaprajz", {"kornyezet", "vizualis"}, 3, 4,
+     'ALAPRAJZ – egy lakás felülnézetből: a ház teteje „lekerül”, és látszanak a szobák, bútorok, ajtók, ablakok. A gyerek rákoppint '
+     'a jó helyiségre („Hol mosunk fogat?”, „Belépsz a bejáratin. Hol vagy?”), és felismeri a bútorokat felülről. A kérdéseket a '
+     'program adja. Opcionális "kor" (3–6). SOHA ne rajzolj helyette saját vázlatot:\n'
+     '   <FELADAT>{"tipus":"alaprajz","kor":5}</FELADAT>',
+     'EL PLANO DE UNA CASA – la casa vista desde arriba: se quita el tejado y se ven habitaciones, muebles, puertas y ventanas. El niño '
+     'toca la habitación correcta («¿Dónde nos lavamos los dientes?», «Entras por la puerta. ¿Dónde estás?») y reconoce los muebles '
+     'desde arriba. Las preguntas las pone el programa. "kor" opcional (3–6). NUNCA dibujes tú un croquis:\n'
+     '   <FELADAT>{"tipus":"alaprajz","kor":5}</FELADAT>',
+     'alaprajz, felülnézet, lakás helyiségei → alaprajz', 'plano de la casa, vista desde arriba → alaprajz'),
+    ("terkepjel", {"kornyezet"}, 3, 5,
+     'TÉRKÉPJELEK ÉS ÉGTÁJAK – színes térkép hegységgel, erdővel, folyóval, tóval, faluval, várral, híddal, vasúttal és iránytűvel. '
+     'Felváltva: megkeresi a térképen, amit kérünk; leolvassa az égtájat („A falutól merre van a tó?”); megmondja, mit jelent egy '
+     'térképjel. A kérdéseket a program adja. Opcionális "kor" (3–6). SOHA ne rajzolj helyette saját térképvázlatot:\n'
+     '   <FELADAT>{"tipus":"terkepjel","kor":5}</FELADAT>',
+     'SÍMBOLOS DEL MAPA Y PUNTOS CARDINALES – mapa en color con montañas, bosque, río, lago, pueblo, castillo, puente, tren y brújula. '
+     'Por turnos: busca en el mapa lo que se pide; dice hacia dónde está algo (norte, sur, este, oeste); y reconoce qué significa un '
+     'símbolo. Las preguntas las pone el programa. "kor" opcional (3–6). NUNCA dibujes tú un mapa:\n'
+     '   <FELADAT>{"tipus":"terkepjel","kor":5}</FELADAT>',
+     'térképjel, égtájak, iránytű, térképolvasás → terkepjel', 'símbolos del mapa, puntos cardinales, brújula → terkepjel'),
+    ("varosom", {"nyelv"}, 1, 8,
+     'A VÁROSOM – kis város a TANULT NYELVEN (angol, német, spanyol, francia): iskola, kórház, mozi, könyvtár, szupermarket, park, pékség, '
+     'vasútállomás, templom. "szint": 1 = szavak („Where is the school?” – rákoppint), 2 = next to / opposite / between is, 3 = útbaigazítás is '
+     '(„Go straight on. Take the first street on the left.”). A kérdéseket és a jó választ a program adja. ELŐTTE tanítsd meg a szavakat. '
+     'Város, épületek, útbaigazítás leckénél ezt használd a sima választós kérdések HELYETT:\n'
+     '   <FELADAT>{"tipus":"varosom","szint":2,"kor":6}</FELADAT>',
+     'MI CIUDAD – pequeña ciudad en el IDIOMA QUE SE APRENDE (inglés, alemán, francés): escuela, hospital, cine, biblioteca, supermercado, '
+     'parque, panadería, estación, iglesia. "szint": 1 = palabras («Where is the school?», toca el edificio), 2 = también next to / opposite / between, '
+     '3 = también indicaciones («Go straight on. Take the first street on the left.»). El programa pone las preguntas y la respuesta correcta. '
+     'ANTES enseña las palabras. En lecciones de la ciudad, edificios o indicaciones, úsalo EN LUGAR de preguntas normales de opción:\n'
+     '   <FELADAT>{"tipus":"varosom","szint":2,"kor":6}</FELADAT>',
+     'város, épületek, útbaigazítás (my town) → varosom', 'la ciudad, edificios, indicaciones (my town) → varosom'),
 ]
 
 
@@ -13090,6 +13167,7 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
 # fix364 (Sándor 12-14: „mindig párhuzamosan, de csak ha benne van a tananyagban”): ahol a spanyol tananyag
 # MÁS évfolyamon tanítja ugyanazt, itt a spanyol évfolyam – PONTOSAN (a szokásos ±1 tűrés nélkül).
 _DM_ES_EVF = {"pitagorasz": (6, 6), "osszetett": (5, 6), "mufaj": (5, 6),
+              "alaprajz": (1, 4), "terkepjel": (2, 6), "varosom": (1, 6),   # fix369: LOMLOE „mapas y planos”, „my town”
               "koord": (5, 6), "aranyos": (5, 6)}   # fix368: LOMLOE 5.º–6.º coordenadas / proporcionalidad
 
 
@@ -14104,6 +14182,160 @@ def _kerdes_lektor(szoveg: str, idokorlat: float, es: bool = False) -> tuple[str
         return None
     print(f"[LEKTOR] {regi!r} -> {uj!r}", flush=True)
     return regi, uj
+
+
+# ══ FELADAT-LEKTOR (2026-12-23, Sándor: „ezeket a hibákat kiszűrni, mert nagyon rosszak”) ══
+# Mielőtt a gyerek meglátná, egy külön, rövid hívás MEGOLDJA a feladatot, és szól, ha hibás:
+#   – választós: nincs jó válasz / több jó van / elgépelt szó / rossz nyelvű lehetőség → megírja jól;
+#     a jó válasz sorszámát is ő adja (a tanár gyakran elszámozza);
+#   – igaz-hamis, csoportosítás, párosítás: a rossz kulcsú elem kimarad (ha marad elég, a többi megy).
+# Ha a hívás nem sikerül vagy nincs rá idő, minden marad, ahogy eddig volt.
+# Kapcsoló: FELADAT_LEKTOR – próbaoldalon magától BE, élesen csak =1-gyel; 0 = ki.
+_FLE = os.environ.get("FELADAT_LEKTOR", "").strip().lower()
+FELADAT_LEKTOR = (_FLE in ("1", "igen", "true", "be")
+                  or (PROBA_OLDAL and _FLE not in ("0", "nem", "false", "ki")))
+_LEKTOR_FAJTAK = ("valaszt", "igazhamis", "csoport", "parosit")
+
+_VALASZT_LEKTOR_HU = (
+    "Egy 6–14 éveseknek szóló oktatóprogram ellenőre vagy. Kapsz egy feleletválasztós feladatot. "
+    "ELŐBB OLDD MEG MAGAD, és csak utána döntsd el, jó-e a feladat.\n"
+    "HIBÁS a feladat, ha:\n"
+    "- egyik lehetőség sem helyes, vagy egynél több is helyes lehet;\n"
+    "- valamelyik lehetőség elgépelt, nem létező vagy értelmetlen szó;\n"
+    "- a lehetőségek ROSSZ NYELVEN vannak: nyelvórán a „Melyik szó jelenti azt, hogy iskola?” kérdéshez a tanult "
+    "IDEGEN nyelv szavai kellenek (school, shop, park), a „Mit jelent a school?” kérdéshez magyar szavak;\n"
+    "- maga a kérdés elárulja a választ, vagy csak egy hiányzó kép/ábra alapján lehetne megoldani;\n"
+    "- a kérdés nyelvtanilag hibás vagy érthetetlen egy gyereknek.\n"
+    'Ha JÓ, ezt add vissza: {"hibas": false, "jo": a helyes lehetőség sorszáma 0-tól}\n'
+    'Ha HIBÁS, írd meg jól, UGYANARRÓL a tudásról: {"hibas": true, "miert": "pár szó", "kerdes": "…", '
+    '"opciok": ["…", "…", "…"], "jo": 0}\n'
+    "Szabály a javításhoz: a kérdést csak akkor írd át, ha maga a kérdés rossz, különben szó szerint add vissza; "
+    "pontosan 3 lehetőség, egyenként legfeljebb 60 karakter; pontosan egy helyes; a másik kettő hihető, "
+    "ugyanabból a témából való, létező és helyesen írt szó. Csak a JSON-t add vissza.")
+_VALASZT_LEKTOR_ES = (
+    "Eres el revisor de un programa educativo para niños de 6 a 14 años. Recibes un ejercicio de opción múltiple. "
+    "PRIMERO RESUÉLVELO TÚ y solo después decide si el ejercicio está bien.\n"
+    "Está MAL si:\n"
+    "- ninguna opción es correcta, o puede haber más de una correcta;\n"
+    "- alguna opción está mal escrita, no existe o no tiene sentido;\n"
+    "- las opciones están en el IDIOMA EQUIVOCADO: en clase de idiomas, para «¿Qué palabra significa escuela?» hacen "
+    "falta palabras del idioma EXTRANJERO (school, shop, park); para «¿Qué significa school?», palabras en español;\n"
+    "- la propia pregunta revela la respuesta, o solo se puede resolver con un dibujo que falta;\n"
+    "- la pregunta tiene errores gramaticales o un niño no la entendería.\n"
+    'Si está BIEN, devuelve: {"hibas": false, "jo": índice de la opción correcta empezando en 0}\n'
+    'Si está MAL, escríbelo bien sobre EL MISMO conocimiento: {"hibas": true, "miert": "pocas palabras", '
+    '"kerdes": "…", "opciok": ["…", "…", "…"], "jo": 0}\n'
+    "Reglas: cambia la pregunta solo si la pregunta misma está mal; si no, devuélvela igual; exactamente 3 opciones de "
+    "máximo 60 caracteres; exactamente una correcta; las otras dos, creíbles, del mismo tema, existentes y bien escritas. "
+    "Devuelve solo el JSON.")
+_KULCS_LEKTOR_HU = (
+    "Egy gyerekeknek szóló oktatóprogram ellenőre vagy. Sorszámozott elemeket kapsz a program megoldókulcsával együtt. "
+    "Minden elemet oldj meg magad. Add vissza azoknak a sorszámát, ahol a kulcs TÉNYLEG hibás, vagy az elem több "
+    "csoportba / párhoz is beillik, vagy elgépelt, értelmetlen. Ami rendben van, azt NE sorold fel; stílusba ne köss bele. "
+    'Csak ezt a JSON-t add vissza: {"rossz": [sorszámok], "miert": "pár szó"}')
+_KULCS_LEKTOR_ES = (
+    "Eres el revisor de un programa educativo para niños. Recibes elementos numerados con la clave de respuestas. "
+    "Resuelve cada uno por tu cuenta. Devuelve los números de los que tienen la clave REALMENTE equivocada, encajan en "
+    "más de un grupo o pareja, o están mal escritos o sin sentido. NO incluyas los que están bien; no critiques el estilo. "
+    'Devuelve solo este JSON: {"rossz": [números], "miert": "pocas palabras"}')
+
+
+def _lektor_hivas(rendszer: str, adat: dict, idokorlat: float) -> dict | None:
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key or idokorlat < 2.5:
+        return None
+    try:
+        client = _openai_client(api_key, request_timeout=idokorlat, max_retries=0)
+        resp = _ai_keszit(client, model=MODELL_SEGED, messages=[
+            {"role": "system", "content": rendszer},
+            {"role": "user", "content": json.dumps(adat, ensure_ascii=False)}])
+        m = re.search(r"\{.*\}", (resp.choices[0].message.content or ""), re.DOTALL)
+        ki = json.loads(m.group(0)) if m else None
+        return ki if isinstance(ki, dict) else None
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[FELADAT-LEKTOR] kihagyva: {str(exc)[:160]}", flush=True)
+        return None
+
+
+def _valaszt_lektor_beepit(feladat: dict, v: dict | None) -> tuple[dict | None, str]:
+    """A lektor válaszát beépíti. (feladat, új kérdés vagy "") – AI nélkül is próbálható."""
+    if not v:
+        return feladat, ""
+    opciok = list(feladat.get("opciok") or [])
+    jo = v.get("jo")
+    jo = jo if isinstance(jo, int) and not isinstance(jo, bool) else None
+    if not v.get("hibas"):
+        if jo is not None and 0 <= jo < len(opciok):
+            feladat = dict(feladat); feladat["jo"] = jo
+        return feladat, ""
+    uj_op = [str(o).strip()[:70] for o in (v.get("opciok") or []) if str(o).strip()]
+    if not (2 <= len(uj_op) <= 5) or len({o.casefold() for o in uj_op}) != len(uj_op) or jo is None or not 0 <= jo < len(uj_op):
+        return None, ""        # biztosan hibás, és a javítás sem jó → inkább gépelje be a gyerek a választ
+    helyes = uj_op[jo]
+    random.shuffle(uj_op)
+    uj = dict(feladat); uj["opciok"] = uj_op; uj["jo"] = uj_op.index(helyes)
+    regi_k = str(feladat.get("cim") or feladat.get("kerdes") or "").strip()
+    uj_k = str(v.get("kerdes") or "").strip()[:120]
+    if 3 <= len(uj_k) and _tk_norm(uj_k) != _tk_norm(regi_k):
+        uj["cim"] = uj_k
+        return uj, uj_k
+    return uj, ""
+
+
+def _kulcs_lektor_beepit(feladat: dict, rossz: list[int]) -> dict | None:
+    """A rossz kulcsú elemek nélkül; None, ha nem marad elég."""
+    t = feladat.get("tipus")
+    mezo = {"igazhamis": "allitasok", "csoport": "elemek", "parosit": "parok"}.get(t)
+    if not mezo or not rossz:
+        return feladat
+    jo = [e for i, e in enumerate(feladat.get(mezo) or [], start=1) if i not in set(rossz)]
+    if t == "igazhamis" and (len(jo) < 3 or all(x[1] for x in jo) or not any(x[1] for x in jo)):
+        return None
+    if t == "csoport" and (len(jo) < 4 or any(not any(e[1] == i for e in jo) for i in range(len(feladat.get("csoportok") or [])))):
+        return None
+    if t == "parosit" and len(jo) < 2:
+        return None
+    uj = dict(feladat); uj[mezo] = jo
+    return uj
+
+
+def _feladat_lektor(feladat, reply_text: str, *, es: bool, idokorlat: float, grade=None,
+                    targy: str = "", temakor: str = "", idegen: str | None = None) -> tuple[dict | None, str]:
+    """(ellenőrzött feladat vagy None, átírt kérdés vagy "")."""
+    if not FELADAT_LEKTOR or not isinstance(feladat, dict) or feladat.get("tipus") not in _LEKTOR_FAJTAK:
+        return feladat, ""
+    lang = _normalize_chat_language(idegen)
+    kozos = {"evfolyam": grade, "tantargy": targy, "tema": temakor}
+    if lang:
+        kozos["tanult_idegen_nyelv"] = _CHAT_LANGUAGE_DISPLAY[lang]["es" if es else "hu"]
+    if feladat["tipus"] == "valaszt":
+        v = _lektor_hivas(_VALASZT_LEKTOR_ES if es else _VALASZT_LEKTOR_HU, {
+            **kozos, "tanar_uzenete": (reply_text or "")[-1200:],
+            "kerdes": feladat.get("cim") or feladat.get("kerdes") or "", "lehetosegek": feladat.get("opciok")}, idokorlat)
+        uj, k = _valaszt_lektor_beepit(feladat, v)
+        if v and v.get("hibas"):
+            print(f"[FELADAT-LEKTOR] JAVITVA ({v.get('miert')}): {feladat.get('opciok')} -> {(uj or {}).get('opciok')}"
+                  + (f" | kerdes: {k!r}" if k else ""), flush=True)
+        elif v and uj and feladat.get("jo") is not None and feladat.get("jo") != uj.get("jo"):
+            print(f"[FELADAT-LEKTOR] a jo valasz sorszama javitva: {feladat.get('jo')} -> {uj.get('jo')}", flush=True)
+        return uj, k
+    if feladat["tipus"] == "igazhamis":
+        lista = [{"n": i, "allitas": e[0], "kulcs": bool(e[1])} for i, e in enumerate(feladat.get("allitasok") or [], start=1)]
+    elif feladat["tipus"] == "csoport":
+        cs = feladat.get("csoportok") or []
+        lista = [{"n": i, "elem": e[0], "kulcs_csoport": cs[e[1]]} for i, e in enumerate(feladat.get("elemek") or [], start=1)]
+        kozos["csoportok"] = cs
+    else:
+        lista = [{"n": i, "bal": e[0], "jobb": e[1]} for i, e in enumerate(feladat.get("parok") or [], start=1)]
+    v = _lektor_hivas(_KULCS_LEKTOR_ES if es else _KULCS_LEKTOR_HU,
+                      {**kozos, "kerdes": feladat.get("kerdes") or feladat.get("cim") or "", "elemek": lista}, idokorlat)
+    rossz = [x for x in ((v or {}).get("rossz") or []) if isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= len(lista)]
+    if not rossz:
+        return feladat, ""
+    uj = _kulcs_lektor_beepit(feladat, rossz)
+    print(f"[FELADAT-LEKTOR] {feladat['tipus']}: rossz elemek {rossz} ({(v or {}).get('miert')}) -> "
+          + ("kihagyva belole" if uj else "az egesz feladat elmarad"), flush=True)
+    return uj, ""
 
 
 def _feladat_tipp_blokk(history: list, es: bool) -> str:
@@ -17123,6 +17355,10 @@ def _nyito_feladat(nyers: str, tiszta: str, grade_num, active_curr, temakor, nye
             f["cim"] = pk
     f = _feladat_jelolok_nelkul(f)      # fix257: végső háló a nyitó feladatnál is
     _feladat_nyelvre(f, nyelv)
+    f = _feladat_lektor(f, tiszta, es=es, idokorlat=8.0, grade=grade_num, targy=targy,
+                        temakor=temakor, idegen=nyelv)[0]
+    if not f:
+        return None
     print(f"[NYITO-FELADAT] {f.get('tipus')}", flush=True)
     return f
 
@@ -17658,6 +17894,16 @@ def child_chat(child_id: int):
         svg_matches = _CHAT_MARKER_SVG.findall(content)
         if svg_matches:
             clean_content = _CHAT_MARKER_SVG.sub("", content).strip()
+            # 2026-12-23 (Sándor képe, „térképvázlat”): a gépi rajz ki van kapcsolva
+            # (ABRA_RAJZOK=0), de VISSZALÉPÉSKOR a régi üzenetből mégis megjelent.
+            # Mostantól itt sem, és a rajzra hivatkozó mondat is kimarad.
+            if not ABRA_RAJZOK:
+                svg_matches = []
+                try:
+                    if abra_ellenor.igert_abrat(clean_content):
+                        clean_content = abra_ellenor.abra_igeret_nelkul(clean_content)[0] or clean_content
+                except Exception:
+                    logger.exception("Abra-igeret (elozmeny) hiba")
             msg["content"] = clean_content
             figs: list[str] = []
             for s in svg_matches:
@@ -18244,7 +18490,8 @@ def child_chat_send(child_id: int):
             feladat = _feladat_potlas(
                 _parse_chat_markers(raw_reply)[0], es=_es_tanterv,
                 idokorlat=min(10.0, _maradek() - 4),
-                grade=grade_num, temakor=current_topic)
+                grade=grade_num, temakor=current_topic,
+                idegen=language if is_foreign else None)
         except Exception:
             logger.exception("Feladat-potlas hiba")
             feladat = None
@@ -18298,6 +18545,18 @@ def child_chat_send(child_id: int):
     feladat = _feladat_jelolok_nelkul(feladat)
     # A nyelvi feladatok (arcrész, elöljárószók) a lecke nyelvén szólnak.
     _feladat_nyelvre(feladat, teaching_language)
+    # FELADAT-LEKTOR (2026-12-23): a gyerek csak ellenőrzött feladatot láthat.
+    if feladat and FELADAT_LEKTOR:
+        try:
+            _regi_kerdes = str((feladat or {}).get("cim") or (feladat or {}).get("kerdes") or "").strip()
+            feladat, _uj_kerdes = _feladat_lektor(
+                feladat, _parse_chat_markers(raw_reply)[0] or "", es=_es_tanterv,
+                idokorlat=min(9.0, _maradek() - 4), grade=grade_num, targy=subject_label,
+                temakor=current_topic, idegen=language if is_foreign else None)
+            if _uj_kerdes and _regi_kerdes and _regi_kerdes in raw_reply:
+                raw_reply = raw_reply.replace(_regi_kerdes, _uj_kerdes, 1)
+        except Exception:
+            logger.exception("Feladat-lektor hiba")
     if not feladat:
         # Ha a válaszban sehol nincs kérdés, a végére teszünk egyet.
         try:
@@ -20246,16 +20505,31 @@ def api_learning_start():
     if not result:
         return jsonify({"error": "failed"}), 500
 
-    # Napi első tanulás: +10 coins (csak ha ma még nem volt session)
-    from datetime import date as _date
-    today_minutes = database.get_learning_time_today(child_id, subject)
-    if today_minutes == 0:
-        database.add_coins_wallet(child_id, 10)   # a pénztárcába, mint minden érme
-        result["daily_bonus_coins"] = 10
-    else:
-        result["daily_bonus_coins"] = 0
-
+    # Napi első tanulás: +10 érme – de NEM a megnyitásért (2026-12-23, Sándor:
+    # „csak megnéztem egy feladatot, majd visszaléptem a városba, és kaptam 10
+    # érmét”). Az érme akkor jár, ha a gyerek ma ebből a tantárgyból elérte a
+    # NAPI_ERME_PERC valódi tanulási percet – ezt a percek mentésekor nézzük.
+    result["daily_bonus_coins"] = 0
     return jsonify(result)
+
+
+NAPI_ERME = 10          # a nap első valódi tanulásáért, tantárgyanként
+NAPI_ERME_PERC = 5      # ennyi percet kell ma tényleg tanulni érte
+
+
+def _percek_mentese(session_id, minutes: float) -> int:
+    """A percek mentése; visszaadja, hány érme járt MOST (0 vagy NAPI_ERME).
+    Naponta és tantárgyanként pontosan egyszer: a mentés adatsora megjegyzi."""
+    if not database.end_learning_session(session_id, minutes, parent_id=session.get("parent_id")):
+        return 0
+    try:
+        erme = database.napi_erme_ad(session_id, NAPI_ERME_PERC, NAPI_ERME)
+        if erme:
+            print(f"[NAPI-ERME] ora={session_id} +{erme}", flush=True)
+        return erme
+    except Exception:
+        logger.exception("Napi erme hiba")
+        return 0
 
 
 @app.route("/api/learning/heartbeat", methods=["POST"])
@@ -20267,8 +20541,7 @@ def api_learning_heartbeat():
     minutes = float(data.get("minutes", 0))
     if not session_id or minutes < 0:
         return jsonify({"error": "invalid"}), 400
-    database.end_learning_session(session_id, minutes, parent_id=session.get("parent_id"))
-    return jsonify({"ok": True})
+    return jsonify({"ok": True, "daily_bonus_coins": _percek_mentese(session_id, minutes)})
 
 
 @app.route("/api/learning/end", methods=["POST"])
@@ -20279,7 +20552,7 @@ def api_learning_end():
     session_id = data.get("session_id")
     minutes = float(data.get("minutes", 0))
     if session_id:
-        database.end_learning_session(session_id, minutes, parent_id=session.get("parent_id"))
+        _percek_mentese(session_id, minutes)
     return jsonify({"ok": True})
 
 
@@ -21302,7 +21575,7 @@ def _oltoz_mondat(ruhak, nyelv):
 def _feladat_nyelvre(feladat, language):
     """A nyelvi feladatok a LECKE nyelvén szóljanak (angol, német, francia,
     spanyol) – 2026-10-27, Sándor: „minden idegen nyelvre, mindkét oldalon”."""
-    if not isinstance(feladat, dict) or feladat.get("tipus") not in ("arcresz", "elolj", "oltoz", "szamangol", "idojaras", "szoba"):
+    if not isinstance(feladat, dict) or feladat.get("tipus") not in ("arcresz", "elolj", "oltoz", "szamangol", "idojaras", "szoba", "varosom"):
         return feladat
     nyelv = _normalize_chat_language(language) or (
         feladat.get("anya") if feladat.get("tipus") == "elolj" else None) or "angol"   # fix190
