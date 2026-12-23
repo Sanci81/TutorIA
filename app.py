@@ -200,11 +200,18 @@ def _ai_keszit(client, **kw):
     beállítva (pl. MODELL_SEGED), eddig a teszt és több segédhívás csendben
     meghiúsult. Itt egyszer újrapróbáljuk a kifogásolt beállítás nélkül.
     """
-    for _ in range(3):
+    # GYEREKEK BESZÉLGETÉSEI (2026-12-23): kifejezetten kérjük, hogy az OpenAI
+    # NE tegye el a kérést és a választ a fiók naplójába, akkor se, ha a
+    # platformon az „API call logging” véletlenül be van kapcsolva.
+    kw.setdefault("store", False)
+    for _ in range(4):
         try:
             return client.chat.completions.create(**kw)
         except Exception as e:                       # noqa: BLE001
             uz = str(e)
+            if "store" in uz and "store" in kw:
+                kw.pop("store", None)
+                continue
             if "temperature" in uz and "temperature" in kw:
                 kw.pop("temperature", None)
                 continue
@@ -4137,6 +4144,10 @@ def _varos_uj_adat(child: dict) -> dict:
         "chatBase": url_for("child_chat", child_id=child_id),
         "allapot": url_for("child_varos_uj_allapot", child_id=child_id),
         "vasarlas": url_for("child_varos_uj_vasarlas", child_id=child_id),
+        "napi": url_for("child_varos_uj_napi", child_id=child_id),
+        # Előbb tanulás, aztán játék: naponta egy játék vagy film szabad, a többi
+        # NAPI_ERME_PERC perc tanulás után nyílik meg. Kikapcsolás: VAROS_TANULAS_ELOL=0
+        "tanulasElol": os.environ.get("VAROS_TANULAS_ELOL", "1").strip() != "0",
         "kartyabolt": url_for("child_shop", child_id=child_id),
         "album": url_for("child_album", child_id=child_id),
         "arak": VAROS_ARAK,
@@ -4192,6 +4203,27 @@ def child_varos_uj_allapot(child_id: int):
     if not database.get_child_by_id(child_id, session["parent_id"]):
         abort(404)
     return jsonify({"ok": True, **_varos_uj_szamok(child_id)})
+
+
+# A VÁROS NAPI KIS FELADATAI (2026-12-23, Sándor: „kaphat érmét, de ne annyit,
+# mint a tanulásért”). Együtt napi 4 érme, egy tantárgy tanulása 10-et ad, és
+# csak azután jár, hogy a gyerek ma már tanult NAPI_ERME_PERC percet.
+VAROS_NAPI = {"lista": 1, "felf": 1, "mind": 2}
+
+
+@app.route("/children/<int:child_id>/varos-uj/napi", methods=["POST"])
+@login_required
+def child_varos_uj_napi(child_id: int):
+    """Bevásárlás, felfedezés, vagy a napi lista egésze: kis érme, naponta egyszer."""
+    if not database.get_child_by_id(child_id, session["parent_id"]):
+        abort(404)
+    feladat = (request.get_json(silent=True) or {}).get("feladat")
+    if not isinstance(feladat, str) or feladat not in VAROS_NAPI:
+        return jsonify({"ok": False, "hiba": "ismeretlen"}), 400
+    kapott = database.varos_napi_erme_ad(child_id, feladat, VAROS_NAPI[feladat], NAPI_ERME_PERC)
+    if kapott is None:
+        return jsonify({"ok": False, "hiba": "tanulas", **_varos_uj_szamok(child_id)})
+    return jsonify({"ok": True, "kapott": kapott, **_varos_uj_szamok(child_id)})
 
 
 @app.route("/children/<int:child_id>/varos-uj/vasarlas", methods=["POST"])
@@ -10860,6 +10892,61 @@ def _topic_foreign_words(topic_item: dict | None) -> list[str]:
 _FL_MARKUP_CACHE: dict[str, str] = {}
 
 
+# ── „AZ” MAGYAR SZÓ, AKKOR IS, HA ANGOLUL IS VAN ILYEN (2026-12-23, Sándor) ──
+# Az „is” szó magyar mondatban „iz”-nek hangzott: a jelölő angolnak vette, mert
+# az „is” angolul is szó. A lista azokat a rövid szavakat tartalmazza, amelyek a
+# gyerek nyelvén is léteznek. Ezeket csak akkor hagyjuk idegennek, ha idegen
+# mondat részei, idézőjelben állnak, vagy a szöveg épp a jelentésüket mondja.
+_HOMOGRAF = {
+    "hu": frozenset(("a az is ha be le se de no ma hat van most mind ne ki el fel te mi ti "
+                     "ő én itt ott így ez és ám sok nem már még csak meg jó kell lesz volt "
+                     "per fog áll tart ide oda").split()),
+    "es": frozenset(("a no me he come once son sin y o el la de se te es en un una mi tu su "
+                     "si lo le ni dos red pan ten sale pie más con por para que ha va ve "
+                     "den des das am so").split()),
+}
+_HOMOGRAF_PELDA = {
+    "hu": "Például ebben: „Ez is jó, a kutya is ugat” az „is” MAGYAR szó.",
+    "es": "Por ejemplo, en «No me gusta, son once» todas las palabras son españolas.",
+}
+_HOMOGRAF_IDEZET = "\"'„”“»«›‹*"
+_HOMOGRAF_MAGYARAZ = re.compile(
+    r"^[\s\"'„”“»«*]*(?:=|(?:azt\s+jelenti|jelentése|magyarul|spanyolul|angolul|"
+    r"nevű|szó(?:t|nak|val)?|ige|igét|névelő|létige|"
+    r"significa|quiere\s+decir|se\s+dice|palabra|verbo|artículo)(?!\w))", re.I)
+_HOMOGRAF_BEVEZET = re.compile(
+    r"(?:szó|szót|ige|igét|névelő|névelőt|angolul|németül|franciául|spanyolul|"
+    r"palabra|verbo|artículo|inglés|alemán|francés)\s*:?\s*$", re.I)
+
+
+def _homograf_tisztit(marked: str, base_lang: str) -> str:
+    """Leveszi az idegen jelölést a gyerek nyelvén álló rövid szavakról."""
+    szavak = _HOMOGRAF.get(base_lang) or frozenset()
+    if not marked or not szavak:
+        return marked
+    darabok = list(_CHAT_MARKER_FL.finditer(marked))
+    ki, pos = [], 0
+    for i, m in enumerate(darabok):
+        szo = m.group(2)
+        elott, utan = marked[pos if i else 0:m.start()], marked[m.end():]
+        ki.append(marked[pos:m.start()])
+        pos = m.end()
+        tiszta = szo.strip(" .,!?:;").lower()
+        szomszed = (
+            (i > 0 and not re.search(r"\w", marked[darabok[i - 1].end():m.start()]))
+            or (i + 1 < len(darabok)
+                and not re.search(r"\w", marked[m.end():darabok[i + 1].start()])))
+        marad = (
+            tiszta not in szavak
+            or szomszed
+            or (elott[-1:] in _HOMOGRAF_IDEZET and elott[-1:] != "")
+            or _HOMOGRAF_MAGYARAZ.match(utan) is not None
+            or _HOMOGRAF_BEVEZET.search(elott) is not None)
+        ki.append(m.group(0) if marad else szo)
+    ki.append(marked[pos:])
+    return "".join(ki)
+
+
 def _norm_for_compare(t: str) -> str:
     return " ".join((t or "").split())
 
@@ -10911,11 +10998,11 @@ def _mark_foreign_segments(text: str, base_lang: str) -> str | None:
                     f"<FL:en>Shakespeare</FL>-t.\n"
                     f"4. Jelöld az idegen személyneveket, földrajzi neveket és "
                     f"szakszavakat is, minden tantárgyban.\n"
-                    f"5. A RÖVID szavakat is jelöld, ha az idegen mondat "
-                    f"részei vagy idegen nyelvórai szavak: has, is, I, a, the, "
-                    f"der, die, el, la. Egy kihagyott rövid szó a mondat közepén "
-                    f"{base_name}osan hangzik el, ami rosszabb, mint ha egyben "
-                    f"jelölnéd az egészet.\n"
+                    f"5. A RÖVID idegen szót is jelöld, ha idegen MONDAT része, "
+                    f"vagy ha a szöveg épp azt a szót tanítja (has, the, der, el). "
+                    f"DE a {base_name} mondatban álló rövid {base_name} szót SOHA "
+                    f"ne jelöld, akkor sem, ha más nyelven is van ilyen szó. "
+                    f"{_HOMOGRAF_PELDA.get(base_lang, '')}\n"
                     f"6. NE jelöld a {base_name} szavakat, a {base_name} "
                     f"tulajdonneveket (Budapest, Petőfi) és a meghonosodott "
                     f"jövevényszavakat (sport, telefon).\n"
@@ -10926,6 +11013,7 @@ def _mark_foreign_segments(text: str, base_lang: str) -> str | None:
             ],
         )
         marked = (resp.choices[0].message.content or "").strip()
+        marked = _homograf_tisztit(marked, base_lang)
         stripped = _CHAT_MARKER_FL.sub(lambda m: m.group(2), marked)
         if _norm_for_compare(stripped) != _norm_for_compare(text[:3000]):
             print("[TTS-DEBUG] jeloles ELDOBVA (a szoveg megvaltozott)", flush=True)
@@ -11211,7 +11299,10 @@ def _tts_split_foreign(text: str) -> list[tuple[str, str | None]]:
     # a toldalék így külön, ANYANYELVI hangon szólal meg, a szótő idegenül.
     phrases = [w for w in uniq if " " in w]              # teljes idegen mondat/kifejezés
     loose = [w for w in uniq if " " not in w and len(w) >= 4]  # toldalékolható szótő
-    strict = [w for w in uniq if " " not in w and len(w) < 4]  # rövid szó: szigorú határ
+    # (12-23) a gyerek nyelvén is létező rövid szó („is”, „a”, „no”) marad a tanár hangján
+    _itthoni = _HOMOGRAF.get("es" if (_active_curriculum() or "HU").upper() == "ES" else "hu")
+    strict = [w for w in uniq if " " not in w and len(w) < 4
+              and w.lower() not in _itthoni]  # rövid szó: szigorú határ
     alts = []
     if phrases:
         alts.append(rf"(?:{'|'.join(re.escape(w) for w in phrases)})")
@@ -22644,74 +22735,77 @@ def _emlekezteto_level(cimzett: str, nyelv: str, hanyadik: int, leiratkozo: str,
                        fizetos: bool, maradek_perc: float, nevek: str = "",
                        napok: int = 0, folytat: str = "", gyerek_db: int = 1,
                        alap: str = "") -> bool:
-    """Duolingo-szerű emlékeztető. A TANÍTÓ szól (mint Duónál a bagoly), a
-    levél a CSOMAGHOZ igazodik (próbában nincs kártya/album), és ha még nincs
-    gyerek felvéve, arra biztat. Nevet csak biztos keresztnévnél ír."""
+    """Tárgyszerű értesítés a szülőnek arról, hogy áll a fiókja.
+
+    2026-12-23 (EU-s jogi válasz, Sándor döntése): hozzájárulás nélkül csak
+    SEMLEGES rendszerüzenet mehet ki. Ezért itt nincs hívogatás, kedveskedés,
+    kép, nagy gomb és a gyerek neve sem: csak az, hogy mikor volt utoljára óra,
+    mennyi idő maradt, és hogyan lehet belépni vagy leiratkozni. Ha a szöveghez
+    nyúlsz: ne kérj benne semmit a szülőtől, és ne reklámozz (különben külön
+    feliratkozás kellene hozzá). A `nevek` csak a régi hívások miatt maradt."""
+    del nevek
     alap = (alap or _oldal_url("/")).rstrip("/")
     folytat = folytat or (alap + nyelv_utvonal.nyelvi_cim("/dashboard", nyelv))   # fix165
-    kep = alap + ("/static/email/tanito_es.gif" if nyelv == "es" else "/static/email/tanito_hu.gif")
     from markupsafe import escape as e
     perc = int(max(0, round(maradek_perc)))
     ora = str(round(perc / 45.0, 1)).replace(".", ",")
     jogi = _jogi_adatok()
+    utolso = hanyadik >= 2 and gyerek_db > 0
     if nyelv == "es":
         if gyerek_db == 0:
-            targy = "Solo falta un paso para la primera clase 🙂"
-            cim, szoveg, gomb = ("¡Solo falta un paso!",
-                                 "Tu cuenta está lista, pero aún no has añadido a tu hijo o hija. "
-                                 "Es un minuto, y empieza la primera clase gratis.",
-                                 "AÑADIR NIÑO/A")
-        elif hanyadik == 1:
-            targy = ((f"{nevek}, " if nevek else "") +
-                     (f"hace {napok} días que no te vemos… 🥺" if 0 < napok < 14 else "hace tiempo que no te vemos… 🥺"))
-            cim = "¡Hola, soy tu profesor de TutorIA!"
-            szoveg = (("¡Echo de menos aprender contigo" + (f", {nevek}" if nevek else "") + "! ")
-                      + "¿Tienes 10 minutos para una lección corta? Seguimos justo donde lo dejamos.")
-            gomb = "SEGUIR APRENDIENDO"
+            targy = "Tu cuenta de TutorIAcademia: falta añadir a un niño o niña"
+            sorok = ["La cuenta está creada, pero todavía no hay ningún niño o niña en ella. "
+                     "Mientras tanto no se puede abrir ninguna clase."]
         else:
-            targy = "Esta es mi última carta 👋"
-            cim = "Esta es mi última carta"
-            szoveg = ("No quiero molestar, así que no volveré a escribir. Si un día quieres "
-                      "volver, te espero donde lo dejamos: no se ha perdido nada.")
-            gomb = "VOLVER A APRENDER"
-        doboz = (f"En tu bono quedan: unas {ora} horas" if fizetos and perc > 0 else
-                 f"De la prueba gratuita quedan: {perc} minutos" if perc > 0 else "")
-        doboz_al = "Las horas de cada mes valen 3 meses." if fizetos and perc > 0 else ""
-        lab = (f'Recibes este correo porque te registraste en TutorIA. '
-               f'<a href="{e(leiratkozo)}" style="color:#9a9a9a">Darse de baja de los recordatorios</a> '
-               f'(el informe semanal no cambia).<br>TutorIAcademia · {e(jogi["uzemelteto"])} · España · {e(jogi["kapcsolat"])}')
-        szoveg_txt = f"{cim}\n\n{szoveg}\n\n{doboz}\n{doboz_al}\n\n{gomb}: {folytat}\n\n—\nDarse de baja de los recordatorios: {leiratkozo}"
+            targy = "Estado de tu cuenta de TutorIAcademia"
+            sorok = [f"Hace {napok} días que no hay clases en tu cuenta."
+                     if napok > 1 else "Últimamente no ha habido clases en tu cuenta."]
+            if perc > 0:
+                sorok.append(f"En tu bono quedan unas {ora} horas. Las horas de cada mes valen 3 meses."
+                             if fizetos else
+                             f"De la prueba gratuita quedan {perc} minutos. La prueba no se convierte en un pago por "
+                             "sí sola.")
+            sorok.append("Los temas y los resultados siguen guardados; la próxima clase empieza donde terminó la última.")
+        if utolso:
+            sorok.append("Es el último aviso de este tipo que enviamos.")
+        belep, udv = "Entrar en la cuenta", "Un saludo,"
+        koszon, leir_sz = "Hola:", "No recibir más avisos de este tipo"
+        miert = "Recibes este correo porque tienes una cuenta en TutorIAcademia."
+        orszag = "España"
     else:
         if gyerek_db == 0:
-            targy = "Már csak egy lépés az első óráig 🙂"
-            cim, szoveg, gomb = ("Már csak egy lépés!",
-                                 "A fiókod kész, de még nem vettél fel gyereket. Egy perc az egész, "
-                                 "és indulhat az első ingyenes óra.",
-                                 "GYEREK HOZZÁADÁSA")
-        elif hanyadik == 1:
-            targy = ((f"{nevek}, " if nevek else "") +
-                     (f"{napok} napja nem láttunk… 🥺" if 0 < napok < 14 else "rég nem láttunk… 🥺"))
-            if not nevek:
-                targy = targy[0].upper() + targy[1:]
-            cim = "Szia, a TutorIA tanítója vagyok!"
-            szoveg = ("Hiányzik, hogy együtt tanuljunk" + (f", {nevek}" if nevek else "") + "! "
-                      "Van 10 perced egy rövid leckére? Ott folytatjuk, ahol abbahagytuk.")
-            gomb = "TANULÁS FOLYTATÁSA"
+            targy = "A TutorIAcademia-fiókodban még nincs gyerek"
+            sorok = ["A fiók elkészült, de még nincs benne gyerek, így óra sem indítható."]
         else:
-            targy = "Ez az utolsó levelem 👋"
-            cim = "Ez az utolsó levelem"
-            szoveg = ("Nem szeretnék zavarni, ezért többet nem írok. Ha egyszer újra tanulnál, "
-                      "ott várlak, ahol abbahagytuk – semmi nem veszett el.")
-            gomb = "VISSZA A TANULÁSHOZ"
-        doboz = (f"A bérletben még: kb. {ora} óra" if fizetos and perc > 0 else
-                 f"Az ingyenes próbából még: {perc} perc" if perc > 0 else "")
-        doboz_al = "Minden hónap órái 3 hónapig érvényesek." if fizetos and perc > 0 else ""
-        lab = (f'Azért kapod ezt a levelet, mert regisztráltál a TutorIA-ra. '
-               f'<a href="{e(leiratkozo)}" style="color:#9a9a9a">Leiratkozás az emlékeztetőkről</a> '
-               f'(a heti jelentés marad).<br>TutorIAcademia · {e(jogi["uzemelteto"])} · Spanyolország · {e(jogi["kapcsolat"])}')
-        szoveg_txt = f"{cim}\n\n{szoveg}\n\n{doboz}\n{doboz_al}\n\n{gomb}: {folytat}\n\n—\nLeiratkozás az emlékeztetőkről: {leiratkozo}"
-    html = _emlekezteto_html(cim, szoveg, gomb, folytat, kep, doboz, doboz_al, lab)
-    # A Gmail ettől mutat „Leiratkozás” gombot a feladó mellett (mint Duónál).
+            targy = "Hogy áll a TutorIAcademia-fiókod"
+            sorok = [f"{napok} napja nem volt óra a fiókodban."
+                     if napok > 1 else "Mostanában nem volt óra a fiókodban."]
+            if perc > 0:
+                sorok.append(f"A bérletben kb. {ora} óra van még. Egy hónap órái 3 hónapig használhatók fel."
+                             if fizetos else
+                             f"Az ingyenes próbából {perc} perc maradt. Magától nem lesz belőle fizetős csomag.")
+            sorok.append("A témák és az eredmények megvannak; a következő óra ott kezdődik, ahol az utolsó véget ért.")
+        if utolso:
+            sorok.append("Több ilyen értesítést nem küldünk.")
+        belep, udv = "Belépés a fiókba", "Üdvözlettel:"
+        koszon, leir_sz = "Szia!", "Nem kérek több ilyen értesítést"
+        miert = "Azért kaptad ezt a levelet, mert van fiókod a TutorIAcademián."
+        orszag = "Spanyolország"
+    alairas = f"{jogi['uzemelteto']}, TutorIAcademia"
+    szoveg_txt = "\n\n".join([koszon, *sorok, f"{belep}: {folytat}", f"{udv}\n{alairas}",
+                             f"—\n{miert} {leir_sz}: {leiratkozo}\n{orszag} · {jogi['kapcsolat']}"])
+    p = 'style="margin:0 0 14px;font:16px/1.55 Arial,sans-serif;color:#333"'
+    html = ('<!doctype html><html><body style="margin:0;background:#ffffff">'
+            '<div style="max-width:560px;margin:0 auto;padding:26px 22px">'
+            f'<p {p}>{e(koszon)}</p>'
+            + "".join(f"<p {p}>{e(x)}</p>" for x in sorok)
+            + f'<p {p}><a href="{e(folytat)}" style="color:#17604A">{e(belep)}</a></p>'
+            f'<p {p}>{e(udv)}<br>{e(alairas)}</p>'
+            '<p style="margin:22px 0 0;padding-top:14px;border-top:1px solid #e6e6e6;'
+            'font:12px/1.6 Arial,sans-serif;color:#777">'
+            f'{e(miert)} <a href="{e(leiratkozo)}" style="color:#777">{e(leir_sz)}</a><br>'
+            f'{e(orszag)} · {e(jogi["kapcsolat"])}</p></div></body></html>')
+    # A levelezők ettől mutatnak „Leiratkozás” gombot a feladó mellett.
     fejlec = {"List-Unsubscribe": f"<{leiratkozo}>",
               "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
     return _level_kuld(cimzett, targy, szoveg_txt, html=html, fejlecek=fejlec)

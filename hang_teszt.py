@@ -100,6 +100,16 @@ ESETEK: list[tuple[str, str, str]] = [
      "magánhangzó előtt 'az', nem 'a'"),
     ("Mennyi 6 : 2?", "Mennyi hat osztva kettővel?",
      "az 'arány' szó nélkül ez tényleg osztás – nem találgatunk"),
+    # ── KIVONÁS hosszú vonallal (2026-12-23) ────────────────────────────
+    ("8200 – 200", "nyolcezerkétszáz mínusz kétszáz",
+     "a hosszú vonal kimaradt: „nyolcezerkétszáz kétszáz” volt"),
+    ("Számold ki: 8−3=5", "Számold ki: nyolc mínusz három egyenlő öt",
+     "a valódi mínuszjel, szóköz nélkül"),
+    ("Mennyi 15-7?", "Mennyi tizenöt mínusz hét?", "kérdésben a kötőjel is mínusz"),
+    ("Kint -5 fok van.", "Kint mínusz öt fok van.", "negatív szám"),
+    ("1914 – 1918 között", "ezerkilencszáztizennégy ezerkilencszáztizennyolc között",
+     "ÉVSZÁM-tartomány: itt TILOS a mínusz"),
+    ("3–5 fő", "három–öt fő", "tartomány: itt TILOS a mínusz"),
 ]
 
 # Amit a gyerek LÁT: a szamellenor átírja a tanár mondatát, mielőtt kimegy.
@@ -306,6 +316,26 @@ def main() -> int:
         else:
             rossz += 1
             print(f"  ROSSZ gyerek üzenete: {k!r}")
+    except Exception as _h:
+        print(f"  (kihagyva – az app nem tölthető be: {_h})")
+
+    # 2026-12-23: a magyar „is” nem angol. Spanyolul ugyanígy: no, me, once.
+    print()
+    print("ITTHONI RÖVID SZÓ IDEGEN JELÖLÉSSEL (app.py, _homograf_tisztit)")
+    try:
+        import app as _app2
+        for nyelv, be, vart in (
+                ("hu", "Ez <FL:en>is</FL> jó.", "Ez is jó."),
+                ("hu", "Az „<FL:en>is</FL>” azt jelenti: van.", "Az „<FL:en>is</FL>” azt jelenti: van."),
+                ("hu", "<FL:en>She</FL> <FL:en>is</FL> happy", "<FL:en>She</FL> <FL:en>is</FL> happy"),
+                ("es", "Son <FL:en>once</FL> niños.", "Son once niños."),
+                ("es", "La palabra <FL:en>once</FL> significa una vez", "La palabra <FL:en>once</FL> significa una vez")):
+            kap = _app2._homograf_tisztit(be, nyelv)
+            if kap == vart:
+                print(f"  ok    {be[:60]!r}")
+            else:
+                rossz += 1
+                print(f"  ROSSZ {be!r}\n        kapott: {kap!r}")
     except Exception as _h:
         print(f"  (kihagyva – az app nem tölthető be: {_h})")
 

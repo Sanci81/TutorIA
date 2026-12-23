@@ -146,6 +146,7 @@ def rendben(svg: str, szoveg: str, *, kliens, es: bool = False) -> tuple[bool, s
         valasz = kliens.chat.completions.create(
             model=MODELL,
             messages=keszit_uzenetek(svg, szoveg, es=es),
+            store=False,  # az OpenAI naplójába ne kerüljön (gyerekek óráiból van)
         )
         nyers = (valasz.choices[0].message.content or "").strip()
     except Exception as exc:

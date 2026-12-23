@@ -677,10 +677,59 @@ def fokok(szoveg: str, nyelv: str = "hu") -> str:
     return _FOK.sub(lambda m: f"{m.group(1)} fok", szoveg)
 
 
+# ── A KIVONÁS JELE (2026-12-23, Sándor: „nyolcezer-kétszáz kétszáz”) ───────
+# A tanár a kivonást sokszor hosszú vonallal írja: „8200 – 200”. Az nem sima
+# kötőjel, ezért eddig kimaradt, és a gyerek mínusz nélkül hallotta.
+# VIGYÁZAT: ugyanez a vonal tartományt is jelöl („1914 – 1918”, „3–5 fő”).
+# Ezért csak akkor mondunk mínuszt, ha biztos: az elöl álló szám nem kisebb,
+# vagy egyenlőségjel jön utána. A valódi mínuszjel (−) mindig mínusz.
+_KSZAM = r"\d+(?:[ \u00a0.]\d{3})*(?:,\d+)?"
+_KIVONAS = re.compile(
+    rf"(?<![\d.,])({_KSZAM})(\s?[a-zA-Z€°]{{1,4}}[²³]?)?(\s*)([−–—-])(\s*)(?=({_KSZAM})(?!\d))")
+_KDATUM = re.compile(r"\d{4}\s*[–—-]\s*\d{1,2}\s*[–—-]\s*\d{1,2}(?!\d)")
+_KKERDES = re.compile(r"(?:mennyi|számold|számítsd|kivon|cuánto|calcula|resta)[^.!?]{0,30}$", re.I)
+_NEGATIV = re.compile(r"(?:(?<=^)|(?<=[^\d][\s(])|(?<=\())[−–-](?=\d)", re.M)
+
+
+def _kertek(t: str) -> float:
+    return float(re.sub(r"[ \u00a0.]", "", t).replace(",", "."))
+
+
+def kivonas_szoval(szoveg: str, nyelv: str = "hu") -> str:
+    """„8200 – 200” → „8200 mínusz 200”; a tartományt és a dátumot nem bántja."""
+    szo = "menos" if nyelv == "es" else "mínusz"
+    datumok = [(m.start(), m.end()) for m in _KDATUM.finditer(szoveg)]
+
+    def csere(m: "re.Match[str]") -> str:
+        a, egys, e1, jel, e2, b = m.groups()
+        if any(k <= m.start() < v for k, v in datumok):
+            return m.group(0)
+        utana = m.string[m.end() + len(b):]
+        egyenlo = re.match(r"[\s\d.,+−–—·×:a-zA-Z²³°€-]{0,40}=", utana) is not None
+        koz = bool(e1 and e2)
+        nagyobb = _kertek(a) >= _kertek(b)
+        if jel == "−":
+            jo = True
+        elif jel == "-" and koz:
+            jo = bool(egys) and nagyobb  # mértékegység nélkül a lenti szabály kezeli
+        elif koz:
+            jo = egyenlo or (nagyobb and not re.match(r"-r[ea]\b", utana))
+        else:
+            jo = egyenlo or (nagyobb and not egys
+                             and _KKERDES.search(m.string[:m.start()]) is not None)
+        return f"{a}{egys or ''} {szo} " if jo else m.group(0)
+
+    szoveg = _KIVONAS.sub(csere, szoveg)
+    return _NEGATIV.sub(szo + " ", szoveg)
+
+
 def kiejtes(szoveg: str, nyelv: str = "hu") -> str:
     """A felolvasás előtti utolsó simítás: jelekből szavak."""
     szoveg = szerkesztojelek_le(szoveg or "")
     jelek = _MUVELET.get(nyelv) or _MUVELET["hu"]
+
+    # A KIVONÁS legelöl, amíg a számok és az egyenlőségjel érintetlen.
+    szoveg = kivonas_szoval(szoveg, nyelv)
 
     # A képletjel ELŐBB, amíg az egyenlőségjel még a helyén van: erről
     # ismerjük fel, hogy a betű képletet kezd, nem mondatot.

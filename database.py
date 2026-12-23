@@ -352,6 +352,20 @@ class ChildLearningTime(Base):
     )
 
 
+class VarosNapiErme(Base):
+    """A város napi kis feladataiért kapott érme: feladatonként naponta egy sor."""
+    __tablename__ = "varos_napi_erme"
+    __table_args__ = (UniqueConstraint("child_id", "nap", "feladat"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    child_id: Mapped[int] = mapped_column(
+        ForeignKey("children.id", ondelete="CASCADE"), nullable=False
+    )
+    nap: Mapped[date] = mapped_column(Date, nullable=False)
+    feladat: Mapped[str] = mapped_column(String(20), nullable=False)
+    erme: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class ChildTopicScore(Base):
     """Témakörönkénti teszt eredmény (child + subject + grade + topic_id)."""
 
@@ -3127,6 +3141,27 @@ def napi_erme_ad(session_id: int, perc_hatar: float, erme: int) -> int:
     finally:
         db.close()
     add_coins_wallet(gyerek, int(erme))
+    return int(erme)
+
+
+def varos_napi_erme_ad(child_id: int, feladat: str, erme: int, perc_hatar: float) -> int | None:
+    """Kis érme a város napi feladatáért: naponta és feladatonként EGYSZER.
+
+    Csak akkor jár, ha a gyerek ma már tényleg tanult legalább `perc_hatar`
+    percet – a tanulás van elöl, a játék utána. None: ma még nem tanult eleget
+    (később újra lehet kérni). 0: ma ezért már kapott. Egyébként a kapott érme."""
+    if get_learning_time_today(child_id) < perc_hatar:
+        return None
+    db = _session()
+    try:
+        db.add(VarosNapiErme(child_id=child_id, nap=date.today(), feladat=feladat, erme=int(erme)))
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        return 0
+    finally:
+        db.close()
+    add_coins_wallet(child_id, int(erme))
     return int(erme)
 
 
