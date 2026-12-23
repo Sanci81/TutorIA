@@ -9,6 +9,7 @@ with sync_playwright() as p:
     t0 = time.time(); pg.goto('http://127.0.0.1:8793/' + OLD); pg.wait_for_function('window.READY===true', timeout=150000); print('kész', round(time.time() - t0, 1)); time.sleep(2.5)
     print('panel:', pg.evaluate("(document.querySelector('.vj-p h2')||{}).textContent"), 'bevezető:', pg.evaluate("VAROS.bevezetoMegy")); pg.screenshot(path='/tmp/sz/va_0.jpg', type='jpeg', quality=85)
     pg.evaluate("[...document.querySelectorAll('.vj-p button')].filter(b=>/Kész|Listo/.test(b.textContent))[0].click()")
+    time.sleep(1.5); print('kísérő:', pg.evaluate("[...document.querySelectorAll('.vj-p .vj-kart')].map(x=>x.textContent)")); pg.screenshot(path='/tmp/sz/va_kis.jpg', type='jpeg', quality=85); pg.evaluate("(document.querySelectorAll('.vj-p .vj-kart')[1]||{click(){}}).click()")
     t0 = time.time(); k = 1; ut = None
     while time.time() - t0 < MP:
         time.sleep(2.5); len(sys.argv) > 5 and pg.evaluate("[...document.querySelectorAll('button')].filter(b=>/Tovább|Siguiente/.test(b.textContent)&&!VAROS.belso.aktiv).forEach(b=>b.click())"); h = pg.evaluate("[VAROS.bevHol, VAROS.bevezetoMegy, VAROS.utazik, !!VAROS.belso.aktiv, (document.querySelector('.vj-p h2')||{}).textContent, VAROS.minoseg&&VAROS.minoseg()]"); 

@@ -264,7 +264,7 @@
       if (b.nev === 'Mozi') box(st.w * .7, 2.6, .3, M('#f2c94c', {emissive: '#6b4a00'}), 0, H - 1.6, st.d / 2 + .2, 0, g);
     }
     const nv = window.VAROS_NEV ? window.VAROS_NEV(b.nev) : [b.nev.replace(' (szél, nap)', '').replace(' (kártyák)', ''), b.emo], s = label(nv[0], nv[1] || b.emo); s.position.set(0, (st.roof === 'templom' ? 30 : st.roof === 'var' ? H + 16 : Math.max(H, 6) + 5), 0); g.add(s);
-    g.position.set(b.p[0], y0, b.p[1]); g.rotation.y = b.rot; g.userData.bnode = b.node; g.userData.b = b; landmarkGroups.push(g); occluders.push(g); scene.add(g); landmarks.push({p: b.p, r: b.nev === 'Vár' ? 24 : Math.hypot(st.w, st.d) / 2 + 3, w: b.nev === 'Vár' ? 38 : st.w, d: b.nev === 'Vár' ? 38 : st.d, h: st.roof === 'templom' ? 20 : st.roof === 'var' ? 21 : st.roof === 'allatkert' ? 4 : H + (st.roof === 'gable' ? st.w * .3 : st.roof === 'szinhaz' ? 3 : 1), rot: b.rot});
+    g.position.set(b.p[0], y0, b.p[1]); g.rotation.y = b.rot; g.userData.bnode = b.node; g.userData.b = b; landmarkGroups.push(g); occluders.push(g); scene.add(g); landmarks.push({p: b.p, r: b.nev === 'Vár' ? 24 : Math.hypot(st.w, st.d) / 2 + 3, w: b.nev === 'Vár' ? 38 : st.w, d: b.nev === 'Vár' ? 38 : st.d, h: st.roof === 'templom' ? 20 : st.roof === 'var' ? 21 : st.roof === 'allatkert' ? 6.4 : H + (st.roof === 'gable' ? st.w * .3 : st.roof === 'szinhaz' ? 3 : 1), rot: b.rot});
   });
   await HALAD(.24);
   // ---------- fák (instanced) ----------

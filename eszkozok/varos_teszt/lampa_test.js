@@ -1,3 +1,4 @@
+try{global.PARKOK=require('vm').runInNewContext(require('fs').readFileSync('/tmp/sz/web/uj/park_adat.js','utf8')+';PARKOK');}catch(e){} // a lakóparkok ösvényei is benne vannak a gyalogúthálózatban
 // a gyalogos lámpánál: hányszor lép le valaki piroson, mennyit vár a játékos
 const T=require('/tmp/sz/terv.json'); T.FELULET=require('/tmp/sz/felulet_adat.js'); const G=require('/tmp/sz/utgraf.js').build(T), F=require('/tmp/sz/forgalom.js'); const f=F(G,T,{cars:60,peds:90,seed:5});
 console.log('csomópont',f.csp.length,'lámpás',f.csp.filter(c=>c.lampa).length,'STOP',f.csp.flatMap(c=>c.karok).filter(k=>k.rang==='stop').length,'elsőbbség',f.csp.flatMap(c=>c.karok).filter(k=>k.rang==='enged').length,'főút',f.csp.flatMap(c=>c.karok).filter(k=>k.rang==='fo').length,'gyalogoslámpás zebra',f.zebra.filter(z=>z.kar).length);

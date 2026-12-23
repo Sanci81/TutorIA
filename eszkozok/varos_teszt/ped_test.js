@@ -1,3 +1,4 @@
+try{global.PARKOK=require('vm').runInNewContext(require('fs').readFileSync('/tmp/sz/web/uj/park_adat.js','utf8')+';PARKOK');}catch(e){} // a lakóparkok ösvényei is benne vannak a gyalogúthálózatban
 const T=require('/tmp/sz/terv.json'); T.FELULET=require('/tmp/sz/felulet_adat.js'); const G=require('/tmp/sz/utgraf.js').build(T), F=require('/tmp/sz/forgalom.js');
 const f=F(G,T,{cars:140,peds:140,seed:+(process.argv[2]||3)}); let hits=new Map();
 const inside=(c,p)=>{for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4];if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])<0)return false;}return true;};

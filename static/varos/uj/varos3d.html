@@ -21,8 +21,8 @@
  // BETÖLTÉS: egyetlen tömörített csomag jön le (kb. fele akkora, mint a külön fájlok), valódi haladásjelzővel.
  // Ha a böngésző nem tudja kibontani, egyenként tölti be ugyanazokat a fájlokat.
  (function () {
-  var A = "", H = "../three.module.min.js", V = '1222m', ES = false;
-  var F = ['kibont', 'terv_adat', 'felulet_adat', 'elore_adat', 'utgraf', 'forgalom', 'ember_adat', 'ember', 'modell_adat', 'auto_adat', 'repulo_adat', 'modell', 'jatek_adat', 'kerdes_adat', 'noveny', 'belso', 'belso_butor', 'belso_termek', 'belso_uj', 'tuzolto', 'epulet', 'epulet2', 'utca_hely', 'bejaro', 'szepseg', 'utca', 'autok', 'jarmu', 'elet', 'repter', 'utasok', 'bevezeto', 'jatek', 'akciok', 'vasar', 'part', 'egyszeru', 'varos3d'];
+  var A = "", H = "../three.module.min.js", V = '1223a', ES = false; window.VAROS_V = V;
+  var F = ['kibont', 'terv_adat', 'felulet_adat', 'elore_adat', 'park_adat', 'utgraf', 'forgalom', 'ember_adat', 'ember', 'modell_adat', 'auto_adat', 'repulo_adat', 'modell', 'jatek_adat', 'kerdes_adat', 'noveny', 'belso', 'belso_butor', 'belso_termek', 'belso_uj', 'tuzolto', 'kultter', 'park', 'epulet', 'epulet2', 'utca_hely', 'bejaro', 'szepseg', 'utca', 'autok', 'jarmu', 'elet', 'repter', 'utasok', 'bevezeto', 'jatek', 'filmek', 'akciok', 'vasar', 'part', 'egyszeru', 'varos3d'];
   var L = document.getElementById('load'), sav = L.querySelector('u'), sz = L.querySelector('span'), be = function (p) { sav.style.width = Math.round(4 + 96 * Math.min(1, p)) + '%'; };
   var SZ = ES ? ['Descargando la ciudad…', 'Construyendo casas y calles…', 'La gente se despierta…', '¡Casi listo!', 'No se ha podido cargar. Comprueba la conexión y vuelve a intentarlo.', 'Volver a intentar'] : ['Letöltöm a várost…', 'Épülnek a házak és az utcák…', 'Ébredeznek az emberek…', 'Mindjárt kész!', 'Most nem sikerült betölteni. Nézd meg, van-e internet, és próbáld újra!', 'Újra'];
   // ha a készülék nem tud 3D-t rajzolni, a sima tanulás felé irányítjuk

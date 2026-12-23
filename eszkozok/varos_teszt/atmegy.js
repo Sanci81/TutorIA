@@ -1,3 +1,4 @@
+try{global.PARKOK=require('vm').runInNewContext(require('fs').readFileSync('/tmp/sz/web/uj/park_adat.js','utf8')+';PARKOK');}catch(e){} // a lakóparkok ösvényei is benne vannak a gyalogúthálózatban
 // hányszor ér össze két ember (0,45-nél közelebb a két középpont)
 const T=require('/tmp/sz/terv.json'); T.FELULET=require('/tmp/sz/felulet_adat.js'); const G=require('/tmp/sz/utgraf.js').build(T), F=require('/tmp/sz/forgalom.js');
 const f=F(G,T,{cars:60,peds:+(process.argv[2]||110),seed:+(process.argv[3]||7)}), pl=f.addPlayer(G.buildings.find(b=>b.nev==='Otthon').node); const cel=G.buildings.map(b=>b.node); let ci=0;

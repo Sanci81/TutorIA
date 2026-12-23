@@ -2,7 +2,7 @@
 import json, sys, time
 from playwright.sync_api import sync_playwright
 import stub
-C, g = sys.argv[1], int(sys.argv[2]); srv = stub.indit(8871)
+C, g = sys.argv[1], int(sys.argv[2]); import os; PORT = int(os.environ.get('PORT', 8871)); srv = stub.indit(PORT)
 JS = r"""async()=>{const V=VAROS,W=V.jatek,J=JATEK,al=ms=>new Promise(r=>setTimeout(r,ms)),H=[],N=[];window.VASART=1;window.setIdo(11.5);W.zar();V.kovet||window.walkMode();V.renderer.render=()=>{};let o=1000;
 const lep=(n,dt)=>{for(let i=0;i<n;i++){o+=dt*1000;try{LEPKOCKA(dt,o)}catch(e){H.push('kocka: '+String(e.stack||e).slice(0,300));break}}};
 const nyom=async(max,tilt)=>{for(let k=0;k<max;k++){const b=[...document.querySelectorAll('.vj-p button:not(.vj-x):not(.vj-hang):not(:disabled)')].filter(b=>b.offsetParent&&!(tilt&&tilt.test(b.textContent)));if(!b.length)break;const x=b[Math.floor(Math.random()*b.length)];try{x.click()}catch(e){H.push('gomb '+x.textContent.slice(0,30)+': '+String(e.stack||e).slice(0,300))}await al(8);lep(6,.05)}};
@@ -14,4 +14,4 @@ for(const id in W.EPID){const b=W.EPID[id];if(!b||!V.belso.van(id))continue;try{
 return [N,H]}"""
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    pg = b.new_page(viewport={'width': 700, 'height': 460}); e = []; pg.on('pageerror', lambda x: e.append(str(x)[:400])); pg.on('console', lambda m: e.append(m.text[:400]) if m.type == 'error' and '404' not in m.text else None); pg.add_init_script('window.FIX=1;'); pg.goto(f'http://127.0.0.1:8871/varos-uj?c={C}&g={g}'); pg.wait_for_function('window.READY===true', timeout=200000); t = time.time(); r = pg.evaluate(JS); print(len(r[0]), 'terem,', round(time.time() - t), 'mp:', ', '.join(r[0])); print('HIBÁK:', len(r[1])); [print('  ', x) for x in list(dict.fromkeys(r[1]))[:14]]; print('konzol', list(dict.fromkeys(e))[:8]); b.close()
+    pg = b.new_page(viewport={'width': 700, 'height': 460}); e = []; pg.on('pageerror', lambda x: e.append(str(x)[:400])); pg.on('console', lambda m: e.append(m.text[:400]) if m.type == 'error' and '404' not in m.text else None); pg.add_init_script('window.FIX=1;'); pg.goto(f'http://127.0.0.1:{PORT}/varos-uj?c={C}&g={g}'); pg.wait_for_function('window.READY===true', timeout=200000); t = time.time(); r = pg.evaluate(JS); print(len(r[0]), 'terem,', round(time.time() - t), 'mp:', ', '.join(r[0])); print('HIBÁK:', len(r[1])); [print('  ', x) for x in list(dict.fromkeys(r[1]))[:14]]; print('konzol', list(dict.fromkeys(e))[:8]); b.close()
