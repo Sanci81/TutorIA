@@ -1,1 +1,1 @@
-cd /tmp/mh; (python3 epit.py fiu & python3 epit.py lany & wait; python3 epit.py ferfi & python3 epit.py no & wait; python3 epit.py szoknyas); rm -f be[0-9]*.bin ki[0-9]*.bin; python3 kivisz.py
+cd /tmp/mh; (python3 epit.py fiu >/dev/null & python3 epit.py lany >/dev/null & wait; python3 epit.py ferfi >/dev/null & python3 epit.py no >/dev/null & wait; python3 epit.py szoknyas >/dev/null); rm -f be[0-9]*.bin ki[0-9]*.bin; python3 kivisz.py | tail -6; cp ember_adat.js /tmp/sz/web/uj/

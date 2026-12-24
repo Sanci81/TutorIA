@@ -39,18 +39,21 @@ def cs(b):
     if n.startswith('shoulder') or n.startswith('upperarm'): return 'felkar'+o
     if n=='lowerarm02': return 'alkarx'+o
     if n.startswith('lowerarm'): return 'alkar'+o
-    if n=='wrist' or n.startswith('metacarpal') or n.startswith('finger1'): return 'kez'+o
-    if n.startswith('finger'): return 'ujj'+o
+    if n=='finger1-1': return 'huv'+o
+    if n.startswith('finger1'): return 'huvk'+o
+    if n=='wrist' or n.startswith('metacarpal'): return 'kez'+o
+    if n.startswith('finger'): return {'1':'ujj','2':'ujjk','3':'ujjv'}[n[-1]]+o
     if n=='pelvis': return 'medence'
     if n.startswith('upperleg'): return 'comb'+o
     if n.startswith('lowerleg'): return 'lab'+o
     if n=='foot': return 'fejLab'+o
     if n.startswith('toe'): return 'labujj'+o
     return 'fej'
-CSONT=['medence','derek','mellkas','nyak','fej','copf']+[a+o for o in 'BJ' for a in ('vall','felkar','felkarx','alkar','alkarx','kez','ujj','comb','lab','fejLab','labujj')]
+CSONT=['medence','derek','mellkas','nyak','fej','copf']+[a+o for o in 'BJ' for a in ('vall','felkar','felkarx','alkar','alkarx','kez','ujj','ujjk','ujjv','huv','huvk','comb','lab','fejLab','labujj')]
+KEZE=('kez','ujj','ujjk','ujjv','huv','huvk')
 IZ={'medence':'root____head','derek':'spine04____head','mellkas':'spine02____head','nyak':'neck01____head','fej':'head____head'}
 for o,L in(('B','L'),('J','R')):
-    for a,b in(('vall','clavicle'),('felkar','upperarm01'),('felkarx','upperarm02'),('alkar','lowerarm01'),('alkarx','lowerarm02'),('kez','wrist'),('ujj','finger3-1'),('comb','upperleg01'),('lab','lowerleg01'),('fejLab','foot'),('labujj','toe3-1')): IZ[a+o]=f'{b}.{L}____head'
+    for a,b in(('vall','clavicle'),('felkar','upperarm01'),('felkarx','upperarm02'),('alkar','lowerarm01'),('alkarx','lowerarm02'),('kez','wrist'),('ujj','finger3-1'),('ujjk','finger3-2'),('ujjv','finger3-3'),('huv','finger1-1'),('huvk','finger1-2'),('comb','upperleg01'),('lab','lowerleg01'),('fejLab','foot'),('labujj','toe3-1')): IZ[a+o]=f'{b}.{L}____head'
 c_o=lambda b:'B' if b.endswith('.L') else 'J'
 SULY=np.zeros((len(V0),len(CSONT)))
 for b,l in W.items():
@@ -81,12 +84,16 @@ def alak(k):
     # nagyobb fej (a nyakcsuklóhoz képest), sima átmenettel
     c=P['fej']+np.array([0,.15,0]); v=v+(v-c)*((A['fej']-1)*fejsuly)[:,None]
     for o in 'BJ':
-        q=SULY[:,CSONT.index('kez'+o)]+SULY[:,CSONT.index('ujj'+o)]; v=v+(v-P['kez'+o])*((A['kez']-1)*q)[:,None]
+        q=SULY[:,[CSONT.index(x+o) for x in KEZE]].sum(1); v=v+(v-P['kez'+o])*((A['kez']-1)*q)[:,None]
     P={c:izulet(v,j) for c,j in IZ.items()}
     b=np.unique(harom(csoport('body'))); y0,y1=v[b,1].min(),v[b,1].max(); m=A['mag']/(y1-y0)
     f=lambda x:(x-np.array([0,y0,0]))*m
     v=f(v); P={c:f(p) for c,p in P.items()}
     return v,P
 
-def tenyer(v0,o):   # TENYER: a kéz iránya, a hüvelykujj felőli oldalirány és a tenyér felé mutató normális (alaptartásban)
-    L='L' if o=='B' else 'R'; w,f2,f5,f3=[izulet(v0,f'{x}.{L}____head') for x in('wrist','finger2-1','finger5-1','finger3-1')]; d=f3-w; d/=np.linalg.norm(d); l=f2-f5; l-=d*(l@d); l/=np.linalg.norm(l); n=np.cross(d,l); n=n if n[1]<0 else -n; return [np.round(x,4).tolist() for x in(d,l,n)]
+def tenyer(v0,o):   # TENYER: a kéz iránya, a hüvelykujj felőli oldalirány, a tenyér felé mutató normális; az ujjízületek tengelyei; a hüvelykujj két perce (alaptartásban)
+    L='L' if o=='B' else 'R'; J=lambda x,b='head':izulet(v0,f'{x}.{L}____{b}'); w,f2,f5,f3=[J(x) for x in('wrist','finger2-1','finger5-1','finger3-1')]; e=lambda x:x/np.linalg.norm(x); d=e(f3-w); l=f2-f5; l-=d*(l@d); l=e(l); n=np.cross(d,l); n=n if n[1]<0 else -n
+    T=[]
+    for k in '123':
+        a=e(J(f'finger2-{k}')-J(f'finger5-{k}')); T.append(a if a@np.cross(d,n)>0 else -a)
+    return [np.round(x,4).tolist() for x in(d,l,n,*T,e(J('finger1-2')-J('finger1-1')),e(J('finger1-3','tail')-J('finger1-2')),J('finger3-3','tail'))]

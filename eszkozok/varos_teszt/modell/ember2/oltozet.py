@@ -6,7 +6,7 @@ def sima(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def test(v): 
     t=harom(csoport('body')); n=normal(v,t); u=np.unique(t); return v[u],n[u]
 def karpar(h,P,o):  # hol tart a karon: a vállcsuklótól a könyökig 0..1, alkaron 1..2
-    s,r,_,_,_=szak(h.v,P['felkar'+o],P['alkar'+o]); s2,_,_,_,_=szak(h.v,P['alkar'+o],P['kez'+o]); w=h.w[:,[CSONT.index(x+o) for x in('felkar','felkarx','alkar','alkarx','kez','ujj')]].sum(1); return np.where(s2>0,1+s2,s),w
+    s,r,_,_,_=szak(h.v,P['felkar'+o],P['alkar'+o]); s2,_,_,_,_=szak(h.v,P['alkar'+o],P['kez'+o]); w=h.w[:,[CSONT.index(x+o) for x in('felkar','felkarx','alkar','alkarx','kez','ujj','ujjk','ujjv','huv','huvk')]].sum(1); return np.where(s2>0,1+s2,s),w
 def labpar(h,P,o):
     s,r,_,_,_=szak(h.v,P['comb'+o],P['lab'+o]); s2,_,_,_,_=szak(h.v,P['lab'+o],P['fejLab'+o]); return np.where(s2>0,1+s2,s)
 NYK={}   # testenként: a nyakgyűrű sugara és magassága szög szerint
@@ -47,7 +47,7 @@ def karcs(h): return h.w[:,[CSONT.index(x+o) for x in('felkar','felkarx','alkar'
 def polo(v,P,k,ujj=.62,hossz=-.045,bo=.010,ujjbo=1.22,lagy=16,derekbo=.012,elol=.100):
     T=test(v); h=feloszt(resz(v,'helper-tights'))
     # csak a felsőtest + karok maradnak (tágan), utána formázás, a pontos vágás a legvégén
-    kz=h.w[:,[CSONT.index(x+o) for x in('kez','ujj') for o in 'BJ']].sum(1); h=vag(h,np.minimum(h.v[:,1]-(P['medence'][1]+hossz-.10),.3-kz)); h.v+=h.n()*bo; h.v=simit(h,lagy,.5)
+    kz=h.w[:,[CSONT.index(x+o) for x in('kez','ujj','ujjk','ujjv','huv','huvk') for o in 'BJ']].sum(1); h=vag(h,np.minimum(h.v[:,1]-(P['medence'][1]+hossz-.10),.3-kz)); h.v+=h.n()*bo; h.v=simit(h,lagy,.5)
     for o in 'BJ':
         s,w=karpar(h,P,o); A,B=P['felkar'+o],P['alkar'+o]; _,_,r,d,L=szak(h.v,A,B); q=sima(.10,ujj,s)*np.clip(w*1.6-.3,0,1); h.v=h.v+r*((ujjbo-1)*q)[:,None]; h.v[:,1]-=.008*q
     if hossz<0: h=domborit(h,P,P['medence'][1]+hossz,P['medence'][1]+.13)
@@ -57,7 +57,7 @@ def polo(v,P,k,ujj=.62,hossz=-.045,bo=.010,ujjbo=1.22,lagy=16,derekbo=.012,elol=
     for o in 'BJ': s,w=karpar(h,P,o); fk=np.where(w>.35,np.minimum(fk,(ujj-s)*np.linalg.norm(P['alkar'+o]-P['felkar'+o])),fk)
     fn=nyakm(h,P); fa=h.v[:,1]-(P['medence'][1]+hossz)-.010*np.cos(h.v[:,0]*9); h.a['f']=np.minimum(np.minimum(fk,fn),fa); h.a['szegely']=np.minimum(fk,fa); h=vag(h,h.a['f']); return h
 def nadrag(v,P,k,hossz=.93,felso=.035,bo=.009,szar=1.12,lagy=12,egyenes=0.):
-    T=test(v); h=feloszt(resz(v,'helper-tights')); kz=h.w[:,[CSONT.index(x+o) for x in('kez','ujj','alkar','alkarx','felkar','felkarx') for o in 'BJ']].sum(1); h=vag(h,np.minimum(P['medence'][1]+felso+.08-h.v[:,1],.2-kz)); h.v+=h.n()*bo; h.v=simit(h,lagy,.5)
+    T=test(v); h=feloszt(resz(v,'helper-tights')); kz=h.w[:,[CSONT.index(x+o) for x in('kez','ujj','ujjk','ujjv','huv','huvk','alkar','alkarx','felkar','felkarx') for o in 'BJ']].sum(1); h=vag(h,np.minimum(P['medence'][1]+felso+.08-h.v[:,1],.2-kz)); h.v+=h.n()*bo; h.v=simit(h,lagy,.5)
     for o,q0 in(('B',1),('J',-1)):
         jo=(h.v[:,0]*q0>0); s=labpar(h,P,o)
         for A,B,lo,hi in((P['comb'+o],P['lab'+o],-9,1),(P['lab'+o],P['fejLab'+o],1,9)):

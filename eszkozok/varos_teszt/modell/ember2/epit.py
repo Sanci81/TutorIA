@@ -36,12 +36,12 @@ def pirulas(v,P):
     n=np.abs(target('nose/nose-scale-depth-incr')).sum(1); j=v[n>n.max()*.75].mean(0); d=(v-j)/(R*.34); o=np.maximum(o,np.exp(-(d**2).sum(1))*.62); o=np.where(EAR,np.maximum(o,.45),o)
     for a in 'BJ': d=(v-P['ujj'+a])/.05; o=np.maximum(o,np.exp(-(d**2).sum(1))*.35)
     return o
-CEL={0:dict(fej=4300,kar=760,lab=170,polo=1700,gal=280,nad=900,zok=90,cip=620,lod=0),1:dict(fej=980,kar=150,lab=48,polo=420,gal=80,nad=240,zok=24,cip=120,lod=1),2:dict(fej=230,kar=44,lab=20,polo=150,gal=0,nad=110,zok=0,cip=30,lod=2)}
+CEL={0:dict(fej=4300,kar=1180,lab=170,polo=1700,gal=280,nad=900,zok=90,cip=620,lod=0),1:dict(fej=980,kar=200,lab=48,polo=420,gal=80,nad=240,zok=24,cip=120,lod=1),2:dict(fej=230,kar=44,lab=20,polo=150,gal=0,nad=110,zok=0,cip=30,lod=2)}
 RUHA={'fiu':dict(nad=dict(hossz=.86,szar=1.18),lab=(.86,1.70)),'lany':dict(nad=dict(hossz=1.24,szar=1.05),lab=(1.24,1.72)),'ferfi':dict(nad=dict(hossz=1.93,szar=1.06,egyenes=.066),lab=None),'no':dict(nad=dict(hossz=1.84,szar=1.02),lab=(1.84,1.93)),'szoknyas':dict(nad=None,lab=(1.0,1.98))}
 def szoknya(v,P,pol,hossz=1.02):
     T=test(v); y0=P['labB'][1]+(P['combB'][1]-P['labB'][1])*(1-hossz); y1=P['medence'][1]+.105; h=feloszt(resz(v,'helper-skirt')); 
     # a derékrész a testhezálló alapból, alul a szoknya-segédháló: egy sugárfüggvényből új, sima háló
-    c=np.array([0,0,(h.v[:,2].max()+h.v[:,2].min())/2]); m1=trimesh.Trimesh(h.v,h.t,process=False); th0=resz(v,'helper-tights'); kz=karcs(th0)+th0.w[:,[CI(x+o) for x in('kez','ujj') for o in 'BJ']].sum(1); jo=kz[th0.t].max(1)<.1; m2=trimesh.Trimesh(th0.v,th0.t[jo],process=False); ny,nt=26,64; Y=np.linspace(y1,y0,ny); A=np.linspace(-np.pi,np.pi,nt,endpoint=False); R=np.zeros((ny,nt))
+    c=np.array([0,0,(h.v[:,2].max()+h.v[:,2].min())/2]); m1=trimesh.Trimesh(h.v,h.t,process=False); th0=resz(v,'helper-tights'); kz=karcs(th0)+th0.w[:,[CI(x+o) for x in('kez','ujj','ujjk','ujjv','huv','huvk') for o in 'BJ']].sum(1); jo=kz[th0.t].max(1)<.1; m2=trimesh.Trimesh(th0.v,th0.t[jo],process=False); ny,nt=26,64; Y=np.linspace(y1,y0,ny); A=np.linspace(-np.pi,np.pi,nt,endpoint=False); R=np.zeros((ny,nt))
     for i,y in enumerate(Y):
         D=np.stack([np.sin(A),np.zeros(nt),np.cos(A)],1); O=np.tile(c+[0,y,0],(nt,1)); r=np.zeros(nt)
         for m in(m1,m2):
@@ -76,14 +76,14 @@ def keszit(k,naplo=True):
     fog=H(v,harom(csoport('helper-upper-teeth')),SULY,{'d1':D[1]*0,'d2':D[2]*0}).tiszta(); pl=pilla(v,D[0],k)
     ki={}
     for L in(0,1,2):
-        C=CEL[L]; O=[]; q=b if L<2 else b2; fe=(q.v[:,1]>P['nyak'][1]-.0); kr=(np.abs(q.v[:,0])>.17)&(q.v[:,1]<P['nyak'][1]-.02)&(q.w[:,[CI(x+o) for x in('felkar','felkarx','alkar','alkarx','kez','ujj') for o in 'BJ']].sum(1)>.4)
+        C=CEL[L]; O=[]; q=b if L<2 else b2; fe=(q.v[:,1]>P['nyak'][1]-.0); kr=(np.abs(q.v[:,0])>.17)&(q.v[:,1]<P['nyak'][1]-.02)&(q.w[:,[CI(x+o) for x in('felkar','felkarx','alkar','alkarx','kez','ujj','ujjk','ujjv','huv','huvk') for o in 'BJ']].sum(1)>.4)
         s=q.m()
         if L:   # a száj és az orrlyuk belseje messziről nem kell (a ritkításnál eltorzítaná az ajkat)
-            e=ao(s.v,s.t,s.v,s.a['nn'],rays=48,eps=.0006,maxd=.022); szy=v[ajak>.6][:,1]; me=(np.abs(s.v[:,0])<.034)&(s.v[:,1]>szy.min()-.012)&(s.v[:,1]<szy.max()+.030)&(s.v[:,2]>F.c[2]+.02); be_=me&(e<.30); s.t=s.t[~be_[s.t].all(1)]; s=s.tiszta(); fe=(s.v[:,1]>P['nyak'][1]-.0); kr=(np.abs(s.v[:,0])>.17)&(s.v[:,1]<P['nyak'][1]-.02)&(s.w[:,[CI(x+o) for x in('felkar','felkarx','alkar','alkarx','kez','ujj') for o in 'BJ']].sum(1)>.4)
+            e=ao(s.v,s.t,s.v,s.a['nn'],rays=48,eps=.0006,maxd=.022); szy=v[ajak>.6][:,1]; me=(np.abs(s.v[:,0])<.034)&(s.v[:,1]>szy.min()-.012)&(s.v[:,1]<szy.max()+.030)&(s.v[:,2]>F.c[2]+.02); be_=me&(e<.30); s.t=s.t[~be_[s.t].all(1)]; s=s.tiszta(); fe=(s.v[:,1]>P['nyak'][1]-.0); kr=(np.abs(s.v[:,0])>.17)&(s.v[:,1]<P['nyak'][1]-.02)&(s.w[:,[CI(x+o) for x in('felkar','felkarx','alkar','alkarx','kez','ujj','ujjk','ujjv','huv','huvk') for o in 'BJ']].sum(1)>.4)
         nf=int((fe[s.t].any(1)).sum()); nk=int((kr[s.t].any(1)).sum()); ossz=len(s.t); s.a['kr']=kr.astype(float); s.a['fe']=fe.astype(float)
         ke=sum(h for h in[C['kar']*2]); lb=C['lab']*2 if R['lab'] else 0; ny=int(ossz-nf-nk); 
         s=ritkit(s,nf+nk+max(lb+ (120 if L==0 else 30 if L==1 else 8),8),zar=((s.a['kr']>.5)|(s.a['fe']>.5)),nw=.3)
-        s=ritkit(s,len(s.t)-nk+ke,zar=(s.a['kr']<.5),nw=.25); s=ritkit(s,len(s.t)-nf+C['fej'],zar=(s.a['fe']<.5),nw=.8 if L<2 else .4,extra=(('ajak',.012 if L==0 else .022),) if L<2 else ())
+        s.a['perc']=sum(s.w[:,CI(x+o)]*w for o in 'BJ' for x,w in(('ujj',1),('ujjk',2),('ujjv',3),('huv',1),('huvk',2))); s=ritkit(s,len(s.t)-nk+ke,zar=(s.a['kr']<.5),nw=.25,extra=(('perc',.006 if L==0 else .003),)); s=ritkit(s,len(s.t)-nf+C['fej'],zar=(s.a['fe']<.5),nw=.8 if L<2 else .4,extra=(('ajak',.012 if L==0 else .022),) if L<2 else ())
         s.a['reg']=np.full(len(s.v),2.); s.a['u']=s.a.pop('ajak'); s.a['q']=s.a.pop('pir'); O.append(s)
         p=ritkit(polh.m(),C['polo'],nw=.5); p.a['reg']=np.zeros(len(p.v)); p.a['u']=np.clip(p.a['szegely']/.06,0,1); O.append(p)
         if C['gal']: g=ritkit(gal.m(),C['gal'],nw=.4); g.a['reg'][:]=10; O.append(g)
@@ -106,7 +106,10 @@ def keszit(k,naplo=True):
         ki[L]=O
         if naplo: print(k,'lod',L,'haromszog',sum(len(h.t) for h in O),[len(h.t) for h in O])
     # árnyékolás a teljes, összerakott testen
-    test_=ossze([H(h.v,h.t,h.w) for h in ki[0] if h.a['reg'][0] not in(11,)]); 
+    def takar(h):   # a hajlapok szálasra foszló vége (q > 0,62) átlátszik: az ne vessen árnyékot a bőrre
+        if h.a['reg'][0]!=3 or 'q' not in h.a: return h.t
+        k=(h.a['s']>0)|(h.a['reg']!=3); return h.t[~((h.a['q'][h.t].mean(1)>.62)&k[h.t].all(1))]
+    test_=ossze([H(h.v,takar(h),h.w) for h in ki[0] if h.a['reg'][0] not in(11,)]); 
     for L in(0,1,2):
         for h in ki[L]:
             r=h.a['reg'][0]; h.a['ao']=np.ones(len(h.v)) if r in(5,11,15) else ao(test_.v,test_.t,h.v,h.a['nn'],eps=.0015 if r!=3 else .003,maxd=.14 if r!=3 else .06)

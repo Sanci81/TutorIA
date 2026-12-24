@@ -1,0 +1,21 @@
+p = '/tmp/sz/web/uj/ember.js'; s = open(p).read()
+def cs(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80]); s = s.replace(a, b)
+cs("no: ['d', 'f', 'a'],", "no: ['d', 'f', 'a'], szoknyas: ['f', 'd', 'a'],"); cs("no: 'w', fiu", "no: 'w', szoknyas: 'w', fiu")
+# ki melyik változattal jár: vr 0..1 (személyenként állandó); a lépéshossz különbségét az ütem kiegyenlíti, a talp nem csúszik
+cs("  function Tomb(fajta, max, reszl, darab)", "  const VK = ['jar', 'jarb', 'jarc'], valt = (F, klip, t, vr) => { if (klip !== 'jar' || !(vr >= 0)) return [F.kell(klip), t]; const k = VK[Math.min(2, Math.floor(vr * 3))], i = F.kell(k); return [i, t * F.lepes.jar / F.lepes[k]]; };\n  const vr0 = s => (s[0][0] * 7.3 + s[1][1] * 11.9 + s[2][2] * 3.7 + s[3][0] * 5.1 + s[4][1] * 13.3) % 1;\n  function Tomb(fajta, max, reszl, darab)")
+cs("tartas(i, klip, t, minta) { const [a, b, k] = keret(t), o = F.kell(klip) * FR;", "tartas(i, klip, t0, minta, vr) { const [ki, t] = valt(F, klip, t0, vr), [a, b, k] = keret(t), o = ki * FR;")
+cs("atmenet(i, ka, ta, kb, tb, k, minta) { const f = t => { const q = keret(t); return q[2] > .5 ? q[1] : q[0]; }; A.an.setXYZW(i, F.kell(ka) * FR + f(ta), F.kell(kb) * FR + f(tb), k, 0);", "atmenet(i, ka, ta0, kb, tb0, k, minta, vr) { const f = t => { const q = keret(t); return q[2] > .5 ? q[1] : q[0]; }, [ia, ta] = valt(F, ka, ta0, vr), [ib, tb] = valt(F, kb, tb0, vr); A.an.setXYZW(i, ia * FR + f(ta), ib * FR + f(tb), k, 0);")
+cs("csont(klip, t, nev) { const [a, , ] = keret(t); return F.mats[F.kell(klip) * FR + a][IX[nev]]; }", "csont(klip, t0, nev, vr) { const [ki, t] = valt(F, klip, t0, vr), [a] = keret(t); return F.mats[ki * FR + a][IX[nev]]; }")
+cs("t.atmenet(0, E.klip, E.t, regi[0], regi[1], 1 - vk * vk * (3 - 2 * vk), o.minta); else t.tartas(0, E.klip, E.t, o.minta);", "t.atmenet(0, E.klip, E.t, regi[0], regi[1], 1 - vk * vk * (3 - 2 * vk), o.minta, E.vr); else t.tartas(0, E.klip, E.t, o.minta, E.vr);")
+cs("T.csont(E.klip, E.t, c)", "T.csont(E.klip, E.t, c, E.vr)")
+cs("const E = {g, T, o, klip: 'all', t: Math.random(),", "const E = {g, T, o, vr: o.vr === undefined ? mg : o.vr, klip: 'all', t: Math.random(),")
+cs("hely(csont, p, ki) { const [a, b, k] = keret(E.t), D2 = F.data,", "hely(csont, p, ki) { const [kx, tx] = valt(F, E.klip, E.t, E.vr), [a, b, k] = keret(tx), D2 = F.data,")
+cs("const q = ((F.kell(E.klip) * FR + f) * NB * 3 + bi * 3) * 4; for (let i = 0; i < 3; i++) r[i] += w * (D2[q", "const q = ((kx * FR + f) * NB * 3 + bi * 3) * 4; for (let i = 0; i < 3; i++) r[i] += w * (D2[q")
+cs("return {Tomb, Egy, veletlen, szin,", "return {Tomb, Egy, veletlen, szin, vr0,")
+open(p, 'w').write(s)
+p = '/tmp/sz/web/uj/varos3d.js'; s = open(p).read()
+cs("function rajzEmber(kin, x, y, z, yaw, klip, fi, atm, fi2) {", "function rajzEmber(kin, x, y, z, yaw, klip, fi, atm, fi2) { if (kin.vr === undefined) kin.vr = EM.vr0(kin.szin); const vr = kin.vr;")
+for a in ("B.tartas(i, k1, t1, kin.minta)", "B.tartas(i, k2, t2, kin.minta)", "B.atmenet(i, k1, t1, k2, t2, w, kin.minta)", "B.atmenet(i, klip, fi, 'all', fi2 || 0, atm, kin.minta)", "atm >= .98 ? fi2 || 0 : fi, kin.minta)"): cs(a, a[:-1] + ", vr)")
+open(p, 'w').write(s)

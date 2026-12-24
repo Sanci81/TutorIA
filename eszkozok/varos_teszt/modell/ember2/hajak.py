@@ -1,112 +1,148 @@
+# HAJ – sok vékony, egymásra boruló hajlap, a haj természetes növésiránya szerint (örvény, választék, hátrafésülés).
+# A szálakat, a szálas végeket és a lágy hajvonalat az árnyaló rajzolja (ember.js), itt csak a lapok helye készül.
 from haj import *
 RITKIT=[None]
-def alap(F,hv,h,lod=0):   # közepes távolságban vastagabb alapréteg, hogy a ritkább tincsek közt ne legyen sötét rés
-    k=sapkaalap(F,hv,h*(1 if lod==0 else 1.35))
-    if lod: k.a['q'][:]=.52; k.a['s'][:]=.5
-    return RITKIT[0](k,[760,230][lod],nw=.35) if RITKIT[0] else k
-def csucs(F,a,fok,e0=72):   # a hajörvény körüli kör egy pontja (a = irány, fok = távolság)
-    p=F.ir(np.pi,e0*G); x=np.array([1.,0,0]); z=np.cross(x,p); d=p*np.cos(fok*G)+(x*np.sin(a)+z*np.cos(a))*np.sin(fok*G); return np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1))
-sg=lambda a:np.sign(np.sin(a))
-HV_FIU=[(0,41),(22,42),(42,37),(56,24),(66,8),(74,-8),(82,-12),(88,2),(98,14),(112,10),(124,-10),(140,-30),(160,-38),(180,-40)]
-HV_LANY=[(0,43),(22,43),(42,37),(56,24),(66,9),(75,-6),(83,-9),(89,3),(98,14),(112,10),(124,-12),(140,-33),(160,-41),(180,-43)]
-def fiu(F,lod=0):
-    JIT[0]=1 if lod==0 else .3; r=RK(4); hv=vonal(HV_FIU); O=[]; S=(8,10) if lod==0 else (5,6); nx=5 if lod==0 else 3; f=1 if lod==0 else .72; fw=1/f*(1 if lod==0 else 1.12)
-    le=lambda e0,tul:((lambda a:(a,e0*G)),(lambda a:(a+.05*sg(a),float(hv(a))-tul*G)))
-    kw=dict(nx=nx)
-    O+=sor(F,round(17*f),78*G,282*G,*le(18,2),(.004,.012,.003),.036*fw,r,iv=.02,seg=S[0],**kw)
-    O+=sor(F,round(17*f),70*G,290*G,*le(40,-12),(.007,.019,.007),.044*fw,r,iv=.03,seg=S[0],**kw)
-    O+=sor(F,round(14*f),62*G,298*G,lambda a:(a,64*G),lambda a:(a+.10*sg(a),max(float(hv(a)),-12*G)+22*G),(.012,.025,.012),.052*fw,r,iv=.04,seg=S[0],**kw)
-    O+=sor(F,round(9*f),-66*G,66*G,lambda a:(a*1.1,64*G),lambda a:(a+.30,float(hv(a))-(7+5*np.cos(a*1.4))*G),(.012,.030,.013),.046*fw,r,iv=-.10,seg=S[1],ta=(.6,1,.06),vegj=.12,**kw)
-    O+=sor(F,round(8*f),-58*G,60*G,lambda a:(a*1.5+.1,80*G),lambda a:(a+.42,float(hv(a))+4*G),(.014,.038,.018),.050*fw,r,iv=-.12,seg=S[1],ta=(.6,1,.06),vegj=.10,**kw)
-    O+=sor(F,round(11*f),0,2*np.pi,lambda a:(np.pi,72*G),lambda a:csucs(F,a,44),(.024,.036,.017),.056*fw,r,iv=.16,seg=S[0],zart=True,**kw)
-    return ossze([alap(F,hv,.007,lod),halo(O,F)])
-def ferfi(F,lod=0):
-    JIT[0]=1 if lod==0 else .3; r=RK(9); hv=vonal([(0,46),(18,45),(38,42),(52,30),(62,12),(70,-6),(80,-12),(87,2),(98,16),(112,12),(124,-8),(140,-28),(160,-36),(180,-38)]); O=[]; S=(6,9) if lod==0 else (4,5); nx=5 if lod==0 else 3; f=1 if lod==0 else .7; fw=1/f*(1 if lod==0 else 1.12); kw=dict(nx=nx)
-    le=lambda e0,tul:((lambda a:(a,e0*G)),(lambda a:(a+.04*sg(a),float(hv(a))-tul*G)))
-    O+=sor(F,round(16*f),74*G,286*G,*le(24,0),(.006,.0125,.0035),.038*fw,r,iv=.02,seg=S[0]+1,bulge=.24,vegj=.14,ta=(.6,1.,.12),**kw)
-    O+=sor(F,round(15*f),66*G,294*G,*le(48,-10),(.010,.0185,.008),.046*fw,r,iv=.03,seg=S[0]+1,bulge=.24,vegj=.16,ta=(.6,1.,.10),**kw)
-    # felül hosszabb, oldalra fésült, választékkal a jobb oldalon
-    O+=sor(F,round(8*f),-34*G,62*G,lambda a:(a*.55-.55,(70-8*np.cos(a))*G),lambda a:(a+.62,float(hv(a))+(3+7*max(0,np.cos(a)))*G),(.016,.032,.012),.046*fw,r,iv=-.30,seg=S[1],ta=(.6,1,.10),bulge=.24,**kw)
-    O+=sor(F,round(9*f),20*G,160*G,lambda a:(-.55-.3*a,78*G),lambda a:(a+.10,(34-10*np.sin(a))*G),(.018,.026,.012),.050*fw,r,iv=-.06,seg=S[1],bulge=.22,**kw)
-    O+=sor(F,round(5*f),-62*G,-26*G,lambda a:(a,64*G),lambda a:(a-.08,float(hv(a))+4*G),(.008,.012,.006),.040*fw,r,seg=S[0],bulge=.2,**kw)
-    O+=sor(F,round(10*f),96*G,280*G,lambda a:(a,66*G),lambda a:(a+.06*sg(a),20*G),(.012,.0235,.009),.050*fw,r,iv=.04,seg=S[0]+1,bulge=.24,vegj=.18,ta=(.6,1.,.08),**kw)
-    O+=sor(F,round(9*f),62*G,298*G,lambda a:(np.pi,74*G),lambda a:csucs(F,a,46,74),(.019,.0275,.012),.052*fw,r,iv=.12,seg=S[0]+1,bulge=.24,vegj=.12,ta=(.5,1.,.08),**kw)
-    return ossze([alap(F,hv,.005,lod),halo(O,F)])
-def hatra(F,hv,T,r,S,nx,f,n=(26,14),h=(.0025,.012,.016),kizar=None,k0=(0,360)):   # hátrafésült haj egy kötéspont felé
-    ta,te=T; fw=1/f*(1 if f==1 else 1.12); O=[]
-    for m,(db,emel,w) in enumerate(((n[0],0.,.034),(n[1],.007,.046))):
-        for i in range(round(db*f)):
-            a=(k0[0]+(k0[1]-k0[0])*(i+.5+m*.5)/round(db*f))*G; a=(a+np.pi)%(2*np.pi)-np.pi; e0=float(hv(a))+(1.0 if m==0 else 12)*G
-            if kizar and kizar(a,m): continue
-            O+=sor(F,1,a,a,lambda x:(x,e0),lambda x:(ta+.05*(r.random()-.5),te+.05*(r.random()-.5)),(h[0]+emel*.6,h[1]+emel,h[2]),w*fw,r,iv=(.10*sg(a) if abs(a)>1.6 else -.06*sg(a)),seg=S,ta=(.55,1.,.42),vegj=0,nx=nx,bulge=.24)
+HV_FIU=[(0,42),(20,42),(38,38),(52,27),(62,12),(70,-3),(78,-12),(84,-2),(91,6),(104,7),(115,1),(126,-13),(142,-30),(160,-38),(180,-41)]
+HV_LANY=[(0,44),(22,43),(42,37),(56,25),(66,10),(75,-4),(82,-8),(89,3),(98,14),(112,10),(124,-10),(140,-31),(160,-40),(180,-43)]
+HV_FERFI=[(0,43),(16,43),(34,42),(47,34),(57,19),(67,1),(76,-11),(83,-1),(91,7),(104,8),(115,2),(126,-11),(142,-27),(160,-35),(180,-38)]
+HV_NO=[(0,49),(16,48),(32,43),(46,35),(57,24),(67,9),(76,-4),(83,-8),(89,3),(98,14),(112,10),(124,-10),(140,-31),(160,-40),(180,-43)]
+nm=lambda x:x/max(np.linalg.norm(x),1e-9)
+def el(d,C): return nm(d*(C@d)-C)            # C ponttól elfelé mutató irány a gömbön
+def forg(t,d,x): return t*np.cos(x)+np.cross(d,t)*np.sin(x)
+def le_(d): return nm(d*d[1]-np.array([0,1.,0]))   # lefelé
+def ol(d): return nm(np.cross(np.array([0,1.,0]),d))  # vízszintesen, a figura bal keze felé
+ssz=lambda a,b,x:float(np.clip((x-a)/(b-a),0,1))**2*(3-2*float(np.clip((x-a)/(b-a),0,1)))
+def alap(F,hv,vast,lod=0):   # rövid, szálas alaphaj a fejbőrön: alatta sehol nem látszik a bőr
+    k=feloszt(F.sk); a,e,l=F.ae(k.v); f=(e-hv(a)); k.a={'f':f}; k=vag(k,f); a,e,l=F.ae(k.v); g=np.clip((e-hv(a))/(14*G),0,1); n=k.n(); h=np.array([vast(F.ir(A,E_)) for A,E_ in zip(a,e)]); k.v=k.v+n*(.0022+h*g*(2-g))[:,None]; N=len(k.v); k.w[:]=0; k.w[:,CSONT.index('fej')]=1; k.a={'reg':np.full(N,3.),'u':(a/(2*np.pi)*9)%1,'q':1-g,'s':np.zeros(N),'nn':nm2(n*.4+(k.v-F.c)/np.linalg.norm(k.v-F.c,axis=1,keepdims=True)*.6)}
+    # a körbeérő koordináta varratánál ne csússzon össze a szálrajz
+    u=k.a['u']; t=k.t; du=np.abs(u[t]-u[np.roll(t,1,1)]).max(1); k.t=np.concatenate([t[du<.5],t[du>=.5]]); return RITKIT[0](k,[1100,380][lod],nw=.3,extra=(('q',.5),)) if RITKIT[0] else k
+nm2=lambda x:x/np.maximum(np.linalg.norm(x,axis=1,keepdims=True),1e-9)
+def pontok(F,hv,n,rng,szur=None,margo=0.):   # egyenletes tövek a hajas fejbőrön
+    O=[]; N=int(n*2.6); 
+    for i in range(N):
+        y=1-2*(i+.5)/N; r=np.sqrt(1-y*y); t=i*2.39996+.7; d=nm(np.array([r*np.sin(t),y,r*np.cos(t)])+(rng.random(3)-.5)*.09); a,e=np.arctan2(d[0],d[2]),np.arcsin(d[1])
+        if e<float(hv(a))+margo*G: continue
+        if szur and not szur(d,a,e,rng): continue
+        O.append(d)
+    return O
+def lap_(F,L,W,rng,nx,bulge,q0=0.,q1=1.,N=None,csav=0.):   # egy hajlap a középvonala mentén; q0..q1: az árnyalónak adott hosszkoordináta
+    L=np.asarray(L); n=len(L); T=nm2(np.gradient(L,axis=0)); N=nm2(L-F.c) if N is None else nm2(N(L) if callable(N) else N); N=nm2(N-T*(N*T).sum(1,keepdims=True)); S=np.cross(T,N); qq=np.linspace(0,1,n); x=np.linspace(-1,1,nx); V=[]
+    for i in range(n):
+        c=np.cos(csav*(qq[i]-.3)); s=np.sin(csav*(qq[i]-.3)); Si=S[i]*c+N[i]*s; Ni=N[i]*c-S[i]*s; w=W[i]/2; V.append(L[i]+Si*(x*w)[:,None]-Ni*((x**2)*bulge*W[i])[:,None])
+    V=np.concatenate(V); Tt=[]
+    for i in range(n-1):
+        for j in range(nx-1): a=i*nx+j; Tt+=[[a,a+1,a+nx],[a+1,a+nx+1,a+nx]]
+    Tt=np.array(Tt); nn=normal(V,Tt)
+    if ((nn*np.repeat(N,nx,0)).sum(1)).mean()<0: Tt=Tt[:,::-1]
+    return V,Tt,np.tile(x*.5+.5,n),np.repeat(q0+(q1-q0)*qq,nx),.06+.94*rng.random()
+def novel(F,d,irany,hossz,vast,seg,rng,emel=(.42,.60)):   # a tőből kiindulva a növésirány mentén halad
+    P=[]; q=np.linspace(0,1,seg); ds=hossz/(seg-1); h0=1+(rng.random()-.5)*.35
+    for i in range(seg):
+        a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); r=float(F.r(a,e)); h=.0030+vast(d)*h0*(emel[0]+emel[1]*np.sin(min(1.,q[i]*1.12)*np.pi*.60)); P.append(F.c+d*(r+h)); t=irany(d,q[i]); d=nm(d+t*ds/r)
+    return np.array(P)
+def mezo(F,hv,n,rng,irany,hossz,vast,W,seg,nx,szur=None,bulge=.10,q1=1.,q0=0.,margo=1.0,prof=(.62,1.,1.,.92),emel=(.42,.60)):
+    O=[]
+    for d in pontok(F,hv,n,rng,szur,margo):
+        k=(rng.random()-.5)*.30; f=(lambda d,q,k=k:forg(irany(d,q),d,k)); L=novel(F,d,f,hossz(d)*(1+(rng.random()-.5)*.36),vast,seg,rng,emel); w=W*(1+(rng.random()-.5)*.5)*np.interp(np.linspace(0,1,seg),[0,.25,.65,1],prof); O.append(lap_(F,L,w,rng,nx,bulge,q0,q1))
+    return O
+def halo(O,F,csont='fej',sima_n=.80,suly=None,kozep=None):
+    V=[];T=[];U=[];Q=[];S=[];N=[];o=0; C=F.c if kozep is None else kozep
+    for v,t,u,q,s in O: n=normal(v,t); g=nm2(v-C) if not callable(C) else nm2(C(v)); V.append(v);T.append(t+o);U.append(u);Q.append(q);S.append(np.full(len(v),s));N.append(nm2(n*(1-sima_n)+g*sima_n)); o+=len(v)
+    V=np.concatenate(V); W=np.zeros((len(V),len(CSONT))); W[:,CSONT.index(csont)]=1; h=H(V,np.concatenate(T),W,{'reg':np.full(len(V),3.),'u':np.concatenate(U),'q':np.concatenate(Q),'s':np.concatenate(S),'nn':np.concatenate(N)})
+    if suly is not None: k=suly(h); h.w[:]=0; h.w[:,CSONT.index(csont)]=1-k[0]; h.w[:,CSONT.index(k[1])]+=k[0]
+    return h
+LD=lambda lod,a,b:a if lod==0 else b
+def fiu(F,lod=0):   # rövid, felül hosszabb, oldalra fésült frufruval
+    r=RK(4); hv=vonal(HV_FIU); C=F.ir(np.pi-.18,64*G); k=F.R/.125
+    def irany(d,q):
+        a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); th=np.arccos(np.clip(C@d,-1,1)); t=forg(el(d,C),d,.60*np.exp(-th/.45)); el_=ssz(112*G,58*G,abs(a))*ssz(16*G,42*G,e); t=nm(t+ol(d)*.95*el_); o=ssz(52*G,74*G,abs(a))*ssz(50*G,28*G,e); return nm(t*(1-o)+nm(le_(d)+ol(d)*np.sign(a)*.22)*o)
+    def vast(d): a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); f=max(0,(e-float(hv(a)))/G); return k*(.0026+.0046*ssz(0,20,f)+.0088*ssz(14,50,f)*ssz(20*G,58*G,e)+.0030*ssz(64*G,14*G,abs(a))*ssz(38*G,58*G,e))
+    def hossz(d): a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); f=max(0,(e-float(hv(a)))/G); fr=ssz(82*G,50*G,abs(a)); return k*((.024+.018*ssz(0,26,f)+.014*ssz(24,60,f))*(1-fr)+(.030+.024*ssz(0,28,f))*fr)
+    O=mezo(F,hv,LD(lod,480,170),r,irany,hossz,vast,k*LD(lod,.0118,.0205),LD(lod,6,4),2,margo=.2,q0=.22,emel=(.40,.66),prof=(.7,1.,1.,.85))
+    return ossze([alap(F,hv,lambda d:vast(d)*.50,lod),halo(O,F,sima_n=.86)])
+def ferfi(F,lod=0):   # rövid oldal, felül választékkal oldalra és kicsit hátra fésülve
+    r=RK(9); hv=vonal(HV_FERFI); C=F.ir(np.pi-.16,62*G); va=-30*G; k=F.R/.125
+    def irany(d,q):
+        a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); th=np.arccos(np.clip(C@d,-1,1)); t=forg(el(d,C),d,.55*np.exp(-th/.40)); vx=np.sin(va)*np.cos(max(e,40*G)); fel=ssz(26*G,44*G,e)*ssz(150*G,95*G,abs(a)); jobb=ssz(vx+.03,vx-.03,d[0]); hat=nm(d*d[2]-np.array([0,0,1.])); t2=nm(ol(d)*(.85*(1-jobb)-.55*jobb)+hat*(.62*(1-jobb)+.25*jobb)+le_(d)*(.18+.5*jobb)); t=nm(t*(1-fel)+t2*fel); o=ssz(50*G,68*G,abs(a))*ssz(46*G,26*G,e); return nm(t*(1-o)+nm(le_(d)+hat*.45*ssz(150*G,110*G,abs(a)))*o)
+    def vast(d): a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); f=max(0,(e-float(hv(a)))/G); el_=ssz(84*G,20*G,abs(a))*ssz(40*G,54*G,e); return k*(.0018+.0032*ssz(0,22,f)+.0125*ssz(18,48,f)*ssz(24*G,56*G,e)+.0095*el_*ssz(90*G,66*G,e))
+    def hossz(d): a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); f=max(0,(e-float(hv(a)))/G); return k*(.017+.011*ssz(0,24,f)+.044*ssz(18,42,f)*ssz(24*G,48*G,e)+.018*ssz(80*G,40*G,abs(a))*ssz(38*G,46*G,e))
+    O=mezo(F,hv,LD(lod,520,180),r,irany,hossz,vast,k*LD(lod,.0112,.0200),LD(lod,6,4),2,margo=.2,q0=.22,emel=(.42,.62),prof=(.7,1.,1.,.85))
+    return ossze([alap(F,hv,lambda d:vast(d)*.52,lod),halo(O,F,sima_n=.86)])
+def hatra(F,hv,T,r,lod,n,vast,hely=lambda d:True):   # kötéspont felé fésült haj
+    D=F.ir(*T); O=[]; seg=LD(lod,8,5); nx=LD(lod,3,2)
+    for d in pontok(F,hv,n,r,None,.4):
+        a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); om=np.arccos(np.clip(D@d,-1,1))
+        if om<9*G or not hely(d) or (e>float(hv(a))+30*G and r.random()<.45): continue
+        k=(r.random()-.5)*.16; ho=om*(.99+.03*r.random()); P=[]; q=np.linspace(0,1,seg); h0=1+(r.random()-.5)*.45; e_=nm(d*0+D-d*(D@d)); e_=forg(e_,d,k)
+        for i in range(seg):
+            x=q[i]*ho; dd=nm(d*np.cos(x)+e_*np.sin(x)); dd=nm(dd*(1-q[i]**2)+D*(q[i]**2)+np.array([0,-.05*np.sin(q[i]*np.pi)*ssz(20*G,70*G,abs(abs(a)-90*G))*0,0])); aa,ee=np.arctan2(dd[0],dd[2]),np.arcsin(np.clip(dd[1],-1,1)); P.append(F.c+dd*(float(F.r(aa,ee))+.0028+vast(dd)*h0*(.55+.45*np.sin(q[i]*np.pi))+.006*q[i]**6))
+        w=LD(lod,.0210,.0330)*(1+(r.random()-.5)*.4)*np.interp(q,[0,.2,.6,.9,1],[.62,1,.95,.55,.40]); O.append(lap_(F,np.array(P),w,r,nx,.08,0.,.60))
     return O
 def gumi(p,ir,R,r2,n=14,m=6,reg=10,csont='fej'):   # hajgumi: gyűrű
     ir=ir/np.linalg.norm(ir); a=np.cross(ir,[0,1.,.1]); a/=np.linalg.norm(a); b=np.cross(ir,a); V=[];T=[];N=[]
     for i in range(n):
         t=2*np.pi*i/n; c=a*np.cos(t)+b*np.sin(t); rr=r2*(1+.14*np.cos(t*5))
-        for j in range(m): q=2*np.pi*j/m; nn=c*np.cos(q)+ir*np.sin(q); V.append(p+c*R+nn*rr*np.array([1,1,1])); N.append(nn)
+        for j in range(m): q=2*np.pi*j/m; nn=c*np.cos(q)+ir*np.sin(q); V.append(p+c*R+nn*rr); N.append(nn)
     for i in range(n):
         for j in range(m): A,B,C,D=i*m+j,i*m+(j+1)%m,((i+1)%n)*m+j,((i+1)%n)*m+(j+1)%m; T+=[[A,C,B],[B,C,D]]
     V=np.array(V);T=np.array(T);N=np.array(N)
     if ((normal(V,T)*N).sum(1)).mean()<0: T=T[:,::-1]
     w=np.zeros((len(V),len(CSONT))); w[:,CSONT.index(csont)]=1; k=len(V); return H(V,T,w,{'reg':np.full(k,float(reg)),'u':np.zeros(k),'q':np.full(k,.6),'s':np.full(k,.5),'nn':N})
-def lany(F,lod=0):
-    JIT[0]=1 if lod==0 else .3; r=RK(12); hv=vonal(HV_LANY); S=9 if lod==0 else 5; nx=5 if lod==0 else 3; f=1 if lod==0 else .7; fw=1/f*(1 if lod==0 else 1.12); O=[]; T=(np.pi,34*G)
-    O+=hatra(F,hv,T,r,S,nx,f)
-    # frufru: két oldalra nyíló, lágy
-    O+=sor(F,round(8*f),-44*G,50*G,lambda a:(a*.55+.12,66*G),lambda a:(a*1.25+.10*np.sign(a),float(hv(a))-(13-4*abs(a))*G),(.010,.026,.010),.042*fw,r,iv=.05,seg=S+1 if lod==0 else S,ta=(.6,1,.05),vegj=.10,nx=nx)
-    O+=sor(F,round(7*f),-60*G,66*G,lambda a:(a*.9+.1,80*G),lambda a:(a*1.2+.16*np.sign(a),float(hv(a))+3*G),(.014,.030,.016),.050*fw,r,iv=.06,seg=S,ta=(.6,1,.05),vegj=.10,nx=nx)
-    # két kiszabadult tincs a fül előtt
+def oldaltincs(F,r,lod,L4,w=.012,n=3,szor=.004):   # a fül előtt kiszabadult vékony tincsek
+    O=[]; S=LD(lod,8,5)
     for q in(1,-1):
-        A=F.p(q*62*G,30*G,.012); B=F.p(q*70*G,10*G,.016); C=F.p(q*74*G,-8*G,.014); D=F.p(q*72*G,-24*G,.013)+[0,-.006,0]; L=szabad(F,[A,B,C,D],S,None,r); O.append(tincs(F,L,.026*np.interp(np.linspace(0,1,S),[0,.3,.7,1],[.6,1,.8,.08]),None,r,nx=nx)+(r.random(),))
-    fej=halo(O,F); al=alap(F,hv,.007,lod)
-    # lófarok
-    t0=F.p(*T,.020); ki=F.ir(np.pi,26*G); g=gumi(t0+ki*.006,ki,.017,.0095,n=14 if lod==0 else 8,m=6 if lod==0 else 4); O2=[]; N=round(13*f)
-    for m,(db,R,w,hossz) in enumerate(((N,.030,.040,.235),(round(8*f),.014,.040,.250))):
+        for i in range(LD(lod,n,1)):
+            P=[F.p(q*a*G,e*G,h)+np.array([0,dy,0]) for a,e,h,dy in L4]; L=szabad(F,P,S,None,r,szor); O.append(lap_(F,L,w*(1.7 if lod else 1)*np.interp(np.linspace(0,1,S),[0,.3,.7,1],[.7,1,.9,.6]),r,LD(lod,3,2),.10))
+    return O
+def lany(F,lod=0):   # lófarok, oldalra fésült könnyű frufru
+    r=RK(12); hv=vonal(HV_LANY); T=(np.pi,36*G); D=F.ir(*T)
+    def vast(d): a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); f=max(0,(e-float(hv(a)))/G); return .0028+.0060*ssz(0,24,f)+.0050*ssz(30*G,70*G,e)
+    O=hatra(F,hv,T,r,lod,LD(lod,280,150),vast)
+    # frufru: a fejtető felől a homlokra, oldalra ívelve
+    for i in range(LD(lod,46,18)):
+        a0=(-26+58*r.random())*G; b=(-54+104*((i+r.random())/LD(lod,46,18)))*G; h=.010+.006*r.random(); P=[F.p(a0*.8+.06,72*G,.012),F.p(a0*.6+b*.35+.05,60*G,h+.006),F.p(b*.86+.06,46*G,h+.005),F.p(b*1.02+.10*np.sign(b+.05),(33-5*abs(b))*G,h),F.p(b*1.10+.20*np.sign(b+.05),(22-9*abs(b)+4*r.random())*G,h-.004)]; S=LD(lod,7,5); L=szabad(F,P,S,None,r,.0015); O.append(lap_(F,L,LD(lod,.0190,.0300)*np.interp(np.linspace(0,1,S),[0,.25,.7,1],[.6,1,1,.9]),r,LD(lod,3,2),.10))
+    O+=oldaltincs(F,r,lod,[(63,27,.011,0),(69,10,.013,0),(73,-8,.012,0),(72,-24,.012,-.004)],.0110)
+    fej=halo(O,F); al=alap(F,hv,lambda d:vast(d)*.5,lod); t0=F.p(*T,.018); ki=F.ir(np.pi,26*G); g=gumi(t0+ki*.006,ki,.0155,.0085,n=14 if lod==0 else 8,m=6 if lod==0 else 4); O2=[]; s=t0+ki*.012; hossz=.235; S=LD(lod,11,6)
+    for m,(db,R,w) in enumerate(LD(lod,((16,.026,.026),(12,.016,.026),(7,.006,.026)),((7,.026,.040),(5,.012,.040)))):
         for i in range(db):
-            t=2*np.pi*(i+.3*r.random())/db; c=np.array([np.cos(t),np.sin(t),0]); l=hossz*(1+.10*(r.random()-.5)); s=t0+ki*.012; b0=s+c*[1,.9,0]*.010; b1=s+np.array([c[0]*R*1.15,c[1]*R*.9+.014,-.040]); b2=s+np.array([c[0]*R*1.25,-.36*l+c[1]*R*.5,-.060-c[1]*R*.7]); b3=s+np.array([c[0]*R*1.0,-.72*l,-.056-c[1]*R*.55]); b4=s+np.array([c[0]*R*.25+.004,-l,-.040-c[1]*R*.15]); Sg=(11 if lod==0 else 6); L=szabad(F,[b0,b1,b2,b3,b4],Sg,None,r,.0015); kozep=lambda L,s=s:np.stack([L[:,0]-s[0],np.zeros(len(L))+.0001+np.maximum(0,L[:,1]-s[1]+.02),L[:,2]-(s[2]-.045)],1)
-            O2.append(tincs(F,L,w*fw*np.interp(np.linspace(0,1,Sg),[0,.12,.5,.85,1],[.35,.8,1,.6,.06]),None,r,nx=nx,gome=kozep)+(r.random(),))
-    fk=H(*[np.zeros((0,3)),np.zeros((0,3),int),np.zeros((0,len(CSONT)))]) ; V=[];C=[]
-    cf=halo(O2,F,sima_n=0.)
-    cf.w[:]=0; q=np.clip(cf.a['q']*2.2,0,1); cf.w[:,CSONT.index('copf')]=q; cf.w[:,CSONT.index('fej')]=1-q; lany.t0=t0
+            t=2*np.pi*(i+.5*r.random())/db; c=np.array([np.cos(t),np.sin(t)]); l=hossz*(1+.22*(r.random()-.6)); hul=.0045*(r.random()-.3); P=[s+[c[0]*.010,c[1]*.009,0],s+[c[0]*R*1.05,c[1]*R*.8+.013,-.036],s+[c[0]*R*1.2+hul,-.30*l+c[1]*R*.45,-.056-c[1]*R*.75],s+[c[0]*R*1.05-hul,-.62*l,-.057-c[1]*R*.65],s+[c[0]*R*.70+hul,-.86*l,-.047-c[1]*R*.42],s+[c[0]*R*.42,-l,-.038-c[1]*R*.25]]; L=szabad(F,P,S,None,r,.0012); kp=lambda L:np.stack([L[:,0]-s[0]+1e-4,np.maximum(0,L[:,1]-s[1]+.01),L[:,2]-(s[2]-.050)],1); O2.append(lap_(F,L,w*np.interp(np.linspace(0,1,S),[0,.12,.5,.85,1],[.45,.9,1,.8,.55]),r,LD(lod,3,2),.10,.10,1.,kp))
+    cf=halo(O2,F,sima_n=.55,kozep=lambda v:np.stack([v[:,0]-s[0]+1e-4,np.maximum(0,v[:,1]-s[1]+.01),v[:,2]-(s[2]-.050)],1)); q=np.clip((cf.a['q']-.10)*2.4,0,1); cf.w[:]=0; cf.w[:,CSONT.index('copf')]=q; cf.w[:,CSONT.index('fej')]=1-q; lany.t0=t0
     return ossze([al,fej,g,cf])
-def no(F,lod=0):   # vállig érő, hullámos haj oldalválasztékkal
-    JIT[0]=1 if lod==0 else .3; r=RK(21); hv=vonal([(0,51),(14,49),(30,42),(44,34),(56,23),(66,9),(75,-6),(83,-9),(89,3),(98,14),(112,10),(124,-12),(140,-33),(160,-41),(180,-43)]); S=13 if lod==0 else 7; nx=5 if lod==0 else 3; f=1 if lod==0 else .68; fw=1/f*(1 if lod==0 else 1.12); O=[]; ny=F.P['nyak'][1]; va=-14*G
-    def szal(a,ho,ki,e0,w,hh):   # a választéktól az oldalon le, majd szabadon a vállig
-        q=1 if a>0 else -1; aa=abs(a); st=F.p(va*(1-min(1,aa/2.4))+a*.12,e0*G,.010); P1=F.p(a*.62,52*G,hh); P2=F.p(a*.92,20*G,hh+.004); P3=F.p(a,-6*G,hh+.008); y3=P3[1]; r0=np.array([np.sin(a),0,np.cos(a)]); y1=ho; k=P3-[0,0,0]
-        P4=k+r0*ki+[0,(y1-y3)*.42,0]; P5=k+r0*(ki*.9)+[0,(y1-y3)*.78,0]; P6=k-r0*.012+[0,(y1-y3),0]; hul=.006*np.array([[0,0,0],[0,0,0],[0,0,0],[0,0,0],[1,0,0],[-1,0,0],[1,0,0]])*q; return szabad(F,np.array([st,P1,P2,P3,P4,P5,P6])+hul,S,None,r,.002)
-    kozep=lambda L:np.stack([L[:,0]-F.c[0],np.maximum(0,L[:,1]-F.c[1]),L[:,2]-F.c[2]],1)
-    for m,(db,hh,w,ho) in enumerate(((21,.010,.044,ny-.045),(17,.020,.048,ny-.030))):
-        n=round(db*f)
-        for i in range(n):
-            a=(62+(298-62)*(i+.5*r.random()+.25)/n)*G; a=(a+np.pi)%(2*np.pi)-np.pi; L=szal(a,ho+.012*(r.random()-.5)+.02*np.cos(a),.010,66-6*m,w,hh); O.append(tincs(F,L,w*fw*np.interp(np.linspace(0,1,S),[0,.15,.6,.9,1],[.4,1,1,.6,.12]),None,r,nx=nx,gome=kozep)+(r.random(),))
-    # az arcot keretező elülső tincsek
-    for a,h1 in((52,.014),(40,.017),(-42,.016),(-56,.013)):
-        q=np.sign(a); L=szabad(F,[F.p(va,70*G,.014),F.p(a*.45*G+va*.5,60*G,.022),F.p(a*1.02*G,38*G,h1+.006),F.p(q*68*G,12*G,h1),F.p(q*76*G,-14*G,h1+.004),F.p(q*78*G,-34*G,.030)+[0,-.030,0],F.p(q*76*G,-44*G,.028)+[0,-.075,0]],S,None,r,.001); O.append(tincs(F,L,.044*fw*np.interp(np.linspace(0,1,S),[0,.15,.6,.9,1],[.5,1,1,.6,.10]),None,r,nx=nx,gome=kozep)+(r.random(),))
-    # fejtető a választék két oldalán
-    O+=sor(F,round(8*f),30*G,180*G,lambda a:(va*(1-a/np.pi)+np.pi*(a/np.pi)*.0,(80-6*np.cos(a))*G),lambda a:(a,2*G),(.016,.0325,.006),.058*fw,r,seg=11 if lod==0 else 6,ta=(.6,1,.35),nx=nx,bulge=.24,vegj=.10)
-    O+=sor(F,round(8*f),-40*G,-180*G,lambda a:(va*(1-abs(a)/np.pi),(80-6*np.cos(a))*G),lambda a:(a,2*G),(.016,.0325,.006),.058*fw,r,seg=11 if lod==0 else 6,ta=(.6,1,.35),nx=nx,bulge=.24,vegj=.10)
-    h=halo(O,F,ketold=False,sima_n=.35); y=h.v[:,1]; k=sima(F.c[1]-.10,ny-.03,y)*.45; h.w[:]=0; h.w[:,CSONT.index('fej')]=1-k; h.w[:,CSONT.index('mellkas')]=k
-    return ossze([alap(F,hv,.007,lod),h])
-def szoknyas(F,lod=0):   # konty
-    JIT[0]=1 if lod==0 else .3; r=RK(33); hv=vonal(HV_LANY); S=9 if lod==0 else 5; nx=5 if lod==0 else 3; f=1 if lod==0 else .7; fw=1/f*(1 if lod==0 else 1.12); T=(np.pi,30*G); O=hatra(F,hv,T,r,S,nx,f,n=(28,16),h=(.0025,.013,.018))
-    O+=sor(F,round(6*f),-30*G,64*G,lambda a:(a*.5-.35,70*G),lambda a:(a*1.1+.42,float(hv(a))-(2-6*np.sin(a))*G),(.012,.026,.010),.044*fw,r,iv=-.12,seg=S,ta=(.6,1,.06),nx=nx)
-    t0=F.p(*T,.014); ki=F.ir(np.pi,24*G); c=t0+ki*.030; x=np.array([1.,0,0]); z=np.cross(x,ki); O2=[]; n=round(12*f); Sg=9 if lod==0 else 5
+def no(F,lod=0):   # vállig érő, lágyan hullámos haj, középen-oldalt elválasztva
+    r=RK(21); hv=vonal(HV_NO); S=LD(lod,14,8); nx=LD(lod,3,2); O=[]; ny=F.P['nyak'][1]; va=-11*G; ho=ny-.052
+    vast=lambda d:.0035+.0065*ssz(2,26,max(0,(np.arcsin(np.clip(d[1],-1,1))-float(hv(np.arctan2(d[0],d[2]))))/G))
+    n=LD(lod,120,50)
     for i in range(n):
-        t0a=2*np.pi*i/n; q=np.linspace(0,1,Sg); th=t0a+q*1.9; ph=np.pi*(.10+.80*q); R=.043; L=c+R*(np.sin(ph)[:,None]*(np.cos(th)[:,None]*x+np.sin(th)[:,None]*z)+np.cos(ph)[:,None]*ki*.85); O2.append(tincs(F,L,.034*fw*np.interp(q,[0,.3,.7,1],[.5,1,1,.6]),None,r,nx=nx,gome=lambda L:L-c,bulge=.22)+(r.random(),))
-    kt=halo(O2,F,sima_n=0.); return ossze([alap(F,hv,.007,lod),halo(O,F),kt])
+        reteg=i%3; a=(48+264*((i+r.random())/n))*G; a=(a+np.pi)%(2*np.pi)-np.pi; q=1 if a>0 else -1; aa=abs(a); hh=.006+.0042*reteg+.003*r.random(); el_=ssz(100*G,58*G,aa)   # elöl a haj a választékból az arc mellé hullik
+        kez=F.p(va*(1-min(1,aa/2.2))+a*.10,(82-26*el_*r.random()-6*r.random())*G,.010+.0015*reteg); P1=F.p(a*(.56+.06*el_),(56-6*el_)*G,.012+hh); P2=F.p(a*.90,(26-6*el_)*G,.010+hh); P3=F.p(a*(1.0+.10*el_),-4*G,.013+hh); r0=np.array([np.sin(a*(1+.10*el_)),0,np.cos(a*(1+.10*el_))]); y1=ho+.016*(r.random()-.5)+.014*np.cos(a)+.010*reteg-.020*el_*0; dy=y1-P3[1]; hul=.0065*np.array([np.cos(a),0,-np.sin(a)])*(1 if r.random()<.5 else -1); f=r.random()*.4+.8
+        P4=P3+r0*(.010-.004*reteg)+[0,dy*.34,0]+hul*f; P5=P3+r0*(.013-.004*reteg)+[0,dy*.62,0]-hul*f; P6=P3+r0*(.010-.003*reteg)+[0,dy*.84,0]+hul*f*.8; P7=P3+r0*(-.004-.003*reteg)+[0,dy*1.0,0]; L=szabad(F,[kez,P1,P2,P3,P4,P5,P6,P7],S,None,r,.0022); kp=lambda L:np.stack([L[:,0]-F.c[0],np.maximum(0,L[:,1]-F.c[1]),L[:,2]-F.c[2]],1); O.append(lap_(F,L,LD(lod,.0270,.0430)*(1+(r.random()-.5)*.35)*np.interp(np.linspace(0,1,S),[0,.12,.5,.85,1],[.55,1,1,.95,.70]),r,nx,.10,0.,.90,kp,csav=(r.random()-.5)*.5))
+    # a fejtető a választék két oldalán, hogy sehol ne legyen rés
+    irany=lambda d,q:nm((ol(d)*(1 if d[0]>np.sin(va)*np.cos(np.arcsin(np.clip(d[1],-1,1))) else -1))+le_(d)*.55-np.array([0,0,1.])*.25)
+    O+=mezo(F,hv,LD(lod,150,55),r,irany,lambda d:.070,lambda d:.0075+vast(d)*.7,LD(lod,.0230,.0370),LD(lod,7,4),nx,szur=lambda d,a,e,rng:e>30*G,q1=.80,margo=3,emel=(.55,.50))
+    def suly(h): y=h.v[:,1]; return sima(F.c[1]-.10,ny-.03,y)*.45,'mellkas'
+    kpz=lambda v:np.stack([v[:,0]-F.c[0],np.maximum(0,v[:,1]-F.c[1]),v[:,2]-F.c[2]],1); return ossze([alap(F,hv,lambda d:vast(d)*.6,lod),halo(O,F,sima_n=.62,suly=suly,kozep=kpz)])
+def szoknyas(F,lod=0):   # laza konty, pár kiszabadult tinccsel
+    r=RK(33); hv=vonal(HV_LANY); T=(np.pi,31*G)
+    def vast(d): a,e=np.arctan2(d[0],d[2]),np.arcsin(np.clip(d[1],-1,1)); f=max(0,(e-float(hv(a)))/G); return .0032+.0075*ssz(0,26,f)+.0070*ssz(34*G,70*G,e)
+    O=hatra(F,hv,T,r,lod,LD(lod,290,150),vast)
+    for i in range(LD(lod,28,12)):   # elöl oldalra ívelő lágy tincsek
+        b=(8+52*((i+r.random())/LD(lod,28,12)))*G; s_=1 if r.random()<.72 else -1; h=.012+.005*r.random(); P=[F.p(-.16+.05*r.random(),(70-10*r.random())*G,.013),F.p(s_*b*.42-.08,(56+4*r.random())*G,h+.007),F.p(s_*b*.95,(41-3*r.random())*G,h+.004),F.p(s_*(b+20*G),(26-6*r.random())*G,h),F.p(s_*(b*.55+58*G),(10+5*r.random())*G,h-.002)]; S=LD(lod,8,5); L=szabad(F,P,S,None,r,.0015); O.append(lap_(F,L,LD(lod,.0190,.0300)*np.interp(np.linspace(0,1,S),[0,.25,.7,1],[.6,1,1,.9]),r,LD(lod,3,2),.10,0.,.92))
+    O+=oldaltincs(F,r,lod,[(62,24,.012,0),(69,6,.014,0),(73,-12,.013,0),(71,-30,.013,-.012)],.0095,2)
+    t0=F.p(*T,.013); ki=F.ir(np.pi,24*G); c=t0+ki*.029; x=np.array([1.,0,0]); z=np.cross(x,ki); O2=[]; n=LD(lod,34,12); S=LD(lod,9,5); R=.0415
+    for i in range(n):
+        a0=2*np.pi*(i+.5*r.random())/n; q=np.linspace(0,1,S); th=a0+q*(1.9+.8*r.random()); ph=np.pi*(.08+.84*q); RR=R*(1+.10*(r.random()-.5)); L=c+RR*(np.sin(ph)[:,None]*(np.cos(th)[:,None]*x+np.sin(th)[:,None]*z)+np.cos(ph)[:,None]*ki*.86); O2.append(lap_(F,L,LD(lod,.0185,.0330)*np.interp(q,[0,.3,.7,1],[.6,1,1,.7]),r,LD(lod,3,2),.12,0.,.62,lambda L:L-c))
+    v,t=gomb(c,R*.90); w=np.zeros((len(v),len(CSONT))); w[:,CSONT.index('fej')]=1; n=len(v); mag=H(v,t,w,{'reg':np.full(n,3.),'u':np.zeros(n)+.5,'q':np.full(n,.3),'s':np.full(n,.4),'nn':normal(v,t)}); return ossze([alap(F,hv,lambda d:vast(d)*.5,lod),halo(O,F),mag,halo(O2,F,sima_n=.32,kozep=c)])
 HAJAK={'fiu':fiu,'lany':lany,'ferfi':ferfi,'no':no,'szoknyas':szoknyas}
-
 def tavoli(F,k):   # messziről: sima hajtömeg, kevés háromszöggel
-    r=RK(3); hv=vonal({'fiu':HV_FIU,'ferfi':[(0,46),(18,45),(38,42),(52,30),(62,12),(70,-6),(80,-12),(87,2),(98,16),(112,12),(124,-8),(140,-28),(160,-36),(180,-38)]}.get(k,HV_LANY)); hv2=(lambda a:hv(a)-8*G*np.clip(np.cos(a),0,1)) if k in('fiu','lany') else hv; al=RITKIT[0](sapkaalap(F,hv2,.024 if k!='ferfi' else .015),130,nw=.3); al.a['s'][:]=.5; al.a['q'][:]=.6; O=[]
+    r=RK(3); hv=vonal({'fiu':HV_FIU,'ferfi':HV_FERFI,'no':HV_NO}.get(k,HV_LANY)); hv2=(lambda a:hv(a)-9*G*np.clip(np.cos(a),0,1)) if k in('fiu','lany') else hv; al=RITKIT[0](sapkaalap(F,hv2,.019 if k!='ferfi' else .013),130,nw=.3); al.a['s'][:]=.5; al.a['q'][:]=.6; O=[]
     if k=='lany':
-        t0=F.p(np.pi,34*G,.020); 
-        for i in range(4): t=np.pi/2*i+.4; c=np.array([np.cos(t),np.sin(t),0]); L=szabad(F,[t0+c*[.01,.01,0],t0+c*.03+[0,.0,-.045],t0+c*.03+[0,-.12,-.055],t0+c*.006+[0,-.24,-.04]],5,None,r); O.append(tincs(F,L,.055*np.array([.5,1,1,.7,.1]),None,r,nx=3,gome=lambda L:np.tile(c+[0,.2,-.3],(len(L),1)))+(.5,))
+        t0=F.p(np.pi,36*G,.020)
+        for i in range(4): t=np.pi/2*i+.4; c=np.array([np.cos(t),np.sin(t),0]); L=szabad(F,[t0+c*[.01,.01,0],t0+c*.03+[0,.0,-.045],t0+c*.03+[0,-.12,-.055],t0+c*.006+[0,-.23,-.04]],5,None,r); O.append(tincs(F,L,.055*np.array([.5,1,1,.7,.3]),None,r,nx=3,gome=lambda L:np.tile(c+[0,.2,-.3],(len(L),1)))+(.5,))
     if k=='no':
         ny=F.P['nyak'][1]
-        for a in np.linspace(66,294,9): p=F.p(a*G,16*G,.022); p2=F.p(a*G,-8*G,.026); q=np.array([np.sin(a*G),0,np.cos(a*G)]); L=np.array([F.p(a*G,40*G,.020),p,p2,[p2[0]+q[0]*.004,ny+.05,p2[2]+q[2]*.004],[p2[0]-q[0]*.012,ny-.035,p2[2]-q[2]*.012]]); O.append(tincs(F,L,.088*np.array([.9,1,1,1,.7]),None,r,nx=3,bulge=.12,gome=lambda L:L-F.c*[1,0,1]-np.array([0,1.,0])*L[:,[1]])+(.5,))
-    if k=='szoknyas': v,t=(lambda P:(P[0],P[1]))(gomb(F.p(np.pi,30*G,.014)+F.ir(np.pi,24*G)*.03,.045)); w=np.zeros((len(v),len(CSONT))); w[:,CSONT.index('fej')]=1; n=len(v); return ossze([al,H(v,t,w,{'reg':np.full(n,3.),'u':np.zeros(n),'q':np.full(n,.6),'s':np.full(n,.5),'nn':normal(v,t)})])
-    return ossze([al]+([halo(O,F,sima_n=.4)] if O else []))
+        for a in np.linspace(62,298,9): p=F.p(a*G,16*G,.018); p2=F.p(a*G,-8*G,.020); q=np.array([np.sin(a*G),0,np.cos(a*G)]); L=np.array([F.p(a*G,40*G,.016),p,p2,[p2[0]+q[0]*.006,ny+.03,p2[2]+q[2]*.006],[p2[0]-q[0]*.006,ny-.045,p2[2]-q[2]*.006]]); O.append(tincs(F,L,.086*np.array([.9,1,1,1,.8]),None,r,nx=3,bulge=.12,gome=lambda L:L-F.c*[1,0,1]-np.array([0,1.,0])*L[:,[1]])+(.5,))
+    if k=='szoknyas': v,t=gomb(F.p(np.pi,31*G,.013)+F.ir(np.pi,24*G)*.029,.043); w=np.zeros((len(v),len(CSONT))); w[:,CSONT.index('fej')]=1; n=len(v); return ossze([al,H(v,t,w,{'reg':np.full(n,3.),'u':np.zeros(n),'q':np.full(n,.6),'s':np.full(n,.5),'nn':normal(v,t)})])
+    return ossze([al]+([halo([o for o in O],F,sima_n=.4)] if O else []))
 def gomb(c,r,n=5,m=8):
     V=[c+[0,r,0]]; T=[]
     for i in range(1,n):

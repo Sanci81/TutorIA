@@ -224,6 +224,9 @@ OV = Polygon([[215,150],[330,112],[440,118],[420,260],[345,305],[250,305],[212,2
 aszf = A.difference(isl.buffer(-.5))
 # elvágott, a járdához tapadó ösvény-szilánkok nélkül
 gy = unary_union([p for p in polys(opening(gy, .35)) if not S.buffer(2.4).contains(p)])
+_kis = [p for p in polys(gy) if p.area < 45]; [print('kis ösvénydarab', [round(v) for v in p.bounds], round(p.area, 1)) for p in _kis]
+CSONK = [(296, 472), (504, 330)]  # sehová sem vezető ösvénycsonkok az út túloldalán: nem kellenek
+gy = unary_union([p for p in polys(gy) if not (p.area < 90 and any(p.buffer(6).contains(Point(*c)) for c in CSONK))])
 # ---- 6. talaj: fű, homok, óvárosi kövezet – egymást NEM fedik, így nem villoghatnak ----
 def zart(pts, n):
     r = []; N = len(pts)

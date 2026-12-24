@@ -2797,7 +2797,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] FIGURÁK (mind): egyenes tartás, hátrahúzott váll, testsúly áthelyezése és légzés álláskor, barátságosabb szemöldök és mosoly – KÉSZ 2026-12-23
 - [x] BÁBU: `eszkozok/varos_teszt/babu.py` végigjárja mind a 24,4 km gyalogutat és mind a 32 belső teret, és kiírja, hol megy át valamin, hol lebeg vagy süllyed, hová nem jut el. Futtatás: `python3 babu.py mind`; ha a bútorozás változik: `python3 babu.py ir`, utána `bash kitesz.sh`. Első kör: városban 64 → 1 valódi átmenés; termekben több száz rossz hely → 0 (az állatkertnél 15 mozgó tárgy maradt). Kijavítva: 19 cm-es süllyedés kb. 170 helyen, zebra végén álló táblák, ösvényen álló fák, lámpák, kerítés, a móló oldalából a vízbe vezető ösvény, a templom tornya a sikátorban – KÉSZ 2026-12-23. Amit NEM tud: megítélni, hogy szép-e, természetes-e, érthető-e.
 - [x] OpenAI-kérések `store=False` beállítással mennek (nem kerülnek a naplóba) – KÉSZ 2026-12-23
-- [ ] SÁNDOR az OpenAI-nál: API call logging → Disabled; ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt); az ingyen token ajánlat maradjon kikapcsolva.
+- [ ] SÁNDOR az OpenAI-nál: ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt); az ingyen token ajánlat maradjon kikapcsolva. (API call logging → Disabled: KÉSZ 2026-12-24)
 - [x] MODELL_TANAR: a próbán gpt-5.4-mini van beállítva; a fő projektben nincs ilyen változó, ott a program alapértéke ugyanez (gpt-5.4-mini). Sándor nézte meg – KÉSZ 2026-12-23
 - [ ] PIROS NYOLCSZÖG a próba címénél a telefonon: a Google jelentése szerint a tutoriacademia.com tiszta; a próba címéről nincs adata. A Railway szerint a közös .up.railway.app címeket több védelmi program tévesen jelöli. Ha zavar: hibás figyelmeztetés bejelentése a Google-nek, vagy saját aldomain a próbának.
 - [ ] ÖSSZEFOGLALÓ FILM a városról (1 perc körül, magából a városból felvéve, HU + ES), ha a város kész. Fizetős hang csak előre kiírt árral és OK-val.
@@ -2805,7 +2805,8 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 ### Ajtók, boltok, állatkert, érkezés, hang, térkép, érmék – Sándor átnézése (12-23 22:34, 9 kép), csak PRÓBÁN, HU + ES (V = 1224a)
 
 **‼️ ÁLLANDÓ EMLÉKEZTETŐ (Sándor kérése: „mindig emlékeztess”) – amíg nincs kész, Claude minden beszélgetés végén szóljon:**
-- [ ] OpenAI ZDR-KÉRELEM elküldése (jogi/openai_zdr_kerelem.txt), és ugyanott: Settings → Data controls → „API call logging” = Disabled. Az ingyen token ajánlat maradjon kikapcsolva.
+- [ ] OpenAI ZDR-KÉRELEM elküldése (jogi/openai_zdr_kerelem.txt). Az ingyen token ajánlat maradjon kikapcsolva.
+- [x] „API call logging” = Disabled – Sándor beállította, képpel igazolta – KÉSZ 2026-12-24
 
 **Város:**
 - [x] AJTÓK: mind a 30 épületbe a nyíló ajtón megy be és azon jön ki a gyerek (szárnyas, fotocellás, rács, nyitott kapu), kint is látszik, hol áll – KÉSZ 2026-12-24. Új modul: `ajtok.js`; próba: `ajtoproba.py mind` (30 / 30 jó)
@@ -2838,3 +2839,42 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 
 **Később:**
 - [ ] ÖSSZEFOGLALÓ FILM inkább a SZÜLŐKNEK szóljon; akkor készüljön, ha Sándor a várost jóváhagyta (különben újra kellene venni). A hang: az Azure ingyenes szintje (F0) havi 500 000 karakter, a film kb. 2 000 karakter → 0 €. Megnézni a portálon, hogy F0 vagy S0 van-e; S0-nál is csak pár cent.
+
+### Erőmű, figurák, fák, repülő, este, parkolók – Sándor átnézése (12-24 02:04, 6 kép), csak PRÓBÁN, HU + ES (V = 1225a)
+
+**‼️ HOLNAP EMLÉKEZTETNI – Sándor még nem felelt rájuk:**
+- [ ] AJTÓK be és ki: műterem, Óriáskosár, vár (nem tudta kipróbálni)
+- [ ] ÓRIÁSKOSÁR és szupermarket belülről (osztályok, vásárlás)
+- [ ] USZODA, STADION, ÁLLATKERT (hím, nőstény, kölyök)
+- [ ] „HOL VAGYOK?” jel: kicsinyítés után megtalálja-e a figurát
+- [ ] ZENE a főtéren (jó-e így, ének nélkül)
+- [ ] TÉRKÉPES RAJZOK a Feladat-próbában: `terkepjel`, `varosom`
+- [ ] HANG füllel: „620”, „10 000” (HU + ES)
+- [ ] EMLÉKEZTETŐ E-MAIL a zsiráfos képpel
+- [ ] OpenAI ZDR-kérelem (lásd feljebb)
+
+**Város:**
+- [x] ELAVULT LAP: a próbán a lap percenként megnézi, van-e új változat, és sárga sávot mutat „Frissítés” gombbal; a 🧪 menüben látszik a változat száma. (12-24-én a régi lap maradt nyitva, ezért látszott még a régi kísérő és a kék csík.) – KÉSZ 2026-12-24
+- [x] FEKETE HÁZFALAK élő módban (Sándor videókártyáján is): javítva – KÉSZ 2026-12-24
+- [x] ERŐMŰ a városból kivezető út mellett, a szélkerekek messze kint a dombokon – KÉSZ 2026-12-24
+- [x] ORSZÁGÚT: mind a három városkijáratnál egybeér a városi úttal (eddig pár méter fű volt köztük) – KÉSZ 2026-12-24
+- [x] KÍSÉRŐVÁLASZTÓ: a „Kivel utazol?” három rajza helyett a játék igazi, mozgó figurái (anya, apa, nagyi) a gyerekkel, a gyerek hajához és bőréhez illő színekkel – KÉSZ 2026-12-24
+- [x] KÍSÉRŐ a gyerek MELLETT megy, a bőröndöt végig ő húzza – KÉSZ 2026-12-24
+- [x] EMBEREK: egyéni arcformák, orr, szem, ráncok, ősz haj, valódi emberekről felvett járás és kocogás (CMU mozgásadat, üzleti termékben is szabad) – KÉSZ 2026-12-24
+- [x] FÁK: hat fajta, igazi ágak és levelek közelről, saját fáinkról készült kép távolról – KÉSZ 2026-12-24 (`fa_uj.js`, `fa_adat.js`)
+- [x] REPÜLŐ: a „TutorIA Air” felirat a törzsre simul, modernebb orr, hajtómű és szárnyvég; a lépcsőt két ember tolja a géphez – KÉSZ 2026-12-24
+- [x] TAXI: az ajtó kifelé nyílik, belül kárpittal; BUSZ: a nyitott ajtóban nincs csík – KÉSZ 2026-12-24
+- [x] PARKOLÓK: járda vezet az autóktól az ajtóig (Óriáskosár, szupermarket, stadion körbe), senkinek nem kell füvön átmenni – KÉSZ 2026-12-24
+- [x] STADION: a kopár külső fal helyett ablakok, lábazat, piros sáv – KÉSZ 2026-12-24
+- [x] APRÓK: két sehová nem vezető ösvénycsonk eltűnt; kávézóasztal nem állhat lépcsőn vagy ajtó előtt – KÉSZ 2026-12-24
+- [x] KÉSŐ ESTE (21 óra után 1–4., 22 óra után 5. osztálytól, 5:30-ig): tanulás helyett hazahívás, otthon leteszi a táskát, pizsama, lefekvés; semmi nincs letiltva, semmit nem ment, csak a böngésző óráját nézi – KÉSZ 2026-12-24 (`este.js`)
+- [x] ÚJ PRÓBA: `csempe.py` (az egész város felülről, csempékben), `elo.py` (élő mód) – KÉSZ 2026-12-24
+- [ ] SPANYOL ÉNEK a főtéri zenébe: Claude nem tud jó éneket készíteni. Lehetőség: fizetős zenei AI (Suno Pro, 10 $ egy hónapra, üzleti joggal csak a letöltött dalokra) vagy énekes. Csak Sándor OK-jával.
+- [ ] ÁLLATKERT: 60–80 faj a cél (most 18).
+
+**Tanulás, érmék:**
+- [ ] ÉVENTE MÁS ALBUM (Sándor, 12-24): most oldalanként EGY album van minden évfolyamnak. Kell: évfolyamonként saját kártyasor és album (26 kártyával számolva HU 8 × 26, ES 6 × 26 lap), a régi album megmarad. Előtte: téma évfolyamonként, a képek ára, OK. Előbb a hiányzó 12 spanyol kártya.
+- [x] ÉRMESZÁMÍTÁS pontosan: album = 26 ember × (sima + arany) = 52 hely; 1 lapos tasak 100 érme → 5 200 érme. Egy témakör kb. 190 érme (befejezés 50 + teszt 100 + 4 tanulós nap × 10). Csak album: kb. 27 témakör egy tanévben (4. osztály: heti kb. 75 perc). Album + évi 2 000 érme vásárlás: kb. 38 témakör (heti kb. 105 perc). ES most: 14 kártya, 28 hely, 2 800 érme – KÉSZ 2026-12-24
+- [ ] AUTOMATA TANÁR-ELLENŐR (Sándor, 12-24: az angolórát is ezzel nézzük): AI-diák 8 órát végigcsinál oldalanként, köztük angolt is, a hibákat gép számolja; javítás, újramérés, 3 kör. Kb. 1–2 $ körönként és oldalanként, összesen 6–12 $, az OpenAI API egyenlegéről. Sándor OK-jára vár.
+- [ ] AZURE: megnézni a portálon a beszédszolgáltatás „Pricing tier” sorát. Az ingyenes 500 000 karakter/hó az F0 szinthez tartozik; S0-nál minden karakter fizetős (kb. 16 $ / 1 millió, tehát 2 000 karakter kb. 3 cent).
+- [ ] FILM A SZÜLŐKNEK: kb. 1 perces bemutató (város → óra → szülői jelentés) a főoldalra és a Facebookra. Csak ha a várost Sándor jóváhagyta.

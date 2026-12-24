@@ -4,12 +4,17 @@ import trimesh
 from scipy.interpolate import RectBivariateSpline
 RK=lambda s:np.random.default_rng(s)
 EAR=(np.abs(target('ears/l-ear-scale-incr'))+np.abs(target('ears/r-ear-scale-incr'))+np.abs(target('ears/l-ear-trans-backward'))+np.abs(target('ears/r-ear-trans-backward'))).sum(1)>.004
+FULKEV=[.55]
 class Fej:
     def __init__(s,v,P,k):
         t=harom(csoport('body')); jo=(fejsuly[t].min(1)>.25); s.v=v; s.P=P; h=H(v,t[jo],SULY,{'ful':EAR.astype(float)}).tiszta()
         # fülek nélküli, sima koponya
         ful=h.a['ful']>.5; X=h.v.copy(); M=szomszed(h.t,len(X))
-        for _ in range(400): Y=M@X; X[ful]=Y[ful]
+        # a fül helyén a koponya íve folytatódik (vékonylemez-kitöltés; a sima átlagolás belapítaná, és a haj a bőr alá kerülne)
+        import scipy.sparse as sp_, scipy.sparse.linalg as sl_
+        Xh=X.copy()
+        for _ in range(400): Y=M@Xh; Xh[ful]=Y[ful]
+        Lp=sp_.eye(len(X))-sp_.csr_matrix(M); B=(Lp.T@Lp).tocsr(); fi=np.where(ful)[0]; bi=np.where(~ful)[0]; X[fi]=np.stack([sl_.spsolve(B[fi][:,fi].tocsc(),-(B[fi][:,bi]@X[bi][:,j])) for j in range(3)],1); X[fi]=X[fi]*FULKEV[0]+Xh[fi]*(1-FULKEV[0])
         sk=H(X,h.t,h.w); sk.v=simit(sk,3,.5); s.sk=sk
         s.sz=np.array([v[np.unique(harom(csoport(g)))].mean(0) for g in('helper-l-eye','helper-r-eye')]); fy=v[EAR]; s.fulB=fy[fy[:,0]>0].mean(0); s.fulT=fy[:,1].max(); s.fulA=fy[:,1].min()
         top=v[np.unique(harom(csoport('body'))),1].max(); s.top=top; s.c=np.array([0,s.fulB[1]+.018,(sk.v[:,2].max()+sk.v[:,2].min())/2-.004]); s.R=top-s.c[1]
