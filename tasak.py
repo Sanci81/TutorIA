@@ -91,6 +91,12 @@ DUPLA_ERME = 25          # duplikátumért járó érme
 DUPLA_HATAR = 3          # ennyi azonos ritkaságú duplikátum = egy ingyen tasak
 INGYEN_TASAK = "ketto"     # a három duplából járó ingyen tasak fajtája
 
+# EGY TANÉV = EGY ALBUM (Sándor, 2026-12-23: „a matek kijöjjön, hogy egy évfolyam alatt egy albumot el tudjanak
+# rakni”). A régi szabállyal a teljes album (sima + arany) átlagosan 41 000 érme volt, egy tanév tanulása viszont
+# 7–8 000 érmét ad. Ezért: (1) minden tasakban van legalább egy új lap, amíg van mit gyűjteni – az arany is számít;
+# (2) ha az album legalább ekkora része megvan, a tasakban már csak hiányzó lap jön. Számítás: eszkozok/varos_teszt/album_szamitas.py
+HAJRA_HATAR = 0.60
+
 # ── ritkasági esélyek ───────────────────────────────────────────────────────
 # A szokásos merítés. A ritkaság a lap ÉRTÉKÉHEZ kötődik, nem az évfolyamhoz.
 ESELY_NORMAL = {"gyakori": 60, "ritka": 30, "nagyon_ritka": 8, "legendas": 2}
@@ -165,7 +171,26 @@ def huzas(
         return []
 
     meglevo = set(meglevo)
-    hianyzo = [k for k in keszlet if k["id"] not in meglevo]
+    # Hiányzó helyek az albumban: a sima és az arany lap KÉT külön hely.
+    hianyzo = [(k, ar) for k in keszlet for ar in (False, True)
+               if kartya_azonosito(k, ar) not in meglevo
+               and (not ar or arany_letezik(k, static_dir))]
+    helyek = sum(2 if arany_letezik(k, static_dir) else 1 for k in keszlet)
+    # HAJRÁ: az album vége felé csak hiányzó lapok jönnek – így biztosan betelik.
+    if hianyzo and 1 - len(hianyzo) / max(1, helyek) >= HAJRA_HATAR:
+        meret = max(1, int(t["meret"]))
+        simak = [x for x in hianyzo if not x[1]]
+        aranyak = [x for x in hianyzo if x[1]]
+        ki: list[dict] = []
+        while len(ki) < meret and (simak or aranyak):
+            # Először inkább a hiányzó sima lapok, az arany a tasak esélye szerint kétszeresen.
+            innen = aranyak if aranyak and (not simak or rnd.random() < 2 * t.get("arany_esely", ARANY_ESELY)) else simak
+            k, ar = innen.pop(rnd.randrange(len(innen)))
+            ki.append({**k, "arany": ar})
+        # Ha elfogyott a hiányzó, a maradék hely szokásos (dupla) lap.
+        while len(ki) < meret:
+            ki.append({**rnd.choice(keszlet), "arany": False})
+        return ki
 
 
     szerint: dict[str, list[dict]] = {}
@@ -207,13 +232,14 @@ def huzas(
 
     # Ha csupa duplikátum jött ki, de van még megszerezhető lap, az egyiket
     # kicseréljük egy hiányzóra – enélkül a nagy gyűjtemény frusztráló lenne.
-    # Az "új-e" itt már az ARANY változatot is figyelembe veszi: egy embernek
+    # Az "új-e" itt az ARANY változatot is figyelembe veszi: egy embernek
     # a sima és az arany lapja két külön gyűjthető darab.
     if hianyzo and all(kartya_azonosito(k, k.get("arany", False)) in meglevo
                        for k in lapok):
-        csere = [k for k in hianyzo if k["id"] not in kivalasztott] or hianyzo
-        uj_lap = rnd.choice(csere)
-        lapok[rnd.randrange(len(lapok))] = {**uj_lap, "arany": False}
+        simak = [x for x in hianyzo if not x[1]]
+        csere = [x for x in (simak or hianyzo) if x[0]["id"] not in kivalasztott] or simak or hianyzo
+        uj_lap, uj_arany = rnd.choice(csere)
+        lapok[rnd.randrange(len(lapok))] = {**uj_lap, "arany": uj_arany}
 
     return lapok
 

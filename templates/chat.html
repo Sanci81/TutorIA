@@ -531,10 +531,9 @@
         background:#f5a623;margin:3px auto 0}
     .mobil-gomb.uzenet .pott{display:block}
 
-    /* A fejlécben lévő mód-váltó és a mikrofon ikon telefonon KÉTSZER
-       lenne ott, mert az alsó sávban feliratos gombot kapott. */
-    .chat-layout:has(.uj-felulet) .chat-header-topbar .chat-mode-toggle{
-        display:none}
+    /* A mód-váltó telefonon is a FEJLÉCBEN van (az alsó sávból fix253 óta
+       kikerült). 2026-12-23: itt régen display:none állt, ezért fektetett
+       telefonon és keskeny ablakban (601–759 px) sehol nem volt váltógomb. */
     /* A lecke neve EGY sor, koppintásra nyílik ki. A hosszú spanyol
        címek négy sort vittek el a fejlécből, és ez csak romlani fog. */
     .chat-layout:has(.uj-felulet) .chat-current-topic{
@@ -1843,6 +1842,11 @@
                     <a class="chat-mode-toggle chat-mode-chat" href="{{ chat_switch_url }}">{% set _mt = t('chat_valt_irasra').split(' ', 1) %}<span class="mt-ik">{{ _mt[0] }}</span><span class="mt-f"> {{ _mt[1] if _mt|length > 1 else '' }}</span></a>
                 {% elif not hang_elfogyott %}
                     <a class="chat-mode-toggle chat-mode-voice" href="{{ voice_switch_url }}">{% set _mt = t('chat_valt_hangra').split(' ', 1) %}<span class="mt-ik">{{ _mt[0] }}</span><span class="mt-f"> {{ _mt[1] if _mt|length > 1 else '' }}</span></a>
+                {% elif hang_a_csomagban %}
+                    {# 2026-12-23 (Sándor: „nem találom a hang és a chat váltógombot”): ha elfogyott a hangos idő,
+                       a gomb eddig szó nélkül eltűnt. Most szürkén ott marad, és koppintásra megmondja, miért nem vált. #}
+                    <button type="button" class="chat-mode-toggle chat-mode-voice mt-elfogyott" title="{{ t('csomag_hang_elfogyott') }}"
+                            onclick="window.hangKeretMutat && window.hangKeretMutat()">{% set _mt = t('chat_hang_elfogyott_gomb').split(' ', 1) %}<span class="mt-ik">{{ _mt[0] }}</span><span class="mt-f"> {{ _mt[1] if _mt|length > 1 else '' }}</span></button>
                 {% endif %}
                 {# fix252: a „Hangkeret” próbagomb lent, a Feladat-próba mellett van. #}
             </div>
@@ -2224,7 +2228,7 @@
             d.id = 'hang-keret-jel';
             d.setAttribute('role', 'status');
             d.style.cssText = 'position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:9999;' +
-                'max-width:92%;background:#fff7ed;border:2px solid #f59e0b;color:#7c2d12;border-radius:16px;' +
+                'box-sizing:border-box;width:max-content;max-width:92vw;background:#fff7ed;border:2px solid #f59e0b;color:#7c2d12;border-radius:16px;' +
                 'padding:10px 40px 10px 16px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.15)';
             d.textContent = szoveg;
             var x = document.createElement('button');
@@ -2434,7 +2438,9 @@
         voiceStatusIdle: {{ t('chat_voice_status_idle')|tojson }},
         voiceListening: {{ t('chat_voice_listening')|tojson }},
         voiceProcessing: {{ t('chat_voice_processing')|tojson }},
-        voiceMicPermission: {{ t('chat_voice_mic_permission')|tojson }},
+        /* 2026-12-24: a Facebook, Instagram stb. BEÉPÍTETT böngészője a mikrofont gyakran nem engedi. Ott nem az
+           engedélyezést kérjük (nincs is mit megnyomni), hanem megmondjuk, hogyan nyissa meg a rendes böngészőben. */
+        voiceMicPermission: /FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|Line\/|; wv\)/.test(navigator.userAgent || '') ? {{ t('chat_voice_beepitett')|tojson }} : {{ t('chat_voice_mic_permission')|tojson }},
         replayTitle: {{ t('chat_replay_title')|tojson }},
         feladatKesz: {{ t('feladat_kesz')|tojson }},
         feladatMaradek: {{ t('feladat_maradek')|tojson }},
@@ -2449,6 +2455,7 @@
         ]
     };
 
+    window.hangKeretMutat = function () { hangKeretJelez(L.voiceBudgetCsomag); };
     if (L.hangElfogyottBetolteskor) {
         hangSavMutatva = true;
         if (document.readyState === 'loading') {
@@ -12011,29 +12018,17 @@
             '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 440 310" style="width:min(560px,92vw);height:auto;touch-action:manipulation;border-radius:12px;box-shadow:0 6px 18px rgba(20,50,40,.18)"></svg></div>' +
             '<div data-id="v" class="gombok" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px"></div>');
         var sv = D.$('sv');
-        D.defs(sv, '<linearGradient id="tjV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCBE8"/><stop offset="1" stop-color="#5AA9D3"/></linearGradient><g id="tjF"><rect x="-1.200" y="4" width="2.400" height="5" fill="#7A5230"/><circle r="6.500" fill="#2F7D46"/><circle cx="-2" cy="-2" r="3.500" fill="#4E9C5F"/></g><g id="tjP"><rect x="-1.200" y="6" width="2.400" height="4" fill="#7A5230"/><path d="M0 -10L6 1H3L7 7H-7L-3 1H-6Z" fill="#23693A"/><path d="M0 -10L0 7H-7L-3 1H-6Z" fill="#2F7D46"/></g><g id="tjH"><rect x="-6" y="-3" width="12" height="9" fill="#F6EBDA" stroke="#8C7A62" stroke-width=".8"/><path d="M-8 -3L0 -10L8 -3Z" fill="#C6513A" stroke="#8C3A29" stroke-width=".8"/><rect x="-1.700" y="1" width="3.400" height="5" fill="#7A5230"/></g>');
+        /* 2026-12-23: a kézzel rajzolt egyszerű térkép helyett domborzatárnyékolt rajz (saját kép, eszkozok/varos_teszt/terkep_rajz.py);
+           a jelek helye a képen a fenti J táblával egyezik. Tükrözve is használjuk, hogy ne lehessen megjegyezni. */
         var g = D.el('g', tukor ? {transform: 'translate(440 0) scale(-1 1)'} : {}, sv);
-        var fa = function (n, t) { return n.map(function (p) { return '<use href="#' + (t || 'tjF') + '" x="' + p[0] + '" y="' + p[1] + '"/>'; }).join(''); };
-        g.innerHTML = '<rect width="440" height="310" fill="#DCE9C4"/>' +
-            '<path d="M0 0H190C176 44 150 58 128 92C108 122 60 128 0 126Z" fill="#E6D9A8"/><path d="M0 0H160C148 36 128 52 108 80C92 102 48 106 0 102Z" fill="#D8BD83"/><path d="M0 0H130C122 28 104 44 90 64C76 84 36 84 0 80Z" fill="#C49C62"/>' +
-            '<g fill="none" stroke="#A9803F" stroke-width=".9" opacity=".65"><path d="M190 0C176 44 150 58 128 92C108 122 60 128 0 126M160 0C148 36 128 52 108 80C92 102 48 106 0 102M130 0C122 28 104 44 90 64C76 84 36 84 0 80"/></g>' +
-            '<g><path d="M22 74L52 22L82 74Z" fill="#8D7B66"/><path d="M52 22L82 74H58Z" fill="#6F604F"/><path d="M41 41L52 22L63 41L57 38L52 44L46 38Z" fill="#fff"/><path d="M62 82L98 34L132 82Z" fill="#9C8A74"/><path d="M98 34L132 82H104Z" fill="#78695A"/><path d="M86 50L98 34L109 50L103 47L98 53L92 47Z" fill="#fff"/></g>' +
-            '<path d="M8 196C40 172 128 178 150 206C164 230 142 272 104 280C62 290 14 280 4 250Z" fill="#A9CF8C"/>' + fa([[30, 208], [52, 200], [76, 198], [100, 202], [124, 212], [20, 232], [44, 226], [68, 222], [92, 226], [116, 234], [136, 238], [30, 254], [54, 250], [78, 250], [102, 256], [122, 260], [48, 272], [74, 272], [96, 274]].map(function (p) { return p; }), 'tjP') +
-            '<path d="M126 70C170 74 176 98 214 96C262 94 262 130 292 150C312 164 308 182 318 196" fill="none" stroke="#4E97C2" stroke-width="10" stroke-linecap="round"/><path d="M126 70C170 74 176 98 214 96C262 94 262 130 292 150C312 164 308 182 318 196" fill="none" stroke="#8CCBE8" stroke-width="6.500" stroke-linecap="round"/>' +
-            '<path d="M272 220C270 190 306 178 338 184C378 188 404 204 396 232C390 262 352 270 318 266C288 264 274 250 272 220Z" fill="url(#tjV)" stroke="#3F86B0" stroke-width="2"/><g stroke="#fff" stroke-width="1.500" fill="none" opacity=".7"><path d="M300 222q6 -4 12 0t12 0M336 240q6 -4 12 0t12 0M322 206q6 -4 12 0t12 0"/></g><path d="M346 214l16 0l-4 6h-9z" fill="#8A5A30"/><path d="M353 213v-15l10 13z" fill="#fff" stroke="#B9C6CE" stroke-width=".6"/>' +
-            '<path d="M0 158C60 150 110 160 160 164C210 168 236 146 250 96C262 60 300 62 440 80" fill="none" stroke="#9A6B2F" stroke-width="8"/><path d="M0 158C60 150 110 160 160 164C210 168 236 146 250 96C262 60 300 62 440 80" fill="none" stroke="#F6D266" stroke-width="5.500"/><path d="M212 162C224 210 208 262 214 310" fill="none" stroke="#9A6B2F" stroke-width="7"/><path d="M212 162C224 210 208 262 214 310" fill="none" stroke="#F6D266" stroke-width="4.500"/>' +
-            '<path d="M0 292C90 282 190 286 260 290C330 294 380 290 440 282" fill="none" stroke="#2B2B2B" stroke-width="5"/><path d="M0 292C90 282 190 286 260 290C330 294 380 290 440 282" fill="none" stroke="#fff" stroke-width="2.600" stroke-dasharray="9 9"/>' +
-            '<g transform="translate(250 96) rotate(-74)"><rect x="-13" y="-8" width="26" height="16" fill="#F6D266"/><path d="M-13 -8.500H13M-13 8.500H13" stroke="#5B4630" stroke-width="2.600"/><path d="M-13 -8.500l-4 -4M13 -8.500l4 -4M-13 8.500l-4 4M13 8.500l4 4" stroke="#5B4630" stroke-width="2.600"/></g>' +
-            [[188, 176], [204, 190], [222, 192], [238, 180], [196, 206], [232, 202], [186, 192], [246, 196]].map(function (p) { return '<use href="#tjH" x="' + p[0] + '" y="' + p[1] + '"/>'; }).join('') +
-            '<g transform="translate(150 128)"><rect x="-3" y="-4" width="19" height="13" fill="#F6EBDA" stroke="#8C7A62"/><path d="M-5 -4L6 -11L18 -4Z" fill="#C6513A" stroke="#8C3A29" stroke-width=".8"/><rect x="-11" y="-12" width="10" height="21" fill="#FBF4E6" stroke="#8C7A62"/><path d="M-13 -12L-6 -24L1 -12Z" fill="#8C3A29"/><path d="M-6 -33v9M-9 -30h6" stroke="#3C3530" stroke-width="1.800"/></g>' +
-            '<ellipse cx="336" cy="84" rx="52" ry="14" fill="#C3D79C"/><g transform="translate(336 62)" stroke="#6F665A" stroke-width="1"><rect x="-24" y="-6" width="48" height="24" fill="#CFC6B6"/><path d="M-24 -6v-5h6v5h6v-5h6v5h6v-5h6v5h6v-5h6v5h6v-5h6v5" fill="#CFC6B6"/><rect x="-32" y="-18" width="13" height="37" fill="#DDD5C6"/><rect x="19" y="-18" width="13" height="37" fill="#DDD5C6"/><path d="M-34 -18L-25.500 -31L-17 -18ZM17 -18L25.500 -31L34 -18Z" fill="#B5452F"/><path d="M-6 18v-10a6 6 0 0 1 12 0v10z" fill="#5B4630"/><path d="M0 -11v-17l12 4l-12 5" fill="#E0392B"/></g>' +
-            fa([[388, 128], [404, 142], [378, 146], [420, 124], [300, 128], [180, 40], [204, 34], [230, 44], [170, 246], [250, 252]]) +
-            '<rect x="1.500" y="1.500" width="437" height="307" rx="10" fill="none" stroke="#7A6A4A" stroke-width="3"/>';
+        D.el('image', {href: "{{ url_for('static', filename='terkep/terkep1.webp') }}?v=1", x: 0, y: 0, width: 440, height: 310, preserveAspectRatio: 'none'}, g);
+        D.el('rect', {x: 2, y: 2, width: 436, height: 306, rx: 11, fill: 'none', stroke: '#FFF8E6', 'stroke-width': 4}, sv); D.el('rect', {x: 4.6, y: 4.6, width: 430.8, height: 300.8, rx: 9, fill: 'none', stroke: '#7A5A2E', 'stroke-width': 1}, sv);
         /* iránytű – mindig jól olvasható */
-        var it = D.el('g', {transform: 'translate(' + (tukor ? 38 : 402) + ' 36)', 'pointer-events': 'none'}, sv); it.innerHTML = '<circle r="25" fill="#fff" opacity=".93" stroke="#7A6A4A" stroke-width="1.500"/><path d="M0 -14L5 0H-5Z" fill="#D33A2C"/><path d="M0 14L5 0H-5Z" fill="#5B6B7B"/>';
-        [[0, -15.5, D.T('É', 'N')], [19, 4, D.T('K', 'E')], [0, 23.5, D.T('D', 'S')], [-19, 4, D.T('NY', 'O')]].forEach(function (p) { D.txt(p[0], p[1], p[2], {'font-size': 9.5, 'font-weight': 900, fill: p[1] < 0 ? '#D33A2C' : '#33424F'}, it); });
+        var it = D.el('g', {transform: 'translate(' + (tukor ? 35 : 405) + ' 35) scale(.84)', 'pointer-events': 'none'}, sv), ag = function (a, r, w, s1, s2) { return '<g transform="rotate(' + a + ')"><path d="M0 ' + -r + 'L' + w + ' ' + -w + 'L0 0Z" fill="' + s1 + '"/><path d="M0 ' + -r + 'L' + -w + ' ' + -w + 'L0 0Z" fill="' + s2 + '"/></g>'; };
+        it.innerHTML = '<circle cx="1" cy="2" r="31" fill="#2b2b1a" opacity=".22"/><circle r="31" fill="#FFFBEF" stroke="#7A5A2E" stroke-width="1.600"/><circle r="19" fill="none" stroke="#C9B48A" stroke-width=".7"/>' + [45, 135, 225, 315].map(function (a) { return ag(a, 14, 3, '#D9C59A', '#B79C66'); }).join('') + ag(90, 18, 3.6, '#5B6B7B', '#8496A5') + ag(180, 18, 3.6, '#5B6B7B', '#8496A5') + ag(270, 18, 3.6, '#5B6B7B', '#8496A5') + ag(0, 18, 3.6, '#D33A2C', '#EF6E5E') + '<circle r="2.200" fill="#FFFBEF" stroke="#7A5A2E" stroke-width=".9"/>';
+        [[0, -20.5, D.T('É', 'N')], [25, 3.4, D.T('K', 'E')], [0, 27.4, D.T('D', 'S')], [D.es ? -25 : -24.6, 3.4, D.T('NY', 'O')]].forEach(function (p) { D.txt(p[0], p[1], p[2], {'font-size': 9.5, 'font-weight': 900, fill: p[1] < 0 ? '#C22B1E' : '#33424F'}, it); });
         var kijel = D.el('g', {'pointer-events': 'none'}, sv);
-        function karika(k, szin) { D.el('circle', {cx: X(J[k][0]), cy: J[k][1], r: 34, fill: 'none', stroke: szin, 'stroke-width': 4.5}, kijel); }
+        function karika(k, szin) { [['#fff', 8, .9], [szin, 4.5, 1]].forEach(function (q) { D.el('circle', {cx: X(J[k][0]), cy: J[k][1], r: 35, fill: 'none', stroke: q[0], 'stroke-width': q[1], opacity: q[2]}, kijel); }); }
         function kozel(p) { var jo = null, d0 = 1e9; Object.keys(J).forEach(function (k) { var dx = X(J[k][0]) - p.x, dy = J[k][1] - p.y, d = Math.sqrt(dx * dx + dy * dy), m = k === 'to' || k === 'erdo' || k === 'hegy' ? 62 : k === 'vasut' ? 34 : 34; if (k === 'vasut' && p.y > 276) { d = 4; } if (d < m && d / m < d0) { d0 = d / m; jo = k; } }); return jo; }
         /* égtáj a rajzból számolva: csak olyan pár, ahol egyértelmű */
         var parok = []; ['hegy', 'erdo', 'to', 'falu', 'var'].forEach(function (a) { ['hegy', 'erdo', 'to', 'falu', 'var'].forEach(function (b) { if (a === b) { return; } var dx = X(J[b][0]) - X(J[a][0]), dy = J[b][1] - J[a][1]; if (Math.abs(dx) > 2.6 * Math.abs(dy)) { parok.push([a, b, dx > 0 ? 1 : 3]); } else if (Math.abs(dy) > 2.6 * Math.abs(dx)) { parok.push([a, b, dy > 0 ? 2 : 0]); } }); });
@@ -12073,17 +12068,20 @@
             '<div data-id="v" class="gombok" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px"></div>');
         var sv = D.$('sv'), HX = [80, 240, 400], hely = D.kever(Object.keys(E)).slice(0, 6), hol = {};
         hely.forEach(function (k, n) { hol[k] = [n % 3, n / 3 | 0]; });
-        D.defs(sv, '<linearGradient id="vaE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9DCF5"/><stop offset="1" stop-color="#E3F5FC"/></linearGradient><g id="vaF"><rect x="-2" y="0" width="4" height="13" fill="#7A5230"/><circle cy="-6" r="11" fill="#3E8E57"/><circle cx="-4" cy="-10" r="6" fill="#5AAE74"/></g>');
-        var h = '<rect width="480" height="344" fill="#B9DDA0"/>' +
-            '<g fill="#6B747C"><rect x="0" y="150" width="480" height="44"/><rect x="146" y="0" width="28" height="344"/><rect x="306" y="0" width="28" height="344"/></g><g fill="#D9D3C7"><rect x="0" y="142" width="146" height="8"/><rect x="174" y="142" width="132" height="8"/><rect x="334" y="142" width="146" height="8"/><rect x="0" y="194" width="146" height="8"/><rect x="174" y="194" width="132" height="8"/><rect x="334" y="194" width="146" height="8"/></g><g stroke="#fff" stroke-width="2.500" stroke-dasharray="12 10"><path d="M4 172H142M178 172H302M338 172H476M160 4V136M160 206V340M320 4V136M320 206V340"/></g><g stroke="#fff" stroke-width="4" stroke-dasharray="5 4" opacity=".95"><path d="M141 152V192M179 152V192M301 152V192M339 152V192"/></g>';
-        hely.forEach(function (k, n) { var e = E[k], x = HX[n % 3], y = (n / 3 | 0) ? 206 : 14, s = '<g data-k="' + k + '" transform="translate(' + (x - 58) + ' ' + y + ')" style="cursor:pointer"><rect class="alap" x="-4" y="-6" width="124" height="134" rx="10" fill="#CDE8B8"/>';
-            if (k === 'park') { s += '<ellipse cx="62" cy="92" rx="34" ry="13" fill="#7CC4E4" stroke="#5AA3C6" stroke-width="2"/><use href="#vaF" x="20" y="36"/><use href="#vaF" x="52" y="24"/><use href="#vaF" x="92" y="34"/><use href="#vaF" x="104" y="74"/><use href="#vaF" x="14" y="84"/><rect x="46" y="62" width="34" height="5" rx="2" fill="#A8733F"/><rect x="49" y="67" width="3" height="7" fill="#7E5229"/><rect x="74" y="67" width="3" height="7" fill="#7E5229"/><g fill="#E25B45"><circle cx="30" cy="112" r="3"/><circle cx="42" cy="116" r="3"/></g><g fill="#F2B23A"><circle cx="36" cy="110" r="3"/><circle cx="86" cy="114" r="3"/></g>'; }
-            else { s += '<rect x="4" y="46" width="108" height="76" fill="' + e[1] + '" stroke="#00000022"/><path d="M' + (k === 'mozi' || k === 'bolt' || k === 'korhaz' ? '0 46V34H116V46Z' : '-2 46L14 18H102L118 46Z') + '" fill="' + e[2] + '"/>' + [14, 86].map(function (q) { return '<rect x="' + q + '" y="76" width="18" height="22" rx="2" fill="#BFE4F6" stroke="#fff" stroke-width="2.500"/><path d="M' + (q + 9) + ' 76v22M' + q + ' 87h18" stroke="#fff" stroke-width="1.500"/>'; }).join('') + '<rect x="46" y="84" width="26" height="38" rx="3" fill="#5E4330"/><rect x="49" y="88" width="9.500" height="34" fill="#8A6748"/><rect x="60" y="88" width="9.500" height="34" fill="#8A6748"/>' + (k === 'templom' ? '<path d="M49 20V7L58 -4L67 7V20Z" fill="#FBF1DC" stroke="#C9B48C"/><path d="M58 -11v8M55 -8.500h6" stroke="#3C3530" stroke-width="2"/>' : '') + '<rect x="36" y="50" width="44" height="27" rx="8" fill="#fff" stroke="#00000022"/><text x="58" y="70.500" font-size="19" text-anchor="middle">' + e[0] + '</text><path d="M4 122H112" stroke="#8C8272" stroke-width="3"/>'; }
+        /* 2026-12-23: a dobozházak helyett a TutorIA Island 3D épületei (képek: eszkozok/varos_teszt/varosom_kep.py, a háttér: varosom_alap.py).
+           A képeken nincs kiírt név – az maga lenne a megoldás –, csak a jel segít. */
+        var KP = "{{ url_for('static', filename='terkep/') }}", KEPN = {iskola: 'iskola', korhaz: 'korhaz', mozi: 'mozi', konyvtar: 'konyvtar', bolt: 'szuper', park: 'park', pekseg: 'pekseg', allomas: 'allomas', templom: 'templom'}, ALAP = 'rgba(255,255,255,.16)';
+        D.defs(sv, '<clipPath id="vaP"><rect x="0" y="0" width="116" height="120" rx="12"/></clipPath><radialGradient id="vaA"><stop offset="0" stop-color="#2B3A1C" stop-opacity=".5"/><stop offset="1" stop-color="#2B3A1C" stop-opacity="0"/></radialGradient>');
+        var h = '<image href="' + KP + 'varosom_alap.webp?v=1" width="480" height="344" preserveAspectRatio="none"/>';
+        hely.forEach(function (k, n) { var e = E[k], x = HX[n % 3], y = (n / 3 | 0) ? 208 : 12, s = '<g data-k="' + k + '" transform="translate(' + (x - 58) + ' ' + y + ')" style="cursor:pointer"><rect class="alap" x="-4" y="-5" width="124" height="130" rx="12" fill="' + ALAP + '"/>';
+            if (k === 'park') { s += '<g clip-path="url(#vaP)"><image href="' + KP + 'v_park.webp?v=1" x="-8" y="0" width="132" height="120" preserveAspectRatio="xMidYMid slice"/></g><rect x="0" y="0" width="116" height="120" rx="12" fill="none" stroke="#fff" stroke-width="2.500"/>'; }
+            else { s += '<ellipse cx="62" cy="108" rx="62" ry="13" fill="url(#vaA)"/><image href="' + KP + 'v_' + KEPN[k] + '.webp?v=1" x="-3" y="8" width="122" height="106" preserveAspectRatio="xMidYMax meet"/>'; }
+            s += '<g transform="translate(13 12)"><circle r="13" fill="#fff" stroke="#00000026"/><text y="6.500" font-size="17" text-anchor="middle">' + e[0] + '</text></g>';
             h += s + '</g>'; });
         var vil = D.el('g', {}, sv); vil.innerHTML = h;
         var figura = D.el('g', {transform: 'translate(26 172)', 'pointer-events': 'none'}, sv); figura.innerHTML = '<circle r="15" fill="#fff" stroke="#E0392B" stroke-width="3"/><text y="7" font-size="19" text-anchor="middle">🧒</text><path d="M19 -7L31 0L19 7Z" fill="#E0392B"/>'; figura.style.display = 'none';
         function doboz(k) { return vil.querySelector('[data-k="' + k + '"] .alap'); }
-        function festek(k, szin) { var d = doboz(k); d.setAttribute('fill', szin); setTimeout(function () { d.setAttribute('fill', '#CDE8B8'); }, 1500); }
+        function festek(k, szin) { var d = doboz(k); d.setAttribute('fill', szin); setTimeout(function () { d.setAttribute('fill', ALAP); }, 1500); }
         /* feladatok: a program a rajz elrendezéséből számolja a helyes választ */
         var fel = [];
         hely.forEach(function (k) { fel.push({t: 'hol', a: k, k: M.hol[ny].replace('{a}', nev(k)), m: D.T('Hol van ' + az(anya(k)) + '?', '¿Dónde está ' + anya(k) + '?')}); });
@@ -17403,7 +17401,10 @@
         if (typeof navigator === 'undefined' || !navigator.mediaDevices ||
             typeof MediaRecorder === 'undefined') {
             if (voiceMicBtn) voiceMicBtn.hidden = true;
-            if (voiceUnsupported) voiceUnsupported.hidden = false;
+            if (voiceUnsupported) {
+                voiceUnsupported.hidden = false;
+                if (/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|Line\/|; wv\)/.test(navigator.userAgent || '')) { voiceUnsupported.insertBefore(document.createTextNode({{ t('chat_voice_beepitett')|tojson }} + ' '), voiceUnsupported.firstChild); }
+            }
             if (voicePanel) voicePanel.classList.add('unsupported');
         } else if (voiceMicBtn) {
             /* EGY esemény kezeli az indítást és a leállítást is. A
@@ -18495,6 +18496,12 @@
   /* fix323 (Sándor: „nem lehet, hogy mindenhol jó legyen?”): 1366 px-es laptopon a lépéssor jobb széle levágódott
      („Ké”), és a „Váltás hangosra” két sorba tört – a kétsoros elrendezés most 1599 px-ig érvényes. */
   .chat-header.fej2 .chat-header-topbar > .chat-mode-toggle{white-space:nowrap}
+  .chat-header.fej2 .chat-header-topbar > .mt-elfogyott,.chat-header.fej2 .mt-elfogyott .mt-f{color:#4F5D55!important}
+  .chat-header.fej2 .chat-header-topbar > .mt-elfogyott{background:#ECEFEE!important;border:1px dashed #B7C3BC;cursor:help;font-family:inherit;font-weight:800}
+  @media (min-width:601px) and (max-width:900px){
+    .fej2 .chat-header-topbar > .chat-mode-toggle .mt-f{display:none}
+    .chat-header.fej2 .chat-header-topbar > .chat-mode-toggle{padding:0;width:38px;justify-content:center;border-radius:50%}
+  }
   @media (min-width:601px) and (max-width:1599px){
     /* fix254: a címkék sora is a teljes szélességet kitölti (egyforma cellák). */
     .fej2 .fej2-al{grid-column:2 / -1;display:flex}

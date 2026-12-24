@@ -27,6 +27,35 @@ import szamellenor
 
 # (bemenet, aminek el kell hangoznia, miért van itt)
 ESETEK: list[tuple[str, str, str]] = [
+    # ── 2026-12-23: PONT A SZÁM UTÁN, EMOJIVAL ──────────────────────────
+    ("820 − 200 = 620. 😊 Hány marad, ha még 80-at elveszel?",
+     "nyolcszázhúsz mínusz kétszáz egyenlő hatszázhúsz. Hány marad, ha még nyolcvanat elveszel?",
+     "az emoji elrejtette a mondatvéget, és a pontot is kimondta"),
+    ("Az eredmény 620. „Hány marad?” – kérdezi Anna.",
+     "Az eredmény hatszázhúsz. „Hány marad?” – kérdezi Anna.", "idézőjel a pont után"),
+    ("25 + 17 = 42. ✅ Szuper!", "huszonöt meg tizenhét egyenlő negyvenkettő. Szuper!", "pipa a pont után"),
+    ("620. Hány marad?", "hatszázhúsz. Hány marad?", "a szöveg maga a szám"),
+    ("1. Olvasd el!", "1. Olvasd el!", "felsorolás marad sorszám"),
+    ("1,5 + 1 = 2,5. Ügyes vagy!", "1,5 meg egy egyenlő két egész öt tized. Ügyes vagy!", "tizedes a mondat végén"),
+    # ── EZRESEK SZÓKÖZZEL ───────────────────────────────────────────────
+    ("Ez pontosan 10 000 forint.", "Ez pontosan tízezer forint.", "'tíz nulla forint' hangzott el"),
+    ("Összesen 8 200 Ft volt.", "Összesen nyolcezerkétszáz forint volt.", "'nyolc kétszáz' volt"),
+    ("10 000 + 5 000 = 15 000.", "tízezer meg ötezer egyenlő tizenötezer.", "műveletben is"),
+    ("Vegyél el az 5 000-ből 200-at!", "Vegyél el az ötezerből kétszázat!", "toldalékkal is"),
+    ("A sziget 1 250 000 embernek ad otthont.", "A sziget egymillió-kétszázötvenezer embernek ad otthont.", "millió"),
+    ("Az ára 10.000 Ft.", "Az ára tízezer forint.", "ponttal tagolt ezres"),
+    ("Vettem 2 300 ml-es üveget.", "Vettem kettő háromszáz milliliteres üveget.", "két darab, nem kétezer-háromszáz"),
+    # ── HATVÁNY, GYÖK, TÖRT, IDŐ ────────────────────────────────────────
+    ("2³ = 8", "kettő a harmadikon egyenlő nyolc", "a ³ jel benne maradt"),
+    ("x² + 1", "x a négyzeten meg egy", "a ² és a + is néma volt"),
+    ("√16 = 4", "négyzetgyök tizenhat egyenlő négy", "a gyökjel benne maradt"),
+    ("1/2 + 1/4 = 3/4", "egyketted meg egynegyed egyenlő háromnegyed", "tört szóval"),
+    ("Szerzett 8/10 pontot.", "Szerzett 8/10 pontot.", "pontszám nem tört"),
+    ("A kocsi 90 km/h sebességgel megy 2 h és 15 min hosszan.", "A kocsi kilencven kilométer per óra sebességgel megy két óra és tizenöt perc hosszan.", "sebesség, idő"),
+    ("K = 2 × (a + b)", "kerület egyenlő kétszer (a meg b)", "zárójel előtti szorzás"),
+    ("45° + 45° = 90°", "negyvenöt fok meg negyvenöt fok egyenlő kilencven fok", "plusz szavak közt"),
+    ("Ez 6 m² nagy.", "Ez hat négyzetméter nagy.", "a mértékegység marad mértékegység"),
+    ("Folytasd: 100 200 300", "Folytasd: száz kétszáz háromszáz", "felsorolás, nem egy szám"),
     # ── OSZTÁS: az osztó -val/-vel ragot kap ────────────────────────────
     ("Mennyi 8000 : 1000?", "Mennyi nyolcezer osztva ezerrel?",
      "rag nélkül 'osztva ezer' volt – magyartalan"),
@@ -77,7 +106,7 @@ ESETEK: list[tuple[str, str, str]] = [
     # ── AMIHEZ NEM SZABAD NYÚLNI ───────────────────────────────────────
     ("10:30-kor kezdődik az óra.", "10:30-kor kezdődik az óra.",
      "óra, nem osztás – a kettőspont körül nincs szóköz"),
-    ("A 3/4 az háromnegyed.", "A 3/4 az háromnegyed.",
+    ("A 3/4 az háromnegyed.", "A háromnegyed az háromnegyed.",
      "tört, nem osztás"),
     ("Az 1848-ban történt.", "Az ezernyolcszáznegyvennyolcban történt.",
      "toldalékos évszám: sorszámmá torzult volna"),
@@ -213,6 +242,19 @@ JELOLO_ESETEK: list[tuple[str, str, str]] = [
 
 # Ugyanaz a hiba a SPANYOL oldalon. Ott nincs rag: a "está más cerca de"
 # fordulat hordozza, hogy közelséget kérdezünk, nem egyenlőséget.
+SPANYOL_HANG: list[tuple[str, str]] = [
+    ("820 − 200 = 620. 😊 ¿Cuánto queda?", "820 menos 200 igual a 620. ¿Cuánto queda?"),
+    ("Son 10 000 euros.", "Son 10000 euros."),
+    ("15 000 − 200 = 14 800. ¡Muy bien! 👏", "15000 menos 200 igual a 14800. ¡Muy bien!"),
+    ("Son 8.200 € en total.", "Son 8.200 euros en total."),
+    ("2³ = 8", "2 al cubo igual a 8"),
+    ("x² + 1", "x al cuadrado más 1"),
+    ("√16 = 4", "raíz cuadrada de 16 igual a 4"),
+    ("Va a 90 km/h durante 2 h y 15 min.", "Va a 90 kilómetros por hora durante 2 horas y 15 minutos."),
+    ("45° + 45° = 90°", "45 grados más 45 grados igual a 90 grados"),
+    ("Haz el 3.er ejercicio.", "Haz el 3.er ejercicio."),
+]
+
 SPANYOL_ESETEK: list[tuple[str, str, str]] = [
     ("Estimemos: ¿48 × 2 es más bien 80, 90 o 100?",
      "Estimemos: ¿48 × 2 está más cerca de 80, 90 o 100?",
@@ -295,6 +337,17 @@ def main() -> int:
         print(f"        várt:   {vart}")
         print(f"        miért:  {miert}")
 
+    # 2026-12-23: AMIT A SPANYOL GYEREK HALL – ugyanazok a hibák, a másik oldalon.
+    print()
+    print("A SPANYOL FELOLVASÁS (hang.py)")
+    for be, vart in SPANYOL_HANG:
+        kapott = hang.kiejtes(be, "es")
+        if kapott == vart:
+            print(f"  ok    {be}")
+        else:
+            rossz += 1
+            print(f"  ROSSZ {be}\n        kapott: {kapott}\n        várt:   {vart}")
+
     # fix257: a feladatba és a gyerek üzenetébe SOHA nem kerülhet jelölő.
     print()
     print("JELÖLŐ A FELADATBAN / A GYEREK ÜZENETÉBEN (fix257)")
@@ -340,7 +393,7 @@ def main() -> int:
         print(f"  (kihagyva – az app nem tölthető be: {_h})")
 
     osszes = (len(ESETEK) + len(SZOVEG_ESETEK) + len(SPANYOL_ESETEK)
-              + len(JELOLO_ESETEK) + 3)
+              + len(SPANYOL_HANG) + len(JELOLO_ESETEK) + 3)
     print()
     if rossz:
         print(f"{rossz} hiba a(z) {osszes} esetből. NE PUSHOLJ.")

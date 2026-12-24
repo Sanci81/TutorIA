@@ -503,6 +503,7 @@ TRANSLATIONS = {
     # Ezért a felirat cselekvés: „Váltás …”.
     "chat_valt_hangra": {"hu": "🎙️ Váltás hangosra", "es": "🎙️ Pasar a voz"},
     "chat_valt_irasra": {"hu": "💬 Váltás írásra", "es": "💬 Pasar a escribir"},
+    "chat_hang_elfogyott_gomb": {"hu": "🔇 A hangos idő elfogyott", "es": "🔇 Sin tiempo de voz"},
     "chat_vocab_title": {"hu": "Szójegyzék", "es": "Vocabulario"},
     "chat_vocab_empty": {
         "hu": "Még nincs szó – tanulás közben töltődik fel.",
@@ -525,6 +526,13 @@ TRANSLATIONS = {
     "chat_voice_mic_permission": {
         "hu": "Kérjük engedélyezd a mikrofon használatát!",
         "es": "¡Permite el uso del micrófono, por favor!",
+    },
+    "chat_voice_beepitett": {
+        "hu": "Itt nem érhető el a mikrofon, mert az oldal egy másik alkalmazáson belül nyílt meg. "
+              "Nyisd meg a Chrome-ban vagy a Safariban: a sarokban lévő három pontnál (⋮ vagy …) "
+              "válaszd a „Megnyitás böngészőben” lehetőséget.",
+        "es": "Aquí el micrófono no está disponible porque la página se ha abierto dentro de otra aplicación. "
+              "Ábrela en Chrome o Safari: en los tres puntos de la esquina (⋮ o …) elige «Abrir en el navegador».",
     },
     "chat_err_no_reply": {
         "hu": "Sajnos most nem tudok válaszolni. 😊",

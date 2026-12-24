@@ -171,8 +171,69 @@ _PLUSZ = re.compile(r"(?<=\d)\+(?=\d)")
 # Mondat VÉGÉN álló szám: itt olvassa az Azure sorszámnak. A "3. feladat"
 # viszont tényleg sorszám, azt nem bántjuk – ezért kell a szigorú feltétel:
 # a szám előtt van másik szó, utána pedig mondatvég vagy új mondat kezdődik.
+# 2026-12-23: a „820 − 200 = 620. 😊 Hány marad?" mondatban a szám után EMOJI
+# állt, ezért a szabály nem ismerte fel a mondatvéget; az emojit az app csak
+# KÉSŐBB szedi ki, így a felolvasóhoz „620. Hány" ment, és a pontot is
+# kimondta. Most az emoji itt, legelöl kiesik, és idézőjel, zárójel, gondolatjel
+# vagy sortörés is lehet a szám után. Egyenlőségjel után a pont MINDIG mondatvég.
 _SZAM_MONDATVEGEN = re.compile(
-    r"(?<=\S\s)(\d{1,6})\.(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ]|\s*$)")
+    r"(?<=\S\s)(\d{1,9})\.(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ„“”\"»«(\[–—-]|\s*$|[ \t]*\n)"
+    r"|(?<=egyenlő )(\d{1,9})\.(?!\d)")
+
+_EMOJI = re.compile(
+    "[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF"
+    "\U00002B00-\U00002BFF\U0000FE0F\U0000200D]+")
+
+# EZRESEK SZÓKÖZZEL: „10 000", „8 200", „1 250 000". A kivétel nélküli
+# számcsere ezeket két külön számnak látta („tíz nulla"). Összeírjuk őket,
+# mielőtt bármi más hozzájuk nyúlna. A szóköz lehet nem törhető is.
+#   – „2 300 ml-es üveg": két darab, nem kétezer-háromszáz → marad;
+#   – „100 200 300": felsorolás, nem kilencjegyű szám → marad.
+_EZRES = re.compile(
+    "(?<![\\d.,:/])(?<!\\d[ \u00a0\u202f\u2009])(\\d{1,3})((?:[ \u00a0\u202f\u2009]\\d{3})+)(?![\\d]|[.,:/]\\d|[ \u00a0\u202f\u2009]\\d)")
+_DARAB_CSOMAG = re.compile(
+    r"\s*(?:(?:ml|cl|dl|l|g|dkg|kg|cm|mm)-?(?:es|os|as|ös)|(?:milli|deci|centi)?liter(?:es)|(?:deka|kilo)?gramm(?:os)|(?:centi|milli)?méter(?:es))\b")
+# Magyarul a pont is lehet ezres tagoló („10.000 Ft") – a tizedes jele a vessző.
+_EZRES_PONT = re.compile(r"(?<![\d.,:/])([1-9]\d{0,2})((?:\.\d{3})+)(?![\d]|[.,:/]\d)")
+
+
+# „2,5." a mondat végén: a pont miatt a tizedes tört vége is sorszám lenne.
+_TIZEDES_VEGEN = re.compile(
+    r"(?<=\S\s)(\d{1,6}),(\d{1,3})\.(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ„“”\"»«(\[–—-]|\s*$|[ \t]*\n)")
+_TIZEDES_NEV = {1: "tized", 2: "század", 3: "ezred"}
+# Ha a szöveg MAGA a szám („620. Hány marad?"): 31 fölött nem felsorolás-jel.
+_SZAM_ELOL = re.compile(r"\A(\d{2,9})\.(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ]|\s*\Z)")
+
+
+def mondatvegi_szamok(szoveg: str) -> str:
+    """„egyenlő 620." → „egyenlő hatszázhúsz.", „egyenlő 2,5." → „két egész öt tized."."""
+    szoveg = _TIZEDES_VEGEN.sub(
+        lambda m: f"{_ket(hu_szam(int(m.group(1))))} egész "
+                  f"{_ket(hu_szam(int(m.group(2))))} {_TIZEDES_NEV[len(m.group(2))]}.", szoveg)
+    szoveg = _SZAM_ELOL.sub(
+        lambda m: (hu_szam(int(m.group(1))) if int(m.group(1)) > 31 else m.group(1)) + ".", szoveg)
+    return _SZAM_MONDATVEGEN.sub(
+        lambda m: hu_szam(int(m.group(1) or m.group(2))) + ".", szoveg)
+
+
+def ezresek_egybe(szoveg: str, nyelv: str = "hu") -> str:
+    """„10 000 forint" → „10000 forint" (mindkét nyelven, a felolvasásnak)."""
+    def csere(m: "re.Match[str]") -> str:
+        elso, tobbi = m.group(1), re.sub(r"\D", "", m.group(2))
+        if len(elso) == 1 and len(tobbi) == 3 and tobbi != "000" \
+                and _DARAB_CSOMAG.match(szoveg, m.end()):
+            return m.group(0)
+        if len(elso) == 3 and len(tobbi) == 6 and not tobbi.endswith("000"):
+            return m.group(0)
+        if elso.startswith("0"):
+            return m.group(0)
+        return elso + tobbi
+
+    szoveg = _EZRES.sub(csere, szoveg)
+    if nyelv == "hu":
+        szoveg = _EZRES_PONT.sub(
+            lambda m: m.group(1) + m.group(2).replace(".", ""), szoveg)
+    return szoveg
 
 _HU_EGYES = ["nulla", "egy", "kettő", "három", "négy",
              "öt", "hat", "hét", "nyolc", "kilenc"]
@@ -214,6 +275,11 @@ def hu_szam(n: int) -> str:
         ezres, maradek = divmod(n, 1000)
         ki = ("" if ezres == 1 else _ket(_hu_1000(ezres))) + "ezer"
         return ki + (_hu_1000(maradek) if maradek else "")
+    if n < 1_000_000_000:
+        # Kétezer fölött külön szó: „egymillió-kétszázötvenezer".
+        millio, maradek = divmod(n, 1_000_000)
+        ki = _ket(_hu_1000(millio)) + "millió"
+        return ki + ("-" + hu_szam(maradek) if maradek else "")
     return str(n)
 
 
@@ -434,7 +500,7 @@ def arany_szoval(szoveg: str) -> str:
 #   "3/4"         – perjel: tört (a valódi osztást a jelcsere már elvitte)
 #   "1848-ban"    – kötőjel: azt a toldalékos szabály már elintézte
 #   "-5"          – kötőjel előtte: lehet negatív szám vagy tartomány vége
-_MARADEK_SZAM = re.compile(r"(?<![\w.,:%/-])(\d{1,6})(?![\w.,:%°/-])")
+_MARADEK_SZAM = re.compile(r"(?<![\w.,:%/-])(\d{1,9})(?![\w.,:%°/-])")
 
 # KETTŐ VAGY KÉT. Magyarul MEGSZÁMLÁLT FŐNÉV előtt "két alma", minden más
 # helyzetben "kettő". A felolvasónak ez mindegy volna, a gyereknek nem: a
@@ -510,6 +576,8 @@ _MERTEK_HU = {
     "ml": "milliliter", "cl": "centiliter", "dl": "deciliter",
     "l": "liter", "hl": "hektoliter",
     "Ft": "forint", "€": "euró",
+    "km/h": "kilométer per óra", "m/s": "méter per szekundum",
+    "t": "tonna", "h": "óra", "min": "perc",
 }
 
 # Spanyolban a mennyiség számít: „1 metro", de „5 metros".
@@ -530,6 +598,10 @@ _MERTEK_ES = {
     "ml": ("mililitro", "mililitros"), "cl": ("centilitro", "centilitros"),
     "dl": ("decilitro", "decilitros"), "l": ("litro", "litros"),
     "€": ("euro", "euros"),
+    "km/h": ("kilómetro por hora", "kilómetros por hora"),
+    "m/s": ("metro por segundo", "metros por segundo"),
+    "t": ("tonelada", "toneladas"), "h": ("hora", "horas"),
+    "min": ("minuto", "minutos"),
 }
 _MERTEK_ES.update({
     "mm2": _MERTEK_ES["mm²"], "cm2": _MERTEK_ES["cm²"],
@@ -649,6 +721,44 @@ def szerkesztojelek_le(szoveg: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", szoveg)
 
 
+# ── HATVÁNY, GYÖK, TÖRT, ZÁRÓJEL ELŐTTI SZORZÁS ──────────────────────────────
+# 2026-12-23: a „2³", „x²", „√16", „x² + 1" jelei benne maradtak a felolvasott
+# szövegben, mindkét nyelven. A m², cm³ mértékegység ekkor már szó, így itt
+# csak a valódi hatvány marad.
+_KITEVO = {"²": 2, "³": 3, "⁴": 4, "⁵": 5, "⁶": 6, "⁷": 7, "⁸": 8, "⁹": 9}
+_HATVANY_HU = {2: "a négyzeten", 3: "a harmadikon", 4: "a negyediken",
+               5: "az ötödiken", 6: "a hatodikon", 7: "a hetediken",
+               8: "a nyolcadikon", 9: "a kilencediken"}
+_HATVANY_ES = {2: "al cuadrado", 3: "al cubo", 4: "a la cuarta",
+               5: "a la quinta", 6: "a la sexta", 7: "a la séptima",
+               8: "a la octava", 9: "a la novena"}
+_HATVANY = re.compile(r"(?<=[\w)])([²³⁴⁵⁶⁷⁸⁹])(?![²³⁴⁵⁶⁷⁸⁹⁰¹])")
+_GYOK = re.compile(r"√\s*(?=[\d(a-z])")
+_PLUSZ_KOZ = re.compile(r"(?<=\S)[ \t]+\+[ \t]+(?=\S)")
+_ZAROJEL_SZORZAS = re.compile(r"(?<![\w.,])(\d{1,6})\s*[×⋅·]\s*(?=\()")
+_TORT = re.compile(r"(?<![\w.,:/%-])(\d{1,2})/(\d{1,3})(?![\w%/-]|[.,:]\d)(?!\s*(?:pont|jó|helyes|találat|óra))")
+_TORT_NEV = {2: "ketted", 3: "harmad", 4: "negyed", 5: "ötöd", 6: "hatod",
+             7: "heted", 8: "nyolcad", 9: "kilenced", 10: "tized",
+             12: "tizenketted", 100: "század"}
+
+
+def hatvany_gyok(szoveg: str, nyelv: str = "hu") -> str:
+    """„2³" → „2 a harmadikon" / „2 al cubo"; „√16" → „négyzetgyök 16"."""
+    tabla = _HATVANY_ES if nyelv == "es" else _HATVANY_HU
+    szoveg = _HATVANY.sub(lambda m: " " + tabla[_KITEVO[m.group(1)]], szoveg)
+    return _GYOK.sub("raíz cuadrada de " if nyelv == "es" else "négyzetgyök ", szoveg)
+
+
+def tort_szoval(szoveg: str) -> str:
+    """„3/4" → „háromnegyed" (csak magyarul; a dátumhoz, pontszámhoz nem nyúl)."""
+    def csere(m: "re.Match[str]") -> str:
+        sz, n = int(m.group(1)), int(m.group(2))
+        if n not in _TORT_NEV or sz == 0:
+            return m.group(0)
+        return _ket(hu_szam(sz)) + _TORT_NEV[n]
+    return _TORT.sub(csere, szoveg)
+
+
 # ── FOK ────────────────────────────────────────────────────────────────────
 # A „30°"-ot eddig érintetlenül hagytuk (a maradék-szám szabály a ° előtt
 # szándékosan megáll), így a felolvasó találgatott. A tanári tesztben
@@ -726,6 +836,9 @@ def kivonas_szoval(szoveg: str, nyelv: str = "hu") -> str:
 def kiejtes(szoveg: str, nyelv: str = "hu") -> str:
     """A felolvasás előtti utolsó simítás: jelekből szavak."""
     szoveg = szerkesztojelek_le(szoveg or "")
+    # ELŐSZÖR az emoji: a mondatvégi szám után állva elrejtette a mondatvéget.
+    szoveg = re.sub(r"[ \t]{2,}", " ", _EMOJI.sub(" ", szoveg))
+    szoveg = ezresek_egybe(szoveg, nyelv)
     jelek = _MUVELET.get(nyelv) or _MUVELET["hu"]
 
     # A KIVONÁS legelöl, amíg a számok és az egyenlőségjel érintetlen.
@@ -742,6 +855,13 @@ def kiejtes(szoveg: str, nyelv: str = "hu") -> str:
     # a szám és az egység közé beékelődne a "szorozva".
     szoveg = fokok(szoveg, nyelv)
     szoveg = mertekegysegek(szoveg, nyelv)
+    szoveg = hatvany_gyok(szoveg, nyelv)
+    if nyelv == "hu":
+        szoveg = tort_szoval(szoveg)
+        szoveg = _ZAROJEL_SZORZAS.sub(
+            lambda m: szorzoszam(int(m.group(1))) + " ", szoveg)
+    # A körbe szóközölt plusz MINDIG plusz, betű és szó mellett is („x² + 1").
+    szoveg = _PLUSZ_KOZ.sub(jelek["+"], szoveg)
 
     # A SZORZÁS még a jelcserék előtt: utána a "×" már " szorozva " lenne.
     if nyelv == "hu":
@@ -772,8 +892,7 @@ def kiejtes(szoveg: str, nyelv: str = "hu") -> str:
         # A TOLDALÉKOS SZÁM csak most: a "+" és a "-" cseréje már megtörtént,
         # tehát a "4000 + 2000-re" plusza nem vész el.
         szoveg = toldalekos_szam_szoval(szoveg)
-        szoveg = _SZAM_MONDATVEGEN.sub(lambda m: hu_szam(int(m.group(1))) + ".",
-                                       szoveg)
+        szoveg = mondatvegi_szamok(szoveg)
         # UTOLSÓ LÉPÉS: ami eddig számjegy maradt, az sima tőszámnév.
         # Innentől a felolvasónak nincs mit találgatnia.
         szoveg = szamok_szoval(szoveg)

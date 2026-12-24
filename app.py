@@ -9009,6 +9009,25 @@ def _potlas_nyelv(idegen: str | None, es: bool) -> str:
             f"Ez felülírja azt a szabályt, hogy a kérdés nyelvén írd.")
 
 
+_MELYIK_SZO = re.compile(
+    r"melyik\s+(?:[a-zöüóőúéáűí]+\s+)?(?:szó|kifejezés|mondat)|hogy(?:an)?\s+(?:mond|van|írj)|"
+    r"qu[ée]\s+palabra|cu[áa]l\s+(?:es\s+la\s+)?palabra|c[óo]mo\s+se\s+(?:dice|escribe)", re.I)
+_IDEGEN_EKEZET = {"angol": "", "nemet": "äöüß", "francia": "àâçéèêëîïôùûüÿœæ",
+                  "spanyol": "áéíóúüñ", "olasz": "àèéìíîòóùú"}
+
+
+def _opciok_rossz_nyelven(kerdes: str, opciok: list, idegen: str | None) -> bool:
+    """AI NÉLKÜLI védelem (2026-12-23): „Melyik szó jelenti azt, hogy iskola?” alatt
+    egy angolórán nem állhat „város” – angol szóban nincs á, ő, ű. Ha a pótolt
+    lehetőségek között ilyen van, inkább ne legyen gomb, mint rossz gomb legyen."""
+    lang = _normalize_chat_language(idegen)
+    if not lang or not _MELYIK_SZO.search(kerdes or ""):
+        return False
+    szabad = set(_IDEGEN_EKEZET.get(lang, "áéíóöőúüűäßàâçèêëîïôùûÿœæñìò"))
+    return any(c not in szabad for o in opciok for c in str(o).lower()
+               if c.isalpha() and ord(c) > 127)
+
+
 def _feladat_potlas(reply_text: str, *, es: bool, idokorlat: float,
                     grade: int | None = None,
                     temakor: str | None = None,
@@ -9047,6 +9066,9 @@ def _feladat_potlas(reply_text: str, *, es: bool, idokorlat: float,
     opciok = [str(o).strip()[:70] for o in (adat.get("opciok") or [])
               if str(o).strip()]
     if len(opciok) < 2 or len({o.casefold() for o in opciok}) != len(opciok):
+        return None
+    if _opciok_rossz_nyelven(kerdes, opciok, idegen):
+        print(f"[FELADAT] potlas eldobva: rossz nyelvu lehetosegek {opciok}", flush=True)
         return None
     # 2026-11-09 (Sándor): a pótolt kérdésnél nem volt pipa/konfetti, mert a „helyes”
     # sorszámot keverés után eldobtuk → a tábla nem tudta, melyik a jó. Most SZÖVEGKÉNT
@@ -18103,6 +18125,8 @@ def child_chat(child_id: int):
         voice_switch_url=voice_switch_url,
         show_chat_switch=chat_profile != _CHAT_PROFILE_VOICE_ONLY,
         hang_elfogyott=hang_elfogyott,
+        # Az írásos csomagban nincs hang: ott a szürke „elfogyott” gomb sem kell.
+        hang_a_csomagban=csomagok.hangos_perc(_szulo_csomag(session.get("parent_id"))) > 0,
         proba_oldal=PROBA_OLDAL,
         teszt_hang_elfogyott=bool(session.get("teszt_hang_elfogyott")),
         learning_today=learning_today,
@@ -22739,8 +22763,11 @@ def _emlekezteto_level(cimzett: str, nyelv: str, hanyadik: int, leiratkozo: str,
 
     2026-12-23 (EU-s jogi válasz, Sándor döntése): hozzájárulás nélkül csak
     SEMLEGES rendszerüzenet mehet ki. Ezért itt nincs hívogatás, kedveskedés,
-    kép, nagy gomb és a gyerek neve sem: csak az, hogy mikor volt utoljára óra,
-    mennyi idő maradt, és hogyan lehet belépni vagy leiratkozni. Ha a szöveghez
+    nagy gomb és a gyerek neve sem: csak az, hogy mikor volt utoljára óra,
+    mennyi idő maradt, és hogyan lehet belépni vagy leiratkozni.
+    2026-12-23 este (Sándor: „túl egyszerű, valami képet vissza kéne tenni”): a
+    zsiráfos kép visszakerült, de az ÜRES táblás változat (a „Várlak!” feliratú
+    hívogatna). A kép mindenkinek ugyanaz a fájl, nincs benne követő azonosító. Ha a szöveghez
     nyúlsz: ne kérj benne semmit a szülőtől, és ne reklámozz (különben külön
     feliratkozás kellene hozzá). A `nevek` csak a régi hívások miatt maradt."""
     del nevek
@@ -22795,16 +22822,25 @@ def _emlekezteto_level(cimzett: str, nyelv: str, hanyadik: int, leiratkozo: str,
     szoveg_txt = "\n\n".join([koszon, *sorok, f"{belep}: {folytat}", f"{udv}\n{alairas}",
                              f"—\n{miert} {leir_sz}: {leiratkozo}\n{orszag} · {jogi['kapcsolat']}"])
     p = 'style="margin:0 0 14px;font:16px/1.55 Arial,sans-serif;color:#333"'
-    html = ('<!doctype html><html><body style="margin:0;background:#ffffff">'
-            '<div style="max-width:560px;margin:0 auto;padding:26px 22px">'
+    html = ('<!doctype html><html><body style="margin:0;background:#f4f1ea">'
+            '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f1ea">'
+            '<tr><td align="center" style="padding:22px 10px">'
+            '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+            'style="max-width:560px;background:#ffffff;border-radius:18px;border:1px solid #e9e2d3">'
+            '<tr><td align="center" style="padding:20px 24px 14px;font:800 22px Arial,sans-serif;color:#17604A">'
+            'Tutor<span style="color:#F5A01E">IA</span>cademia</td></tr>'
+            f'<tr><td align="center" style="padding:0 24px"><img src="{e(alap)}/static/email/tanito.gif" width="400" '
+            'alt="" style="display:block;width:400px;max-width:100%;height:auto;border-radius:14px"></td></tr>'
+            '<tr><td style="padding:22px 30px 6px">'
             f'<p {p}>{e(koszon)}</p>'
             + "".join(f"<p {p}>{e(x)}</p>" for x in sorok)
-            + f'<p {p}><a href="{e(folytat)}" style="color:#17604A">{e(belep)}</a></p>'
-            f'<p {p}>{e(udv)}<br>{e(alairas)}</p>'
-            '<p style="margin:22px 0 0;padding-top:14px;border-top:1px solid #e6e6e6;'
+            + f'<p {p}><a href="{e(folytat)}" style="color:#17604A;font-weight:bold">{e(belep)}</a></p>'
+            f'<p {p}>{e(udv)}<br>{e(alairas)}</p></td></tr>'
+            '<tr><td style="padding:14px 30px 22px;border-top:1px solid #ece7db;'
             'font:12px/1.6 Arial,sans-serif;color:#777">'
             f'{e(miert)} <a href="{e(leiratkozo)}" style="color:#777">{e(leir_sz)}</a><br>'
-            f'{e(orszag)} · {e(jogi["kapcsolat"])}</p></div></body></html>')
+            f'{e(orszag)} · {e(jogi["kapcsolat"])}</td></tr>'
+            '</table></td></tr></table></body></html>')
     # A levelezők ettől mutatnak „Leiratkozás” gombot a feladó mellett.
     fejlec = {"List-Unsubscribe": f"<{leiratkozo}>",
               "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}

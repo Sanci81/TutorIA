@@ -2791,13 +2791,50 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] TELEFONOS FAGYÁS: a kép felbontása, a látótáv és az árnyék most magától a telefon erejéhez igazodik; a figura középen áll, a „Kész” azonnal reagál. Mérés lelassított géppel (nem Sándor telefonján!): „Kész” 4,45 mp → 0,1–0,6 mp, „Anya” 11,9 → 0,7, „Kihagyom” 15,5 → kb. 4 mp – KÉSZ 2026-12-23
 - [ ] ELLENŐRIZNI Sándor telefonján. Ha még lassú: a Chrome menüjében a „Számítógépes webhely” legyen kikapcsolva, és a sötét 📱 sávot lefotózni.
 - [x] HANG: a mínuszjel elhangzik (HU „mínusz”, ES „menos”; tartománynál, évszámnál, dátumnál nem), a magyar „is” és a hasonló rövid szavak nem kapnak angol kiejtést. `hang_teszt.py`: 67 / 67 – KÉSZ 2026-12-23
-- [ ] HARMADIK HANGHIBA, Sándor OK-jára vár: „10 000 forint” → „tíz nulla forint”, „8 200” → „nyolc kétszáz” (szóközzel írt ezresek, magyar oldal, hang.py).
+- [x] HARMADIK HANGHIBA („10 000 forint” → „tíz nulla forint”): javítva Sándor OK-jával – KÉSZ 2026-12-24 (részletek lent)
 - [x] NAPI ÉRMÉK: egy kész napi feladat 1–1, a mind együtt még 2 érme, naponta egyszer, és csak aznapi 5 perc tanulás után (a tanulásért 10 jár). Új tábla: `varos_napi_erme` (magától létrejön) – KÉSZ 2026-12-23
 - [x] „ELŐBB TANULÁS, AZTÁN JÁTÉK”: naponta egy játék vagy film szabad, a többi 5 perc tanulás után nyílik. Séta, bolt, otthon, felfedezés mindig szabad. Kikapcsolás a Railway-en: `VAROS_TANULAS_ELOL=0` – KÉSZ 2026-12-23
 - [x] FIGURÁK (mind): egyenes tartás, hátrahúzott váll, testsúly áthelyezése és légzés álláskor, barátságosabb szemöldök és mosoly – KÉSZ 2026-12-23
 - [x] BÁBU: `eszkozok/varos_teszt/babu.py` végigjárja mind a 24,4 km gyalogutat és mind a 32 belső teret, és kiírja, hol megy át valamin, hol lebeg vagy süllyed, hová nem jut el. Futtatás: `python3 babu.py mind`; ha a bútorozás változik: `python3 babu.py ir`, utána `bash kitesz.sh`. Első kör: városban 64 → 1 valódi átmenés; termekben több száz rossz hely → 0 (az állatkertnél 15 mozgó tárgy maradt). Kijavítva: 19 cm-es süllyedés kb. 170 helyen, zebra végén álló táblák, ösvényen álló fák, lámpák, kerítés, a móló oldalából a vízbe vezető ösvény, a templom tornya a sikátorban – KÉSZ 2026-12-23. Amit NEM tud: megítélni, hogy szép-e, természetes-e, érthető-e.
 - [x] OpenAI-kérések `store=False` beállítással mennek (nem kerülnek a naplóba) – KÉSZ 2026-12-23
 - [ ] SÁNDOR az OpenAI-nál: API call logging → Disabled; ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt); az ingyen token ajánlat maradjon kikapcsolva.
-- [ ] MEGNÉZNI a próba Railway-projektjében: MODELL_TANAR értéke (gpt-5.4-mini vagy gpt-6-luna).
+- [x] MODELL_TANAR: a próbán gpt-5.4-mini van beállítva; a fő projektben nincs ilyen változó, ott a program alapértéke ugyanez (gpt-5.4-mini). Sándor nézte meg – KÉSZ 2026-12-23
 - [ ] PIROS NYOLCSZÖG a próba címénél a telefonon: a Google jelentése szerint a tutoriacademia.com tiszta; a próba címéről nincs adata. A Railway szerint a közös .up.railway.app címeket több védelmi program tévesen jelöli. Ha zavar: hibás figyelmeztetés bejelentése a Google-nek, vagy saját aldomain a próbának.
 - [ ] ÖSSZEFOGLALÓ FILM a városról (1 perc körül, magából a városból felvéve, HU + ES), ha a város kész. Fizetős hang csak előre kiírt árral és OK-val.
+
+### Ajtók, boltok, állatkert, érkezés, hang, térkép, érmék – Sándor átnézése (12-23 22:34, 9 kép), csak PRÓBÁN, HU + ES (V = 1224a)
+
+**‼️ ÁLLANDÓ EMLÉKEZTETŐ (Sándor kérése: „mindig emlékeztess”) – amíg nincs kész, Claude minden beszélgetés végén szóljon:**
+- [ ] OpenAI ZDR-KÉRELEM elküldése (jogi/openai_zdr_kerelem.txt), és ugyanott: Settings → Data controls → „API call logging” = Disabled. Az ingyen token ajánlat maradjon kikapcsolva.
+
+**Város:**
+- [x] AJTÓK: mind a 30 épületbe a nyíló ajtón megy be és azon jön ki a gyerek (szárnyas, fotocellás, rács, nyitott kapu), kint is látszik, hol áll – KÉSZ 2026-12-24. Új modul: `ajtok.js`; próba: `ajtoproba.py mind` (30 / 30 jó)
+- [x] ÓRIÁSKOSÁR és SZUPERMARKET: üveg homlokzat, kiugró előtér fotocellás ajtóval, bent igazi osztályok (zöldség, pékáru, hal, sajt, fagyasztott, elektronika, ruha, játék), pénztárak, parkoló – KÉSZ 2026-12-24 (`bolt_uj.js`, `parkolok.js`)
+- [x] USZODA: a medence az épület mögött van, az ajtó előtt szabad az út; STADION: a büntető a rendes kapura megy, a futók sávban futnak, parkoló a stadion mögött – KÉSZ 2026-12-24
+- [x] ÁLLATKERT: 15 helyen 18-féle állat, hím, nőstény és kölyök is, felirattal; esti fény; nyitvatartás (állatkert 9–20, uszoda 7–21, stadion 8–22) – KÉSZ 2026-12-24 (`zoo_uj.js`; az új állatok adata, `modell_adat2.js`, csak az állatkertnél töltődik le)
+- [x] ÉRKEZÉS: a bőröndöt a kísérő (anya, apa vagy nagyi) veszi le a szalagról és végig ő húzza; a taxi ajtaja kifelé nyílik; a nyitott buszajtóban nincs kék csík és üveg; kiírja, hogy a viteldíjat a kísérő fizeti; az út alatt nem vált nappalból éjszakára – KÉSZ 2026-12-24
+- [x] „HOL VAGYOK?” jel: messziről a figura fölött jel lebeg, a kép széléről nyíl mutat felé, és egy gomb visszaviszi hozzá – KÉSZ 2026-12-24 (`holvagyok.js`)
+- [x] ZENE a főtéren: saját latin rumba, két gitárossal; csak a zenegombra töltődik le (kb. 1 MB) – KÉSZ 2026-12-24 (`rumba.py`). Claude nem hallja → SÁNDOR hallgassa meg.
+- [x] ARCOK: melegebb bőr, pirosabb orca, puhább szemöldök, kisebb szivárvány, a haj a napon nem fehéredik ki – KÉSZ 2026-12-24
+- [x] HŰTŐ otthon: kenyér, tej, alma és víz mindig van; a bolti dolgok ehhez jönnek – KÉSZ 2026-12-24
+- [x] TESZTMENÜ (🧪) és telefon-adatok (📱): csak a próbaoldalon látszik, a fő oldalon nem; semmit nem ment és nem küld el – KÉSZ 2026-12-24
+- [x] OKOS BÁBU: `okosbabu.py` (szabad-e az ajtó előtt, lebeg-e valami, átmegy-e valaki álló tárgyon, van-e ajtó, parkoló, nyitvatartás). Első találatai: HOTEL-tábla, kasszák monitorja, tábla az Óriáskosárban – mind javítva – KÉSZ 2026-12-24
+- [ ] VÁROS ESZKÖZ-SORREND változás után: `ajtoproba.py mind`, `babu.py ir` + `mind`, `okosbabu.py mind`, `mindenbe.py HU 4`, `mindenbe.py ES 5`, `telefon.py`, utána `kitesz.sh`.
+- [ ] ÁLLATKERT: később még több faj (Sándor 60–80-at írt; most 18 van).
+
+**Tanulás, hang, e-mail:**
+- [x] HANG (HU): az emoji előtt álló mondatvégi pont már nem hangzik el („620. 😊”); „10 000”, „8 200”, „1 250 000” rendesen; törtek, hatvány, gyök, km/h, óra és perc is. HANG (ES): ugyanezek, ahol kellett. `hang_teszt.py`: 100 / 100 – KÉSZ 2026-12-24. Szabály (Sándor, 12-23): kiejtési hibát a próbán azonnal lehet javítani, és a spanyol oldalt mindig ugyanúgy nézni kell.
+- [x] HANG / ÍRÁS VÁLTÓGOMB: 601–759 képpont széles ablakban (fektetett telefon, keskeny ablak) sehol nem volt; és ha elfogyott a hangos idő, szó nélkül eltűnt. Most mindig ott van; ha elfogyott az idő, szürke, és megmondja, miért – KÉSZ 2026-12-24
+- [x] BEÉPÍTETT BÖNGÉSZŐ (Facebook, Instagram): a város elindul bennük; ha a mikrofont nem engedik, az oldal megmondja, hogyan nyissa meg Chrome-ban vagy Safariban – KÉSZ 2026-12-24
+- [x] ANGOLÓRA rossz lehetőségei (messze / skuola / város): a tegnapi javítás mellé AI nélküli szűrő is került – KÉSZ 2026-12-24
+- [x] `terkepjel` (HU + ES) és `varosom` (nyelvórák, HU + ES): új, domborzatos térkép, illetve a saját 3D-épületeink képei – KÉSZ 2026-12-24 (képek: `static/terkep`)
+- [x] EMLÉKEZTETŐ E-MAIL: visszakerült a zsiráfos kép, az üres táblás változat (a „Várlak!” feliratú hívogatna); a szöveg maradt – KÉSZ 2026-12-24
+- [ ] TANÍTÁS MINŐSÉGE: két rövid javítókör nem elég (Sándor). Terv: mérés → javítás → újramérés, amíg a biztos hiba óránként 0,3 alá megy, HU + ES. Egy oldal egy köre (8 óra) kb. 1–2 $; mindkét oldal, három kör: kb. 6–12 $. Előtte ár és OK.
+
+**Érmék:**
+- [x] EGY TANÉV = EGY ALBUM: a régi szabállyal a teljes magyar album (26 ember, sima + arany) átlag 41 000 érme volt, most 5 200–6 300. Havi 10 órával egy 4. osztályos évente kb. 8 400 érmét gyűjt → marad kb. 2–3 ezer vásárlásra. Új szabály a `tasak.py`-ban: minden tasakban van új lap (az arany is számít), 60% fölött már csak hiányzó jön. Számítás: `album_szamitas.py` – KÉSZ 2026-12-24
+- [x] JÁTÉK ÉS FILM: naponta egy szabad, utána minden 5 perc tanulás EGYET nyit – KÉSZ 2026-12-24
+- [ ] SPANYOL KÁRTYÁK: 26-ból 14 van kész; a többi 12 képe hiányzik.
+
+**Később:**
+- [ ] ÖSSZEFOGLALÓ FILM inkább a SZÜLŐKNEK szóljon; akkor készüljön, ha Sándor a várost jóváhagyta (különben újra kellene venni). A hang: az Azure ingyenes szintje (F0) havi 500 000 karakter, a film kb. 2 000 karakter → 0 €. Megnézni a portálon, hogy F0 vagy S0 van-e; S0-nál is csak pár cent.
