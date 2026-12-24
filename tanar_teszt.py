@@ -59,6 +59,9 @@ from datetime import datetime
 import logging
 logging.getLogger().setLevel(logging.CRITICAL)
 os.environ.setdefault("SECRET_KEY", "tanar-teszt")
+# 12-24: ugyanazt mérjük, amit a gyerek a PRÓBAOLDALON lát (lektor, tudástérkép …).
+# A régi, „csupasz” mérés: $env:PROBA_OLDAL = "0"
+os.environ.setdefault("PROBA_OLDAL", "1")
 
 try:
     import app                                    # a VALÓDI tanári prompt
@@ -91,13 +94,27 @@ GYEREK_MODELL = "gpt-5.4-mini"     # aki a gyereket játssza
 TANAR_API_BASE = os.environ.get("TANAR_API_BASE", "").strip()
 TANAR_API_KEY = os.environ.get("TANAR_API_KEY", "").strip().strip("'\"")
 # Ár millió tokenenként (bemenet, kimenet), 2026. október – csak becsléshez.
-ARAK = {"gpt-6-luna": (0.10, 0.50), "gpt-5.4-mini": (0.75, 4.50),
+ARAK = {"gpt-6-luna": (0.10, 0.50), "gpt-5.4-mini": (0.75, 4.50), "gpt-5.4": (2.50, 15.00),
         "gpt-6.1-terra": (1.00, 5.00), "gpt-6.1-sol": (2.00, 10.00),   # 2026. nov.
         "claude-haiku-5-5": (0.10, 0.50), "claude-haiku-5.5": (0.10, 0.50),
         "mistral-large-latest": (0.50, 1.50),
         "gemini-3-flash-preview": (0.50, 3.00)}
 STAT = {"hivas": 0, "hiba": 0, "ido": 0.0, "be": 0, "ki": 0}
 _TANAR_KLIENS = None
+# A TELJES költség (tanár + teszt-gyerek + ellenőrző + lektor), hogy ne érjen meglepetés.
+KOLTSEG = {"usd": 0.0}
+PLAFON = 2.0
+
+
+def _konyvel(modell: str, valasz) -> None:
+    u = getattr(valasz, "usage", None)
+    if not u:
+        return
+    be, ki = ARAK.get(modell, (2.50, 15.00))      # ismeretlen modellnél inkább többet számolunk
+    KOLTSEG["usd"] += ((int(getattr(u, "prompt_tokens", 0) or 0)) * be
+                       + (int(getattr(u, "completion_tokens", 0) or 0)) * ki) / 1e6
+
+
 ELLENOR_MODELL = "gpt-5.4"         # aki átnézi – ő legyen az okosabb
 
 
@@ -127,6 +144,7 @@ GYEREKEK = [
 # Amikor ezt először ékezettel írtam, a teszt német órája nem is tudta
 # magáról, hogy német — és én a programot hibáztattam érte.
 NYELVEK = ("angol", "nemet", "spanyol")
+NYELVEK_ES = ("angol", "nemet", "francia")     # a spanyol oldalon ezek vannak
 
 # ══ MELYIK OLDALT TESZTELJÜK ═══════════════════════════════════════════
 # "hu": a magyar tanterv (eddig csak ez volt). "es": a spanyol LOMLOE
@@ -152,8 +170,10 @@ def _tantargy_matrix_es(evfolyamok) -> list[tuple]:
             ertek, cimke = o.get("value"), o.get("label")
             if not ertek:
                 continue
-            # Az idegen nyelv a spanyol gyereknek az angol.
-            parok.append((ertek, cimke, evf, "angol" if ertek == "extranjera" else None))
+            if ertek == "extranjera":
+                parok.extend((ertek, cimke, evf, ny) for ny in NYELVEK_ES)
+            else:
+                parok.append((ertek, cimke, evf, None))
     return parok
 
 
@@ -240,6 +260,7 @@ def _kliens(idokorlat: float = 90.0):
 def _valaszol(kliens, modell: str, uzenetek: list[dict], **extra) -> str:
     valasz = kliens.chat.completions.create(
         model=modell, messages=uzenetek, **extra)
+    _konyvel(modell, valasz)
     return (valasz.choices[0].message.content or "").strip()
 
 
@@ -290,6 +311,7 @@ def _tanar_valaszol(kliens, uzenetek: list[dict]) -> str:
         STAT["hiba"] += 1
         raise
     STAT["ido"] += time.monotonic() - kezd
+    _konyvel(TANAR_MODELL, valasz)
     u = getattr(valasz, "usage", None)
     if u:
         STAT["be"] += int(getattr(u, "prompt_tokens", 0) or 0)
@@ -610,7 +632,37 @@ def _adatai(f: dict) -> str:
         return ""
 
 
-def _lathato(tanar_valasz: str, evfolyam) -> str:
+def _tiszta_szoveg(t: str) -> str:
+    try:
+        return (app._parse_chat_markers(t)[0] or "").strip() or t
+    except Exception:
+        return t
+
+
+def _lektoral(tanar_valasz: str, evfolyam, cimke: str, tema: str, nyelv: str | None):
+    """Mint élesben: a feladat átmegy a lektoron. (válasz a javított kérdéssel, feladat)."""
+    try:
+        feladat = app._feladat_parse(tanar_valasz, grade=evfolyam, es_tanterv=(OLDAL == "es"))
+    except Exception:
+        return tanar_valasz, None
+    if not feladat or not getattr(app, "FELADAT_LEKTOR", False):
+        return tanar_valasz, feladat
+    try:
+        regi = str(feladat.get("cim") or feladat.get("kerdes") or "").strip()
+        uj, kerdes = app._feladat_lektor(
+            feladat, app._parse_chat_markers(tanar_valasz)[0] or "", es=(OLDAL == "es"),
+            idokorlat=9.0, grade=evfolyam, targy=cimke, temakor=tema, idegen=nyelv)
+        KOLTSEG["usd"] += 0.0015          # egy rövid lektor-hívás becsült ára
+        if uj != feladat:
+            STAT["lektor"] = STAT.get("lektor", 0) + 1
+        if kerdes and regi and regi in tanar_valasz:
+            tanar_valasz = tanar_valasz.replace(regi, kerdes, 1)
+        return tanar_valasz, uj
+    except Exception:
+        return tanar_valasz, feladat
+
+
+def _lathato(tanar_valasz: str, evfolyam, kesz_feladat="nincs") -> str:
     try:
         tiszta, _, _, _, abrak = app._parse_chat_markers(tanar_valasz)
     except Exception:
@@ -623,6 +675,8 @@ def _lathato(tanar_valasz: str, evfolyam) -> str:
                                      es_tanterv=(OLDAL == "es"))
     except Exception:
         feladat = None
+    if kesz_feladat != "nincs":
+        feladat = kesz_feladat
     if feladat:
         sorok.append("[A szöveg alatt ez a feladat jelenik meg – "
                      + _feladat_leiras(feladat) + "]")
@@ -688,8 +742,12 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
         latszo = tortenet[-EMLEKEZET:] if EMLEKEZET > 0 else tortenet
         # Élesben a TISZTÍTOTT szöveg van az előzményben, a TUD-jelölő nélkül
         # (a naplóban viszont látszik, hogy ellenőrizni lehessen).
-        latszo = [dict(m, content=app._CHAT_MARKER_TUD_MIND.sub("", m["content"]))
-                  if m["role"] == "assistant" else m for m in latszo]
+        # 12-24: élesben a FELADAT sincs az előzményben (külön mező) – a teszt eddig odaadta
+        # a tanárnak, ezért sosem derült ki, hogy kilépés után elfelejti, mit kérdezett.
+        if hasattr(app, "_tablan_levo_feladat_blokk"):
+            rendszer_most += app._tablan_levo_feladat_blokk(latszo, OLDAL == "es")
+        latszo = [{"role": m["role"], "content": (_tiszta_szoveg(m["content"])
+                   if m["role"] == "assistant" else m["content"])} for m in latszo]
         uzenetek = ([{"role": "system", "content": rendszer_most}] + latszo
                     + [{"role": "user", "content": gyerek_uzenet}])
         try:
@@ -712,14 +770,15 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
                         tk_szavak.append(_f)
             except Exception:
                 pass
+        tanar_valasz, kesz_f = _lektoral(tanar_valasz, evfolyam, cimke, temakor["name"], nyelv)
         tortenet.append({"role": "user", "content": gyerek_uzenet})
-        tortenet.append({"role": "assistant", "content": tanar_valasz})
+        tortenet.append({"role": "assistant", "content": tanar_valasz, "feladat": kesz_f})
         gepi.extend(_gepi_ellenorzes(tanar_valasz))
         # AMIT A GYEREK LÁT — a jelölők feldolgozása után. Az ellenőrző EZT
         # kapja, nem a nyerset: az első futásnál a nyers <VOCAB>magyar=idegen</VOCAB>
         # párokat látva azt hitte, a válasz másolható a kérdésből, holott a
         # gyerek a magyar megfelelőt sosem látja.
-        latott.append(_lathato(tanar_valasz, evfolyam))
+        latott.append(_lathato(tanar_valasz, evfolyam, kesz_f))
         gepi.extend(_gepi_tanar(tanar_valasz, latott[-1]))
 
         # A GYEREK IS AZT KAPJA, AMIT LÁT, nem a nyers jelölőket. Korábban a
@@ -1064,6 +1123,10 @@ def main() -> int:
                    help="a teszt-gyerek minden 3. körben szándékosan hibázik; a jelentés megmutatja, visszatér-e rá a tanár 2-4 kör múlva")
     p.add_argument("--mind", action="store_true",
                    help="MINDEN tantárgy és évfolyam – drága, de teljes")
+    p.add_argument("--nyelvek", action="store_true",
+                   help="MINDEN idegen nyelv két évfolyamon (6 óra) + 4 másik tantárgy")
+    p.add_argument("--plafon", type=float, default=2.0,
+                   help="ennyi dollárnál magától megáll (alap: 2)")
     a = p.parse_args()
 
     if a.proba:
@@ -1096,7 +1159,15 @@ def main() -> int:
 
     random.seed(12345)          # ugyanaz a keverés minden futásnál
     random.shuffle(matrix)
-    if not a.mind:
+    if a.nyelvek:
+        nyelvi = []
+        for ny in (NYELVEK_ES if OLDAL == "es" else NYELVEK):
+            for evf in ((2, 5) if OLDAL == "es" else (3, 6)):
+                jel = next((m for m in matrix if m[3] == ny and m[2] == evf), None)
+                if jel:
+                    nyelvi.append(jel)
+        matrix = nyelvi + [m for m in matrix if not m[3]][:4]
+    elif not a.mind:
         matrix = matrix[: a.ora]
 
     ido = datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -1110,6 +1181,9 @@ def main() -> int:
     with open(NAPLO_FAJL, "w", encoding="utf-8") as naplo:
         naplo.write(f"TutorIA – lejátszott órák, {ido}\n")
         for i, (fajl, cimke, evf, nyelv) in enumerate(matrix, 1):
+            if KOLTSEG["usd"] >= a.plafon:
+                print(f"\nMEGÁLLT: elérte a {a.plafon:.2f} $ plafont. Az eddigiekről készül jelentés.")
+                break
             gyerek = GYEREKEK[i % len(GYEREKEK)]
             nev, jellem = gyerek
             kor = evf + 5
@@ -1135,7 +1209,7 @@ def main() -> int:
             else:
                 print(f"      {biztos} biztos, "
                       f"{len(e['talalatok']) - biztos} gyanús, "
-                      f"{len(e['gepi'])} gépi")
+                      f"{len(e['gepi'])} gépi · eddig kb. {KOLTSEG['usd']:.2f} $")
 
     if not eredmenyek:
         print("\nEgy órát sem sikerült lejátszani.")
@@ -1172,6 +1246,8 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
             f" (óránként {(STAT['be'] * ARAK[TANAR_MODELL][0] + STAT['ki'] * ARAK[TANAR_MODELL][1]) / 1e6 / max(1, len(eredmenyek)):.4f} $,"
             " gyorsítótár nélkül számolva)" if TANAR_MODELL in ARAK else "")
          + "  ",
+         f"TELJES becsült költség (tanár + teszt-gyerek + ellenőrző + lektor): **{KOLTSEG['usd']:.2f} $**  ",
+         f"A lektor javított feladatai: **{STAT.get('lektor', 0)}**  ",
          f"Oldal: **{'spanyol (LOMLOE)' if OLDAL == 'es' else 'magyar'}**  ",
          f"Lejátszott órák: **{len(eredmenyek)}**  ",
          f"Gépi találat (számtan, felolvasás, szivárgás, jelölőhiba, hiányzó kérdés — ez NEM vélemény): **{gepi_db}**  ",

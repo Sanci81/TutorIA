@@ -2846,7 +2846,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] AJTÓK be és ki: műterem, Óriáskosár, vár (nem tudta kipróbálni)
 - [ ] ÓRIÁSKOSÁR és szupermarket belülről (osztályok, vásárlás)
 - [ ] USZODA, STADION, ÁLLATKERT (hím, nőstény, kölyök)
-- [ ] „HOL VAGYOK?” jel: kicsinyítés után megtalálja-e a figurát
+- [x] „HOL VAGYOK?” jel: Sándor szerint jó; kérésére rákattintható lett és arcképet kapott – KÉSZ 2026-12-24
 - [ ] ZENE a főtéren (jó-e így, ének nélkül)
 - [ ] TÉRKÉPES RAJZOK a Feladat-próbában: `terkepjel`, `varosom`
 - [ ] HANG füllel: „620”, „10 000” (HU + ES)
@@ -2878,3 +2878,19 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] AUTOMATA TANÁR-ELLENŐR (Sándor, 12-24: az angolórát is ezzel nézzük): AI-diák 8 órát végigcsinál oldalanként, köztük angolt is, a hibákat gép számolja; javítás, újramérés, 3 kör. Kb. 1–2 $ körönként és oldalanként, összesen 6–12 $, az OpenAI API egyenlegéről. Sándor OK-jára vár.
 - [ ] AZURE: megnézni a portálon a beszédszolgáltatás „Pricing tier” sorát. Az ingyenes 500 000 karakter/hó az F0 szinthez tartozik; S0-nál minden karakter fizetős (kb. 16 $ / 1 millió, tehát 2 000 karakter kb. 3 cent).
 - [ ] FILM A SZÜLŐKNEK: kb. 1 perces bemutató (város → óra → szülői jelentés) a főoldalra és a Facebookra. Csak ha a várost Sándor jóváhagyta.
+
+### Bolt, erőmű, lábak, kilátás, elfelejtett feladat – Sándor átnézése (12-24 22:00, 9 kép), csak PRÓBÁN, HU + ES (V = 1226a)
+**Tanítás:**
+- [x] „MONDANÁD MÉG EGYSZER A TELJES FELADATOT?”: a táblán lévő feladatot a tanár nem látta az előzményben (külön mezőben van). Most minden körben megkapja, és tilos visszakérdeznie – KÉSZ 2026-12-24 (`_tablan_levo_feladat_blokk`)
+- [x] KIMÁSOLHATÓ VÁLASZ (az utolsó spanyol mérésen 12 biztos hibából 7): a feladat-lektor most új helyzetre írja át – KÉSZ 2026-12-24, hatása a méréssel derül ki
+- [x] TANÁRTESZT: minden idegen nyelv (`--nyelvek`; HU angol, német, spanyol; ES angol, német, francia), a próbaoldal beállításaival, teljes költséggel és `--plafon` megállással – KÉSZ 2026-12-24
+- [ ] ELSŐ MÉRÉSI KÖR: Sándor futtatja a gépén (OK 12-24), utána Claude elolvassa a két jelentést, javít, és jön a 2. kör. Magyar oldalon NINCS francia (csak angol, német, spanyol).
+**Város:**
+- [x] BOLTOK belül: sötét mennyezet, meleg falak, fa lábazat, színes részlegek, akciós táblák, raklapos ajánlatok; kívülről a saját bolt képe látszik az üvegen át – KÉSZ 2026-12-24
+- [x] ERŐMŰ belül: gépcsarnok generátorokkal, daruval, vezérlővel, trafóval, akkumulátorokkal – KÉSZ 2026-12-24 (`eromu_uj.js`)
+- [x] KILÁTÁS: a rajzolt házak helyett ajtón és üvegfalon át is a valódi utca látszik – KÉSZ 2026-12-24
+- [x] LÁB A FÖLDBEN: minden épület előtt, az óvárosban és a járdák szélén javítva – KÉSZ 2026-12-24
+- [x] ÁLLATKERT zárás után: csukott kapu, ZÁRVA tábla; zárt helyre a járókelők sem indulnak – KÉSZ 2026-12-24
+- [x] ÓRIÁSKOSÁR parkolója kb. kétszer akkora, szélesebb behajtó; a rálógó ház eltűnt – KÉSZ 2026-12-24
+- [x] APRÓK: csónakpad a móló végén, a tenger felé; uszoda függöny nélkül; villogó piros taxi-jel a buszon eltűnt; paplan – KÉSZ 2026-12-24
+- [ ] SÁNDOR még megnézi: 6. térképes rajzok, 7. hang, 8. e-mail; és hogy jó-e így a bolt.

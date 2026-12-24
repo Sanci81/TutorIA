@@ -14318,6 +14318,9 @@ _VALASZT_LEKTOR_HU = (
     "- a lehetőségek ROSSZ NYELVEN vannak: nyelvórán a „Melyik szó jelenti azt, hogy iskola?” kérdéshez a tanult "
     "IDEGEN nyelv szavai kellenek (school, shop, park), a „Mit jelent a school?” kérdéshez magyar szavak;\n"
     "- maga a kérdés elárulja a választ, vagy csak egy hiányzó kép/ábra alapján lehetne megoldani;\n"
+    "- a jó válasz szó szerint ott áll a tanar_uzenete szövegében, tehát a gyerek gondolkodás nélkül kimásolhatja "
+    "(pl. „a hello azt jelenti: szia” után „Mit jelent a hello?”). Ilyenkor ÍRD ÁT a kérdést egy új, rövid "
+    "helyzetre, ahol ugyanazt HASZNÁLNI kell: „Reggel belépsz az osztályba. Mit mondasz?” (hello / bye / thank you);\n"
     "- a kérdés nyelvtanilag hibás vagy érthetetlen egy gyereknek.\n"
     'Ha JÓ, ezt add vissza: {"hibas": false, "jo": a helyes lehetőség sorszáma 0-tól}\n'
     'Ha HIBÁS, írd meg jól, UGYANARRÓL a tudásról: {"hibas": true, "miert": "pár szó", "kerdes": "…", '
@@ -14334,6 +14337,9 @@ _VALASZT_LEKTOR_ES = (
     "- las opciones están en el IDIOMA EQUIVOCADO: en clase de idiomas, para «¿Qué palabra significa escuela?» hacen "
     "falta palabras del idioma EXTRANJERO (school, shop, park); para «¿Qué significa school?», palabras en español;\n"
     "- la propia pregunta revela la respuesta, o solo se puede resolver con un dibujo que falta;\n"
+    "- la respuesta correcta aparece tal cual en tanar_uzenete y el niño puede copiarla sin pensar (p. ej., tras "
+    "«hello significa hola», preguntar «¿Qué significa hello?»). Entonces CAMBIA la pregunta por una situación nueva y "
+    "corta en la que haya que USAR lo mismo: «Llegas a clase por la mañana. ¿Qué dices?» (hello / bye / thank you);\n"
     "- la pregunta tiene errores gramaticales o un niño no la entendería.\n"
     'Si está BIEN, devuelve: {"hibas": false, "jo": índice de la opción correcta empezando en 0}\n'
     'Si está MAL, escríbelo bien sobre EL MISMO conocimiento: {"hibas": true, "miert": "pocas palabras", '
@@ -14449,6 +14455,35 @@ def _feladat_lektor(feladat, reply_text: str, *, es: bool, idokorlat: float, gra
     print(f"[FELADAT-LEKTOR] {feladat['tipus']}: rossz elemek {rossz} ({(v or {}).get('miert')}) -> "
           + ("kihagyva belole" if uj else "az egesz feladat elmarad"), flush=True)
     return uj, ""
+
+
+def _tablan_levo_feladat_blokk(history: list, es: bool) -> str:
+    """A legutóbbi tanári üzenet táblás feladata szövegesen, csak a tanárnak.
+
+    Kilépés és visszatérés után is ebből tudja, mire válaszolt a gyerek."""
+    utolso = next((m for m in reversed(history or []) if m.get("role") == "assistant"), None)
+    if not utolso:
+        return ""
+    f = utolso.get("feladat")
+    adat = ""
+    if isinstance(f, dict) and f:
+        try:
+            adat = json.dumps(f, ensure_ascii=False)[:1200]
+        except (TypeError, ValueError):
+            adat = ""
+    if es:
+        ki = "\n\n=== LO QUE HAY EN LA PIZARRA (solo para ti) ===\n"
+        if adat:
+            ki += ("Tu último mensaje llevaba este ejercicio, y el niño responde a él: " + adat +
+                   "\nCorrige su respuesta con este ejercicio. No enseñes estos datos al niño.\n")
+        return ki + ("NUNCA pidas al niño que repita el enunciado. Si no sabes a qué ejercicio responde, "
+                     "dilo en una frase corta y ponle tú un ejercicio nuevo y completo.\n")
+    ki = "\n\n=== AMI A TÁBLÁN VAN (csak neked) ===\n"
+    if adat:
+        ki += ("Az utolsó üzenetedben ez a feladat volt, a gyerek erre válaszol: " + adat +
+               "\nEz alapján értékeld a válaszát. Ezeket az adatokat ne mutasd meg neki.\n")
+    return ki + ("SOHA ne kérd a gyerektől, hogy mondja el újra a feladatot. Ha nem tudod, melyik feladatra "
+                 "válaszolt, ezt mondd meg egy rövid mondatban, és adj te egy új, teljes feladatot.\n")
 
 
 def _feladat_tipp_blokk(history: list, es: bool) -> str:
@@ -18435,6 +18470,10 @@ def child_chat_send(child_id: int):
                 print("[FELADAT-TIPP] fgep", flush=True)
         except Exception:
             logger.exception("Feladat-tipp hiba")
+    # 12-26: a táblán lévő feladat szövegét a tanár eddig NEM látta (külön mezőben van), ezért
+    # a gyerek helyes válaszára is azt mondta: „mondd még egyszer a teljes feladatot”.
+    system_prompt += _tablan_levo_feladat_blokk(
+        history, (_active_curriculum() or "HU").upper() == "ES")
     database.add_chat_message(session_id, "user", user_text)
 
     print(f"[HIST-DEBUG] history_len={len(history)}", flush=True)
