@@ -1,0 +1,366 @@
+#1
+@t0
+S|Hello! Goodbye!|Saluda al llegar y se despide al irse.|«Hello!» / «Hi!» = ¡Hola! «Goodbye!» / «Bye!» = ¡Adiós!|¿Qué dices en inglés cuando te vas?
+v|Te vas a casa. ¿Qué dices?|Bye!;Hello!;Please!
+p|Hello!=¡Hola!;Goodbye!=¡Adiós!;Thank you!=¡Gracias!
+S|Good morning, good night|Usa el saludo según la hora.|«Good morning» por la mañana; «Good afternoon» por la tarde; «Good night» al ir a dormir.|Te vas a dormir. ¿Qué dices?
+p|🌅=Good morning;☀️ por la tarde=Good afternoon;🌙 a dormir=Good night
+v|Te vas a dormir. ¿Qué dices?|Good night;Good morning;Hello
+S|How are you?|Pregunta cómo está alguien y contesta.|«How are you?» (¿Cómo estás?) – «I'm fine, thank you.» (Estoy bien, gracias.)|How are you? Contesta en inglés.
+v|«How are you?»|I'm fine, thank you.;Goodbye!;It's a cat.
+e|I'm;fine,;thank you.
+@t1
+S|The alphabet|Reconoce que las letras inglesas se llaman de otra manera.|A, B, C… En inglés la «A» suena parecido a «ei» y la «E» a «i».|¿Con qué letra empieza «cat»?
+v|¿Con qué letra empieza «cat»? 🐱|c;k;a
+p|🍎=apple;⚽=ball;🐱=cat;🐶=dog
+S|First sounds|Relaciona el sonido inicial con la palabra.|«sun» y «six» empiezan igual. «hat» empieza con h, que en inglés sí suena, como un soplo.|¿Qué palabra empieza como «ball»?
+v|¿Qué palabra empieza como «ball»?|banana;dog;sun
+h|🥚=egg;🐟=fish;☀️=sun;🎩=hat
+S|How do you spell it?|Deletrea una palabra de tres letras.|«How do you spell cat?» – «C-A-T.»|¿Cómo deletreas «dog»?
+betukev|szo: «cat», kep: 🐱
+betukev|szo: «sun», kep: ☀️
+@t2
+S|My name is…|Dice su nombre y pregunta el de otro.|«What's your name?» – «My name is Peter.»|What's your name?
+e|My;name;is;Ana.
+v|«What's your name?»|My name is Leo.;I'm fine.;It's red.
+S|Numbers 1 to 10|Cuenta hasta diez.|one, two, three, four, five, six, seven, eight, nine, ten.|¿Cómo se dice 7 en inglés?
+szamangol|szam: 7
+p|one=1;three=3;five=5;eight=8;ten=10
+S|How old are you?|Dice su edad con «I am».|«How old are you?» – «I am seven.» En inglés no se dice «tengo», se dice «soy»: I AM seven.|How old are you?
+v|Tienes siete años. ¿Qué dices?|I am seven.;I have seven.;Seven is my.
+e|I;am;seven;years;old.
+@t3
+S|Mum, dad, brother, sister|Nombra a su familia.|mum mamá, dad papá, brother hermano, sister hermana, baby bebé.|¿Cómo se dice «hermana»?
+p|mum=mamá;dad=papá;brother=hermano;sister=hermana
+v|¿Cómo se dice «hermano»?|brother;sister;dad
+S|This is my…|Presenta a alguien.|«This is my mum.» (Esta es mi mamá.) «Who is this?» – «This is my grandma.»|Presenta a tu papá en inglés.
+e|This;is;my;grandma.
+v|«Este es mi abuelo.»|This is my grandpa.;This is my grandma.;My name is grandpa.
+S|One brother, two brothers|Añade -s para el plural.|one sister – two sisters.|¿«two brother» o «two brothers»?
+v|👦👦 ¿Cuál está bien?|two brothers;two brother;brother two
+c|¿Uno o más de uno?|uno:sister,a baby;más de uno:two sisters,three brothers
+@t4
+S|Colours|Nombra los colores.|red rojo, blue azul, green verde, yellow amarillo, black negro, white blanco, pink rosa.|¿De qué color es el cielo en inglés?
+h|🔴=red;🔵=blue;🟢=green;🟡=yellow;⚫=black
+p|red=rojo;blue=azul;green=verde;pink=rosa
+S|What colour is it?|Pregunta y contesta con una frase.|«What colour is it?» – «It's yellow.»|🍌 What colour is it?
+v|🍌 «What colour is it?»|It's yellow.;It's green.;It's two.
+e|It's;red;and;blue.
+S|How many?|Cuenta objetos con «There are…».|«How many apples?» – «There are five.»|🍎🍎🍎 How many apples?
+v|🍎🍎🍎 «How many apples?»|There are three.;There are six.;It is red.
+szamangol|szam: 12
+@t5
+S|Book, pen, pencil, bag|Nombra sus cosas.|book libro, pen bolígrafo, pencil lápiz, bag mochila, chair silla, door puerta.|✏️ ¿Cómo se dice?
+h|📖=book;✏️=pencil;🎒=bag;🪑=chair;🚪=door
+p|window=ventana;table=mesa;ruler=regla;box=caja
+S|a o an|Usa «an» antes de sonido de vocal.|a book, a pen; an apple, an orange.|¿«a apple» o «an apple»?
+nevelo|mod: en
+c|¿a o an?|a:book,pen,chair;an:apple,orange,egg
+S|Is it a pencil?|Pregunta y contesta sí o no.|«Is it a pencil?» – «Yes, it is.» / «No, it isn't.»|📖 Is it a chair?
+v|📖 «Is it a chair?»|No, it isn't.;Yes, it is.;I'm fine.
+v|✏️ «What's this?»|It's a pencil.;It's a door.;This is my mum.
+#2
+@t0
+S|Pets and wild animals|Nombra animales de casa y salvajes.|dog, cat, bird, fish; lion, elephant, monkey, bear.|🐘 ¿Cómo se dice?
+h|🦁=lion;🐘=elephant;🐵=monkey;🐻=bear;🐰=rabbit
+c|¿Dónde viven?|pets (en casa):dog,cat,hamster;wild (salvajes):lion,tiger,elephant
+S|I like, I don't like|Dice qué animales le gustan.|«I like dogs.» «I don't like spiders.»|¿Cómo dices: No me gustan los tigres?
+v|«No me gustan los tigres.»|I don't like tigers.;I like tigers.;I am not tiger.
+e|I;like;dogs.
+S|Do you like lions?|Contesta con respuesta corta.|«Do you like lions?» – «Yes, I do.» / «No, I don't.»|Do you like cats?
+b|A: Do you like cats? – B: Yes, I do. (correcta) / Yes, I am. / It's a cat.
+v|«Do you like bears?» – No te gustan:|No, I don't.;Yes, I do.;No, it isn't.
+@t1
+S|What, who, where|Elige la palabra para preguntar.|What? ¿Qué? Who? ¿Quién? Where? ¿Dónde? How many? ¿Cuántos?|¿Con qué palabra preguntas por un lugar?
+p|What?=¿Qué?;Who?=¿Quién?;Where?=¿Dónde?;How many?=¿Cuántos?
+v|«___ is the cat?» – «Under the bed.»|Where;Who;What colour
+S|A little conversation|Une saludo, nombre y edad en una conversación.|«Hello! What's your name?» – «I'm Marta.» – «How old are you?» – «I'm seven.»|What is your name and how old are you?
+b|A: What's your name? – B: I'm Marta. (correcta) / I'm seven. / Yes, I do.
+o|Hello! What's your name?;My name is Marta.;How old are you?;I am seven. Goodbye!
+S|And|Une dos frases con «and».|«I have a cat and a dog.» (Tengo un gato y un perro.)|¿Qué significa «and»?
+e|I;have;a cat;and;a dog.
+v|¿Qué significa «and»?|y;o;pero
+@t2
+S|My face|Señala las partes de la cara.|eyes ojos, ears orejas, nose nariz, mouth boca, hair pelo.|«Touch your nose!» ¿Qué tocas?
+arcresz|resz: ears
+p|eyes=ojos;nose=nariz;mouth=boca;hair=pelo
+S|My body|Nombra brazo, mano, pierna y pie.|arm brazo, hand mano, leg pierna, foot pie. Un pie: foot; dos pies: feet.|¿Cómo se dicen «dos pies»?
+v|«dos pies»:|two feet;two foots;two foot
+p|arm=brazo;hand=mano;leg=pierna;foot=pie
+S|Touch your…!|Sigue instrucciones.|«Touch your head!» «Show me your hands!»|«Close your eyes!» ¿Qué cierras?
+v|«Touch your mouth!» ¿Qué tocas?|la boca;la nariz;la mano
+e|Touch;your;nose!
+@t3
+S|Rooms|Nombra las habitaciones.|kitchen cocina, bathroom baño, bedroom dormitorio.|¿Dónde duermes, en inglés?
+szoba|szoba: bedroom
+p|kitchen=cocina;bathroom=baño;bedroom=dormitorio;window=ventana
+S|In, on, under|Dice dónde está algo.|«The cat is under the table.» (El gato está debajo de la mesa.)|El libro está sobre la cama. ¿Cómo lo dices?
+elolj|hol: under
+v|📖 está dentro de la mochila:|The book is in the bag.;The book is on the bag.;The book is under the bag.
+S|There is, there are|Cuenta lo que hay en su cuarto.|«There is a bed.» «There are two windows.»|«There ___ three chairs.»
+c|¿Is o are?|There is…:a bed,one table;There are…:two chairs,three doors
+v|«There ___ three chairs.»|are;is;am
+@t4
+S|Food words|Nombra alimentos.|bread pan, milk leche, water agua, apple manzana, cheese queso, egg huevo, juice zumo.|🧀 ¿Cómo se dice?
+h|🍞=bread;🥛=milk;🍎=apple;🧀=cheese;🥚=egg
+szokereso|pregunta: «Busca la comida.», palabras: [bread, milk, apple, cheese, juice]
+S|I like / I do not like|Expresa gustos.|«I like bananas.» «I do not like milk.» = «I don't like milk.»|Di una comida que no te gusta.
+v|«No me gusta la leche.»|I don't like milk.;I like milk.;Milk is white.
+e|I;don't;like;cheese.
+S|Do you like…?|Hace una encuesta.|«Do you like bananas?» – «Yes, I do. Yummy!»|Do you like bread?
+b|A: Do you like bananas? – B: Yes, I do. (correcta) / Yes, I am. / I'm eight.
+v|«Yummy!» significa…|¡Qué rico!;¡Qué frío!;¡Adiós!
+@t5
+S|Days|Nombra los días y los escribe con mayúscula.|Monday lunes, Friday viernes, Sunday domingo. En inglés: siempre con mayúscula.|¿Qué día viene después de Sunday?
+o|Monday;Tuesday;Wednesday;Thursday;Friday;Saturday
+v|¿Cuál está bien escrito?|Monday;monday;mOnday
+S|The weather|Dice qué tiempo hace.|sunny soleado, rainy lluvioso, cloudy nublado, windy ventoso, hot, cold.|☀️ What is the weather like?
+idojaras|ido: rainy
+p|☀️=sunny;🌧️=rainy;☁️=cloudy;💨=windy
+S|Today is…|Une el día y el tiempo.|«Today is Monday. It is sunny today.»|¿Cómo dices: Hoy hace frío?
+e|It;is;cold;today.
+v|«Hoy hace frío.»|It is cold today.;I am cold Monday.;Today cold is.
+#3
+@t0
+S|The sound th|Saca un poco la lengua entre los dientes.|three, think (como la z de «zapato»); the, this (más suave, con voz).|¿Qué palabra tiene «th»: «three» o «tree»?
+c|¿Tiene th?|sí:three,think,this;no:tree,ten,sun
+v|3 en inglés se escribe…|three;tree;thee
+S|sh and ch|Distingue «sh» (silencio: ¡shhh!) y «ch».|ship barco, shop tienda; chair silla, cheese queso.|¿«chair» empieza con sh o ch?
+c|¿sh o ch?|sh:ship,shop,fish;ch:chair,cheese,chicken
+v|🧀 se escribe…|cheese;sheese;chese
+S|Silent letters|Sabe que algunas letras no suenan.|night, light (gh no suena); know, write (k y w no suenan).|En «know», ¿qué letra no suena al principio?
+v|En «know», ¿qué letra no suena al principio?|k;n;o
+hibavadasz|texto: «Good nite! See you tomorow.», errores: [[«nite»,«night»],[«tomorow»,«tomorrow»]]
+@t1
+S|My routine words|Nombra las acciones del día.|get up levantarse, have breakfast desayunar, go to school ir al cole, do homework hacer deberes, go to bed acostarse.|¿Qué haces primero por la mañana?
+o|I get up.;I have breakfast.;I go to school.;I do my homework.;I go to bed.
+p|get up=levantarse;have lunch=comer;do homework=hacer los deberes;go to bed=acostarse
+S|At seven o'clock|Dice la hora en punto.|«I get up at seven o'clock.» (Me levanto a las siete.)|What time do you get up?
+b|A: What time do you get up? – B: At seven o'clock. (correcta) / On Monday. / In the park.
+e|I;get up;at;seven;o'clock.
+S|In the morning, at night|Usa la expresión de tiempo.|in the morning, in the afternoon, in the evening, at night.|«I sleep ___ night.» ¿in o at?
+v|«I sleep ___ night.»|at;in;on
+c|¿Cuándo?|in the morning:get up,have breakfast;in the evening:have dinner,read in bed
+@t2
+S|More food|Amplía el vocabulario.|rice arroz, chicken pollo, fish pescado, cake tarta, juice zumo.|🍚 ¿Cómo se dice?
+h|🍚=rice;🍗=chicken;🐟=fish;🍰=cake;🧃=juice
+szokital|szo: cheese, pregunta: It's yellow, mice love it and it comes from milk.
+S|I want an apple, please|Pide algo con educación.|«I want an apple, please.» Más amable: «Can I have an apple, please?»|Pide agua en inglés.
+b|A: What do you want? – B: An apple, please. (correcta) / I'm an apple. / Yes, it is.
+v|¿Qué frase es la más amable?|Can I have some water, please?;Water!;Give water.
+S|She likes, he doesn't like|Habla de otra persona: likes / doesn't like.|I like pizza. – Ana likes pizza. Tom doesn't like fish.|«My sister ___ milk.» like o likes?
+v|«My sister ___ milk.»|likes;like;liking
+ragozas|ige: «to like (presente)», filas: [[«I»,«like»],[«you»,«like»],[«he»,«likes»],[«she»,«likes»],[«we»,«like»],[«they»,«like»]]
+@t3
+S|Places|Nombra lugares de la ciudad.|school, park, shop, hospital, library biblioteca, street calle.|¿Dónde puedes leer libros?
+varosom|szint: 1
+p|library=biblioteca;shop=tienda;street=calle;square=plaza
+S|There is a park|Cuenta qué hay en su ciudad.|«There is a park near my house.» «There are two shops.»|«There ___ two shops in my street.»
+v|«There ___ two shops in my street.»|are;is;am
+e|There;is;a park;near;my house.
+S|Next to, behind|Dice dónde está un edificio.|«The shop is next to the school.» (al lado) «The park is behind the library.» (detrás)|¿Qué significa «next to»?
+varosom|szint: 2
+v|«Where is the library?»|It's next to the park.;It's a library.;Yes, it is.
+@t4
+S|Clothes|Nombra la ropa.|T-shirt camiseta, trousers pantalones, dress vestido, shoes zapatos, coat abrigo, socks calcetines.|👖 ¿Cómo se dice?
+h|👕=T-shirt;👖=trousers;👗=dress;🧥=coat;🧦=socks
+oltoz|ruhak: [[red, hat], [blue, boots]]
+S|I'm wearing…|Dice qué lleva puesto.|«I'm wearing a red T-shirt and blue trousers.»|What are you wearing?
+e|I'm;wearing;a;blue;coat.
+v|«Llevo un vestido verde.»|I'm wearing a green dress.;I'm wearing a dress green.;I wear green.
+S|It's cold, put on your coat|Elige la ropa según el tiempo.|«It's cold. Put on your coat!»|It's sunny and hot. ¿Qué te pones?
+c|¿Para qué tiempo?|cold:coat,socks,hat;hot:T-shirt,shorts
+idojaras|ido: snowy
+@t5
+S|Hobbies|Nombra aficiones.|swimming, dancing, drawing, reading, singing, cycling.|🎨 ¿Cómo se dice?
+h|🏊=swimming;💃=dancing;🎨=drawing;📖=reading;🚲=cycling
+p|singing=cantar;reading=leer;drawing=dibujar;swimming=nadar
+S|I can, I can't|Dice lo que sabe hacer.|«I can swim.» «I can't ride a bike.» Después de can: el verbo sin to.|«I can to swim» o «I can swim»?
+v|¿Cuál está bien?|I can swim.;I can to swim.;I can swimming.
+b|A: Can you dance? – B: Yes, I can. (correcta) / Yes, I do. / Yes, I am.
+S|I like playing, I am playing|Distingue lo que le gusta de lo que hace ahora.|«I like playing football.» (me gusta) «I am playing football.» (ahora mismo)|«I am reading.» ¿Qué haces ahora?
+c|¿Me gusta o lo hago ahora?|me gusta:I like singing.,I like dancing.;ahora mismo:I am singing.,I am dancing.
+v|«Estoy leyendo.»|I am reading.;I like reading.;I can read.
+#4
+@t0
+S|Adjectives|Describe con adjetivos.|tall alto, short bajo, happy, sad, kind amable, funny divertido.|¿Cuál es el contrario de «tall»?
+p|tall=alto;short=bajo;kind=amable;funny=divertido
+v|El contrario de «tall»:|short;big;kind
+S|He has got, she has got|Describe el aspecto.|«I have got brown eyes.» «She has got long hair.»|«My friend ___ blue eyes.» have got o has got?
+v|«My friend ___ blue eyes.»|has got;have got;is got
+ragozas|ige: «have got», filas: [[«I»,«have got»],[«you»,«have got»],[«he»,«has got»],[«she»,«has got»],[«we»,«have got»],[«they»,«have got»]]
+S|Long hair, not hair long|Coloca el adjetivo delante.|«long hair», «blue eyes»: el adjetivo va delante y no lleva -s.|¿«hair long» o «long hair»?
+e|She;has got;long;black;hair.
+v|«ojos azules»:|blue eyes;eyes blue;blues eyes
+@t1
+S|Asking questions|Forma preguntas con do y con can.|«What do you do in the morning?» «Can you swim?» «What's your favourite food?»|¿Cómo preguntas: ¿Sabes nadar??
+v|«¿Sabes nadar?»|Can you swim?;Do you can swim?;You swim can?
+p|What's your favourite food?=Pizza!;Can you swim?=Yes, I can.;What's the weather like?=It's sunny.
+S|And, but, because|Une ideas.|«I like football but I don't like tennis.» «I'm happy because it's Friday.»|¿Qué significa «because»?
+hianyzo|frase: «I like milk ___ I don't like cheese.» opciones: [but, because] (but)
+p|and=y;but=pero;because=porque
+S|A real chat|Mantiene una charla de cuatro frases.|«Hi! What's your hobby?» – «I like cycling. And you?» – «I like reading because it's fun.»|What's your hobby? ¿Por qué te gusta?
+b|A: What's your hobby? – B: I like cycling. And you? (correcta) / I'm nine. / It's a bike.
+o|Hi! What's your hobby?;I like cycling. And you?;I like reading because it's fun.;Great! See you!
+@t2
+S|School words|Nombra asignaturas y lugares.|subject asignatura, maths, English, break recreo, timetable horario, playground patio.|¿Cómo se dice «recreo»?
+p|subject=asignatura;break=recreo;timetable=horario;playground=patio
+szokital|szo: teacher, pregunta: This person helps you learn at school.
+S|On Monday, at nine|Usa on con días y at con horas.|«I have maths on Monday at nine o'clock.»|«I have English ___ Tuesday.»
+c|¿on o at?|on:Monday,Friday;at:nine o'clock,half past ten
+v|«I have English ___ Tuesday.»|on;at;in
+S|My favourite subject|Habla de su asignatura favorita y da una razón.|«My favourite subject is art because it's fun.»|What's your favourite subject?
+e|My;favourite;subject;is;art.
+b|A: When do you have English? – B: On Monday and Thursday. (correcta) / Because it's fun. / It's my teacher.
+@t3
+S|Shopping words|Nombra lo necesario para comprar.|money dinero, price precio, cheap barato, expensive caro, pay pagar, change cambio.|¿Cuál es el contrario de «cheap»?
+p|cheap=barato;expensive=caro;buy=comprar;pay=pagar
+v|El contrario de «cheap»:|expensive;big;happy
+S|How much is it?|Pregunta el precio.|«How much is it?» – «It's five euros.»|¿Cómo preguntas cuánto cuesta un libro?
+v|«¿Cuánto cuesta?»|How much is it?;How old is it?;How many are you?
+e|How;much;is;the;book?
+S|Can I have…?|Compra con educación.|«Can I have a bag, please?» – «Here you are.» – «Thank you!»|Pide dos manzanas.
+o|Hello! Can I help you?;Can I have two apples, please?;Here you are. Two euros, please.;Thank you. Goodbye!
+b|A: Can I help you? – B: Can I have a bag, please? (correcta) / I'm a bag. / Yes, I can.
+@t4
+S|Feelings|Nombra emociones y sensaciones.|happy, sad, angry enfadado, tired cansado, scared asustado, hungry, thirsty.|😡 ¿Cómo se dice?
+p|angry=enfadado;tired=cansado;scared=asustado;excited=emocionado
+h|😀=happy;😢=sad;😡=angry;😴=tired;😨=scared
+S|I am hungry|Usa «to be»: en inglés se dice «soy/estoy», no «tengo».|«Tengo hambre» = «I am hungry». «Tengo sed» = «I am thirsty».|¿Cómo dices: Tengo sed?
+v|«Tengo sed.»|I am thirsty.;I have thirsty.;I thirst have.
+e|I;am;hungry.
+S|Why? Because…|Explica por qué.|«Why are you sad?» – «Because I lost my pen.»|Why are you happy today?
+b|A: Why are you sad? – B: Because I lost my toy. (correcta) / Yes, I am sad pen. / At nine o'clock.
+v|«Why are you tired?»|Because it's late.;Because, thank you.;On Monday.
+@t5
+S|Nature words|Nombra la naturaleza.|forest bosque, river río, mountain montaña, tree árbol, flower flor.|🏔️ ¿Cómo se dice?
+h|🌳=tree;🌸=flower;⛰️=mountain;🌲=forest
+p|forest=bosque;river=río;farm animal=animal de granja;wild animal=animal salvaje
+S|A lion lives in Africa|Añade -s con he, she, it.|«Lions live in Africa.» – «A lion lives in Africa.»|«A bear ___ fish.» eat o eats?
+v|«A bear ___ fish.»|eats;eat;eating
+hibavadasz|texto: «A lion live in Africa and it eat meat.», errores: [[«live»,«lives»],[«eat»,«eats»]]
+S|We must protect nature|Usa must para algo muy importante.|«We must protect the forest.» (Debemos proteger el bosque.)|¿Qué debemos hacer con la basura en el campo?
+v|«Debemos proteger los ríos.»|We must protect the rivers.;We can rivers.;We protect must rivers.
+c|¿Ayuda a la naturaleza?|good:plant trees,recycle;bad:drop litter,break branches
+#5
+@t0
+S|First, then, finally|Ordena una historia.|«First I get up, then I have breakfast. Finally I go to school.»|¿Qué palabra va al final?
+o|First I get up.;Then I have breakfast.;Next I brush my teeth.;Finally I go to school.
+p|first=primero;then=después;next=a continuación;finally=por último
+S|Reading a short story|Responde preguntas sobre un texto corto.|«Lucy has got a small dog. Its name is Coco. Coco likes the beach.» Who is Coco? – Lucy's dog.|Who is Coco?
+szovegertes|frases: «Lucy has got a small dog.» «Its name is Coco.» «Coco likes the beach.»; pregunta: «What does Coco like?»
+v|«Coco likes the beach.» ¿Qué le gusta a Coco?|la playa;el colegio;la nieve
+S|A postcard|Escribe una postal con saludo, dos frases y despedida.|«Dear Tom, I am in Cádiz. It is sunny and I swim every day. Love, Ana»|¿Cómo empieza una postal en inglés?
+o|Dear Tom,;I am in Cádiz. It is sunny.;I swim every day.;Love, Ana
+v|¿Cómo empieza una postal?|Dear Tom,;Goodbye Tom,;Tom is,
+@t1
+S|-ed: played, watched|Forma el pasado regular.|play → played, watch → watched, visit → visited.|«Yesterday I ___ (play) football.»
+v|«Yesterday I ___ football.»|played;play;playing
+p|play=played;watch=watched;visit=visited;dance=danced
+S|Went, ate, saw, had|Aprende pasados irregulares.|go → went, eat → ate, see → saw, have → had.|¿Cuál es el pasado de «go»?
+p|go=went;eat=ate;see=saw;have=had
+igeido|frase: «Last weekend we ___ to the beach.», opciones: [went, go, will go], correcta: went
+S|Did you…? Yes, I did.|Pregunta en pasado: did + verbo normal.|«Did you watch TV?» – «Yes, I did.» / «No, I didn't.» Con did el verbo vuelve a su forma normal.|¿«Did you went» o «Did you go»?
+v|¿Cuál está bien?|Did you go to the park?;Did you went to the park?;You did go park?
+b|A: Did you watch TV yesterday? – B: No, I didn't. (correcta) / No, I don't. / No, I'm not.
+@t2
+S|I am going to…|Cuenta un plan.|«I am going to visit my grandma.» (Voy a visitar a mi abuela.)|What are you going to do tomorrow?
+e|I;am;going to;visit;my grandma.
+v|«Voy a nadar mañana.»|I am going to swim tomorrow.;I go swim yesterday.;I am swim tomorrow.
+S|It will rain|Hace una predicción con will.|«It will rain tomorrow.» «We will win!»|«Tomorrow it ___ sunny.» will be o was?
+igeido|frase: «Tomorrow it ___ sunny.», opciones: [will be, was, is], correcta: will be
+c|¿Plan o predicción?|plan (going to):I'm going to buy a book.,We're going to paint the room.;predicción (will):It will rain.,You will love it.
+S|Yesterday, today, tomorrow|Elige el tiempo según la palabra clave.|yesterday → played; today / every day → play; tomorrow → am going to play.|¿Con qué va «next week»?
+c|¿Qué tiempo?|pasado:yesterday,last week;presente:every day,now;futuro:tomorrow,next week
+v|«___ I am going to visit London.»|Next week;Last week;Yesterday
+@t3
+S|Countries and languages|Relaciona país, gentilicio y lengua.|Spain – Spanish; England – English; France – French; Italy – Italian; Germany – German.|Where are you from?
+p|Spain=Spanish;England=English;France=French;Germany=German;Italy=Italian
+b|A: Where are you from? – B: I'm from Spain. (correcta) / I'm Spanish food. / In the morning.
+S|Bigger than|Compara con -er y than.|«London is bigger than Seville.» big → bigger, tall → taller.|Compara: Madrid / Cádiz (big).
+v|«London is ___ than Seville.»|bigger;big;more big
+p|big=bigger;small=smaller;old=older;good=better
+S|More difficult than|Usa more con adjetivos largos.|«English is more difficult than Spanish.» ¿Tú qué piensas?|«This book is ___ interesting ___ that one.»
+c|¿-er o more?|-er:tall,cheap,fast;more:expensive,difficult,interesting
+e|This book;is;more;interesting;than;that one.
+@t4
+S|Parts of the body|Repasa el cuerpo y dientes, estómago.|head, arm, leg, hand, tooth (teeth), stomach.|¿Cuál es el plural de «tooth»?
+p|tooth=teeth;foot=feet;hand=hands;eye=eyes
+v|El plural de «tooth»:|teeth;tooths;toothes
+S|What's the matter?|Explica qué le duele.|«I have a headache.» (Me duele la cabeza.) «My leg hurts.» (Me duele la pierna.)|Te duele la cabeza. ¿Qué dices?
+b|A: What's the matter? – B: I have a headache. (correcta) / I'm from Spain. / It's five euros.
+v|«Me duele la pierna.»|My leg hurts.;My leg is hurt me.;I have leg.
+S|You should rest|Da consejos con should y shouldn't.|«You should drink water.» «You shouldn't eat too much sugar.»|Tu amigo está cansado. ¿Qué le aconsejas?
+c|¿should o shouldn't?|You should…:sleep eight hours,eat fruit;You shouldn't…:go to bed late,eat only sweets
+v|«Tom is ill.» ¿Qué consejo es mejor?|He should rest.;He should run a race.;He shouldn't drink water.
+@t5
+S|Feelings with because|Explica emociones.|«I am excited because it's my birthday.»|Why are you happy?
+e|I;am;excited;because;it's;my birthday.
+p|excited=emocionado;bored=aburrido;scared=asustado;angry=enfadado
+S|When she saw the dog…|Une dos hechos con when.|«She was scared when she saw the dog.»|¿Qué significa «when»?
+v|¿Qué significa «when» en «when she saw the dog»?|cuando;porque;donde
+hianyzo|frase: «He was happy ___ he opened the present.» opciones: [when, but] (when)
+S|Once upon a time|Cuenta un cuento corto en pasado.|«Once upon a time there was a princess. She lived in a tower. One day a dragon came…» The end.|¿Cómo empieza un cuento en inglés?
+o|Once upon a time there was a small dragon.;The dragon was sad because he had no friends.;One day he met a girl.;They became friends. The end.
+v|¿Cómo empieza un cuento?|Once upon a time…;The end.;Dear dragon,
+#6
+@t0
+S|Tech words|Nombra dispositivos y acciones.|computer, phone, website, message, to send enviar, to download descargar.|¿Cómo se dice «enviar un mensaje»?
+p|send a message=enviar un mensaje;website=página web;password=contraseña;download=descargar
+v|«password» es…|contraseña;pantalla;videojuego
+S|Have you ever…?|Habla de experiencias con present perfect.|«Have you ever played this game?» – «Yes, I have.» have + participio: played, watched, seen.|Have you ever seen a whale?
+b|A: Have you ever played chess? – B: Yes, I have. (correcta) / Yes, I do. / Yes, I played ever.
+v|«She ___ watched that video.»|has;have;did
+S|Safe online|Da normas de seguridad.|«Never share your password.» «You shouldn't talk to strangers online.»|¿Qué no debes compartir nunca?
+c|¿Seguro o peligroso?|safe:ask your parents,use a strong password;not safe:share your address,meet a stranger alone
+v|«Never ___ your password.»|share;have;look
+@t1
+S|I think, in my opinion|Da su opinión.|«I think football is fun.» «In my opinion, reading is better than TV.»|What do you think about homework?
+e|In my opinion,;reading;is;better;than;TV.
+p|I think…=Creo que…;I agree.=Estoy de acuerdo.;I don't agree.=No estoy de acuerdo.;maybe=quizás
+S|I agree, I don't agree|Reacciona con respeto. Ojo: «I agree», nunca «I am agree».|«I agree with you.» «I don't agree, because it's expensive.»|¿«I am agree» o «I agree»?
+v|«Estoy de acuerdo contigo.»|I agree with you.;I am agree with you.;I'm agree you.
+b|A: I think cats are better than dogs. – B: I don't agree, because dogs are friendly. (correcta) / Yes, I have. / It's a dog.
+S|A mini debate|Da opinión, razón y ejemplo.|«I think we need more trees because they give shade. For example, our playground is very hot.»|Da una razón: «I think homework is useful because…»
+o|I think we need more trees.;They give shade and clean the air.;For example, our playground is very hot in June.;So, let's plant some trees!
+p|I agree.=Estoy de acuerdo.;For example…=Por ejemplo…;So…=Así que…
+@t2
+S|Sport words|Nombra lo necesario para hablar de deporte.|team equipo, match partido, win ganar, lose perder, player jugador, score marcar.|¿Cuál es el contrario de «win»?
+p|team=equipo;match=partido;win=ganar;lose=perder
+v|El contrario de «win»:|lose;score;join
+S|Twice a week|Dice con qué frecuencia.|always, usually, sometimes, never; once a week, twice a week (dos veces).|¿Qué significa «twice a week»?
+o|never;sometimes;usually;always
+v|«Entreno dos veces por semana.»|I train twice a week.;I train two week.;I twice train week.
+S|My team won|Cuenta un partido en pasado.|win → won, lose → lost, play → played. «We won the match 3–1.»|¿Cuál es el pasado de «win»?
+p|win=won;lose=lost;run=ran;score=scored
+b|A: Do you want to join us? – B: Yes, I'd love to! (correcta) / Yes, I won. / It's a match.
+@t3
+S|Festival words|Nombra elementos de una fiesta.|costume disfraz, parade desfile, gift regalo, decorate decorar, celebrate celebrar.|¿Cómo se dice «disfraz»?
+p|costume=disfraz;parade=desfile;gift=regalo;custom=costumbre
+v|«parade» es…|un desfile;un regalo;una comida
+S|In Britain people celebrate…|Cuenta una costumbre en presente.|«In Britain people celebrate Bonfire Night on the 5th of November. They watch fireworks.»|When is Bonfire Night?
+szovegertes|frases: «Bonfire Night is on the 5th of November.» «People make big fires.» «They watch fireworks and eat toffee apples.»; pregunta: «What do people watch on Bonfire Night?»
+v|«In Britain people ___ Bonfire Night in November.»|celebrate;celebrates;celebrated tomorrow
+S|Similar to, different from|Compara fiestas.|«Bonfire Night is similar to San Juan because there are bonfires. It is different because it is in November.»|¿A qué fiesta española se parece Bonfire Night?
+v|«Bonfire Night is similar ___ San Juan.»|to;than;from
+c|¿Se parece o es distinto?|similar:there are bonfires,people meet outside;different:it is in November,they eat toffee apples
+@t4
+S|At the station|Entiende carteles y palabras de viaje.|ticket billete, platform andén, departure salida, arrival llegada, luggage equipaje.|¿Dónde esperas el tren?
+p|ticket=billete;platform=andén;departure=salida;arrival=llegada;luggage=equipaje
+v|¿Dónde esperas el tren?|on the platform;in the luggage;on the ticket
+S|What time does the train leave?|Pregunta horarios con does.|«What time does the train leave?» – «At half past ten.»|¿«does the train leave» o «does the train leaves»?
+v|«What time ___ the train leave?»|does;do;is
+b|A: What time does the train leave? – B: At half past ten. (correcta) / Two tickets. / On the platform, I do.
+S|Could I have the bill, please?|Pide con cortesía en un restaurante.|«Could I have the menu, please?» «Could I have the bill, please?» (la cuenta)|¿Qué pides al final de la comida?
+o|Could I have the menu, please?;I'd like fish and chips, please.;It was delicious!;Could I have the bill, please?
+v|Al terminar de comer pides…|the bill;the menu;the platform
+@t5
+S|Study words|Nombra lo relacionado con el estudio.|mark nota, exam, notes apuntes, project trabajo, deadline fecha límite, revise repasar.|¿Qué significa «deadline»?
+p|deadline=fecha límite;notes=apuntes;mark=nota;revise=repasar
+v|«revise» significa…|repasar;ganar;jugar
+S|Good at, bad at|Habla de sus puntos fuertes.|«I am good at science but bad at art.» Después de at, verbo con -ing: «good at drawing».|What are you good at?
+e|I;am;good;at;maths.
+v|«Se me da bien dibujar.»|I am good at drawing.;I am good in draw.;I good drawing.
+S|I have to, I'm going to|Organiza su plan de estudio.|«I have to finish my project. It is due on Friday. I am going to revise on Thursday.»|What do you have to do this week?
+c|¿Obligación o plan?|have to (obligación):I have to do my homework.,She has to finish the project.;going to (plan):I'm going to revise on Thursday.,We're going to meet at six.
+hibavadasz|texto: «She have to finish her project and she is go to revise.», errores: [[«have»,«has»],[«go»,«going»]]

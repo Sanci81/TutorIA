@@ -1,0 +1,207 @@
+#5
+@t0
+S|To be: I am, you are, he is|Hiánytalanul ragozza a létigét.|I am, you are, he/she/it is, we are, they are. „She is from Hungary.”|„They ___ from Spain.” Mi kell ide?
+ragozas|ige: „to be”, sorok: [[„I”,„am”],[„you”,„are”],[„he”,„is”],[„she”,„is”],[„we”,„are”],[„they”,„are”]]
+v|„They ___ from Spain.”|are;is;am
+S|Kérdés és rövid válasz|Megfordítja a szórendet, és röviden felel.|„Are you eleven?” – „Yes, I am.” / „No, I'm not.”|„Is she your friend?” – tagadó rövid válasz?
+b|A: Is she your sister? – B: No, she isn't. (jó) / No, she doesn't. / No, I'm not.
+e|Are;you;from;Hungary?
+S|Who, when, where, what, how|Kiválasztja a megfelelő kérdőszót.|Who? Ki? When? Mikor? Where? Hol? How old? Hány éves?|„___ is your birthday?” – „In May.”
+p|Who?=Ki?;When?=Mikor?;Where?=Hol?;How old?=Hány éves?
+v|„___ is your birthday?” – „It's in May.”|When;Who;Where
+@t1
+S|My, your, his, her|Használja a birtokos névmást.|„This is my cousin. His name is Dani. Her name is Eszter.”|Eszter kutyája: „___ dog is black.”
+p|én=my;te=your;ő (fiú)=his;ő (lány)=her
+v|Eszternek van egy kutyája. „___ dog is black.”|Her;His;She
+S|Joe's brother|Birtoklás 's-sel.|„Joe's brother” (Joe testvére), „my mum's car” (anyukám autója).|Hogy mondod: Anna szobája?
+v|„Anna szobája” angolul:|Anna's room;room Anna;Annas room
+e|This;is;my;brother's;bike.
+S|There is… between…|Leírja a lakását.|„There is a sofa in the living room. The lamp is between the sofa and the window.”|Hol a lámpa? „between” mit jelent?
+p|between=között;opposite=szemben;next to=mellett;upstairs=az emeleten
+varosom|szint: 2
+v|„There ___ two bedrooms upstairs.”|are;is;be
+@t2
+S|Child – children|Ismeri a rendhagyó többes számot.|dog – dogs, box – boxes, baby – babies; child – children, mouse – mice, man – men.|Mi a „child” többes száma?
+p|child=children;mouse=mice;man=men;foot=feet
+v|„Three ___ are in the garden.” (gyerek)|children;childs;childrens
+S|A, an, the|Először „a/an”, ismert dolognál „the”.|„I can see a dog. The dog is brown.” (Látok egy kutyát. A kutya barna.)|„There is ___ owl in the tree.” a, an vagy the?
+v|„I can see a bird. ___ bird is blue.”|The;A;An
+c|a vagy an?|a:river,forest,plant;an:owl,insect,animal
+S|This, that, these, those|Közelre és távolra mutat.|this (ez, itt), that (az, ott), these (ezek), those (azok).|Messze repülő madarak: „___ birds are storks.”
+p|this=ez;that=az;these=ezek;those=azok
+v|Messzire mutatsz, több madárra: „___ birds are storks.”|Those;These;This
+@t3
+S|I go, she goes|Jelen időben E/3-ban -s, -es kerül az igére.|I go – he goes; I watch – she watches; I study – he studies.|„Tom ___ (go) to school by bus.”
+v|„Tom ___ to school by bus.”|goes;go;going
+p|go=goes;watch=watches;study=studies;play=plays
+S|Do, does, don't, doesn't|Kérdez és tagad.|„Do you like maths?” „Does she play tennis?” „He doesn't eat meat.” A does után nincs -s!|„Does she plays” vagy „Does she play”?
+v|Melyik a helyes?|Does she play tennis?;Does she plays tennis?;Do she play tennis?
+hibavadasz|szöveg: „He don't like maths, but he love music.”, hibák: [[„don't”,„doesn't”],[„love”,„loves”]]
+S|Always, sometimes, never|A gyakoriságszót a főige elé teszi.|„I always do my homework.” „She never drinks coffee.”|Hova kerül az „often”: „I ___ walk ___ to school”?
+o|never;sometimes;often;always
+e|I;always;have;breakfast;at seven.
+S|What time is it?|Megmondja az időt.|7:00 seven o'clock; 7:15 quarter past seven; 7:30 half past seven; 7:45 quarter to eight.|Mennyi az idő: „half past seven”?
+p|7:15=quarter past seven;7:30=half past seven;7:45=quarter to eight;7:00=seven o'clock
+v|„half past seven” =|7:30;6:30;7:15
+@t4
+S|I am reading now|Folyamatos jelen: am/is/are + -ing.|„I am reading.” (Most olvasok.) „She is wearing a hat.”|What are you doing now?
+e|She;is;listening;to music.
+v|„Look! The baby ___.”|is sleeping;sleeps;sleep
+S|Now vagy every day?|Megkülönbözteti a két jelent.|every day → I play. now, look! → I am playing.|„Every day I ___ (walk) to school.”
+c|Melyik jelen idő?|rendszeresen (I play):every day,usually,on Mondays;most (I am playing):now,Look!,at the moment
+v|„At the moment we ___ English.”|are learning;learn;learns
+S|Come here! Don't shout!|Felszólít és tilt.|„Sit down!” „Don't run!”|Hogy mondod: Ne kiabálj!?
+v|„Ne kiabálj!”|Don't shout!;No shout!;Not shouting!
+p|Sit down!=Ülj le!;Stand up!=Állj fel!;Come here!=Gyere ide!;Don't run!=Ne fuss!
+@t5
+S|Up to one hundred|Kimondja a számokat százig.|twenty-one 21, thirty 30, forty 40, fifty 50, hundred 100. Figyeld: thirteen 13 – thirty 30.|Hogy van angolul a 40?
+p|13=thirteen;30=thirty;14=fourteen;40=forty
+v|40 angolul:|forty;fourteen;fourty
+S|How many… a lot of, a few|Megszámlálható dolgokról kérdez.|„How many books have you got?” – „I have got a lot of books.” / „a few” (néhány).|„How ___ friends have you got?”
+e|How;many;books;have you got?
+p|a lot of=sok;a few=néhány;half=fél;a pair of=egy pár
+S|Some és any|Állításban some, kérdésben és tagadásban any.|„I have got some apples.” „Have you got any milk?” „There aren't any eggs.”|„There aren't ___ eggs.”
+c|some vagy any?|some:I have got … apples.,There are … books here.;any:Have you got … milk?,There aren't … eggs.
+v|„Is there ___ in the room?” (valaki)|anybody;nobody;everybody
+@t6
+S|The United Kingdom|Megnevezi az országrészeket és a fővárost.|England, Scotland, Wales, Northern Ireland. Fővárosa London.|Mi az Egyesült Királyság fővárosa?
+v|What is the capital of the United Kingdom?|London;Dublin;New York
+p|England=London;Scotland=Edinburgh;Wales=Cardiff;Northern Ireland=Belfast
+S|Typical British things|Összeköt jellegzetességeket a nevükkel.|double-decker bus: emeletes busz; school uniform: iskolai egyenruha; castle: vár.|Mi a „double-decker”?
+p|double-decker=emeletes busz;uniform=egyenruha;castle=vár;tea time=teázás ideje
+szovegertes|mondatok: „Many British children wear a uniform at school.” „School usually starts at nine.” „They often have lunch in the canteen.”; kérdés: „Where do they have lunch?”
+S|Me, him, her, them|Tárgyesetű névmást használ.|I – me, he – him, she – her, we – us, they – them. „I like them.”|„This is Tom. I know ___.”
+p|I=me;he=him;she=her;they=them
+v|„This is Tom. I know ___.”|him;he;his
+@t7
+S|Spelling is tricky|Tudja, hogy az angolban az írás és a kiejtés eltér.|„know” – a k néma; „night” – a gh néma.|Melyik betű néma a „write” szó elején?
+v|Melyik betű néma a „write” szó elején?|w;r;t
+c|Van benne néma betű?|van:know,write,night;nincs:dog,sun,red
+S|Classroom English|Segítséget kér angolul.|„How do you spell it?” „What does it mean?” „Can you repeat that, please?”|Nem értetted. Mit mondasz angolul?
+p|How do you spell it?=Hogyan betűzöd?;What does it mean?=Mit jelent?;Can you repeat that, please?=Megismételné, kérem?
+b|A: What does „library” mean? – B: It's a place with books. (jó) / L-I-B-R-A-R-Y. / Yes, I am.
+S|English words around us|Felismeri az angol szavakat a magyar nyelvben, és tudja a jelentésüket.|„sandwich, toast, laptop, wifi, show”.|Mit jelent az „exit” felirat?
+p|EXIT=kijárat;OPEN=nyitva;SALE=leárazás;PUSH=tolni
+v|Az ajtón ez áll: PULL. Mit teszel?|húzom;tolom;kopogok
+@t8
+S|Weather forecast|Megérti az időjárás-jelentést.|„It is cloudy in the north. The sun is shining in the south.”|Hol süt a nap a példában?
+szovegertes|mondatok: „It is raining in Budapest now.” „It is sunny in Pécs.” „The wind is strong at Lake Balaton.”; kérdés: „Where is it sunny?”
+v|„It ___ in Budapest now.”|is raining;rains;rain
+S|Asking for directions|Útbaigazítást kér és ad.|„Excuse me, how can I get to the museum?” – „Go straight on, then turn left.”|Mit jelent: „turn left”?
+varosom|szint: 3
+p|go straight on=menj egyenesen;turn left=fordulj balra;turn right=fordulj jobbra;on the corner=a sarkon
+S|At the museum|Jegyet vesz angolul.|„Two tickets, please.” – „That's six pounds.” – „Here you are.”|Hogyan kérsz két jegyet?
+o|Hello! Two tickets, please.;That's six pounds.;Here you are.;Thank you. Enjoy the museum!
+b|A: Can I help you? – B: Two tickets, please. (jó) / I'm a ticket. / Yes, you help.
+@t9
+S|Notes with key words|Kulcsszavakat jegyzetel.|„The owl is a bird. It hunts at night.” → owl: bird, night hunter.|Mi a két kulcsszó: „Dolphins live in the sea and eat fish.”?
+v|„Dolphins live in the sea and eat fish.” Melyik a jó jegyzet?|dolphins: sea, eat fish;in the and;dolphins live in
+c|Kulcsszó vagy nem?|kulcsszó:owl,night,hunt;nem kulcsszó:the,is,and
+S|And, but, because, so|Összeköti a mondatokat.|„Owls hunt at night because mice are active then.”|„It was cold, ___ I put on my coat.”
+p|and=és;but=de;because=mert;so=ezért
+v|„It was raining, ___ we stayed at home.”|so;but;because
+S|My mini presentation|Három mondatban bemutat egy témát.|„Hello! My topic is the owl. Owls can turn their heads very far. Thank you for listening!”|Hogyan kezdenéd a te előadásodat?
+o|Hello! My topic is the owl.;Owls hunt at night.;They eat mice.;Thank you for listening!
+v|Hogyan zárod az előadást?|Thank you for listening!;Once upon a time…;How old are you?
+#6
+@t0
+S|Was és were|Múlt idejű létigét használ.|I/he/she/it was; you/we/they were. „We were at the lake.”|„They ___ tired yesterday.”
+c|was vagy were?|was:I …,she …,the film …;were:we …,they …,you …
+v|„They ___ tired yesterday.”|were;was;are
+S|Were you…? I wasn't…|Kérdez és tagad múltban.|„Were you at school yesterday?” – „No, I wasn't. I was ill.”|„Was she at home?” – igenlő rövid válasz?
+b|A: Were you at home last night? – B: Yes, I was. (jó) / Yes, I were. / Yes, I did.
+v|„We ___ at the party. We were at home.”|weren't;wasn't;didn't
+S|There was, there were|Leír egy régi helyet.|„A hundred years ago there was a mill here. There were horses in the street.”|„There ___ many people in the park.”
+v|„There ___ many people in the park.”|were;was;is
+p|ago=…-val/-vel ezelőtt;yesterday=tegnap;last week=múlt héten;born=született
+@t1
+S|-ed végű múlt|Szabályos igék múlt idejét képezi.|visit → visited, stay → stayed, travel → travelled, study → studied.|Mi a „stop” múlt ideje?
+p|visit=visited;stop=stopped;study=studied;dance=danced
+v|„We ___ my cousins in July.”|visited;visit;visitted
+S|/t/, /d/, /ɪd/|Hallja az -ed három kiejtését.|watched /t/, played /d/, visited /ɪd/. T és d után ejtünk külön szótagot.|Hogyan ejted a „wanted” végét?
+c|Hogyan ejtjük az -ed-et?|/t/:watched,helped;/d/:played,opened;/ɪd/:visited,wanted
+v|Melyikben ejtünk külön szótagot a végén?|visited;played;watched
+S|My holiday|Nyaralásról mesél 4 mondatban.|„Last summer we travelled to Croatia. We stayed in a small hotel. We visited an old castle. It was great.”|Where did you travel last summer?
+o|Last summer we travelled to Croatia.;We stayed in a small hotel.;We visited an old castle.;It was a great holiday!
+szovegertes|mondatok: „Ella travelled to Scotland by train.” „She stayed with her aunt.” „She visited a castle and a lake.”; kérdés: „Who did Ella stay with?”
+@t2
+S|Went, saw, ate, had|Rendhagyó múlt idejű alakokat tud.|go – went, see – saw, eat – ate, have – had, meet – met, lose – lost.|Mi a „meet” múlt ideje?
+p|go=went;see=saw;eat=ate;meet=met;lose=lost
+igeido|mondat: „Last night I ___ a strange film.”, opciók: [saw, see, will see], jó: saw
+S|Did you…? I didn't…|A did után alapalak áll.|„Did you see it?” – „No, I didn't.” „I didn't go.” (nem: didn't went)|„I didn't ___ (eat) breakfast.”
+v|Melyik a helyes?|I didn't go to school.;I didn't went to school.;I not went to school.
+hibavadasz|szöveg: „I didn't saw the bus and I losed my phone.”, hibák: [[„saw”,„see”],[„losed”,„lost”]]
+S|Suddenly…|Izgalmas történetet mesél.|„I was in the forest. Suddenly I heard a noise. It was a deer! I'll never forget it.”|Mit jelent: „suddenly”?
+v|Mit jelent: „suddenly”?|hirtelen;lassan;végül
+o|We went to the forest.;It was very quiet.;Suddenly we heard a noise.;It was a baby deer!
+@t3
+S|How much és how many|Megszámlálhatónál many, megszámlálhatatlannál much.|How many apples? How much money? How much water?|„How ___ bread do we need?”
+c|much vagy many?|How much…?:money,water,bread;How many…?:apples,shops,coins
+v|„How ___ money have you got?”|much;many;few
+S|A lot of, a little, a few|Mennyiséget fejez ki.|a few coins (néhány), a little milk (egy kevés), a lot of money (sok).|„I have only ___ time.” a few vagy a little?
+v|„There is ___ milk in the glass.”|a little;a few;many
+c|a few vagy a little?|a few:friends,books;a little:milk,time
+S|In a clothes shop|Vásárol méretet, árat kérdezve.|„Can I try it on?” „What size are you?” „It's too small.” „Have you got a bigger one?”|Kicsi a cipő. Mit mondasz?
+o|Can I try on these shoes, please?;Of course. What size are you?;Size 38, please.;They are perfect. I'll take them.
+b|A: What size are you? – B: I'm size 38. (jó) / It's ten pounds. / I'm twelve.
+@t4
+S|Younger than|Középfok: -er + than.|„Tom is younger than Sue.” big → bigger, happy → happier.|Hasonlítsd össze: elefánt, egér (big)!
+p|young=younger;big=bigger;happy=happier;large=larger
+v|„Tom is ___ than Sue.”|younger;young;youngest
+S|The youngest|Felsőfok: the + -est.|„Mary is the youngest in the class.”|„The Danube is ___ (long) river in Hungary”? the longest vagy longer?
+v|„Kékes is the ___ mountain in Hungary.”|highest;higher;high
+o|tall;taller;tallest
+S|Good, better, the best|Rendhagyó fokozást tud.|good – better – the best; bad – worse – the worst. „The same as” = ugyanolyan, mint.|„This film is ___ (bad) than that one.”
+p|good=better;bad=worse;the best=a legjobb;the same as=ugyanolyan, mint
+hibavadasz|szöveg: „My bike is gooder than yours, but Tom's is the bestest.”, hibák: [[„gooder”,„better”],[„bestest”,„best”]]
+@t5
+S|First, second, third|Sorszámneveket használ.|1st first, 2nd second, 3rd third, 4th fourth, 5th fifth, 12th twelfth, 20th twentieth.|Hogy van angolul: harmadik?
+p|1st=first;2nd=second;3rd=third;5th=fifth
+v|„December is the ___ month.”|twelfth;twelve;twoth
+S|On 4th July, in July, in 1997|Jól választ elöljárót a dátumhoz.|in + év, hónap; on + pontos nap.|„I was born ___ 12th May.”
+c|in vagy on?|in:1997,July,summer;on:4th July,Monday,my birthday
+v|„I was born ___ 12th May.”|on;in;at
+S|You're invited!|Meghívót ír, és válaszol rá.|„You are invited to my birthday party on 5th June at 4 p.m. RSVP: 06…” – „Thank you, I'd love to come.”|Hogyan fogadod el a meghívást?
+b|A: Would you like to come to my party? – B: Yes, I'd love to. (jó) / Yes, I like. / On 5th June.
+p|once a week=hetente egyszer;twice a week=hetente kétszer;every day=minden nap
+@t6
+S|Can, can't|Képességet fejez ki.|„I can swim, but I can't dive.”|What can you do well?
+e|I;can;speak;two;languages.
+v|Melyik a helyes?|She can sing.;She cans sing.;She can to sing.
+S|Must, mustn't|Szabályt mond: must kell, mustn't tilos.|„You must wear a helmet.” „You mustn't run here.”|Tilos bemenni. Hogyan mondod?
+c|Kell vagy tilos?|You must…:stop at the red light,wear a seat belt;You mustn't…:touch the exhibits,cross at the red light
+v|„You ___ use your phone in the cinema.”|mustn't;must;can to
+S|Signs|Táblákat értelmez.|„No entry” = Behajtani/bemenni tilos. „Keep off the grass” = Fűre lépni tilos.|Mit tilos: „No swimming”?
+p|No entry=belépni tilos;Keep off the grass=fűre lépni tilos;Exit=kijárat;Danger=veszély
+v|„Keep off the grass!”|Ne lépj a fűre!;Nyírd le a füvet!;Ülj a fűre!
+@t7
+S|I'm going to…|Tervet mond be going to-val.|„I'm going to be a doctor.” „She is going to visit us.”|What are you going to do this weekend?
+e|I'm;going to;learn;to drive.
+v|„She ___ going to visit us next week.”|is;are;has
+S|It's going to rain|Jelek alapján jósol.|Sötét felhők: „Look at the clouds! It's going to rain.”|A torony dől. „It ___ fall!”
+v|☁️⚡ „Look! It ___ rain.”|is going to;goes to;is go to
+p|Look at those clouds!=It's going to rain.;He is running to the bus stop.=He's going to catch the bus.;She has got paint and a brush.=She's going to paint.
+S|Next summer|Kérdez és tagad a tervekről.|„Are you going to travel?” – „No, I'm not. I'm going to help my dad.”|„___ they going to play?”
+b|A: Are you going to study tonight? – B: No, I'm not. (jó) / No, I don't. / No, I didn't.
+o|I'm going to finish school in June.;Then I'm going to visit my grandma.;In August I'm going to go camping.
+@t8
+S|Memory tricks|Tanulási módszereket nevez meg angolul.|„I make word cards.” „I repeat new words every day.” „I listen to songs.”|How do you learn new words?
+p|make word cards=szókártyát készít;repeat=ismétel;guess=kitalál;look up in a dictionary=megnéz a szótárban
+v|Melyik segít a legtöbbet szavakat tanulni?|repeat them for five minutes every day;read them once;close the book forever
+S|I'm good at…|Értékeli a saját tudását.|„I'm good at reading, but I need more practice in speaking.”|What are you good at?
+e|I;need;more;practice;in;speaking.
+v|„Jó vagyok olvasásban.”|I'm good at reading.;I'm good in read.;I good reading.
+S|Mistakes are OK|Kijavítja a gyakori hibáit.|„He go” → „He goes”. „I am agree” → „I agree”.|Mi a hiba: „She have a dog.”?
+hibavadasz|szöveg: „She have a dog and he go to school.”, hibák: [[„have”,„has”],[„go”,„goes”]]
+v|„Egyetértek.” angolul:|I agree.;I am agree.;I agreeing.
+v|„She ___ a dog.”|has;have;is
+@t9
+S|Fact or opinion?|Elkülöníti a tényt a véleménytől.|Fact: „Whales are mammals.” Opinion: „Whales are beautiful.”|„Dogs are better than cats.” Fact or opinion?
+c|Fact or opinion?|fact:Whales are mammals.,The Earth goes round the Sun.;opinion:Whales are beautiful.,Pizza is the best food.
+v|Mit jelent: „source”?|forrás;szósz;leves
+S|Short summary|Három mondatban összefoglal egy szöveget.|„The text is about bees. Bees make honey. They help plants too.”|Hogyan kezded az összefoglalót?
+v|Hogyan kezded az összefoglalót?|The text is about…;I am a text…;Goodbye, text.
+szovegertes|mondatok: „Bees live in large groups.” „They fly from flower to flower.” „Without bees we have fewer fruits.”; kérdés: „Why are bees important?”
+S|Present it!|Rövid előadást tart jegyzetből.|„Today I'm going to talk about bees. Firstly… Secondly… In conclusion…”|Mit mondasz a végén?
+o|Today I'm going to talk about bees.;Firstly, they make honey.;Secondly, they help plants.;In conclusion, we need bees.
+p|Firstly=először is;Secondly=másodszor;For example=például;In conclusion=összefoglalva

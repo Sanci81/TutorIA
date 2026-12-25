@@ -1,0 +1,248 @@
+#1
+@t0
+S|Hello! – Szia!|Köszön angolul, amikor találkozik és amikor elköszön.|„Hello!” / „Hi!” = Szia! (találkozáskor). „Goodbye!” / „Bye!” = Viszlát! (elköszönéskor).|Hogyan köszönsz el angolul?
+v|Elmész a barátodtól. Mit mondasz angolul?|Bye!;Hello!;Please!
+p|Hello!=Szia! (jövök);Bye!=Viszlát! (megyek);Thank you!=Köszönöm!
+S|What's your name?|Megkérdezi a másik nevét, és megmondja a sajátját.|„What's your name?” (Hogy hívnak?) – „My name is Bence.” (Bencének hívnak.)|What's your name? Válaszolj angolul!
+v|„What's your name?” – mit válaszolsz?|My name is Anna.;Bye!;Thank you.
+e|My;name;is;Anna.
+S|Please, thank you|Udvariasan kér és megköszön.|„A ball, please.” (Egy labdát kérek.) – „Thank you!” (Köszönöm!)|Kaptál egy labdát. Mit mondasz?
+v|Kaptál egy ajándékot. Mit mondasz?|Thank you!;Goodbye!;Yes.
+p|please=kérem;thank you=köszönöm;yes=igen;no=nem
+@t1
+S|One, two, three, four, five|Elszámol ötig, és rámutat a mennyiségre.|one 1, two 2, three 3, four 4, five 5.|Hogy van angolul a 3?
+szamangol|szám: 3
+p|one=1;two=2;three=3;four=4;five=5
+S|Six, seven, eight, nine, ten|Elszámol tízig.|six 6, seven 7, eight 8, nine 9, ten 10.|Mi jön a „seven” után?
+o|six;seven;eight;nine;ten
+szamangol|szám: 8
+S|How many? – Hány?|Érti a kérdést, és számmal felel.|🍎🍎🍎 „How many apples?” (Hány alma?) – „Three.” (Három.)|🐶🐶 How many dogs?
+v|🐶🐶 „How many dogs?”|two;three;five
+v|⭐⭐⭐⭐ „How many stars?”|four;six;nine
+@t2
+S|Red, blue, yellow, green|Megnevez négy színt.|red piros, blue kék, yellow sárga, green zöld.|Milyen színű a fű angolul?
+h|🔴=red;🔵=blue;🟡=yellow;🟢=green
+p|red=piros;blue=kék;yellow=sárga;green=zöld
+S|Black, white, orange, pink, brown|Megnevez még öt színt.|black fekete, white fehér, orange narancssárga, pink rózsaszín, brown barna.|Milyen színű a hó angolul?
+p|black=fekete;white=fehér;orange=narancssárga;brown=barna
+v|Milyen színű a hó? ⛄|white;black;brown
+S|What colour is it?|Megkérdezi és megmondja a színt mondatban.|„What colour is it?” (Milyen színű?) – „It's red.” (Piros.)|🍌 What colour is it?
+v|🍌 „What colour is it?”|It's yellow.;It's blue.;It's two.
+e|It's;red;and;blue.
+@t3
+S|Head, hair, eyes, ears|Megmutatja a fején, amit hall.|head fej, hair haj, eye szem, ear fül. „Show me your ears!” (Mutasd a füled!)|Mutasd: „Show me your ears!” – mit mutatsz?
+arcresz|rész: ears
+p|head=fej;hair=haj;eye=szem;ear=fül
+S|Nose, mouth, arm, hand, foot|Megnevezi a többi testrészt.|nose orr, mouth száj, arm kar, hand kézfej, foot lábfej.|Mivel szagolsz angolul?
+arcresz|rész: nose
+p|nose=orr;mouth=száj;hand=kézfej;foot=lábfej
+v|Mivel szagolsz? 👃|nose;hand;foot
+S|Show me the…!|Követi az angol utasítást.|„Show me the hand!” – felemeli a kezét. „Touch your nose!” – megérinti az orrát.|„Touch your head!” Mit érintesz meg?
+v|„Touch your head!” Mit érintesz meg?|a fejemet;a lábamat;a fülemet
+memoria|parok: [[„👁️”,„eye”],[„👂”,„ear”],[„👃”,„nose”],[„✋”,„hand”]]
+@t4
+S|Mum, dad, brother, sister|Megnevezi a szűk családot.|mum anya, dad apa, brother fiútestvér, sister lánytestvér.|Hogy van angolul: anya?
+p|mum=anya;dad=apa;brother=fiútestvér;sister=lánytestvér
+v|A lánytestvéred angolul:|sister;brother;dad
+S|Grandma, grandpa, baby|Megnevezi a nagyszülőket és a kisbabát.|grandma nagymama, grandpa nagypapa, baby kisbaba.|Ki a „grandpa”?
+h|👵=grandma;👴=grandpa;👶=baby;👩=mum
+v|Ki a „grandpa”?|nagypapa;nagymama;kisbaba
+S|This is my mum.|Bemutatja a családját mondatban.|„This is my mum.” (Ő az anyukám.) „This is my dog.” (Ez a kutyám.)|Mutasd be apukádat angolul!
+e|This;is;my;mum.
+v|„Ő az apukám.” angolul:|This is my dad.;This is my mum.;Hello, dad.
+@t5
+S|Dog, cat, bird, fish, rabbit|Felismeri és megnevezi az állatokat.|dog kutya, cat macska, bird madár, fish hal, rabbit nyúl.|🐶 Hogy van angolul?
+h|🐶=dog;🐱=cat;🐦=bird;🐟=fish;🐰=rabbit
+memoria|parok: [[„🐶”,„dog”],[„🐱”,„cat”],[„🐦”,„bird”],[„🐟”,„fish”]]
+S|Horse, cow, mouse; big|Megnevez háziállatokat, és a „big” szót is használja.|horse ló, cow tehén, mouse egér. „The cow is big.” (A tehén nagy.)|Melyik nagy: „mouse” vagy „horse”?
+v|Melyik állat nagy (big)?|horse;mouse;bird
+p|horse=ló;cow=tehén;mouse=egér
+S|I like dogs.|Megmondja, melyik állatot szereti.|„I like dogs.” (Szeretem a kutyákat.) „I like cats.” (Szeretem a macskákat.)|Which animal do you like? Fejezd be: „I like …”
+e|I;like;dogs.
+v|„Szeretem a macskákat.” angolul:|I like cats.;My name is cat.;It's a cat.
+#2
+@t0
+S|Ball, doll, car, teddy bear|Megnevezi a játékait.|ball labda, doll baba, car autó, teddy bear mackó.|🚗 Hogy van angolul?
+h|⚽=ball;🚗=car;🧸=teddy bear;🪆=doll
+p|ball=labda;doll=baba;car=autó;teddy bear=mackó
+S|I have got a ball.|Megmondja, mije van.|„I have got a car.” (Van egy autóm.) „I have got two dolls.” (Van két babám.)|Hogyan mondod: Van egy labdám?
+e|I;have got;a;ball.
+v|„Van egy autóm.” angolul:|I have got a car.;I am a car.;I like a car.
+S|One car, two cars|Tudja, hogy több tárgynál -s kerül a szó végére.|one ball – two balls; one doll – three dolls.|„two car” vagy „two cars”?
+v|🚗🚗 Melyik a helyes?|two cars;two car;car two
+c|Egy vagy több?|egy:a ball,one doll;több:two balls,three dolls
+S|My favourite toy|Megmondja, mi a kedvence.|„My favourite toy is my teddy bear.” (A kedvenc játékom a mackóm.)|Mit jelent: „favourite”?
+v|Mit jelent: „favourite”?|kedvenc;új;nagy
+b|A: What's your favourite toy? – B: My favourite toy is my car. (jó) / It's Monday. / I'm fine.
+@t1
+S|Bread, milk, water, apple|Megnevez ételeket, italokat.|bread kenyér, milk tej, water víz, apple alma, banana banán, egg tojás, cheese sajt.|🥛 Hogy van angolul?
+h|🍞=bread;🥛=milk;🍎=apple;🍌=banana;🥚=egg;🧀=cheese
+szokereso|kérdés: „Keresd meg az ételeket!”, szavak: [bread, milk, apple, cheese, egg]
+S|I like / I don't like|Megmondja, mit szeret és mit nem.|„I like apples.” (Szeretem az almát.) „I don't like milk.” (Nem szeretem a tejet.)|Hogyan mondod: Nem szeretem a sajtot?
+v|„Nem szeretem a sajtot.” angolul:|I don't like cheese.;I like cheese.;I am cheese.
+e|I;don't;like;milk.
+S|Do you like…?|Megkérdezi a másikat, és röviden válaszol.|„Do you like bananas?” – „Yes, I do.” / „No, I don't.”|Do you like apples?
+b|A: Do you like bananas? – B: Yes, I do. (jó) / Yes, I am. / It's yellow.
+v|„Do you like milk?” – Mit válaszolsz, ha nem szereted?|No, I don't.;Yes, I do.;Thank you.
+@t2
+S|T-shirt, trousers, shoes, hat|Megnevezi a ruháit.|T-shirt póló, trousers nadrág, shoes cipő, dress ruha, hat kalap/sapka, jacket dzseki, socks zokni.|👟 Hogy van angolul?
+h|👕=T-shirt;👖=trousers;👗=dress;🧦=socks;🎩=hat
+p|shoes=cipő;jacket=dzseki;socks=zokni;dress=ruha
+S|I'm wearing…|Elmondja, mi van rajta.|„I'm wearing a red T-shirt.” (Piros póló van rajtam.)|What are you wearing? Mondj egy ruhát!
+oltoz|ruhák: [[red, hat], [blue, T-shirt]]
+e|I'm;wearing;a;red;T-shirt.
+S|Put on your jacket!|Érti az utasítást.|„It's cold. Put on your jacket!” (Hideg van. Vedd fel a dzsekidet!)|„Put on your hat!” Mit csinálsz?
+v|„Put on your hat!” Mit csinálsz?|felveszem a sapkámat;leveszem a cipőmet;bemegyek
+v|Páros ruhadarab, mindig többes számban:|trousers;hat;T-shirt
+@t3
+S|Book, pencil, bag, desk|Megnevezi a tanterem tárgyait.|book könyv, pencil ceruza, bag táska, desk pad, chair szék, door ajtó, window ablak, board tábla.|✏️ Hogy van angolul?
+h|📖=book;✏️=pencil;🎒=bag;🪑=chair;🚪=door
+p|board=tábla;window=ablak;desk=iskolapad;door=ajtó
+S|a vagy an?|Tudja, hogy magánhangzó előtt „an” áll.|a book, a pen; an apple, an egg.|„a apple” vagy „an apple”?
+nevelo|mod: en
+c|a vagy an?|a:book,pencil,bag;an:apple,egg,orange
+S|Open! Close! Look! Listen!|Követi az utasításokat.|„Open your book!” (Nyisd ki a könyved!) „Close the door!” (Csukd be az ajtót!)|„Close your book!” Mit csinálsz?
+v|„Close your book!” Mit csinálsz?|becsukom a könyvet;kinyitom a könyvet;leülök
+p|open=kinyit;close=becsuk;look=néz;listen=figyel, hallgat
+@t4
+S|Eleven to twenty|Elszámol 11-től 20-ig.|eleven 11, twelve 12, thirteen 13, fifteen 15, twenty 20.|Hogy van angolul a 12?
+p|eleven=11;twelve=12;thirteen=13;fifteen=15;twenty=20
+szamangol|szám: 15
+S|How old are you?|Megkérdezi és megmondja a kort.|„How old are you?” (Hány éves vagy?) – „I'm eight.” (Nyolc éves vagyok.)|How old are you? Válaszolj!
+b|A: How old are you? – B: I'm eight years old. (jó) / I'm fine. / My name is Leo.
+e|I'm;eight;years;old.
+S|More or less?|Összehasonlít két mennyiséget.|„Twelve is more than ten.” (A 12 több, mint a 10.)|Melyik több: „fifteen” vagy „twelve”?
+v|Melyik a több (more)?|fifteen;twelve;eleven
+o|ten;eleven;twelve;thirteen;fifteen;twenty
+@t5
+S|Sunny, rainy, cloudy, windy|Megnevezi az időjárást.|sunny napos, rainy esős, cloudy felhős, windy szeles.|☀️ What's the weather like?
+idojaras|idő: sunny
+p|sunny=napos;rainy=esős;cloudy=felhős;windy=szeles
+S|It's hot. It's cold.|Mondatban beszél az időről.|„It's cold today.” (Ma hideg van.) „It's hot.” (Meleg van.)|Télen hideg van. Hogy mondod angolul?
+v|⛄ Melyik mondat igaz?|It's cold.;It's hot.;It's sunny and hot.
+e|It's;cold;today.
+S|Spring, summer, autumn, winter|Megnevezi a négy évszakot.|spring tavasz, summer nyár, autumn ősz, winter tél.|Melyik évszakban esik a hó?
+o|spring;summer;autumn;winter
+v|Mikor építünk hóembert?|in winter;in summer;in spring
+#3
+@t0
+S|School words|Megnevezi az iskola helyeit, tantárgyait.|school iskola, teacher tanár, classroom tanterem, lesson óra, break szünet, maths matek.|Hogy van angolul: szünet?
+p|teacher=tanár;lesson=tanóra;break=szünet;homework=házi feladat
+szokital|szó: teacher, kérdés: He or she works at school and helps you learn.
+S|I have got English today.|Elmondja, milyen órája van.|„I have got maths today.” (Ma matekom van.) „Have you got English?” – „Yes, I have.”|Milyen órád van ma? „I have got …”
+e|I;have got;maths;today.
+v|„Have you got a pencil?” – mit válaszolsz, ha van?|Yes, I have.;Yes, I am.;Yes, I like.
+S|I like music.|Véleményt mond a tantárgyakról.|„I like music.” „I don't like maths.” „Do you like English?”|Do you like music?
+b|A: Do you like English? – B: Yes, I do. (jó) / Yes, I have. / I'm English book.
+v|„Zenét tanulok.” angolul:|I learn music.;I music learn.;I am music.
+@t1
+S|Rooms – helyiségek|Megnevezi a ház részeit.|kitchen konyha, bathroom fürdőszoba, bedroom hálószoba, garden kert.|Hol főzünk angolul?
+szoba|szoba: kitchen
+p|kitchen=konyha;bathroom=fürdőszoba;bedroom=hálószoba;garden=kert
+S|In, on, under|Megmondja, hol van valami.|„The cat is under the table.” (A macska az asztal alatt van.)|A könyv az asztalon van. Hogy mondod?
+elolj|hol: under
+v|📖 a táskában van:|The book is in the bag.;The book is on the bag.;The book is under the bag.
+S|There is, there are|Elmondja, mi van a szobájában.|„There is a bed.” (Van egy ágy.) „There are two chairs.” (Van két szék.)|„There ___ two lamps.” is vagy are?
+c|is vagy are?|There is…:a bed,one door,a table;There are…:two chairs,three books
+v|„There ___ two chairs in my room.”|are;is;am
+@t2
+S|Breakfast, lunch, dinner|Megnevezi a napi étkezéseket.|breakfast reggeli, lunch ebéd, dinner vacsora.|Mikor van a „breakfast”?
+o|breakfast;lunch;dinner
+p|breakfast=reggel;lunch=délben;dinner=este
+S|I'm hungry. I'm thirsty.|Megmondja, ha éhes vagy szomjas.|„I'm hungry.” (Éhes vagyok.) „I'm thirsty.” (Szomjas vagyok.) – „Drink some water.”|Szomjas vagy. Mit mondasz?
+v|Vizet szeretnél inni. Mit mondasz?|I'm thirsty.;I'm hungry.;I'm eight.
+p|eat=eszik;drink=iszik;plate=tányér;cup=csésze
+S|She eats an apple.|He/she/it után -s kerül az igére.|I eat – she eats. I drink – he drinks.|„Tom ___ milk.” drink vagy drinks?
+v|„Tom ___ milk in the morning.”|drinks;drink;drinking
+ragozas|ige: „to eat (jelen idő)”, sorok: [[„I”,„eat”],[„you”,„eat”],[„he”,„eats”],[„she”,„eats”],[„we”,„eat”],[„they”,„eat”]]
+@t3
+S|My morning|Elmondja a reggelét sorrendben.|„I get up. I wash. I go to school.”|Mi az első dolgod reggel angolul?
+o|I get up.;I wash.;I have breakfast.;I go to school.
+p|get up=felkel;wash=mosakszik;go to school=iskolába megy;sleep=alszik
+S|And, then|Összeköti a mondatokat.|„I get up and wash. Then I have breakfast.” (Felkelek és megmosakszom. Aztán reggelizem.)|Mit jelent: „then”?
+v|Mit jelent: „then”?|aztán;mert;de
+e|Then;I;go;to school.
+S|In the morning, in the evening|Napszakhoz köti a tevékenységet.|„I play in the afternoon.” „I read in the evening.”|Mit csinálsz „in the evening”?
+c|Mikor?|in the morning:get up,have breakfast;in the evening:have dinner,go to bed
+v|„Esténként olvasok.” angolul:|I read in the evening.;I read in the morning.;I sleep in the evening.
+@t4
+S|Hobby words|Megnevezi a kedvelt időtöltéseket.|swim úszik, draw rajzol, sing énekel, dance táncol, ride a bike biciklizik.|🚲 Hogy van angolul?
+h|🏊=swim;🎨=draw;🎤=sing;💃=dance;🚲=ride a bike
+szokereso|kérdés: „Keresd meg a hobbikat!”, szavak: [swim, draw, sing, dance]
+S|I like swimming.|A „like” után -ing végű szót mond.|„I like swimming.” (Szeretek úszni.) „I like drawing.” (Szeretek rajzolni.)|Hogyan mondod: Szeretek énekelni?
+v|„Szeretek rajzolni.” angolul:|I like drawing.;I like draw.;I drawing like.
+p|swim=swimming;draw=drawing;sing=singing;dance=dancing
+S|Let's play!|Javasol valamit a barátjának.|„Let's play football!” (Focizzunk!) – „Great idea!” (Szuper ötlet!)|Hívd a barátod úszni!
+b|A: Let's play football! – B: Great idea! (jó) / I'm seven. / It's a ball.
+e|Let's;play;football;together!
+@t5
+S|Days of the week|Sorba mondja a napokat.|Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Angolul mindig nagybetűvel!|Mi jön a „Monday” után?
+o|Monday;Tuesday;Wednesday;Thursday;Friday
+v|Melyik van jól írva?|Friday;friday;fRiday
+S|Months|Megnevezi a hónapokat.|January, February, March, April, May, June, July, August, September, October, November, December.|Melyik hónapban van karácsony?
+p|January=január;May=május;August=augusztus;December=december
+v|Melyik hónapban van karácsony?|December;May;July
+S|On Monday, in May|Tudja: napnál „on”, hónapnál „in”.|„I have got music on Monday.” „My birthday is in May.”|„My birthday is ___ June.” on vagy in?
+c|on vagy in?|on:Monday,Friday,Sunday;in:May,January,August
+v|„I have got English ___ Friday.”|on;in;at
+#4
+@t0
+S|Places in town|Megnevezi a város helyeit.|shop bolt, park park, school iskola, hospital kórház, street utca, bus busz.|Hol gyógyítanak angolul?
+varosom|szint: 1
+p|hospital=kórház;street=utca;shop=bolt;near=közel;far=messze
+S|Is there a park?|Kérdez és tagad: is there / there isn't.|„Is there a park near here?” – „Yes, there is.” / „No, there isn't.”|„___ there a hospital?” Is vagy Are?
+b|A: Is there a park near your house? – B: Yes, there is. (jó) / Yes, it is. / Yes, I do.
+v|„There ___ a cinema in my village.” (nincs)|isn't;aren't;don't
+S|Next to, opposite|Megmondja, mi hol van.|„The shop is next to the school.” (mellett) „The park is opposite the hospital.” (szemben)|Mit jelent: „opposite”?
+varosom|szint: 2
+v|A bolt az iskola mellett van:|The shop is next to the school.;The shop is opposite the school.;The shop is under the school.
+@t1
+S|Shopping words|Megnevezi a vásárlás szavait.|money pénz, price ár, cheap olcsó, expensive drága, buy venni, pay fizetni.|Mi az „expensive” ellentéte?
+p|cheap=olcsó;expensive=drága;buy=vásárol;money=pénz
+v|Az „expensive” ellentéte:|cheap;big;price
+S|How much is it?|Megkérdezi az árat.|„How much is it?” – „It's five pounds.” (Öt font.)|Hogyan kérdezed meg az árat?
+v|Hogyan kérdezed meg egy labda árát?|How much is it?;How old is it?;How are you?
+e|How;much;is;it?
+S|Can I have…, please?|Udvariasan kér a boltban.|„Can I have a sandwich, please?” – „Here you are.” (Tessék.) – „Thank you.”|Kérj egy almát angolul!
+b|A: Can I help you? – B: Can I have an apple, please? (jó) / I'm an apple. / Goodbye.
+o|Hello! Can I help you?;Can I have a bag, please?;Here you are. It's two pounds.;Thank you. Goodbye!
+@t2
+S|My favourite…|Elmondja a kedvenceit.|„My favourite animal is the dog.” „My favourite colour is green.”|What's your favourite food?
+e|My;favourite;colour;is;green.
+b|A: What's your favourite animal? – B: My favourite animal is the horse. (jó) / I have breakfast. / It's Monday.
+S|Why? Because…|Megindokolja a választását.|„Why do you like dogs?” – „Because they are friendly.” (Mert barátságosak.)|Mit jelent: „because”?
+v|„Why do you like summer?”|Because it's hot.;Because, bye.;Yes, I do.
+p|why=miért;because=mert;fun=szórakoztató;best=legjobb
+S|Rövid bemutatkozó szöveg|Három mondatot kapcsol össze.|„My favourite sport is football because it's fun. I play on Sunday. My friend plays too.”|Írj egy mondatot a kedvenc filmedről!
+szovegertes|mondatok: „My name is Lily.” „My favourite food is pizza.” „I like it because it is tasty.”; kérdés: „Why does Lily like pizza?”
+hibavadasz|szöveg: „My favorite colour are blue becouse it's nice.”, hibák: [[„favorite”,„favourite”],[„are”,„is”],[„becouse”,„because”]]
+@t3
+S|Nature words|Megnevezi a természet elemeit.|tree fa, flower virág, leaf levél, river folyó, mountain hegy, forest erdő.|🌳 Hogy van angolul?
+h|🌳=tree;🌸=flower;🍁=leaf;⛰️=mountain
+szokital|szó: river, kérdés: It's long, it has got water and fish.
+S|A big green tree|Tudja, hogy a melléknév a főnév elé kerül.|„a tall tree” (magas fa), „a big green leaf” (nagy zöld levél).|„tree tall” vagy „tall tree”?
+v|„egy magas hegy” angolul:|a tall mountain;a mountain tall;tall a mountain
+e|a;big;green;tree
+S|In autumn the leaves fall|Leírja az évszakokat egyszerű jelenben.|„In autumn it rains.” „Flowers grow in spring.”|Mikor nőnek a virágok? „Flowers grow in …”
+v|„Flowers ___ in spring.”|grow;grows;growing
+c|Melyik évszak?|autumn:leaves fall,it rains a lot;spring:flowers grow,birds come back
+@t4
+S|Festivals|Megnevezi az ünnepeket angolul.|Christmas karácsony, Easter húsvét, birthday születésnap, present ajándék.|🎄 Hogy van angolul?
+p|Christmas=karácsony;Easter=húsvét;birthday=születésnap;present=ajándék
+h|🎄=Christmas;🎁=present;🎂=birthday;🥚=Easter
+S|At Christmas, on my birthday|Jól használja az elöljárót.|„At Christmas we sing.” „On my birthday I have a party.”|„___ my birthday I eat cake.” On vagy At?
+v|„___ my birthday I have a party.”|On;At;In
+v|„___ Christmas we decorate a tree.”|At;On;Under
+S|An invitation|Egyszerű meghívót ír.|„Dear Tom, Please come to my birthday party on Saturday at 3 o'clock. Love, Anna”|Mi kell a meghívóba?
+o|Dear Tom,;Please come to my birthday party.;It's on Saturday at 3 o'clock.;Love, Anna
+b|A: Can you come to my party? – B: Yes, I can. Thank you! (jó) / Yes, I am. / It's a present.
+@t5
+S|Yesterday – today|Megkülönbözteti a tegnapot és a mát.|„Today is Tuesday. Yesterday was Monday.”|Mit jelent: „yesterday”?
+v|Mit jelent: „yesterday”?|tegnap;ma;holnap
+c|Mikor?|yesterday (múlt):I was happy.,I went home.;today (jelen):I am happy.,I go home.
+S|Was, were|Tudja: I/he/she/it was; you/we/they were.|„I was at school.” „We were happy.”|„They ___ in the park.” was vagy were?
+v|„We ___ at the zoo yesterday.”|were;was;are
+ragozas|ige: „to be (múlt idő)”, sorok: [[„I”,„was”],[„you”,„were”],[„he”,„was”],[„she”,„was”],[„we”,„were”],[„they”,„were”]]
+S|I went, I played|Felismer néhány múlt idejű igét.|go → went, play → played. „Last week I went on a school trip.”|„Yesterday I ___ football.” Melyik jó?
+igeido|mondat: „Yesterday I ___ football with my friends.”, opciók: [played, play, will play], jó: played
+p|go=went;play=played;is=was;are=were

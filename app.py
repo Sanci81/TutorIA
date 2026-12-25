@@ -61,6 +61,8 @@ import oraterv
 import avatarok
 import csomagok
 import pontok
+import tanitas_uj
+import szuloi_lap
 import szamellenor
 import tasak
 import translations as i18n
@@ -2709,10 +2711,61 @@ def _jelentes_nevek(jelentes: dict) -> dict:
             for nev, perc in gy.get("tantargyak") or []:
                 olvashato = _jelentes_targynev(str(nev or ""))
                 uj.append((olvashato or "\u2014", perc))
-            gy["tantargyak"] = uj
+            # Ugyanaz a tantárgy két kulccsal is szerepelhet (fájlnév és kulcs): egy sorba vonjuk.
+            ossz: dict = {}
+            for nev, perc in uj:
+                ossz[nev] = ossz.get(nev, 0) + perc
+            gy["tantargyak"] = sorted(ossz.items(), key=lambda x: -x[1])
     except Exception as _exc:
         logger.warning("JELENTES: a tantargynevek nem lettek lecserelve: %s", _exc)
     return jelentes
+
+
+def _reszlet_targynev(targy: str, nyelv: str = "", es: bool | None = None) -> str:
+    """Tantárgynév a szülői lapra; nyelvóránál a nyelv neve."""
+    ny = _CHAT_LANGUAGE_DISPLAY.get((nyelv or targy or "").strip().lower())
+    if ny:
+        return ny["es" if (g.lang == "es" if es is None else es) else "hu"]
+    return _jelentes_targynev(str(targy or ""))
+
+
+def _nyelvnevek(jelentes: dict, es: bool) -> None:
+    """Spanyol lapon és levélben „Inglés”, nem „Angol”."""
+    if not es:
+        return
+    nevek = {v["hu"].lower(): v["es"] for v in _CHAT_LANGUAGE_DISPLAY.values()}
+    for gy in (jelentes or {}).get("gyerekek") or []:
+        gy["tantargyak"] = [(nevek.get(str(n).strip().lower(), n), p) for n, p in gy.get("tantargyak") or []]
+
+
+def _reszletek_levelbe(jelentes: dict, parent_id: int, napok: int, es: bool) -> None:
+    """Ugyanez a haladás-levélbe: a percekhez NEM nyúl, csak a „Mit tanult?” és a két kérdés kerül hozzá."""
+    try:
+        _nyelvnevek(jelentes, es)
+        nyers = database.szuloi_reszletek(parent_id, napok=napok + 1)
+        ma = datetime.now(timezone.utc).date()
+        for gy in (jelentes or {}).get("gyerekek") or []:
+            if nyers.get(gy.get("id")):
+                gy["reszlet"] = szuloi_lap.osszeallit(
+                    nyers[gy["id"]], napok, ma, es, lambda t, n="": _reszlet_targynev(t, n, es))
+    except Exception:
+        logger.exception("Szuloi level reszletek hiba")
+
+
+def _reszletek_hozza(jelentes: dict, parent_id: int, napok: int) -> None:
+    """A „Mit tanult?” rész a szülői lapon (szuloi_lap.py). Ha bármi hibázik, a lap a régi módon jelenik meg."""
+    try:
+        nyers = database.szuloi_reszletek(parent_id, napok=napok)
+        ma = datetime.now(timezone.utc).date()
+        for gy in (jelentes or {}).get("gyerekek") or []:
+            ny = nyers.get(gy.get("id"))
+            if not ny:
+                continue
+            gy["reszlet"] = szuloi_lap.osszeallit(ny, napok, ma, g.lang == "es", _reszlet_targynev)
+            # Ugyanaz az időszak, mint az oszlopoké („Ma” = tényleg csak a mai nap).
+            gy["perc"], gy["napok"], gy["tantargyak"] = ny["perc"], ny["napok"], ny["targyak"]
+    except Exception:
+        logger.exception("Szuloi lap reszletek hiba")
 
 
 @app.route("/hogy-megy")
@@ -2730,9 +2783,15 @@ def hogy_megy():
     if idoszak not in _valaszthato:
         idoszak = "het"
 
-    jelentes = _jelentes_nevek(database.szuloi_jelentes(
+    jelentes = database.szuloi_jelentes(
         session["parent_id"], napok=_valaszthato[idoszak]
-    ))
+    )
+    _reszletek_hozza(jelentes, session["parent_id"], _valaszthato[idoszak])
+    jelentes = _jelentes_nevek(jelentes)
+    try:
+        _nyelvnevek(jelentes, g.lang == "es")
+    except Exception:
+        logger.exception("Szuloi lap nyelvnevek hiba")
     return render_template(
         "hogy_megy.html",
         jelentes=jelentes,
@@ -3291,6 +3350,7 @@ def feladat_ertesites():
             szam["kihagyva"] += 1
             kimenet.append(f'{_takart(szulo["email"])}: kihagyva (nem tanult)')
             continue
+        _reszletek_levelbe(jelentes, szulo["id"], napok, _szulo_level_nyelve(szulo["id"]) == "es")
         targy, html, szoveg = level.keszit(
             jelentes,
             nyelv=_szulo_level_nyelve(szulo["id"]),   # fix162: a család nyelvén, nem az oldal alapnyelvén
@@ -3577,8 +3637,18 @@ def dashboard():
             egyenleg[c["id"]] = 0
         # A profilkör a gyerek AVATARJÁT mutatja, nem a nevének betűjét.
         avatar_kepek[c["id"]] = url_for("avatar_kep", kulcs=_avatar_kulcs(c["id"]))
+    # HETI TANULÁS (2026-12-25): a szülő a gyerekkártyán ne csak érmét lásson, hanem azt is, mit tanult.
+    heti = {}
+    try:
+        for cid, ny in database.szuloi_reszletek(session["parent_id"], napok=7).items():
+            lap = szuloi_lap.osszeallit(ny, 7, today, g.lang == "es", _reszlet_targynev)
+            heti[cid] = {"perc": ny["perc"], "napok": ny["napok"], "oszlop": lap["oszlop"],
+                         "tema": lap["temak"][0]["nev"] if lap["temak"] else "",
+                         "tud": sum(len(t["tud"]) for t in lap["temak"]), "szo": lap["uj_szo_db"]}
+    except Exception:
+        logger.exception("Dashboard heti tanulas hiba")
     return render_template(
-        "dashboard.html", parent=parent, children=children,
+        "dashboard.html", parent=parent, children=children, heti=heti,
         # A keret azért kell ide, mert ha elfogyott, a SZÜLŐNEK szólunk –
         # egy csendes kártyával a lap tetején, nem felugró ablakkal.
         keret=_havi_keret(),
@@ -7704,7 +7774,8 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
         kodok = ("alany", "allitmany", "targy", "hatarozo")
         ES_KOD = {"sujeto": "alany", "predicado": "allitmany", "verbo": "allitmany",
                   "cd": "targy", "complemento directo": "targy", "objeto directo": "targy",
-                  "cc": "hatarozo", "complemento circunstancial": "hatarozo"}
+                  "cc": "hatarozo", "complemento circunstancial": "hatarozo",
+                  "állítmány": "allitmany", "tárgy": "targy", "határozó": "hatarozo"}
         if mondat is not None or reszek is not None:
             if not mondat or not isinstance(reszek, dict):
                 return None
@@ -7932,7 +8003,10 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
     if tipus == "erzelem":
         EMO = {"orul", "szomoru", "meglepodik", "gondolkodik", "buszke"}
         ES_E = {"alegre": "orul", "contento": "orul", "feliz": "orul", "triste": "szomoru", "sorprendido": "meglepodik",
-                "pensativo": "gondolkodik", "orgulloso": "buszke", "vidam": "orul", "tapsol": "buszke"}
+                "pensativo": "gondolkodik", "orgulloso": "buszke", "vidam": "orul", "tapsol": "buszke",
+                # 12-25: ékezettel vagy nőnemben írva eddig az EGÉSZ feladat kimaradt
+                "örül": "orul", "vidám": "orul", "szomorú": "szomoru", "meglepődik": "meglepodik", "meglepett": "meglepodik", "büszke": "buszke",
+                "contenta": "orul", "sorprendida": "meglepodik", "pensativa": "gondolkodik", "orgullosa": "buszke"}
         hh = adat.get("helyzetek")
         if hh is not None:
             if not isinstance(hh, list) or not (2 <= len(hh) <= 5):
@@ -8073,7 +8147,7 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
 
     if tipus == "koltoikep":
         TIP = {"hasonlat", "metafora", "megszemelyesites", "jelzo"}
-        ES_T = {"simil": "hasonlat", "símil": "hasonlat", "comparacion": "hasonlat", "metáfora": "metafora", "personificacion": "megszemelyesites",
+        ES_T = {"simil": "hasonlat", "símil": "hasonlat", "comparacion": "hasonlat", "comparación": "hasonlat", "metáfora": "metafora", "personificacion": "megszemelyesites",
                 "personificación": "megszemelyesites", "epiteto": "jelzo", "epíteto": "jelzo", "megszemélyesítés": "megszemelyesites", "jelző": "jelzo"}
         pp = adat.get("peldak")
         if pp is not None:
@@ -14297,6 +14371,70 @@ def _kerdes_lektor(szoveg: str, idokorlat: float, es: bool = False) -> tuple[str
     return regi, uj
 
 
+# ══ KÖNNYEBB MEGÉRTÉS (2026-12-25) – tanitas_uj.py: segítő gombok, számolótrükkök, a gyerek fejével,
+#    visszakérdezés nyelvórán, példamondat-lektor. Kapcsoló: TANITAS_UJ – próbaoldalon magától BE, élesen
+#    csak =1-gyel; 0 = ki.
+_TUJ = os.environ.get("TANITAS_UJ", "").strip().lower()
+TANITAS_UJ = (_TUJ in ("1", "igen", "true", "be")
+              or (PROBA_OLDAL and _TUJ not in ("0", "nem", "false", "ki")))
+
+
+def _tanitas_uj_blokk(evfolyam, targy: str, uzenet: str, history: list, es: bool) -> str:
+    """A tanár promptjának vége: szabályok, trükkök matekórán, és ha a gyerek gombbal segítséget kért."""
+    if not TANITAS_UJ:
+        return ""
+    return (tanitas_uj.fej_blokk(es)
+            + (tanitas_uj.trukk_blokk(evfolyam, es) if _matek_targy(targy) else "")
+            + tanitas_uj.segitseg_blokk(uzenet, history, es))
+
+
+_PELDA_LEKTOR_HU = (
+    "Nyelvtanár-lektor vagy. Egy tanár üzenetét kapod, amit egy iskolás gyereknek írt idegennyelv-órán, és azt, hogy "
+    "milyen nyelvtant vett már a gyerek.\nCsak ezeket javítsd:\n"
+    "1. ha egy idegen nyelvű PÉLDAMONDAT olyan nyelvtant (igeidőt, igealakot, szerkezetet) használ, ami NINCS a korábbi "
+    "vagy a mai nyelvtanban: írj helyette egyszerű, természetes mondatot UGYANAZZAL a tanult szóval, a már ismert "
+    "nyelvtannal, a fordításával együtt (pl. ha még csak a was/were a téma: „I played football yesterday.” helyett "
+    "„I was at home yesterday. (Tegnap otthon voltam.)”). Ha a nyelvtanlista üres, ezt a pontot hagyd ki;\n"
+    "2. ha a példamondat vagy a fordítása hibás vagy természetellenes.\n"
+    "A magyarázathoz, a dicsérethez és a kérdéshez NE nyúlj. A < > közötti jelöléseket hagyd meg.\n"
+    'Csak ezt a JSON-t add vissza: {"csere": [{"regi": "szó szerint kimásolt részlet", "uj": "a javított részlet"}]} '
+    '– ha minden jó: {"csere": []}')
+_PELDA_LEKTOR_ES = (
+    "Eres revisor de clases de idiomas. Recibes el mensaje que un profesor ha escrito a un niño de Primaria en clase de "
+    "idioma extranjero, y la gramática que el niño ya ha visto.\nCorrige solo esto:\n"
+    "1. si una FRASE DE EJEMPLO en el idioma extranjero usa gramática (tiempo verbal, forma, estructura) que NO está en la "
+    "gramática anterior ni en la de hoy: escribe en su lugar una frase sencilla y natural con LA MISMA palabra, con la "
+    "gramática ya conocida y con su traducción. Si la lista de gramática está vacía, omite este punto;\n"
+    "2. si la frase de ejemplo o su traducción al español de España es incorrecta o poco natural.\n"
+    "NO toques la explicación, los elogios ni la pregunta. Conserva las marcas entre < >.\n"
+    'Devuelve solo este JSON: {"csere": [{"regi": "fragmento copiado literalmente", "uj": "fragmento corregido"}]} '
+    '– si todo está bien: {"csere": []}')
+
+
+def _pelda_lektor(valasz: str, *, es: bool, idegen: str | None, evfolyam, tema: dict | None,
+                  korabbi: str, idokorlat: float) -> str:
+    """Nyelvórán a példamondatok csak ismert nyelvtant használjanak. Hiba vagy időhiány esetén marad az eredeti."""
+    if not TANITAS_UJ or idokorlat < 2.5 or not valasz:
+        return valasz
+    lathato, _, _, uj_szavak, _ = _parse_chat_markers(valasz)
+    # Csak akkor hívjuk (pénz + idő), ha új szó jött ÉS van mellette lefordított példamondat.
+    if "(" not in (lathato or "") or not uj_szavak:
+        return valasz
+    v = _lektor_hivas(_PELDA_LEKTOR_ES if es else _PELDA_LEKTOR_HU, {
+        "tanult_nyelv": idegen, "evfolyam": evfolyam, "mai_tema": (tema or {}).get("name"),
+        "mai_nyelvtan": [str(x) for x in ((tema or {}).get("nyelvtan") or [])],
+        "korabbi_nyelvtan": korabbi or "", "tanar_uzenete": valasz[:2500]}, idokorlat)
+    for c in ((v or {}).get("csere") or [])[:4]:
+        regi, uj = str((c or {}).get("regi") or ""), str((c or {}).get("uj") or "")
+        # csak rövid, biztosan megtalált részlet; a jelölők nem sérülhetnek
+        if (6 <= len(regi) <= 260 and 3 <= len(uj) <= 300 and valasz.count(regi) == 1
+                and re.findall(r"</?[A-Z]+", regi) == re.findall(r"</?[A-Z]+", uj)
+                and "FELADAT" not in regi and "VOCAB" not in regi):
+            valasz = valasz.replace(regi, uj, 1)
+            print(f"[PELDA-LEKTOR] {regi!r} -> {uj!r}", flush=True)
+    return valasz
+
+
 # ══ FELADAT-LEKTOR (2026-12-23, Sándor: „ezeket a hibákat kiszűrni, mert nagyon rosszak”) ══
 # Mielőtt a gyerek meglátná, egy külön, rövid hívás MEGOLDJA a feladatot, és szól, ha hibás:
 #   – választós: nincs jó válasz / több jó van / elgépelt szó / rossz nyelvű lehetőség → megírja jól;
@@ -14432,6 +14570,10 @@ def _feladat_lektor(feladat, reply_text: str, *, es: bool, idokorlat: float, gra
             **kozos, "tanar_uzenete": (reply_text or "")[-1200:],
             "kerdes": feladat.get("cim") or feladat.get("kerdes") or "", "lehetosegek": feladat.get("opciok")}, idokorlat)
         uj, k = _valaszt_lektor_beepit(feladat, v)
+        if TANITAS_UJ and tanitas_uj.kimasolhato(uj):
+            # A kérdésben szó szerint ott a jó gomb: gombok nélkül, beírva már jó kérdés.
+            print(f"[FELADAT-LEKTOR] a kerdesben ott a valasz, gombok nelkul: {uj.get('cim') or uj.get('kerdes')!r}", flush=True)
+            return None, k
         if v and v.get("hibas"):
             print(f"[FELADAT-LEKTOR] JAVITVA ({v.get('miert')}): {feladat.get('opciok')} -> {(uj or {}).get('opciok')}"
                   + (f" | kerdes: {k!r}" if k else ""), flush=True)
@@ -14465,6 +14607,14 @@ def _tablan_levo_feladat_blokk(history: list, es: bool) -> str:
     if not utolso:
         return ""
     f = utolso.get("feladat")
+    if not f:
+        # Ha közben csak segítséget kért (gombbal), az eredeti feladat még él.
+        for m in reversed(history or []):
+            if m.get("role") == "user" and not tanitas_uj.segitseg_fajta(m.get("content") or ""):
+                break
+            if m.get("role") == "assistant" and m.get("feladat"):
+                f = m["feladat"]
+                break
     adat = ""
     if isinstance(f, dict) and f:
         try:
@@ -14842,6 +14992,32 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
 _KORABBI_CACHE: dict = {}
 
 
+_KORABBI_NYT_CACHE: dict = {}
+
+
+def _korabbi_nyelvtan(subject: str, grade_num, language: str | None, current_topic_id, catalog: list) -> str:
+    """Csak a nyelvtan, amit a mai lecke ELŐTT már vettek (a példamondat-lektornak)."""
+    es = (_active_curriculum() or "HU").upper() == "ES"
+    kulcs = (subject, grade_num, language or "", str(current_topic_id or ""), es)
+    if kulcs not in _KORABBI_NYT_CACHE:
+        ki: list[str] = []
+        for g in range(1, max(1, int(grade_num or 1))):
+            try:
+                cur = _chat_load_curriculum(subject, str(g), language=language or None)
+                temak = (cur.get("topic_catalog") or []) if cur.get("found") else []
+            except Exception:
+                temak = []
+            for t in temak:
+                ki += [str(x) for x in (t.get("nyelvtan") or [])]
+        for t in catalog or []:
+            if str(t.get("id") or t.get("topic_id") or "") == str(current_topic_id or "") or \
+                    (t.get("name") and t.get("name") == current_topic_id):
+                break
+            ki += [str(x) for x in (t.get("nyelvtan") or [])]
+        _KORABBI_NYT_CACHE[kulcs] = "; ".join(dict.fromkeys(ki))[-2600:]
+    return _KORABBI_NYT_CACHE[kulcs]
+
+
 def _korabbi_tananyag_blokk(subject: str, grade_num: int, language: str | None,
                             current_topic_id: str, catalog: list, es: bool) -> str:
     kulcs = (subject, grade_num, language or "", current_topic_id, es)
@@ -14891,7 +15067,8 @@ def _korabbi_tananyag_blokk(subject: str, grade_num: int, language: str | None,
         return ""
     szoveg = "\n".join(reszek)
     if len(szoveg) > 3000:
-        szoveg = szoveg[:3000].rsplit(";", 1)[0] + " …"
+        # 12-25: eddig a VÉGÉT vágta le, vagyis épp a legutóbb tanult anyagot. A legrégebbi essen ki.
+        szoveg = "… " + szoveg[-3000:].split(";", 1)[-1].strip()
     if es:
         blokk = ("\n\n=== CONTENIDOS ANTERIORES (según el currículo; el niño los ha visto, pero puede que no los domine) ===\n"
                  + szoveg + "\nÚsalo así: puedes apoyarte en esto, pero antes compruébalo con una pregunta rápida; "
@@ -18131,6 +18308,7 @@ def child_chat(child_id: int):
 
     return render_template(
         "chat.html",
+        segito_gombok=(tanitas_uj.gombok((_active_curriculum() or "HU").upper() == "ES") if TANITAS_UJ else []),
         proba_lista=_proba_lista,
         proba_feladat=_proba_feladat,
         uj_felulet=_uj_felulet,
@@ -18474,6 +18652,8 @@ def child_chat_send(child_id: int):
     # a gyerek helyes válaszára is azt mondta: „mondd még egyszer a teljes feladatot”.
     system_prompt += _tablan_levo_feladat_blokk(
         history, (_active_curriculum() or "HU").upper() == "ES")
+    system_prompt += _tanitas_uj_blokk(grade_num, subject_label, user_text, history,
+                                       (_active_curriculum() or "HU").upper() == "ES")
     database.add_chat_message(session_id, "user", user_text)
 
     print(f"[HIST-DEBUG] history_len={len(history)}", flush=True)
@@ -18612,6 +18792,25 @@ def child_chat_send(child_id: int):
                 raw_reply = raw_reply.replace(_lk[0], _lk[1], 1)
         except Exception:
             logger.exception("Kerdes-lektor hiba (es)")
+
+    # KÖNNYEBB MEGÉRTÉS (12-25): példamondat csak ismert nyelvtannal; az épp megtanított szó helyett
+    # egy korábbit kérdezünk vissza; apró szöveghibák.
+    if TANITAS_UJ:
+        try:
+            _es_uj = (_active_curriculum() or "HU").upper() == "ES"
+            if is_foreign and language:
+                raw_reply = _pelda_lektor(
+                    raw_reply, es=_es_uj, idegen=language, evfolyam=grade_num, tema=current_topic_item,
+                    korabbi=_korabbi_nyelvtan(subject, grade_num, language, current_topic_id, catalog),
+                    idokorlat=min(4.0 if chat_mode == "voice" else 7.0, _maradek() - 12))
+                _regi_szavak = [(w["word_native"], w["word_foreign"]) for w in sorted(
+                    database.get_vocabulary(child_id, subject, language=language, topic_id=current_topic_id) or [],
+                    key=lambda w: w["id"])]
+                raw_reply = tanitas_uj.visszakerdezes(
+                    raw_reply, _parse_chat_markers(raw_reply)[3] or [], _regi_szavak, language, _es_uj)
+            raw_reply = tanitas_uj.aprojavito(raw_reply, _es_uj, bool(is_foreign))
+        except Exception:
+            logger.exception("Tanitas-uj hiba")
 
     _remember_fl_words(raw_reply)
     # A gyakorló feladatot a NYERS válaszból olvassuk ki, mielőtt a jelölők
@@ -22696,6 +22895,7 @@ def teszt_jelentes():
     szulo = database.get_parent_by_id(session["parent_id"]) or {}
     jelentes = _jelentes_nevek(database.szuloi_jelentes(session["parent_id"], napok=7))
     jelentes["mod"] = "heti"
+    _reszletek_levelbe(jelentes, session["parent_id"], 7, _szulo_level_nyelve(session["parent_id"]) == "es")
     targy, html, szoveg = level.keszit(
         jelentes, nyelv=g.lang if g.lang in ("hu", "es") else "hu",
         app_url=request.host_url.rstrip("/"),

@@ -1,0 +1,359 @@
+#5
+@t0
+S|A családom története|Megérti, hogy a múltat tárgyak, képek, elbeszélések őrzik.|A dédnagymama fényképe, egy régi oklevél, egy elmesélt történet: mind forrás.|Miből tudhatod meg, hogyan élt a dédszülőd?
+c|Milyen forrás?|tárgyi:régi érme,korsó;írásos:levél,krónika;szóbeli:nagymama elbeszélése
+v|Melyik a legrégibb a családban?|dédnagyapa;nagyapa;apa
+S|Időszámítás: Kr. e. és Kr. u.|Elhelyez évszámokat az időszalagon.|Kr. e. 500 régebbi, mint Kr. e. 100. Kr. u. 1000 kevésbé régi, mint Kr. u. 100.|Melyik volt korábban: Kr. e. 753 vagy Kr. e. 44?
+o|Róma alapítása a monda szerint: Kr. e. 753;Augustus uralmának kezdete: Kr. e. 27;a Nyugatrómai Birodalom bukása: Kr. u. 476;István király megkoronázása: Kr. u. 1000
+v|Melyik volt korábban?|Kr. e. 753;Kr. e. 44;Kr. u. 476
+S|Évszázadok|Megmondja, melyik századba tartozik egy évszám.|1241 → 13. század; 1000 → 10. század; 1001 → 11. század.|Melyik században volt 1526?
+szazad|évek: [1241, 1526, 1456, 1000]
+v|1526 melyik század?|16. század;15. század;17. század
+S|Történelmi korok|Sorba rakja a korokat.|őskor – ókor – középkor – újkor – jelenkor.|Melyik kor következik az ókor után?
+o|őskor;ókor;középkor;újkor;jelenkor
+korszak|—
+v|Mi a kódex?|kézzel írt, díszes könyv;katonai fegyver;régi pénz
+@t1
+S|Egyiptom: a Nílus ajándéka|Megérti, miért a folyó mellett lett birodalom.|A Nílus évente kiáradt, és termékeny iszapot hagyott. Az emberek csatornákat ástak: öntözéses földművelés.|Miért volt jó az áradás az egyiptomiaknak?
+okozat|párok: [[„a Nílus kiárad”,„termékeny iszap marad a földeken”],[„kevés eső esik”,„csatornákkal öntöznek”],[„hisznek a túlvilági életben”,„bebalzsamozzák a halottakat”]]
+p|fáraó=az uralkodó;piramis=a fáraó sírja;hieroglifa=képírás;írnok=írni tudó hivatalnok
+S|A görögök: Athén, Spárta, Olümpia|Összehasonlítja a két városállamot, és ismeri az olümpiai játékokat.|Athénban a polgárok népgyűlésen döntöttek; Spártában a katonai nevelés volt a legfontosabb. Olümpiai játékok: Kr. e. 776-tól, Zeusz tiszteletére.|Hol volt fontosabb a katonai nevelés?
+c|Athén vagy Spárta?|Athén:népgyűlés,színház,filozófusok;Spárta:szigorú katonai nevelés,egyszerű élet
+v|Kinek a tiszteletére rendezték az olümpiai játékokat?|Zeusznak;Marsnak;Julius Caesarnak
+S|A görög mondák és istenek|Megnevez isteneket, és ismeri a trójai faló történetét.|Zeusz: főisten. Pallasz Athéné: bölcsesség. Poszeidón: tenger. A trójai falóban görög katonák rejtőztek el.|Mit rejtett a trójai faló?
+p|Zeusz=a főisten;Poszeidón=a tenger istene;Pallasz Athéné=a bölcsesség istennője
+v|Mit rejtett a trójai faló?|görög katonákat;aranyat;élelmet
+S|Róma: a városból birodalom|Ismeri az alapítás mondáját, Caesart és Augustust.|Romulus és Remus mondája; Kr. e. 753. Julius Caesar hadvezér volt; Augustus lett az első császár.|Kik alapították a monda szerint Rómát?
+o|Romulus és Remus mondája, a város alapítása;Köztársaság: a szenátus vezet;Julius Caesar egyeduralma;Augustus, az első császár
+kivolt|nyomok: [„Meghódította Galliát.”, „Átlépte a Rubicon folyót.”, „Kr. e. 44-ben összeesküvők megölték.”], opciók: [„Julius Caesar”, „Nagy Sándor”, „Augustus”] (Julius Caesar)
+S|Rómaiak a mai Magyarországon|Tudja, hogy Pannónia római tartomány volt.|Aquincum (Budapest), Savaria (Szombathely), Sopianae (Pécs). A határ, a limes, a Duna mentén húzódott.|Hogy hívták a rómaiak a mai Dunántúlt magába foglaló tartományt?
+p|Aquincum=Budapest;Savaria=Szombathely;Sopianae=Pécs;Scarbantia=Sopron
+v|A Dunántúl római neve:|Pannónia;Dácia;Gallia
+@t2
+S|Az Ószövetség népe|Ismeri Ábrahámot, Mózest, Dávidot, Salamont.|A zsidó nép egy istenben hitt, miközben a szomszédai sokban. Mózes vezette ki őket Egyiptomból, és kapta a tízparancsolatot.|Miben különbözött a zsidó nép vallása a szomszédokétól?
+p|Mózes=a tízparancsolat;Dávid=legyőzte Góliátot;Salamon=bölcs király, felépítette a templomot
+v|Mit jelent az egyistenhit?|egy istenben hisznek;egy királyuk van;egy templomuk van
+S|Jézus élete és tanítása|Ismerteti Jézus életét a Biblia alapján.|A keresztények szerint Jézus Betlehemben született, Názáretben nőtt fel, tanított és gyógyított, Jeruzsálemben keresztre feszítették, és feltámadt. Fő tanítása a szeretet.|Hol született Jézus a Biblia szerint?
+o|Betlehemben megszületik.;Tanít és tanítványokat gyűjt.;Jeruzsálemben elítélik és keresztre feszítik.;A keresztények hite szerint feltámad.
+p|karácsony=Jézus születése;húsvét=Jézus feltámadása;pünkösd=a Szentlélek eljövetele
+S|A kereszténység terjedése|Követi az utat az üldözéstől az engedélyezésig.|A római császárok sokáig üldözték a keresztényeket. Constantinus 313-ban engedélyezte a vallást.|Melyik császár engedélyezte a kereszténységet?
+v|Melyik császár engedélyezte a kereszténységet 313-ban?|Constantinus;Nero;Augustus
+c|Ószövetség vagy Újszövetség?|Ószövetség:Mózes,Dávid;Újszövetség:Jézus,Péter és Pál
+S|Jelképek és szokások|Tisztelettel azonosítja a két vallás jelképeit.|Kereszt, hal, bárány: keresztény jelképek. Dávid-csillag, hétágú gyertyatartó (menóra): zsidó jelképek.|Melyik vallás jelképe a kereszt?
+c|Melyik vallás jelképe?|keresztény:kereszt,hal;zsidó:Dávid-csillag,menóra
+v|Hogyan beszélünk mások vallásáról?|tisztelettel;gúnyosan;sehogy, mert tilos
+@t3
+S|Élet a várban|Megnevezi a vár részeit és lakóit.|Várfal, bástya, kapu, lakótorony, ciszterna. A lovag esküt tett urának.|Mire való a ciszterna egy ostrom idején?
+p|bástya=védekezés;ciszterna=esővíz tárolása;kapu felvonóhíddal=bejárat védelme;lakótorony=a vár ura lakik benne
+v|Miért kellett ciszterna a várba?|hogy ostromkor is legyen víz;hogy fürödjenek benne a lovak;hogy szép legyen
+S|Földesúr és jobbágy|Megérti a jobbágy kötelességeit.|A jobbágy a földesúr földjén élt: robotot végzett, terményt és pénzt adott. Tizedet az egyháznak fizetett.|Mi volt a robot?
+v|Mi volt a robot?|ingyenmunka a földesúr földjén;egy gép;adó a királynak
+c|Kinek a feladata?|jobbágy:szántás,robot;földesúr:védelem,ítélkezés
+S|Kolostor és szerzetesek|Tudja, mit köszönhetünk a szerzeteseknek.|A bencések jelszava: „Imádkozzál és dolgozzál!” Iskolát, kórházat tartottak fenn, kódexet másoltak. Az egyetlen magyar alapítású szerzetesrend a pálos.|Melyik szerzetesrendet alapították magyarok?
+p|bencés=Pannonhalma;pálos=magyar alapítású rend;kódexmásoló=könyveket ír kézzel
+v|Melyik rendet alapították magyarok?|pálos;bencés;ferences
+S|A középkori város|Bemutatja a piacot, a céheket.|A céh azonos mesterséget űzők szervezete: inas → legény → mester. A város falakkal volt körülvéve, polgárai önkormányzatot választottak.|Milyen sorrendben lett valaki mester?
+o|inas;legény;mestermunka;mester
+i|A város polgárai választhattak bírót+;A céhben bárki tanulás nélkül mester lehetett-;A piac fontos árucserehely volt+
+S|Járvány és mindennapok|Összehasonlítja a középkori és a mai életet.|A 14. századi pestisjárványban Európa lakosságának nagyjából harmada meghalt; a betegség okát nem ismerték.|Miért terjedt gyorsan a járvány a városokban?
+okozat|párok: [[„szűk, szemetes utcák, patkányok”,„gyorsan terjed a pestis”],[„sokan meghalnak”,„kevés a munkáskéz”],[„nincs csatorna”,„szennyezett az ivóvíz”]]
+v|Mi segít ma egy járvány ellen, ami akkor még nem volt?|orvostudomány, védőoltás, tiszta víz;várfal;céh
+@t4
+S|Eredetmondák: Hunor, Magor, Emese|Különválasztja a mondát és a történeti tudást.|A krónikák szerint Hunor és Magor a csodaszarvast követte. A nyelvtudomány a magyar nyelvet a finnugor nyelvek közé sorolja.|Mi a különbség egy monda és egy történeti forrás között?
+c|Mondai elem vagy történeti adat?|monda:csodaszarvas,Emese álma;történeti adat:honfoglalás a 9. század végén,Árpád fejedelem
+v|Mi volt a vérszerződés?|a törzsfők szövetségkötése;egy csata;egy adó
+S|Honfoglalás|Ismeri az idejét, a vezetőjét és az útját.|A magyarok 895 körül, Árpád vezetésével, a Vereckei-hágón át érkeztek a Kárpát-medencébe. A kalandozások 955-ben, a vesztes augsburgi csata után megszűntek nyugaton.|Ki vezette a honfoglaló magyarokat?
+idorend|események: [[„Honfoglalás”,895],[„Az augsburgi csata”,955],[„István király megkoronázása”,1000],[„Tatárjárás”,1241]]
+v|Ki vezette a honfoglaló magyarokat?|Árpád;Attila;Géza
+S|Szent István, az államalapító|Megmagyarázza az államalapítás lépéseit.|1000-ben (vagy 1001 elején) királlyá koronázták. Vármegyéket szervezett ispánokkal, püspökségeket alapított, minden tíz falu építsen templomot.|Miért volt fontos a vármegyék megszervezése?
+okozat|párok: [[„István felveszi a kereszténységet és koronát kap”,„Magyarország elismert európai királyság lesz”],[„vármegyéket szervez”,„könnyebb kormányozni az országot”],[„tíz falunként templomot építtet”,„terjed a kereszténység”]]
+p|ispán=a vármegye vezetője;tized=az egyháznak járó adó;Géza fejedelem=István apja;Gizella=István felesége
+S|Szent László, Könyves Kálmán, III. Béla|Összeköti a királyokat a tetteikkel.|Szent László: szigorú törvények, lovagkirály. Könyves Kálmán: művelt, enyhébb törvények. III. Béla: gazdag, erős ország.|Miért nevezték Kálmánt Könyvesnek?
+v|Miért nevezték Kálmánt Könyvesnek?|mert művelt volt, sokat olvasott;mert könyvboltja volt;mert könyvet talált fel
+kivolt|nyomok: [„A mondában megmentett egy leányt a kun vitéztől.”, „Szigorú törvényekkel védte a tulajdont.”, „Szentté avatták.”], opciók: [„Szent László”, „Könyves Kálmán”, „IV. Béla”] (Szent László)
+S|Tatárjárás és újjáépítés|Elmondja 1241–42 eseményeit, és IV. Béla munkáját.|Muhi csata: 1241. A tatárok végigpusztították az országot. IV. Béla kővárakat építtetett, telepeseket hívott: „második honalapító”.|Miért hívják IV. Bélát második honalapítónak?
+o|A tatárok betörnek az országba.;A magyar sereg vereséget szenved Muhinál.;A tatárok 1242-ben kivonulnak.;IV. Béla kővárakat építtet, újjáépíti az országot.
+v|Miért épített IV. Béla kővárakat?|mert a tatárok a kővárakat nehezen tudták bevenni;mert olcsó volt a kő;mert szépek
+@t5
+S|Károly Róbert és az aranyforint|Megérti, hogyan erősítette meg az országot.|I. Károly legyőzte a tartományurakat, a bányákra építve értékálló aranyforintot veretett. 1335: visegrádi királytalálkozó.|Miért volt jó az értékálló pénz?
+v|Milyen pénzt veretett I. Károly?|aranyforintot;eurót;pengőt
+okozat|párok: [[„gazdag aranybányák”,„aranyforintot lehet verni”],[„értékálló pénz”,„fellendül a kereskedelem”],[„legyőzi a tartományurakat”,„megerősödik a királyi hatalom”]]
+S|Nagy Lajos és Zsigmond|Összeköti a két uralkodót a tetteivel.|Nagy Lajos: hódító hadjáratok, 1367: pécsi egyetem. Zsigmond: német-római császár is lett, a török ellen végvárakat épített.|Melyik városban alapította Nagy Lajos az első magyar egyetemet?
+c|Kihez kötődik?|Nagy Lajos:pécsi egyetem,hódító hadjáratok;Zsigmond:német-római császár,déli végvárrendszer
+v|Hol alapították az első magyar egyetemet 1367-ben?|Pécsett;Budán;Egerben
+S|Hunyadi János, a törökverő|Ismeri a nándorfehérvári diadalt.|1456: Hunyadi János és Kapisztrán János seregei megvédték Nándorfehérvárt. A déli harangszó emléke is ehhez kötődik.|Melyik évben volt a nándorfehérvári győzelem?
+video|nev: „nandorfehervar”
+v|A nándorfehérvári diadal éve:|1456;1526;1241
+p|Hunyadi János=a vár megmentője;Kapisztrán János=ferences szerzetes, keresztes sereget gyűjtött;Dugovics Titusz=a hagyomány szerint lerántotta a zászlós törököt
+S|Mátyás király|Bemutatja a hadsereget, az udvart, az igazságos királyt.|1458–1490. Fekete sereg: zsoldosok. Visegrádi és budai palota, Corvina könyvtár.|Mi volt a fekete sereg?
+kivolt|nyomok: [„Hunyadi János fia volt.”, „Fekete serege rettegett zsoldoshadsereg volt.”, „Híres könyvtára a Corvina.”], opciók: [„Mátyás király”, „Nagy Lajos”, „Zsigmond”] (Mátyás király)
+idorend|események: [[„Visegrádi királytalálkozó”,1335],[„A pécsi egyetem alapítása”,1367],[„Nándorfehérvári diadal”,1456],[„Mátyás király lesz”,1458]]
+v|Mi a Corvina?|Mátyás híres könyvtára;egy vár;egy hajó
+#6
+@t0
+S|A nagy felfedezők|Összeköti a felfedezőket az útjukkal.|Kolumbusz Kristóf 1492: Amerika. Vasco da Gama: Afrikát megkerülve Indiába. Magellán expedíciója elsőként hajózta körbe a Földet.|Hova akart eljutni Kolumbusz?
+p|Kolumbusz Kristóf=Amerika, 1492;Vasco da Gama=India Afrikát megkerülve;Magellán=a Föld körülhajózása
+v|Hova akart eljutni Kolumbusz?|Indiába (Ázsiába);Ausztráliába;Magyarországra
+S|Az Újvilág átalakulása|Érti a gyarmatosítás következményeit az őslakosokra.|Burgonya, kukorica, kakaó Európába; betegségek, fegyverek, rabszolgaság Amerikába.|Mi történt Amerika őslakosaival?
+c|Honnan származik?|Amerikából jött:burgonya,kukorica,kakaó;Európából vitték:ló,búza,himlő
+okozat|párok: [[„európai betegségek jelennek meg”,„rengeteg őslakos meghal”],[„cukornádültetvényeket hoznak létre”,„afrikai embereket hurcolnak el rabszolgának”],[„új kereskedelmi utak nyílnak”,„az óceánparti országok gazdagodnak meg”]]
+S|Manufaktúra, bank, tőzsde|Megérti a kapitalizmus alapfogalmait.|Céhben egy mester végig elkészíti a cipőt; a manufaktúrában mindenki egy részmunkát végez: gyorsabb, olcsóbb.|Miért olcsóbb a manufaktúra terméke?
+p|manufaktúra=kézi munka, munkamegosztással;részvény=tulajdonrész egy vállalkozásban;bérmunkás=fizetésért dolgozik;bank=betétet fogad, hitelt ad
+v|Miért gyorsabb a manufaktúra a céhnél?|mert felosztják a munkát;mert gépekkel dolgozik;mert éjjel is nyitva van
+S|Reformáció és katolikus megújulás|Ismeri Luthert, Kálvint, és hogy miért fontos az anyanyelv.|Luther 1517-ben közzétette 95 tételét. Az anyanyelvű istentisztelethez lefordították a Bibliát: iskolák, nyomdák jöttek létre.|Mi kezdődött 1517-ben?
+p|Luther Márton=evangélikus;Kálvin János=református;Pázmány Péter=katolikus megújulás Magyarországon
+v|Mi kezdődött 1517-ben?|a reformáció;a honfoglalás;az ipari forradalom
+idorend|események: [[„Kolumbusz eléri Amerikát”,1492],[„Luther 95 tétele”,1517],[„A vizsolyi Biblia”,1590]]
+@t1
+S|Mohács, 1526|Elmondja a csata okát, lefolyását, következményét.|II. Lajos kis serege vereséget szenvedett I. Szulejmán hadától; a király is meghalt.|Miért volt végzetes a mohácsi csata?
+video|nev: „mohacs”
+v|Ki volt a magyar király Mohácsnál?|II. Lajos;Mátyás;IV. Béla
+okozat|párok: [[„széthúzó nemesség, kevés pénz”,„gyenge hadsereg”],[„a király elesik”,„két királyt választanak”],[„1541: Buda török kézre kerül”,„három részre szakad az ország”]]
+S|Három részre szakadt ország|Megnevezi a három részt.|1541 után: királyi Magyarország (Habsburg), török hódoltság, Erdélyi Fejedelemség.|Melyik részhez tartozott Buda 1541 után?
+c|Melyik országrészhez tartozott?|királyi Magyarország:Pozsony,Sopron;török hódoltság:Buda,Pécs,Szeged;Erdélyi Fejedelemség:Gyulafehérvár,Kolozsvár
+v|Melyik évben foglalta el a török Budát?|1541;1526;1552
+S|Várháborúk hősei|Összeköti a várat a kapitányával.|Eger 1552: Dobó István. Szigetvár 1566: Zrínyi Miklós kitört a várból, és hősi halált halt. Kőszeg 1532: Jurisics Miklós.|Melyik várat védte Zrínyi Miklós 1566-ban?
+p|Dobó István=Eger, 1552;Zrínyi Miklós=Szigetvár, 1566;Jurisics Miklós=Kőszeg, 1532
+idorend|események: [[„Kőszeg ostroma”,1532],[„Buda elfoglalása”,1541],[„Eger ostroma”,1552],[„Szigetvár ostroma”,1566]]
+S|Erdély és Bocskai, Bethlen|Ismeri Erdély virágkorát.|Bocskai István a hajdúk élén harcolt a jogokért. Bethlen Gábor alatt virágzott Erdély: iskolák, kereskedelem, vallási türelem.|Kinek az uralma alatt volt Erdély aranykora?
+v|Erdély aranykora kinek az uralmához kötődik?|Bethlen Gábor;II. Lajos;Szulejmán
+i|Bethlen Gábor idején virágzott Erdély+;Erdélyben 1568-ban kimondták a szabad vallásgyakorlás elvét+;Bocskai a török szultán volt-
+S|Rákóczi-szabadságharc|Bemutatja a kuruc–labanc küzdelmet.|1703–1711: II. Rákóczi Ferenc a Habsburg-uralom ellen; jelszava: „Istennel a hazáért és a szabadságért”. A szatmári béke zárta le.|Kik voltak a labancok?
+c|Kuruc vagy labanc?|kuruc:Rákóczi Ferenc,Bercsényi Miklós;labanc:a Habsburg császár katonái,a császárhoz hű magyarok
+v|Meddig tartott a Rákóczi-szabadságharc?|1703–1711;1526–1541;1848–1849
+kivolt|nyomok: [„Édesanyja Zrínyi Ilona volt.”, „1703-ban szabadságharcot indított.”, „Rodostóban, száműzetésben halt meg.”], opciók: [„II. Rákóczi Ferenc”, „Bocskai István”, „Dobó István”] (II. Rákóczi Ferenc)
+@t2
+S|Élet a török uralom alatt|Bemutatja egy mezőváros életét.|Debrecen, Kecskemét: marhakereskedelem. Kétfelé adóztak: a töröknek és a magyar földesúrnak is.|Miért volt nehéz a hódoltságban élők helyzete?
+v|Mivel kereskedtek leginkább az alföldi mezővárosok?|szarvasmarhával;halakkal;arannyal
+okozat|párok: [[„kétfelé kell adót fizetni”,„elszegényednek a falvak”],[„rabszolgának hurcolják el az embereket”,„elnéptelenedik a vidék”],[„kell a hús a nyugati városoknak”,„virágzik a marhakereskedelem”]]
+S|Betelepülők|Tudja, kik és miért érkeztek a török kiűzése után.|1686: Buda visszafoglalása. Az elnéptelenedett vidékre németek (svábok), szlovákok, szerbek, románok költöztek.|Miért hívtak telepeseket?
+v|Melyik évben foglalták vissza Budát a töröktől?|1686;1541;1711
+i|A svábok német nyelvű telepesek voltak+;Magyarország a 18. században csak magyarok lakta ország volt-;A telepesek az elnéptelenedett vidékekre költöztek+
+S|Mária Terézia és II. József|Összeköti a rendeleteket az uralkodóval.|Mária Terézia: 1777, Ratio Educationis – az oktatás szabályozása. II. József: „kalapos király”, mert nem koronáztatta meg magát.|Miért hívták II. Józsefet kalapos királynak?
+v|Miért hívták II. Józsefet kalapos királynak?|mert nem koronáztatta meg magát;mert kalapos volt a mestersége;mert kopasz volt
+c|Kihez kötődik?|Mária Terézia:Ratio Educationis,jobbágyok terheinek szabályozása;II. József:türelmi rendelet,kalapos király
+S|A barokk világa|Felismeri a barokk jellemzőit.|Mozgalmas, díszes, aranyozott: Fertőd, Esterházy-kastély; Eger, Minorita templom.|Miről ismered fel a barokk templomot?
+c|Barokk vagy nem?|barokk:gazdag aranyozás,íves homlokzat,mennyezetfestmény;nem barokk:csupa sima üveg,rideg betonfal
+v|Hol van a híres barokk Esterházy-kastély?|Fertődön;Egerben;Visegrádon
+@t3
+S|Ipari forradalom|Megérti, mit változtatott meg a gőzgép.|James Watt tökéletesítette a gőzgépet (1769). Fonógép, gyár, vasút: tömegtermelés.|Mit hajtott a gőzgép?
+o|kézi szövés otthon;manufaktúra;gőzgéppel hajtott gyár;vasút szállítja az árut
+p|James Watt=a gőzgép tökéletesítése;George Stephenson=gőzmozdony;Thomas Edison=izzólámpa
+S|Gyerekek a gyárban|Összehasonlítja az akkori és a mai gyerekek életét.|Hatévesek is dolgoztak napi 12 órát. Ma a gyermekmunkát törvény tiltja, minden gyereknek joga van tanulni.|Miért alkalmaztak gyerekeket a gyárakban?
+v|Miért alkalmaztak gyerekeket?|mert kevesebbet fizettek nekik;mert jobban értettek hozzá;mert unatkoztak
+c|Akkor vagy ma (Európában)?|akkor:12 órás gyári munka 8 évesen,füstös munkásnegyed;ma:kötelező iskola,gyermekmunka tilalma
+S|A francia forradalom|Sorba rakja a fő eseményeket.|1789. július 14.: a Bastille ostroma. Jelszó: szabadság, egyenlőség, testvériség. Kivégzik a királyt, terror, majd Napóleon.|Mi volt a forradalom jelszava?
+o|A nép megostromolja a Bastille-t.;Kiadják az Emberi és polgári jogok nyilatkozatát.;Kivégzik XVI. Lajost.;Bonaparte Napóleon hatalomra jut.
+v|A francia forradalom jelszava:|szabadság, egyenlőség, testvériség;földet, füvet, vizet;oszd meg és uralkodj
+S|Napóleon|Ismeri felemelkedését és bukását.|1804: császár. 1812: az oroszországi hadjárat kudarca. 1815: Waterloo.|Hol szenvedett végső vereséget Napóleon?
+v|Hol szenvedett végső vereséget Napóleon?|Waterloonál;Mohácsnál;Párizsban
+idorend|események: [[„A Bastille ostroma”,1789],[„Napóleon császár lesz”,1804],[„Waterloo”,1815]]
+@t4
+S|A reformkor és Széchenyi|Összeköti Széchenyit az alkotásaival.|1825: felajánlja egy évi jövedelmét a Magyar Tudományos Akadémiára. Lánchíd, gőzhajózás, Hitel című könyv.|Mit alapított Széchenyi felajánlása?
+p|Lánchíd=Pest és Buda összekötése;Akadémia=a tudomány és a nyelv ápolása;Hitel=könyv a gazdaság megújításáról
+v|Ki nevezte Széchenyit „a legnagyobb magyarnak”?|Kossuth Lajos;Petőfi Sándor;Ferenc József
+S|1848. március 15.|Sorba rakja a nap eseményeit.|Pilvax kávéház → Landerer-nyomda: 12 pont, Nemzeti dal cenzúra nélkül → gyűlés a Múzeumnál → Táncsics kiszabadítása.|Hol nyomtatták ki a 12 pontot?
+o|A márciusi ifjak a Pilvaxban találkoznak.;Kinyomtatják a 12 pontot és a Nemzeti dalt.;Nagygyűlés a Nemzeti Múzeumnál.;Kiszabadítják Táncsics Mihályt.
+v|Mit jelent, hogy cenzúra nélkül nyomtattak?|előzetes engedély nélkül;színesben;ingyen
+S|Szabadságharc 1848–49|Ismeri a kormányt, a hadvezéreket, a véget.|Miniszterelnök: Batthyány Lajos. Kossuth szervezte a honvédséget. Görgei, Bem, Klapka. 1849. augusztus: Világos, orosz segítséggel győzött a császár.|Melyik ország segített a császárnak?
+p|Batthyány Lajos=az első felelős miniszterelnök;Kossuth Lajos=a honvédelem szervezője, kormányzó;Bem József=az erdélyi sereg vezére;Görgei Artúr=a fővezér
+v|Miért bukott el a szabadságharc?|a császár orosz segítséget kapott;elfogyott a papír;mindenki hazament
+S|Megtorlás és kiegyezés|Elmondja, mi történt 1849 és 1867 között.|1849. október 6.: aradi vértanúk, Batthyány kivégzése. 1867: kiegyezés Ausztriával; Deák Ferenc, a haza bölcse.|Mire emlékezünk október 6-án?
+v|Mire emlékezünk október 6-án?|az aradi vértanúkra;az államalapításra;a honfoglalásra
+idorend|események: [[„Forradalom Pesten”,1848],[„Világosi fegyverletétel”,1849],[„Kiegyezés”,1867]]
+kivolt|nyomok: [„A haza bölcsének nevezték.”, „Higgadt politikus volt.”, „Fő szerepe volt a kiegyezésben.”], opciók: [„Deák Ferenc”, „Kossuth Lajos”, „Táncsics Mihály”] (Deák Ferenc)
+#7
+@t0
+S|Nemzetállamok|Megérti a nemzeti eszmét két példán.|Olaszország 1861-ben, Németország 1871-ben egyesült.|Mit jelent, hogy egy nemzet egy államban akar élni?
+p|Olaszország egyesítése=Garibaldi, Cavour;Németország egyesítése=Bismarck
+v|Mikor jött létre az egységes Német Császárság?|1871;1848;1914
+S|Eszmék: liberalizmus, konzervativizmus, szocializmus|Tárgyilagosan jellemzi az irányzatokat.|Liberalizmus: egyéni szabadság. Konzervativizmus: hagyomány, lassú változás. Szocializmus: a munkások helyzetének javítása, egyenlőség.|Melyik eszme hangsúlyozza a hagyományt?
+p|liberalizmus=az egyén szabadsága;konzervativizmus=hagyomány és fokozatos változás;szocializmus=társadalmi egyenlőség;nacionalizmus=a nemzet elsődlegessége
+v|Melyik eszme hangsúlyozza a hagyomány megőrzését?|konzervativizmus;szocializmus;liberalizmus
+S|Gyarmatbirodalmak|Érti a nagyhatalmi versengést.|Nagy-Britanniáé volt a legnagyobb gyarmatbirodalom. A gyarmatok nyersanyagot és piacot adtak.|Miért kellettek a gyarmatok?
+okozat|párok: [[„a gyáraknak nyersanyag kell”,„gyarmatokat szereznek”],[„Németország későn kap gyarmatokat”,„nő a feszültség a nagyhatalmak között”],[„fegyverkeznek az országok”,„szövetségi rendszerek alakulnak”]]
+c|Mit jelentett a gyarmat?|a gyarmatosítónak:nyersanyag,új piac;a helyi népnek:kizsákmányolás,önállóság elvesztése
+S|A munkások helyzete|Megmagyarázza, miért alakultak szakszervezetek.|Napi 12–14 óra munka, alacsony bér. A szakszervezet együtt tárgyal a jobb feltételekért.|Miért erősebb a szakszervezet, mint egy munkás egyedül?
+v|Mire való a szakszervezet?|a dolgozók érdekvédelmére;gépek javítására;adószedésre
+i|A szakszervezet a dolgozók érdekeit védi+;A sztrájk a munka közös beszüntetése+;A 19. században mindenkinek járt fizetett szabadság-
+@t1
+S|A dualizmus rendszere|Megnevezi a közös ügyeket.|1867–1918: Osztrák–Magyar Monarchia. Közös: külügy, hadügy, és az ezeket fedező pénzügy. Uralkodó: Ferenc József.|Melyek voltak a közös ügyek?
+c|Közös ügy vagy önálló magyar ügy?|közös:külügy,hadügy;önálló:oktatás,igazságszolgáltatás
+v|Ki volt az uralkodó?|Ferenc József;Mátyás;Kossuth Lajos
+S|Ipar, vasút, feltalálók|Összeköti a találmányt és a feltalálót.|Bláthy, Déri, Zipernowsky: transzformátor (1885). Puskás Tivadar: telefonhírmondó. Kandó Kálmán: villanymozdony. Ganz-gyár.|Kik alkották meg a transzformátort?
+p|Bláthy, Déri, Zipernowsky=transzformátor;Puskás Tivadar=telefonhírmondó;Kandó Kálmán=villanymozdony;Bánki Donát, Csonka János=karburátor
+v|Mit alkotott Kandó Kálmán?|villanymozdonyt;telefont;repülőt
+S|Budapest világváros|Ismeri a város kiépülését.|1873: Pest, Buda, Óbuda egyesül. Országház, Andrássy út, 1896: földalatti vasút.|Melyik három városból lett Budapest?
+v|Mely városok egyesültek 1873-ban?|Pest, Buda, Óbuda;Pest, Vác, Eger;Buda, Szentendre, Gödöllő
+idorend|események: [[„Kiegyezés”,1867],[„Budapest egyesítése”,1873],[„Millennium, földalatti vasút”,1896]]
+S|Millennium és társadalom|Bemutatja az ünneplést és az ellentéteket.|1896: a honfoglalás ezredik évfordulója. Közben másfél millió ember vándorolt ki Amerikába a szegénység miatt.|Miért vándoroltak ki sokan?
+okozat|párok: [[„kevés föld, szegénység”,„sokan kivándorolnak Amerikába”],[„1000 éves a honfoglalás”,„millenniumi ünnepségek”],[„gyárak épülnek a városban”,„falusiak költöznek a városba”]]
+v|Mit ünnepeltek 1896-ban?|a honfoglalás ezeréves évfordulóját;a kiegyezést;Trianont
+@t2
+S|A háború kitörése|Megkülönbözteti a kiváltó eseményt és a mélyebb okokat.|1914. június 28., Szarajevó: Ferenc Ferdinánd meggyilkolása. Mélyebb ok: nagyhatalmi versengés, fegyverkezés, szövetségek.|Mi volt a háború közvetlen kiváltó oka?
+c|Kiváltó esemény vagy mélyebb ok?|kiváltó esemény:a szarajevói merénylet;mélyebb ok:fegyverkezési verseny,gyarmati ellentétek,katonai szövetségek
+c|Melyik szövetség?|antant:Franciaország,Nagy-Britannia,Oroszország;központi hatalmak:Németország,Osztrák–Magyar Monarchia
+S|Állóháború és hátország|Megérti a lövészárok-háború és az otthon maradottak terheit.|Géppuska, mérges gáz, tank; hónapokig alig mozdult a front. Otthon jegyrendszer, a nők vették át a férfiak munkáját.|Miért nem haladt előre a front?
+v|Miért alakult ki állóháború?|a géppuska és a lövészárok miatt a védekezés erősebb volt;mert elfogytak a katonák;mert tél volt
+p|front=a harcok vonala;hátország=az otthon maradt lakosság;hadigazdaság=a termelés a háborút szolgálja
+S|Forradalmak, összeomlás|Sorba rakja 1917–1919 eseményeit.|1917: Lenin és a bolsevikok hatalomátvétele. 1918. ősz: vereség, őszirózsás forradalom, Károlyi Mihály. 1919: Tanácsköztársaság, Kun Béla.|Mi történt Oroszországban 1917-ben?
+o|Lenin hatalomátvétele Oroszországban;az őszirózsás forradalom Magyarországon;a Tanácsköztársaság kikiáltása;Horthy Miklóst kormányzóvá választják
+v|Ki vezette az orosz bolsevikokat 1917-ben?|Lenin;Ferenc József;Clemenceau
+S|Trianon|Ismeri a békediktátum következményeit.|1920. június 4. Az ország területének kétharmadát elveszítette, több mint hárommillió magyar került az új határokon túlra.|Mekkora területet veszített el Magyarország?
+v|Mikor írták alá a trianoni békediktátumot?|1920. június 4.;1914. június 28.;1918. november 3.
+okozat|párok: [[„a területek kétharmadának elvesztése”,„elvesznek bányák, erdők, vasutak”],[„új határok”,„családok szakadnak szét”],[„menekültek érkeznek”,„sokan vagonokban laknak”]]
+i|Az új határokon túlra több mint hárommillió magyar került+;A döntést népszavazás előzte meg minden területen-;A békediktátumot 1920. június 4-én írták alá+
+@t3
+S|Sztálin Szovjetuniója|Megérti a totális állam eszközeit.|Államosítás, személyi kultusz, GULAG: kényszermunkatáborok, kitalált vádak alapján elítélt emberek milliói.|Mi volt a GULAG?
+v|Mi volt a GULAG?|kényszermunkatáborok rendszere;egy párt;egy folyó
+p|személyi kultusz=a vezető istenítése;államosítás=a magántulajdon elvétele az állam javára;cenzúra=a tiltott gondolatok kiszűrése
+S|Hitler hatalomra jutása|Okokat sorol, és ismeri a dátumot.|Gazdasági válság, munkanélküliség, a vesztes háború sérelmei. 1933: Hitler kancellár.|Milyen okok segítették Hitlert?
+okozat|párok: [[„gazdasági világválság, munkanélküliség”,„sokan a gyors megoldást ígérőkre szavaznak”],[„betiltják a többi pártot”,„egypárti diktatúra”],[„faji gyűlölet hirdetése”,„a zsidók jogfosztása”]]
+v|Melyik évben jutott hatalomra Hitler?|1933;1920;1945
+S|A diktatúra ismertetőjegyei|Összehasonlítja a demokráciát és a diktatúrát.|Diktatúra: egy párt, nincs szabad sajtó, titkosrendőrség. Demokrácia: több párt, szabad választás, független bíróság.|Honnan tudod, hogy egy ország diktatúra?
+c|Demokrácia vagy diktatúra?|demokrácia:szabad választás,több párt,szabad sajtó;diktatúra:egyetlen párt,titkosrendőrség,cenzúra
+v|Mi NEM jellemző a diktatúrára?|szabad sajtó;titkosrendőrség;egyetlen párt
+S|A propaganda|Felismeri a manipuláció eszközeit.|Plakátok, tömeggyűlések, a rádió ugyanazt ismétli; ellenségkép.|Miért ismételnek egy üzenetet újra meg újra?
+v|Melyik mondat propaganda?|Minden bajért ŐK a hibásak!;Tegnap 12 fok volt.;A vonat 8-kor indul.
+i|Az ismétlés a propaganda egyik eszköze+;A propaganda gyakran ellenséget nevez meg+;A propaganda mindig több oldalt mutat be-
+@t4
+S|Talpra állás Trianon után|Ismeri Bethlen István szerepét.|Konszolidáció: 1927-ben új pénz, a pengő. Bethlen István miniszterelnök 1921–1931.|Mi lett az új pénz neve?
+v|Az új pénz neve 1927-től:|pengő;forint;korona
+p|Horthy Miklós=kormányzó;Bethlen István=miniszterelnök;Klebelsberg Kuno=kultuszminiszter
+S|Iskolák és tudomány|Bemutatja Klebelsberg és Szent-Györgyi munkáját.|Klebelsberg: több ezer népiskolai tanterem és tanítói lakás. Szent-Györgyi Albert 1937-ben Nobel-díjat kapott, a C-vitamin kutatásáért is.|Mit köszönhetünk Klebelsbergnek?
+kivolt|nyomok: [„Szegeden kutatott.”, „A paprikából nyerte ki a C-vitamint.”, „1937-ben Nobel-díjat kapott.”], opciók: [„Szent-Györgyi Albert”, „Klebelsberg Kuno”, „Kandó Kálmán”] (Szent-Györgyi Albert)
+v|Mit építtetett Klebelsberg Kuno falun és tanyán?|népiskolákat;várakat;gyárakat
+S|Társadalom és ellentétek|Összehasonlítja a gazdagok és szegények életét, és ismeri a numerus clausust.|Hárommillió szegényparaszt; Budapesten autók, mozik. 1920: a numerus clausus törvény korlátozta a zsidó fiatalok egyetemi felvételét.|Mi volt a numerus clausus?
+c|Ki hogyan élt?|jómódú polgár:autó,telefon,mozi;szegényparaszt:föld nélküli munka,földes padlós ház
+v|A numerus clausus…|korlátozta a zsidó fiatalok egyetemi felvételét;ingyenes iskolát adott;új pénzt vezetett be
+S|Revízió|Megérti a külpolitika célját és árát.|Cél: a határok módosítása. 1938–1941: területek térnek vissza Németország és Olaszország támogatásával, ami a háború felé vitte az országot.|Mi volt a revíziós politika kockázata?
+okozat|párok: [[„cél a területek visszaszerzése”,„közeledés Németországhoz”],[„német segítséggel visszakapott területek”,„elköteleződés Németország mellett”],[„szövetség a háborúra készülő Németországgal”,„az ország belesodródik a háborúba”]]
+idorend|események: [[„Trianon”,1920],[„A pengő bevezetése”,1927],[„Szent-Györgyi Nobel-díja”,1937],[„Az első bécsi döntés”,1938]]
+@t5
+S|A háború menete|Sorba rakja a fordulópontokat.|1939. szeptember 1.: Németország megtámadja Lengyelországot. 1941: Pearl Harbor. 1943: Sztálingrád. 1944: normandiai partraszállás. 1945: vége.|Mikor és mivel kezdődött a háború?
+idorend|események: [[„Lengyelország megtámadása”,1939],[„Pearl Harbor”,1941],[„Sztálingrád vége”,1943],[„Normandiai partraszállás”,1944],[„A háború vége”,1945]]
+c|Melyik oldal?|tengelyhatalmak:Németország,Olaszország,Japán;szövetségesek:Nagy-Britannia,Szovjetunió,Egyesült Államok
+S|Magyarország a háborúban|Ismeri a Don-kanyart, a német megszállást, a nyilas uralmat.|1941: belépés. 1943. január: a 2. magyar hadsereg katasztrófája a Donnál. 1944. március 19.: német megszállás. Október: nyilas hatalomátvétel.|Mi történt a Donnál 1943-ban?
+o|Magyarország belép a háborúba.;A 2. magyar hadsereg veresége a Donnál.;A németek megszállják az országot.;A nyilasok átveszik a hatalmat.
+v|Mikor szállták meg a németek Magyarországot?|1944. március 19.;1939. szeptember 1.;1945. május 8.
+S|A holokauszt|Tisztelettel, pontosan beszél az áldozatokról.|Mintegy hatmillió zsidó embert gyilkoltak meg, köztük több mint félmillió magyarországi áldozatot; roma embereket is üldöztek és öltek meg. Az auschwitzi haláltábor a jelképe.|Miért fontos emlékezni a holokausztra?
+v|Mi volt Auschwitz?|haláltábor;hadihajó;békeszerződés
+o|jogfosztás, törvények;sárga csillag kötelező viselése;gettó;deportálás haláltáborba
+S|Embermentők|Példát mond a bátorságra.|Raoul Wallenberg svéd diplomata védőútlevelekkel ezreket mentett meg. Salkaházi Sára rendi nővér menekülteket bújtatott, ezért megölték.|Mit kockáztattak az embermentők?
+p|Raoul Wallenberg=védőútlevelek;Salkaházi Sára=menekültek bújtatása;Apor Vilmos püspök=a menekült nők védelme Győrben
+skala|állítások: „Aki látja az igazságtalanságot, annak szólnia kell.” „Egy ember is sokat tehet.”
+S|A háború mérlege|Megérti az atombomba és a béke jelentését.|1945. augusztus: Hirosima, Nagaszaki. Több mint 60 millió áldozat, többségük civil.|Miért alapították meg az ENSZ-t?
+v|Miért jött létre 1945-ben az ENSZ?|a béke megőrzésére;új háború indítására;kereskedésre
+i|Az áldozatok többsége civil volt+;Az atombombát Európában vetették be-;Az ENSZ célja a béke megőrzése+
+@t6
+S|Kétpólusú világ|Megnevezi a két szuperhatalmat és a katonai szövetségeket.|USA és Szovjetunió. NATO (1949) és Varsói Szerződés (1955). Hidegháború: fegyverkezés, nagy közvetlen háború nélkül.|Miért hívják „hideg” háborúnak?
+c|Melyik tömb?|nyugati:Egyesült Államok,NATO,Nyugat-Németország;keleti:Szovjetunió,Varsói Szerződés,Kelet-Németország
+v|Miért „hideg” a hidegháború?|a két nagyhatalom nem harcolt közvetlenül egymással;télen volt;Szibériában zajlott
+S|A megosztott Berlin|Ismeri a berlini fal történetét.|1961: egyik napról a másikra fal épül. 1989. november 9.: leomlik.|Miért építették a falat?
+v|Miért épült a berlini fal?|hogy a keletnémetek ne menjenek át nyugatra;árvízvédelemnek;műemléknek
+idorend|események: [[„A NATO megalakul”,1949],[„A berlini fal felépül”,1961],[„Az első ember a Holdon”,1969],[„Leomlik a berlini fal”,1989]]
+S|Válságok és űrverseny|Összeköti a helyszíneket az eseményekkel.|Korea: háború 1950–53. Kuba: rakétaválság 1962. Gagarin 1961: az első ember az űrben. Armstrong 1969: Hold.|Ki volt az első ember az űrben?
+p|Jurij Gagarin=az első ember az űrben;Neil Armstrong=az első ember a Holdon;kubai válság=szovjet rakéták Amerika közelében
+v|Ki járt először a Holdon?|Neil Armstrong;Jurij Gagarin;Farkas Bertalan
+S|Izrael és a gyarmatok felszabadulása|Tárgyilagosan ismeri a változásokat.|1947: India független, Gandhi erőszakmentes harca. 1948: Izrael állam megalakulása, azóta tartó közel-keleti konfliktus.|Milyen eszközzel harcolt Gandhi?
+v|Milyen módon harcolt Gandhi?|erőszakmentesen;tankokkal;atombombával
+i|Gandhi erőszakmentesen harcolt+;India 1947-ben lett független+;Izrael állam 1848-ban alakult-
+#8
+@t0
+S|1945 után: romok és megszállás|Bemutatja a háború utáni helyzetet.|Lerombolt hidak, éhezés, infláció: 1946. augusztus 1-jén jött a forint. Malenkij robot: több százezer embert hurcoltak a Szovjetunióba.|Mi volt a malenkij robot?
+v|Mi volt a malenkij robot?|elhurcolás szovjet kényszermunkára;könnyű házimunka;egy gép
+okozat|párok: [[„elértéktelenedik a pengő”,„bevezetik a forintot”],[„szovjet megszállás”,„a kommunisták erős támogatást kapnak”],[„kollektív bűnösség elve”,„németek kitelepítése”]]
+S|A diktatúra kiépítése|Sorba rakja a lépéseket.|1945: szabad választás, a kisgazdák győznek. „Szalámitaktika”. 1948: a pártok egyesítése. 1949: egypárti választás, új alkotmány.|Ki győzött az 1945-ös választáson?
+o|A kisgazdák nyerik az 1945-ös választást.;A kommunisták lépésről lépésre félreállítják a többi pártot.;Egyesül a két munkáspárt.;Egypártrendszer, új alkotmány.
+v|Mi a „szalámitaktika”?|az ellenfelek szeletenkénti eltávolítása;húsipari újítás;élelmiszerosztás
+S|A Rákosi-korszak|Ismeri az elnyomás eszközeit.|ÁVH, koncepciós perek, Recsk, kitelepítés, padlássöprés, személyi kultusz.|Mi volt az ÁVH?
+p|ÁVH=politikai rendőrség;padlássöprés=a termény erőszakos elvétele;Recsk=kényszermunkatábor;koncepciós per=kitalált vádak alapján folytatott per
+v|Mit jelent a „padlássöprés”?|elvették a parasztok terményét;nagytakarítás;tetőjavítás
+S|Mindennapok|Elképzeli az akkori életet, és kérdez a nagyszülőktől.|Békekölcsön, sorban állás, csengőfrász: félelem az éjszakai csengetéstől. Mindszenty bíborost életfogytiglanra ítélték.|Mit jelent a „csengőfrász”?
+v|Mi a „csengőfrász”?|félelem, hogy éjjel érted jön a rendőrség;rossz ajtócsengő;iskolai csengő
+i|A békekölcsönt sokan kényszerből jegyezték+;Az egyházi iskolák többségét államosították+;Mindenki szabadon bírálhatta Rákosit-
+@t1
+S|1956. október 23.|Sorba rakja a nap eseményeit.|Délután: diákfelvonulás a Bem térre → este tömeg a Kossuth téren → még aznap este ledöntik a Sztálin-szobrot, és fegyveres harc kezdődik a Rádiónál (nagyjából egy időben).|Mi volt a forradalom jelképe?
+o|A diákok a Bem térre vonulnak.;Tömeg gyűlik a Parlamentnél.;Este ledöntik a Sztálin-szobrot, a Rádiónál fegyveres harc kezdődik.;Másnapra Nagy Imre lesz a miniszterelnök.
+v|Mi lett a forradalom jelképe?|a lyukas zászló;a vörös csillag;a kalapács
+S|Leverés és megtorlás|Elmondja, mi történt november 4. után.|1956. november 4.: szovjet támadás. Kb. 200 ezer ember menekült el. Nagy Imrét 1958-ban kivégezték.|Mi történt november 4-én?
+v|Mi történt 1956. november 4-én?|szovjet csapatok megtámadták Budapestet;szabad választás volt;leomlott a berlini fal
+p|Nagy Imre=a forradalom miniszterelnöke;Mansfeld Péter=fiatalon kivégzett forradalmár;Kádár János=szovjet támogatással átvette a hatalmat
+S|A Kádár-korszak|Két oldalról mutatja be.|„Aki nincs ellenünk, az velünk van.” Hétvégi telek, Trabant, teljes foglalkoztatás; de nem volt szabad sajtó, több párt, szabad választás.|Mi javult, és mi hiányzott?
+c|Mi jellemezte?|volt:gulyáskommunizmus,Trabant,háztáji;nem volt:szabad választás,szabad sajtó
+v|Mit jelent a három T?|támogatott, tűrt, tiltott;tej, tojás, túró;tank, tüzér, toborzás
+S|A rendszerváltoztatás|Sorba rakja 1989–90 eseményeit.|1989. június 16.: Nagy Imre újratemetése. Szeptember: határnyitás. Október 23.: a köztársaság kikiáltása. 1990 tavasza: szabad választás. 1991: az utolsó szovjet katona távozik.|Mikor volt az első szabad választás a rendszerváltoztatáskor?
+o|Nagy Imre újratemetése;a határ megnyitása a keletnémetek előtt;a köztársaság kikiáltása;az első szabad választás;az utolsó szovjet katona távozása
+p|Antall József=az első szabadon választott kormány vezetője;Göncz Árpád=köztársasági elnök
+S|NATO és Európai Unió|Tudja a két csatlakozás évét.|1999: NATO. 2004. május 1.: Európai Unió.|Melyik évben lettünk az EU tagjai?
+v|Mikor csatlakozott Magyarország az Európai Unióhoz?|2004;1999;1989
+idorend|események: [[„Forradalom és szabadságharc”,1956],[„A köztársaság kikiáltása”,1989],[„NATO-tagság”,1999],[„EU-tagság”,2004]]
+@t2
+S|Határon túli magyarok|Megnevezi, hol élnek nagyobb magyar közösségek.|Erdély (Románia), Felvidék (Szlovákia), Vajdaság (Szerbia), Kárpátalja (Ukrajna).|Melyik országban van Erdély?
+p|Erdély=Románia;Felvidék=Szlovákia;Vajdaság=Szerbia;Kárpátalja=Ukrajna
+v|Hol élnek a legtöbben a határon túli magyarok közül?|Erdélyben;Kárpátalján;Vajdaságban
+S|Kisebbségi lét|Megérti, miért fontos az anyanyelvű iskola.|Iskola, színház, újság magyarul: így marad meg a nyelv és a kultúra.|Miért fontos az anyanyelvi oktatás?
+c|Segíti vagy gyengíti a közösséget?|segíti:anyanyelvű iskola,saját színház,népszokások;gyengíti:tiltott nyelvhasználat,elköltözés
+i|A kétnyelvű helységtábla a kisebbség jogainak jele lehet+;A kisebbségnek nem lehet saját iskolája-;Az anyanyelvű színház segít megőrizni a nyelvet+
+S|Nemzetiségek Magyarországon|Megnevez hazai nemzetiségeket.|13 elismert nemzetiség: roma, német, szlovák, horvát, román, szerb, szlovén és mások.|Mondj három hazai nemzetiséget!
+v|Hány elismert nemzetiség él Magyarországon?|13;3;50
+p|német=Pilisvörösvár, sváb hagyományok;horvát=mohácsi busójárás (sokácok);szlovák=Békéscsaba;szlovén=Szentgotthárd környéke
+S|Roma közösség és együttélés|Tisztelettel ismerteti a kultúrát, és felismeri az előítéletet.|Zenészek, kézművesek, írók, tudósok; a roma holokauszt emléknapja augusztus 2.|Mi az előítélet?
+v|Mi az előítélet?|ítélet valakiről, mielőtt megismernénk;bírósági döntés;udvarias vélemény
+skala|állítások: „Az embert a tettei alapján kell megítélni.” „Mindenkinek vannak előítéletei, de lehet ellenük tenni.”
+@t3
+S|Agrártársadalom|Megérti a letelepedés hatását.|Gyűjtögetés, vadászat → növénytermesztés, háziasítás → falu, élelemfelesleg → városok.|Miért tudott több ember megélni a földművelésből?
+o|gyűjtögetés és vadászat;növénytermesztés, állattenyésztés;állandó falvak;városok és mesterségek
+okozat|párok: [[„élelemfelesleg keletkezik”,„nem mindenkinek kell földet művelnie”],[„pestisjárvány”,„hirtelen csökken a népesség”],[„fejlődik az orvostudomány”,„népességrobbanás”]]
+S|Ipari és fogyasztói társadalom|Összehasonlítja a három társadalmat.|Agrár: család együtt termel. Ipari: gyár, nagyváros. Fogyasztói: vásárlás, reklám, szolgáltatás.|Melyik társadalomban élünk ma?
+c|Melyik társadalom?|agrár:önellátó gazdaság,nagycsalád a földön;ipari:gyári munka,vasút;fogyasztói:bevásárlóközpont,reklám
+v|Mi a szolgáltatás?|például a fodrász vagy a tanár munkája;a búza termesztése;a szénbányászat
+S|Népesség: öregedés, migráció|Értelmez egy egyszerű korfát.|Széles alap: sok gyerek. Szűk alap: kevés gyerek, öregedő társadalom. Magyarország népessége csökken.|Mit mutat, ha a korfa alul keskeny?
+v|A korfa alul keskeny. Mit jelent?|kevés gyerek születik;sok gyerek születik;nincsenek idősek
+p|bevándorlás=beköltöznek az országba;kivándorlás=elköltöznek az országból;urbanizáció=nő a városok lakossága
+S|Női szerepek, család változása|Összehasonlítja a múlt és jelen lehetőségeit.|Magyarországon a nők 1895-től iratkozhattak be egyes egyetemi karokra. Hugonnai Vilma volt az első magyar orvosnő.|Ki volt az első magyar orvosnő?
+v|Ki volt az első magyar orvosnő?|Hugonnai Vilma;Zrínyi Ilona;Mária Terézia
+i|Hugonnai Vilma volt az első magyar orvosnő+;Ma nők és férfiak egyaránt választhatnak+;A nők mindig járhattak egyetemre-
+@t4
+S|Az athéni demokrácia|Ismeri a népgyűlést és a korlátait.|Periklész korában a szabad felnőtt férfi polgárok szavaztak; nők, rabszolgák, bevándorlók nem.|Kik nem szavazhattak Athénban?
+c|Szavazhatott Athénban?|igen:szabad athéni férfi;nem:nő,rabszolga,bevándorló
+v|Ki volt az athéni demokrácia híres vezetője?|Periklész;Napóleon;Caesar
+S|Hatalmi ágak|Összeköti a három hatalmi ágat a feladatával.|Törvényhozó: országgyűlés. Végrehajtó: kormány. Bírói: bíróságok. Külön kell őket választani, hogy senki ne kapjon túl nagy hatalmat.|Melyik hatalmi ág hoz törvényeket?
+p|törvényhozó=országgyűlés;végrehajtó=kormány;bírói=bíróságok
+v|Miért kell szétválasztani a hatalmi ágakat?|hogy senki se kapjon túl nagy hatalmat;hogy több épület legyen;hogy gyorsabb legyen
+S|Választás és alkotmány|Érti az általános, egyenlő, titkos választást.|Titkos: senki nem tudja, kire szavaztál. Egyenlő: mindenkinek egy szavazata van. Magyarország Alaptörvénye 2012. január 1-jétől hatályos.|Miért fontos, hogy titkos legyen a szavazás?
+p|titkos=nem tudják, kire szavaztál;egyenlő=mindenkinek egy szavazata van;általános=minden felnőtt állampolgár szavazhat
+v|Hány évente van Magyarországon rendes országgyűlési választás?|négy;egy;tíz
+S|Parlamentáris és elnöki rendszer|Két példával különbözteti meg.|Nagy-Britannia, Magyarország: a miniszterelnök kormányoz, és a parlament többségének támogatására van szüksége. USA: a nép által (elektorokon át) választott elnök vezeti a kormányzatot.|Melyik országban vezeti a kormányzatot az elnök?
+c|Parlamentáris vagy elnöki?|parlamentáris:Nagy-Britannia,Magyarország,Németország;elnöki:Amerikai Egyesült Államok
+v|Ki volt az USA első elnöke?|George Washington;Abraham Lincoln;Winston Churchill
+@t5
+S|Az Európai Unió|Ismeri a céljait és a bővülését.|A közös szén- és acélpiacból indult (1951). Cél: béke, közös piac, szabad utazás. Pénze sok tagállamban az euró.|Miért kezdtek együttműködni az európai országok a háború után?
+idorend|események: [[„Európai Szén- és Acélközösség”,1951],[„Római szerződés”,1957],[„Maastrichti szerződés”,1992],[„Magyarország csatlakozása”,2004]]
+c|Mi jellemző az EU-ra?|igen:szabad utazás és munkavállalás,közös piac;nem:egyetlen közös nyelv,közös király
+S|A visegrádi együttműködés|Megnevezi a négy országot.|1335-ös királytalálkozó mintájára 1991-ben: Csehország, Lengyelország, Magyarország, Szlovákia (kezdetben Csehszlovákia).|Melyik a négy visegrádi ország?
+v|Melyik ország NEM visegrádi ország?|Ausztria;Lengyelország;Szlovákia
+p|Magyarország=Budapest;Lengyelország=Varsó;Csehország=Prága;Szlovákia=Pozsony
+S|Kína és India|Ismeri a legfontosabb kulturális jellemzőket.|Kína: Nagy Fal, selyem, papír, iránytű, puskapor. India: hinduizmus, buddhizmus születése, kasztrendszer, Gandhi.|Mit találtak fel Kínában?
+c|Kína vagy India?|Kína:Nagy Fal,selyem,papír;India:Tádzs Mahal,hinduizmus
+v|Hol született a buddhizmus?|Indiában;Kínában;Japánban
+S|Az Amerikai Egyesült Államok|Ismeri a születését és a polgárháborút.|1776: Függetlenségi nyilatkozat. 1861–65: polgárháború, Lincoln eltörli a rabszolgaságot. Martin Luther King: egyenlő jogok.|Mi volt a polgárháború egyik fő oka?
+p|1776=Függetlenségi nyilatkozat;Abraham Lincoln=a rabszolgaság eltörlése;Martin Luther King=harc az egyenlő jogokért
+v|Miért fontos Martin Luther King?|a feketék egyenlő jogaiért küzdött, erőszak nélkül;ő volt az első elnök;felfedezte Amerikát
+S|A Közel-Kelet|Ismeri az iszlám alapjait, és tárgyilagosan beszél a konfliktusról.|Az iszlám szent könyve a Korán, alapítója Mohamed próféta. Kőolaj; Izrael és arab szomszédai közötti viták.|Mi az iszlám szent könyve?
+p|iszlám=Korán;zsidó vallás=Héber Biblia (Tóra);kereszténység=Biblia
+v|Miért fontos a világnak a Közel-Kelet gazdasága?|sok kőolajat termel;sok erdeje van;sok havat kap
+@t6
+S|Világjáró magyarok|Összeköti az utazót a helyszínnel.|Julianus barát: a keleti magyarok nyomában. Kőrösi Csoma Sándor: tibeti–angol szótár. Magyar László: Afrika.|Kinek köszönhetjük a tibeti szótárt?
+p|Julianus barát=a Volga menti magyarok;Kőrösi Csoma Sándor=Tibet;Magyar László=Afrika;Almásy László=a Szahara
+v|Ki készítette az első tibeti–angol szótárt?|Kőrösi Csoma Sándor;Julianus barát;Rubik Ernő
+S|Tudósok, feltalálók|Összeköti az embert és az alkotását.|Neumann János: számítógép elvei. Karikó Katalin: mRNS-kutatás, 2023-ban Nobel-díj. Galamb József: a Ford T-modell egyik fő tervezője.|Miért kapott Nobel-díjat Karikó Katalin?
+p|Neumann János=számítógép;Karikó Katalin=mRNS-kutatás;Rubik Ernő=bűvös kocka;Galamb József=Ford T-modell
+kivolt|nyomok: [„Kisújszálláson nőtt fel.”, „Az mRNS-t kutatta évtizedekig.”, „2023-ban orvosi Nobel-díjat kapott.”], opciók: [„Karikó Katalin”, „Hugonnai Vilma”, „Marie Curie”] (Karikó Katalin)
+S|Sportsikerek és művészek|Példákat mond.|1953: 6 : 3 az angolok ellen, Puskás Ferenc. Olimpia 1896 óta: Hajós Alfréd úszó az első magyar bajnok. Bartók Béla, Kodály Zoltán: népzene.|Ki volt az első magyar olimpiai bajnok?
+v|Ki volt az első magyar olimpiai bajnok?|Hajós Alfréd;Puskás Ferenc;Egerszegi Krisztina
+c|Sport vagy zene?|sport:Puskás Ferenc,Egerszegi Krisztina;zene:Bartók Béla,Kodály Zoltán,Liszt Ferenc
+S|Fordulópontok|Kiválaszt és megindokol három döntő évszámot.|895, 1000, 1241, 1526, 1848, 1920, 1956, 1989.|Szerinted melyik a legfontosabb évszám a magyar történelemben, és miért?
+idorend|események: [[„Honfoglalás”,895],[„Államalapítás”,1000],[„Forradalom és szabadságharc”,1848],[„Trianon”,1920],[„Forradalom”,1956],[„Köztársaság”,1989]]
+szazad|évek: [1000, 1526, 1848, 1956]
+v|Melyik érvelés a legjobb?|1000, mert ekkor lett Magyarország keresztény királyság.;1000, mert kerek szám.;Mind jó.

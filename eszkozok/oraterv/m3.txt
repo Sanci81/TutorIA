@@ -1,0 +1,128 @@
+#3
+@t0
+S|Hangerő, tempó, szünet|A helyzethez igazítja a hangját.|Könyvtárban halkan, a színpadon hangosan és lassabban beszélünk. A mondat végén szünetet tartunk.|Hogyan beszélsz a könyvtárban?
+c|Milyen hangon?|halkan:könyvtárban,alvó baba mellett;hangosan:színpadon,pályán a csapatnak
+v|Mikor tartunk szünetet?|a mondat végén;minden betű után;soha
+S|Hangsúly és hanglejtés|Hallja, hogy a hangsúly megváltoztatja, mire figyelünk.|„PETI ette meg a sütit.” (nem más) – „Peti a SÜTIT ette meg.” (nem a levest)|„PETI ette meg a sütit.” Mire felel: ki vagy mit?
+v|„PETI ette meg a sütit.” Melyik kérdésre felel?|Ki ette meg?;Mit evett Peti?;Mikor ette meg?
+p|ANNA hozta a könyvet=Ki hozta?;Anna a KÖNYVET hozta=Mit hozott?;Anna TEGNAP hozta=Mikor hozta?
+S|Testtartás és mimika|Tudja, hogy szavak nélkül is üzenünk.|Vállvonás: nem tudom. Mosoly: örülök. Keresztbe tett kar: lehet, hogy zavar valami.|Mit üzen a vállvonás?
+p|vállvonás=nem tudom;bólintás=igen;fejrázás=nem;mosoly=örülök
+v|Mit üzen, ha valaki bólint?|igen;nem;nem tudom
+S|Párbeszéd szerepben|Kérdez, válaszol, és reagál a másikra.|„Jó napot! Két kiflit kérek.” – „Tessék! Kétszáz forint.” – „Köszönöm!”|Boltban vagy. Hogyan kéred a kiflit?
+jelenet|szereplők: egy szórakozott pék és egy sietős vevő; helyszín: a pékség.
+o|Köszönök.;Elmondom, mit kérek.;Fizetek.;Megköszönöm és elköszönök.
+@t1
+S|Népmese és műmese|Tudja, mi a különbség.|A népmesét szájról szájra adták, nincs ismert szerzője. A műmesének van írója, például Hans Christian Andersen.|Van-e ismert írója a népmesének?
+c|Népmesére vagy műmesére igaz?|népmese:nincs ismert szerzője,szájról szájra terjedt;műmese:ismerjük az íróját,könyvnek írták
+v|Ki írta „A rút kiskacsa” című mesét?|Hans Christian Andersen;senki, népmese;Petőfi Sándor
+S|A mese felépítése|Megtalálja a problémát és a megoldást.|Egy királylány elrablása: probléma. A legkisebb fiú három próbát kiáll, és kiszabadítja: megoldás.|Mi szokott történni a mesében a próbák után?
+o|Megismerjük a hőst.;Baj történik.;A hős próbákat áll ki.;Boldog befejezés.
+v|„A sárkány elrabolta a királylányt.” Mi ez a mesében?|a probléma;a megoldás;a cím
+S|Bekezdés és vázlat|Tudja, hogy egy bekezdés egy gondolatról szól, és címet ad neki.|1. A szegény ember útnak indul. 2. Találkozik a rókával. 3. Hazatér a kinccsel. Ez a vázlat.|Mi a vázlat: rövid pontok vagy az egész mese?
+v|Mi a vázlat?|a fő események röviden, sorban;az egész mese leírva;a mese képe
+szovegertes|mondatok: „A róka sajtot látott a holló csőrében.” „Megdicsérte a holló hangját.” „A holló énekelni kezdett, és a sajt leesett.”; kérdés: „Miért dicsérte meg a róka a hollót?”
+S|Hogyan döntött a szereplő?|Véleményt mond egy szereplő tettéről, és megindokolja.|„Szerintem okos volt, mert segítséget kért.”|A róka hízelgett a sajtért. Szerinted becsületes volt?
+v|Melyik vélemény van megindokolva?|A róka ravasz, mert hízelgéssel szerezte meg a sajtot.;A róka olyan izé.;Róka.
+erzelem|helyzetek: a legkisebb fiú kiállta a próbát (büszke); a királyt elhagyta a lánya (szomorú); váratlanul megszólal a róka (meglepődik).
+jelenet|szereplők: egy ravasz róka és egy hiú holló; helyszín: az erdő széle.
+@t2
+S|Mi a monda?|Tudja, hogy a mondában valós és mesés elemek keverednek.|A csodaszarvas mondája: Hunor és Magyar egy szarvast űznek. A testvérek alakja a monda szerint a hunok és a magyarok őse.|Kik űzik a csodaszarvast?
+v|Kik űzik a csodaszarvast?|Hunor és Magyar;Attila és Buda;Toldi és György
+c|Valós vagy mesés elem?|valós lehet:vadásznak,új hazát keresnek;mesés:a szarvas csodásan eltűnik,szarvai közt fény ragyog
+S|A fehér ló mondája|Sorba rakja a monda eseményeit.|A magyarok a monda szerint fehér lovat adnak, díszes nyereggel, és földet, füvet, vizet kérnek érte.|Mit kérnek a magyarok a fehér lóért?
+o|A követ meglátja a szép földet.;Fehér lovat visznek a fejedelemnek.;Földet, füvet és vizet kérnek érte.;Árpád népe birtokba veszi az országot.
+v|Mit kértek a mondában a fehér lóért?|földet, füvet, vizet;aranyat és ezüstöt;egy várat
+S|Történelmi személyek a mondákban|Összeköt neveket és történeteket.|Mátyás királyról sok igazságos történet szól: álruhában járta az országot.|Miért hívják Mátyást igazságosnak a történetek?
+kivolt|nyomok: [„Hollós király volt a mellékneve.”, „A történetek szerint álruhában járt a nép között.”, „Igazságosnak nevezték.”], opciók: [„Mátyás király”, „Szent István”, „Árpád”] (Mátyás király)
+p|Mátyás király=álruhában járt a nép között;Árpád=honfoglaló fejedelem;Szent István=az első magyar király
+S|Hol és mikor?|Megkeresi a helyszínt és az időt a szövegben.|„Mátyás egyszer Gömörben járt…” Helyszín: Gömör.|Miről tudod, hol játszódik a történet?
+v|„Egy nyári napon Mátyás király Gömörben megkapáltatta az urakat.” Hol történt?|Gömörben;Budán;a tengernél
+szoveg|szöveg: „Egy nyári napon Mátyás király Gömörben megkapáltatta az urakat.” kérdés: „Melyik szó mondja meg, hol történt?”
+i|A monda gyakran valódi helyhez vagy emberhez kapcsolódik+;A mondának lehet történelmi alapja+;A mondában minden pontosan így történt-
+@t3
+S|Rím és ritmus|Megkeresi a rímeket a versszakban.|Petőfi: „Anyám tyúkja”: „Ej mi a kő! tyúkanyó, kend / A szobában lakik itt bent?” kend – bent.|Mi rímel arra, hogy „kend”?
+v|„Ej mi a kő! tyúkanyó, kend / A szobában lakik itt bent?” Melyik két szó rímel?|kend – bent;kő – lakik;szobában – itt
+rim|—
+S|Hogyan hasonlít a költő?|Észreveszi a hasonlatot: mint, akár.|„Olyan fehér, mint a hó.” „Fut, akár a nyúl.”|Mihez hasonlítjuk: „Olyan fehér, mint a hó”?
+v|Melyik mondatban van hasonlat?|Fut, akár a nyúl.;A nyúl fut.;Hol a nyúl?
+p|fehér, mint=a hó;lassú, mint=a csiga;ravasz, mint=a róka;szorgalmas, mint=a hangya
+S|A vers hangulata|Megmondja, vidám, szomorú vagy nyugodt a vers.|Az altató nyugodt, lassú. A kiszámoló pörgős, vidám.|Milyen egy altatódal?
+v|Milyen egy altatódal?|nyugodt;ijesztő;gyors
+c|Melyik milyen?|vidám, pörgős:kiszámoló,csúfoló;nyugodt, lassú:altató,téli csendről szóló vers
+S|Népdal és költő verse|Tudja, mi a népköltészet és a műköltészet.|A „Tavaszi szél vizet áraszt” népdal: a nép ajkán terjedt. Az „Anyám tyúkja” költője Petőfi Sándor.|Ki írta az „Anyám tyúkja” című verset?
+c|Népköltészet vagy műköltészet?|népköltészet:népdal,mondóka,népmese;műköltészet:Petőfi verse,Weöres Sándor verse
+v|Ki írta az „Anyám tyúkja” című verset?|Petőfi Sándor;ismeretlen, népdal;Hans Christian Andersen
+@t4
+S|Család, falu vagy város, haza|Egyre nagyobb közösségeket nevez meg.|Én a családomhoz, az iskolámhoz, a településemhez és a hazámhoz is tartozom.|Melyik a legnagyobb: család, falu vagy ország?
+o|család;utca;település;ország;világ
+v|Melyik a legnagyobb közösség?|ország;osztály;család
+S|Magyarország jelképei|Ismeri a zászlót, a címert és a himnuszt.|A zászló piros, fehér, zöld. A Himnusz szövegét Kölcsey Ferenc írta, a zenéjét Erkel Ferenc.|Milyen színű a magyar zászló fentről lefelé?
+o|piros;fehér;zöld
+v|Ki írta a Himnusz szövegét?|Kölcsey Ferenc;Petőfi Sándor;Erkel Ferenc
+i|A Himnusz zenéjét Erkel Ferenc szerezte+;A magyar zászlón kék csík van-;A Himnusz szövegét Kölcsey Ferenc írta+
+S|Mások máshogy élnek|Elfogadja, hogy más a szokás, az étel, a nyelv.|Egy új osztálytárs otthon más nyelven beszél, és más ünnepe van. Megkérdezem, hogyan ünneplik.|Új osztálytársad más nyelven beszél otthon. Mit teszel?
+v|Új osztálytársad más nyelven beszél otthon. Mit teszel?|megkérdezem, hogy mondják nála a „szia”-t;kinevetem;nem szólok hozzá
+erzelem|helyzetek: senki sem érti, mit mond (szomorú); megtanítja a többieket egy szóra (büszke); meghívják játszani (örül).
+S|Vigyázunk a környezetünkre|Mond egy dolgot, amivel óvja a Földet.|Lekapcsolom a lámpát, szétválogatom a szemetet, elzárom a csapot.|Mit tehetsz fogmosás közben a vízért?
+v|Mit tehetsz fogmosás közben a vízért?|elzárom a csapot;hagyom folyni;kétszer annyit engedek
+c|Melyik gyűjtőbe?|papír:újság,füzet;műanyag:palack,joghurtos pohár;üveg:befőttesüveg,szörpösüveg
+@t5
+S|Jeles napok sorban|Az ünnepeket az évhez köti.|Március 15.: az 1848-as forradalom. Augusztus 20.: az államalapítás. Október 23.: az 1956-os forradalom.|Mit ünneplünk augusztus 20-án?
+p|március 15.=az 1848-as forradalom;augusztus 20.=az államalapítás;október 23.=az 1956-os forradalom
+v|Melyik ünnep van nyáron?|augusztus 20.;március 15.;október 23.
+S|Népszokások|Elmondja, mi történik egy népszokásban.|Busójárás Mohácson: ijesztő álarcokkal űzik el a telet. Luca-nap: december 13., búzát ültetnek.|Mit űznek el a busók?
+v|Mit űznek el Mohácson a busók?|a telet;a nyarat;a madarakat
+p|busójárás=tél elűzése;locsolkodás=húsvét;betlehemezés=karácsony;szüreti felvonulás=ősz
+S|Régi mesterségek|Összeköti a mestert azzal, amit készít.|A fazekas agyagból edényt készít, a kovács vasat formál, a molnár gabonát őröl.|Ki készít agyagból tálat?
+p|fazekas=agyagedény;kovács=patkó;molnár=liszt;takács=vászon
+v|Ki készít agyagból tálat?|fazekas;kovács;takács
+S|Közmondás a munkáról|Megérti az átvitt jelentést.|„Ki korán kel, aranyat lel.” Aki időben nekikezd, többre jut.|Mit jelent: „Ki korán kel, aranyat lel”?
+v|Mit jelent: „Ki korán kel, aranyat lel”?|aki időben elkezdi, többre jut;reggel arany van az ágy alatt;korán kell lefeküdni
+p|Lassan járj, tovább érsz.=ne kapkodj;Addig nyújtózkodj, amíg a takaród ér.=ne költs többet, mint amid van;Sok kicsi sokra megy.=apránként is összegyűlik
+@t6
+S|Ismeretterjesztő szöveg|Tudja, hogy az ilyen szöveg tényeket közöl.|„A mézelő méh hatszögletű sejteket épít viaszból.” Ez tény, nem mese.|Mese vagy ismeretterjesztő szöveg: „A méh viaszból épít”?
+c|Mese vagy ismeretterjesztő?|mese:A méhecske koronát tett a fejére.,A beszélő fa megszólalt.;ismeretterjesztő:A méhnek hat lába van.,A tölgy makkot terem.
+v|Honnan tudsz pontos adatot a méhekről?|állatos lexikonból;tündérmeséből;viccből
+S|Adatot keresek|Kérdésre pontos választ keres a szövegben.|„A sündisznó hátán több ezer tüske van. Veszélyben összegömbölyödik.” Mit tesz veszélyben?|Mit tesz a sün, ha veszélyben van?
+szovegertes|mondatok: „A denevér emlős.” „Éjszaka vadászik rovarokra.” „A visszhang segíti a tájékozódásban.”; kérdés: „Mi segíti a denevért a tájékozódásban?”
+szoveg|szöveg: „A gólya tavasszal tér vissza Afrikából. A fészkét minden évben megjavítja.” kérdés: „Melyik szó mondja meg, mikor tér vissza a gólya?”
+S|Cím, kép, bekezdés|A címből és a képből megjósolja, miről lesz szó.|Cím: „A levegő óriásai”. Kép: egy sas. Valószínűleg nagy madarakról szól.|Mi segít, hogy olvasás előtt kitaláld, miről szól a szöveg?
+v|Mi segít kitalálni olvasás előtt, miről szól a szöveg?|a cím és a kép;az utolsó betű;az oldalszám
+p|„A levegő óriásai”=nagy madarak;„Mit rejt a hangyaboly?”=hangyák;„Ki találta fel a golyóstollat?”=egy találmány
+S|Találmányok|Összeköti a feltalálót a találmánnyal.|Bíró László a golyóstollat, Rubik Ernő a bűvös kockát alkotta meg.|Ki alkotta meg a bűvös kockát?
+p|Rubik Ernő=bűvös kocka;Bíró László=golyóstoll;Irinyi János=zajtalan gyufa
+v|Ki alkotta meg a bűvös kockát?|Rubik Ernő;Bíró László;Irinyi János
+@t7
+S|Könyvet választok|A borító, a cím és a hátsó szöveg alapján választ.|A hátsó borító röviden elmondja, miről szól a könyv, de a végét nem.|Hol olvasod el röviden, miről szól egy könyv?
+v|Hol olvasod el röviden, miről szól egy könyv?|a hátsó borítón;az utolsó oldalon;az árcédulán
+i|A borítón ott a szerző neve+;A hátsó borító elárulja a végét-;A cím sokszor segít kitalálni, miről szól a könyv+
+S|Mi fog történni?|Olvasás közben jósol, és megindokolja.|„Azt hiszem, a kulcs a padláson van, mert onnan jött a zaj.”|Miért jó megállni és találgatni olvasás közben?
+v|Melyik jóslat van megindokolva?|A padláson lesz a kulcs, mert onnan jött a zaj.;Lesz valami.;Nem tudom.
+szovegertes|mondatok: „Lili zajt hallott a padlásról.” „A létra le volt engedve.” „A porban friss lábnyomok látszottak.”; kérdés: „Miből gondolhatja Lili, hogy járt fent valaki?”
+S|A szereplők térképe|Megmondja, ki kinek a barátja, segítője, ellenfele.|Főszereplő: Lili. Segítője: Marci. Ellenfele: a titokzatos szomszéd.|Ki a főszereplő: akiről a legtöbbet olvasunk vagy aki egyszer szerepel?
+v|Ki a főszereplő?|akiről a történet leginkább szól;aki a legkisebb;akit egyszer említenek
+c|Külső vagy belső tulajdonság?|külső:magas,szeplős,barna hajú;belső:bátor,segítőkész,kíváncsi
+S|Elmondom másoknak|Olvasónaplóba írja: cím, szerző, kedvenc rész, vélemény.|„Az tetszett, amikor Lili bocsánatot kért, mert ehhez bátorság kell.”|Mit írsz az olvasónaplóba?
+o|Leírom a címet és a szerzőt.;Pár mondatban elmondom, miről szól.;Leírom a kedvenc részem.;Megindokolom, miért ajánlom.
+v|Melyik ajánlás segít jobban választani?|Ajánlom, mert izgalmas és sok benne a rejtvény.;Jó.;Könyv.
+@t8
+S|A hangok csoportjai|Rövid és hosszú, egy- és többjegyű betűket csoportosít.|„otthon”: hosszú t (tt). „kassza”: hosszú sz (ssz). „ház”: rövid z.|Hosszú vagy rövid a „t” az „otthon” szóban?
+c|Van benne hosszú mássalhangzó?|van:otthon,kassza,villa;nincs:alma,ceruza,ház
+v|Hány jegyű a „ty” betű?|kétjegyű;egyjegyű;háromjegyű
+S|Elválasztás szótagolással|Elválasztja a kétjegyű betűt tartalmazó szavakat is.|asz-tal, kony-ha. A hosszú „ssz”-t kiírjuk: asz-szony. Ugyanígy: megy-gyes.|Hogyan választjuk el: „asszony”?
+v|Hogyan választjuk el: „asszony”?|asz-szony;as-szony;ass-zony
+v|Hogyan választjuk el: „konyha”?|kony-ha;kon-yha;konyh-a
+szotag|szó: „kony-ha”.
+S|Az összetett szó|Két önálló szót talál egy szóban, és ott választja el.|vas + út = vasút → vas-út. hó + ember = hóember → hó-ember.|Melyik két szóból áll: „hóember”?
+p|vasút=vas + út;hóember=hó + ember;almafa=alma + fa;napernyő=nap + ernyő
+v|Melyik összetett szó?|almafa;almák;almás
+v|Hogyan választjuk el: „vasút”?|vas-út;va-sút;vasú-t
+S|Betűrend a harmadik betűig|Betűrendbe rak azonos kezdetű szavakat is.|kapa, kapor, kapu: a negyedik betűt is nézni kell: a, o, u.|Melyik van előbb: „kapu” vagy „kapa”?
+o|kapa;kapor;kapu
+o|mese;meszel;mező
+i|Az „alma” előbb van a szótárban, mint a „körte”+;Betűrendben a „cs” a „c” után jön+;A szótárban a szavak hosszúság szerint vannak-
+S|j vagy ly – szócsaládok|Az ismert szóból kikövetkezteti a rokonát.|folyó → folyosó, folyik; hely → helyes, helyiség: mind ly.|Hogyan írjuk: „folyosó” vagy „fojosó”?
+c|j vagy ly?|j:papagáj,sajt,bejárat;ly:pulyka,folyosó,ibolya
+jly|szó: „folyó”
+hibavadasz|szöveg: „A gója a kéményre rakott fészket, mejben három tolyás volt.”, hibák: [[„gója”,„gólya”],[„mejben”,„melyben”],[„tolyás”,„tojás”]]

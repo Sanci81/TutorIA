@@ -1,0 +1,122 @@
+#1
+@t0
+S|Köszönök és bemutatkozom|Köszön, megmondja a nevét, és ránéz arra, akivel beszél.|„Szia! Zsófi vagyok. És te?”|Mit mondasz először, ha új gyerekkel találkozol?
+v|Mit mondasz először egy új gyereknek?|Szia!;Viszlát!;Jó éjszakát!
+c|Mikor mondjuk?|érkezéskor:Szia!,Jó reggelt!;búcsúzáskor:Viszlát!,Jó éjszakát!
+jelenet|szereplők: egy új kislány és egy kedves osztálytárs; helyszín: az iskola udvara.
+S|Egész mondatban felelek|Nem egy szóval, hanem mondattal válaszol.|„Mit ettél reggel?” – „Kakaót ittam, és kalácsot ettem.”|Melyik egész mondat: „alma” vagy „Az alma piros.”?
+v|Melyik egész mondat?|Az alma piros.;alma;piros alma
+epito|elemek: [„Az”, „alma”, „piros.”].
+v|Hol laksz? Melyik az egész mondat?|Egy faluban lakom.;falu;ott
+S|Figyelek a másikra|Megvárja, míg a másik befejezi, és visszamondja, mit hallott.|Peti: „A kutyám neve Bodza.” Te: „Peti kutyáját Bodzának hívják.”|Peti kutyájának Bodza a neve. Hogy hívják a kutyát?
+szovegertes|mondatok: „Petinek van egy kutyája.” „A kutya neve Bodza.” „Bodza szeret labdázni.”; kérdés: „Mit szeret Bodza?”
+i|Megvárom, amíg a másik befejezi+;Közbevágok, ha beszélnek-;Ránézek arra, aki beszél+
+S|Hang és arc|A hangja és az arca is elárulja, mit érez.|„Kaptam egy biciklit!” – ezt vidáman mondjuk, mosolyogva.|Milyen arccal mondod: „Elveszett a macim”?
+erzelem|helyzetek: biciklit kapott (örül); elveszett a macija (szomorú); egyedül bekötötte a cipőjét (büszke).
+v|„Kaptam egy biciklit!” Milyen hangon mondod?|vidáman;szomorúan;álmosan
+@t1
+S|Meghallom az első hangot|Megmondja, milyen hanggal kezdődik a szó.|Mmmaci: az elején m hang van. Aaalma: az elején a hang van.|Milyen hanggal kezdődik a „maci”? 🧸
+v|Milyen hanggal kezdődik a „maci”? 🧸|m;a;c
+hanghely|—
+v|Melyik szó kezdődik úgy, mint a „maci”?|málna;alma;cica
+S|Az utolsó hang|Megmondja, mi a szó utolsó hangja.|Ló: ó. Kés: s. Alma: a.|Mi a „kés” szó utolsó hangja?
+v|Mi a „kés” szó utolsó hangja?|s;k;é
+c|Mi az utolsó hangja?|a:alma,cica,kutya;t:hét,barát,mamut
+hanghely|—
+S|Tapsolom a szótagokat|Szótagokra tapsolja a szavakat.|al-ma: két taps. is-ko-la: három taps. ló: egy taps.|Hányat tapsolsz: „iskola”?
+szotag|szó: „is-ko-la”.
+szotag|szó: „al-ma”.
+c|Hány szótag?|egy:ló,kés;kettő:alma,maci;három:iskola,ceruza
+S|Magánhangzó vagy mássalhangzó?|A magánhangzót ki tudja énekelni egyedül is.|a, á, e, é, i, o, ö, u, ü: magánhangzók. m, t, s, l: mássalhangzók.|Magánhangzó az „o”?
+c|Melyik milyen hang?|magánhangzó:a,e,i,ó;mássalhangzó:m,t,s
+maganh|szó: „iskola”.
+v|Melyik magánhangzó?|é;k;s
+@t2
+S|Betűkből szó|Összeolvassa a betűket, és érti a szót.|l + ó = ló. t + ó = tó.|Olvasd össze: t + ó.
+v|Olvasd össze: t + ó.|tó;ót;ló
+betukev|szó: „maci”, kép: 🧸
+p|🐴=ló;🧸=maci;🍎=alma;🏠=ház
+S|Két betű, egy hang|Ismeri: sz, cs, gy, ny, ty, zs, ly, dz.|szék: s és z együtt egy hang: sz. csiga: cs.|Milyen betűvel kezdődik a „csiga”? 🐌
+v|Milyen betűvel kezdődik a „csiga”? 🐌|cs;c;s
+c|Egyjegyű vagy kétjegyű betűvel kezdődik?|egyjegyű:maci,ló,alma;kétjegyű:csiga,szék,gyufa
+p|🐌=csiga;🪑=szék;🐰=nyúl;🧦=zokni
+S|Kisbetű és nagybetű|Párosítja a kis- és nagybetűt.|a – A, m – M, g – G, r – R.|Melyik a „g” nagybetűje?
+p|a=A;g=G;r=R;e=E
+v|Melyik a „g” nagybetűje?|G;Q;C
+memoria|parok: [[„b”,„B”],[„d”,„D”],[„h”,„H”],[„n”,„N”]].
+S|Mondatot olvasok|Elolvas egy rövid mondatot, és tudja, miről szól.|„A cica alszik.” Ki alszik? A cica.|„Panni almát eszik.” Mit eszik Panni?
+v|„Panni almát eszik.” Mit eszik Panni?|almát;körtét;kenyeret
+szovegertes|mondatok: „Bence labdázik.” „A labda kék.” „Bence gólt rúg.”; kérdés: „Milyen színű a labda?”
+epito|elemek: [„A”, „cica”, „alszik.”].
+S|Előtte, mögötte, alatta|Megmondja, hol van valami.|A labda az asztal alatt van. A cica a szék mögött ül.|A maci az ágyon ül. Hol van a maci: rajta vagy alatta?
+v|A labda az asztal alatt van. Hol van a labda?|lent, az asztal alatt;az asztal tetején;az asztal mellett
+p|fölötte=a lámpa az asztal fölött;alatta=a cipő az ágy alatt;mellette=a táska a szék mellett
+@t3
+S|Így kezdődik a mese|Felismeri a mese kezdetét és végét.|Kezdet: „Egyszer volt, hol nem volt…” Vége: „Itt a vége, fuss el véle!”|Hogyan kezdődik sok népmese?
+c|Kezdet vagy vég?|mese eleje:Egyszer volt, hol nem volt…,Hetedhét országon túl…;mese vége:Itt a vége, fuss el véle!,Boldogan éltek, míg meg nem haltak.
+v|Hogyan kezdődik sok népmese?|Egyszer volt, hol nem volt…;Itt a vége, fuss el véle!;Kedves Nagymama!
+S|Kik a szereplők?|Megnevezi, kik vannak a mesében.|A répamesében a nagyapó, a nagyanyó, az unoka, a kutya, a cica és a kisegér húzza a répát.|Ki segít a legvégén kihúzni a répát?
+mesesor|mese: „repa”.
+v|Ki segít a legvégén kihúzni a répát?|a kisegér;a medve;a farkas
+S|Mi történt először?|Sorba rakja a mese eseményeit.|Először elültetik a répát. Utána mindenki húzza. Végül kijön.|Mi történik először a répamesében?
+o|Nagyapó elülteti a répát.;A répa óriásira nő.;Mind együtt húzzák.;Kijön a répa.
+v|Mi történik először?|elültetik a répát;kihúzzák a répát;megeszik a répát
+S|Mesés számok|Tudja, hogy a mesékben sokszor három vagy hét szerepel.|A három kismalac, a hétfejű sárkány, három kívánság.|Hány feje van a mesében gyakran a sárkánynak?
+v|Hány feje van a mesében gyakran a sárkánynak?|hét;kettő;tíz
+i|A mesében beszélhetnek az állatok+;A mesékben gyakori a hármas szám+;Minden mese igaz történet-
+jelenet|szereplők: egy hétfejű sárkány, aki fél a sötétben, és egy bátor királylány; helyszín: a sárkány barlangja.
+@t4
+S|A mondóka ritmusa|Tapsolja a mondóka ütemét.|„Süss fel, nap, / fényes nap” – minden ütemre egy taps.|Hogyan mondjuk a mondókát: egy hangon vagy ritmusra?
+v|Hogyan mondjuk a mondókát?|ritmusra, tapsolva;nagyon halkan, egy hangon;hátulról előre
+epito|elemek: [„Süss”, „fel,”, „nap!”].
+S|Ami összecseng: a rím|Hallja, hogy két szó vége hasonló.|„róka – móka”: a két szó vége ugyanúgy szól, összecseng. Ez a rím.|Mi rímel a „cica” szóra: „Mica” vagy „kutya”?
+rim|—
+v|Mi rímel a „róka” szóra?|móka;nyúl;erdő
+p|róka=móka;kanál=fonál;tó=ló
+S|Verssor és versszak|Megmutatja, mi a verssor és mi a versszak.|Egy sor: verssor. Több összetartozó sor: versszak. A versszakok között üres hely van.|Mi van két versszak között?
+v|Mi van két versszak között?|üres hely;rajz;szám
+i|A vers sorokból áll+;A versszak egyetlen betű-;A versnek lehet címe+
+S|Visszatérő sor: a refrén|Felismeri, ami a versben vagy a dalban újra meg újra visszatér.|Ha egy dalban minden versszak után ugyanaz a sor jön, az a refrén.|Mi a refrén: ami egyszer szerepel, vagy ami visszatér?
+v|Mi a refrén?|ami többször visszatér a dalban;a dal címe;a költő neve
+c|Ki írta?|egy ember írta (költő):vers a könyvből;szájról szájra terjedt:népdal,mondóka,kiszámoló
+@t5
+S|Az én családom|Megnevezi a családtagokat, és mond egy mondatot róluk.|„A nagymamám süteményt süt. A bátyám focizik.”|Ki az anyukád anyukája?
+v|Ki az anyukád anyukája?|a nagymamám;a húgom;a nagybátyám
+p|anya anyukája=nagymama;fiútestvér, aki idősebb=báty;lánytestvér, aki fiatalabb=húg
+S|Ki mit csinál otthon?|Tudja, hogy a munkát meg lehet osztani.|Apa mos, én terítek, a testvérem kidobja a szemetet.|Miben segíthet egy elsős otthon?
+v|Miben segíthet egy elsős otthon?|megteríti az asztalt;vezeti az autót;egyedül megjavítja a konnektort
+c|Segítség vagy nem?|segítség:elpakolom a játékom,megterítek;nem segítség:szanaszét hagyom,elbújok a munka elől
+S|Az iskolám|Megnevezi az iskola helyeit és az ott dolgozókat.|A tanító néni tanít, a könyvtáros könyvet ad, a tornateremben tornázunk.|Hol tornázunk?
+p|tornázunk=tornaterem;könyvet kérünk=könyvtár;ebédelünk=ebédlő
+v|Hol tornázunk az iskolában?|a tornateremben;az ebédlőben;a könyvtárban
+S|Jó barátnak lenni|Tudja, mit jelent a segítség és az igazmondás.|Eltört a barátod ceruzája. Kölcsönadsz egyet.|Véletlenül eltörted a barátod ceruzáját. Mit teszel?
+v|Véletlenül eltörted a barátod ceruzáját. Mit teszel?|megmondom és bocsánatot kérek;eldugom;mást hibáztatok
+erzelem|helyzetek: a barátja megvigasztalta (örül); nem vették be a játékba (szomorú); megosztotta az uzsonnáját (büszke).
+@t6
+S|A négy évszak|Sorba tudja mondani az évszakokat.|tavasz, nyár, ősz, tél – aztán újra tavasz.|Mi jön a tél után?
+o|tavasz;nyár;ősz;tél
+v|Mi jön a tél után?|tavasz;ősz;nyár
+p|🌷=tavasz;☀️=nyár;🍂=ősz;⛄=tél
+S|Miről ismerem meg?|Az évszakhoz köti a jeleit.|Ősszel sárgul a levél, a fecske elrepül.|Mikor sárgul a fák levele?
+c|Melyik évszak?|ősz:sárguló levél,szüret;tél:hóember,szánkó;tavasz:rügy,hóvirág
+v|Mikor sárgul a fák levele?|ősszel;tavasszal;nyáron
+S|Ünnepek az évben|Ismer néhány ünnepet és szokást.|Mikulás: december 6. Húsvét: tojásfestés, locsolás. Anyák napja: május első vasárnapja.|Mikor festünk tojást?
+p|Mikulás=csizma az ablakban;húsvét=tojásfestés;anyák napja=virág anyának;farsang=jelmez
+v|Mikor öltözünk jelmezbe?|farsangkor;húsvétkor;anyák napján
+S|Szokások és mondások|Megért egy egyszerű közmondást.|„Sok kicsi sokra megy.” Ha minden nap félreteszel egy kicsit, sok lesz belőle.|Mit jelent: „Sok kicsi sokra megy”?
+v|Mit jelent: „Sok kicsi sokra megy”?|apránként is sok gyűlik össze;a kicsik messzire mennek;kicsi a sok
+i|A népszokásoknak van helyük az évben: például húsvétkor locsolunk+;A szokást a szülők és nagyszülők adják tovább+;A farsang nyáron van-
+@t7
+S|Ki él itt?|Összeköti az állatot a lakóhelyével.|A mókus az erdőben, a hal a vízben, a tehén az istállóban él.|Hol él a mókus?
+p|mókus=erdő;hal=víz;tehén=istálló;gólya=fészek a kéményen
+v|Hol él a mókus?|az erdőben;a tóban;az istállóban
+S|Mit tudok meg a szövegből?|Kikeres egy adatot egy ismeretterjesztő szövegből.|„A sün télen alszik. Ősszel sokat eszik.” Mikor alszik? Télen.|Mikor alszik a sün hosszú álmot?
+szovegertes|mondatok: „A sün ősszel sokat eszik.” „Télen hosszú álmot alszik.” „Tavasszal felébred.”; kérdés: „Mikor ébred fel a sün?”
+v|„A sün télen alszik.” Mikor alszik a sün?|télen;nyáron;tavasszal
+S|A növény részei|Megnevezi a gyökeret, a szárat, a levelet, a virágot.|A gyökér a földben van, és vizet szív.|Melyik rész van a földben?
+v|A növény melyik része van a földben?|a gyökér;a virág;a levél
+cimke|kép: „noveny”.
+S|Vigyázok az élőkre|Tudja, mire van szüksége egy állatnak vagy növénynek.|A kutyának víz, étel, séta és szeretet kell. A virágnak víz és fény.|Mi kell a szobanövénynek?
+v|Mi kell a szobanövénynek?|víz és fény;séta;csont
+c|Kinek kell?|a kutyának:séta,csont,pihenőhely;a virágnak:föld,napfény,öntözés
+i|A virágot megöntözöm, ha száraz a földje+;A fészekből nem veszem ki a tojást+;A katicát össze lehet nyomni-

@@ -1,0 +1,161 @@
+#7
+@t0
+S|Kommunikációs zavar|Felismeri, mi okozza a félreértést, és javítja.|„Hatkor találkozunk!” – reggel vagy este? A zavar oka: hiányos üzenet. Javítás: visszakérdezek.|Mi a teendő, ha nem egyértelmű az üzenet?
+p|zaj van a vonalban=a csatorna hibája;nem érti a szakszót=hiányzik a közös kód;„Majd ott!” – de hol?=hiányos üzenet
+v|„Találkozzunk hatkor!” Hogyan előzöd meg a félreértést?|visszakérdezek: reggel vagy este?;elmegyek mindkétszer;nem megyek el
+S|Érvelek|Tételt fogalmaz meg, érvvel és példával támasztja alá, és reagál az ellenérvre.|Tétel: „A nagyszünet legyen hosszabb.” Érv: „mert a mozgás segíti a figyelmet”. Ellenérv: „később végzünk” – válasz: „csak öt perccel”.|Mi a különbség a tétel és az érv között?
+c|Tétel, érv vagy ellenérv? (Téma: hosszabb nagyszünet)|tétel:Legyen hosszabb a nagyszünet.;érv:A mozgás segíti a figyelmet.,Több idő jut az ebédre.;ellenérv:Később érne véget a tanítás.
+v|Melyik a legerősebb érv?|A mozgás után jobban tudunk figyelni.;Mert én azt mondtam.;Mert csak.
+skala|állítások: „Az iskolában tilos legyen a telefon.” „Az online barátság is igazi barátság.”
+S|Digitális szövegek|Tudja, mi jellemzi a chatet, a posztot, az e-mailt, és figyel a biztonságra.|Chat: rövid, laza, emoji. E-mail tanárnak: megszólítás, tárgy, aláírás. A nyilvános poszt visszakereshető marad.|Mit gondolsz át, mielőtt nyilvánosan posztolsz?
+c|Hová illik?|barátnak írt üzenet:Szia, jössz focizni?,😂;hivatalos e-mail:Tisztelt Igazgató Úr!,Üdvözlettel: Nagy Réka
+i|Amit nyilvánosan posztolok, azt később is megtalálhatják+;Másról engedély nélkül is posztolhatok képet-;A jelszavamat nem adom oda másnak+
+S|Honnan jön a nyelvünk?|Ismeri a finnugor rokonságot, a jövevényszavakat és a nyelvújítást.|Rokon nyelvek: finn, észt, hanti, manysi. Szláv jövevényszó: asztal, szomszéd. A nyelvújítás vezéralakja: Kazinczy Ferenc.|Kinek a nevéhez kötődik a nyelvújítás?
+v|Kinek a nevéhez kötődik leginkább a nyelvújítás?|Kazinczy Ferenc;Petőfi Sándor;Mátyás király
+c|Rokona a magyarnak a nyelvtudomány mai álláspontja szerint?|igen (uráli nyelv):finn,észt,manysi;nem:német,román,szlovák
+idovonal|események: [[„A tihanyi apátság alapítólevele”, 1055], [„Az első magyar újság: Magyar Hírmondó”, 1780], [„A magyar hivatalos nyelv lesz”, 1844]]
+@t1
+S|A középkor irodalma|Összeköti a kort a műveivel: kolostor, kódex, lovag.|A szerzetesek kézzel másolták a kódexeket. A Halotti beszéd (1195 körül) az első összefüggő magyar nyelvű szövegemlékünk. Szent István Intelmei a fiának, Imrének szólnak.|Kihez szólnak Szent István Intelmei?
+p|kódex=kézzel írt könyv;iniciálé=díszes kezdőbetű;intelem=erkölcsi tanítás;trubadúr=lovagi szerelmi dalok költője
+v|Kihez szólnak Szent István Intelmei?|fiához, Imre herceghez;Mátyás királyhoz;a pápához
+S|Reneszánsz és humanizmus|Tudja, hogy az ember és az élet szépsége kerül a középpontba, és ismeri Janust és Balassit.|Janus Pannonius latinul írt epigrammákat, például: Pannónia dicsérete. Balassi Bálint magyarul írt vitézi, szerelmi és istenes verseket: Egy katonaének.|Milyen nyelven írt Janus Pannonius?
+c|Kihez kötődik?|Janus Pannonius:latin nyelvű versek,Pannónia dicsérete;Balassi Bálint:Egy katonaének,magyar nyelvű szerelmi versek
+v|Mi áll a reneszánsz gondolkodás középpontjában?|az ember és a földi élet;csak a túlvilág;a gépek
+S|Reformáció és könyvnyomtatás|Megérti, miért terjedt az anyanyelvű írásbeliség.|Gutenberg könyvnyomtatása után gyorsabban terjedtek a könyvek. Az első teljes magyar nyelvű Biblia Károli Gáspár fordítása: Vizsoly, 1590.|Mi az 1590-es vizsolyi Biblia jelentősége?
+v|Mi az 1590-es vizsolyi Biblia jelentősége?|az első teljes magyar nyelvű Biblia;az első kézzel írt könyv;az első regény
+p|könyvnyomtatás=gyorsabban terjednek a könyvek;anyanyelvű Biblia=egyszerű emberek is érthetik;kódexmásolás=lassú, drága munka
+S|17–18. század: barokk és kuruc kor|Ismeri Zrínyi eposzát, a kuruc dalokat és Mikes leveleit.|Zrínyi Miklós: Szigeti veszedelem – eposz a dédapjáról. Kuruc kor: toborzó, bujdosóének. Mikes Kelemen Rodostóból írta a Törökországi leveleket.|Kiről szól a Szigeti veszedelem?
+p|Zrínyi Miklós=Szigeti veszedelem;Mikes Kelemen=Törökországi levelek;ismeretlen szerzők=kuruc dalok
+v|Hol írta leveleit Mikes Kelemen?|Rodostóban, száműzetésben;Budán;Párizsban
+S|A reformkor és a romantika|Tudja, hogyan lett a költészet a nemzet ügye: Himnusz, Szózat.|Kölcsey Ferenc: Himnusz (1823. január 22.) – ima a nemzetért. Vörösmarty Mihály: Szózat (1836) – felhívás a hűségre. Január 22. a magyar kultúra napja.|Kihez szól a Himnusz, és kihez a Szózat?
+c|Himnusz vagy Szózat?|Himnusz (Kölcsey):Istenhez szól,ima;Szózat (Vörösmarty):a magyarokhoz szól,„Hazádnak rendületlenűl”
+v|Miért január 22. a magyar kultúra napja?|ekkor fejezte be Kölcsey a Himnuszt;ekkor született Petőfi;ekkor volt a forradalom
+S|Petőfi és 1848|Összeköti a Nemzeti dalt a forradalommal.|„Talpra magyar, hí a haza!” – a Nemzeti dal 1848. március 15-én a forradalom verse lett. A refrén eskü.|Mi a szerepe a Nemzeti dal refrénjének?
+idovonal|események: [[„Kölcsey: Himnusz”, 1823], [„Vörösmarty: Szózat”, 1836], [„Petőfi: János vitéz”, 1844], [„Nemzeti dal, forradalom”, 1848]]
+v|Mi a Nemzeti dal refrénjének szerepe?|közös eskü, lelkesít;leírja a tájat;megnevettet
+S|Műfajok a korból|Felismeri: óda, elégia, dal, epigramma, novella, anekdota.|Óda: emelkedett, magasztos. Elégia: szomorkás, lemondó. Epigramma: rövid, csattanós. Anekdota: rövid, humoros történet egy ismert emberről.|Melyik a rövid, csattanós vers?
+p|óda=ünnepélyes, magasztos vers;elégia=szomorú, elmélkedő vers;epigramma=rövid, csattanós vers;anekdota=rövid, humoros történet
+mufaj|kor: 6
+@t2
+S|Történet és elbeszélés|Különválasztja, mi történt, és hogyan mesélik el.|A történet: időrendben, ami megesett. Az elbeszélés: a végén kezdhetjük, visszaugorhatunk.|Ha a regény a végével kezdődik, melyik változott: a történet vagy az elbeszélés?
+p|előreutalás=sejteti, mi lesz;visszautalás=egy régebbi eseményre emlékeztet;késleltetés=halogatja a megoldást;kihagyás=átugrik egy időszakot
+v|„Akkor még nem tudta, hogy utoljára látja a várost.” Mi ez?|előreutalás;visszautalás;leírás
+S|Az ifjúsági regényem|A választott regény helyszínét, idejét, konfliktusát mutatja be.|„A hős új iskolába kerül, és döntenie kell: beáll-e a gúnyolódók közé.” Ez a konfliktus.|Mi a fő konfliktus a te regényedben?
+o|kiinduló helyzet;bonyodalom;fordulatok;tetőpont;megoldás
+c|Külső vagy belső konfliktus?|külső:két csapat harca,vihar a tengeren;belső:nem tudja, elmondja-e az igazat,szégyelli magát
+S|Líra a 20. század első felében|Ismeri Ady, József Attila és Radnóti nevét, és a szimbólumot.|Ady Endre: szimbólumokban beszél (például: Góg és Magóg fia). A Nyugat folyóirat 1908-ban indult. József Attila: Mama – a fiú hiányzó anyját idézi fel.|Mi a szimbólum?
+v|Mi a szimbólum?|olyan kép, amely egy nagyobb gondolatot jelöl;két szó összecsengése;a vers címe
+p|Ady Endre=Góg és Magóg fia vagyok én;József Attila=Mama;Radnóti Miklós=Nem tudhatom
+S|Novella: Móricz és Kosztolányi|Megkülönbözteti a realista és a lírai novellát, és követi a döntő pillanatot.|Móricz Zsigmond: Hét krajcár – az anya és a fia nevetve keresik a pénzt, és közben kiderül a szegénységük.|Miért megrázó, hogy nevetve keresik a hét krajcárt?
+v|Kié a „Hét krajcár” című novella?|Móricz Zsigmond;Kosztolányi Dezső;Örkény István
+i|A novella rövid, kevés szereplős+;A novellában általában egy sorsfordító esemény áll a középpontban+;A novella mindig versben íródik-
+S|Trianon és a háborúk emléke|Tisztelettel beszél a 20. századi tragédiákról, és tudja, hogyan őrzi őket az irodalom.|1920. június 4.: a trianoni békeszerződés. Radnóti Miklós 1944-ben, munkaszolgálatosként halt meg; utolsó verseit a zsebében találták meg.|Miért fontos, hogy írók és költők leírják, ami velük történt?
+idovonal|események: [[„A trianoni békeszerződés”, 1920], [„Radnóti Miklós halála”, 1944], [„Forradalom és szabadságharc”, 1956]]
+v|Mi volt a holokauszt?|a zsidó emberek üldözése és tömeges meggyilkolása a második világháborúban;egy folyóirat;egy színdarab
+S|Egypercesek és groteszk|Felismeri Örkény István egyperceseiben a furcsa és a komoly keveredését.|Örkény István az egypercesekben hétköznapi szövegekből csinál meghökkentő, mulatságos és elgondolkodtató írást.|Mitől groteszk egy szöveg?
+v|Mitől groteszk egy szöveg?|egyszerre nevetséges és ijesztő vagy szomorú;csak vicces;nagyon hosszú
+c|Kihez kötődik?|Örkény István:egypercesek,groteszk;Móricz Zsigmond:Hét krajcár,realista novella
+S|Dráma: konfliktus a színpadon|Megnevezi: monológ, dialógus, tetőpont, tragédia, komédia.|Monológ: egy szereplő beszél. Dialógus: párbeszéd. Tragédia: a hős elbukik. Komédia: nevetéssel oldódik meg.|Mi a monológ?
+p|monológ=egy szereplő hosszabb beszéde;dialógus=párbeszéd;tragédia=a hős bukásával végződik;komédia=nevettet, jól végződik
+jelenet|szereplők: egy szigorú edző és egy játékos, aki titkol valamit; helyszín: öltöző a döntő előtt.
+@t3
+S|Olvasási stratégiák|Áttekint, kérdez, jegyzetel, összefoglal.|Először cím, alcímek, képek. Aztán kérdések: ki, mikor, miért? Végül három mondat összefoglalás.|Mit nézel meg először egy hosszú szövegen?
+o|Átnézem a címet és az alcímeket.;Kérdéseket teszek fel.;Elolvasom, és aláhúzom a kulcsszavakat.;Három mondatban összefoglalom.
+szovegertes|mondatok: „A Tisza-tó 1973-ban kezdett kialakulni a kiskörei duzzasztómű miatt.” „Eleinte csak víztározónak szánták.” „Ma madárrezervátum és üdülőhely is.”; kérdés: „Mire szánták eredetileg a Tisza-tavat?”
+S|Vázlat és felelet|Vázlatpontokból összefüggő szóbeli feleletet épít.|I. Bevezetés: mi a téma? II. Tárgyalás: 3 pont példával. III. Befejezés: összegzés.|Hány fő részből áll egy jó felelet?
+p|bevezetés=megnevezem a témát;tárgyalás=kifejtem a pontokat példával;befejezés=összegzem a lényeget
+v|Mi legyen a vázlatban?|kulcsszavak és rövid pontok;teljes mondatok az egész leckéből;csak a cím
+S|Elbeszélés, leírás, jellemzés|Kiválasztja a célhoz illő szövegtípust.|Elbeszélés: mi történt. Leírás: milyen egy hely vagy tárgy. Jellemzés: milyen egy ember kívül-belül.|„A pince nyirkos volt, dohos szag terjengett.” Melyik szövegtípus?
+c|Melyik szövegtípus?|elbeszélés:Kinyílt az ajtó, és berohant Zoli.,Elestem, majd felálltam.;leírás:A pince nyirkos és sötét volt.;jellemzés:Zoli makacs, de igazságos.
+v|„Zoli makacs, de igazságos fiú.” Melyik szövegtípusból való?|jellemzés;elbeszélés;meghívó
+S|Könyvismertetés, plakát, meghívó|Összeszedi a kötelező elemeket.|Plakát: esemény, hely, idő, feltűnő kép, kevés szöveg. Könyvismertetés: szerző, cím, rövid tartalom a vég nélkül, vélemény.|Mi hiányzik: „Iskolai bál! Gyere!”?
+v|„Iskolai bál! Gyere el!” – mi hiányzik a plakátról?|a hely és az időpont;a tanárok neve;egy hosszú történet
+i|A könyvismertetésben elárulom a végét-;A plakáton kevés, nagy betűs szöveg van+;A meghívóból kiderül, hol és mikor lesz az esemény+
+hibavadasz|szöveg: „Az elöadás szombaton lessz a tornateremben.”, hibák: [[„elöadás”,„előadás”],[„lessz”,„lesz”]]
+@t4
+S|Ige: idő, mód, személy|Meghatározza az igealakot.|olvastam: múlt idő, kijelentő mód. olvasnék: feltételes mód. olvass!: felszólító mód.|Milyen módú az „olvasnék”?
+c|Milyen igemód?|kijelentő:olvasok,írtam;feltételes:olvasnék,írna;felszólító:olvass!,írjatok!
+v|Melyik van jól írva? (felszólító mód)|látsszon jól a tábla!;látszon jól a tábla!;láttszon jól a tábla!
+v|„Ha ráérnék, segít___.” (én)|enék;ene;ek
+S|Főnév, melléknév, számnév – és a helyesírásuk|Szófaj szerint dönt a kis- és nagybetűről és a kötőjelről.|Budapest → budapesti (melléknév: kisbetű). Petőfi Sándor → Petőfi Sándor-i. 2000 fölött kötőjel: kétezer-hatszáz.|Hogyan írjuk: „Budapesti” vagy „budapesti” utcák?
+v|Melyik van jól írva?|budapesti utcák;Budapesti utcák;buda-pesti utcák
+p|Pécs=pécsi;Balaton=balatoni;Duna=dunai
+v|Hogyan írjuk betűvel: 2600?|kétezer-hatszáz;kétezerhatszáz;két ezer hatszáz
+S|Névmások és határozószók|Felismeri, mit helyettesít a névmás, és mit fejez ki a határozószó.|„Ő” – személyes; „ez, az” – mutató; „valaki” – határozatlan; „aki” – vonatkozó. „itt, tegnap, gyorsan”: határozószó vagy határozóragos szó.|Milyen névmás az „aki”?
+p|ő=személyes névmás;ez=mutató névmás;aki=vonatkozó névmás;valaki=határozatlan névmás
+v|„Az a fiú győzött, ___ a legtöbbet edzett.”|aki;ami;amely
+c|Mire utal?|helyre:itt,odakint;időre:ma,nemsokára
+S|Igenevek|Megkülönbözteti: főnévi (-ni), melléknévi (-ó, -t, -andó), határozói (-va, -ve).|olvasni – főnévi igenév; olvasó gyerek, olvasott könyv, olvasandó – melléknévi; olvasva – határozói.|Milyen igenév a „futva”?
+c|Milyen igenév?|főnévi igenév:olvasni,futni;melléknévi igenév:olvasó (gyerek),megírt (levél);határozói igenév:futva,nevetve
+v|„Énekelve ment haza.” Melyik kérdésre felel az „énekelve”?|Hogyan?;Ki?;Hány?
+S|Viszonyszók és mondatszók|Felismeri: névelő, névutó, kötőszó, igekötő; és a mondatszót.|a, az, egy: névelő. mellett, alatt: névutó. és, de: kötőszó. meg-, el-: igekötő. Hé! Jaj!: indulatszó (mondatszó).|Mi a „mellett” a „ház mellett” kifejezésben?
+p|a, az, egy=névelő;alatt, mellett=névutó;és, de, mert=kötőszó;Jaj! Hé!=indulatszó
+v|Hogyan írjuk helyesen?|Elmegyek, de vissza is jövök.;El megyek, de visszais jövök.;El megyek, de vissza is jövök.
+S|Szófajok a mondatban|Mondatot elemez, és tudja, hogy egy szó több szófajú is lehet.|„Az este szép.” (főnév) – „Este jövök.” (határozószó). „Gyorsan ír az író.” – ige és főnév.|Milyen szófaj az „este” ebben: „Este jövök”?
+mondatresz|mondat: „A kisfiú reggel levelet írt a nagymamának.”, reszek: alany: kisfiú; allitmany: írt; targy: levelet; hatarozo: reggel, nagymamának
+v|„Az író új könyvet ír.” Melyik szó ige?|ír;író;könyvet
+#8
+@t0
+S|Mitől hős a hős?|Összehasonlítja a különböző korok hőseit.|Homérosz Odüsszeusza ravasz és kitartó. A lovag bátor és hűséges. Egy mai hős lehet mentőápoló vagy valaki, aki kiáll egy bántott osztálytársáért.|Miben más egy mai hős, mint egy ókori?
+c|Ki milyen hős?|ókori hős:Odüsszeusz,Akhilleusz;magyar hős:Toldi Miklós,Dobó István
+v|Melyik tett hősies a hétköznapokban?|kiállni egy bántott osztálytárs mellett;elsőnek ebédelni;hangosan beszélni
+S|Homérosz és a hexameter|Tudja, hogy az eposz sora, a hexameter hat verslábból áll: daktilusból és spondeusból.|Daktilus: tá-ti-ti (hosszú, rövid, rövid). Spondeus: tá-tá. Az Odüsszeia Odüsszeusz tízéves hazaútjáról szól.|Hány verslábból áll a hexameter?
+p|daktilus=hosszú – rövid – rövid;spondeus=hosszú – hosszú;hexameter=hat verslábból álló sor
+v|Miről szól az Odüsszeia?|Odüsszeusz hosszú hazaútjáról Trója után;egy római császárról;a csodaszarvasról
+o|A trójai háború véget ér.;Odüsszeusz elindul haza.;Legyőzi a küklopszot.;Tíz év után hazaér Ithakába.
+S|A ballada|Felismeri: tömör, kihagyásos, párbeszédes, tragikus – és tudja, mi a balladai homály.|Arany János: A walesi bárdok. Edward király Walesben jár, a bárdok nem dicsőítik őt. Ötszáz bárd megy a halálba.|Miért nem énekelnek a bárdok Edwardnak?
+v|Miért halnak meg a walesi bárdok?|mert nem hajlandók dicsőíteni a zsarnokot;mert elvesztek egy csatában;mert elaludtak
+i|A ballada kihagyásokkal, sűrítve mesél+;A „balladai homály” azt jelenti, hogy este játszódik-;A ballada epikus, lírai és drámai elemeket is tartalmaz+
+S|Vígballada és epigramma|Megkülönbözteti a tragikus és a humoros balladát, és felismeri az epigrammát.|Arany János: A fülemile – két szomszéd egy madár énekén pereskedik (vígballada). Epigramma: rövid, csattanós vers.|Min pereskednek a szomszédok A fülemilében?
+v|Min veszekednek a szomszédok „A fülemile” című műben?|kinek fütyül a madár;egy tehénen;a kerítés színén
+p|A walesi bárdok=tragikus ballada;A fülemile=vígballada;Kőmíves Kelemenné=népballada
+@t1
+S|A mű és hőse|Ismeri a szerzőt, a műfajt, a testvérviszályt.|Arany János 1846-ban írta. Műfaja elbeszélő költemény, 12 énekből áll. Miklós erős és jószívű; bátyja, György gőgös, és ki akarja semmizni.|Miért haragszik Miklós a bátyjára?
+c|Kire jellemző?|Miklós:rendkívül erős,szereti az anyját,hirtelen haragú;György:gőgös,kapzsi,cselszövő
+v|Mi a Toldi műfaja?|elbeszélő költemény;ballada;dráma
+S|A bűn és a bujdosás|Megérti a tett okát és következményét.|György vitézei dárdával csúfolódnak Miklóson; ő malomkövet dob közéjük, és megöl egyet. Menekülnie kell, a nádasban farkasokkal küzd.|Miért kell Miklósnak bujdosnia?
+o|Miklós megmutatja Laczfinak az utat a rúddal.;György vitézei gúnyolják és dárdákkal dobálják.;A malomkő megöl egy vitézt.;Miklós a nádasba menekül.;Megküzd a farkasokkal.
+v|Miért kell Miklósnak menekülnie?|mert haragjában megölt egy vitézt;mert ellopott egy lovat;mert háború tört ki
+S|Pestig és a bajvívásig|Követi a próbákat: bika, özvegy, cseh vitéz.|Pest határában egy gyászoló özveggyel találkozik, akinek a fiait a cseh megölte; a városban megfékez egy megvadult bikát, és a Duna szigetén legyőzi a cseh vitézt.|Kiért áll ki Miklós a cseh vitéz ellen?
+o|Miklós elindul Pestre.;Találkozik a gyászoló özveggyel.;Megfékezi a megvadult bikát.;Legyőzi a cseh vitézt a szigeten.;A király megbocsát neki.
+v|Miért akar megküzdeni a cseh vitézzel?|megbosszulja az özvegy fiait, és jóváteszi a bűnét;pénzt akar nyerni;unatkozik
+p|Bence=hűséges öreg szolga;Laczfi=a nádor, akinek utat mutat;Lajos király=megbocsát Miklósnak;özvegy=két fiát ölte meg a cseh
+S|A verselés és a képek|Felismeri a felező tizenkettest, a páros rímet, a hasonlatot és a túlzást.|„Ég a napmelegtől a kopár szik sarja, / Tikkadt szöcskenyájak legelésznek rajta.” 12 szótag, sarja – rajta. A hatalmas rúd egy kézben: túlzás.|Mit fejez ki a „tikkadt szöcskenyájak” kép?
+v|„Ég a napmelegtől a kopár szik sarja, / Tikkadt szöcskenyájak legelésznek rajta.” Milyen a hangulat?|forró, kiszáradt, mozdulatlan nyár;hűvös ősz;vidám ünnep
+v|Hány szótagos a Toldi egy sora?|tizenkettő;tíz;nyolc
+koltoikep|példák: [[„Mint komor bikáé, olyan a járása.”, hasonlat],[„Ég a napmelegtől a kopár szik.”, metafora],[„Szól a szél a nádban.”, megszemélyesítés]]
+S|Bűn és megtisztulás|Véleményt alkot Miklós fejlődéséről.|Miklós a mű elején a haragja rabja, a végén másokért használja az erejét. Ez a jellemfejlődés.|Mikor vált igazi hőssé Miklós szerinted, és miért?
+skala|állítások: „Miklós tettét menti, hogy provokálták.” „A jó tett eltörli a régi bűnt.”
+v|Mi a jellemfejlődés?|a szereplő a történet során megváltozik;a szereplő magasabb lesz;a szereplő nevet cserél
+S|Epizód és késleltetés|Megmutatja, mikor lassítja a költő a cselekményt, és miért.|Mielőtt Miklós a csehhel megküzd, hosszan olvasunk az éjszakájáról a temetőben és a kocsmáról. Nő a feszültség.|Miért jó, ha az író nem mondja el rögtön, ki győz?
+v|Mire jó a késleltetés?|fokozza a feszültséget;rövidebb lesz a mű;kevesebb szereplő kell
+i|A késleltetés növeli a feszültséget+;Az epizód kisebb, önálló esemény a nagy történeten belül+;Az előhang a mű legvégén áll-
+@t2
+S|A lírai én és az érzés|Megfogalmazza, ki beszél, kihez, és mit érez.|Petőfi: „Szeptember végén” – a boldog férj az elmúlásra gondol, és a feleségéhez szól.|Kihez szól a „Szeptember végén”?
+v|Kihez szól a „Szeptember végén”?|a költő feleségéhez, Szendrey Júliához;a hazához;az édesanyjához
+p|téma=miről szól a vers;motívum=visszatérő kép vagy elem;lírai én=aki a versben beszél
+S|Hazaszeretet a versekben|Összehasonlít két hazaszeretetről szóló verset.|Kölcsey: Himnusz – könyörgés. Vörösmarty: Szózat – felszólítás. Radnóti: Nem tudhatom – személyes vallomás a tájról és az emberekről.|Melyik vers könyörgés és melyik felszólítás?
+p|Himnusz=könyörgés Istenhez;Szózat=felszólítás a nemzethez;Nem tudhatom=személyes vallomás a szülőföldről
+c|Mire épül a hazaszeretet kifejezése?|közös múlt:Árpád, honfoglalás,csaták emléke;személyes élmény:gyerekkori utca,ismerős arcok
+S|Rímek és hangzás|Felismeri a páros, kereszt- és félrímet, az alliterációt.|Páros: aabb. Keresztrím: abab. Félrím: xaxa. Alliteráció: egymás közelében azonos kezdőhangok: „zúg a zord zuhatag”.|Mi az abab rímképlet neve?
+p|aabb=páros rím;abab=keresztrím;xaxa=félrím;abba=ölelkező rím
+v|Melyikben van alliteráció?|Zúg a zord, zivataros zuhatag.;Süt a nap, és meleg van.;Hazaértem este.
+S|Dal és népdal|Megtalálja a népdal jellemzőit: természeti kezdőkép, egyszerűség, ismétlés.|„Tavaszi szél vizet áraszt, / virágom, virágom.” Előbb a természet, aztán az érzés.|Mire való a természeti kezdőkép a népdalban?
+v|Mi a természeti kezdőkép?|a természetből vett kép a népdal elején;a kotta első hangja;egy festmény
+i|A népdalnak ismerjük a szerzőjét-;A népdal sokszor természeti képpel indul+;Petőfi több verse népdallá vált+
+S|Mit mond ez nekem?|Rövid, indokolt értelmezést ír egy versről.|„Szerintem a levélhullás az elmúlást jelenti, mert a vers végén a fejfa is megjelenik.”|Hogyan bizonyítod, amit egy versről állítasz?
+v|Melyik értelmezés van alátámasztva a szövegből?|Az ősz az elmúlást jelzi, mert hulló virágról és hóról ír.;Szomorú, mert olyan.;Nem értem, tehát rossz.
+o|Megállapítom a témát.;Kiválasztok egy fontos képet.;Megmagyarázom, mit jelenthet.;Idézettel bizonyítom.
+@t3
+S|A regény világa|Bemutatja: hol, mikor játszódik, és milyen szabályok érvényesek ott.|Valószerű világ: egy mai kisváros. Fantasztikus: ahol a hős varázsolni tanul. Jövőbeli: ahol gépek irányítanak.|Milyen a te regényed világa: valószerű vagy fantasztikus? Miből látod?
+c|Valószerű vagy fantasztikus?|valószerű:mai iskola,családi vita;fantasztikus:beszélő sárkány,időutazás
+o|szerző és cím;helyszín és idő;főszereplő;a legfontosabb kérdés, amelyről a könyv szól
+S|A fordulópontok|Kiválasztja azt a három eseményt, amely nélkül nem működne a történet.|Ha ezt az eseményt kiveszem, összedől a történet? Ha igen: fordulópont.|Melyik esemény után nem volt visszaút a hősödnek?
+v|Hogyan ismered fel a fordulópontot?|utána más irányt vesz a történet;hosszú benne a leírás;új bekezdésben van
+o|a hős megszokott élete;egy hír vagy találkozás mindent felborít;a hős döntés elé kerül;szembenéz a legnagyobb félelmével;megváltozva tér vissza
+S|A szereplők hálója|Megrajzolja, ki kinek segítője, ellenfele, mentora.|Középen a hős. Nyíl a mentorhoz: tanítja. Szaggatott vonal az ellenfélhez: akadályozza.|Ki a mentor a te regényedben?
+p|mentor=tanítja, segíti a hőst;ellenfél=akadályozza;hű társ=vele tart a bajban;áruló=elhagyja vagy becsapja
+v|Mi motiválhat egy ellenfelet, hogy érdekes szereplő legyen?|neki is van oka és története;semmi, csak gonosz;nem is szerepel
+S|Egy szereplő bőrében|Levelet vagy naplót ír egy szereplő nevében.|„Kedves Naplóm! Ma először hazudtam neki, és azóta nem találom a helyem.”|Mit írna a naplójába a hősöd a legnehezebb napja után?
+v|Melyik mondat illik egy szereplő naplójába?|Ma először hazudtam neki, és azóta nem találom a helyem.;A regény 320 oldalas.;A főszereplő 13 éves fiú.
+jelenet|szereplők: a főhős és az ellenfele tíz évvel később; helyszín: egy vasúti várócsarnok.

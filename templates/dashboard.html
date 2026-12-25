@@ -17,6 +17,16 @@
   .fp.fp-dash .gy-sima{display:block;text-align:center;margin-top:9px;padding:11px;border-radius:999px;
     border:2px solid color-mix(in srgb, var(--gyszin) 45%, #fff);color:#29483d;font-weight:800;font-size:15px;
     text-decoration:none;background:#fff}
+  .fp.fp-dash .gy-heti{display:block;position:relative;margin:0 0 14px;padding:12px 14px;border-radius:16px;text-decoration:none;
+    background:#EEF8F1;border:1px solid #CFE8D7;color:#29483d}
+  .fp.fp-dash .gy-heti:hover{background:#E4F4E9;text-decoration:none}
+  .fp.fp-dash .gy-heti span{display:block}
+  .fp.fp-dash .gy-heti-cim{font-weight:800;font-size:13.5px}
+  .fp.fp-dash .gy-heti-fo{font-size:14px;margin-top:3px} .fp.fp-dash .gy-heti-fo b{font-size:23px;color:#157a3c}
+  .fp.fp-dash .gy-heti .gy-heti-osz{position:absolute;right:14px;top:14px;height:40px;width:92px;display:flex;align-items:flex-end;gap:4px}
+  .fp.fp-dash .gy-heti-osz i{flex:1;background:#A9D6B8;border-radius:3px 3px 0 0} .fp.fp-dash .gy-heti-osz i.ma{background:#157a3c}
+  .fp.fp-dash .gy-heti-tema{font-size:13px;line-height:1.35;margin-top:4px}
+  .fp.fp-dash .gy-heti-link{font-weight:800;font-size:13.5px;color:#157a3c;margin-top:5px}
   .fp.fp-dash .gy-sima:hover{background:#f5faf7;text-decoration:none}
 </style>
 <div class="fo fp fp-szulo fp-dash">
@@ -150,6 +160,23 @@
                         <span>{{ t('label_teacher_voice') }}</span>
                     </div>
                 </div>
+
+                {# HETI TANULÁS (2026-12-25, Sándor: „a szülő lássa, hogy a gyerek nem csak játszik, hanem
+                   tanul is”). Csak a valódi óraidő; a városi séta nincs benne. Részletek: /hogy-megy. #}
+                {% set h = (heti or {}).get(child['id']) %}
+                {% if h %}
+                <a class="gy-heti" href="{{ url_for('hogy_megy', idoszak='het') }}#gy-{{ child['id'] }}">
+                    <span class="gy-heti-cim">📘 {{ t('gy_heti') }}</span>
+                    {% if h.perc > 0 %}
+                    <span class="gy-heti-fo"><b>{{ h.perc }}</b> {{ 'minuto' if lang == 'es' and h.perc == 1 else t('hogymegy_perc') }} · {{ 'en 1 día' if lang == 'es' and h.napok == 1 else t('hogymegy_napon').replace('{napok}', h.napok|string) }}</span>
+                    <span class="gy-heti-osz" aria-hidden="true">{% for o in h.oszlop %}<i class="{{ 'ma' if o.ma }}" style="height:{{ [o.mag, 4]|max }}%"></i>{% endfor %}</span>
+                    {% if h.tema %}<span class="gy-heti-tema">{{ t('gy_heti_legutobb') }}: {{ h.tema }}</span>{% endif %}
+                    {% else %}
+                    <span class="gy-heti-tema">{{ t('gy_heti_nincs') }}</span>
+                    {% endif %}
+                    <span class="gy-heti-link">{{ t('gy_heti_mit') }} →</span>
+                </a>
+                {% endif %}
 
                 {# TUTORIA ISLAND (2026-12-22, Sándor: „amikor kiválasztom a gyereket, akkor
                    indul el a város… utána lehessen kiválasztani egy normál tanulás vagy

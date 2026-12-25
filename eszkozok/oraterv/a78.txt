@@ -1,0 +1,203 @@
+#7
+@t0
+S|Have/has + befejezett igenév|Képzi a Present Perfectet.|I have finished. She has seen it. (see – saw – seen; do – did – done)|Mi a „do” harmadik alakja?
+p|do=done;see=seen;go=gone;eat=eaten;write=written
+v|„She ___ finished her project.”|has;have;is
+S|Ever, never|Tapasztalatról kérdez.|„Have you ever eaten sushi?” – „No, never.” „I've never been to London.”|Have you ever been abroad?
+b|A: Have you ever ridden a horse? – B: Yes, I have. (jó) / Yes, I did ever. / Yes, I do.
+e|Have;you;ever;seen;a whale?
+S|Not … yet, already|Megmondja, mi van kész.|„I have already tidied my room, but I haven't finished my homework yet.”|„I haven't done it ___.” already vagy yet?
+c|already vagy yet?|already (állítás):I've … done it.,She has … left.;yet (tagadás, kérdés):I haven't finished ….,Have you eaten …?
+v|„Have you tidied your room ___?”|yet;never;ago
+@t1
+S|I had, I will have|Birtoklást fejez ki múltban és jövőben.|„I had a red bike when I was six.” „At 25 I will have a car.”|„When I was little, I ___ a teddy bear.”
+c|Mikor?|múlt:I had a hamster.,We didn't have a car.;jövő:I will have a flat.,I won't have a car.
+v|„I didn't ___ many friends at school.”|have;had;has
+S|Made of, used for|Leír egy tárgyat.|„It's made of wood. It's used for cutting bread.” → a knife/board.|What is it? „It's made of glass and used for drinking.”
+v|„It's made of glass. It's used for drinking.”|a glass;a chair;a hammer
+p|wood=fa;glass=üveg;metal=fém;leather=bőr;plastic=műanyag
+S|My ideal room|Összefüggően leírja a szobáját.|„My room is small but comfortable. There is a wooden desk by the window.”|What is there in your ideal room?
+o|My room is small but comfortable.;There is a wooden desk by the window.;My favourite object is an old lamp.;It was my grandfather's.
+hibavadasz|szöveg: „The lamp is make of metal and it is use for reading.”, hibák: [[„make”,„made”],[„use”,„used”]]
+@t2
+S|More dangerous than|Hosszú mellékneveket fokoz.|„Pollution is more dangerous than you think.” beautiful – more beautiful.|„This lake is ___ (beautiful) ___ that one.”
+c|-er vagy more?|-er:clean,small,warm;more:dangerous,beautiful,important
+v|„Plastic is ___ than paper for the sea.”|more dangerous;dangerouser;most dangerous
+S|As … as|Egyenlőséget és különbséget fejez ki.|„A bike is as fast as a scooter.” „Cars are not as clean as bikes.”|„Ő olyan magas, mint én.” angolul?
+e|She;is;as;tall;as;me.
+v|„Cars are not ___ clean as bikes.”|as;so than;more
+S|Reduce, reuse, recycle|Környezetvédő javaslatokat mond.|„We should recycle paper.” „Don't waste water.” endangered species = veszélyeztetett faj.|Mondj egy dolgot, amit a természetért teszel!
+p|reduce=csökkent;reuse=újra használ;recycle=újrahasznosít;waste=pazarol
+szovegertes|mondatok: „The otter is an endangered species in many countries.” „Its rivers are polluted.” „Clean water helps the otter come back.”; kérdés: „What helps the otter?”
+@t3
+S|Will: döntés, ígéret|Most hozott döntést, ígéretet fejez ki.|„I'll help you.” „I promise I won't be late.”|A barátod nem bírja a táskát. Mit mondasz?
+v|„This bag is heavy!” – „Don't worry, I ___ you.”|'ll help;help;helped
+p|I'll help you.=Segítek neked.;I won't tell anyone.=Nem mondom el senkinek.;I'll call you.=Fel foglak hívni.
+S|Will vagy going to?|Megkülönbözteti a tervet és a hirtelen döntést.|Terv: „I'm going to study in Szeged.” Most döntöttem: „I'm thirsty. I'll have some water.”|„The phone is ringing.” – „I ___ it.”
+c|will vagy going to?|will (most döntöm el):Wait, I'll open the door!,I'll have a tea, please.;going to (kész terv):I'm going to be a vet.,We're going to move in May.
+v|„The phone is ringing.” – „___”|I'll answer it.;I'm going to answered it.;I answer it yesterday.
+S|How long? For a month.|Időtartamot kérdez.|„How long were you in Spain?” – „For one month.”|How long do you study every day?
+b|A: How long were you in Spain? – B: For two weeks. (jó) / Two weeks ago. / In July.
+e|How;long;will;the exam;be?
+@t4
+S|Mustn't – tilos|Tilalmat fejez ki.|„You mustn't smoke here.” „You mustn't feed the animals.”|„Tilos etetni az állatokat.” angolul?
+v|„Tilos etetni az állatokat.”|You mustn't feed the animals.;You don't have to feed the animals.;You must feed the animals.
+p|forbidden=tilos;allowed=szabad;warning=figyelmeztetés;entrance=bejárat
+S|Have to, don't have to|Szükségesség és annak hiánya.|„I have to get up at six.” (muszáj) „You don't have to come.” (nem muszáj)|Szombaton nem kell korán kelned. Mondd angolul!
+c|Tilos vagy nem muszáj?|tilos (mustn't):cross at the red light,cheat in the test;nem muszáj (don't have to):get up early on Sunday,wear a tie at home
+v|„Tomorrow is Sunday. You ___ get up early.”|don't have to;mustn't;have to
+S|At the public service|Hivatalos helyzetben kérdez.|„Do I have to fill in a form?” – „Yes, please write your name here.”|Mit jelent: „fill in a form”?
+v|„fill in a form” =|kitölteni egy űrlapot;megtölteni egy poharat;formát kivágni
+b|A: Do I have to pay? – B: No, it's free for students. (jó) / Yes, I have paid you. / It's a form.
+@t5
+S|For és since|Időtartam: for; kezdőpont: since.|for three years (három éve), since 2020 (2020 óta).|„I have lived here ___ 2018.”
+c|for vagy since?|for:two weeks,ten minutes;since:Monday,2019,my birthday
+v|„She has played the piano ___ five years.”|for;since;ago
+S|How long have you…?|Kérdez a mostanáig tartó dolgokról.|„How long have you lived here?” – „I've lived here since I was born.”|How long have you known your best friend?
+b|A: How long have you known her? – B: Since 2020. (jó) / Two years ago. / Yes, I have.
+e|How;long;have;you;lived;here?
+S|Inventions and dates|Évszámokkal beszél.|1885: „eighteen eighty-five”. „Rubik invented the Cube in 1974.”|Hogyan mondod ki: 1974?
+v|„1974” kimondva:|nineteen seventy-four;one nine seven four thousand;nineteen fourteen-seven
+p|century=évszázad;invention=találmány;discover=felfedez;during=közben, alatt
+szovegertes|mondatok: „Ernő Rubik invented the Cube in 1974.” „He was a teacher of architecture.” „He wanted to show 3D objects to his students.”; kérdés: „Why did he make the Cube?”
+@t6
+S|Countries and „the”|Tudja, mely országnév előtt áll the.|Hungary, France (névelő nélkül); the USA, the United Kingdom, the Netherlands (the-vel).|„___ USA” – kell elé „the”?
+c|Kell elé „the”?|the:USA,Netherlands,United Kingdom;névelő nélkül:Hungary,Japan,Italy
+v|„I live in ___.”|Hungary;the Hungary;a Hungary
+S|He says that…|Jelen idejű függő beszédet használ.|„I'm tired.” → „He says he is tired.”|„I like Budapest,” says Kate. → „Kate says she ___.”
+v|Kate: „I like Budapest.” → „Kate says she ___ Budapest.”|likes;like;liked me
+p|„I'm hungry.”=He says he is hungry.;„I live in Rome.”=He says he lives in Rome.;„I have a cat.”=He says he has a cat.
+S|Customs around the world|Szokásokat hasonlít össze.|„In Japan people bow when they meet. In Hungary we shake hands.”|How do people greet each other in Japan?
+p|bow=meghajol;shake hands=kezet fog;currency=pénznem;landmark=nevezetesség
+szovegertes|mondatok: „In Japan people take off their shoes at home.” „They bow when they meet.” „They usually eat with chopsticks.”; kérdés: „What do they do with their shoes?”
+@t7
+S|Headlines|Érti a hírek felépítését.|Headline (címsor), article (cikk): who, what, where, when, why.|Mi a „headline”?
+p|headline=címsor;article=cikk;event=esemény;reporter=riporter
+szovegertes|mondatok: „A 14-year-old girl saved a dog from the river yesterday.” „She heard the dog and called for help.” „The dog is fine now.”; kérdés: „Who saved the dog?”
+S|In my opinion…|Véleményt mond, és megindokolja.|„In my opinion, school should start later because teenagers need more sleep.”|What is your opinion about school uniforms?
+e|In my opinion,;school;should;start;later.
+p|In my opinion=szerintem;I agree=egyetértek;I disagree=nem értek egyet;point of view=nézőpont
+S|I'm afraid I disagree|Udvariasan nem ért egyet.|„I see your point, but I don't agree because…”|„Homework is useless.” – válaszolj udvariasan!
+b|A: Homework is useless. – B: I see your point, but it helps me remember. (jó) / You are stupid. / Yes, homework.
+v|Melyik a legudvariasabb?|I see your point, but I don't agree.;No! Wrong!;You don't understand anything.
+@t8
+S|Film and book words|Megnevezi a mű részeit.|character szereplő, plot cselekmény, scene jelenet, director rendező, chapter fejezet.|Ki a „director”?
+p|character=szereplő;plot=cselekmény;director=rendező;chapter=fejezet
+v|Ki a „director”?|a film rendezője;a könyv szereplője;a mozi pénztárosa
+S|It's exciting. I'm excited.|Megkülönbözteti az -ing és -ed végű mellékneveket.|„The film is boring.” (unalmas) „I am bored.” (unatkozom)|„The book is very interest___.”
+c|-ing vagy -ed?|-ing (milyen a dolog):The film is exciting.,The book is boring.;-ed (mit érzek):I am excited.,She is bored.
+v|„I was ___ because the film was too long.”|bored;boring;bore
+S|A short review|Ismertetőt ír.|„It's about a boy who can fly. First he hides it, then everybody finds out. I recommend it because it's funny.”|What film do you recommend and why?
+o|The film is about a boy who can fly.;First he hides his secret.;Then everybody finds out.;I recommend it because it's funny.
+e|I;recommend;this;book;because;it's;exciting.
+@t9
+S|What does that mean?|Magyarázatot kér.|„Sorry, what does „hedgehog” mean?” „Could you speak more slowly, please?”|Túl gyors a beszélő. Mit mondasz?
+v|Túl gyorsan beszél. Mit kérsz?|Could you speak more slowly, please?;Speak!;You are slow.
+p|What does it mean?=Mit jelent?;Could you repeat it?=Megismételné?;How do you pronounce it?=Hogyan kell kiejteni?
+S|Guessing from context|Szövegkörnyezetből kikövetkezteti a szót.|„It was pouring, so we were wet to the skin.” → pouring: ömlött az eső.|„She was starving, so she ate three sandwiches.” Mit jelent: starving?
+v|„She was starving, so she ate three sandwiches.” starving =|nagyon éhes;nagyon álmos;nagyon dühös
+v|„The box was so heavy that nobody could lift it.” lift =|felemelni;kinyitni;kifesteni
+S|Sum it up|Forrást megnevezve összefoglal.|„According to the article, bees are in danger.”|Hogyan mondod: A cikk szerint…?
+v|„A cikk szerint…”|According to the article…;The article my…;Because article…
+o|My presentation is about bees.;According to the article, they are in danger.;For example, pesticides kill them.;To sum up, we must help them.
+#8
+@t0
+S|Just, already, yet|Pontosan helyezi el az időhatározót.|„I've just arrived.” (épp most) „I've already read it.” (már) „He hasn't finished it yet.” (még nem)|Épp most ettem. Hogy mondod?
+p|just=épp most;already=már;yet=még (nem);recently=mostanában
+v|„I've ___ eaten, thank you. I'm full.”|just;yet;ago
+S|Past Simple vagy Present Perfect?|Ha megmondjuk, mikor: Past Simple.|„I saw it yesterday.” – „I have seen it.” (nem mondjuk, mikor)|„I ___ him last week.” saw vagy have seen?
+c|Melyik idő kell mellé?|Past Simple:yesterday,last week,in 2015;Present Perfect:ever,already,yet
+v|„We ___ to Rome in 2019.”|went;have gone;have been
+S|I'm proud of…|Eredményről beszél.|„I have just won a prize. I'm really proud of it.”|What are you proud of?
+hibavadasz|szöveg: „I have wrote the letter, but she hasn't saw it yet.”, hibák: [[„wrote”,„written”],[„saw”,„seen”]]
+e|I;have;already;finished;my;project.
+@t1
+S|Mine, yours, his, hers|Önálló birtokos névmást használ.|„This is my book. This book is mine.” „Is it yours?”|„This bag is my.” – mi a hiba?
+p|my=mine;your=yours;her=hers;our=ours;their=theirs
+v|„This is not my coat. ___ is blue.”|Mine;My;Me
+S|Whose is it?|Tulajdonost kérdez.|„Whose is this pen?” – „It's Anna's.” / „It belongs to Anna.”|Hogyan kérdezed: Kié ez a kulcs?
+b|A: Whose is this phone? – B: It's hers. (jó) / It's her. / It's she.
+e|Whose;is;this;umbrella?
+S|Borrow vagy lend?|Megkülönbözteti a két igét.|borrow: kölcsönkér; lend: kölcsönad. „Can I borrow your pen?” – „Yes, I can lend you one.”|Tőled kérnek tollat. Te mit csinálsz: borrow vagy lend?
+v|„Can I ___ your pen, please?”|borrow;lend;belong
+p|borrow=kölcsönkér;lend=kölcsönad;belong to=tartozik valakihez;own=birtokol
+@t2
+S|If it rains, we'll stay at home|Első feltételes mondatot alkot.|If + jelen idő, will + ige. „We'll stay at home if it rains.”|„If you study, you ___ (pass).”
+v|„If it ___ tomorrow, we will stay at home.”|rains;will rain;rained
+e|If;it rains,;we;will;stay;at home.
+S|Cause and effect|Okot és következményt kapcsol össze.|„If we burn less coal, the air will be cleaner.”|If we plant trees, …?
+p|If we plant more trees,=the air will be cleaner.;If we waste water,=there won't be enough.;If we recycle paper,=we will save trees.
+v|„If we don't act, the climate ___ warmer.”|will get;gets yesterday;got
+S|Green solutions|Megoldásokat javasol.|solar energy napenergia, damage kár, sustainable fenntartható. „We should use solar energy.”|What can your class do for the environment?
+c|Protects or damages?|protects nature:solar energy,planting trees;damages nature:throwing away plastic,wasting energy
+szovegertes|mondatok: „Our school has solar panels on the roof.” „They produce half of our electricity.” „If we save energy, we will need even less.”; kérdés: „How much of the electricity comes from the panels?”
+@t3
+S|You should…|Tanácsot ad.|„You should ask her.” „You shouldn't worry so much.”|A barátod nem alszik eleget. Mit tanácsolsz?
+v|„I'm always tired.” – „You ___ go to bed earlier.”|should;shouldn't;mustn't
+c|Jó vagy rossz tanács vizsga előtt?|You should…:make a plan,sleep enough;You shouldn't…:study all night,leave it to the last day
+S|Did you have to…?|Kötelezettséget fejez ki múltban.|„I had to get up at five.” „Did you have to be there?”|„Tegnap tanulnom kellett.” angolul?
+v|„Tegnap tanulnom kellett.”|I had to study yesterday.;I must studied yesterday.;I have to study yesterday.
+b|A: Did you have to wear a uniform? – B: No, I didn't have to. (jó) / No, I hadn't to. / No, I mustn't.
+S|My future job|Pályáról beszél.|„I'd like to be a nurse because I like helping people. I'll have to study biology.”|What would you like to be and why?
+o|I'd like to be a nurse.;I like helping people.;I will have to study biology.;I'm going to apply to a health school.
+p|apply=jelentkezik;deadline=határidő;effort=erőfeszítés;responsible=felelős
+@t4
+S|Can, could, may|Egyre udvariasabban kér.|Can I…? (barátnak) Could I…? (udvarias) May I…? (hivatalos)|Az igazgatónak mit mondasz: „Can I” vagy „May I come in”?
+o|Can I join you?;Could I join you?;May I join you?
+v|Az igazgató szobájába belépnél. Mit mondasz?|May I come in, please?;I come in!;Come in me?
+S|Offers and Let's|Felajánl és javasol.|„Shall I help you?” „Let's go!” „Would you like some tea?”|Kínáld meg a vendéget teával angolul!
+b|A: Would you like some tea? – B: Yes, please. (jó) / Yes, I like. / Yes, I would tea.
+v|„Kérsz egy kis teát?”|Would you like some tea?;Do you tea?;Are you like tea?
+S|A complaint|Udvariasan panaszt tesz.|„Excuse me, I'm afraid my soup is cold. Could you bring me another one, please?”|Hideg a leves. Mit mondasz a pincérnek?
+o|Excuse me, please.;I'm afraid my soup is cold.;I'm very sorry. I'll bring you another one.;Thank you very much.
+p|booking=foglalás;complaint=panasz;permission=engedély;request=kérés
+@t5
+S|The most intelligent|Hosszú melléknevek felsőfoka.|important – more important – the most important.|„It is ___ (interesting) book I've ever read.”
+o|important;more important;the most important
+v|„It's ___ book I've ever read.”|the most interesting;the interestingest;more interesting
+S|-est vagy the most?|Kiválasztja a jó képzést.|cheap → the cheapest; expensive → the most expensive; good → the best.|„the most cheap” helyes?
+c|-est vagy the most?|the …-est:cheap,fast,old;the most …:valuable,famous,intelligent
+hibavadasz|szöveg: „It is the bigest and the expensivest hotel.”, hibák: [[„bigest”,„biggest”],[„expensivest”,„most expensive”]]
+S|World records|Rekordokról beszél.|„The cheetah is the fastest land animal. The blue whale is the largest animal in the world.”|Which is the fastest land animal?
+v|Which is the largest animal in the world?|the blue whale;the elephant;the giraffe
+p|the fastest land animal=cheetah;the tallest animal=giraffe;the largest animal=blue whale
+@t6
+S|Tell him to stop|Kérést, utasítást ad tovább.|„Tell him to stop it.” „Ask her to help us.”|„Mondd meg neki, hogy várjon!” angolul?
+e|Tell;him;to;wait;for me.
+v|„Kérd meg, hogy segítsen!” (lány)|Ask her to help.;Ask she helps.;Tell her help to.
+S|I don't know where he lives|Közvetett kérdésben egyenes a szórend.|„Where does he live?” → „I don't know where he lives.” (nincs does!)|„Where is the station?” → „Can you tell me where ___?”
+v|„Can you tell me ___?”|where the station is;where is the station;where does the station
+p|Where does he live?=I don't know where he lives.;What time is it?=Do you know what time it is?;Who is she?=I wonder who she is.
+S|She says, she explains|Összefoglalja, ki mit mond.|say, explain, claim, mention. „The scientist claims that the lake is getting smaller.”|Mit jelent: „claim”?
+p|say=mond;explain=magyaráz;claim=állít;mention=megemlít
+szovegertes|mondatok: „The scientist says the lake is getting smaller.” „She explains that summers are hotter.” „Fishermen claim there are fewer fish.”; kérdés: „Why is the lake getting smaller?”
+@t7
+S|May, might|Lehetőséget fejez ki.|„It may rain.” (lehet, hogy) „She might visit us.” (talán)|„Talán eljön.” angolul?
+v|„Talán esni fog.”|It might rain.;It must rained.;It rains yesterday.
+c|Mennyire biztos?|biztos:It will certainly rain.,She is here.;csak lehet:It may rain.,She might be ill.
+S|Probably, certainly|A határozószót a will után teszi.|„They will probably come.” „She will certainly win.”|„Valószínűleg nyerni fogunk.” angolul?
+e|They;will;probably;come;tomorrow.
+o|might;probably;certainly
+S|I hope, I'm looking forward to|Reményt és várakozást fejez ki.|„I hope you're well.” „I'm looking forward to seeing you.” (to + -ing!)|„Alig várom, hogy lássalak.” angolul?
+v|„I'm looking forward to ___ you.”|seeing;see;saw
+p|I hope so.=Remélem.;I'm looking forward to it.=Alig várom.;I expect…=Arra számítok, hogy…;maybe=talán
+@t8
+S|However, although|Ellentétet fejez ki.|„Although it was long, I enjoyed it.” „It was long. However, I enjoyed it.”|„___ it was cold, we went swimming.”
+v|„___ it was cold, we went swimming.”|Although;However;Because
+p|although=bár, noha;however=azonban;because=mert;so=ezért
+S|Advantages and disadvantages|Két oldalról mutat be egy témát.|Online tanulás. Advantage: you can learn anywhere. Disadvantage: you meet fewer friends.|Mondj egy előnyt és egy hátrányt: telefon az iskolában!
+c|Online learning|advantage:You can learn anywhere.,You can repeat the lesson.;disadvantage:You meet fewer friends.,You sit a lot.
+v|„disadvantage” =|hátrány;előny;kaland
+S|I'm quite pleased with…|Elégedettséget fejez ki.|„I'm quite pleased with the ending.” „The acting isn't good enough.” enough a melléknév után!|„enough good” vagy „good enough”?
+v|Melyik a helyes?|It isn't good enough.;It isn't enough good.;It enough isn't good.
+o|The film is about a lost city.;Although it is long, it is never boring.;However, the ending isn't good enough.;All in all, I recommend it.
+@t9
+S|Detective of words|Szövegből következteti ki a szót.|„He was exhausted after the marathon and fell asleep at once.” → exhausted: kimerült.|„The path was so narrow that only one person could walk on it.” narrow =?
+v|„The path was so narrow that only one person could walk on it.” narrow =|keskeny;hosszú;magas
+v|„She whispered so the baby wouldn't wake up.” whispered =|suttogott;kiabált;énekelt
+S|Check yourself|Kijavítja a saját szövegét.|Ellenőrző lista: E/3 -s? múlt idő? szórend? nagybetű?|Mi a hiba: „Yesterday she go home.”?
+hibavadasz|szöveg: „Yesterday she go home and tell me a story.”, hibák: [[„go”,„went”],[„tell”,„told”]]
+v|„Yesterday she ___ home.”|went;goes;go
+S|My plan for next year|Célt tűz ki, és lépésekre bontja.|„My target is a B1 exam. I'm going to read ten minutes every day. If I practise, I will pass.”|What is your target in English?
+o|My target is to speak more confidently.;I'm going to practise ten minutes every day.;If I practise, I will improve.;I hope I will be proud of myself.
+p|target=cél;progress=haladás;self-study=önálló tanulás;improve=fejlődik

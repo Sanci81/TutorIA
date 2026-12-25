@@ -56,6 +56,28 @@
              border-left:3px solid #e8a33d;border-radius:0 8px 8px 0;line-height:1.6}
   .hm-gyenge small{display:block;color:#8a6a1f;margin-top:4px}
 
+  /* RÉSZLETEK (2026-12-25): mit tanult – oszlopok, témakörök, szavak, esti kérdések */
+  .hm-oszlop{display:flex;align-items:flex-end;gap:8px;height:112px;margin:18px 0 6px;padding:0 2px;border-bottom:2px solid #E9DFCB}
+  .hm-oszlop div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+  .hm-oszlop i{display:block;width:100%;max-width:46px;background:#BFE3CB;border-radius:8px 8px 0 0}
+  .hm-oszlop .ma i{background:#16a34a}
+  .hm-oszlop b{font-size:.8rem;color:#29483d;margin-bottom:3px}
+  .hm-nevek{display:flex;gap:8px;padding:0 2px;margin:0 0 16px}
+  .hm-nevek span{flex:1;text-align:center;font-size:.8rem;color:#6b7280;min-width:0}
+  .hm-nevek .ma{color:#0E2A1E;font-weight:800}
+  .hm-resz{font-size:1.02rem;font-weight:800;color:#0E2A1E;margin:22px 0 8px}
+  .hm-tema{border:1px solid #ECE3D1;border-radius:14px;padding:13px 15px;margin:0 0 10px;background:#FFFDF8}
+  .hm-tema h4{margin:0;font-size:1rem;color:#0E2A1E;line-height:1.35}
+  .hm-tema h4 small{display:block;font-weight:600;font-size:.84rem;color:#5d6b64;margin-top:2px}
+  .hm-cimke{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;align-items:center;font-size:.9rem}
+  .hm-cimke em{font-style:normal;font-weight:700;color:#5d6b64;font-size:.84rem;margin-right:2px}
+  .hm-cimke span{border-radius:999px;padding:4px 11px;line-height:1.3;overflow-wrap:anywhere}
+  .hm-tud span{background:#DDF3E4;color:#14532d} .hm-most span{background:#E3EEFA;color:#1f3a63} .hm-gyak span{background:#FFF0CC;color:#6b4a08}
+  .hm-este{margin:20px 0 0;padding:15px 17px;border-radius:16px;background:#0E2A1E;color:#F4F8F5;line-height:1.55}
+  .hm-este h3{margin:0 0 2px;font-size:1.06rem;color:#fff} .hm-este p{margin:0 0 10px;font-size:.92rem;color:#CFE3D7}
+  .hm-este ol{margin:0;padding-left:20px} .hm-este li{margin:0 0 9px;font-weight:700}
+  .hm-este details{font-weight:400;font-size:.92rem} .hm-este summary{cursor:pointer;color:#FFD27A;padding:3px 0} .hm-este small{display:block;font-weight:400;color:#CFE3D7} .hm-este summary:focus-visible{outline:2px solid #FFD27A;outline-offset:2px;border-radius:4px}
+
   .hm-gyujtemeny{margin:14px 0 0;color:#6b7280;font-size:.92rem}
   .hm-semmi{margin:0;color:#6b7280}
   .hm-lab{color:#6b7280;font-size:.92rem;margin-top:22px}
@@ -83,16 +105,24 @@
   {% endif %}
 
   {% for gy in jelentes.gyerekek %}
-  <div class="hm-gyerek">
+  {% set rz = gy.reszlet if gy.reszlet is defined else none %}
+  <div class="hm-gyerek" id="gy-{{ gy.id }}">
     <h2 class="hm-nev">{{ gy.nev }}</h2>
 
     {% if gy.perc and gy.perc > 0 %}
       <div>
-        <span class="hm-perc">{{ gy.perc }} {{ t('hogymegy_perc') }}</span>
+        <span class="hm-perc">{{ gy.perc }} {{ 'minuto' if lang == 'es' and gy.perc == 1 else t('hogymegy_perc') }} {{ t('hogymegy_tanulas') }}</span>
         <span class="hm-napon">
-          {{ t('hogymegy_napon').replace('{napok}', gy.napok|string) }}
+          {{ 'en 1 día' if lang == 'es' and gy.napok == 1 else t('hogymegy_napon').replace('{napok}', gy.napok|string) }}
         </span>
       </div>
+
+      {% if rz and rz.oszlop %}
+      <div class="hm-oszlop" role="img" aria-label="{% for o in rz.oszlop %}{{ o.nev }}: {{ o.felirat or 0 }} {{ t('hogymegy_perc') }}{% if not loop.last %}, {% endif %}{% endfor %}">
+        {% for o in rz.oszlop %}<div class="{{ 'ma' if o.ma }}"><b>{{ o.felirat }}</b><i style="height:{{ (o.mag * 0.78)|round|int }}%"></i></div>{% endfor %}
+      </div>
+      <div class="hm-nevek" aria-hidden="true">{% for o in rz.oszlop %}<span class="{{ 'ma' if o.ma }}">{{ o.nev }}</span>{% endfor %}</div>
+      {% endif %}
 
       {% if gy.tantargyak %}
       <p class="hm-sor">
@@ -120,6 +150,31 @@
         {% endfor %}
         <small>{{ t('hogymegy_kuzd_alcim') }}</small>
       </p>
+      {% endif %}
+
+      {% if rz and rz.temak %}
+      <h3 class="hm-resz">{{ t('hogymegy_mit') }}</h3>
+      {% for tm in rz.temak %}
+      <div class="hm-tema">
+        <h4>{{ tm.nev }}<small>{{ tm.targy }}{% if tm.perc >= 1 %} · {{ tm.perc|round|int }} {{ 'min' if lang == 'es' else t('hogymegy_perc') }}{% endif %}</small></h4>
+        {% if tm.tud %}<div class="hm-cimke hm-tud"><em>✅ {{ t('hogymegy_tudja') }}:</em>{% for x in tm.tud %}<span>{{ x }}</span>{% endfor %}</div>{% endif %}
+        {% if tm.most %}<div class="hm-cimke hm-most"><em>📘 {{ t('hogymegy_most') }}:</em>{% for x in tm.most %}<span>{{ x }}</span>{% endfor %}</div>{% endif %}
+        {% if tm.gyakorol %}<div class="hm-cimke hm-gyak"><em>🔁 {{ t('hogymegy_gyakorolja') }}:</em>{% for x in tm.gyakorol %}<span>{{ x }}</span>{% endfor %}</div>{% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      {% if rz and rz.uj_szavak %}
+      <h3 class="hm-resz">{{ t('hogymegy_ujszavak') }} ({{ rz.uj_szo_db }})</h3>
+      <div class="hm-cimke hm-most">{% for w in rz.uj_szavak %}<span><b>{{ w.idegen }}</b> – {{ w.sajat }}</span>{% endfor %}</div>
+      {% endif %}
+
+      {% if rz and rz.kerdesek %}
+      <div class="hm-este">
+        <h3>💬 {{ t('hogymegy_kerdezd') }}</h3>
+        <p>{{ t('hogymegy_kerdezd_alcim') }}</p>
+        <ol>{% for q in rz.kerdesek %}<li>{{ q.k }}{% if q.v %}<details><summary>{{ t('hogymegy_valasz') }}</summary>{{ q.v }}</details>{% elif q.t %}<small>{{ q.t }}</small>{% endif %}</li>{% endfor %}</ol>
+      </div>
       {% endif %}
 
       <p class="hm-gyujtemeny">

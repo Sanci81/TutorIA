@@ -1,0 +1,166 @@
+#5
+@t0
+S|Estructura de la exposición|Organiza introducción, desarrollo y cierre con tiempos.|Tema: los volcanes. Introducción (1 min): qué son. Desarrollo (3 min): partes y tipos de erupción. Cierre (1 min): resumen y preguntas.|¿Qué parte ocupa más tiempo?
+o|Presento el tema;Explico las partes del volcán;Doy un ejemplo real;Resumo y abro preguntas
+v|¿Qué parte ocupa más tiempo?|el desarrollo;la introducción;el cierre
+S|Registro formal e informal|Elige cómo hablar según la persona y la situación.|Informal: «¡Hola, tío! ¿Qué pasa?» Formal: «Buenos días. ¿Podría ayudarme?»|¿Cómo saludas a la directora?
+c|¿Formal o informal?|formal:Buenos días, señora directora,¿Podría ayudarme?,Un cordial saludo;informal:¿Qué pasa?,¡Hola, tío!,Chao
+v|¿Cómo le pides ayuda a la directora?|¿Podría ayudarme, por favor?;Oye, ayúdame;¡Eh, tú!
+S|Recursos de apoyo|Diseña una diapositiva clara: poco texto, una imagen, letra grande.|Título «El volcán por dentro», un dibujo con tres etiquetas y nada más.|¿Qué diapositiva es mejor: diez líneas o un dibujo con tres palabras?
+v|¿Qué diapositiva ayuda más?|un dibujo con tres etiquetas;diez líneas de texto pequeño;una foto sin relación
+i|Leo la diapositiva entera en voz alta-;La imagen tiene que explicar algo+;Ensayo antes de exponer+
+S|Escucha crítica|Toma notas y valora con criterios: claridad, orden, datos.|«Has explicado bien las partes; faltaba decir de dónde salen los datos.»|¿Qué comentario usa un criterio?
+v|¿Qué comentario usa un criterio?|El orden era claro, pero faltaba la fuente;Me aburrí;Me caes bien
+jelenet|personajes: una periodista y un vulcanólogo; lugar: un estudio de radio.
+@t1
+S|La idea principal de cada párrafo|Resume un párrafo en una frase.|«Las abejas polinizan. Al ir de flor en flor llevan polen; sin ellas habría menos frutos.» → Las abejas son necesarias para que haya frutos.|¿Qué hacen las abejas al ir de flor en flor?
+v|«Al ir de flor en flor, las abejas llevan polen; sin ellas habría menos frutos.» Idea principal:|Las abejas son necesarias para que haya frutos;Las flores son de colores;La miel es dulce
+szovegertes|frases: «El corcho sale de la corteza del alcornoque.» «Se saca cada nueve años, más o menos.» «El árbol no muere: su corteza vuelve a crecer.»; pregunta: «¿Por qué no muere el árbol?»
+S|El esquema|Ordena la información en un esquema con llaves o flechas.|El agua → estados: sólido (hielo), líquido (agua), gaseoso (vapor).|En el esquema del agua, ¿dónde va el hielo?
+c|Completa el esquema de los animales|vertebrados:rana,águila,trucha;invertebrados:araña,caracol,medusa
+v|¿Qué escribo en un esquema?|palabras clave;frases completas;mi opinión
+S|El resumen|Escribe un texto más corto con sus palabras, sin opinión.|Texto de diez líneas → resumen de tres: solo ideas principales.|¿Puedo poner mi opinión en un resumen?
+i|El resumen es más corto que el texto+;En el resumen pongo mi opinión-;Uso mis propias palabras+
+o|Leo todo el texto;Subrayo lo importante;Hago un esquema;Escribo el resumen
+S|Fuentes fiables|Decide si una fuente es de fiar: quién lo escribe, cuándo y si otras dicen lo mismo.|La web de un museo, con autor y fecha, es más fiable que un mensaje reenviado.|¿Qué miras para saber si una página es fiable?
+c|¿Es más o menos fiable?|más fiable:la web de un museo,una enciclopedia;menos fiable:un mensaje reenviado,una página sin autor
+v|Dos páginas dicen cosas distintas. ¿Qué hago?|Busco una tercera fuente;Elijo la más corta;Elijo la más bonita
+@t2
+S|El título y los subtítulos|Pone título al tema y un subtítulo a cada parte.|Título: «El lince ibérico». Subtítulos: «Cómo es», «Dónde vive», «Por qué está en peligro».|¿Bajo qué subtítulo va «Vive en el monte mediterráneo»?
+p|Tiene pinceles en las orejas=Cómo es;Vive en el monte mediterráneo=Dónde vive;Hay menos conejos y sufre atropellos=Por qué está en peligro
+v|¿Qué título es mejor para un texto expositivo?|El lince ibérico;¡Qué chulo!;Cosas
+S|Introducción, desarrollo, conclusión|Reparte la información en tres partes.|Introducción: presento al lince. Desarrollo: cómo es, dónde vive. Conclusión: por qué hay que protegerlo.|¿En qué parte presento el tema?
+o|El lince ibérico es un felino que solo vive en la península ibérica.;Tiene la cola corta y se alimenta sobre todo de conejos.;Por eso, proteger el monte es proteger al lince.
+v|¿En qué parte resumo lo más importante?|en la conclusión;en el título;en la introducción
+S|Conectores para explicar|Usa además, por ejemplo, sin embargo, en resumen.|«Come sobre todo conejos. Además, caza alguna perdiz. Sin embargo, si faltan conejos, no puede criar.»|¿Qué conector añade un ejemplo?
+p|añadir=además;dar un ejemplo=por ejemplo;oponer=sin embargo;cerrar=en resumen
+hianyzo|frase: «Es un buen cazador; ___, si faltan conejos, no puede criar.» opciones: [«sin embargo», «por ejemplo»] (sin embargo)
+S|Cito la fuente|Dice de dónde sale la información y no copia.|«Según la web del parque nacional, …» y al final: Fuentes: nombre de la página y fecha.|¿Qué hago si uso un dato de un libro?
+v|Uso un dato de un libro. ¿Qué hago?|Escribo de qué libro es;No digo nada;Copio la página entera
+i|Al final del trabajo pongo la lista de fuentes+;Citar la fuente es honesto+;Copiar un párrafo sin decirlo está bien-
+@t3
+S|Complementos del verbo|Distingue complemento directo, indirecto y circunstancial.|«Ana regaló un libro (CD) a su primo (CI) ayer (CC de tiempo).»|En esa oración, ¿a quién regaló el libro?
+p|un libro=complemento directo;a su primo=complemento indirecto;ayer=complemento circunstancial de tiempo
+mondatresz|oración: «Mi hermana come una manzana en el patio.» sujeto: hermana; predicado: come; cd: manzana; cc: patio
+v|«Ana le regaló un libro.» ¿Qué sustituye «le»?|a su primo;un libro;ayer
+S|La oración compuesta|Une dos oraciones con y, o, pero, porque.|«Salió el sol» + «jugamos fuera» → «Salió el sol y jugamos fuera.» Hay dos verbos.|¿Cuántos verbos hay en «Quiero ir, pero llueve»? (Cuenta «quiero ir» como uno.)
+c|¿Oración simple o compuesta?|simple:Mi perro duerme.,Hoy hace sol.;compuesta:Llueve, pero salgo.,Leo y escucho música.
+v|«Llevo abrigo ___ hace frío.»|porque;pero;o
+S|El modo del verbo|Reconoce indicativo (hechos), subjuntivo (deseos, dudas) e imperativo (órdenes).|«Vienes» (hecho). «Ojalá vengas» (deseo). «¡Ven!» (orden).|«Ojalá haga sol.» ¿Qué modo es?
+c|¿Qué modo es?|indicativo:vienes,hace sol;subjuntivo:ojalá vengas,quiero que haga sol;imperativo:¡ven!,¡abrid el libro!
+v|«Quiero que ___ (tú, venir) a mi fiesta.»|vengas;vienes;ven
+S|Las perífrasis verbales|Reconoce dos verbos que funcionan juntos.|«Tengo que estudiar» (obligación), «voy a comer» (futuro cercano), «estoy leyendo» (ahora mismo).|¿Qué significa «voy a comer»?
+p|tengo que estudiar=obligación;voy a comer=futuro cercano;estoy leyendo=acción de ahora
+v|¿Cuál expresa obligación?|tengo que ordenar;estoy ordenando;voy a ordenar
+@t4
+S|Prefijos|Forma palabras con des-, in-/im-, re-, pre-.|des + hacer = deshacer (contrario); re + leer = releer (otra vez); in + visible = invisible (no).|¿Qué significa «releer»?
+p|deshacer=hacer lo contrario;releer=leer otra vez;invisible=que no se ve;prehistoria=antes de la historia
+v|Lo contrario de «posible»:|imposible;inposible;desposible
+S|Sufijos|Forma palabras con -ero, -ería, -ito, -ción.|pan → panadero, panadería; casa → casita; crear → creación.|¿Quién trabaja en la zapatería?
+p|zapato=zapatero;librería=lugar donde se venden libros;casita=casa pequeña
+c|¿Qué indica el sufijo?|oficio:panadero,pescadero;lugar:frutería,papelería;pequeño:casita,perrito
+S|Campo semántico|Agrupa palabras del mismo tema aunque no se parezcan.|violín, trompeta, tambor: instrumentos. No comparten raíz, comparten tema.|¿Qué palabra sobra: roble, pino, rosa, encina (árboles)?
+v|Campo semántico «árboles». ¿Cuál sobra?|rosa;pino;encina
+c|¿De qué campo semántico es?|instrumentos:violín,trompeta;oficios:médica,carpintero;transportes:tranvía,barco
+S|ll, y y los signos de puntuación|Escribe ll/y y usa los dos puntos y las comas.|Acaban en -illo, -illa con ll: castillo, silla. «Compré tres cosas: pan, fruta y yogur.»|¿Qué signo va antes de una lista anunciada: «Compré tres cosas»?
+c|¿ll o y?|ll:castillo,silla,lluvia;y:yogur,ayer,mayo
+v|¿Cuál está bien puntuada?|Compré tres cosas: pan, fruta y yogur.;Compré tres cosas pan, fruta, y yogur;Compré: tres cosas pan fruta y yogur.
+hibavadasz|texto: «Aller vimos un castiyo muy antiguo.», errores: [[«Aller»,«Ayer»],[«castiyo»,«castillo»]]
+@t5
+S|Los tres géneros|Distingue narrativa, lírica y teatro.|Narrativa: un narrador cuenta (novela, cuento). Lírica: expresa sentimientos, casi siempre en verso. Teatro: diálogos para representar.|¿A qué género pertenece una novela?
+p|novela=narrativa;poema=lírica;obra con diálogos y acotaciones=teatro
+v|«(Entra LUIS con una vela.) LUIS: ¿Quién anda ahí?» ¿Qué género es?|teatro;lírica;narrativa
+S|Cervantes y don Quijote|Sabe quién escribió «Don Quijote de la Mancha» y cómo son sus protagonistas.|Miguel de Cervantes publicó la primera parte en 1605. Don Quijote cree ver gigantes donde hay molinos; Sancho Panza le avisa.|¿Qué eran en realidad los gigantes de don Quijote?
+kivolt|pistas: [«Nació en Alcalá de Henares.», «Participó en la batalla de Lepanto.», «Escribió “Don Quijote de la Mancha”.»], opciones: [«Miguel de Cervantes», «Federico García Lorca», «Gloria Fuertes»] (Miguel de Cervantes)
+v|¿Qué eran en realidad los «gigantes»?|molinos de viento;castillos;caballos
+i|Los gigantes eran en realidad molinos de viento+;Sancho Panza acompaña a don Quijote+;«Don Quijote» lo escribió Lorca-
+S|Voces de los dos lados del océano|Relaciona autores con su país.|Federico García Lorca (España), Gloria Fuertes (España), Gabriela Mistral (Chile, Premio Nobel en 1945), Rubén Darío (Nicaragua).|¿De qué país era Gabriela Mistral?
+p|Federico García Lorca=España;Gabriela Mistral=Chile;Rubén Darío=Nicaragua
+v|¿Quién ganó el Premio Nobel de Literatura en 1945?|Gabriela Mistral;Gloria Fuertes;Federico García Lorca
+S|La tradición oral|Reconoce refranes, romances, leyendas y adivinanzas que pasaron de boca en boca.|Refrán: «A quien madruga, Dios le ayuda.» Significa que empezar pronto da buenos resultados.|¿Qué significa «A quien madruga, Dios le ayuda»?
+v|«A quien madruga, Dios le ayuda» quiere decir que…|empezar pronto ayuda a lograr cosas;hay que dormir más;solo se reza por la mañana
+p|«Más vale tarde que nunca»=es mejor hacerlo tarde que no hacerlo;«En boca cerrada no entran moscas»=a veces es mejor callar;«Perro ladrador, poco mordedor»=quien amenaza mucho suele hacer poco
+koltoikep|ejemplos: [[«Rápido como una ardilla.», comparación],[«La luna es un queso de plata.», metáfora],[«El viento llora.», personificación]]
+#6
+@t0
+S|Noticia y opinión|Distingue un texto que informa de uno que valora.|Noticia: «El Ayuntamiento abrirá la piscina el 1 de junio.» Opinión: «La piscina debería abrir antes.»|«La piscina debería abrir antes.» ¿Informa u opina?
+c|¿Noticia u opinión?|noticia:La piscina abre el 1 de junio,Ayer llovió toda la tarde en Vigo;opinión:La piscina debería abrir antes,Es la mejor película del año
+v|¿Qué responde siempre una buena noticia?|qué, quién, cuándo, dónde y por qué;quién ganará;qué me gusta
+S|Los titulares|Analiza cómo un titular puede cambiar la impresión.|Mismo hecho: «Diez personas, sin luz una hora» / «¡CAOS TOTAL por un apagón!»|¿Qué titular exagera?
+v|¿Qué titular informa sin exagerar?|Diez vecinos, sin luz durante una hora;¡CAOS TOTAL por un apagón!;No creerás lo que pasó
+szovegertes|frases: «El sábado, un temporal cortó la luz en la calle Olmo.» «Diez vecinos estuvieron una hora sin electricidad.» «No hubo heridos.»; pregunta: «¿A cuántos vecinos afectó el corte?»
+S|La publicidad|Reconoce eslogan, imagen y a quién va dirigida.|«Corre más, sueña más»: unas zapatillas. Usa a una deportista feliz para que la relacionemos con ganar.|¿Qué quiere conseguir un anuncio?
+v|¿Qué quiere conseguir un anuncio?|que compres o hagas algo;que apruebes;contarte la verdad completa
+c|¿Es un dato o un truco del anuncio?|dato:pesa 200 gramos,cuesta 30 euros;truco:serás el más popular,¡no te lo pierdas!
+i|Un anuncio siempre cuenta los defectos del producto-;El eslogan es corto y fácil de recordar+;Un anuncio quiere que compres algo+
+S|Medios digitales con cabeza|Comprueba antes de compartir y cuida sus datos.|Antes de reenviar: ¿quién lo dice?, ¿lo dicen otros medios?, ¿es actual?|Recibes un mensaje: «Reenvíalo o tendrás mala suerte». ¿Qué haces?
+v|Recibes una noticia increíble sin autor. ¿Qué haces?|Compruebo si otros medios la dan;La reenvío a todos;Me la creo
+o|Leo la noticia entera;Miro quién la publica y cuándo;Busco otra fuente;Decido si la comparto
+@t1
+S|Hecho y opinión|Separa lo comprobable de lo que alguien piensa.|Hecho: «El Teide mide 3.715 metros.» Opinión: «El Teide es el monte más bonito.»|«El Teide es el monte más bonito.» ¿Hecho u opinión?
+c|¿Hecho u opinión?|hecho:El Teide mide 3.715 metros,El Ebro desemboca en el Mediterráneo;opinión:El Teide es el más bonito,Leer es más divertido que el cine
+v|¿Cómo sé que algo es un hecho?|Se puede comprobar;Lo dice mucha gente;Me gusta
+S|La intención del autor|Deduce si quiere informar, convencer, divertir o emocionar.|Palabras como «debemos», «imprescindible», «urgente» indican que quiere convencer.|«Es urgente que ahorremos agua.» ¿Qué intención tiene?
+p|«Es urgente que ahorremos agua.»=convencer;«La presa está al 40 %.»=informar;«¿Qué le dice un pez a otro? ¡Nada!»=divertir
+v|¿Qué palabra delata que el autor quiere convencer?|debemos;ayer;metros
+S|El texto argumentativo|Localiza tesis, argumentos y conclusión.|Tesis: hay que ir andando al colegio. Argumentos: es sano, hay menos atascos. Conclusión: por eso, proponemos un «bus a pie».|En ese texto, ¿cuál es la tesis?
+p|tesis=Hay que ir andando al colegio;argumento=Hay menos atascos;conclusión=Por eso proponemos un «bus a pie»
+v|«Porque caminar es sano» es…|un argumento;la tesis;la conclusión
+S|Detecto un bulo|Usa pistas: sin autor, faltas, prisas, «reenvía», foto antigua.|«¡¡URGENTE!! Mañana no hay cole en toda España. Pásalo.» Sin fuente ni fecha: sospechoso.|¿Qué pista te hace sospechar en ese mensaje?
+c|¿Señal de confianza o de bulo?|confianza:tiene autor y fecha,lo confirman varios medios;bulo:«pásalo ya»,no dice de dónde sale
+i|Una foto real puede usarse para contar una mentira+;Si tiene muchos «me gusta», es verdad-;Conviene mirar la fecha de la noticia+
+@t2
+S|La tesis|Escribe en una frase clara lo que defiende.|«El patio del colegio necesita más árboles.»|¿Cuál es una tesis: «El patio» o «El patio necesita más árboles»?
+v|¿Cuál es una tesis?|El patio necesita más árboles.;El patio;¿Hay árboles?
+c|¿Tesis clara o no?|clara:Hay que leer 20 minutos al día,El patio necesita más árboles;no es una tesis:Los árboles,¿Qué hora es?
+S|Argumentos que pesan|Apoya la tesis con datos, ejemplos o la voz de un experto.|«A la sombra la temperatura es más baja» (dato). «En el colegio vecino plantaron diez y ahora juegan allí en junio» (ejemplo).|¿Qué argumento es más fuerte: «porque sí» o un dato?
+v|Tesis: el patio necesita árboles. ¿Qué argumento es mejor?|A la sombra hace menos calor;Porque sí;Porque lo digo yo
+p|dato=A la sombra la temperatura es más baja;ejemplo=El colegio vecino plantó diez árboles;experto=Una bióloga explica que atraen pájaros
+S|Conectores argumentativos|Usa en primer lugar, además, aunque, por lo tanto.|«En primer lugar, dan sombra. Además, limpian el aire. Aunque hay que regarlos, merece la pena. Por lo tanto, pedimos diez árboles.»|¿Qué conector introduce la conclusión?
+hianyzo|frase: «___, pedimos que se planten diez árboles.» opciones: [«Por lo tanto», «Aunque»] (Por lo tanto)
+o|En primer lugar, dan sombra.;Además, limpian el aire.;Aunque hay que regarlos, merece la pena.;Por lo tanto, pedimos diez árboles.
+S|Reviso y edito la carta|Comprueba tesis, argumentos, saludo, despedida y ortografía.|«Señora directora: … Atentamente, la clase de 6.º»|¿Qué despedida va en una carta formal?
+v|¿Qué despedida va en una carta formal?|Atentamente;Besitos;Chao
+hibavadasz|texto: «Señora directora: queremos mas arboles en el patio.», errores: [[«mas»,«más»],[«arboles»,«árboles»]]
+i|En la carta formal trato de usted+;La conclusión repite palabra por palabra el principio-;«Atentamente» es una despedida formal+
+@t3
+S|Coordinadas: sumar, elegir, oponer|Reconoce y, o, pero en oraciones compuestas.|«Estudio y toco el piano» (suma). «¿Vienes o te quedas?» (elección). «Es pequeño, pero fuerte» (oposición).|¿Qué relación expresa «pero»?
+p|Estudio y toco el piano=suma;¿Vienes o te quedas?=elección;Es pequeño, pero fuerte=oposición
+p|Estudio + toco el piano=y;¿Vienes + te quedas?=o;Es pequeño + fuerte=pero
+v|¿Cuál es una oración compuesta?|Llegó tarde, pero aprobó.;Mi hermana mayor llegó tarde.;Los niños de sexto.
+S|Subordinadas sencillas|Reconoce porque, cuando, si, que.|«Me quedo porque llueve» (causa). «Cuando llegues, llámame» (tiempo). «Si estudias, aprobarás» (condición).|«Si estudias, aprobarás.» ¿Qué expresa «si»?
+p|porque=causa;cuando=tiempo;si=condición
+hianyzo|frase: «___ llegues a casa, llámame.» opciones: [«Cuando», «Porque»] (Cuando)
+S|Voz activa y voz pasiva|Transforma una oración activa en pasiva.|Activa: «Goya pintó este cuadro.» Pasiva: «Este cuadro fue pintado por Goya.»|Pasa a pasiva: «Cervantes escribió el libro.»
+v|«Cervantes escribió el libro.» en voz pasiva:|El libro fue escrito por Cervantes.;El libro escribió Cervantes.;Cervantes fue escrito por el libro.
+c|¿Activa o pasiva?|activa:Goya pintó el cuadro,Los romanos hicieron el puente;pasiva:El cuadro fue pintado por Goya,El puente fue hecho por los romanos
+mondatresz|oración: «Los romanos construyeron este puente en el siglo I.» sujeto: romanos; predicado: construyeron; cd: puente; cc: siglo
+S|Coherencia y cohesión|Evita repeticiones con pronombres y sinónimos y ordena las ideas.|«Laura tiene un perro. El perro es negro.» → «Laura tiene un perro. Es negro.»|¿Cómo evitas repetir «el perro»?
+v|¿Qué texto está mejor unido?|Laura tiene un perro negro. Lo pasea cada tarde.;Laura tiene un perro. Laura pasea el perro. El perro es negro.;Perro Laura negro tarde.
+o|Laura adoptó un perro en primavera.;Al principio, el animal tenía miedo.;Poco a poco, ganó confianza.;Ahora duerme a sus pies.
+@t4
+S|Las lenguas de España|Sabe que el castellano es oficial en todo el Estado y otras lenguas lo son también en sus comunidades.|Catalán/valenciano, gallego y euskera son cooficiales en sus territorios. El aranés lo es en Cataluña.|¿Qué lengua cooficial se habla en Galicia?
+p|Galicia=gallego;País Vasco=euskera;Cataluña=catalán;Comunitat Valenciana=valenciano
+i|El castellano es oficial en toda España+;El euskera viene del latín-;El gallego viene del latín+
+S|Variedades del español|Reconoce que el español se pronuncia y se dice de formas distintas, todas válidas.|«Ordenador» en España, «computadora» en gran parte de América. En Canarias, «guagua» es el autobús.|¿Cómo llaman al autobús en Canarias?
+p|ordenador=computadora (América);autobús=guagua (Canarias);patata=papa (Canarias y América)
+v|¿Qué acento del español es el correcto?|Todos son válidos;Solo el de Madrid;Solo el de Sevilla
+S|Los préstamos|Identifica palabras que vienen de otras lenguas.|Del árabe: almohada, azúcar, aceituna. Del inglés: fútbol, champú. Del náhuatl: chocolate, tomate.|¿De qué lengua viene «almohada»?
+c|¿De dónde viene la palabra?|del árabe:almohada,azúcar;del inglés:fútbol,champú;del náhuatl:chocolate,tomate
+v|¿Qué palabra viene del árabe?|aceituna;fútbol;tomate
+S|Respeto lingüístico|Reconoce y rechaza la burla por la forma de hablar.|Un compañero de Cádiz y otro de Bogotá hablan distinto y se entienden perfectamente.|Alguien se ríe de un acento. ¿Qué le dices?
+v|Alguien se ríe de un acento. ¿Qué le dices?|Cada acento es una riqueza, no un error;Tiene razón;Que hable menos
+skala|afirmaciones: «Conocer varias lenguas abre puertas.» «En todas partes debería hablarse igual.»
+@t5
+S|Recursos literarios|Reconoce comparación, metáfora, personificación y aliteración.|«El viento susurra» (personificación). «bajo el ala aleve del leve abanico» repite el sonido l (aliteración, de Rubén Darío).|«El reloj bosteza.» ¿Qué recurso es?
+koltoikep|ejemplos: [[«Blanco como la nieve.», comparación],[«Tu risa es un cascabel.», metáfora],[«El reloj bosteza.», personificación]]
+v|«El reloj bosteza.» ¿Qué recurso es?|personificación;comparación;rima
+S|Verso y prosa|Distingue verso y prosa y sabe qué es una estrofa.|Verso: cada línea del poema. Estrofa: grupo de versos. Prosa: texto seguido, en párrafos.|¿En qué está escrita una novela: verso o prosa?
+p|verso=cada línea de un poema;estrofa=grupo de versos;prosa=texto en párrafos
+v|¿En qué se escribe normalmente una novela?|en prosa;en verso;en listas
+S|La estructura de un relato|Planifica situación inicial, conflicto, momento de máxima tensión y final.|Un reloj que retrocede → la protagonista pierde el día de su cumpleaños → lo para a un segundo de las doce → recupera el tiempo.|¿Qué parte es «lo para a un segundo de las doce»?
+o|Lía encuentra un reloj antiguo.;El reloj empieza a ir hacia atrás.;Lía lo detiene un segundo antes de las doce.;Todo vuelve a la normalidad.
+v|«Lo detiene un segundo antes de las doce» es…|el momento de máxima tensión;la situación inicial;el título
+S|Mi proyecto creativo|Escribe y mejora un texto propio usando al menos un recurso.|Adaptar un clásico: don Quijote, hoy, confunde los molinos eólicos con robots.|¿Con qué confundiría hoy don Quijote los molinos eólicos? ¡Inventa!
+jelenet|personajes: un don Quijote de hoy, Sancho en patinete y un molino eólico; lugar: el campo.
+v|¿Qué comienzo atrapa más al lector?|El reloj dio las trece y Lía supo que algo iba mal.;Voy a contar un cuento.;Hola, soy yo.

@@ -1,0 +1,115 @@
+#6
+@t0
+S|Gerinces vagy gerinctelen?|Két nagy csoportba osztja az állatokat.|A gerinceseknek belső csontvázuk és gerincoszlopuk van: hal, béka, gyík, madár, emlős. Gerinctelen: csiga, rovar, pók, földigiliszta.|A csiga gerinces vagy gerinctelen?
+c|Gerinces vagy gerinctelen?|gerinces:béka,fecske,ponty;gerinctelen:csiga,katicabogár,földigiliszta
+v|Miről ismered fel a gerinceseket?|van gerincoszlopuk;van szárnyuk;négy lábuk van
+rovar|—
+S|A gerincesek öt osztálya|Besorolja: halak, kétéltűek, hüllők, madarak, emlősök.|Hal: kopoltyú, pikkely. Kétéltű: nedves bőr, békaporonty. Hüllő: száraz, pikkelyes bőr. Madár: toll. Emlős: szőr, anyatej.|Melyik osztályba tartozik a denevér?
+p|ponty=hal;zöld levelibéka=kétéltű;mocsári teknős=hüllő;fehér gólya=madár;denevér=emlős
+v|Miért emlős a denevér?|mert anyatejjel táplálja a kicsinyét;mert repül;mert éjszaka él
+i|A bálna hal-;A teknős hüllő+;A béka bőre nedves+
+S|A test elárulja az életmódot|Összeköti a testrészt a feladatával.|Ragadozó: hegyes szemfog. Növényevő: lapos, rágó felületű zápfog. A kacsa lábán úszóhártya van.|Milyen foga van a macskának: hegyes szemfoga vagy csak lapos?
+p|hegyes szemfog=ragadozó;lapos zápfog=növényevő;úszóhártya=vízi madár;ásóláb=vakond
+c|Mit eszik?|ragadozó:hiúz,egerészölyv;növényevő:nyúl,szarvasmarha;mindenevő:sertés,barna medve
+S|Háziállat és vadon élő állat|Tudja, miért háziasította az ember az állatokat.|A kutya a farkastól származik. A szarvasmarhát tejért, húsért, igavonásért tartották.|Melyik vadállattól származik a kutya?
+p|kutya=farkas;házi sertés=vaddisznó;házimacska=vadmacska
+v|Melyik háziállat?|szarvasmarha;őz;róka
+@t1
+S|Az erdő szintjei|Sorba rakja az erdő szintjeit.|Alulról: gyökérszint, avar- és mohaszint, gyepszint, cserjeszint, lombkoronaszint.|Melyik szinten él a som és a galagonya?
+o|gyökérszint;mohaszint;gyepszint;cserjeszint;lombkoronaszint
+v|Melyik szintet kedveli a cinke leginkább?|lombkorona- és cserjeszint;gyökérszint;mohaszint
+S|Tölgyes, bükkös, fenyves|Megkülönbözteti a hazai erdőket.|Tölgyes: dombokon, világos, gazdag aljnövényzet. Bükkös: hűvösebb, magasabb helyen, nyáron árnyékos. A fenyő nyitvatermő: a magja tobozban fejlődik.|Melyik erdő árnyékosabb nyáron: a tölgyes vagy a bükkös?
+c|Nyitvatermő vagy zárvatermő?|nyitvatermő:erdeifenyő,lucfenyő;zárvatermő:kocsánytalan tölgy,bükk,gyertyán
+p|tölgy=makk;bükk=bükkmakk;fenyő=toboz
+S|Tápláléklánc|Nyíllal jelöli, ki kinek a tápláléka.|tölgymakk → erdei egér → macskabagoly. A lánc mindig növénnyel kezdődik.|Mi áll a tápláléklánc elején?
+o|tölgymakk;erdei egér;macskabagoly
+o|tölgyfalevél;hernyó;széncinege;karvaly
+v|Mi történne, ha eltűnnének a baglyok?|elszaporodnának az egerek;eltűnnének az egerek;több makk teremne
+S|Az erdő bajban|Megnevezi az erdőt fenyegető veszélyeket és a megoldást.|Tarvágás, erdőtűz, szemét, kiszáradás. Megoldás: fokozatos felújítás, faültetés, védett területek.|Mit tehet egy kiránduló az erdőért?
+c|Segít vagy árt az erdőnek?|segít:facsemete ültetése,szemét hazavitele;árt:tarvágás,tűzgyújtás szárazságban
+okozat|párok: [[„tarvágás a hegyoldalon”,„a víz elmossa a talajt”],[„sok hernyó”,„lerágott lombkorona”],[„kivágják az odvas fákat”,„nincs fészkelőhelye a harkálynak”]]
+@t2
+S|Rét, legelő, szántóföld|Megkülönbözteti a természetes és az ember alakította tájat.|A rétet kaszálják, a legelőn állatok esznek, a szántóföldet bevetik. A szántóföld kultúrtáj.|Miben más a rét, mint a szántóföld?
+c|Melyik hova tartozik?|rét, legelő:sok vadvirág a fűben,legelésző juhok;szántóföld:búzatábla,kukoricasorok
+v|Mi a kultúrtáj?|az ember által átalakított táj;ahol múzeum van;érintetlen őserdő
+S|Fűfélék és kapások|Felismeri a fontos termesztett növényeket.|Fűfélék: búza, kukorica, árpa. A búza termése szemtermés: liszt lesz belőle. A napraforgó olajat ad.|Melyik növényből lesz a kenyér?
+p|búza=kenyérliszt;napraforgó=étolaj;kukorica=takarmány, popcorn;cukorrépa=cukor
+v|Melyik fűféle?|búza;napraforgó;burgonya
+S|A mező állatai|Összeköti az állatot az alkalmazkodásával.|Mezei nyúl: gyors, rejtőszínű. Mezei pocok: üregben él, sokat szaporodik. Egerészölyv: éles szem, horgas csőr.|Miért barna a mezei nyúl bundája?
+p|mezei nyúl=hosszú hátsó láb: gyors futás;vakond=ásóláb;egerészölyv=horgas csőr, éles szem;fogoly=rejtőszín
+o|búza;mezei pocok;egerészölyv
+S|Vegyszer vagy természetes védekezés?|Mérlegeli a növényvédelem következményeit.|Ha minden rovart kiirtunk, eltűnnek a beporzók is. A katicabogár viszont megeszi a levéltetűt.|Ki segít a kertben a levéltetvek ellen?
+v|Ki segít természetes módon a levéltetvek ellen?|a katicabogár;a csiga;a pocok
+okozat|párok: [[„túl sok rovarirtó”,„kevesebb méh és beporzás”],[„vetésforgó”,„nem merül ki a talaj”],[„mezővédő erdősáv”,„kevesebb talajt visz el a szél”]]
+@t3
+S|Vízparti övek|Sorba rakja a növényeket a parttól a víz felé.|Ligeterdő (fűz, nyár) → nádas (nád, gyékény) → hínár (tündérrózsa) → nyílt víz.|Mi van közelebb a nyílt vízhez: a nád vagy a tündérrózsa?
+o|fűz- és nyárliget;nádas;tündérrózsa;nyílt víz
+v|Miért jó a nádas a víznek?|szűri a vizet és fészkelőhelyet ad;eltünteti a halakat;melegíti a vizet
+S|A vízi élet eszközei|Összeköti a testrészt a vízi életmóddal.|Hal: kopoltyú, uszony, áramvonalas test. Tőkés réce: úszóláb, lemezes csőr. Gólya: gázlóláb.|Mivel szűri ki a kacsa a táplálékot az iszapból?
+p|kopoltyú=lélegzés a vízben;úszóláb=úszás;gázlóláb=járás a sekély vízben;lemezes csőr=táplálék kiszűrése
+c|Milyen lába van?|úszóláb:tőkés réce,hattyú;gázlóláb:fehér gólya,szürke gém
+S|Kétéltű a parton: a béka élete|Sorba rakja a béka fejlődését.|pete → ebihal (kopoltyú, farok) → kis béka → kifejlett béka (tüdő és bőrlégzés).|Mivel lélegzik az ebihal?
+o|béka petéi;ebihal;ebihal lábakkal;kifejlett béka
+v|Mivel lélegzik az ebihal?|kopoltyúval;tüdővel;orrával
+S|Vízszennyezés, folyószabályozás|Érti, mi történik, ha elrontjuk a vizet.|Sok műtrágya → sok alga → kevés oxigén → halpusztulás. A folyószabályozás megvédte a falvakat az árvíztől, de eltűntek a mocsarak.|Mi lett a mocsári élőlényekkel, amikor lecsapolták a mocsarakat?
+o|Műtrágya mosódik a tóba.;Elszaporodnak az algák.;Elfogy a vízből az oxigén.;Elpusztulnak a halak.
+c|A folyószabályozás következményei|előny:kevesebb árvíz,több szántóföld;hátrány:eltűnő mocsarak,kevesebb ívóhely a halaknak
+@t4
+S|Sejttől a szervezetig|Sorba rakja a felépítés szintjeit.|sejt → szövet → szerv → szervrendszer → szervezet. Például: izomsejt → izomszövet → szív → keringés → ember.|Mi a szív: szövet vagy szerv?
+o|sejt;szövet;szerv;szervrendszer;szervezet
+p|szív=keringés;tüdő=légzés;gyomor=emésztés;agy=irányítás
+szervek|szervek: [szív, tüdő, máj, gyomor]
+S|Az étel útja|Végigköveti az emésztést.|szájüreg → nyelőcső → gyomor → vékonybél (itt szívódik fel a legtöbb tápanyag) → vastagbél.|Hol szívódik fel a legtöbb tápanyag?
+o|szájüreg;nyelőcső;gyomor;vékonybél;vastagbél
+v|Hol szívódik fel a legtöbb tápanyag?|a vékonybélben;a gyomorban;a szájüregben
+S|Légzés és keringés mozgás közben|Magyarázza, miért ver gyorsabban a szív futáskor.|Az izmoknak több oxigén kell. Ezért gyorsabban lélegzünk, és gyorsul a pulzus.|Miért gyorsul a pulzusod futáskor?
+pulzus|mozgas: „20 terpeszugrás”
+v|Miért gyorsul a pulzus futáskor?|mert az izmoknak több oxigén kell;mert félünk;mert hideg van
+S|Serdülés|Tudja, hogy a serdülés mindenkinél máskor kezdődik, és természetes.|Megnyúlás, bőrváltozás, hangváltozás, változó hangulat. Fontos: alvás, tisztálkodás, beszélgetés egy bizalmas felnőttel.|Kivel beszélhetsz, ha kérdésed van a serdülésről?
+i|A serdülés mindenkinél ugyanazon a napon kezdődik-;A változó hangulat ilyenkor természetes+;Kérdéseimmel fordulhatok szülőhöz, orvoshoz, védőnőhöz+
+v|Kihez fordulhatsz bizalommal a kérdéseiddel?|szülőhöz, védőnőhöz, orvoshoz;egy ismeretlenhez az interneten;senkihez
+S|Egészséges életmód|Összeállítja, mi tesz jót a szervezetnek, és mi árt.|Változatos étkezés, víz, napi mozgás, 9–10 óra alvás. Árt: dohányzás, alkohol, kevés alvás.|Mit tehetsz ma a saját egészségedért?
+c|Mi tesz jót, mi árt?|jót tesz:napi mozgás,elég alvás,sok víz;árt:dohányzás,éjszakai telefonozás
+v|Melyik uzsonna a legjobb választás?|alma, teljes kiőrlésű szendvics és víz;csipsz és kóla;csak cukorka
+@t5
+S|Honnan jön az energia?|Megkülönbözteti a megújuló és nem megújuló forrást.|Megújuló: nap, szél, víz, geotermikus. Nem megújuló: kőszén, kőolaj, földgáz, urán.|Miért nem megújuló a kőszén?
+c|Megújuló vagy nem megújuló?|megújuló:szélenergia,napenergia,vízenergia;nem megújuló:kőszén,földgáz,kőolaj
+v|Miért nem megújuló a kőolaj?|mert évmilliók alatt keletkezett, és elfogy;mert fekete;mert drága
+S|A kőszén útja|Sorba rakja a szénképződés lépéseit.|Ősi mocsárerdő → elhalt növények → iszap takarja be → nyomás és hő → tőzeg, lignit, barnakőszén, feketekőszén.|Miből keletkezett a kőszén?
+o|elhalt mocsári növények;tőzeg;lignit;barnakőszén;feketekőszén
+v|Miből keletkezett a kőszén?|ősi növényekből;állatok csontjából;lávából
+S|Füst, szmog, üvegházhatás|Összeköti az égetést a következményeivel.|Égetéskor szén-dioxid keletkezik, amely a légkörben melegen tartja a Földet. Ha túl sok van, melegszik az éghajlat.|Melyik gáz mennyiségét növeli az égetés?
+okozat|párok: [[„kőolaj, kőszén égetése”,„több szén-dioxid a levegőben”],[„több üvegházhatású gáz”,„melegebb éghajlat”],[„füst és köd összekeveredik”,„szmog”]]
+v|Melyik gáz mennyiségét növeli az égetés?|szén-dioxid;oxigén;nitrogén
+S|Takarékoskodjunk!|Három ötletet mond az energia megtakarítására.|Lekapcsolom a lámpát, rövidebben zuhanyozom, gyalog megyek.|Mondj egy ötletet, amivel otthon ma energiát takarítasz meg!
+c|Takarékos vagy pazarló?|takarékos:LED-izzó,gyaloglás az iskolába;pazarló:nyitott ablak fűtés mellett,égve hagyott lámpa
+i|A LED-izzó kevesebb áramot fogyaszt, mint a régi izzó+;A töltőt nem érdemes feleslegesen bent hagyni+;A szélerőmű füstöt termel-
+@t6
+S|Gyűrődés és vetődés|Megkülönbözteti a két hegységképződést.|Képlékeny kőzet nyomás alatt: gyűrődés (Himalája). Rideg kőzet eltörik, elmozdul: vetődés (például a Vértes röghegysége).|Mi történik, ha egy terítőt két oldalról összetolsz?
+domb|—
+p|gyűrődés=meghajló rétegek;vetődés=törésvonal mentén elmozdult rétegek
+v|Ha a kőzet eltörik és elmozdul, az…|vetődés;gyűrődés;lerakódás
+S|Vulkán és földrengés|Megnevezi a vulkán részeit, és tudja, mit kell tenni földrengéskor.|Magmakamra → kürtő → kráter → láva. Földrengéskor: asztal alá bújok, távol az ablaktól.|Hogy hívják a felszínre jutó magmát?
+o|magmakamra;kürtő;kráter;lávafolyás a lejtőn
+v|Hogy hívják a felszínre ömlő magmát?|láva;gejzír;mészkő
+i|Földrengéskor lifttel menekülök-;Magyarországon a Badacsony egykori vulkán maradványa+;Földrengéskor az asztal alá bújok+
+S|A külső erők munkája|Összeköti a szelet, vizet, jeget a formákkal.|A folyó völgyet mélyít, a szél homokbuckát épít, a jég megrepeszti a sziklát.|Mi hordta össze a homokbuckákat?
+p|szél=homokbucka;folyóvíz=völgy;fagy=megrepedt szikla;tenger=meredek partfal
+c|Belső vagy külső erő?|belső:földrengés,vulkánkitörés,gyűrődés;külső:szél,eső,folyóvíz
+S|Az élő talaj|Tudja, miből áll a talaj, és hogyan óvjuk.|Kőzettörmelék + humusz + víz + levegő + élőlények. Komposztból humusz lesz.|Mit tehetsz a komposztba?
+c|Mehet a komposztba?|igen:almahéj,lehullott levél,tojáshéj;nem:műanyag zacskó,főtt hús,üveg
+v|Mitől sötét és termékeny a talaj?|a humusztól;a homoktól;a kövektől
+@t7
+S|Időjárás és éghajlat|Megkülönbözteti a pillanatnyit és a hosszú távút.|Időjárás: ma 12 fok van és esik. Éghajlat: egy terület sok évtizedes átlaga.|„Tegnap zivatar volt.” Időjárás vagy éghajlat?
+c|Időjárás vagy éghajlat?|időjárás:Holnap esni fog.,Ma 30 fok van.;éghajlat:A sivatagban ritkán esik.,Nálunk négy évszak van.
+v|Az éghajlat…|hosszú évek átlagos időjárása;a mai hőmérséklet;a szél iránya
+S|Hogyan lesz eső?|Sorba rakja a víz körforgását.|párolgás → felszállás, lehűlés → kicsapódás: felhő → csapadék → lefolyás.|Mi történik a vízgőzzel, ha lehűl?
+vizkor|csapadek: „eső”
+o|A Nap melegíti a tengert, a víz elpárolog.;A pára felszáll és lehűl.;Felhő képződik.;Esik az eső.
+S|A szél|Tudja, hogy a levegő a nagyobb nyomású helyről a kisebb felé áramlik.|Nyáron a meleg part felett felszáll a levegő, helyére a tengerről hűvösebb áramlik.|Miért hűsít nappal a tengerparti szél?
+v|Merre áramlik a levegő?|a nagyobb légnyomás felől a kisebb felé;mindig északról;mindig felfelé
+i|A meleg levegő felszáll+;A szél iránya: ahonnan fúj+;Szélcsendben nincs levegő-
+S|Éghajlati övezetek|Sorba rakja: forró, mérsékelt, hideg.|Az Egyenlítőnél magasan jár a Nap: forró. A sarkoknál laposan süt: hideg. Magyarország: mérsékelt.|Melyik övezetben van Magyarország?
+o|hideg övezet (Északi-sark);mérsékelt övezet;forró övezet (Egyenlítő)
+p|Egyenlítő=forró övezet;Magyarország=mérsékelt övezet;Antarktisz=hideg övezet
+diagram|cim: „Déli hőmérséklet (°C)”, adatok: [[„hétfő”,12],[„kedd”,15],[„szerda”,9],[„csütörtök”,14]]

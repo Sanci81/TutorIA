@@ -1,0 +1,178 @@
+#3
+@t0
+S|El guion de mi exposición|Prepara un guion con saludo, tres ideas y despedida.|Tema: el delfín. 1) Hola, hoy os hablo del delfín. 2) dónde vive, qué come, una curiosidad. 3) ¿Tenéis preguntas?|¿Con qué empieza una exposición?
+o|Saludo y digo el tema;Explico dónde vive;Cuento una curiosidad;Pido preguntas
+v|¿Qué escribo en el guion?|palabras clave;todo el texto entero;dibujos sin tema
+S|Voz y postura|Sabe cómo colocarse y hablar para que todos le oigan.|De pie, mirando a los compañeros, voz clara y despacio.|¿Adónde miro cuando expongo?
+v|¿Adónde miro cuando expongo?|a mis compañeros;al suelo;a la pared
+i|Hablo despacio y claro+;Leo todo el papel sin levantar la vista-;Hago pausas+
+S|Un apoyo que ayude|Elige una imagen o un objeto que ayuda a entender.|Para hablar del delfín: una foto grande y un mapa del mar donde vive.|Hablas de los volcanes. ¿Qué apoyo eliges?
+v|Hablas de los volcanes. ¿Qué apoyo te ayuda?|un dibujo de un volcán por dentro;una foto de tu perro;una canción de cumpleaños
+p|exposición sobre abejas=foto de una colmena;exposición sobre ríos=un mapa;exposición sobre música=una flauta
+S|Pregunto y respondo|Hace preguntas sobre el tema y responde con educación si no sabe algo.|«¿Cuánto vive un delfín?» — «No lo sé, pero lo busco y te lo digo mañana.»|No sabes la respuesta a una pregunta. ¿Qué dices?
+v|No sabes la respuesta. ¿Qué haces?|Digo que lo voy a buscar;Me lo invento;Me enfado
+v|¿Qué pregunta es sobre el tema «el delfín»?|¿Cómo respira?;¿Qué comes tú hoy?;¿Cuándo es el recreo?
+jelenet|personajes: un experto en delfines y un público curioso; lugar: la clase.
+@t1
+S|La idea principal|Encuentra la frase o idea más importante de un texto.|«El camello aguanta muchos días sin beber. Su cuerpo pierde muy poca agua.» Idea principal: el camello aguanta mucho sin agua.|¿Cuál es la idea principal del texto del camello?
+v|«El camello aguanta muchos días sin beber. Su cuerpo pierde muy poca agua.» ¿Idea principal?|El camello resiste mucho sin beber;El camello es bonito;El agua es azul
+szovegertes|frases: «El murciélago es un mamífero.» «Vuela de noche.» «Se orienta con el eco de sus gritos.»; pregunta: «¿Cómo se orienta el murciélago?»
+S|Detalles que apoyan|Distingue la idea principal de los detalles.|Principal: las hormigas trabajan en equipo. Detalle: unas buscan comida, otras cuidan los huevos.|«Unas cuidan los huevos.» ¿Es la idea principal o un detalle?
+c|¿Idea principal o detalle?|idea principal:Las hormigas trabajan en equipo;detalle:Unas cuidan los huevos,Otras buscan comida,Algunas vigilan la entrada
+v|¿Qué subrayo primero?|lo más importante;todas las palabras;los puntos
+S|Tipos de texto|Reconoce una receta, una carta, un cuento y una noticia.|«Ingredientes: 2 huevos…» es una receta. «Querida abuela:» es una carta.|«Mezcla la harina y el azúcar.» ¿Qué tipo de texto es?
+p|«Érase una vez…»=cuento;«Querida abuela:»=carta;«Ingredientes: 2 huevos»=receta;«Ayer se inauguró el parque»=noticia
+v|«Mezcla la harina y el azúcar.» ¿Qué es?|una receta;una carta;un poema
+S|Leo entre líneas|Deduce algo que el texto no dice directamente.|«Sara cerró el paraguas y sacudió las botas.» No lo dice, pero ha llovido.|«Leo soplaba ocho velas.» ¿Qué se celebra?
+v|«Leo soplaba ocho velas.» ¿Qué se celebra?|que cumple ocho años;que es Navidad;que ha llovido
+szoveg|texto: «Sara cerró el paraguas y sacudió las botas en la puerta.» pregunta: «¿Qué palabra nos dice que llovía?»
+v|«A Nico le rugía la tripa.» ¿Qué le pasa?|tiene hambre;tiene sueño;tiene un león
+@t2
+S|El párrafo|Sabe que un párrafo reúne frases sobre la misma idea.|Párrafo 1: cómo es mi pueblo. Párrafo 2: qué se hace en las fiestas.|Cambio de idea. ¿Qué hago en el texto?
+v|Cambio de idea. ¿Qué hago?|Empiezo otro párrafo;Sigo en la misma línea;Borro todo
+c|¿En qué párrafo va?|cómo es mi pueblo:Tiene casas blancas,Hay un río;las fiestas:Bailamos en la plaza,Hay fuegos artificiales
+S|Conectores de orden|Une las partes con primero, después, por último.|«Primero montamos la tienda. Después encendimos la linterna. Por último, contamos cuentos.»|¿Qué conector usas para terminar?
+hianyzo|frase: «___, contamos cuentos y nos dormimos.» opciones: [«Por último», «Primero»] (Por último)
+o|Primero montamos la tienda.;Después encendimos la linterna.;Por último, contamos cuentos.
+S|Introducción, desarrollo y final|Planifica un texto de tres partes.|Carta: saludo y motivo; lo que quiero contar; despedida y firma.|¿Dónde va «Un abrazo, Marta» en una carta?
+p|introducción=Querido Hugo: ¿cómo estás?;desarrollo=El sábado fuimos al museo y vimos un dinosaurio;final=Un abrazo, Marta
+v|¿Dónde va «Un abrazo, Marta»?|al final;al principio;en medio
+S|Del borrador al texto limpio|Relee, corrige y mejora una frase.|«fuimos al rio y fue vien» → «Fuimos al río y lo pasamos muy bien.»|¿Qué corriges en «Fuimos al rio»?
+hibavadasz|texto: «Ayer fuimos al rio y lo pasamos muy vien.», errores: [[«rio»,«río»],[«vien»,«bien»]]
+v|¿Qué frase es más clara?|Lo pasamos muy bien en el río.;Bien río muy.;El río y bien y.
+i|Revisar mejora el texto+;El borrador tiene que ser perfecto a la primera-;Al final escribo el texto en limpio+
+@t3
+S|Sustantivo, adjetivo y verbo|Clasifica palabras por lo que dicen.|«perro» nombra (sustantivo), «pequeño» dice cómo es (adjetivo), «corre» dice qué hace (verbo).|¿Qué es «corre»: sustantivo, adjetivo o verbo?
+szofaj|—
+c|¿Qué clase de palabra es?|sustantivo:mesa,niña;adjetivo:alto,azul;verbo:salta,escribe
+v|¿Cuál es un adjetivo?|rápido;coche;correr
+S|Sujeto y predicado|Encuentra quién hace la acción y qué se dice de él.|«Los niños / juegan en el patio.» Sujeto: los niños. Predicado: juegan en el patio.|En «Mi abuela cocina arroz», ¿cuál es el sujeto?
+v|«Mi abuela cocina arroz.» ¿Cuál es el sujeto?|Mi abuela;cocina;arroz
+p|Los pájaros=cantan en el árbol;El sol=sale por la mañana;Yo=leo un cuento
+epito|elementos: [«Los niños», «juegan», «en el patio.»].
+S|Concordancia|Hace que artículo, sustantivo, adjetivo y verbo vayan de acuerdo.|la casa blanca – las casas blancas; el niño corre – los niños corren.|¿Cómo se dice en plural «el gato negro»?
+toldalek|kep: 📚📚, elotag: Muchos, to: libro, valaszt: [s, es, –], jo: s, kesz: libros.
+v|Plural de «el gato negro»:|los gatos negros;los gato negros;el gatos negro
+v|«Los niños ___ en el patio.»|juegan;juega;jugar
+S|Pasado, presente y futuro|Reconoce el tiempo del verbo.|Ayer jugué, hoy juego, mañana jugaré.|«Mañana iré al cine.» ¿En qué tiempo está?
+c|¿Cuándo pasa?|pasado:jugué,comí;presente:juego,como;futuro:jugaré,comeré
+ragozas|ige: «cantar (presente)», filas: [[«yo»,«canto»],[«tú»,«cantas»],[«él/ella»,«canta»],[«nosotros»,«cantamos»],[«vosotros»,«cantáis»],[«ellos»,«cantan»]]
+v|«Mañana iré al cine.» ¿Qué tiempo es?|futuro;pasado;presente
+@t4
+S|Sinónimos y antónimos|Encuentra palabras de significado parecido o contrario.|contento = alegre (sinónimos); grande ↔ pequeño (antónimos).|¿Cuál es el antónimo de «alto»?
+c|¿Cómo son estas parejas?|sinónimos:contento–alegre,bonito–hermoso;antónimos:grande–pequeño,frío–caliente
+p|alto=bajo;rápido=lento;abrir=cerrar
+v|Sinónimo de «contento»:|alegre;triste;cansado
+S|Familia de palabras|Agrupa palabras que comparten raíz y significado.|pan, panadero, panadería, panecillo: la misma familia.|¿Qué palabra es de la familia de «flor»?
+v|¿Cuál es de la familia de «flor»?|florero;flotar;flecha
+c|¿De qué familia es?|pan:panadero,panecillo;mar:marinero,marea
+v|¿Cuál NO es de la familia de «pan»?|pantalla;panadería;panadero
+S|b y v|Usa dos reglas: br y bl con b; después de n, v.|brazo, blanco (br, bl siempre con b); invierno, enviar (nv).|¿Cómo se escribe: «blanco» o «vlanco»?
+c|¿b o v?|b:blanco,brazo,sable;v:invierno,enviar,convivir
+hibavadasz|texto: «En inbierno la nieve es muy vlanca.», errores: [[«inbierno»,«invierno»],[«vlanca»,«blanca»]]
+diktalas|frases: [«El invierno es frío.», «El brazo blanco del muñeco.»].
+S|¿Dónde está la fuerza?|Localiza la sílaba tónica y sabe que a veces lleva tilde.|ca-MIÓN, ÁR-bol, ME-sa. La tilde solo va en la sílaba fuerte.|¿Cuál es la sílaba tónica de «árbol»?
+tilde|kep: 🌳, silabas: [ár, bol], tonica: 0
+v|¿Cuál está bien escrita?|camión;cámion;camion
+i|La tilde solo se pone en la sílaba tónica+;Todas las palabras llevan tilde-;«Camión» lleva tilde en la o+
+@t5
+S|¿Qué clase de libro es?|Reconoce géneros: aventuras, misterio, humor, poesía.|Un mapa del tesoro y un barco: aventuras. Una pista y un detective: misterio.|«La detective encontró una huella.» ¿Qué género es?
+p|un barco pirata y un tesoro=aventuras;una huella y un detective=misterio;versos=poesía;situaciones que dan risa=humor
+v|«La detective encontró una huella.» ¿Qué género es?|misterio;poesía;receta
+S|¿Quién lo cuenta?|Distingue el narrador en primera o tercera persona.|«Yo subí al árbol» (1.ª: lo cuenta el protagonista). «Nora subió al árbol» (3.ª: lo cuenta alguien de fuera).|«Yo encontré el mapa.» ¿Lo cuenta el protagonista?
+c|¿Qué narrador es?|primera persona:Yo encontré el mapa,Mi hermano y yo corrimos;tercera persona:Nora encontró el mapa,Los niños corrieron
+v|«Nora subió al árbol.» ¿Quién lo cuenta?|alguien de fuera;Nora misma;el árbol
+S|La descripción|Imagina un lugar o un personaje con detalles.|«Una casa vieja, con ventanas rotas y olor a humedad.» Da un poco de miedo.|¿Qué sensación da «una casa vieja con ventanas rotas»?
+v|¿Qué frase describe mejor?|Tenía la barba larga y los ojos verdes;Llegó y se fue;Eran las tres
+kivolt|pistas: [«Es muy pequeña y cabe en una mano.», «Trabaja sin parar en verano.», «En una fábula, guarda comida mientras la cigarra canta.»], opciones: [«la hormiga», «la cigarra», «el león»] (la hormiga)
+S|Recomiendo un libro|Dice título, de qué trata (sin contar el final) y por qué le gusta.|«Os recomiendo este libro porque te ríes en cada página. Trata de un ratón que quiere volar.»|¿Qué NO debes contar al recomendar un libro?
+v|¿Qué NO cuento al recomendar un libro?|el final;el título;por qué me gustó
+o|Digo el título;Cuento de qué trata;Explico por qué me gusta
+jelenet|personajes: un librero entusiasta y un niño que no sabe qué leer; lugar: la biblioteca.
+#4
+@t0
+S|Opinión y argumento|Distingue lo que pienso de la razón que lo apoya.|Opinión: «El recreo debe ser más largo.» Argumento: «porque movernos nos ayuda a concentrarnos».|«…porque así contaminamos menos.» ¿Es opinión o argumento?
+c|¿Opinión o argumento?|opinión:Hay que ir al cole en bici,El recreo debe ser más largo;argumento:porque contamina menos,porque movernos nos ayuda a atender
+v|¿Qué palabra introduce muchas veces un argumento?|porque;pero;hola
+S|A favor y en contra|Piensa razones para las dos partes.|Uniforme escolar. A favor: no hay que elegir ropa. En contra: a algunos les resulta incómodo.|Di una razón en contra de los deberes en vacaciones.
+c|Tema: tener una mascota en clase|a favor:aprendemos a cuidarla,nos alegra;en contra:algunos tienen alergia,se queda sola el fin de semana
+skala|afirmaciones: «El recreo debería ser más largo.» «Los deberes son útiles.»
+S|Rebato con respeto|Responde a la idea, no a la persona.|«Entiendo tu idea, pero creo que… porque…»|¿Qué frase rebate con respeto?
+v|¿Qué frase rebate con respeto?|Entiendo tu idea, pero no estoy de acuerdo porque…;Qué tontería dices;Tú no sabes nada
+i|Espero mi turno para responder+;Gana el que grita más-;Puedo cambiar de opinión+
+S|La conclusión|Cierra resumiendo su opinión y su mejor argumento.|«Por eso creo que la bici es la mejor opción: es sana y no contamina.»|¿Con qué expresión empiezas la conclusión?
+v|¿Qué expresión sirve para concluir?|En conclusión;Érase una vez;Por ejemplo
+o|Doy mi opinión;Doy un argumento;Respondo a la otra parte;Digo mi conclusión
+jelenet|personajes: una moderadora y dos equipos (a favor y en contra de las mascotas en clase); lugar: el aula.
+@t1
+S|Texto narrativo|Reconoce que cuenta hechos con personajes, lugar y tiempo.|«Aquella noche, Vera oyó un ruido en el desván.»|¿Quién es el personaje en la frase de Vera?
+p|quién=Vera;cuándo=aquella noche;dónde=en el desván
+v|«Aquella noche, Vera oyó un ruido.» ¿Qué tipo de texto es?|narrativo;instructivo;una lista
+S|Texto descriptivo|Reconoce que dice cómo es algo.|«El faro es alto y blanco, con una luz que gira.»|¿Qué palabras describen el faro?
+v|¿Qué frase es descriptiva?|El faro es alto y blanco.;Gira la llave.;Corrió hasta la puerta.
+c|¿Narra o describe?|narra:Abrió la puerta,Salió corriendo;describe:La puerta es roja,Tiene el pelo rizado
+S|Texto instructivo|Sigue pasos en orden y reconoce los verbos de mandato.|«1. Dobla el papel. 2. Corta por la línea. 3. Abre la figura.»|¿Qué tipo de texto dice «Dobla el papel»?
+o|Dobla el papel por la mitad;Dibuja medio corazón;Recorta por la línea;Abre el papel
+v|«Dobla el papel.» ¿Para qué sirve este texto?|para enseñar a hacer algo;para contar un cuento;para describir a alguien
+S|¿Para qué lo escribió el autor?|Identifica el propósito: informar, entretener, enseñar a hacer, convencer.|Noticia: informar. Cuento: entretener. Receta: enseñar a hacer. Anuncio: convencer.|¿Para qué se escribe un anuncio?
+p|noticia=informar;cuento=entretener;receta=enseñar a hacer algo;anuncio=convencer
+v|«¡Compra ya tus zapatillas!» ¿Qué quiere el autor?|convencer;informar del tiempo;contar un cuento
+szovegertes|frases: «Ayer se abrió la nueva biblioteca del barrio.» «Tiene una sala para niños.» «Abre de lunes a sábado.»; pregunta: «¿Qué día está cerrada?»
+@t2
+S|Causa y consecuencia|Une ideas con porque, por eso, así que.|«Llovía mucho, por eso cancelaron el partido.» Causa: llovía. Consecuencia: cancelaron.|«Cancelaron el partido ___ llovía mucho.» ¿Qué conector va?
+p|llovía mucho=cancelaron el partido;no regué la planta=la planta se secó;estudié cada día=aprobé
+hianyzo|frase: «Cancelaron el partido ___ llovía mucho.» opciones: [«porque», «por eso»] (porque)
+S|Adjetivos precisos|Cambia palabras vagas por otras exactas.|«una cosa buena» → «una tarta esponjosa».|¿Qué adjetivo es más preciso para el mar en una tormenta?
+v|El mar en una tormenta está…|embravecido;bien;normal
+c|¿Vago o preciso?|vago:bueno,cosa,bonito;preciso:esponjoso,dorado,áspero
+S|Inicio, nudo y desenlace|Planifica un cuento propio en tres partes.|Inicio: Tito vive en un faro. Nudo: una noche se apaga la luz. Desenlace: Tito guía al barco con linternas.|¿En qué parte aparece el problema?
+p|inicio=Tito vive en un faro;nudo=una noche se apaga la luz;desenlace=guía al barco con linternas
+v|¿En qué parte aparece el problema?|en el nudo;en el inicio;en el desenlace
+S|Corrijo con un compañero|Da un consejo útil: algo que está bien y algo que puede mejorar.|«Me gusta el faro. Podrías contar cómo se sentía Tito.»|¿Qué comentario ayuda a mejorar?
+v|¿Qué comentario ayuda más?|Me gusta el inicio, pero ¿cómo se sentía Tito?;Está mal;Bien
+hibavadasz|texto: «Tito bibe en un faro y enciende la lus.», errores: [[«bibe»,«vive»],[«lus»,«luz»]]
+i|Un buen comentario da una idea para mejorar+;Primero digo algo que está bien+;Corregir es reírse de los fallos-
+@t3
+S|Determinantes y pronombres|Distingue la palabra que acompaña al nombre de la que lo sustituye.|«Mi hermana canta» (mi acompaña). «Ella canta» (ella sustituye).|En «Ella canta», ¿qué palabra sustituye al nombre?
+c|¿Acompaña o sustituye al nombre?|determinante:mi,la,este (este libro),tres (tres gatos);pronombre:ella,nosotros,yo
+v|Cambia «Pablo y Ana» por un pronombre:|ellos;él;nosotros
+S|El complemento directo|Pregunta qué recibe la acción del verbo y lo cambia por lo, la, los, las.|«Compro el pan» → «Lo compro.» «Leo las cartas» → «Las leo.»|«Veo la película.» → «___ veo.»
+v|«Veo la película.» → «___ veo.»|La;Lo;Las
+p|Compro el pan=Lo compro;Leo las cartas=Las leo;Abro la puerta=La abro
+S|Pretéritos: hice y hacía|Usa el pretérito perfecto simple para algo terminado y el imperfecto para costumbres o descripciones.|«Ayer comí paella.» (una vez, terminado) «De pequeño comía en casa de mi abuela.» (costumbre)|«Todos los veranos ___ (ir) a la playa.» ¿Fui o iba?
+v|«Todos los veranos ___ a la playa.»|iba;fui
+c|¿Terminado o costumbre?|terminado:ayer comí,el lunes salí;costumbre:siempre comía,cada día salía
+ragozas|ige: «cantar (pretérito imperfecto)», filas: [[«yo»,«cantaba»],[«tú»,«cantabas»],[«él/ella»,«cantaba»],[«nosotros»,«cantábamos»],[«vosotros»,«cantabais»],[«ellos»,«cantaban»]]
+S|La oración simple|Analiza sujeto, verbo y complementos.|«Mi hermano / lee / un cómic.» Sujeto: mi hermano. Verbo: lee. Complemento directo: un cómic.|En «Mi hermano lee un cómic», ¿qué lee?
+p|Mi hermano=sujeto;lee=verbo;un cómic=complemento directo
+epito|elementos: [«Mi hermano», «lee», «un cómic», «en el sofá.»].
+v|«Las niñas pintan un mural.» ¿Cuál es el verbo?|pintan;niñas;mural
+@t4
+S|Agudas, llanas y esdrújulas|Clasifica según la posición de la sílaba tónica.|Última: aguda (ca-MIÓN). Penúltima: llana (ME-sa). Antepenúltima: esdrújula (MÚ-si-ca).|¿Qué es «música»: aguda, llana o esdrújula?
+c|¿Qué clase de palabra es?|aguda:camión,pared,café;llana:mesa,árbol,lápiz;esdrújula:música,pájaro,médico
+tilde|kep: ✏️, silabas: [lá, piz], tonica: 0
+S|¿Cuándo llevan tilde?|Aplica las reglas generales.|Agudas: si acaban en n, s o vocal (camión, café). Llanas: si NO acaban en n, s o vocal (árbol). Esdrújulas: siempre (música).|¿Lleva tilde «reloj»? ¿Por qué?
+v|¿Lleva tilde «reloj»?|No: es aguda y acaba en j;Sí: es aguda;Sí: todas llevan tilde
+c|¿Lleva tilde?|sí:cafe,arbol,musica;no:mesa,pared,reloj
+v|¿Cuál está bien escrita?|pájaro;pajaro;pajáro
+S|g y j|Escribe el sonido /j/ ante e, i.|ge, gi: gente, girasol. je, ji: jefe, jirafa. Los verbos en -ger y -gir van con g (recoger, dirigir).|¿Cómo se escribe: «recojer» o «recoger»?
+c|¿g o j?|g:gente,recoger,girasol;j:jefe,jirafa,garaje
+hibavadasz|texto: «La jente recoje girasoles.», errores: [[«jente»,«gente»],[«recoje»,«recoge»]]
+S|La h intercalada|Recuerda palabras con h en medio.|zanahoria, almohada, ahora, búho, cacahuete.|¿Cómo se escribe: «zanaoria» o «zanahoria»?
+v|¿Cuál está bien escrita?|almohada;almoada;halmoada
+szokereso|pregunta: «Busca palabras con h en medio.», palabras: [«ahora», «almohada», «búho», «alhaja»]
+diktalas|frases: [«Ahora como zanahoria.», «El búho duerme de día.»].
+@t5
+S|Comparación y metáfora|Distingue «es como» de decir que una cosa ES otra.|Comparación: «Tus ojos son como dos estrellas.» Metáfora: «Tus ojos son dos estrellas.»|«Es rápido como el viento.» ¿Qué recurso es?
+c|¿Qué recurso es?|comparación:rápido como el viento,blanco como la nieve;metáfora:tus ojos son dos estrellas,la luna es un farol
+v|¿Qué palabra delata una comparación?|como;muy;son
+S|Rima y ritmo|Reconoce rima consonante y asonante sencilla y cuenta versos.|Consonante: ventana – mañana (igual todo desde la vocal tónica). Asonante: luna – cuna es consonante; luna – pluma es asonante (solo vocales u-a).|¿Riman «mañana» y «ventana» en consonante?
+v|¿Qué pareja rima en consonante (igual todo el final)?|mañana – ventana;luna – pluma;mesa – pelo
+p|flor=color;camino=destino;canción=corazón
+S|El narrador y su mirada|Cambia un texto de 3.ª a 1.ª persona.|«Iván abrió la caja.» → «Abrí la caja.»|Pasa a primera persona: «Iván corrió a casa.»
+v|«Iván corrió a casa.» en primera persona:|Corrí a casa.;Corrió a casa.;Corriste a casa.
+p|Iván abrió la caja=Abrí la caja;Iván tenía miedo=Tenía miedo;Iván salió=Salí
+S|Un personaje que cambia|Reconoce un personaje redondo: tiene virtudes y defectos y evoluciona.|Un niño tímido que al final habla delante de todos: ha cambiado.|¿Qué personaje cambia: el tímido que se atreve o el lobo siempre malo?
+v|¿Qué personaje es redondo?|El tímido que al final se atreve a hablar;El lobo que siempre es malo;Un árbol del fondo
+erzelem|situaciones: Nora duda si hablar en público (pensativo); lo intenta y todos aplauden (orgulloso); ayuda a otro niño tímido (contento).
+jelenet|personajes: Nora, tímida, y su amiga que la anima; lugar: el escenario del colegio.

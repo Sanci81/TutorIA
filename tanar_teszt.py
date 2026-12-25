@@ -243,6 +243,39 @@ ELLENORZO_LISTA = """
 """
 
 
+def _kulcs_beker() -> str:
+    """12-24: a program maga kéri a kulcsot, és rögtön ki is próbálja (ingyenes hívással)."""
+    from openai import OpenAI
+    for _ in range(5):
+        print("\nMásold be az OpenAI kulcsot (egérrel: jobb kattintás ebben az ablakban), aztán nyomd meg az Entert.")
+        try:
+            k = re.sub(r"\s+", "", input("Kulcs: ")).strip("'\"")
+        except (EOFError, KeyboardInterrupt):
+            break
+        os.system("cls" if os.name == "nt" else "clear")     # a kulcs ne maradjon a képernyőn
+        if not k:
+            print("Üres sor érkezett, próbáld újra.")
+            continue
+        if not k.startswith("sk-"):
+            print(f"Ez nem OpenAI kulcs: „sk-”-val kell kezdődnie. (Ami érkezett: {len(k)} karakter.) Próbáld újra.")
+            continue
+        try:
+            OpenAI(api_key=k, timeout=20.0, max_retries=1).models.list()
+        except Exception as hiba:
+            nev = type(hiba).__name__
+            if nev == "AuthenticationError":
+                print("Az OpenAI szerint ez a kulcs nem érvényes (törölt vagy hiányos). Próbáld újra.")
+                continue
+            if nev != "PermissionDeniedError":      # korlátozott kulcs a listát tilthatja, attól még jó lehet
+                print(f"Nem értem el az OpenAI-t: {nev}. Nézd meg az internetet, és próbáld újra.")
+                continue
+        print(f"A kulcs rendben ({len(k)} karakter). Indul a mérés.\n")
+        os.environ["OPENAI_API_KEY"] = k             # csak ebben az ablakban, a futás végéig
+        return k
+    print("Kulcs nélkül nem tudok mérni.")
+    sys.exit(1)
+
+
 def _kliens(idokorlat: float = 90.0):
     # A kulcsot MEGTISZTÍTJUK: a másolás gyakran hoz magával sortörést vagy
     # szóközt, és attól a kérés fejléce hibás lesz — a könyvtár pedig ezt
@@ -250,9 +283,7 @@ def _kliens(idokorlat: float = 90.0):
     kulcs = (os.environ.get("OPENAI_API_KEY")
              or os.environ.get("OPENAI_KEY") or "").strip().strip("'\"")
     if not kulcs:
-        print("Nincs OPENAI_API_KEY a környezetben.")
-        print('PowerShellben:  $env:OPENAI_API_KEY = "sk-..."')
-        sys.exit(1)
+        kulcs = _kulcs_beker()
     from openai import OpenAI
     return OpenAI(api_key=kulcs, timeout=idokorlat, max_retries=2)
 
@@ -639,10 +670,52 @@ def _tiszta_szoveg(t: str) -> str:
         return t
 
 
+def _korabbi_nyelvtan(targy_fajl: str, evfolyam, nyelv: str | None, temakor: dict) -> str:
+    """Amit a mai lecke előtt már vettek – az ellenőrzőnek is, hogy ne jelezzen jó mondatot."""
+    if not nyelv or not hasattr(app, "_korabbi_nyelvtan"):
+        return ""
+    from flask import g as _g
+    try:
+        with app.app.test_request_context():
+            _g.lang = OLDAL
+            return app._korabbi_nyelvtan(targy_fajl, evfolyam, nyelv, temakor.get("id") or temakor["name"], [temakor])
+    except Exception as hiba:
+        print(f"      ! korábbi nyelvtan: {hiba}", flush=True)
+        return ""
+
+
+def _tanitas_uj_utan(valasz: str, evfolyam, nyelv: str | None, temakor: dict, korabbi: str, parok: list) -> str:
+    """Mint élesben (12-25): példamondat-lektor, visszakérdezés, apró javítások."""
+    if not getattr(app, "TANITAS_UJ", False):
+        return valasz
+    es = OLDAL == "es"
+    try:
+        if nyelv:
+            uj = app._pelda_lektor(valasz, es=es, idegen=nyelv, evfolyam=evfolyam, tema=temakor,
+                                   korabbi=korabbi, idokorlat=9.0)
+            KOLTSEG["usd"] += 0.0025
+            if uj != valasz:
+                STAT["pelda"] = STAT.get("pelda", 0) + 1
+            most = app._parse_chat_markers(uj)[3] or []
+            v2 = app.tanitas_uj.visszakerdezes(uj, most, parok, nyelv, es)
+            if v2 != uj:
+                STAT["vissza"] = STAT.get("vissza", 0) + 1
+            valasz = v2
+            for p in most:
+                if tuple(p) not in parok:
+                    parok.append(tuple(p))
+        return app.tanitas_uj.aprojavito(valasz, es, bool(nyelv))
+    except Exception as hiba:
+        print(f"      ! tanítás-új: {type(hiba).__name__}: {hiba}", flush=True)
+        return valasz
+
+
 def _lektoral(tanar_valasz: str, evfolyam, cimke: str, tema: str, nyelv: str | None):
     """Mint élesben: a feladat átmegy a lektoron. (válasz a javított kérdéssel, feladat)."""
     try:
         feladat = app._feladat_parse(tanar_valasz, grade=evfolyam, es_tanterv=(OLDAL == "es"))
+        if not feladat:         # élesben a szövegben feltett „A, B vagy C?” is gombos feladat lesz
+            feladat = app._feladat_szovegbol(tanar_valasz, grade=evfolyam, es_tanterv=(OLDAL == "es"), temakor=tema)
     except Exception:
         return tanar_valasz, None
     if not feladat or not getattr(app, "FELADAT_LEKTOR", False):
@@ -734,6 +807,8 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
     tk: dict = {}
     tk_szavak: list[str] = []
     tk_be = bool(getattr(app, "TUDASTERKEP", False))
+    korabbi_nyt = _korabbi_nyelvtan(tantargy_fajl, evfolyam, nyelv, temakor)
+    uj_parok: list = []
     lecke_elemek = app._topic_foreign_words(temakor) if tk_be else []
     for kor_i in range(fordulok):
         rendszer_most = rendszer
@@ -746,6 +821,8 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
         # a tanárnak, ezért sosem derült ki, hogy kilépés után elfelejti, mit kérdezett.
         if hasattr(app, "_tablan_levo_feladat_blokk"):
             rendszer_most += app._tablan_levo_feladat_blokk(latszo, OLDAL == "es")
+        if hasattr(app, "_tanitas_uj_blokk"):
+            rendszer_most += app._tanitas_uj_blokk(evfolyam, cimke, gyerek_uzenet, latszo, OLDAL == "es")
         latszo = [{"role": m["role"], "content": (_tiszta_szoveg(m["content"])
                    if m["role"] == "assistant" else m["content"])} for m in latszo]
         uzenetek = ([{"role": "system", "content": rendszer_most}] + latszo
@@ -770,6 +847,7 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
                         tk_szavak.append(_f)
             except Exception:
                 pass
+        tanar_valasz = _tanitas_uj_utan(tanar_valasz, evfolyam, nyelv, temakor, korabbi_nyt, uj_parok)
         tanar_valasz, kesz_f = _lektoral(tanar_valasz, evfolyam, cimke, temakor["name"], nyelv)
         tortenet.append({"role": "user", "content": gyerek_uzenet})
         tortenet.append({"role": "assistant", "content": tanar_valasz, "feladat": kesz_f})
@@ -826,6 +904,8 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
     sorrend_szoveg = ("\nA TANTERV SORRENDJE ehhez a témakörhöz:\n"
                       + "\n".join(f"  {i}. {p}" for i, p in enumerate(sorrend, 1))
                       ) if sorrend else ""
+    if korabbi_nyt:
+        sorrend_szoveg += ("\nEZT A NYELVTANT MÁR KORÁBBAN VETTÉK (használata NEM hiba): " + korabbi_nyt)
 
     ellenor_keres = (
         f"Egy {kor} éves gyerek {cimke} óráját olvasod"
@@ -1115,7 +1195,7 @@ def main() -> int:
                    help="szűrés a tantárgy nevére, részlet is elég")
     p.add_argument("--proba", action="store_true",
                    help="csak négy apró hívás: hol akad el? (majdnem ingyen)")
-    p.add_argument("--oldal", choices=["hu", "es"], default="hu",
+    p.add_argument("--oldal", choices=["hu", "es", "mindketto"], default="hu",
                    help="melyik tantervet: hu (magyar) vagy es (spanyol LOMLOE)")
     p.add_argument("--emlekezet", type=int, default=20,
                    help="a tanár ennyi korábbi üzenetet lát (élesben 20; 0 = mind)")
@@ -1131,6 +1211,21 @@ def main() -> int:
 
     if a.proba:
         return _onproba()
+    if a.oldal == "mindketto":
+        # egymás után a két oldal, külön jelentéssel, oldalanként a megadott plafonnal
+        _kliens()
+        maradek = [x for x in sys.argv[1:] if x not in ("--oldal", "mindketto", "--oldal=mindketto")]
+        eredeti, ki = sys.argv, 0
+        for o in ("hu", "es"):
+            print(f"\n════ {'MAGYAR' if o == 'hu' else 'SPANYOL'} OLDAL ════")
+            KOLTSEG["usd"] = 0.0
+            STAT.update({"hivas": 0, "hiba": 0, "ido": 0.0, "be": 0, "ki": 0, "lektor": 0, "pelda": 0, "vissza": 0, "zar_potolva": 0})
+            sys.argv = [eredeti[0], "--oldal", o] + maradek
+            ki = main() or ki
+        sys.argv = eredeti
+        print("\nMINDKÉT OLDAL KÉSZ. Szólj Claude-nak, ő elolvassa a jelentéseket.")
+        return ki
+    print(f"A tanár modellje: {TANAR_MODELL}")
     if a.gyors:
         a.ora, a.fordulo = 3, 4
 
@@ -1248,6 +1343,7 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
          + "  ",
          f"TELJES becsült költség (tanár + teszt-gyerek + ellenőrző + lektor): **{KOLTSEG['usd']:.2f} $**  ",
          f"A lektor javított feladatai: **{STAT.get('lektor', 0)}**  ",
+         f"Javított példamondat: **{STAT.get('pelda', 0)}** · korábbi szó visszakérdezve: **{STAT.get('vissza', 0)}**  ",
          f"Oldal: **{'spanyol (LOMLOE)' if OLDAL == 'es' else 'magyar'}**  ",
          f"Lejátszott órák: **{len(eredmenyek)}**  ",
          f"Gépi találat (számtan, felolvasás, szivárgás, jelölőhiba, hiányzó kérdés — ez NEM vélemény): **{gepi_db}**  ",

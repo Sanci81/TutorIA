@@ -1,0 +1,106 @@
+#2
+@t0
+S|Így ülök, így fogom|Tudja, hogyan kell íráshoz ülni és a ceruzát fogni.|Két láb a földön, hát egyenes, a ceruzát három ujj tartja.|Hány ujjal fogjuk a ceruzát?
+v|Hány ujjal fogjuk a ceruzát?|hárommal;öttel;eggyel
+i|Két lábam a földön van+;A fejemet a padra fektetem-;A füzetet kicsit ferdén tehetem magam elé+
+S|Balról jobbra|Megmutatja, merre halad az írás.|A sor bal szélén kezdünk, és jobbra haladunk. A sor végén új sort kezdünk balról.|Hol kezdjük az írást a sorban?
+v|Hol kezdjük az írást a sorban?|a bal szélén;a jobb szélén;középen
+o|bal szél;közép;jobb szél
+S|A vonalak között|Tudja, hogy a betűk a vonalközökben ülnek.|Az „a” a középső közbe fér. Az „l” felér a felső vonalig. A „g” lelóg az alsóba.|Melyik betű lóg le: „a” vagy „g”?
+c|Hol ül az írott betű?|csak a középső közben:a,e,m;felfelé nyúlik:l,b,h;lelóg:g,j,y
+v|Melyik írott betű lóg le?|g;a;m
+S|Betűelemek|Felismeri, milyen vonalakból áll egy betű.|Az „i” egy kis kampó és egy pont. Az „o” egy kis kör.|Mi kerül az „i” tetejére?
+v|Mi kerül az „i” tetejére?|pont;vessző;semmi
+p|o=kis kör;i=kampó és pont;t=szár és áthúzás
+@t1
+S|Ékezet: i vagy í?|Tudja, hogy az ékezet hosszú hangot jelöl.|„ír” hosszú í, „itt” rövid i. „bor – bór” más szó.|Hosszú vagy rövid hang van az „út” szóban?
+c|Rövid vagy hosszú a magánhangzó?|rövid:ital,ujj,ember;hosszú:út,víz,óra
+v|Melyik van jól írva? 💧|víz;viz
+S|Írásjel a mondat végén|Pontot, kérdőjelet vagy felkiáltójelet tesz.|„Süt a nap.” „Hol a labda?” „Siess!”|Milyen jel kell: „Hol a táskám”?
+irasjel|fajta: „kerdo”
+v|Milyen jel kerül a végére: „Hol a táskám”|?;.;!
+p|Süt a nap=.;Hol a labda=?;Siess=!
+S|Lemásolom hibátlanul|Szótagolva másol, a végén összehasonlít.|„piros alma”: pi-ros al-ma. Kimondom, leírom, ellenőrzöm.|Mit csinálsz másolás után?
+o|Elolvasom a szót.;Szótagolva mondom.;Leírom.;Ellenőrzöm.
+v|Mit csinálsz másolás után?|összehasonlítom az eredetivel;becsukom a füzetet;kiradírozom
+diktalas|mondatok: [„Süt a nap.”, „A cica alszik.”].
+S|Mondatot írok|Leír egy 3–4 szavas mondatot: nagybetű, szóköz, írásjel.|„A kutya csontot rág.” 4 szó, nagybetűvel kezdődik, pont a végén.|Mivel kezdődik a mondat: kis- vagy nagybetűvel?
+v|Melyik mondat van jól írva?|A kutya csontot rág.;a kutya csontot rág;Akutya csontot rág.
+szokoz|mondatok: [„A kutya ugat.”, „Panni rajzol.”].
+@t2
+S|Magánhangzók: rövid és hosszú|Párba állítja: a–á, e–é, i–í, o–ó, ö–ő, u–ú, ü–ű.|o – ó, ö – ő, u – ú. 14 magánhangzónk van.|Mi az „ö” hosszú párja?
+p|o=ó;ö=ő;u=ú;ü=ű
+v|Mi az „ö” hosszú párja?|ő;ü;ó
+i|Az „ő” hosszú magánhangzó+;Az „a” és az „á” is magánhangzó+;Az „sz” magánhangzó-
+S|Egy-, két- és háromjegyű betűk|Megszámolja, hány jelből áll a betű.|m: egyjegyű. sz: kétjegyű. dzs: háromjegyű (dzsungel).|Hány jegyű a „dzs”?
+c|Hány jegyű a kezdőbetűje?|egyjegyű:mama,lámpa;kétjegyű:csiga,gyerek,zsebkendő;háromjegyű:dzsem,dzsungel
+v|Melyik betű háromjegyű?|dzs;sz;gy
+S|Szótagolás és elválasztás|A szótagok szerint választja el a szót.|al-ma, ku-tya, is-ko-la, asz-tal. A kétjegyű betűt nem vágjuk ketté.|Hogyan választod el: „kutya”?
+szotag|szó: „is-ko-la”.
+v|Hogyan választjuk el: „kutya”?|ku-tya;kut-ya;kuty-a
+v|Hogyan választjuk el: „asztal”?|asz-tal;as-ztal;aszt-al
+S|j vagy ly?|Tudja, hogy a j hangot kétféleképpen írjuk, és megjegyez néhány szót.|ly: hely, bagoly, golyó, folyó. j: vaj, hajó, tojás, fej.|Hogyan írjuk: „bagoly” vagy „bagoj”? 🦉
+jly|szó: „bagoly”
+c|j vagy ly?|j:hajó,tojás,vaj;ly:folyó,hely,gólya
+v|Melyik van jól írva? 🥚|tojás;tolyás
+@t3
+S|Szó, szókapcsolat, mondat|Megkülönbözteti a három nagyságot.|szó: labda; szókapcsolat: piros labda; mondat: A piros labda gurul.|Mi ez: „piros labda” – szó, szókapcsolat vagy mondat?
+c|Mi ez?|szó:labda,fut;szókapcsolat:piros labda,gyorsan fut;mondat:A labda gurul.,Hol a labda?
+v|Melyik mondat?|A labda gurul.;piros labda;labda
+S|Kijelentő és kérdő mondat|Megállapítja, hogy közlünk vagy kérdezünk.|„Esik az eső.” – közlünk, pont. „Esik az eső?” – kérdezünk, kérdőjel.|„Megjött a busz?” Közlünk vagy kérdezünk?
+c|Kijelentő vagy kérdő?|kijelentő:Esik az eső.,Megjött a busz.;kérdő:Esik az eső?,Hány óra van?
+v|„Hány éves vagy” – mi kerül a végére?|kérdőjel;pont;vessző
+irasjel|fajta: „kerdo”
+S|Sorba rakom a szavakat|Szavakból értelmes mondatot épít.|„rajzol / Panni / virágot” → „Panni virágot rajzol.”|Rakd össze: „ugat – kutya – A”.
+epito|elemek: [„Panni”, „virágot”, „rajzol.”].
+epito|elemek: [„A”, „kutya”, „a kapuban”, „ugat.”].
+v|Melyik mondat értelmes?|Bence iskolába megy.;Megy iskola Bence.;Bence iskolába alma.
+S|Mondatokból szöveg|Tudja, hogy a szöveg mondatai egy dologról szólnak, és sorrendjük van.|„Reggel felkelek. Megmosakszom. Reggelizem.” Ez szöveg: a reggelemről szól.|Melyik mondat nem illik ide: „Reggel felkelek. Megmosakszom. A hal úszik.”?
+v|„Reggel felkelek. Megmosakszom. A hal úszik.” Melyik mondat nem illik ide?|A hal úszik.;Reggel felkelek.;Megmosakszom.
+o|Felkelek.;Megmosakszom.;Reggelizem.;Elindulok az iskolába.
+@t4
+S|Tárgyak, állatok neve: kisbetű|Tudja, hogy az élőlények, tárgyak közös neve kisbetűs.|kutya, asztal, virág, fiú: kisbetűvel, ha nem mondat elején vannak.|Hogyan írod: „a Kutya” vagy „a kutya”?
+c|Élőlény vagy tárgy neve?|élőlény:kutya,tulipán,fiú;tárgy:asztal,labda,ceruza
+v|Melyik van jól írva?|Szeretem a kutyát.;Szeretem a Kutyát.;szeretem a kutyát.
+S|Saját nevek: nagybetű|Nagybetűvel írja az emberek, állatok és helyek saját nevét.|Kovács Anna, Bodri, Szeged, Duna.|Hogyan írod a város nevét: „szeged” vagy „Szeged”?
+c|Kis- vagy nagybetűvel írjuk? (Itt mind kicsi.)|nagybetűvel:anna,szeged,duna;kisbetűvel:kutya,város,folyó
+p|kutya=Bodri;város=Szeged;folyó=Duna;lány=Anna
+v|Melyik van jól írva?|Bodri a kutyám.;bodri a kutyám.;Bodri a Kutyám.
+S|A mondat eleje is nagybetű|Minden mondatot nagybetűvel kezd.|„a cica alszik.” → „A cica alszik.”|Mi a hiba: „a cica alszik.”?
+nagybetu|mondat: „tegnap péter a balatonhoz ment.”, nagy: [0,1,3]
+v|Miért nagy a T: „Tegnap esett.”?|mert mondat elején áll;mert név;mert hosszú szó
+S|Javítom a hibát|Megkeresi és kijavítja a nagybetűs hibákat.|„tegnap Péter pécsre utazott.” → „Tegnap Péter Pécsre utazott.”|Hány nagybetű hiányzik: „anna budapesten lakik.”?
+v|Hány nagybetű hiányzik: „anna budapesten lakik.”|kettő;egy;három
+v|Melyik van jól írva?|Anna Budapesten lakik.;anna Budapesten lakik.;Anna budapesten lakik.
+i|A személynév nagybetűs+;Minden szót nagybetűvel írunk-;A városok neve nagybetűs+
+@t5
+S|Az ábécé sorrendje|Tudja mondani az ábécé egy-egy szakaszát.|a, á, b, c, cs, d… A „cs” a „c” után jön.|Mi jön az ábécében a „c” után?
+o|a;b;c;cs;d
+v|Mi jön az ábécében a „c” után?|cs;d;b
+betu|—
+S|Betűrend az első betű szerint|Szavakat rak betűrendbe.|alma, barack, citrom, dió.|Melyik van előbb: „körte” vagy „banán”?
+o|alma;barack;citrom;dió
+v|Melyik van előbb a betűrendben?|banán;körte;szilva
+o|egér;kutya;nyúl;róka
+S|Ha az első betű egyforma|A második betűt nézi.|kacsa, kecske, kígyó: k-a, k-e, k-í.|Melyik van előbb: „kecske” vagy „kacsa”?
+v|Melyik van előbb: kecske, kacsa vagy kutya?|kacsa;kecske;kutya
+o|kacsa;kecske;kutya
+i|A „kacsa” előbb van, mint a „kutya”+;Ha az első betű egyforma, a másodikat nézem+;A betűrendben mindig a rövidebb szó van elöl-
+S|Keresek a szótárban|Tudja, hogy a szótárban betűrendben vannak a szavak.|A „nyúl” szót az ny-nél keresem, az n után.|Melyik betűnél keresed a „szék” szót?
+v|Melyik betűnél keresed a „szék” szót a szótárban?|sz;s;z
+p|csiga=cs;nyúl=ny;gyufa=gy;zsiráf=zs
+@t6
+S|Rövid vagy hosszú? Más a jelentés!|Észreveszi, hogy a hossz megváltoztatja a szót.|„kerek” olyan, mint a kör; a „kerék” a biciklin gurul. Az „örült” boldogot jelent, az „őrült” bolondot.|Mit jelent: „Anna örült az ajándéknak”?
+v|„Anna ___ az ajándéknak.” Melyik szó kell?|örült;őrült
+p|kerek=olyan, mint a kör;kerék=a biciklin gurul;örült=boldog volt;őrült=bolond
+S|Hosszú mássalhangzók|Hallja és jelöli a kettőzött mássalhangzót.|„megy – meggy”, „ara – arra”, „halom – hallom”.|Melyik gyümölcs: „megy” vagy „meggy”? 🍒
+v|Melyik a gyümölcs? 🍒|meggy;megy
+v|„Jól ___ a zenét.”|hallom;halom
+c|Rövid vagy hosszú a mássalhangzó?|rövid:halom,alma,ruha;hosszú:hallom,arra,meggyes
+S|Kétjegyű betű hosszan|Tudja, hogy a hosszú sz: ssz, a hosszú gy: ggy.|asszony, meggy, hattyú, könnyű.|Hogyan írjuk hosszan az „sz”-t?
+p|sz=ssz;gy=ggy;ny=nny;ty=tty
+v|Melyik van jól írva? 🦢|hattyú;hatytyú;hatyú
+S|Tollbamondás odafigyelve|Kimondja, megnyújtja, leírja, ellenőrzi.|„Jól hallom a hattyút.” hosszú l, hosszú ty, hosszú ú.|Melyik hang hosszú a „könnyű” szóban?
+diktalas|mondatok: [„Hallom az esőt.”, „A meggy piros.”].
+v|Melyik van jól írva?|könnyű;könyű;könnyü
+i|A „hattyú” szóban hosszú a ty hang+;Ha nem vagyok biztos, hangosan kimondom+;A hosszú hangot nem kell jelölni-

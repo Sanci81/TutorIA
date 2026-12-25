@@ -1,0 +1,183 @@
+#1
+@t0
+S|Digo una frase completa|Contesta con una frase entera, no con una sola palabra.|«¿Qué desayunas?» — «Desayuno leche con galletas.»|¿Cuál es una frase completa: «perro» o «El perro corre»?
+v|¿Cuál es una frase completa?|El niño come pan;pan;niño
+epito|elementos: [«Yo», «juego», «en», «el», «parque»].
+v|¿Qué comes? Elige la frase completa.|Como una manzana;manzana;roja
+S|Mi turno y tu turno|Sabe que cuando uno habla, los demás escuchan.|En la asamblea, Ana habla y los demás la miran. Luego habla Leo.|Leo está hablando. ¿Qué hago yo?
+v|Leo está hablando. ¿Qué hago yo?|Escucho y espero;Hablo a la vez;Grito
+i|Levanto la mano para hablar+;Hablo cuando habla otro-;Miro a quien habla+
+jelenet|personajes: un niño que cuenta su fin de semana y un amigo que escucha; lugar: la clase.
+S|Escucho con atención|Recuerda dos datos de lo que ha escuchado.|«Marta tiene un gato negro. Se llama Luna.» ¿Cómo se llama? Luna.|Marta tiene un gato negro. ¿De qué color es el gato?
+szovegertes|frases: «Marta tiene un gato.» «El gato es negro.» «Se llama Luna.»; pregunta: «¿Cómo se llama el gato?»
+v|Marta tiene un gato negro. ¿De qué color es?|negro;blanco;gris
+S|Hago preguntas|Usa quién, qué y dónde para preguntar.|«¿Quién viene?» — Viene la abuela. «¿Dónde está?» — Está en casa.|¿Con qué palabra pregunto por un lugar?
+p|¿Quién?=la abuela;¿Dónde?=en casa;¿Qué?=una pelota
+v|Quiero saber el lugar. ¿Qué pregunto?|¿Dónde?;¿Quién?;¿Cuándo?
+signos|—
+@t1
+S|Las vocales|Reconoce a, e, i, o, u.|Las cinco vocales son: a, e, i, o, u. «Oso» tiene dos: o y o.|¿Con qué vocal empieza «uva»?
+v|¿Con qué vocal empieza «uva»? 🍇|u;a;o
+maganh|szo: «mesa».
+c|¿Es vocal o consonante?|vocal:a,e,o;consonante:m,p,s
+S|El primer sonido|Oye con qué sonido empieza una palabra.|«Mmmesa» empieza por m, igual que «mmmano».|¿Con qué sonido empieza «sol»?
+hanghely|—
+v|¿Qué palabra empieza como «mano»?|mesa;sol;pato
+p|🐻 oso=o;🌞 sol=s;🦆 pato=p
+S|El último sonido|Oye con qué sonido termina una palabra.|«Sol» termina en l. «Pan» termina en n.|¿Con qué sonido termina «pan»?
+v|¿Con qué sonido termina «pan»?|n;p;a
+v|¿Qué palabra termina en «a»?|casa;oso;tren
+hanghely|—
+S|Doy palmadas: la sílaba|Separa palabras en sílabas con palmadas.|ca-sa: dos palmadas. pe-lo-ta: tres palmadas. sol: una palmada.|¿Cuántas palmadas das en «pelota»?
+szotag|szo: «pe-lo-ta».
+szotag|szo: «ca-sa».
+c|¿Cuántas sílabas tiene?|una:sol,pan;dos:casa,mesa;tres:pelota,tomate
+@t2
+S|Uno dos sonidos: la sílaba|Lee sílabas directas: ma, pe, si, lo, tu.|m + a = ma. ma-má se lee «mamá».|¿Cómo se lee p + a?
+v|p + a se lee…|pa;ap;ma
+betukev|szo: «mapa», kep: 🗺️
+v|m + e se lee…|me;em;ne
+S|Leo palabras|Une sílabas para leer una palabra y sabe qué significa.|ga + to = gato 🐱. pa + to = pato 🦆.|Une: ga + to. ¿Qué animal es?
+p|🐱=gato;🦆=pato;🌙=luna;🛏️=cama
+betukev|szo: «luna», kep: 🌙
+v|¿Qué pone? «mesa»|un mueble;un animal;una fruta
+S|Leo una frase|Lee una frase corta y entiende qué pasa.|«El gato duerme.» ¿Quién duerme? El gato.|«La niña bebe agua.» ¿Qué bebe?
+v|«La niña bebe agua.» ¿Qué bebe la niña?|agua;leche;zumo
+szovegertes|frases: «Leo tiene una pelota.» «La pelota es roja.» «Leo juega en el patio.»; pregunta: «¿De qué color es la pelota?»
+epito|elementos: [«El», «gato», «duerme»].
+S|El punto final|Sabe que el punto dice que la frase ha terminado.|«El sol sale.» Al llegar al punto, paramos.|¿Qué hago cuando veo un punto?
+v|¿Qué hago al ver el punto (.)?|Paro un momento;Leo más rápido;Salto la palabra
+v|¿Qué frase está terminada?|El perro ladra.;El perro;ladra el
+i|Al final de la frase va un punto+;El punto va en medio de una palabra-;Al llegar al punto hago una pausa+
+@t3
+S|Escribo la palabra letra a letra|Escribe palabras de dos sílabas sin olvidar letras.|Digo despacio: s-o-p-a. Escribo: sopa.|¿Qué letra falta: s_pa?
+betukev|szo: «sopa», kep: 🍲
+v|¿Qué letra falta en «g_to»? 🐱|a;o;e
+diktalas|frases: [«mamá», «luna», «pato»].
+S|Un espacio entre palabras|Separa las palabras de una frase.|«Laniñasalta» → «La niña salta».|¿Cuántas palabras hay en «El perro ladra»?
+szokoz|frases: [«El perro ladra.», «Hace sol.»].
+v|¿Cuál está bien escrita?|La niña salta;Laniña salta;La niñasalta
+v|¿Cuántas palabras hay en «El perro ladra»?|3;2;4
+S|La mayúscula|Pone mayúscula al empezar la frase y en los nombres de personas.|«Ana come pan.» Ana es un nombre: siempre con A grande.|¿Cómo se escribe el nombre: «leo» o «Leo»?
+v|¿Cuál está bien escrita?|Mi amigo es Leo.;mi amigo es Leo.;Mi amigo es leo.
+v|¿Qué palabra lleva siempre mayúscula?|Ana;mesa;perro
+i|El nombre «Ana» se escribe con mayúscula+;La frase empieza con mayúscula+;Mi nombre se escribe con minúscula-
+S|Mi primera nota|Escribe una frase corta con mayúscula, espacios y punto.|Nota para mamá: «Te quiero mucho.»|¿Qué ponemos al final de la frase?
+epito|elementos: [«Te», «quiero», «mucho.»].
+diktalas|frases: [«Mi perro es grande.», «Hoy hace sol.»].
+v|¿Qué nota está bien?|Te quiero, mamá.;tequiero mamá;te quiero mama
+@t4
+S|¿Quién sale en el cuento?|Nombra a los personajes.|En «Los tres cerditos» salen tres cerditos y un lobo.|¿Quién sopla las casas de los cerditos?
+v|¿Quién sopla las casas de los tres cerditos?|el lobo;el cazador;la abuela
+mesesor|mese: «cerditos».
+p|🐷=construye una casa;🐺=sopla y sopla
+S|Principio y final|Cuenta qué pasa primero y qué pasa al final.|Primero cada cerdito hace su casa. Al final, los tres están a salvo en la casa de ladrillos.|¿Dónde están a salvo los cerditos al final?
+o|Cada cerdito hace su casa;El lobo sopla la casa de paja;Los tres están a salvo en la casa de ladrillos
+v|¿Qué casa no se cae?|la de ladrillos;la de paja;la de madera
+S|Palabras que riman|Oye que dos palabras terminan igual.|«Gato» y «pato» riman: las dos terminan en -ato.|¿Qué palabra rima con «ratón»?
+rim|—
+v|¿Qué palabra rima con «ratón»?|botón;casa;perro
+p|gato=pato;luna=cuna;flor=color
+S|Un poema corto|Completa un verso con una palabra que rime.|«Mi gato travieso / se come un queso.» travieso – queso.|«Tengo una rana / en la…» ¿ventana o puerta?
+v|«Tengo una rana / en la…»|ventana;puerta;mesa
+v|«Sale la luna / sobre mi…»|cuna;cama;silla
+jelenet|personajes: un cerdito valiente y un lobo que sopla; lugar: la casa de ladrillos.
+@t5
+S|Hay muchas lenguas|Sabe que las personas hablan lenguas distintas.|En España hablamos español. En Francia hablan francés. En Hungría hablan húngaro.|¿Todas las personas del mundo hablan la misma lengua?
+i|En el mundo hay muchas lenguas+;Todos hablamos la misma lengua-;Una persona puede hablar dos lenguas+
+v|¿Qué lengua se habla en Francia?|francés;húngaro;español
+S|Saludos del mundo|Reconoce «hola» en varias lenguas.|Español: hola. Inglés: hello. Francés: bonjour. Italiano: ciao.|¿Cómo se dice «hola» en inglés?
+p|hola=español;hello=inglés;bonjour=francés;ciao=italiano
+memoria|parok: [[«hola»,«hello»],[«adiós»,«goodbye»],[«gracias»,«thank you»]].
+S|Respeto todas las lenguas|Sabe que ninguna lengua es mejor que otra.|Una niña nueva habla árabe. Le enseñamos «hola» y ella nos enseña «marhaba».|Un compañero habla otra lengua. ¿Qué hago?
+v|Un compañero habla otra lengua. ¿Qué hago?|Le ayudo y aprendo una palabra suya;Me río;No le hablo
+i|Puedo aprender palabras de otra lengua+;Todas las lenguas merecen respeto+;Es feo hablar otra lengua-
+erzelem|situaciones: un niño nuevo no entiende a nadie (triste); le enseñan a decir «hola» (contento); aprende diez palabras (orgulloso).
+#2
+@t0
+S|Lo cuento en orden|Usa primero, después y al final.|Lavarse las manos: primero abro el grifo, después uso jabón, al final me seco.|¿Qué hago primero para lavarme los dientes?
+o|Pongo pasta en el cepillo;Me cepillo los dientes;Me enjuago la boca
+v|¿Qué palabra va en el último paso?|al final;primero;antes
+S|Explico cómo se hace|Explica un proceso de tres o cuatro pasos sin saltarse ninguno.|Un bocadillo: corto el pan, pongo el queso, cierro el pan.|Falta un paso: corto el pan, …, cierro el pan. ¿Cuál?
+v|Corto el pan, …, cierro el pan. ¿Qué paso falta?|pongo el queso;me como el pan;lavo el plato
+o|Pongo tierra en la maceta;Planto la semilla;Riego la semilla;Sale la planta
+S|Pregunto para saber más|Hace preguntas con cuándo, cómo y por qué.|«Fui a la playa.» — «¿Con quién fuiste?» — «Con mis primos.»|Tu amiga dice: «Tengo un perro». ¿Qué le preguntas?
+v|«Tengo un perro.» ¿Qué pregunta sirve para saber más?|¿Cómo se llama?;¿Tienes un perro?;¿Qué hora es?
+p|¿Cuándo?=el sábado;¿Con quién?=con mis primos;¿Por qué?=porque hacía calor
+jelenet|personajes: un reportero curioso y una niña que ha adoptado un perro; lugar: el patio.
+S|Una noticia de la clase|Cuenta una noticia con quién, qué y dónde.|«Hoy, en el patio, la clase de 2.º ha plantado un árbol.» Quién: la clase. Qué: ha plantado un árbol. Dónde: en el patio.|En la noticia del árbol, ¿quién lo ha plantado?
+p|quién=la clase de 2.º;qué=ha plantado un árbol;dónde=en el patio
+szovegertes|frases: «Hoy ha venido una bombera a clase.» «Nos ha enseñado su casco.» «Después hemos hecho preguntas.»; pregunta: «¿Qué nos ha enseñado la bombera?»
+@t1
+S|Leo haciendo pausas|Para en la coma y en el punto.|«Compré pan, leche y uvas.» Pausa corta en la coma, pausa larga en el punto.|¿Dónde es más larga la pausa: en la coma o en el punto?
+v|¿Dónde paro más tiempo?|en el punto;en la coma;en ningún sitio
+i|En el punto hago una pausa más larga+;En la coma hago una pausa corta+;Leo todo seguido sin parar-
+S|La voz sube y baja|Lee con entonación de pregunta y de sorpresa.|«¿Vienes?» sube al final. «¡Qué bien!» suena con alegría.|¿Cómo suena «¿Vienes?»: como pregunta o como orden?
+p|¿Vienes?=pregunta;¡Qué bien!=alegría;Hoy es lunes.=información
+signos|—
+S|¿De qué habla el texto?|Dice en una frase la idea principal.|«Las abejas vuelan de flor en flor. Con el néctar hacen miel.» Habla de las abejas y la miel.|¿De qué habla el texto de las abejas?
+v|«Las abejas van de flor en flor. Con el néctar hacen miel.» ¿De qué habla?|De cómo hacen miel las abejas;De los colores de las flores;De los osos
+szovegertes|frases: «El erizo duerme de día.» «Por la noche sale a buscar comida.» «Come insectos y caracoles.»; pregunta: «¿Cuándo busca comida el erizo?»
+S|Busco la respuesta en el texto|Señala la frase que da la respuesta.|«Pablo se puso las botas porque llovía.» ¿Por qué se puso botas? Porque llovía.|¿Por qué se puso Pablo las botas?
+v|«Pablo se puso las botas porque llovía.» ¿Por qué se las puso?|porque llovía;porque eran nuevas;porque hacía sol
+szoveg|texto: «Lucía plantó un tomate en el balcón. Lo regó cada tarde. En julio comió el primer tomate.» pregunta: «¿Cuándo comió el primer tomate?»
+@t2
+S|Una oración bien escrita|Empieza con mayúscula, acaba con punto y se entiende.|«mi perro corre» → «Mi perro corre.»|¿Qué le falta a «mi perro corre»?
+nagybetu|mondat: «ayer pedro fue a madrid.», nagy: [0,1,4]
+v|¿Cuál está bien escrita?|Mi perro corre.;mi perro corre;Mi Perro corre
+S|La coma en las listas|Separa con comas los elementos de una lista y pone «y» antes del último.|«En mi mochila hay lápices, gomas, un libro y agua.»|¿Qué ponemos entre «lápices» y «gomas»?
+v|¿Cuál está bien?|Compro pan, leche y uvas.;Compro pan leche uvas.;Compro, pan leche y, uvas.
+epito|elementos: [«Tengo», «un gato,», «un perro», «y», «un pez.»].
+S|Describo a mi mascota|Escribe tres frases: cómo es, qué come, qué hace.|«Mi gata se llama Nube. Es blanca y suave. Duerme en mi cama.»|¿Qué palabras dicen cómo es Nube?
+v|«Es blanca y suave.» ¿Qué cuenta esta frase?|cómo es;qué come;dónde vive
+c|¿Qué dice la palabra?|cómo es:suave,blanca,pequeña;qué hace:salta,duerme,come
+S|Reviso mi texto|Vuelve a leer y corrige mayúsculas, puntos y palabras olvidadas.|Borrador: «ayer fui al río con papá» → corregido: «Ayer fui al río con papá.»|¿Qué hago cuando termino de escribir?
+v|¿Qué hago al terminar mi texto?|Lo leo otra vez y lo corrijo;Lo guardo sin mirar;Lo borro
+i|Leer mi texto otra vez me ayuda a mejorarlo+;Un borrador se puede corregir+;Los buenos escritores no corrigen nunca-
+diktalas|frases: [«Mi gata es blanca.», «Ayer fui al río.»].
+@t3
+S|La sílaba fuerte|Encuentra la sílaba tónica al decir la palabra.|«pe-LO-ta»: suena más fuerte LO. «ca-MIÓN»: suena más fuerte MIÓN.|¿Cuál es la sílaba fuerte de «pelota»?
+v|¿Qué sílaba suena más fuerte en «pelota»?|lo;pe;ta
+szotag|szo: «ma-ri-po-sa».
+v|¿Qué sílaba suena más fuerte en «camión»?|mión;ca
+S|ca, co, cu – que, qui|Escribe el sonido /k/ con c o con qu.|casa, cosa, cuna; queso, quitar. Con e, i usamos qu.|¿Cómo se escribe: «keso» o «queso»?
+helyesiras|szabaly: «cqu».
+hianyzo|frase: «El ___ so está rico.» opciones: [«que», «ke», «ce»] (queso)
+c|¿Con c o con qu?|c:casa,cuna,cola;qu:queso,quince
+S|m antes de p y b|Escribe mp y mb.|campo, lámpara, tambor, sombra: antes de p y b siempre m.|¿Cómo se escribe: «canpo» o «campo»?
+v|¿Cuál está bien escrita?|tambor;tanbor
+c|¿Lleva mp o mb?|mp:campo,lámpara,trompeta;mb:tambor,sombra,bombero
+diktalas|frases: [«El tambor suena.», «Hay una lámpara en el campo.»].
+S|r suave y r fuerte|Sabe cuándo se escribe rr.|«pero» (suave) y «perro» (fuerte, entre vocales rr). Al principio, una sola r: «rosa».|¿Cómo se escribe el animal: «pero» o «perro»? 🐶
+c|¿Cómo suena la r?|suave:cara,pera,toro;fuerte:perro,rosa,carro
+v|El animal que ladra se escribe…|perro;pero;rrosa
+v|¿Cuál está bien escrita?|rosa;rrosa
+@t4
+S|Cuento, poema o teatro|Distingue los tres tipos por su forma.|Cuento: «Érase una vez…». Poema: versos que pueden rimar. Teatro: cada personaje dice su frase.|Un texto empieza por «Érase una vez». ¿Qué es?
+p|«Érase una vez un rey…»=cuento;versos que riman=poema;«LOBO: ¡Abrid la puerta!»=teatro
+v|¿En qué texto pone quién habla en cada línea?|en el teatro;en el poema;en una lista
+S|El personaje principal|Dice quién es el personaje más importante y cómo es.|En «Caperucita Roja», la protagonista es Caperucita. Lleva comida a su abuela.|¿A quién lleva la comida Caperucita?
+v|¿Quién es la protagonista de «Caperucita Roja»?|Caperucita;el cazador;el bosque
+i|Caperucita lleva comida a su abuela+;El lobo es amigo de Caperucita-;La abuela vive en el bosque+
+o|Caperucita sale de casa;Se encuentra con el lobo en el bosque;Llega a casa de su abuela
+S|Recito con ritmo|Marca la rima y las pausas de un poema.|«Cinco pollitos / en un cestito / comen granitos.» pollitos – granitos.|¿Qué palabra rima con «pollitos»?
+rim|—
+v|¿Qué palabra rima con «pollitos»?|granitos;gallina;huevo
+v|¿Qué dos palabras riman?|cantar – saltar;sol – luna;mesa – pan
+S|Invento otro final|Cambia el final de un cuento conocido con sentido.|¿Y si el lobo pide perdón y merienda con la abuela?|¿Cómo podría acabar de otra manera el cuento?
+jelenet|personajes: Caperucita, el lobo arrepentido y la abuela; lugar: la casa del bosque.
+v|¿Qué final cambia el cuento pero tiene sentido?|El lobo pide perdón y todos meriendan;2 + 2 son 4;Mi mochila es azul
+@t5
+S|Pido las cosas bien|Usa por favor y gracias.|«Dame el lápiz» → «¿Me dejas el lápiz, por favor?»|¿Cómo pides agua con educación?
+v|¿Cómo lo pides bien?|¿Me das agua, por favor?;¡Agua!;Dame agua ya
+c|¿Suena amable?|amable:por favor,gracias,¿me ayudas?;no amable:¡dámelo ya!,¡quita!
+S|Digo cómo me siento|Usa «me siento… cuando…».|«Me siento triste cuando no me dejáis jugar.»|Termina: «Me siento contento cuando…»
+erzelem|situaciones: su amiga le invita a jugar (contento); se le rompe un juguete (triste); aprende a nadar (orgulloso).
+v|¿Qué frase explica un sentimiento sin insultar?|Me siento triste cuando me gritas.;Eres tonto.;Vete.
+S|Escucho al otro|Repite con sus palabras lo que ha dicho el otro.|«Quiero el balón yo.» — «Entiendo: tú también quieres el balón.»|Tu amigo dice que está enfadado. ¿Qué haces primero?
+v|Tu amigo está enfadado. ¿Qué haces primero?|Le escucho;Me voy;Le grito
+i|Escuchar ayuda a entender+;Solo importa lo que quiero yo-;Podemos hablar por turnos+
+S|Pido perdón y busco una solución|Se disculpa y propone un acuerdo.|«Perdona por empujarte. ¿Jugamos por turnos?»|Dos niños quieren el mismo columpio. ¿Qué proponéis?
+o|Paro y respiro;Digo cómo me siento;Escucho al otro;Buscamos una solución
+v|Los dos quieren el columpio. ¿Qué es más justo?|Cinco minutos cada uno;El más fuerte se queda;Nadie habla
+jelenet|personajes: dos amigos que quieren el mismo columpio; lugar: el parque.

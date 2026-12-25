@@ -1,0 +1,114 @@
+#4
+@t0
+S|Tervezek, mielőtt írok|Témát választ, ötleteket gyűjt, sorrendet készít.|Téma: kirándulás. Ötletek: erdő, eltévedtünk, kisvasút. Sorrend: indulás, baj, megoldás.|Mi az első lépés: írni kezdek vagy ötleteket gyűjtök?
+o|Témát választok.;Ötleteket gyűjtök.;Vázlatot írok.;Megírom a szöveget.;Átolvasom és javítom.
+v|Mi a vázlat haszna?|nem felejtek ki semmit, és jó a sorrend;hosszabb lesz a füzetem;nem kell írni
+S|Kapcsolom a mondatokat|Kötőszóval köti össze a mondatokat.|„Esett az eső. Otthon maradtunk.” → „Esett az eső, ezért otthon maradtunk.”|Melyik szó illik ide: „Siettem, ___ elkéstem.”
+hianyzo|mondat: „Siettem, ___ elkéstem.” szavak: [„mégis”, „ezért”] (mégis)
+p|ezért=következmény;mert=ok;de=ellentét;azután=sorrend
+v|„Otthon maradtunk, ___ esett az eső.”|mert;ezért;de
+S|Nem ismétlek|Névmással vagy rokon értelmű szóval helyettesíti az ismétlődő szót.|„A kutya futott. A kutya ugatott.” → „A kutya futott. Közben hangosan ugatott.” vagy: „Az állat ugatott.”|Hogyan javítod: „Anna olvas. Anna a könyvtárban van.”?
+v|Melyik szöveg jobb?|Anna a könyvtárban olvas. Ő szereti a csendet.;Anna olvas. Anna csendes. Anna Anna.;Anna könyvtár csend.
+c|Mivel helyettesítheted?|a kutya:az állat,az eb;a kislány:ő,a gyerek
+S|Bővítem és szűkítem|Pontosabb lesz a mondat, ha megmondja, milyen, hol, mikor.|„A fiú fut.” → „A szőke fiú reggel a parkban fut.”|Melyik kérdésre felel a „reggel”?
+p|szőke=Milyen?;reggel=Mikor?;a parkban=Hol?
+epito|elemek: [„A szőke fiú”, „reggel”, „a parkban”, „fut.”].
+v|„Láttam ___ kutyát. ___ kutya engem nézett.” Mi a helyes sorrend?|egy – A;a – Egy;A – A
+@t1
+S|Hír|Megírja: ki, mit, hol, mikor.|„Szerdán a 4. b osztály fát ültetett az iskola udvarán.”|A hírben mit jelent a „hol”?
+p|Ki?=a 4. b osztály;Mit?=fát ültetett;Hol?=az iskola udvarán;Mikor?=szerdán
+v|Melyik mondat hír?|Tegnap megnyílt az új játszótér.;Szeretem a fagyit!;Volt egyszer egy király.
+S|Meghívó|Tudja, mi nem hiányozhat a meghívóból.|„Kedves Dani! Meghívlak a születésnapomra szombaton 3 órára, a Fő utca 5. szám alá. Zsófi”|Mi hiányzik: „Gyere a bulimra! Zsófi”?
+v|„Gyere a bulimra! Zsófi” – mi hiányzik?|az időpont és a hely;a rím;a kép
+o|Kedves Dani!;Meghívlak a születésnapomra.;Szombaton 3-kor várlak a Fő utca 5.-ben.;Zsófi
+S|Hirdetés és felhívás|Megkülönbözteti: eladni, keresni valamit, vagy cselekvésre hívni.|Hirdetés: „Eladó egy piros roller.” Felhívás: „Gyűjtsünk együtt papírt!”|Melyik felhívás: „Eladó roller” vagy „Gyűjtsünk papírt!”?
+c|Hirdetés vagy felhívás?|hirdetés:Eladó egy piros roller.,Elveszett egy szürke cica.;felhívás:Gyűjtsünk együtt papírt!,Vegyél részt a faültetésen!
+v|„Elveszett egy szürke cica.” Mit kell még beleírni?|telefonszámot;a kedvenc színedet;egy viccet
+S|Elektronikus levél|Kitölti a címzettet, a tárgyat, megszólít és elköszön.|Tárgy: Hiányzás. „Tisztelt Tanárnő! Holnap orvoshoz megyek… Üdvözlettel: Kiss Máté”|Hogyan szólítod meg a tanárodat levélben?
+v|Hogyan szólítod meg a tanárodat e-mailben?|Tisztelt Tanárnő!;Csá!;Hé!
+o|Címzett;Tárgy;Megszólítás;A levél szövege;Elköszönés és név
+i|Az e-mailt megszólítással kezdem+;A tárgyba röviden azt írom, miről szól a levél+;Az e-mailben nem kell aláírni a nevem-
+@t2
+S|Szótő és toldalék|Kettéválasztja a szót: ami a jelentést hordozza, és ami hozzájárul.|kert + ben = kertben; ház + ak = házak. A szótő: kert, ház.|Mi a szótő a „kertben” szóban?
+v|Mi a szótő a „kertben” szóban?|kert;ben;kertbe
+p|házak=ház + ak;kertben=kert + ben;kutyával=kutya + val;futok=fut + ok
+S|Mit tud a toldalék?|Tudja, hogy a toldalék új jelentést vagy szerepet ad.|kert → kertész (új szó); kert → kertben (hol?); kert → kertek (több).|Mit fejez ki a -k a „kutyák” szóban?
+toldalek|kép: 🍎🍎🍎, elotag: Itt vannak az, to: alma, valaszt: [k, t, ban], jo: k, kesz: almák, tipp: Több alma: alma → almák.
+c|Mit fejez ki a toldalék?|többet:kutyák,házak;helyet:kertben,asztalon;új szót ad:kertész,halász
+S|Írásban a szótő segít|A kiejtéstől eltérő szót a szótő alapján írja le.|Kiejtve „láttya”, de: lát + ja = látja. „kapsz”: kap + sz.|Hogyan írjuk: „látja” vagy „láttya”?
+v|Melyik van jól írva?|látja;láttya;látya
+p|látja=lát + ja;kertje=kert + je;barátság=barát + ság;hagyja=hagy + ja
+hibavadasz|szöveg: „Panni láttya, hogy a baráttya vár rá.”, hibák: [[„láttya”,„látja”],[„baráttya”,„barátja”]]
+S|-val, -vel|Tudja, hogy a v hasonul az előtte álló mássalhangzóhoz.|kanál + val = kanállal; kés + vel = késsel; kutya + val = kutyával.|Mi lesz: „toll + val”?
+v|Mi lesz: „kés” + „vel”?|késsel;késvel;késel
+p|kanál=kanállal;kéz=kézzel;autó=autóval;lakat=lakattal
+@t3
+S|Egy szó, több jelentés|Felismeri a több- és azonos alakú szavakat.|„ég”: az ég kék / ég a tűz. „körte”: gyümölcs / villanykörte.|Mit jelenthet a „körte”?
+p|Kék az ég.=a fejünk felett van;Ég a gyertya.=lánggal ég;Megettem a körtét.=gyümölcs;Kiégett a körte.=izzó a lámpában
+v|Melyik szónak van két jelentése?|toll;ceruza;asztalterítő
+S|Rokon értelmű és ellentétes|Párba rak hasonló és ellentétes jelentésű szavakat.|fut – szalad – rohan (rokon értelmű); világos ↔ sötét (ellentétes).|Mi az ellentéte a „bátor” szónak?
+c|Milyen szópár?|rokon értelmű:fut – szalad,okos – eszes;ellentétes:világos – sötét,bátor – gyáva
+v|Melyik mozgás a leggyorsabb?|száguld;ballag;sétál
+p|bátor=gyáva;szorgalmas=lusta;nehéz=könnyű
+S|Szólások|Tudja, hogy a szólást nem szó szerint értjük.|„Lógatja az orrát” = szomorú. „Itatja az egereket” = sír.|Mit jelent: „Itatja az egereket”?
+p|lógatja az orrát=szomorú;itatja az egereket=sír;kihúzza a gyufát=feldühít valakit;egy húron pendülnek=nagyon egyetértenek
+v|„Peti egész nap lógatja az orrát.” Milyen Peti?|szomorú;nagy orrú;álmos
+S|Közmondások|Megmagyarázza egy közmondás tanulságát.|„Aki másnak vermet ás, maga esik bele.” Aki ártani akar, magának árt.|Mit tanít: „Aki másnak vermet ás, maga esik bele”?
+v|„Aki másnak vermet ás, maga esik bele.” Mit tanít?|ne akarj másnak ártani;ne áss gödröt a kertben;tanulj meg ásni
+c|Szólás vagy közmondás (teljes tanács)?|szólás:lógatja az orrát,itatja az egereket;közmondás:Sok kicsi sokra megy.,Ki korán kel, aranyat lel.
+@t4
+S|Ki? Mi?|Kérdéssel ismeri fel a neveket: élőlények, tárgyak, gondolati dolgok.|Ki? tanító. Mi? asztal, szeretet. A „szeretetet” nem láthatod, mégis név.|Milyen név a „barátság”?
+c|Minek a neve?|élőlényé:kutya,orvos;tárgyé:asztal,óra;gondolati dologé:barátság,öröm
+v|Melyik gondolati dolog neve?|bátorság;szék;mókus
+S|Köznév és tulajdonnév|Kisbetűvel vagy nagybetűvel írja.|folyó – Tisza; város – Pécs; író – Móra Ferenc.|Kis- vagy nagybetűvel írod: „tisza” (a folyó neve)?
+p|folyó=Tisza;város=Pécs;író=Móra Ferenc;kutya=Bodri
+v|Melyik van jól írva?|A Tisza folyó hosszú.;A tisza folyó hosszú.;A Tisza Folyó hosszú.
+S|Helyek, intézmények neve|Leír néhány gyakori földrajzi és intézménynevet.|Budapest, Balaton, Magyarország; Magyar Nemzeti Múzeum: az intézménynév minden tagja nagybetűs.|Hogyan írod: „Magyar Nemzeti Múzeum” vagy „Magyar nemzeti múzeum”?
+v|Melyik intézménynév van jól írva?|Magyar Nemzeti Múzeum;Magyar nemzeti múzeum;magyar Nemzeti Múzeum
+v|Melyik van jól írva?|Magyarország;magyarország;Magyar ország
+S|Egy vagy több?|Többes számba teszi a nevet.|ház – házak, alma – almák, ló – lovak, hó – havak.|Mi a „ló” többes száma?
+p|ló=lovak;kéz=kezek;madár=madarak;alma=almák
+v|„Három ___ ül a fán.” Melyik jó?|madár;madarak
+i|Helyes: „sok madár”+;Számnév után egyes szám áll: öt alma+;Helyes: „három kutyák”-
+@t5
+S|Milyen?|Kérdéssel ismeri fel a tulajdonságot jelölő szót: melléknév.|Milyen a kabát? Piros, meleg, új.|Melyik szó felel arra: Milyen? „A magas fa inog.”
+v|„A magas fa inog a szélben.” Melyik a melléknév?|magas;fa;inog
+c|Név vagy tulajdonság?|név:kabát,erdő;tulajdonság:meleg,sűrű,kerek
+S|Fokozás|Használja: -bb, leg-…-bb.|magas – magasabb – legmagasabb. jó – jobb – legjobb. szép – szebb – legszebb.|Hogyan fokozod: „jó”?
+o|magas;magasabb;legmagasabb
+v|„Ez a kabát meleg, de a tiéd ___.”|melegebb;legmeleg;meleg
+p|jó=jobb;szép=szebb;sok=több;kicsi=kisebb
+S|Hosszú vagy rövid -ú, -ű?|Tudja, hogy az -ú, -ű képzős melléknév végén hosszú a hang.|piros színű, jókedvű, hosszú lábú, egyszerű.|Hogyan írod: „jókedvű” vagy „jókedvü”?
+v|Melyik van jól írva?|jókedvű;jókedvü;jókedvúű
+hibavadasz|szöveg: „A nagyszivü kislány gyönyörü képet rajzolt.”, hibák: [[„nagyszivü”,„nagyszívű”],[„gyönyörü”,„gyönyörű”]]
+S|Jellemzést írok|Külső és belső tulajdonságokkal jellemez valakit.|„A nagyapám magas és ősz. Türelmes, mert százszor is elmagyarázza.”|Melyik belső tulajdonság: „ősz” vagy „türelmes”?
+c|Külső vagy belső?|külső:ősz,magas,szemüveges;belső:türelmes,tréfás,őszinte
+v|Melyik mondat jellemez a legjobban?|Türelmes, mert százszor is elmagyarázza.;Van neki háza.;Tegnap itt volt.
+@t6
+S|Hány? Mennyi?|Kérdéssel ismeri fel a számnevet.|Hány alma? Öt. Mennyi víz? Sok.|Melyik szó számnév: „Három fiú futott.”?
+v|„Három fiú futott.” Melyik a számnév?|három;fiú;futott
+c|Melyik kérdésre felel?|Hány? Mennyi?:öt,sok,tíz;Milyen?:kék,puha,okos
+S|Határozott és határozatlan|Megkülönbözteti a pontos és a nem pontos mennyiséget.|tíz, száz, fél: pontos. sok, kevés, néhány: nem pontos.|A „néhány” pontos mennyiség?
+c|Pontos vagy nem pontos?|pontos (határozott):tizenkettő,fél,száz;nem pontos (határozatlan):sok,kevés,néhány
+v|Melyik nem pontos mennyiség?|néhány;hét;negyed
+S|Sorszámnév|Felismeri: Hányadik?|első, második, harmadik; számmal: 1., 2., 3. – ponttal.|Hogyan írod számmal: „ötödik”?
+p|első=1.;második=2.;ötödik=5.;tizedik=10.
+v|Hogyan írjuk számmal: „ötödik”?|5.;5;5-ödik.
+S|Számok betűvel|Tudja, hogy kétezerig egybeírjuk, kétezer fölött kötőjellel.|ezerkilencszáznegyven (1940); kétezer-tizenöt (2015).|Hogyan írod betűvel: 2015?
+v|Hogyan írjuk betűvel: 2015?|kétezer-tizenöt;kétezertizenöt;két ezer tizenöt
+p|1848=ezernyolcszáznegyvennyolc;2000=kétezer;2024=kétezer-huszonnégy
+i|A 2024-et kötőjellel írjuk betűvel: kétezer-huszonnégy+;Kétezerig egybeírjuk a számot+;„huszon öt” külön írandó-
+@t7
+S|Mit csinál? Mi történik?|Kérdéssel ismeri fel az igét.|Mit csinál? fut, olvas. Mi történik vele? fázik, elalszik. Mi történik? esik, villámlik.|Melyik az ige: „A kislány énekel.”?
+v|„A kislány vidáman énekel.” Melyik az ige?|énekel;kislány;vidáman
+c|Ige vagy nem ige?|ige:olvas,fázik,esik;nem ige:olvasó,hideg,eső
+S|Múlt, jelen, jövő|Megállapítja, mikor történik.|Tegnap futottam. Ma futok. Holnap futni fogok.|„Holnap futni fogok.” Mikor történik?
+c|Mikor történik?|múlt:futottam,ettél;jelen:futok,eszel;jövő:futni fogok,enni fogsz
+o|Tegnap futottam.;Most futok.;Holnap futni fogok.
+S|A múlt idő jele: -t, -tt|Helyesen írja a múlt idejű igét.|fut + ott = futott; néz + ett = nézett; vár + t = várt; lát + ott = látott.|Hogyan írod: „futott” vagy „futot”?
+v|Melyik van jól írva?|futott;futot;fútott
+v|„Tegnap sokáig ___ a buszt.”|vártam;várttam;várok
+hibavadasz|szöveg: „Tegnap Bence labdát rugott, és kapot egy gólpasszt.”, hibák: [[„rugott”,„rúgott”],[„kapot”,„kapott”]]
+S|Ki csinálja?|Egyezteti az igét a személlyel.|én futok, te futsz, ő fut, mi futunk, ti futtok, ők futnak.|„Ti ___ (fut) a pályán.” Melyik alak kell?
+ragozas|ige: „fut (jelen idő)”, sorok: [[„én”,„futok”],[„te”,„futsz”],[„ő”,„fut”],[„mi”,„futunk”],[„ti”,„futtok”],[„ők”,„futnak”]]
+v|„Ti gyorsan ___ a pályán.”|futtok;futunk;futnak

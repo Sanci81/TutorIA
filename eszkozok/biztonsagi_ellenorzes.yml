@@ -1,0 +1,38 @@
+# AUTOMATIKUS BIZTONSÁGI ELLENŐRZÉS (2026-11-10)
+# Minden „git push origin proba” után egy AI átnézi, MI VÁLTOZOTT a kódban,
+# és ha biztonsági hibát lát, a GitHubon nyit egy „Issue”-t – erről a GitHub
+# e-mailt küld. A feltöltést NEM állítja meg (a Railway ugyanúgy frissül).
+# Kikapcsolás: GitHub → Settings → Secrets and variables → Actions → Variables:
+# BIZTONSAGI_ELLENORZES = 0,
+# vagy ennek a fájlnak a törlése.
+name: Biztonsagi ellenorzes
+
+on:
+  push:
+    branches: [proba]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  ellenorzes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: ${{ vars.BIZTONSAGI_ELLENORZES != '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "openai>=1.40.0"
+      - name: AI ellenorzes
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ELOTTE: ${{ github.event.before }}
+          UTANA: ${{ github.sha }}
+          TAROLO: ${{ github.repository }}
+        run: python eszkozok/biztonsagi_ellenorzes.py

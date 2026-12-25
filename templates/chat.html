@@ -196,6 +196,12 @@
   .uj-felulet .beszelo .chat-bubble-inner{font-size:15px;line-height:1.5;
       padding:.7rem .85rem;border-radius:14px}
   .uj-felulet .beszelo .chat-figure{display:none}
+  .segito-sor{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 6px}
+  .segito-sor[hidden]{display:none}
+  .segito-gomb{border:1.5px solid #cfe0d6;background:#f5faf7;color:#1f5a3d;border-radius:999px;padding:9px 14px;font:800 14.5px/1.1 inherit;font-family:inherit;cursor:pointer;min-height:42px}
+  .segito-gomb:hover{background:#e7f4ec;border-color:#8cc3a3}
+  .segito-gomb:focus-visible{outline:3px solid #1f7a4a;outline-offset:2px}
+  @media(max-width:640px){.segito-sor{display:grid;grid-template-columns:1fr 1fr;gap:7px}.segito-gomb{padding:9px 8px;font-size:14px}.segito-sor[hidden]{display:none}}
   .uj-felulet .beszelo .chat-input-bar{margin-top:8px;padding-top:10px}
   .uj-felulet .beszelo .chat-input-bar textarea{font-size:14px;
       min-height:2.6rem;padding:.55rem .7rem;border-radius:14px}
@@ -479,6 +485,9 @@
     .uj-felulet .tanit{background:rgba(255,255,255,.93);
         padding:18px 16px 96px}
     .uj-felulet .tanit-szoveg{font-size:16.5px;max-width:none}
+    /* 12-25: a segítő gombok a magyarázat alatt; a figura fölöttük marad. */
+    .uj-felulet:has(#segito-sor:not([hidden])) .tanit{min-height:0 !important;flex:0 0 auto}
+    .chat-layout:has(#segito-sor:not([hidden])) .chat-kabala-oszlop{bottom:122px !important}
     .uj-felulet .beszelo-csuk{display:none}
 
     /* A FIGURA a magyarázat bal alsó sarkában – ott csak üres hely van,
@@ -1902,6 +1911,12 @@
             </div>
             <div class="munkater-test" id="munkater-test"></div>
         </section>
+            {% if segito_gombok %}
+            {# SEGÍTŐ GOMBOK (12-25, Sándor: „csak válaszolnak, de nem igazán kérdeznek”): egy koppintás, nem kell megfogalmazni. #}
+            <div class="segito-sor" id="segito-sor" role="group" aria-label="{{ 'Pedir ayuda' if active_curriculum == 'ES' else 'Segítség kérése' }}" hidden>
+                {% for g in segito_gombok %}<button type="button" class="segito-gomb" data-uzenet="{{ g.szoveg }}"><span aria-hidden="true">{{ g.ikon }}</span> {{ g.felirat }}</button>{% endfor %}
+            </div>
+            {% endif %}
 
         <div class="chat-messages" id="chat-messages" aria-live="polite">
             {% for msg in messages %}
@@ -2878,6 +2893,7 @@
                 && munkaterTest.querySelector('.feladat:not(.feladat-kesz)')) {
             return;
         }
+        if (document.getElementById('segito-sor')) { return; }   // 12-25: a táblán már ott a négy segítő gomb
         var doboz = document.createElement('div');
         doboz.className = 'chat-valaszto';
         /* CSAK A SEGÍTSÉG MARAD.
@@ -16578,6 +16594,25 @@
         if (coins !== undefined) { ermeCsikFrissit(coins); }
     }
 
+    /* SEGÍTŐ GOMBOK: a táblán, a feladat alatt. Várakozás és teszt közben nem látszanak. */
+    (function () {
+        var sor = document.getElementById('segito-sor');
+        if (!sor) { return; }
+        sor.addEventListener('click', function (e) {
+            var g = e.target.closest('.segito-gomb');
+            if (!g || valaszVarakozik || window.__probaAktiv) { return; }
+            var sz = g.getAttribute('data-uzenet');
+            if (chatMode === 'voice') { if (hangosKuldo) { hangosKuldo(sz); } } else { sendMessage(sz); }
+            allit();
+        });
+        function allit() {
+            var teszt = document.querySelector('#test-overlay:not([hidden])');
+            var volt = document.querySelectorAll('#chat-messages .chat-bubble-assistant:not(.chat-typing)').length > 0;
+            sor.hidden = !!(valaszVarakozik || teszt || (window.__hangTeszt && window.__hangTeszt()) || window.__probaAktiv || !volt);
+        }
+        allit(); setInterval(allit, 400);
+    })();
+
     function sendMessage(text, topicId) {
         if (chatMode === 'voice' || !form || !input) return;
         appendBubble('user', text);
@@ -17139,6 +17174,7 @@
         /* minden kérdést az asszisztens felolvas (TTS), a gyerek szóban      */
         /* válaszol a meglévő mikrofon-felvétel úton.                         */
         var voiceTestActive = false;
+        window.__hangTeszt = function () { return voiceTestActive; };
         var voiceTestQuestions = [];
         var voiceTestAnswers = [];
         var voiceTestIndex = 0;
@@ -17558,6 +17594,8 @@
             munka.parentNode.removeChild(munka);
             bal.appendChild(munka);
         }
+        var segito = document.getElementById('segito-sor');
+        if (segito) { bal.appendChild(segito); }
         sav.insertBefore(bal, sav.firstChild);
 
         /* ── 2. A KESKENY BESZÉLGETÉS-OSZLOP ────────────────────────── */
