@@ -71,7 +71,7 @@ S|Hidrosztatikai nyomás|Tudja, hogy a víz mélyén nagyobb a nyomás.|Lyukas p
 v|Melyik lyukból spriccel a legmesszebbre?|a legalsóból;a legfelsőből;mindből ugyanoda
 okozat|párok: [[„mélyebbre merül a búvár”,„nő a nyomás a fülén”],[„magas hegyre megyünk”,„csökken a légnyomás”],[„kiszívjuk a levegőt a szívószálból”,„a külső légnyomás felnyomja az üdítőt”]]
 S|Úszik, lebeg vagy elmerül?|Összehasonlítja a sűrűségeket: Arkhimédész törvénye.|Fa: 0,7 g/cm³ < víz 1,0 → úszik. Vas: 7,8 → elmerül. A felhajtóerő akkora, mint a kiszorított víz súlya.|Úszik-e a jég (0,9 g/cm³) a vízen?
-c|A víz sűrűsége 1,0 g/cm³. Mi történik?|úszik:fa (0,7),jég (0,9);elmerül:vas (7,8),üveg (2,5)
+c|A víz sűrűsége 1000 kg/m³. Mi történik?|úszik:fa (700 kg/m³),jég (900 kg/m³);elmerül:vas (7800 kg/m³),üveg (2500 kg/m³)
 v|Miért úszik a vashajó?|mert a benne levő levegővel együtt az átlagsűrűsége kisebb a vízénél;mert festve van;mert gyorsan megy
 S|Hőátadás|Megmagyarázza a hőegyensúlyt és a szigetelést.|Forró tea + hideg kanál: a tea hőt ad le, a kanál hőt vesz fel, amíg egyforma lesz a hőmérsékletük.|Miért hűl le lassabban a tea a termoszban?
 v|Meleg és hideg vizet összeöntesz. Mi lesz?|a kettő közötti hőmérséklet;forróbb lesz;hidegebb, mint a hideg víz

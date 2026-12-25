@@ -5150,6 +5150,12 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
         tiszta = [str(e).strip()[:80] for e in elemek if str(e).strip()][:6]
         if len(tiszta) < 2:
             return None
+        # 2026-12-25: ismétlődő elemmel (pl. rövid–hosszú–rövid) a sorbarendezést nem lehetett befejezni (egy
+        # szöveg csak egyszer kerülhetett a sorba) → ilyenkor kártyás kirakó lesz belőle, az kezeli az ismétlést.
+        if len(set(tiszta)) != len(tiszta):
+            if len(tiszta) < 3:
+                return None
+            return {"tipus": "epito", "elemek": [x[:40] for x in tiszta], "kerdes": str(adat.get("kerdes") or "").strip()[:140]}
         return {"tipus": "sorrend", "elemek": tiszta}
 
     if tipus == "hianyzo":
@@ -12867,7 +12873,7 @@ _DM_FELULETEK = [
      'PARTES DE LA ORACIÓN – el niño elige un color (sujeto / verbo / complemento directo / complemento circunstancial) y toca las palabras. En "reszek" escribe las palabras TAL CUAL aparecen; artículos y conjunciones fuera:\n'
      '   <FELADAT>{"tipus":"mondatresz","mondat":"Mi hermana come una manzana en el patio.","reszek":{"sujeto":["hermana"],"predicado":["come"],"cd":["manzana"],"cc":["patio"]}}</FELADAT>',
      'mondatrészek, alany, állítmány, tárgy → mondatresz', 'sujeto y predicado, análisis        → mondatresz'),
-    ("kivolt", {"tortenelem", "kornyezet", "magyar", "enek", "testneveles"}, 3, 8,
+    ("kivolt", {"tortenelem", "kornyezet", "magyar", "enek", "testneveles", "etika"}, 3, 8,
      'KI VOLT? – nyomozós rejtvény: a nyomok EGYENKÉNT nyílnak (a legnehezebb az első), a gyerek bármikor tippelhet; minél korábban talál, annál több csillag. 2–4 nyom, 2–4 név:\n'
      '   <FELADAT>{"tipus":"kivolt","nyomok":["Nagy hidat építtetett Pest és Buda között.","Megalapította a Magyar Tudományos Akadémiát.","A „legnagyobb magyarnak” nevezték."],"opciok":["Széchenyi István","Kossuth Lajos","Petőfi Sándor"],"jo":0}</FELADAT>',
      '¿QUIÉN FUE? – adivinanza con pistas que se abren UNA a UNA (la más difícil primero); el niño puede adivinar en cualquier momento, cuanto antes, más estrellas. 2–4 pistas, 2–4 nombres:\n'
@@ -12927,14 +12933,14 @@ _DM_FELULETEK = [
      'SIGLO – el niño elige para cada año en qué siglo fue (lo ve también en números romanos). Buenos años «trampa»: 1000 → siglo X, 1900 → siglo XIX. "evek": 2–6 años (1–2100):\n'
      '   <FELADAT>{"tipus":"szazad","evek":[1492,1808,1000,1978]}</FELADAT>',
      'évszázad, század, római szám, évszám → szazad', 'siglo, números romanos, año          → szazad'),
-    ("okozat", {"tortenelem", "etika", "kornyezet"}, 3, 8,
+    ("okozat", {"tortenelem", "etika", "kornyezet", "szinpad"}, 3, 8,
      'OK ÉS OKOZAT – bal oldalon az okok, jobb oldalon (keverve) a következmények; a gyerek összeköti a párokat. "parok": 3–5 [ok, következmény] pár:\n'
      '   <FELADAT>{"tipus":"okozat","parok":[["A tatárok 1241-ben feldúlták az országot","IV. Béla kővárakat építtetett"],["Nyomtatni kezdtek könyveket","Sokkal többen tanultak meg olvasni"],["Feltalálták a gőzgépet","Megépültek az első gyárak és vasutak"]]}</FELADAT>',
      'CAUSA Y CONSECUENCIA – a la izquierda las causas, a la derecha (desordenadas) las consecuencias; el niño une cada pareja. "parok": 3–5 pares [causa, consecuencia]:\n'
      '   <FELADAT>{"tipus":"okozat","parok":[["Se inventó la imprenta","Muchas más personas aprendieron a leer"],["Se inventó la máquina de vapor","Aparecieron fábricas y trenes"],["Llovió muy poco durante meses","Hubo sequía y malas cosechas"]]}</FELADAT>',
      'ok és okozat, miért, következmény   → okozat', 'causa y consecuencia, por qué       → okozat'),
     # fix348 (12-06): ETIKA / DRÁMA – eddig csak a helyzet (és az okozat) volt.
-    ("erzelem", {"etika", "magyar"}, 1, 6,
+    ("erzelem", {"etika", "magyar", "szinpad"}, 1, 6,
      'ÉRZELMEK – rövid történet a kabala gyerekről, a gyerek kiválasztja, mit érez (vidám, szomorú, meglepett, gondolkodó, büszke); '
      'jó válasz után megjelenik a figura azzal az arccal. Érzelmek: orul, szomoru, meglepodik, gondolkodik, buszke. "helyzetek": 2–5 [történet, érzelem]:\n'
      '   <FELADAT>{"tipus":"erzelem","helyzetek":[["Születésnapjára kiskutyát kapott.","orul"],["Elveszett a kedvenc játéka.","szomoru"],["Egyedül megtanult biciklizni!","buszke"]]}</FELADAT>',
@@ -12948,7 +12954,7 @@ _DM_FELULETEK = [
      'ESCALA DE OPINIÓN – 1–3 frases, cada una con escala de 5 (nada … totalmente de acuerdo). NO hay respuesta correcta: luego pregunta POR QUÉ lo piensa y muestra también los argumentos del otro lado. "allitasok":\n'
      '   <FELADAT>{"tipus":"skala","allitasok":["Un buen amigo siempre dice la verdad, aunque duela.","Ganar es más importante que respetar las reglas."]}</FELADAT>',
      'vélemény, vita, egyetértesz-e          → skala', 'opinión, debate, estás de acuerdo     → skala'),
-    ("jelenet", {"etika", "magyar"}, 1, 8,
+    ("jelenet", {"etika", "magyar", "szinpad"}, 1, 8,
      'JELENET-ÉPÍTŐ (dráma) – a gyerek kártyákból kiválaszt egy szereplőt, egy helyszínt és egy bonyodalmat; utána TE segítesz neki rövid jelenetet kitalálni, eljátszani vagy megírni (kérdezz: mit mond a szereplő? hogyan oldja meg?). Opcionális "szereplok", "helyszinek", "gondok": 2–4 [emoji, szöveg]:\n'
      '   <FELADAT>{"tipus":"jelenet","szereplok":[["🧙","egy feledékeny varázsló"],["🐶","egy beszélő kutya"],["👧","egy bátor kislány"]],"helyszinek":[["🏫","az iskola"],["🌲","az erdő"],["🚀","egy űrhajó"]],"gondok":[["🔑","elveszett a kulcs"],["⛈️","jön a vihar"],["😢","valaki megsértődött"]]}</FELADAT>',
      'CREA UNA ESCENA (teatro) – el niño elige con tarjetas un personaje, un lugar y un problema; después TÚ le ayudas a inventar, representar o escribir una escena corta (pregunta: ¿qué dice el personaje? ¿cómo lo resuelve?). Opcionales "szereplok", "helyszinek", "gondok": 2–4 [emoji, texto]:\n'
@@ -13341,6 +13347,9 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
     # fix343: vizuális kultúrához eddig egy saját felület sem tartozott.
     if any(k in s for k in ("vizualis", "rajz", "artistic", "plastic")):
         c.add("vizualis")
+    # 2026-12-25: az Educación Artística az artes escénicas részt is tanítja → jelenet-építő, érzelmek, ok–okozat.
+    if "artistic" in s:
+        c.add("szinpad")
     # fix340: erkölcsi / közösségi tárgyakhoz eddig EGYETLEN felület sem tartozott.
     if any(k in s for k in ("etika", "erkolcs", "hit- es", "kozossegi", "valores", "etic", "civic", "allampolgari", "drama")):
         c.add("etika")

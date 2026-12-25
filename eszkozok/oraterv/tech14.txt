@@ -1,0 +1,204 @@
+#1
+@t0
+S|Miből van?|Felismer hat anyagot.|A pad fából, az ablak üvegből, a pulóver fonalból, a kulcs fémből van.|Nézz körül: mi van fából?
+p|kulcs=fém;pulóver=fonal;füzet=papír;asztal=fa
+c|Fából vagy fémből van?|fa:ceruza,létra,fakanál;fém:kulcs,kanál,szög
+S|Milyen tapintású?|Jellemez kézzel, szemmel.|A kavics kemény és sima, a szivacs puha. Az üveg átlátszó, a fa nem.|Mi puha a szobádban?
+c|Puha vagy kemény?|puha:plüssmaci,vatta;kemény:kavics,kulcs
+v|Melyik átlátszó?|az üveg;a fa;a vas
+S|Mire jó?|Anyagot választ célhoz.|Esőkabát papírból? Elázna! Gumicsizma gumiból: nem engedi át a vizet.|Miért nem készül kanál papírból?
+v|Miből legyen az esőkabát?|vízhatlan anyagból;papírból;vattából
+i|A papír elázik a vízben+;A gumicsizma beengedi a vizet-;A fa úszik a vízen+
+@t1
+S|Hajtás és vágás|Követi a lépéseket.|Félbehajtom, a hajtást a körmömmel végigsimítom, a vonalon vágok. Az olló hegye előre néz, ülve vágok.|Mit hajtottál már papírból?
+o|Félbehajtom a lapot.;Lesimítom a hajtást.;Megrajzolom a vonalat.;Kivágom.
+c|Biztonságos vagy veszélyes?|biztonságos:ülve vágok,csukva adom át az ollót;veszélyes:ollóval szaladok,mások felé tartom
+S|Ragasztás, fűzés|Választ eljárást.|Papírt ragasztunk, gyöngyöt fűzünk, gyurmát gyúrunk.|Mit fűznél zsinórra?
+p|papír=ragasztjuk;gyöngy=fűzzük;gyurma=gyúrjuk;kocka=egymásra rakjuk
+v|Melyik ragasztásnál kell a kevesebb ragasztó?|vékony papírnál;fánál;egyiknél sem kell
+S|Rend a végén|Rendet rak.|Összesöpröm a papírt, a kupakot visszateszem a ragasztóra, kezet mosok.|Mi történik a nyitva hagyott ragasztóval?
+v|Miért tesszük vissza a ragasztó kupakját?|hogy ne száradjon be;hogy szép legyen;hogy ne lássák
+o|Befejezem a munkát.;A hulladékot a papírgyűjtőbe teszem.;Elteszem az eszközöket.;Kezet mosok.
+@t2
+S|Ki mit csinál otthon?|Elmondja, miben segít.|Megterítek, elrakom a játékaimat, megöntözöm a virágot. Együtt gyorsabb.|Miben segítettél ma?
+c|Tudok benne segíteni vagy felnőtt dolga?|segítek:terítés,virágöntözés;felnőtt dolga:vasalás,villanyszerelés
+i|A házimunka csak anya dolga-;A játékaimat elrakom+;Együtt gyorsabban kész+
+S|Napirend, tisztaság|Sorba rakja a reggelt.|Felkelek, mosdom, öltözöm, reggelizem, fogat mosok.|Mit csinálsz reggel először?
+o|felkelek;felöltözöm;reggelizem;fogat mosok;indulok
+v|Mikor mosunk kezet?|evés előtt és vécé után;csak vasárnap;csak fürdéskor
+S|Veszélyek otthon|Felismeri a veszélyt.|Forró tűzhely, konnektor, tisztítószer: nem nyúlok hozzá. Baj esetén 112.|Mit teszel, ha füstöt látsz?
+c|Hozzányúlhatok vagy nem?|igen:könyv,labda,kanál;nem:konnektor,tisztítószer,forró lábas
+v|Melyik szám hívható bajban?|112;100;555
+@t3
+S|Ünnepek sorban|Párosít ünnepet és jelképet.|Mikulás: csizma. Karácsony: fenyő. Farsang: jelmez. Március 15.: kokárda. Húsvét: tojás.|Melyiket várod a legjobban?
+p|Mikulás=csizma;farsang=jelmez;március 15.=kokárda;húsvét=festett tojás
+o|Mikulás;karácsony;farsang;március 15.;anyák napja
+S|Kokárda|Elkészíti a sorrendet.|Piros, fehér, zöld: a zászló színei. Szívünk fölé tűzzük.|Hová tűzöd a kokárdát?
+v|Melyik három szín van a magyar zászlón?|piros, fehér, zöld;piros, sárga, piros;kék, fehér, piros
+v|Hová tűzzük a kokárdát?|a szívünk fölé;a cipőnkre;a hátunkra
+S|Ajándék saját kézzel|Tervez egyszerű ajándékot.|Anyák napjára: képeslap virággal. Nem az ára számít, hanem hogy rá gondoltam.|Mit készítenél a nagyinak?
+o|Kitalálom, kinek készül.;Összeszedem az anyagokat.;Elkészítem.;Becsomagolom.;Átadom.
+i|A saját készítésű ajándék is értékes+;Az ajándékot megköszönjük+;Csak a drága ajándék jó-
+@t4
+S|Zebra és lámpa|Tudja az átkelés menetét.|Megállok, balra nézek, jobbra nézek, újra balra. Zöldnél is körülnézek.|Hol kelsz át az iskolánál?
+o|Megállok a járda szélén.;Balra nézek.;Jobbra nézek.;Újra balra nézek.;Átmegyek.
+v|Piros a gyalogoslámpa, de nem jön autó.|várok;átfutok;átsétálok
+S|Járműben|Biztonságosan viselkedik.|Gyerekülés, öv. A buszon leülök vagy kapaszkodom.|Hol ülsz az autóban?
+c|Jól teszem vagy nem?|jól:bekötöm az övet,kapaszkodom a buszon;rosszul:kihajolok az ablakon,felállok menet közben
+i|Rövid úton is kell az öv+;A labda után kiszaladok az útra-;Sötétben jól látható ruha kell+
+S|Táblák|Párosít egyszerű táblát.|Zebra tábla: gyalogos megy. Kék biciklis tábla: kerékpárút. Piros nyolcszög: állj!|Milyen táblát láttál út közben?
+p|piros nyolcszög=állj;kék tábla biciklivel=kerékpárút;sétáló ember a zebrán=gyalogátkelő
+v|Mit jelent a nyolcszögletű STOP tábla?|állj meg;gyorsíts;fordulj vissza
+#2
+@t0
+S|Természetes vagy mesterséges?|Csoportosít.|Fa, kő, gyapjú: a természetből. Műanyag: gyárban készül.|A pamut pólód melyik?
+c|Természetes vagy mesterséges?|természetes:fa,gyapjú,kő;mesterséges:műanyag,nejlonzacskó
+p|gyapjú=birkáról;pamut=növényről;fa=erdőből;üveg=homokból olvasztják
+S|Kipróbáljuk|Egyszerű vizsgálatot végez.|Vizet cseppentek: a papír beszívja, a műanyag nem. Tippelek, kipróbálom, felírom.|Mit gondolsz, beszívja a vizet a szövet?
+c|Beszívja a vizet vagy nem?|beszívja:papírzsebkendő,szivacs;nem:műanyag flakon,üvegpohár
+o|Tippelek.;Vizet cseppentek rá.;Megfigyelem.;Leírom, mit láttam.
+S|Újra használjuk|Szelektál.|Kék kuka: papír. Sárga: műanyag és fém. A befőttesüvegből ceruzatartó lehet.|Mi lehet egy tejesdobozból?
+c|Melyik kukába?|papír:újság,kartondoboz;műanyag és fém:flakon,üdítősdoboz
+i|A PET-palackot összenyomva dobjuk ki+;A zsíros pizzásdoboz jó a papírgyűjtőbe-;A befőttesüveget újra lehet használni+
+@t1
+S|Terv, aztán munka|Vázlatból dolgozik.|Bábszínház dobozból: rajz → anyagok → vágás → festés → játék.|Mit építenél dobozból?
+o|Lerajzolom.;Összegyűjtöm az anyagokat.;Kivágom.;Összeragasztom.;Kipróbálom.
+v|Miért rajzolok előbb?|hogy tudjam, mi kell és mekkora;hogy tovább tartson;mert kötelező színes legyen
+S|Mérés vonalzóval|Centiméterben mér.|A nullánál kezdem! Nem a vonalzó szélénél.|Hány centi a ceruzád?
+v|Hol kezdem a mérést a vonalzón?|a 0-nál;az 1-nél;a szélénél mindig
+v|A csík a 0-tól a 8-ig ér. Milyen hosszú?|8 cm;9 cm;7 cm
+S|Erős szerkezet|Kipróbál alakokat.|A sima papírlap meghajlik, a harmonikára hajtott elbírja a radírt.|Hogyan tennéd erősebbé a papírhidat?
+v|Melyik papírhíd bír el többet?|a harmonikára hajtott;a sima;mindegyik ugyanannyit
+i|A háromszög merev alakzat+;A hajtogatás gyengíti mindig a papírt-;A széles alj stabilabb+
+@t2
+S|Egészséges uzsonna|Összeállít.|Teljes kiőrlésű kenyér, sajt, paprika, víz. Megmosom a zöldséget.|Mit tennél a szendvicsedbe?
+c|Minden napra vagy ritkán?|minden nap:víz,alma,paprika;ritkán:cukros üdítő,chips
+o|Kezet mosok.;Megmosom a paprikát.;Elkészítem a szendvicset.;Elpakolok.
+S|Takarékoskodunk|Felsorol módokat.|Lekapcsolom a villanyt, elzárom a csapot fogmosás közben, letakarom a lábast.|Mivel spórolsz vizet?
+c|Takarékos vagy pazarló?|takarékos:zuhanyozás,lekapcsolt lámpa;pazarló:folyó csap fogmosáskor,nyitott ablak fűtéskor
+v|Két ember fogmosás közben elzárja a csapot. Mit takarítanak meg?|vizet;fogkrémet;időt
+S|Ruháim|Időjáráshoz öltözik.|Hideg: több réteg, sapka. Eső: kabát, csizma. A szennyes a kosárba kerül.|Mit vennél fel ma?
+p|hó=sapka, kesztyű;eső=esőkabát;nagy meleg=kalap, vékony póló
+i|Több vékony réteg jól melegít+;Nyáron is kell napvédelem+;A nedves cipőt becsukva tároljuk-
+@t3
+S|Népszokások|Párosít.|Busójárás: Mohács, farsang végén. Locsolás: húsvéthétfő. Májusfa: május elseje.|Milyen szokás van nálatok?
+p|busójárás=farsang;locsolkodás=húsvét;májusfa=május 1.;adventi koszorú=karácsony előtt
+v|Hány gyertya van a hagyományos adventi koszorún?|4;7;2
+S|Dekoráció|Tervez díszt.|Papírlánc: csíkok, karikák. Szín illik az ünnephez: farsang tarka, március piros-fehér-zöld.|Milyen díszt tennél az ablakba?
+o|Papírcsíkokat vágok.;Az elsőt karikává ragasztom.;Átfűzöm rajta a következőt.;Folytatom a láncot.
+e|kör;csillag;kör;csillag
+S|Ünnepi viselkedés|Tudja, hogyan illik.|Ünneplő ruha, csendben hallgatom a verset, megköszönöm az ajándékot.|Hogyan öltözöl az iskolai ünnepségre?
+c|Illik vagy nem illik?|illik:köszönök a vendégnek,csendben figyelek;nem illik:telefonozom a műsor alatt,kinevetem a szavalót
+i|Ünnepségen fehér felső, sötét alj illik+;A himnusz alatt beszélgetünk-;Az ajándékot megköszönöm+
+@t4
+S|Biciklim részei|Megnevezi a kötelező, fontos részeket.|Fék, csengő, lámpa elöl fehér, hátul piros, prizma. És sisak!|Mikor nézted meg utoljára a féket?
+p|csengő=figyelmeztet;fék=megállít;hátsó lámpa=piros fény;első lámpa=fehér fény
+v|Milyen színű a hátsó lámpa?|piros;fehér;zöld
+S|Gyalogosként|Alkalmazza a szabályt.|A járdán a házakhoz közelebb megyek. Parkoló autók közül nem lépek ki.|Miért veszélyes két autó között kilépni?
+v|Miért nem lépek ki parkoló autók közül?|nem lát a vezető;mert piszkos;mert tilos állni
+c|Biztonságos vagy veszélyes?|biztonságos:zebrán átkelni,fényvisszaverő mellény este;veszélyes:telefont nézve átkelni,az úton labdázni
+S|Buszon, villamoson|Kulturáltan utazik.|Előbb leszállnak, aztán szállunk fel. Helyet adok az idősnek.|Kinek adnád át a helyed?
+o|A megállóban várok.;Megvárom, míg leszállnak.;Felszállok.;Kapaszkodom vagy leülök.
+i|Előbb a leszállókat engedjük+;Mozgó buszhoz futok-;Az idősnek átadom a helyem+
+#3
+@t0
+S|Anyagból termék|Összeköt alapanyagot és terméket.|Agyag → tégla, homok → üveg, búza → liszt → kenyér.|Miből lesz a papír?
+p|agyag=tégla;homok=üveg;fa=papír;gyapjú=pulóver
+o|búza;liszt;tészta;kenyér
+S|Tulajdonság és feladat|Indokolja a választást.|Lábas: fém, mert vezeti a hőt. Füle műanyag vagy fa, mert az nem.|Miért fa a fakanál nyele?
+v|Miért nem fém a serpenyő fogója kívül?|hogy ne égessen meg;hogy könnyebb legyen elveszteni;hogy csillogjon
+c|Jól vezeti a hőt vagy nem?|jól vezeti:vas,alumínium,réz;rosszul:fa,műanyag,gyapjú
+S|Anyagvizsgálat|Összehasonlít szempontok szerint.|Táblázat: hajlik? törik? úszik? mágnes vonzza? Gemkapocs igen, alufólia nem.|Mit vonz a mágnes a tolltartódból?
+c|Vonzza a mágnes vagy nem?|vonzza:vasszög,acél gemkapocs;nem vonzza:alufólia,gyufaszál,radír
+i|Minden fémet vonz a mágnes-;A gumi rugalmas+;Az üveg törékeny+
+@t1
+S|Tervrajz mérettel|Méretet ír a rajzra.|Doboz: 10 cm hosszú, 5 cm széles, 4 cm magas. A rajzon milliméter pontos.|Mekkora doboz kell a színesedhez?
+v|Egy színes ceruza 17 cm. Milyen hosszú doboz kell?|18 cm;15 cm;5 cm
+o|tervrajz;anyagválasztás;kimérés;kivágás;összeállítás
+S|Hajtott doboz|Megérti a kiterített rajzot.|A doboz „kihajtva”: hat lap és ragasztófülek. A fül nélkül nem lenne mihez ragasztani.|Hány lapja van egy téglatest alakú doboznak?
+v|Hány lapja van egy kockának?|6;4;8
+v|Mire való a ragasztófül?|ide kerül a ragasztó;díszítés;ott nyílik
+S|Értékelem a munkám|Javít ötlettel.|Mi sikerült? Min változtatnék? Billeg a kocsi: a két tengely nem párhuzamos.|Min javítanál a legutóbbi művedben?
+o|Kipróbálom.;Megkeresem, mi nem jó.;Kitalálom a javítást.;Újra kipróbálom.
+c|Segítő vagy bántó vélemény?|segítő:Erősítsd meg a tetejét!,Tetszik a színe.;bántó:Ez borzalmas.,Hagyd abba!
+@t2
+S|Recept olvasása|Követ egy egyszerű receptet.|Gyümölcssaláta: alma, banán, narancs, citromlé, hogy ne barnuljon.|Mit tennél a gyümölcssalátádba?
+o|Megmosom a gyümölcsöt.;Meghámozom.;Felnőttel felvágom.;Citromlével megöntözöm.;Összekeverem.
+v|Miért kell citromlé az almára?|hogy ne barnuljon meg;hogy piros legyen;hogy melegebb legyen
+S|Családi költségvetés|Különbséget tesz szükséglet és vágy közt.|Kell: étel, villany, cipő. Jó volna: új játék. Előbb a kell.|Mire gyűjtesz?
+c|Szükséges vagy csak jó volna?|szükséges:kenyér,villanyszámla,téli cipő;jó volna:harmadik labda,matrica
+v|2000 Ft van. Kenyér 700, tej 500. Mennyi marad?|800 Ft;1200 Ft;1000 Ft
+S|Munkamegosztás|Tervez közös munkát.|Takarítás négyen: porszívó, portörlés, szemét, virág. Fél óra alatt kész.|Hogyan osztanátok fel ti?
+p|porszívózás=padló;portörlés=polc;mosogatás=tányérok;szellőztetés=friss levegő
+i|A közös munka igazságos, ha mindenki kivesz belőle+;Aki kicsi, semmiben sem segíthet-;Takarítás közben szellőztetünk+
+@t3
+S|Hagyományok a családban|Mesél és rendszerez.|Luca-búza: december 13-án vetjük, karácsonyra kizöldül.|Mit csináltok karácsonykor minden évben?
+p|Luca-búza=december 13.;Mikulás=december 6.;szenteste=december 24.;nemzeti ünnep=március 15.
+v|Luca napján búzát ültetünk. Mire zöldül ki?|karácsonyra;húsvétra;nyárra
+S|Tojásfestés|Ismeri a technikát.|Írókázás: viasszal rajzolok, festékbe teszem; ahol viasz van, ott világos marad.|Milyen mintát írnál a tojásra?
+o|Megfőzöm a tojást.;Viasszal rajzolok rá.;Festékbe teszem.;Megszárítom.;Letörlöm a viaszt.
+v|Írókázásnál hol marad világos a tojás?|ahol viasz volt;sehol;az alján
+S|1848. március 15.|Tudja, miért ünnepeljük.|Petőfi Sándor, Nemzeti dal, a pesti fiatalok szabadságot követeltek. Ezért hordunk kokárdát.|Kiket ismersz a hősök közül?
+v|Ki írta a Nemzeti dalt?|Petőfi Sándor;Móra Ferenc;Arany László
+i|Március 15. nemzeti ünnep+;A kokárda piros-fehér-zöld+;1848-ban autóval jártak Pesten-
+@t4
+S|Az út részei|Megnevezi.|Járda: gyalogos. Kerékpársáv, úttest: járművek. Záróvonal: nem lépheti át az autó.|Milyen út van a házatok előtt?
+p|járda=gyalogosok;kerékpárút=biciklisek;úttest=autók;zebra=átkelés
+v|Hol sétálunk, ha nincs járda és szembe jöhet autó?|az út bal szélén, szemben a forgalommal;az út közepén;bárhol
+S|Láthatóság|Tudja, hogyan látszódjon.|Este sötét ruhában alig látszom; fényvisszaverővel sokkal messzebbről.|Mi világít a táskádon?
+c|Jól látszik este vagy nem?|jól látszik:fényvisszaverő mellény,biciklilámpa;nem látszik:fekete kabát,sötétkék nadrág
+i|Fényvisszaverő kell este az úton+;Esőben hosszabb a féktáv+;A bicikli lámpája csak dísz-
+S|Környezetbarát közlekedés|Összehasonlít.|Egy busz akár több tucat autót is kiválthat. Gyalog, biciklivel nincs füst.|Hogyan jársz iskolába?
+c|Kevésbé vagy jobban szennyez?|kevésbé:gyaloglás,bicikli,vonat;jobban:egyedül autóval,repülő
+o|gyalog;busz;autó;repülő
+#4
+@t0
+S|Milyen anyag kell?|Több szempontot mérlegel.|Sátor: könnyű, vízhatlan, hajlékony. Fa? Nehéz. Papír? Elázik.|Miből készülne egy jó hátizsák?
+p|sátor=vízhatlan szövet;ablak=üveg;híd=acél;pulóver=gyapjú
+v|Melyik a legfontosabb egy esernyő anyagánál?|ne engedje át a vizet;legyen nehéz;legyen átlátszatlan
+S|Hőszigetelés|Mér és következtet.|Két pohár meleg víz: egyik sálba csavarva. 10 perc múlva az melegebb. A sál nem fűt, csak megtartja a meleget.|Mit tekernél a kulacsod köré?
+v|Két egyforma forró pohár. Melyik marad tovább meleg?|a sállal betekert;a nyitott, csupasz;egyforma ideig
+i|A sál melegít, mint a kályha-;A levegő jó hőszigetelő+;A termosz hidegen is tartja a teát+
+S|Hulladékból alapanyag|Érti az újrahasznosítást.|Papír → pép → új papír. Üveg: újra meg újra olvasztható.|Mit nem veszel meg, mert túl sok a csomagolás?
+o|összegyűjtjük;szétválogatjuk;feldolgozzák;új termék lesz
+c|Megelőzés vagy újrahasznosítás?|megelőzés:vászontáska,kulacs;újrahasznosítás:üveggyűjtő,papírgyűjtés
+@t1
+S|Munkaterv|Időt, anyagot, eszközt tervez.|Madáretető: deszka, szög, kalapács, felnőtt segít; 2 óra.|Mi kell hozzá még?
+o|mit és minek;rajz mérettel;anyag és eszköz;elkészítés;kipróbálás
+c|Anyag vagy eszköz?|anyag:deszka,ragasztó,szög;eszköz:kalapács,vonalzó,fűrész
+S|Szerelés, mozgó szerkezet|Tengelyt, kereket használ.|A kerék a tengelyen forog. Ha a tengely ferde, a kocsi kanyarodik.|Mi történne, ha egyik kerék nagyobb volna?
+v|A kisautó mindig balra húz. Mit nézel meg?|párhuzamosak-e a tengelyek;a színét;az ülést
+p|kerék=gurul;tengely=összeköti a kerekeket;váz=mindent tart;csavar=rögzít
+S|Biztonság|Alkalmaz szabályt.|Védőszemüveg fűrészelésnél, összekötött haj, rendezett asztal, az eszközt nyelével adom át.|Miért kötjük össze a hajunkat?
+c|Szabályos vagy balesetveszélyes?|szabályos:satuba fogom a fát,védőszemüveg;veszélyes:nyitott sniccer az asztalon,rohangálás a műhelyben
+v|Megvágtad az ujjad. Mi az első?|szólok és lemossuk;eltitkolom;tovább dolgozom
+@t2
+S|Heti menü|Változatosan tervez.|Hétfő: lencse, kedd: hal, szerda: tészta zöldséggel. Bevásárlólista is kell.|Mit főznétek szombaton?
+c|Melyik csoport?|zöldség és gyümölcs:répa,alma;tejtermék:sajt,joghurt;gabona:kenyér,rizs
+o|menü tervezése;mi van itthon;bevásárlólista;vásárlás;főzés
+S|Számlák, takarékosság|Számol fogyasztással.|Az égve hagyott lámpa is pénz. A LED ugyanannyi fényt jóval kevesebb árammal ad.|Hol pazaroltok otthon áramot?
+v|Egy csöpögő csap napi 10 litert veszít. Egy hét alatt?|70 liter;17 liter;10 liter
+c|Csökkenti vagy növeli a számlát?|csökkenti:LED-izzó,letekert fűtés éjjelre;növeli:nyitott hűtőajtó,égve hagyott villany
+S|Elsősegély, segélyhívás|Tudja, mit mondjon.|112: hol vagyok, mi történt, hány sérült, ki vagyok. Nem teszem le elsőként.|Mit mondanál először?
+o|Hívom a 112-t.;Megmondom, hol vagyok.;Elmondom, mi történt.;Válaszolok a kérdésekre.
+v|Ki teszi le előbb a telefont segélyhívásnál?|a segélyhívó munkatársa;én, minél hamarabb;senki
+@t3
+S|Nemzeti ünnepeink|Párosít dátumot, eseményt.|Március 15., augusztus 20., október 23.|Mit csináltok augusztus 20-án?
+p|március 15.=1848-as forradalom;augusztus 20.=államalapítás, Szent István;október 23.=1956-os forradalom
+o|március 15.;augusztus 20.;október 23.;karácsony
+S|Más népek ünnepei|Összehasonlít szokásokat.|Spanyolországban január 6-án a három király hoz ajándékot. Svédországban Luca-napkor gyertyakoronás lányok énekelnek.|Melyiken lennél ott?
+p|Spanyolország=három király, január 6.;Svédország=Luca-nap gyertyákkal;Mohács=busójárás
+i|Más országban más napon is ajándékoznak+;Minden népnek ugyanazok a szokásai-;Mások ünnepét tisztelem+
+S|Ünnepet szervezek|Tervez programot.|Anyák napi műsor: vers, dal, sütemény, meghívó, terem díszítése. Ki mit vállal?|Te mit vállalnál?
+o|időpont és hely;meghívók;feladatok elosztása;díszítés;az ünnep
+c|Előtte vagy utána?|előtte:meghívó küldése,próba;utána:köszönet,takarítás
+@t4
+S|Kerékpáros szabályok|Ismeri az irányjelzést.|Jobbra kanyarodás: jobb kar kinyújtva. Előtte hátranézek. Sisak, lámpa.|Hogyan jelzed, hogy balra mész?
+v|Biciklivel balra kanyarodnál. Mit teszel előbb?|hátranézek és bal karral jelzek;gyorsan elkanyarodom;csengetek és becsukom a szemem
+c|Rendben van a bicikli?|rendben:két jó fék,csengő és lámpa;nem:laza kormány,leeresztett kerék
+S|Féktáv|Érti, hogy a jármű nem áll meg azonnal.|Mire a vezető észrevesz, már métereket gurul; vizes úton még többet.|Mikor hosszabb a féktáv?
+v|Mikor a leghosszabb a féktáv?|jeges úton;száraz úton;vizes úton
+okozat|párok: [[„vizes az út”,„hosszabb a féktáv”],[„sötét ruha este”,„későn vesznek észre”],[„telefont nézek”,„nem látom az autót”]]
+S|Útvonaltervezés|Menetrendet olvas.|Busz 7:20, út 15 perc, séta 5 perc: 7:40-re érek oda.|Mikor kell indulnod, ha 8-ra mész?
+v|A busz 7:25-kor indul, 20 percig megy. Mikor ér oda?|7:45;7:35;8:05
+o|Megnézem, hová megyek.;Kikeresem a járatot.;Kiszámolom az indulást.;Időben elindulok.

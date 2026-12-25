@@ -1,0 +1,316 @@
+#5
+@t0
+S|Milyen vagyok?|Megnevezi néhány tulajdonságát, erősségét.|„Türelmes vagyok, jól rajzolok, de nehezen szólalok meg mások előtt.” Ez őszinte önismeret: jó és fejlesztendő dolog is van benne.|Mondj egy dolgot, amiben jó vagy, és egyet, amiben fejlődnél!
+c|Belső vagy külső tulajdonság?|belső:türelmes,segítőkész,kíváncsi;külső:barna hajú,magas,szemüveges
+i|Mindenkinek van erőssége+;Aki hibázik, az értéktelen-;Az önismeret egész életben fejlődik+
+S|Változom, növök|Érti, hogy a fejlődés ütemes és egyéni.|Tavaly még nem tudtam egyedül buszozni, most már igen. A barátom magasabb nálam: ez nem verseny.|Mit tudsz ma, amit egy éve még nem?
+v|Az osztálytársad sokkal alacsonyabb nálad. Mit gondolj?|mindenki a maga ütemében nő;ő kevesebbet ér;baj van vele
+o|Kijelölök egy kis célt.;Naponta gyakorolok.;Ha elakadok, segítséget kérek.;Örülök az eredménynek.
+S|Test és lélek|Összekapcsolja az alvást, mozgást, kedvet.|Keveset aludtam → ingerlékeny vagyok → összevesztem a testvéremmel. Egy séta sokat segíthet.|Mi segít neked, ha rossz a kedved?
+okozat|párok: [[„keveset alszom”,„nehezen figyelek az iskolában”],[„mozgok a friss levegőn”,„jobb lesz a kedvem”],[„beszélek a gondomról”,„könnyebbnek érzem”]]
+c|Feltölt vagy kimerít?|feltölt:elég alvás,séta,beszélgetés egy baráttal;kimerít:éjszakai telefonozás,rohanás,éhezés
+S|Példakép és jövőkép|Megindokolja, kit és miért tart példaképnek.|A nagymamám a példaképem, mert nehéz időben is vidám maradt. Nem a hírnév számít, hanem a tett.|Ki a példaképed, és mit tanulnál el tőle?
+v|Mitől jó egy példakép?|az értékes tetteitől;attól, hogy híres;a drága autójától
+i|Példakép lehet egy családtag is+;A példaképnek nincs hibája-;Tőle egy jó szokást el lehet tanulni+
+@t1
+S|Kik tartoznak a családomba?|Elfogadja, hogy a családok sokfélék.|Van család két szülővel, eggyel, nagyszülőkkel, mostohaszülővel, örökbe fogadott gyerekkel. A gondoskodás köti össze őket.|Kikre számíthatsz otthon?
+i|A családok sokfélék lehetnek+;Csak az a család, ahol két testvér van-;A gondoskodás és a szeretet fontos minden családban+
+p|nagyszülő=a szüleim szülei;unokatestvér=a nagynéném gyereke;sógor=a testvérem férje
+S|Szavak és jelek|Felismeri a testbeszédet és a hangnemet.|„Jól vagyok” – mondja a húgod, de lehajtja a fejét. A teste mást mond. Kérdezd meg még egyszer, kedvesen.|Honnan látod, ha anyukád fáradt?
+p|összefont kar=zárkózott vagy fázik;mosoly=örül;lesütött szem=szégyelli magát vagy szomorú;ökölbe szorított kéz=dühös
+v|„Minden rendben” – mondja a tesód könnyes szemmel. Mit teszel?|leülök mellé, és megkérdezem, mi bántja;elhiszem, és elmegyek;kinevetem
+S|Vita otthon|Én-üzenetet fogalmaz meg.|Te-üzenet: „Mindig elveszed a cuccaimat!” Én-üzenet: „Rosszul esik, ha kérdezés nélkül viszed el, mert keresnem kell.”|Alakítsd én-üzenetté: „Hagyj békén!”
+c|Én-üzenet vagy te-üzenet?|én-üzenet:Szomorú vagyok, ha kiabálsz.,Zavar a hangos zene, mert tanulok.;te-üzenet:Mindig te vagy a hibás!,Soha nem figyelsz!
+o|Megnyugszom.;Elmondom, mit érzek.;Meghallgatom a másikat.;Közösen megoldást keresünk.
+S|Szokások és közös munka|Felsorol családi szokást és saját feladatot.|Vasárnapi palacsinta, esti mese, közös díszítés. Az én dolgom: kiviszem a szemetet, megetetem a kutyát.|Mi a kedvenc családi szokásod?
+i|A házimunka mindenki dolga+;A családi szokás összetart+;Aki kicsi, annak semmiben sem kell segítenie-
+v|Mindenki fáradt, tele a mosogató. Mi a jó megoldás?|elosztjuk a feladatokat;megvárjuk, míg anya megcsinálja;összeveszünk
+@t2
+S|Miért kellenek barátok?|Elmondja, mi a barátság.|A barát meghallgat, örül velem, és szól, ha hibázom. Nem az a barát, akinek mindig igazat kell adnom.|Mitől jó barát valaki?
+c|Barátra vall vagy nem?|barátra vall:meghallgat,megtartja a titkomat,szól, ha hibázom;nem vall rá:kigúnyol mások előtt,csak akkor hív, ha kell valami
+v|A barátod olyat kér, ami veszélyes. Mit teszel?|nemet mondok, és megmondom, miért;megteszem, nehogy megharagudjon;szó nélkül elfutok
+S|Rokonszenv és előítélet|Megkülönbözteti az első benyomást a megismeréstől.|Elsőre morcosnak tűnt az új fiú. Később kiderült: csak félt, mert senkit nem ismert.|Tévedtél már valakiben elsőre?
+i|Az első benyomás téves is lehet+;Akinek furcsa a ruhája, az rossz ember-;Érdemes kérdezni és megismerni a másikat+
+o|Odamegyek hozzá.;Bemutatkozom.;Kérdezek tőle valamit.;Meghívom játszani.
+S|Kirekesztés|Felismeri, és tudja, mit tehet a szemlélő.|Kata egyedül ül. A többiek nevetnek rajta. Ha egyvalaki mellé ül, már nem egyedül van.|Mit tennél, ha látnád?
+v|Látod, hogy valakit csúfolnak. Mi segít?|odaállok mellé, és szólok egy felnőttnek;videózom;nevetek a többiekkel
+okozat|párok: [[„senki nem szól”,„a bántó azt hiszi, szabad”],[„valaki mellé áll”,„kevésbé fél”],[„szólnak a tanárnak”,„vége lehet a bántásnak”]]
+S|Barátság az interneten|Ismeri a biztonság szabályait.|Aki a játékban tizenkettőnek mondja magát, lehet felnőtt is. Nem adok meg címet, iskolát, fényképet, és nem találkozom vele egyedül.|Mit teszel, ha egy ismeretlen fotót kér?
+c|Megadhatom online egy ismeretlennek?|igen:a kedvenc játékom,a kedvenc színem;nem:a lakcímem,az iskolám neve,a fényképem,a jelszavam
+v|Egy ismeretlen azt írja: „Ez legyen a mi titkunk.” Mit teszel?|azonnal megmutatom egy felnőttnek;megígérem;találkozom vele
+@t3
+S|Közösségeim|Felsorolja, hová tartozik.|Család, osztály, csapat, falu, nemzet. Egy ember egyszerre sok közösség tagja.|Hány közösséghez tartozol?
+i|Egyszerre több közösség tagja lehetek+;A közösségben mindenkinek van feladata+;Aki új, az nem lehet igazi tag-
+c|Kis közösség vagy nagy közösség?|kis:család,focicsapat,osztály;nagy:nemzet,Európa lakói
+S|Nemzet és nemzetiség|Tudja, mi köti össze a nemzetet, tiszteli a nemzetiségeket.|Közös nyelv, történelem, ünnepek, szokások. A szomszédom sváb: németül is beszél otthon, és magyar is.|Mi jut eszedbe arról, hogy magyar?
+v|Mi köti össze leginkább egy nemzet tagjait?|közös nyelv, történelem és kultúra;az egyforma hajszín;az egyforma ruha
+p|március 15.=az 1848-as forradalom;augusztus 20.=államalapítás;október 23.=az 1956-os forradalom
+S|Egyenlő vagy méltányos?|Megkülönbözteti az egyenlőséget és a méltányosságot.|Mindenki egyforma magas dobozt kap: egyenlő, de a legkisebb így sem lát át a kerítésen. Ő két dobozt kap: ez méltányos.|Mondj egy példát az iskolából!
+v|Az osztályban van egy gyengén látó gyerek. Mi a méltányos?|ő ül az első padban;mindenki az első padba ül;ő is hátul ül, mint a többiek
+i|A méltányosság figyel az igényekre+;Az egyenlő mindig ugyanaz, mint a méltányos-;A szemüveg nem kivételezés+
+S|Felelősség és vezető|Tudja, milyen a jó vezető, és vállal feladatot.|A jó csapatkapitány nem parancsol, hanem mindenkit bevon, és a hibát is vállalja.|Te miben tudnál vezetni?
+c|Jó vezető vagy rossz vezető?|jó:meghallgat,példát mutat,megdicséri a csapatot;rossz:másra fogja a hibát,kiabál
+o|Megbeszéljük a célt.;Elosztjuk a feladatokat.;Mindenki elvégzi a magáét.;Együtt értékeljük.
+@t4
+S|Szükséglet vagy vágy?|Megkülönbözteti őket.|Víz, étel, alvás, biztonság: szükséglet. Új telefon, amikor a régi jó: vágy. Vágyni szabad, de érdemes átgondolni.|Mi volt az utolsó dolog, amit nagyon akartál? Szükséged volt rá?
+c|Szükséglet vagy vágy?|szükséglet:víz,meleg ruha télen,alvás;vágy:harmadik videójáték,márkás cipő
+v|Melyik nélkül NEM lehet élni?|ivóvíz;okosóra;csokoládé
+S|Reklám és döntés|Felismeri, hogyan hat rá a reklám.|„Csak ma! Mindenkinek ez van!” A sürgetés és az összehasonlítás trükk. Aludj rá egyet!|Mit vettél meg reklám miatt?
+i|A reklám célja, hogy vegyek+;Ha híres ember ajánlja, biztosan jó-;Vásárlás előtt érdemes várni egy napot+
+o|Szükségem van rá?;Megvan már valami hasonló?;Megéri az árát?;Alszom rá egyet.;Döntök.
+S|Takarékosság|Mond konkrét ötleteket.|Lekapcsolom a lámpát, elzárom a csapot fogmosás közben, megeszem, amit kiszedtem.|Melyiket tudod ma elkezdeni?
+c|Takarékos vagy pazarló?|takarékos:csap elzárása,használt könyv,maradék megevése;pazarló:folyton égő lámpa,kidobott ebéd
+v|Fogmosás alatt elzárod a csapot. Mit takarítasz meg?|vizet;fogkrémet;időt
+S|Közös természetünk|Megérti, hogy a természet mindenkié, és vállal valamit.|Az erdőben hagyott üveg tüzet, sebet okozhat. Hazaviszem a szemetemet – és talán egy másikat is.|Mit tennél a saját utcádért?
+okozat|párok: [[„szemetet hagynak az erdőben”,„megsérülhetnek az állatok”],[„fát ültetünk”,„több lesz az árnyék és a madár”],[„biciklivel megyünk”,„tisztább marad a levegő”]]
+i|Az erdő mindannyiunké+;Ha nem én dobtam el, sosem vehetem fel-;Kis tettek is számítanak, ha sokan tesszük+
+@t5
+S|Tény vagy vélemény?|Szétválasztja őket.|„Budapest Magyarország fővárosa” – tény, ellenőrizhető. „Budapest a legszebb város” – vélemény.|Mondj egy tényt és egy véleményt a kutyákról!
+c|Tény vagy vélemény?|tény:a Föld a Nap körül kering,a hét hét napból áll;vélemény:a pizza a legfinomabb,a tél unalmas
+v|Hogyan ellenőrzöl egy tényt?|megbízható forrásokban utánanézek;megkérdezem, kinek tetszik;hány lájkot kapott
+S|Kérdések a világról|Érti, hogy a tudás és a hit másféle válasz.|A tudomány megmérhető kérdésekre felel: hogyan? A vallás és a bölcselet ezt is kérdezi: miért, mi végre?|Milyen nagy kérdésen szoktál gondolkodni?
+c|Tudományos kérdés vagy élet-kérdés?|tudományos:Hány fokon fagy meg a víz?,Milyen messze van a Hold?;élet-kérdés:Mi a boldogság?,Mi teszi jóvá az embert?
+i|Hívő és nem hívő emberek békében élhetnek együtt+;Mindenkinek ugyanazt kell hinnie-;Más vallását nem gúnyoljuk+
+S|Lelkiismeret|Leírja a belső hangot, és a jóvátételt.|Eltörtem a szomszéd virágcserepét, senki nem látta. Belül rossz érzés: ez a lelkiismeret. Bekopogok, és elmondom.|Mit súgna a lelkiismereted, ha többet adnának vissza a boltban?
+v|A pénztáros 1000 forinttal többet ad vissza. Mi a helyes?|visszaadom;elteszem;elköltöm gyorsan
+o|Észreveszem, hogy hibáztam.;Elismerem.;Bocsánatot kérek.;Jóváteszem.
+S|Az aranyszabály|Alkalmazza egy helyzetre.|„Úgy bánj másokkal, ahogy szeretnéd, hogy veled bánjanak.” Sok vallásban és kultúrában megvan.|Alkalmazd: valaki elejtette a tízóraiját.
+v|Melyik tett követi az aranyszabályt?|kölcsönadom a tollamat, ahogy nekem is jólesne;kinevetem, aki elesett;szólok, hogy ügyetlen
+i|Az aranyszabály sok kultúrában ismert+;Azt jelenti, hogy arannyal fizetünk-;A saját érzéseimből indulok ki+
+#6
+@t0
+S|Érzéseim térképe|Árnyaltan nevezi meg az érzéseit.|A „rossz” helyett: csalódott, féltékeny, fáradt, unatkozó. Aki pontosan megnevezi, könnyebben kezeli.|Milyen érzésed volt ma reggel? Nevezd meg pontosan!
+p|csalódott=nem az lett, amit vártam;féltékeny=félek, hogy mást jobban szeretnek;büszke=örülök a saját eredményemnek;ideges=fontos dolog előtt állok
+v|A barátod mással megy moziba. Mit érezhetsz?|féltékenységet vagy csalódottságot;büszkeséget;éhséget
+S|Egyre önállóbban|Összekapcsolja a több szabadságot és a több felelősséget.|Egyedül mehetek haza → szólok, ha megérkeztem. Kapok zsebpénzt → én osztom be.|Miben szeretnél önállóbb lenni, és mit vállalsz érte?
+p|saját kulcs=vigyázok rá;zsebpénz=beosztom;egyedül megyek haza=szólok, ha megérkeztem;saját telefon=betartom a képernyőidőt
+i|A szabadsághoz felelősség is jár+;Az önállóság azt jelenti, hogy soha nem kérek segítséget-;A bizalmat ki lehet érdemelni+
+S|Tanulni tanulok|Kiválaszt egy tanulási módszert.|Rövid szakaszok: 20 perc tanulás, 5 perc szünet. Elmondom a saját szavaimmal. Másnap átismétlem.|Mikor tudsz a legjobban figyelni?
+o|Átnézem, miről szól.;Kisebb részekre bontom.;Elmondom a saját szavaimmal.;Másnap átismétlem.
+c|Segíti vagy zavarja a tanulást?|segíti:csend,rövid szünet,saját jegyzet;zavarja:pittyegő telefon,fáradtság,háttérben a tévé
+S|Hogyan leszek egyre jobb?|Hibából tanul.|„Még nem tudom” – ez jobb, mint a „nem tudom”. A „még” azt jelenti: dolgozom rajta.|Miben vagy most a „még nem” szakaszban?
+v|Hármast kaptál matekból. Melyik gondolat segít?|megnézem, mit nem értettem, és gyakorlom;úgyis buta vagyok;a tanár a hibás
+i|Az agy gyakorlással fejlődik+;Aki elsőre nem tudja, soha nem fogja-;A hibából kiderül, mit kell gyakorolni+
+@t1
+S|Kapcsolati háló|Lerajzolja, kik fontosak neki.|Középen én, körülöttem a család, távolabb barátok, tanárok, edző. A háló akkor erős, ha több szála van.|Kihez fordulnál először, ha bajban vagy?
+i|Bajban több emberhez is fordulhatok+;A titkot, ami bánt, el kell mondani egy felnőttnek+;Segítséget kérni ciki-
+v|Kinek mondanád el, ha valaki bántana?|megbízható felnőttnek;senkinek;idegennek az interneten
+S|Generációk|Összeveti a nagyszülők és a saját gyerekkorát.|Nagymama levelet írt, én üzenetet küldök. Neki nehezebb a telefon, nekem a kenyérsütés: taníthatjuk egymást.|Mit kérdeznél meg a nagyszüleidtől?
+c|Régen vagy ma volt jellemzőbb?|régen:kézzel írt levél,mosás kézzel;ma:videohívás,mosógép
+o|Kitalálom a kérdéseimet.;Megkérdezem a nagymamát.;Leírom, amit mesélt.;Megmutatom neki.
+S|Határok és bizalom|Tudja, hogy a magánszféra kölcsönös.|Kopogok a testvérem ajtaján. A naplóját nem olvasom el. Ha megígérek valamit, betartom.|Mi az, amit te nem szeretnél, hogy mások megnézzenek?
+c|Építi vagy rombolja a bizalmat?|építi:betartom, amit ígértem,kopogok,bevallom a hibám;rombolja:elolvasom más üzenetét,hazudok
+v|Nyitva maradt a nővéred üzenete. Mit teszel?|nem olvasom el, és szólok neki;elolvasom;elküldöm másnak
+S|Nehéz idők a családban|Tudja, hogy a gondokért nem a gyerek felelős.|Válás, betegség, költözés: nehéz érzések. A szülők vitája nem a gyerek hibája. Beszélni róla jó: tanár, pszichológus, 116-111 (Kék Vonal).|Mi segíthet egy barátodnak, akinek válnak a szülei?
+i|A szülők válása nem a gyerek hibája+;A szomorúságot el kell rejteni-;A 116-111-es szám ingyen hívható gyerekeknek+
+v|A barátod szomorú, mert elköltözött az apukája. Mit mondasz?|Itt vagyok, ha beszélgetni szeretnél.;Ne nyafogj!;Az enyém bezzeg itthon van.
+@t2
+S|Konfliktusok|Megkülönbözteti a négy hozzáállást.|Támadok, elmenekülök, engedek, megbeszélem. A megbeszélésnél mindketten nyerhetünk.|Te melyiket szoktad?
+c|Melyik a jó megoldás?|segít:elmondom, mit szeretnék,meghallgatom,közös szabályt kötünk;árt:lökdösődés,hetekig duzzogás
+o|Lehiggadunk.;Mindketten elmondjuk a magunkét.;Ötleteket gyűjtünk.;Választunk egy közös megoldást.
+S|Bocsánatkérés|Jó bocsánatkérést fogalmaz.|Rossz: „Bocs, ha megsértődtél.” Jó: „Sajnálom, hogy kinevettelek. Nem volt szép. Legközelebb nem teszem.”|Kérj bocsánatot egy elképzelt helyzetben!
+v|Melyik az igazi bocsánatkérés?|Sajnálom, hogy elvettem. Visszaadom, és máskor megkérdezlek.;Bocs, de te kezdted.;Jól van na.
+i|A „bocsánat, de…” gyengíti a bocsánatkérést+;Megbocsátani lehet, felejteni nem kötelező+;Bocsánatot csak a gyengék kérnek-
+S|Csoportnyomás|Tud nemet mondani.|„Gyáva vagy, ha nem mersz!” Válasz: „Nekem ez így nem oké.” Rövid, nyugodt, nem kell magyarázkodni.|Mondj egy udvarias, de határozott nemet!
+v|A többiek rábeszélnek, hogy lopj egy csokit. Mit mondasz?|Nem, én ebben nem veszek részt.;Jó, de csak egyet.;Majd holnap.
+c|Határozott nem vagy bizonytalan válasz?|határozott:Nem, köszönöm.,Ezt nem csinálom.;bizonytalan:Hát, talán…,Nem tudom, ha akarjátok…
+S|Online bántás|Tudja a lépéseket.|Nem válaszolok, képernyőfotó, letiltás, szólok. A továbbküldő is bántó. A törölt kép is megmaradhat.|Mit tennél, ha gúnyos kép jönne a csoportba egy társadról?
+o|Nem küldöm tovább.;Képernyőfotót készítek.;Szólok egy felnőttnek.;Támogatom, akit bántottak.
+gyanus|—
+@t3
+S|Beilleszkedés|Segít az új tagnak.|Új lány jön, lengyel. Megmutatjuk a menzát, megtanulunk három lengyel szót, partnert választunk neki.|Mi volna neked nehéz egy idegen országban?
+o|Bemutatkozunk.;Körbevezetjük.;Meghívjuk a játékba.;Megkérdezzük, miben segítsünk.
+i|Az új tagnak időre van szüksége+;Aki rosszul beszél magyarul, az buta-;Egy mosoly minden nyelven érthető+
+S|Érdekek ütközése|Kompromisszumot keres.|A fiúk focizni, a lányok tollasozni akarnak, egy pálya van. Megoldás: félidőnként csere, vagy vegyes játék.|Mi a jó megoldás, ha ketten akarják ugyanazt a könyvet?
+v|Két csapat, egy pálya, egy óra. Melyik kompromisszum?|fél óra az egyiknek, fél óra a másiknak;az erősebbé egész órára;senki nem játszhat
+c|Győztes–vesztes vagy mindenki nyer?|mindenki nyer:felváltva játszunk,közös szabályt hozunk;győztes–vesztes:elveszem erővel,aki hangosabb, azé
+S|Önzetlenség|Megkülönbözteti az önzetlen tettet.|Bevásárolok a beteg szomszédnak, és nem kérek érte semmit. Önkéntesség: szabadidőmből segítek.|Mikor segítettél utoljára úgy, hogy senki nem kérte?
+c|Önzetlen vagy érdekből teszem?|önzetlen:segítek felállni valakinek,vért ad egy ismeretlennek;érdekből:csak dicséretért segítek,segítek, ha fizet
+v|Mi az önkéntes munka?|fizetés nélkül, szabad akaratból végzett segítség;kötelező büntetés;jól fizető állás
+S|Hősök és példák|Bemutat egy magyar példaképet a tettei alapján.|Kőrösi Csoma Sándor gyalog indult keletre, és megírta az első tibeti–angol szótárt. Kitartás és tudásvágy.|Milyen hétköznapi hőst ismersz?
+kivolt|nyomok: „Orvosként sok szegényt gyógyított ingyen.” „A »szegények orvosának« nevezték.” „Hercegi családból származott, Körmenden működött.”; opciók: „Batthyány-Strattmann László”, „Rubik Ernő”, „Puskás Ferenc” (Batthyány-Strattmann László)
+i|Hős lehet egy tűzoltó vagy egy ápoló is+;A hősök soha nem félnek-;A kitartás is lehet hősies+
+@t4
+S|Értékes idő: a képernyő|Tudatosan osztja be az idejét.|Este fél óra helyett két óra telt el. Időzítő, telefon nélküli vacsora, hálószobán kívül töltött telefon.|Hány órát töltesz naponta képernyő előtt?
+c|Hasznos vagy elrabolja az időt?|hasznos:videohívás a nagyival,nyelvtanulás;elrabolja:végtelen görgetés,éjszakai játék
+v|Mi segít betartani a képernyőidőt?|időzítő és közös családi szabály;a telefon a párna alatt;semmi
+S|Más élet, más lehetőség|Összehasonlít életkörülményeket ítélkezés nélkül.|Van gyerek, aki naponta kilométereket gyalogol a vízért. A szerencsés helyzet nem érdem, hanem felelősség.|Mi az, amit te természetesnek veszel, de másnak nincs?
+i|Sok gyereknek nincs a közelben tiszta víz+;Aki szegény, az lusta-;Jótékonysági gyűjtésben gyerek is részt vehet+
+okozat|párok: [[„messze van a kút”,„a gyerek kimarad az iskolából”],[„kutat fúrnak a faluban”,„több idő jut a tanulásra”],[„ingyen ebédet adnak az iskolában”,„több gyerek jár be”]]
+S|Tudatos vásárló|Döntés előtt több szempontot mérlegel.|Tartós? Javítható? Honnan jött? Olcsó póló egy hónapig, vagy drágább három évig: melyik az olcsóbb valójában?|Te melyiket választanád, és miért?
+v|1500 Ft-os póló 3 hónapig, 3000 Ft-os 2 évig tart. Melyik éri meg jobban?|a 3000 Ft-os;az 1500 Ft-os;egyforma
+o|Átgondolom, kell-e.;Összehasonlítom az árat és a minőséget.;Megnézem, honnan származik.;Döntök.
+S|Vállalásom|Mérhető vállalást tesz.|„Két hétig minden nap megiszom a kulacsom, és nem veszek palackos vizet.” A végén megszámolom, hány palackot spóroltam.|Mi lesz a te vállalásod?
+v|Melyik vállalás mérhető?|Hetente háromszor biciklivel megyek iskolába.;Jobb ember leszek.;Megmentem a Földet.
+i|A kis vállalás is számít+;Ha egyszer kihagyom, feladom-;Jó, ha valaki emlékeztet rá+
+@t5
+S|Hogyan érveljek?|Állítás + indok + példa.|„Szerintem hasznos a házi állat (állítás), mert felelősségre tanít (indok); én például naponta sétáltatom a kutyát (példa).”|Érvelj a hosszabb szünet mellett!
+o|állítás;indok;példa;összegzés
+c|Érv vagy személyeskedés?|érv:mert kevesebb lesz a baleset,a mérések ezt mutatják;személyeskedés:mert te buta vagy,úgysem értesz hozzá
+S|Vallások és ünnepek|Néhány vallás ünnepét és jelképét ismeri, tisztelettel.|Kereszténység: karácsony, húsvét. Zsidó vallás: hanuka, pészah. Iszlám: ramadán. Buddhizmus: vészák.|Milyen ünnepet ismersz, amit nálatok nem tartanak?
+p|kereszténység=húsvét;zsidó vallás=hanuka;iszlám=ramadán;buddhizmus=vészák
+i|Más ünnepét tisztelettel meg lehet kérdezni+;Mindenkinek ugyanazt kell ünnepelnie-;A húsvét a keresztények nagy ünnepe+
+S|Helyes vagy helytelen?|Egy dilemmát több oldalról néz.|A barátod titokban nem eszik napok óta, és megígértette veled, hogy hallgatsz. A titok vagy az egészsége a fontosabb?|Mikor szabad megszegni egy titkot?
+v|A barátod veszélyben van, de titoktartást kért. Mit teszel?|szólok egy megbízható felnőttnek;hallgatok;elmondom az egész osztálynak
+i|Ha valaki veszélyben van, a titkot el kell mondani egy felnőttnek+;Minden titkot örökre meg kell tartani-;A jó barát segítséget kér+
+S|Hiteles információ|Három kérdéssel ellenőriz.|Ki írta? Mikor? Mások is megírták? A „csodagyógymód” cikk alatt nem volt szerző.|Ellenőriztél már egy hírt? Hogyan?
+o|Megnézem, ki írta.;Megnézem a dátumot.;Keresek másik forrást.;Eldöntöm, elhiszem-e.
+c|Megbízhatóbb vagy kevésbé megbízható?|megbízhatóbb:lexikon,a szakember neve ott van,több forrás írja;kevésbé:névtelen poszt,nagybetűs riogatás
+#7
+@t0
+S|Ki vagyok én?|Megkülönbözteti az identitás rétegeit.|Zenész, testvér, magyar, kamasz, Fradi-szurkoló: egyszerre több vagyok. Van, amit választottam, és van, amibe születtem.|Írj öt „én … vagyok” mondatot!
+c|Beleszülettem vagy választottam?|beleszülettem:anyanyelvem,születési helyem;választottam:hobbim,barátaim,kedvenc zeném
+i|Az identitás az élet során változhat+;Egy embert egyetlen szó leír-;Szabad mást gondolnom, mint a barátaim+
+S|Stressz|Felismeri a jeleit, tud két megnyugvási módszert.|Dolgozat előtt izzad a tenyerem, gyorsul a szívem. 4 mp belégzés, 6 mp kilégzés, ötször. Egy kis izgalom segít is.|Mi szokott neked segíteni?
+o|Megállok egy percre.;Lassan belélegzem.;Hosszan kifújom.;Megnevezem, mi aggaszt.;Teszek egy kis lépést.
+c|Segít vagy ront a stresszen?|segít:mozgás,beszélgetés,tervkészítés;ront:halogatás,éjszakázás,energiaital
+S|Függőségek|Érti, hogyan alakul ki, és hogyan lehet nemet mondani.|Kíváncsiság → szokás → már nem én döntök. Cigaretta, alkohol, játék, telefon: a jele, hogy hiányzik, és eltitkolom.|Miből vennéd észre magadon?
+o|kipróbálás;rendszeres használat;egyre több kell;nélküle ideges vagyok
+v|Mi a függőség egyik jele?|ideges vagyok nélküle, és eltitkolom;hetente egyszer játszom;szeretem a zenét
+S|Boldogulás és boldogság|Különbséget tesz a jólét és a jóllét között.|Jólét: pénz, tárgyak. Jóllét: egészség, kapcsolatok, értelmes tennivaló. Egy bizonyos szint fölött a több pénz egyre kevesebbet tesz hozzá.|Mikor voltál utoljára igazán jól?
+c|Jólét vagy jóllét?|jólét:új autó,nagy ház;jóllét:jó barátság,egészség,értelmes munka
+skala|állítások: [„A boldogsághoz fontosabbak a barátok, mint a pénz.”]
+@t1
+S|Vonzalom, barátság, szerelem|Megkülönbözteti ezeket.|Tetszik valaki: izgulok, ha meglátom. A szerelemhez idő, ismerkedés, tisztelet is kell. Nem kell sietni, és nem kötelező szerelmesnek lenni.|Mi a különbség a barátság és a szerelem között szerinted?
+i|Mindenki más tempóban ismerkedik az érzéssel+;Ha valaki tetszik, viszont kell szeretnie-;A tisztelet minden kapcsolat alapja+
+v|Tetszik valaki, de ő nemet mond. Mi a helyes?|elfogadom, és tiszteletben tartom;addig írok neki, míg igent mond;bosszút állok
+S|Jó kapcsolat, rossz kapcsolat|Felismeri a figyelmeztető jeleket.|Jó: meghallgat, bízik, örül a sikeremnek. Rossz: ellenőrzi a telefonomat, eltilt a barátaimtól, megaláz.|Mit mondanál egy barátodnak, akit ellenőriznek?
+c|Egészséges vagy figyelmeztető jel?|egészséges:meghallgat,elfogadja a nemet;figyelmeztető jel:jelszót követel,eltilt a barátoktól,fenyeget
+i|A féltékenység a szeretet bizonyítéka-;Jogom van a saját időmhöz és barátaimhoz+;Segítséget kérni nem árulás+
+S|Az én testem, az én határom|Ismeri a beleegyezés fogalmát, és tudja, hová fordulhat.|Az „igen” csak akkor igen, ha szabad, őszinte, és visszavonható. A hallgatás nem igen. Zaklatásnál: felnőtt, 116-111, 112.|Hogyan mondanál nemet határozottan?
+v|Mikor érvényes a beleegyezés?|ha szabadon adta, és bármikor visszavonhatja;ha nem szólt semmit;ha tavaly igent mondott
+i|A hallgatás nem beleegyezés+;Intim képet továbbküldeni bűncselekmény is lehet+;Ha kapott ajándékot, tartozik érte-
+S|Nemzedékek|Megérti a szülői nézőpontot, és egyezkedik.|„Miért kell 9-re hazaérnem?” Szülő: aggódom. Ajánlat: 9-re hazaérek hétköznap, pénteken 10, és mindig írok.|Miben egyezkednél a szüleiddel?
+o|Nyugodt időpontot választok.;Elmondom, mit szeretnék.;Meghallgatom az aggodalmukat.;Ajánlatot teszek.;Betartom, amiben megegyeztünk.
+v|Melyik mondat segíti az egyezkedést?|Megértem, hogy aggódtok. Mi lenne, ha írnék, amikor odaérek?;Mindenki másnak szabad!;Úgyis elmegyek!
+@t2
+S|Szerepek egy konfliktusban|Megnevezi: bántalmazó, áldozat, szemlélő, segítő.|A szemlélőkön sok múlik: ha nevetnek, erősítik; ha megállítják, vége lehet.|Melyik szerepben voltál már?
+p|bántalmazó=árt a másiknak;áldozat=akit bántanak;szemlélő=látja, ami történik;segítő=közbelép vagy segítséget hív
+v|Kin múlik legtöbbször, hogy abbamarad-e a csúfolás?|a szemlélőkön is, ha közbelépnek;senkin;csak az áldozaton
+S|Előítélet|Felismeri a sztereotípiát és a hatását.|„A lányok rosszak matekból.” Ha ezt hallja, jobban szorong, és rosszabbul teljesít – pedig nem igaz.|Milyen előítéletet hallottál a saját csoportodról?
+c|Előítélet vagy tapasztalat egy emberről?|előítélet:minden kamasz lusta,a szemüvegesek okosak;egy emberről:Peti ma elkésett,Anna jól úszik
+i|Az előítélet ismeret nélkül ítél+;Az előítélet senkinek sem árt-;Személyes ismeretség csökkentheti az előítéletet+
+S|Jóvátétel|Megkülönbözteti a büntetést és a jóvátételt.|Összefirkálták a padot. Büntetés: beírás. Jóvátétel: lecsiszolják és lefestik. Melyik javít többet?|Mi volna jóvátétel, ha valaki hazugságot terjesztett rólad?
+v|Hazugságot terjesztettél valakiről. Mi a jóvátétel?|elmondom ugyanazoknak, hogy nem volt igaz, és bocsánatot kérek tőle;ajándékot veszek magamnak;várok, míg elfelejtik
+o|Elismerem, mit tettem.;Megkérdezem, mivel ártottam.;Bocsánatot kérek.;Helyrehozom, amit lehet.
+S|Empátia|Más szemével nézi a helyzetet.|Szimpátia: „szegény”. Empátia: „ez nagyon nehéz lehet; meséled, hogy vagy?”|Hogyan reagálnál, ha a barátod kutyája elpusztult?
+c|Empatikus vagy lekicsinylő?|empatikus:Ez nagyon fájhat.,Szeretnél beszélni róla?;lekicsinylő:Ez semmi, nekem rosszabb volt.,Majd veszel másikat.
+v|Mi az empátia?|beleélem magam a másik helyzetébe;egyetértek mindennel;sajnálom magam
+@t3
+S|Kultúra és identitás|Elmondja, mi teszi a kultúráját.|Nyelv, étel, zene, mesék, ünnepek. Más kultúrából is átveszünk: a pizza olasz, a paprika Amerikából jött.|Mi a legmagyarabb dolog, amit szeretsz? Honnan ered?
+i|A kultúrák hatnak egymásra+;Aki szereti a külföldi zenét, az nem jó magyar-;A paprika Amerikából került Európába+
+p|csárdás=magyar tánc;flamenco=spanyol tánc;szirtaki=görög tánc;keringő=osztrák bálok tánca
+S|Európai értékek|Megnevez néhányat.|Emberi méltóság, szabadság, demokrácia, egyenlőség, jogállam, emberi jogok – az EU-szerződés is felsorolja.|Melyik a legfontosabb neked?
+p|szabadság=kimondhatom a véleményem;demokrácia=szavazással döntünk;jogállam=a törvény mindenkire vonatkozik;egyenlőség=nincs, aki többet ér
+v|Mit jelent a jogállam?|a törvény mindenkire vonatkozik, a vezetőkre is;a rendőr bármit megtehet;nincs szabály
+S|Szabályszegés és bűn|Megkülönbözteti: illemszabály, szabálysértés, bűncselekmény.|Nem köszönök: illetlen. Piroson átmegyek: szabálysértés. Kirabolok valakit: bűncselekmény. 14 éves kortól felelősségre is vonhatnak.|Miért van szükség büntetésre?
+c|Illetlenség, szabálysértés vagy bűncselekmény?|illetlenség:nem köszön vissza,csámcsog;szabálysértés:jegy nélkül utazik,piroson megy át;bűncselekmény:rablás,súlyos testi sértés
+i|A tudatlanság nem mentesít a törvény alól+;A gyerekekre semmilyen szabály nem vonatkozik-;A büntetés célja a megelőzés is+
+S|Szolidaritás és média|Bemutat egy ügyet, és ellenőrzi a gyűjtést.|Árvíznél önkéntesek töltik a homokzsákot. Gyűjtésnél megnézem: ismert szervezet, hivatalos számlaszám.|Milyen ügyért tennél valamit?
+o|Kiválasztok egy ügyet.;Utánanézek, ki szervezi.;Megnézem, hiteles-e.;Eldöntöm, mivel segítek.
+v|Mi a szolidaritás?|összetartás és segítség a bajba jutottakkal;egy sportág;verseny
+@t4
+S|Rövid és hosszú táv|Mérlegeli a mostani és a későbbi érdeket.|Ma kivágjuk az erdőt: gyors pénz. Húsz év múlva: nincs fa, elmosott talaj. Egyharmadát vágjuk, és ültetünk: tartós.|Mondj egy példát a saját életedből!
+c|Rövid távú vagy hosszú távú haszon?|rövid távú:egész erdő kivágása,vacsora helyett csoki;hosszú távú:faültetés,rendszeres edzés
+v|Mi a fenntartható fejlődés?|úgy élünk jól, hogy az utánunk jövőknek is maradjon;egyre gyorsabb fogyasztás;semmi nem változik
+S|Egyenlőtlenség|Okokat keres, nem hibáztat.|Más esélye van annak, akinek a szülei tanítottak olvasni, és annak, akinek nincs otthon asztala. Ösztöndíj, ingyenes könyv, mentor segíthet.|Mi segítene egy szegény gyereknek a te iskoládban?
+okozat|párok: [[„nincs otthon csendes hely”,„nehezebb tanulni”],[„ösztöndíjat kap”,„továbbtanulhat”],[„messze az orvos”,„későn derül ki a betegség”]]
+i|A származás befolyásolja az esélyeket+;Aki szegény, az biztosan nem tanult-;A tanulás növeli az esélyeket+
+S|Körforgásos gazdaság|Összeveti a két modellt.|Kitermel–gyárt–kidob helyett: javít, megoszt, újrahasznosít. Ruhacsere, eszközkölcsönző, javítókávézó.|Mit javítottatok meg otthon legutóbb?
+o|tervezés tartósra;használat;javítás;újrahasználat;újrahasznosítás
+c|Körforgásos vagy eldobós?|körforgásos:ruhacsere,cipőjavítás,visszaváltható üveg;eldobós:egyszer használatos pohár,új telefon évente
+S|Felelős technológia|Előnyt és kockázatot mérlegel.|Mesterséges intelligencia: gyors segítség, de tévedhet, és sok energiát használ. Mindig gondold át a válaszát!|Mire használnád, és mire nem?
+c|A mesterséges intelligencia előnye vagy kockázata?|előny:gyors magyarázat,fordítás;kockázat:téves válasz,hamisított kép
+i|A gép válaszát is ellenőrizni kell+;Ami a képernyőn van, az igaz-;Személyes adatot nem írok be+
+@t5
+S|Világvallások|Összehasonlítja az alapokat, tisztelettel.|Judaizmus: Tóra, zsinagóga. Kereszténység: Biblia, templom. Iszlám: Korán, mecset. Hinduizmus: Védák, sok isten. Buddhizmus: Buddha tanítása.|Mi a közös bennük?
+p|kereszténység=Biblia;iszlám=Korán;judaizmus=Tóra;hinduizmus=Védák
+p|zsinagóga=judaizmus;mecset=iszlám;templom, kereszttel=kereszténység;pagoda=buddhizmus
+S|Az erkölcs forrásai|Megnevezi: család, vallás, törvény, lelkiismeret.|Miért nem lopok? Mert tilos (törvény), mert árt a másiknak (belátás), mert így neveltek (család), mert hitem tiltja (vallás).|Neked melyik a legerősebb ok?
+p|törvény=büntetés jár érte;lelkiismeret=belül rossz érzés;család=így neveltek;vallás=a hitem tanítja
+skala|állítások: [„Van, amikor egy kis hazugság megengedhető.”]
+S|Tízparancsolat és aranyszabály|Ismer néhány parancsot, és mai példát mond rá.|„Ne lopj!” – ma ide tartozik más ötletének ellopása is. „Tiszteld apádat és anyádat!”|Melyik parancs mai példáját tudnád elmondani?
+p|Ne lopj!=más képét a sajátomként adom be;Ne hazudj!=álhírt terjesztek;Tiszteld apádat és anyádat!=segítek a beteg nagymamámnak
+v|Honnan ismerjük a Tízparancsolatot?|a Bibliából;a Kreszből;egy regényből
+S|Az élet tisztelete|Alkalmazza emberre, állatra.|Albert Schweitzer orvos Afrikában gyógyított; elve: „az élet tisztelete”. Karitász: szervezett segítés.|Hogyan mutatod meg, hogy tiszteled az életet?
+kivolt|nyomok: „Orgonaművész és orvos volt.” „Kórházat alapított Afrikában, Lambarénében.” „Elve: az élet tisztelete.”; opciók: „Albert Schweitzer”, „Albert Einstein”, „Teréz anya” (Albert Schweitzer)
+i|Az állatokkal szemben is van felelősségünk+;A karitász szeretetszolgálatot, segítést jelent+;Segíteni csak pénzzel lehet-
+#8
+@t0
+S|Értékrendem|Rangsorolja az értékeit, és megindokolja.|Család, szabadság, siker, egészség, igazság. Ha kettő ütközik, kiderül, melyik a fontosabb.|Mi az első három értéked?
+v|Fontos versenyed van, de a barátod bajba került. Miről szól ez a döntés?|két érték ütközéséről;az időjárásról;a szabályokról
+skala|állítások: [„A siker fontosabb, mint a szabadidő.”,„Mindig ki kell állni az igazság mellett, akkor is, ha bajba kerülök.”]
+S|Pályaválasztás|Összeveti az érdeklődést, képességet, lehetőséget.|Szeretek szerelni (érdekel), jó a kézügyességem (képesség), van technikum a városban (lehetőség).|Mit szeretnél kipróbálni nyáron?
+o|Összeírom, mi érdekel.;Megnézem, miben vagyok jó.;Utánanézek az iskoláknak.;Beszélek olyannal, aki ezt csinálja.;Döntök.
+c|Érdeklődés vagy képesség?|érdeklődés:szeretem az állatokat,izgat az űrkutatás;képesség:jól számolok,ügyes a kezem
+S|Pénzügyi tudatosság|Beosztja a pénzét, felismeri a csapdát.|Zsebpénz 10 000 Ft: 50% szükséges, 30% öröm, 20% félretett. Játékban vett „láda”: szerencsejáték-szerű csapda.|Mennyit tennél félre havonta?
+v|10 000 Ft 20%-át félreteszed. Az:|2000 Ft;200 Ft;8000 Ft
+i|A havi kis összeg egy év alatt sok lesz+;Az „ingyenes” játékban sosem lehet pénzt költeni-;Kölcsönt csak átgondolva kérünk+
+S|Nehéz pillanatok|Tudja, hogyan segítsen magán és máson.|Ha napokig tart a szomorúság, nem eszem, nem alszom, semmi nem érdekel: szólni kell. Felnőtt, iskolapszichológus, 116-111.|Kinek szólnál?
+i|A lelki baj éppúgy valódi, mint a törött kar+;Aki segítséget kér, gyenge-;Egy barátért is szólhatok felnőttnek+
+v|A barátod azt írja, nincs kedve élni. Mit teszel?|azonnal szólok egy felnőttnek, és nem hagyom magára;viccel, nem törődöm vele;megígérem, hogy titokban tartom
+@t1
+S|Elköteleződés|Leírja a tartós kapcsolat alapjait.|Bizalom, hűség, közös célok, tisztelet a vitában is. A filmek a kezdetet mutatják, a hétköznapok a lényeget.|Mitől tartós egy kapcsolat?
+c|Tartja vagy gyengíti a kapcsolatot?|tartja:őszinteség,közös idő,megbocsátás;gyengíti:lekezelés,titkolózás,fenyegetés
+i|Vita egy jó kapcsolatban is van+;A szerelmesek mindig mindenben egyetértenek-;A hűség döntés kérdése is+
+S|Felelős döntések|Tárgyilagosan tudja: a felelősség, az idő és a tájékozódás fontos.|Mindenkinek joga van várni. Kérdéssel orvoshoz, védőnőhöz, szülőhöz fordulhatok. Nyomás alatt nem döntök.|Miért nem jó nyomás alatt dönteni?
+v|Valaki siettet egy olyan döntésben, amire nem vagy kész. Mit teszel?|nemet mondok, és időt kérek;engedek, nehogy elhagyjon;elhallgatom mindenki elől
+i|Jogom van várni+;Aki szeret, nem zsarol+;A „mindenki csinálja” jó érv-
+S|Zaklatás és jog|Ismeri a jogait és a segítség útját.|Zaklatás: ismétlődő, nem kívánt közeledés, üzenet. Bizonyíték: képernyőfotó. Segítség: szülő, iskola, rendőrség (112), Kék Vonal (116-111).|Mi számít bizonyítéknak?
+o|Elmentem az üzeneteket.;Letiltom a zaklatót.;Szólok egy megbízható felnőttnek.;Bejelentjük az iskolának vagy a rendőrségnek.
+c|Zaklatás vagy nem az?|zaklatás:naponta küldött fenyegetés,követés az utcán;nem az:egyszeri udvarias meghívás,kritika a dolgozatomra
+S|Család a jövőben|Elképzeli, milyen családtag lesz.|Feladatok igazságos elosztása, idő egymásra, pénzügyek megbeszélése. Mindenki dönthet arról, hogyan szeretne élni.|Mit vinnél tovább a mostani családodból?
+skala|állítások: [„A házimunkát egyenlően kell elosztani.”]
+v|Mindkét szülő dolgozik. Mi az igazságos?|megosztják az otthoni teendőket;mindent az anya csinál;mindent a gyerek csinál
+@t2
+S|Vélemény és vita|Szabályok szerint vitázik.|Az állítást támadom, nem az embert. „Értem, hogy…, de szerintem…, mert…”|Vitázz: legyen-e iskolai egyenruha?
+c|Kulturált vagy durva vita?|kulturált:Értem, amit mondasz, de…,Mire alapozod?;durva:Hülyeség!,Fogd be!
+o|Meghallgatom az érvet.;Megismétlem a saját szavaimmal.;Elmondom az ellenérvemet.;Példát hozok rá.
+S|Mediáció|Tudja, mit csinál a közvetítő.|A mediátor nem bíró: segít, hogy a két fél maga találjon megoldást.|Közvetítettél már két barátod között?
+v|Mit csinál a mediátor?|segíti a feleket, hogy megegyezzenek;eldönti, ki a bűnös;megbünteti mindkettőt
+i|A közvetítő nem áll egyik oldalra sem+;A mediátor büntet-;A megegyezést le is lehet írni+
+S|Alkalmazkodás vagy önállóság|Mérlegel: mikor igazodom, mikor nem.|Közös zenehallgatásnál engedek. Ha egy társamat bántják, nem igazodom a többséghez.|Mikor nem értettél egyet a többséggel?
+c|Engedhetek vagy nem engedek?|engedhetek:melyik filmet nézzük,milyen pizzát rendeljünk;nem engedek:lopjunk a boltból,gúnyoljuk ki
+i|A többség is tévedhet+;Bátorság kell a különvéleményhez+;Mindig a leghangosabbnak van igaza-
+S|Digitális közösség|Felel a megosztott tartalomért.|A posztod évek múlva is megtalálható: munkáltató, tanár is láthatja. Négy kérdés: igaz? kedves? szükséges? vállalom?|Átmenne a legutóbbi posztod ezen?
+o|Igaz?;Kedves?;Szükséges?;Vállalom a nevemmel?;Csak utána teszem közzé.
+v|Mi a digitális lábnyom?|amit az interneten magunk után hagyunk;a cipőnk mérete;egy vírus
+@t3
+S|Hazaszeretet|Megkülönbözteti a hazaszeretetet a mások lenézésétől.|Szeretem a nyelvünket, vigyázok a műemlékekre, ünnepelek – és tisztelem a szomszéd népeket.|Mivel mutatod meg, hogy fontos a hazád?
+c|Hazaszeretet vagy mások lenézése?|hazaszeretet:ápolom a hagyományt,segítek a falumnak;mások lenézése:gúnyolom a szomszéd népet,mi vagyunk a legjobbak, ők senkik
+i|Lehet büszke valaki a hazájára, és tisztelni másét is+;A hazaszeretet gyűlölettel jár-;A határon túli magyarok is a nemzethez tartoznak+
+S|Emberi jogok|Példákat köt a jogokhoz.|1948: Emberi Jogok Egyetemes Nyilatkozata. Élethez, véleményhez, tanuláshoz, valláshoz való jog. A jog mellé kötelesség is jár.|Melyik jogot nem adnád fel semmiért?
+p|véleményszabadság=elmondhatom, mit gondolok;vallásszabadság=szabadon hihetek vagy nem hihetek;tanuláshoz való jog=járhatok iskolába
+v|Hol a határa a véleményszabadságnak?|ahol más emberi méltóságát sérti;sehol;az iskola kapujában
+S|Bűn, büntetés, igazság|Mérlegeli a büntetés céljait.|Megtorlás, elrettentés, megelőzés, jóvátétel. Régen „szemet szemért”; ma bíróság dönt, bizonyíték alapján.|Mi legyen a célja egy büntetésnek?
+c|Önbíráskodás vagy jogos út?|önbíráskodás:megverem, aki meglopott,kiposztolom a címét;jogos út:feljelentést teszek,bírósághoz fordulok
+i|Mindenki ártatlan, amíg be nem bizonyítják a bűnösségét+;Az önbíráskodás tilos+;Aki gyanúsított, az bűnös-
+S|Média és hatalom|Felismeri a manipulációt.|Ugyanaz a hír két címmel: „Tüntettek” és „Káosz a fővárosban”. A szavak érzelmet keltenek.|Írj semleges címet egy vitás hírhez!
+c|Semleges vagy érzelemkeltő cím?|semleges:Ma ülésezett a testület,Kétszázan vettek részt;érzelemkeltő:Botrány! Felháborító döntés!,Megdöbbentő, amit tettek
+o|Megkeresem a hír forrását.;Elolvasom két különböző helyen.;Megnézem, melyik szó kelt érzelmet.;Kialakítom a véleményem.
+@t4
+S|Globális kérdések|Összekapcsol helyi és globális hatást.|Olcsó póló itt → alacsony bér és vegyszeres folyó ott. A döntéseink messze is hatnak.|Honnan jött a mai ebéded?
+okozat|párok: [[„nagyon olcsó ruhát követelünk”,„rossz munkakörülmények máshol”],[„sok húst eszünk”,„több erdőt vágnak ki legelőnek”],[„helyi termelőtől veszünk”,„rövidebb a szállítás”]]
+i|A vásárlásunk hat más országokra is+;Egy ember döntése semmit nem ér-;A Föld erőforrásai végesek+
+S|Technika és erkölcs|Vitázik egy új helyzetről.|Önvezető autó, génszerkesztés, arcfelismerő kamera. Kérdés: szabad-e mindent, amit tudunk?|Mit tiltanál, és miért?
+skala|állítások: [„Az iskolában legyen arcfelismerő kamera.”,„Amit technikailag meg lehet tenni, azt szabad is.”]
+v|Mi az etikus kérdés egy új találmánynál?|kinek használ, és kinek árthat;milyen színű;mennyire menő
+S|Környezeti igazságosság|Érti, hogy a kárt gyakran nem az okozó szenvedi el.|Kis szigetországok alig bocsátanak ki szén-dioxidot, mégis őket önti el a tenger.|Ki fizesse a kárt?
+v|Miért igazságtalan ez?|mert azok szenvednek, akik a legkevésbé okozták;mert kicsi a sziget;mert messze van
+c|Egyéni, közösségi vagy állami lépés?|egyéni:kevesebb hulladék,gyaloglás;közösségi:iskolai komposztáló,közös kert;állami:törvény,vasútfejlesztés
+S|Ötletből tett|Kis projektet tervez.|Cél: az iskolai palackok felére csökkentése 1 hónap alatt. Mérés, ivókút, plakát, újramérés.|Mi legyen a te projekted célja számmal?
+o|Kitűzünk egy mérhető célt.;Megmérjük a kiindulást.;Megvalósítjuk az ötletet.;Újra mérünk.;Beszámolunk róla.
+v|Melyik cél mérhető?|egy hónap alatt felére csökkentjük a palackok számát;zöldebbek leszünk;szeretjük a Földet
+@t5
+S|Világnézetek párbeszéde|Összevet nézeteket, közös értéket talál.|Hívő és nem hívő is mondhatja: „ne árts”, „segíts a gyengébbnek”. Más az indoklás, közös a tett.|Mi a közös egy hívő és egy nem hívő segítő között?
+i|Különböző világnézetű emberek összefoghatnak egy jó ügyért+;Csak egyféle gondolkodás létezhet-;Tisztelettel kérdezni jó+
+v|Mi a világnézet?|ahogyan valaki a világot és benne az életet értelmezi;egy térkép;szemüveg
+S|Kötelesség és következmény|Két gondolkodási módot különböztet meg.|Kötelesség: hazudni akkor sem szabad. Következmény: ha a hazugság életet ment, megengedhető. Elbújtatott embert keres egy rabló: mit mondasz neki?|Te mit tennél, és miért?
+c|Kötelesség vagy következmény szerint gondolkodik?|kötelesség:hazudni soha nem szabad,az ígéret szent;következmény:az a jó, ami kevesebb kárt okoz,megéri, ha sokaknak segít
+skala|állítások: [„A jó cél szentesíti az eszközt.”]
+S|Európa öröksége|Megnevezi a gyökereket és példákat mond.|Görög demokrácia és filozófia, római jog, zsidó–keresztény erkölcs, felvilágosodás.|Melyik hat ma is az életedre?
+p|görög=demokrácia;római=jog;zsidó–keresztény=Tízparancsolat, felebaráti szeretet;felvilágosodás=emberi jogok, ész
+v|Melyik ókori városállamból ered a demokrácia szó és gondolat?|Athénból;Trójából;Karthágóból
+S|Az én elveim|Megfogalmazza a saját három elvét.|„Nem hazudok fontos dologban. Kiállok azért, akit bántanak. Megjavítom, amit elrontok.”|Írd le a három elvedet!
+o|Végiggondolom, mire voltam büszke.;Megnevezem, mi volt benne az érték.;Mondattá alakítom.;Egy hétig figyelem, betartom-e.
+i|Az elveimhez nehéz helyzetben is ragaszkodhatok+;Az elv nem változhat soha, akkor sem, ha okosabb leszek-;A tettek megmutatják az értékeket+

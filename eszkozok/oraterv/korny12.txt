@@ -1,0 +1,132 @@
+#1
+@t0
+S|Mi él, mi nem él?|Szétválogatja az élőt és az élettelent.|A cica eszik, iszik, nő: él. A kő nem eszik, nem nő: nem él.|Él a kiskutya? És a szék?
+c|Mi él, mi nem él?|él:cica,fa,virág;nem él:kő,labda,autó
+i|A fa él+;A kavics iszik-;A nyuszi él+
+S|Növény, állat, ember|Megnevezi a három csoportot.|A tulipán növény. A katica állat. Te ember vagy.|A béka növény vagy állat?
+c|Növény vagy állat?|növény:tulipán,almafa,fű;állat:béka,kutya,katica
+v|Melyik növény?|a virág;a ló;a hal
+S|Az öt érzékszerv|Párosítja a testrészt és az érzékelést.|Szemmel látok, füllel hallok, orral szagolok, nyelvvel ízlelek, bőrrel tapintok.|Mivel hallod a madarat?
+p|szem=látok;fül=hallok;orr=szagolok;nyelv=ízlelek
+v|Mivel érzed, hogy puha a takaró?|a kezemmel;a fülemmel;az orrommal
+S|Milyen?|Megmondja egy tárgy színét, alakját, tapintását.|A labda kerek és piros. A kő kemény. A vatta puha.|Milyen a párnád?
+c|Kemény vagy puha?|kemény:kő,asztal,kulcs;puha:vatta,párna,plüssmaci
+p|citrom=savanyú;cukor=édes;jég=hideg;tea=meleg
+@t1
+S|Hosszabb, rövidebb|Összehasonlít két tárgyat.|Egymás mellé teszem a két ceruzát, az egyik végük egy vonalban. A kék kilóg: a kék a hosszabb.|Mi hosszabb: a kanál vagy a seprű?
+v|Melyik a leghosszabb?|a seprű;a kanál;a gomb
+c|Hosszú vagy rövid?|hosszú:vonat,kígyó;rövid:gyufa,gomb
+S|Nehezebb, könnyebb|Két kézben vagy mérlegen hasonlít.|A mérleg a nehezebb oldalon lemegy. Az alma nehezebb, mint a toll.|Mi nehezebb: a dinnye vagy a szőlőszem?
+v|Melyik oldalon megy le a mérleg?|ahol a nehezebb van;ahol a könnyebb van;ahol piros van
+c|Nehéz vagy könnyű?|nehéz:elefánt,tégla;könnyű:toll,levél
+S|Több fér bele|Pohárral mér.|A vödörbe tíz pohár víz fér, a bögrébe egy. A vödörbe több fér.|Mibe fér több víz: kádba vagy pohárba?
+v|Mibe fér a legtöbb víz?|a kádba;a pohárba;a kanálba
+o|kanál;pohár;vödör;kád
+S|Mivel mérünk?|Kiválasztja az eszközt.|Milyen magas vagyok? Mérőszalag. Milyen nehéz az alma? Mérleg. Mennyi az idő? Óra.|Mivel méred, hogy hideg van-e kint?
+p|magasság=mérőszalag;súly=mérleg;idő=óra;meleg vagy hideg=hőmérő
+v|Mit mutat az óra?|az időt;a súlyt;a színt
+@t2
+S|Jég, víz, gőz|Felismeri a három alakot.|A jég kemény. A víz folyik. A gőz felszáll a forró levesből. Mind víz!|Mi lesz a jégkockából a kezedben?
+p|jég=kemény;víz=folyik;gőz=felszáll
+v|Mi lesz a jégből a melegben?|víz;kő;homok
+S|Olvad és fagy|Tudja, mitől olvad és fagy a víz.|Melegben olvad a hóember. Hidegben megfagy a pocsolya.|Mikor olvad el a hóember?
+c|Megolvad vagy megfagy?|megolvad:fagyi a napon,hóember tavasszal;megfagy:víz a fagyasztóban,pocsolya télen
+i|A fagyi a napon elolvad+;A víz a fagyasztóban jég lesz+;Nyáron befagy a tó-
+S|Mi folyik, mi nem?|Csoportosít.|A tej, a víz folyik. A ceruza nem folyik, megtartja az alakját.|A méz folyik?
+c|Folyik vagy nem folyik?|folyik:víz,tej,méz;nem folyik:ceruza,kocka,kanál
+v|Melyik folyik?|a tej;az alma;a kő
+S|Hová lett a pocsolya?|Megfigyeli a párolgást.|Reggel volt pocsolya. Sütött a nap. Délután már nincs: a víz elpárolgott, felszállt a levegőbe.|Miért szárad meg a ruha a kötélen?
+o|Esik az eső.;Lesz egy pocsolya.;Süt a nap.;A pocsolya felszárad.
+v|Hol szárad meg gyorsabban a ruha?|a napon;a hűtőben;a vízben
+@t3
+S|Reggel, dél, este|Sorba rakja a napszakokat.|Reggel felkelek, délben ebédelek, este lefekszem.|Mit csinálsz este?
+o|reggel;dél;délután;este
+p|reggel=fogmosás és iskola;dél=ebéd;este=mese és alvás
+S|A hét napjai|Sorolja a napokat.|Hétfő, kedd, szerda, csütörtök, péntek: iskola. Szombat, vasárnap: pihenő.|Mi jön szerda után?
+v|Mi jön kedd után?|szerda;hétfő;vasárnap
+c|Iskolai nap vagy hétvége?|iskolai nap:hétfő,szerda,péntek;hétvége:szombat,vasárnap
+S|A négy évszak|Felismeri az évszakot.|Tavasz: virágok. Nyár: strand. Ősz: hulló levelek. Tél: hó.|Melyik évszakban csúszkálsz szánkóval?
+evszak|—
+p|tavasz=nyílik a virág;nyár=strandolunk;ősz=hullik a levél;tél=esik a hó
+S|Mit vegyek fel?|Az időjáráshoz öltözik.|Hideg van: sapka, kabát, kesztyű. Meleg van: póló, sapka a nap ellen. Esik: gumicsizma.|Mit veszel fel, ha esik?
+c|Télre vagy nyárra?|tél:sapka,kesztyű,kabát;nyár:póló,szandál,fürdőruha
+v|Esik az eső. Mit viszel?|esernyőt;szánkót;napszemüveget
+@t4
+S|Kicsi és nagy|Sorba rakja az ember életszakaszait.|Kisbaba, óvodás, iskolás, felnőtt, nagyszülő.|Te most hol tartasz?
+o|kisbaba;óvodás;iskolás;felnőtt;nagyszülő
+v|Ki nem tud még járni?|a kisbaba;az iskolás;a nagymama
+S|Kinek ki a kicsinye?|Párosítja az állatot és a kölykét.|A tehén kicsinye a borjú, a kutyáé a kölyökkutya, a tyúké a csibe.|Ki a kicsinye a lónak?
+p|tehén=borjú;tyúk=csibe;ló=csikó;juh=bárány
+v|A csibe anyukája:|a tyúk;a tehén;a macska
+S|Magból növény|Sorba rakja a növekedést.|Mag, csíra, kis növény, virág, termés.|Mi kell a magnak, hogy kikeljen?
+kepsor|sorozat: noveny
+o|mag;csíra;kis növény;virág;termés
+S|Mi kell a növekedéshez?|Felsorolja a szükséges dolgokat.|A virágnak víz és fény kell. Neked étel, ital, alvás, mozgás.|Mit adsz a virágodnak?
+c|Kell a növénynek vagy nem?|kell:víz,napfény,föld;nem kell:csoki,cipő
+i|A gyerek alvás közben is nő+;A virágnak víz kell+;A kutyának nem kell inni-
+#2
+@t0
+S|Élőlények közös jegyei|Felsorolja: táplálkozik, lélegzik, nő, szaporodik, reagál.|A napraforgó a fény felé fordul: érzékel. A robotporszívó mozog, de nem nő: nem él.|Miért nem élőlény a robot?
+c|Élő vagy élettelen?|élő:napraforgó,gomba,hangya;élettelen:robot,felhő,folyó
+i|A növények is lélegeznek+;Ami mozog, az biztosan él-;Az élőlények szaporodnak+
+S|A növény részei|Megnevezi: gyökér, szár, levél, virág, termés.|A gyökér iszik, a szár tart, a levél táplálékot készít, a virágból termés lesz.|Melyik részét esszük a répának?
+p|gyökér=vizet szív fel;szár=tartja a növényt;levél=táplálékot készít;virág=ebből lesz a termés
+v|A sárgarépa melyik részét esszük?|a gyökerét;a virágát;a levelét
+S|Csoportosítok|Saját szempontot talál.|Állatok: van lába / nincs lába. Vagy: repül / nem repül.|Milyen szempont szerint válogatnád szét a játékaidat?
+c|Hány lába van?|két lába:tyúk,ember;négy láb:kutya,ló;hat láb:hangya,katica
+v|Mi szerint válogattam: gólya, sas, lepke – kutya, hal, csiga?|repül vagy nem repül;piros vagy kék;nagy vagy kicsi
+S|Megfigyelek|Lejegyzi, amit lát.|Csírázó bab naplója: 1. nap: kemény mag. 3. nap: megduzzadt. 5. nap: kibújt a gyökere.|Mit figyelnél meg egy hétig?
+o|A babot vizes vattára teszem.;Megduzzad.;Kibújik a gyökere.;Megjelenik a szára.;Levelet hajt.
+v|Mivel nézel meg egy apró bogarat?|nagyítóval;hőmérővel;mérleggel
+@t1
+S|Centiméter és méter|Kiválasztja a mértékegységet.|A ceruza 15 cm. Az ajtó 2 méter magas. 1 m = 100 cm.|Mivel méred a füzetedet: cm vagy m?
+c|Centiméter vagy méter?|cm:ceruza,füzet,kanál;m:folyosó,ház,busz
+v|1 méter hány centiméter?|100;10;1000
+S|Kilogramm|Becsül és mér.|1 liter víz tömege 1 kg. Egy cipó 1 kg. Te kb. 25 kg vagy.|Mi nehezebb 1 kg-nál: a görögdinnye vagy egy alma?
+c|1 kg-nál könnyebb vagy nehezebb?|könnyebb:alma,tojás,toll;nehezebb:görögdinnye,bicikli,kutya
+v|Mivel mérjük a tömeget?|mérleggel;vonalzóval;órával
+S|Liter|Mér edényekkel.|A palack 1 literes, a pohár 2 deciliter. 5 pohár = 1 liter.|Hány 2 decis pohár telik meg 1 literből?
+v|1 literből hány 2 decis pohár telik meg?|5;2;10
+o|kanál;pohár;palack;vödör;fürdőkád
+S|Mérés, idő|Leolvas egész órát, tudja: 1 óra 60 perc.|A kicsi mutató az órát, a nagy a percet mutatja. 3 óra: kicsi a 3-on, nagy a 12-n.|Hol a nagymutató 8 órakor?
+v|1 óra hány perc?|60;24;100
+p|1 óra=60 perc;1 nap=24 óra;1 hét=7 nap;1 perc=60 másodperc
+@t2
+S|Három halmazállapot|Használja: szilárd, folyékony, légnemű.|Jég: szilárd. Víz: folyékony. Vízgőz: légnemű – nem is látszik.|Milyen halmazállapotú a levegő?
+c|Milyen halmazállapotú?|szilárd:jég,fa,kő;folyékony:víz,olaj,tej;légnemű:levegő,vízgőz
+v|A levegő:|légnemű;szilárd;folyékony
+S|Változások|Megnevezi: olvadás, fagyás, párolgás, forrás.|Olvad a vaj a serpenyőben. Megfagy a víz. Elpárolog a pocsolya. Forr a teavíz: bugyborékol.|Mi történik a csokival a zsebedben?
+p|vaj a serpenyőben=olvadás;víz a mélyhűtőben=fagyás;száradó ruha=párolgás;bugyborékoló teavíz=forrás
+v|Hány fokon fagy meg a víz?|0 °C-on;20 °C-on;100 °C-on
+S|Lecsapódás|Megmagyarázza a párás ablakot.|A meleg levegő láthatatlan vízgőze a hideg ablakon apró cseppekké válik.|Hol láttál már párás tükröt?
+v|Miért lesz vizes a hideg üdítősdoboz?|a levegő vízgőze lecsapódik rá;kiszivárog;izzad
+i|A tükör fürdéskor bepárásodik+;A harmat is lecsapódott víz+;A pára a tükörből jön ki-
+S|Ég, mozog, ütközik|Balesetet előz meg.|A gyertya ég: hőt és fényt ad, fogy. Gyufával gyerek nem játszik. Tűznél: szólok, kimegyek, 112.|Mit tennél, ha füstöt látnál?
+o|Szólok egy felnőttnek.;Kimegyek a házból.;Hívjuk a 112-t.
+c|Biztonságos vagy veszélyes?|biztonságos:felnőttel gyújtunk gyertyát,messze ülök a tűztől;veszélyes:gyufával játszani,ruhát tenni a lámpára
+@t3
+S|A naptár|Megkeresi a dátumot.|Egy évben 12 hónap van. December után január jön, új évvel.|Melyik hónapban születtél?
+naptar|ho: 5, nap: 10, plusz: 3
+o|január;április;július;október;december
+S|Évszakok és hónapok|Összeköti őket.|Tavasz: március, április, május. Nyár: június, július, augusztus. Ősz: szeptember, október, november. Tél: december, január, február.|Melyik évszakban van október?
+c|Melyik évszak?|tavasz:március,május;nyár:július,augusztus;ősz:szeptember,november;tél:január,február
+v|Melyik hónap van télen?|január;július;április
+S|Miért van nappal és éjszaka?|Megérti a Föld forgását.|Lámpa a Nap, labda a Föld. Ahol a lámpa éri, nappal van. A Föld egy nap alatt egyszer fordul körbe.|Amikor nálunk este van, hol van nappal?
+v|Mennyi idő alatt fordul körbe a Föld a saját tengelye körül?|egy nap alatt;egy év alatt;egy óra alatt
+i|A Nap megvilágítja a Föld felénk forduló oldalát+;Éjszaka a Nap elalszik-;A Föld forog+
+S|A természet éve|Megfigyeli az élőlények változását.|Tavasszal rügyezik a fa, nyáron lombos, ősszel színes, télen csupasz. A gólya ősszel Afrikába repül.|Mit csinál a sün télen?
+p|gólya=ősszel elrepül;sün=téli álmot alszik;mókus=mogyorót gyűjt;rügy=tavasszal kipattan
+o|rügyezik;virágzik;termést érlel;hullatja a levelét
+@t4
+S|Életszakaszok|Jellemzi az ember életszakaszait.|Csecsemő: tejet iszik. Kisgyerek: beszélni tanul. Iskolás: olvas. Felnőtt: dolgozik. Idős: mesél.|Mit tudsz már, amit óvodásként még nem?
+p|csecsemő=tejet iszik;óvodás=játszik, beszélni tanul;iskolás=ír és olvas;felnőtt=dolgozik
+o|csecsemő;kisgyerek;iskolás;felnőtt;idős
+S|A lepke élete|Sorba rakja: pete, hernyó, báb, lepke.|A hernyó sokat eszik, bebábozódik, és lepke bújik ki.|Miből lesz a lepke?
+ciklus|allat: lepke
+o|pete;hernyó;báb;lepke
+S|Tojásból vagy elevenen?|Csoportosít.|A tyúk tojást rak, a béka petét. A kutya, a macska elevenszülő.|Honnan bújik elő a kiscica?
+c|Tojásból kel ki vagy elevenen születik?|tojásból:csibe,kisteknős,kisgólya;elevenen:kiskutya,borjú,kiscica
+v|Melyik állat szoptatja a kicsinyét?|a macska;a tyúk;a béka
+S|Kísérlet: mi kell a növénynek?|Egyszerű kísérletet követ.|Két cserép: az egyik kap fényt és vizet, a másik szekrényben áll. Egy hét múlva a sötétben lévő sárga és gyenge.|Mi hiányzott a szekrényben?
+v|A szekrényben álló növény elsárgult. Mi hiányzott neki?|a fény;a zene;a hideg
+i|A növénynek víz kell+;A növénynek fény kell+;A növény a szekrényben nő a legszebben-

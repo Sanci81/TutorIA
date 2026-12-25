@@ -1,0 +1,204 @@
+#1
+@t0
+S|Énekeljünk szépen|Tudja, hogyan áll és lélegzik éneklés előtt.|Egyenes hát, nyugodt lélegzet, nem kiabálok. Az éneklés olyan, mint a hosszú beszéd.|Hogyan állsz, ha énekelsz?
+c|Jó az énekléshez vagy nem?|jó:egyenes hát,nyugodt lélegzet;nem jó:kiabálás,görnyedt ülés
+v|Mit csinálunk éneklés előtt?|levegőt veszünk;eszünk;lefekszünk
+S|Játék és mozgás|Körjátékban figyeli a szabályt.|Megfogjuk egymás kezét, körbe járunk, a dal végén leguggolunk.|Milyen körjátékot ismersz?
+o|Körbe állunk.;Megfogjuk egymás kezét.;Énekelve körbe járunk.;A végén leguggolunk.
+i|A körjátékhoz többen kellünk+;Körjáték közben lökdösődünk-;Énekelve járunk+
+S|Szó és mi|Megkülönböztet két hangot.|A „szó” magasabb, a „mi” mélyebb. Kézjellel is mutatjuk. A kakukk is így szól.|Melyik a magasabb: a szó vagy a mi?
+v|Melyik a magasabb hang?|a szó;a mi;egyforma
+c|Magas vagy mély hang?|magas:kismadár,furulya;mély:medve,nagydob
+@t1
+S|Ki énekel?|Hallás után csoportosít.|Kisgyerek hangja magas, apáé mély. Sok gyerek együtt: gyermekkar.|Milyen a te hangod?
+p|sok gyerek együtt=gyermekkar;apa=mély hang;kisbaba=magas hang
+v|Mi a gyermekkar?|sok gyerek együtt énekel;egy gyerek zongorázik;kutyaugatás
+S|Hangszerek hangja|Felismer néhányat.|Zongora: billentyű. Furulya: fújom. Dob: ütöm. Hegedű: vonóval húzom.|Melyik hangszert ütjük?
+p|dob=ütjük;furulya=fújjuk;hegedű=vonóval húzzuk;zongora=billentyűit nyomjuk
+v|Melyiket fújjuk?|a furulyát;a dobot;a zongorát
+S|Zenehallgatás|Figyel, és elmondja, milyen volt.|Behunyom a szemem. Lassú volt? Vidám? Mi jutott eszembe?|Milyen zenét hallgatsz szívesen?
+c|Vidám vagy altató?|vidám:gyors, pattogó,táncolni lehet rá;altató:lassú,halk
+i|Zenehallgatás közben csendben vagyunk+;Zene közben kiabálunk-;A zenére rajzolni is lehet+
+@t2
+S|Egyenletes lüktetés|Tapsolja a mérőt.|Tik-tak, mint az óra, mint a lépésed: mindig egyforma.|Tudsz egyformán lépkedni és számolni?
+v|Mi egyenletes?|az óra ketyegése;az eső kopogása;a kutya ugatása
+i|A szívverés egyenletes+;A lüktetés olyan, mint a lépés+;A mérő hol gyors, hol lassú össze-vissza-
+S|Tá és ti-ti|Megkülönbözteti.|Tá: egy lépés. Ti-ti: két gyors taps egy lépésre. „Ló” = tá, „ci-ca” = ti-ti.|A „nyu-szi” tá vagy ti-ti?
+ritmus|minta: [„ta”, „titi”, „ta”, „ta”]
+c|Tá vagy ti-ti?|tá:ló,hal,fa;ti-ti:cica,alma,répa
+S|Szünet, gyors, lassú|Felismeri.|A szünet csend, de számoljuk! Teknős: lassú. Nyúl: gyors.|Hogyan mutatnád a szünetet?
+c|Gyors vagy lassú?|gyors:nyúl,versenyautó;lassú:teknős,csiga
+v|Mi a szünet a zenében?|egy kis csend;a leghangosabb rész;a vége
+@t3
+S|Halk és hangos|Megkülönbözteti.|Suttogás: halk. Mennydörgés: hangos. Altatót halkan énekelünk.|Mi szól halkan nálatok otthon?
+c|Halk vagy hangos?|halk:suttogás,hulló hó,macskalépés;hangos:mennydörgés,tűzoltóautó
+v|Hogyan énekelsz altatót?|halkan;hangosan;kiabálva
+S|Magas és mély|Kézzel mutatja.|Kismadár: magasan a kezem. Medve: mélyen.|Hol a kezed, ha dob szól?
+c|Magas vagy mély?|magas:síp,egér cincogása,csengő;mély:medve,nagydob,hajókürt
+o|medve;kutya;macska;egér
+S|Honnan ismerem fel?|Hangszínt azonosít.|Csukott szemmel is tudom, ki szólt: anya vagy a testvérem. Mindenkinek más a hangszíne.|Kit ismersz fel a hangjáról?
+v|Honnan tudod csukott szemmel, ki beszél?|a hangszínéről;a cipőjéről;az illatáról
+i|Mindenkinek más a hangja+;A zongora és a dob egyformán szól-;Telefonon is felismerem a nagyit+
+@t4
+S|A hang rajza|Magas–mély jelölése vonalon.|Fent rajzolt pötty: magas hang. Lent: mély.|Hová rajzolnád a medve hangját?
+v|Hová kerül a magas hang a rajzon?|fölülre;alulra;mellé
+p|fenti pötty=magas hang;lenti pötty=mély hang;üres hely=szünet
+S|A hangjegy|Megnevezi részeit.|A hangjegynek feje és szára van. Tá: egy fej, egy szár. Ti-ti: két fej, két szár, összekötve.|Miben más a ti-ti rajza?
+p|tá=egy fej, egy szár;ti-ti=két hangjegy összekötve;szünetjel=csend
+v|Melyik jelöl két gyors hangot?|a ti-ti;a tá;a szünet
+S|Olvassunk ritmust|Elolvas négy jelet.|tá – ti-ti – tá – tá. Mutatom az ujjammal, és tapsolom.|Tapsold le: tá, tá, ti-ti, tá!
+ritmus|minta: [„ta”, „ta”, „titi”, „ta”]
+o|Megnézem a jeleket.;Kimondom: tá, ti-ti…;Közben tapsolok.;Ellenőrzöm.
+#2
+@t0
+S|Népdal|Tudja, mi a népdal.|Nem tudjuk, ki írta; szájról szájra járt. Bartók Béla és Kodály Zoltán járta a falvakat, és lejegyezte.|Kitől tanultál dalt?
+v|Ki gyűjtött sok magyar népdalt?|Kodály Zoltán és Bartók Béla;Puskás Ferenc;Rubik Ernő
+i|A népdal szerzőjét legtöbbször nem ismerjük+;A népdalt mindig kottából tanulták-;A népdal szájról szájra terjedt+
+S|Lá, szó, mi|Három hangot rendez.|Mi – szó – lá: lépcsőn fölfelé. A lá a legmagasabb a három közül.|Melyik a legmélyebb a három közül?
+o|mi;szó;lá
+v|Melyik a legmagasabb?|a lá;a szó;a mi
+S|Hangszeres kíséret|Egyenletes kíséretet játszik.|Az osztály fele énekel, a másik fele dobol egyenletesen. Figyelünk egymásra.|Mivel kísérnéd a kedvenc dalodat?
+c|Kíséretre jó vagy zavar?|jó:halk dob,egyenletes taps;zavar:össze-vissza csörömpölés,kiabálás
+o|Megegyezünk a tempóban.;Elszámolunk kettőig.;Együtt kezdjük.;Együtt fejezzük be.
+@t1
+S|Hangszercsaládok|Csoportosít.|Vonós, fúvós, ütős, billentyűs. A hegedű vonós, a trombita fúvós.|Melyikbe tartozik a zongora?
+hangszer|—
+c|Melyik család?|vonós:hegedű,cselló;fúvós:trombita,furulya;ütős:dob,triangulum
+S|Állatok a zenében|Összeköti a zenét és a képet.|Saint-Saëns: Az állatok farsangja. A hattyú: lágy cselló. Az elefánt: mély nagybőgő.|Melyik hangszer volna a kolibri?
+p|elefánt=nagybőgő;hattyú=cselló;madár=fuvola
+v|Miért nagybőgő az elefánt?|mert mély és nehézkes a hangja;mert szürke;mert kicsi
+S|Szóló, duó, zenekar|Létszámot azonosít.|Egy: szóló. Kettő: duó. Sok hangszer: zenekar.|Ha ketten énekeltek, az mi?
+p|egy előadó=szóló;két előadó=duó;három előadó=trió;sok zenész=zenekar
+v|Ki vezeti a zenekart?|a karmester;a nézőtér;a jegyszedő
+@t2
+S|Ütem|Érti: hangsúlyos kezdet, ütemvonal.|EGY-kettő, EGY-kettő: mint a menetelés. Az ütemvonal elválasztja.|Hol a hangsúly: az egyen vagy a kettőn?
+utem|utemek: 2, ido: 2
+v|2/4-ben hány tá fér egy ütembe?|kettő;négy;egy
+S|Ismétlőjel, záróvonal|Felismeri.|Két pont a kettős vonalnál: vissza az elejére! Vastag dupla vonal: vége.|Mit teszel, ha ismétlőjelet látsz?
+p|kettős vonal két ponttal=ismételd meg;vékony és vastag vonal=vége;egy függőleges vonal=ütemhatár
+v|Mit jelent az ismétlőjel?|még egyszer el kell énekelni;vége;gyorsabban
+S|Osztinátó|Ismétlődő ritmust tart.|Mindig ugyanaz: tá, ti-ti, tá, tá… közben a többiek énekelnek.|Tudod tartani, ha én mást tapsolok?
+ritmus|minta: [„ta”, „titi”, „titi”, „ta”]
+i|Az osztinátó ismétlődő ritmus+;Az osztinátó mindig más-;Figyelni kell az egyenletességre+
+@t3
+S|Dallam iránya|Mutatja: fel, le, egy helyben.|Mint a lépcső: fölfelé, lefelé, vagy ugyanott marad.|Kézzel mutasd: mi – szó – mi!
+c|Fölfelé vagy lefelé?|fölfelé:mi – szó,szó – lá;lefelé:szó – mi,lá – szó
+v|mi – szó – lá. Merre megy?|fölfelé;lefelé;egy helyben
+S|Hangerő-játék|Fokozatosan erősít.|Közeledő vonat: egyre hangosabb. Távolodó: egyre halkabb.|Mutasd be hangban a vihart!
+o|csend;halk eső;erősödő eső;mennydörgés
+c|Erősödik vagy halkul?|erősödik:közeledő vonat,kezdődő vihar;halkul:távolodó lépés,elalvó baba légzése
+S|Kánon|Tudja, hogyan működik.|Ugyanazt énekeljük, de a második csoport később kezd. Mint a futóversenyen a késői rajt.|Miért nehéz kánont énekelni?
+v|Mi a kánon?|ugyanazt a dallamot egymás után belépve éneklik;mindenki mást énekel;egy ember énekel
+i|Kánonban figyelni kell a saját szólamra+;Kánonban mindenki egyszerre kezd-;Kánont két csoport is énekelhet+
+@t4
+S|Az öt vonal|Számolja a vonalat, vonalközt.|Öt vonal, négy köz. Alulról számoljuk! Mint a kezed: öt ujj, négy köz.|Honnan kezdjük számolni?
+v|Hány vonalból áll a vonalrendszer?|5;4;10
+p|vonalak=öt;vonalközök=négy;számolás=alulról fölfelé
+S|Hangok a vonalon|Elhelyez hangot.|Ha a szó a második vonalon ül, a mi az elsőn.|Ha a szó vonalon van, a mi vonalon vagy közben?
+v|Ha a szó a 2. vonalon van, a mi az:|1. vonalon;3. vonalon;5. vonalon
+o|mi;szó;lá
+S|Kottát olvasok|Összeköti ritmust és dallamot.|Előbb a ritmust tapsolom, aztán a hangneveket mondom, végül éneklem.|Melyikkel kezded?
+o|Letapsolom a ritmust.;Kimondom a hangok nevét.;Elénekelem.
+i|A kottában a hang helye a magasságot mutatja+;A kotta csak dísz-;A hangjegy alakja a hosszúságot mutatja+
+#3
+@t0
+S|Jeles napok|Dalokat köt ünnepekhez.|Farsang, húsvéti locsolás, május, szüret, Luca, betlehemezés.|Milyen szokás van nálatok karácsonykor?
+p|farsang=télűzés, jelmez;húsvét=locsolkodás;ősz=szüret;karácsony=betlehemezés
+o|farsang;húsvét;szüret;karácsony
+S|Szolmizáció: pentaton|Öt hangot sorba rak.|lá, – dó – ré – mi – szó: sok régi magyar népdal ebből áll. „Penta” = öt.|Hány hangú a pentaton sor?
+v|Hány hangból áll a pentaton hangsor?|ötből;hétből;háromból
+o|dó;ré;mi;szó;lá
+S|Táncház|Ismeri a tempó szerepét.|Lassú csárdás, friss csárdás. A táncház: együtt táncolunk élő zenére.|Táncoltál már néptáncot?
+v|Mi követi a lassú csárdást?|a friss csárdás;a keringő;a szünet, és hazamegyünk
+i|A táncházban élő zene szól+;A csárdásnak lassú és gyors része is van+;A népi zenekarban nincs hegedű-
+@t1
+S|Himnusz|Tudja a szerzőket, a viselkedést.|Kölcsey Ferenc verse, Erkel Ferenc zenéje. Felállunk, csendben vagy énekelve tisztelgünk.|Mikor hallottad utoljára?
+p|Kölcsey Ferenc=a szöveg írója;Erkel Ferenc=a zene szerzője
+v|Hogyan viselkedünk a Himnusz alatt?|felállunk és méltóságteljesen énekelünk;beszélgetünk;ugrálunk
+S|Visszatérés: A–B–A|Formát hall meg.|Mint a szendvics: kenyér – sajt – kenyér. Az eleje visszajön a végén.|Mi volna a középső, más rész egy dalban?
+o|A rész;B rész, más dallam;A rész újra
+v|Melyik forma az A–B–A?|az eleje visszatér a végén;mindig más jön;csak egy rész van
+S|Dal és duett|Előadásmódot azonosít.|Szólóének: egy énekes, zongorakísérettel. Duett: ketten énekelnek.|Kivel énekelnél duettet?
+p|szólóének=egy énekes;duett=két énekes;kórus=sok énekes
+c|Énekes vagy hangszeres?|énekes:duett,kórus;hangszeres:zongoradarab,hegedűszóló
+@t2
+S|Szinkópa|Ritmust ismer fel.|szin-kó-pa: rövid – hosszú – rövid (ti-tá-ti).|Tapsold: rövid, hosszú, rövid!
+v|A szinkópa:|rövid – hosszú – rövid;hosszú – hosszú;csupa rövid
+e|rövid;hosszú;rövid
+S|Páratlan lüktetés|3/4-et érez.|EGY-két-há, EGY-két-há: a keringő.|Melyik ütésen a hangsúly?
+utem|utemek: 2, ido: 3
+v|A keringő lüktetése:|3/4;2/4;1/4
+S|Nyújtott és éles|Megkülönbözteti.|Nyújtott: hosszú – rövid (tái-ti), mint a szökdelés. Éles: rövid – hosszú (ti-tái), mint sok magyar szó: „szí-ves”.|Melyik kezdődik hosszúval?
+p|nyújtott ritmus=hosszú – rövid;éles ritmus=rövid – hosszú;szinkópa=rövid – hosszú – rövid
+v|Melyik ritmus kezdődik rövid hanggal?|az éles;a nyújtott;egyik sem
+@t3
+S|Piano és forte|Olasz jeleket olvas.|p = piano: halk. f = forte: erős.|Milyen jelet írnál az altatóra?
+p|p (piano)=halkan;f (forte)=erősen;mf=közepesen erősen
+c|Piano vagy forte?|piano:altató,titok;forte:induló,diadal
+S|Magasság pohárral|Kísérletezik.|Kevés víz a pohárban: magas hang, sok víz: mély hang, ha megütöm.|Melyik pohár szól mélyebben?
+poharak|—
+v|Megütöd a poharakat. Melyik szól a legmélyebben?|a tele pohár;az üres pohár;egyformán
+S|Violinkulcs|Tudja, mit jelöl.|A violinkulcs csigája a 2. vonalat öleli: ott van a g hang.|Hol van a g hang?
+v|Mit mutat meg a violinkulcs?|hol van a g hang;milyen gyors a dal;ki írta
+hangkoz|—
+@t4
+S|Kottakép egészben|Értelmez: kulcs, ütemjelző, záróvonal.|Violinkulcs, 2/4, ütemvonalak, kettős vonal a végén.|Mit látsz legelöl a kottán?
+o|violinkulcs;ütemmutató;hangjegyek;záróvonal
+p|violinkulcs=a hangok helye;2/4=hány negyed van egy ütemben;záróvonal=vége
+S|Hosszúságok|Összead értékeket.|Fél kotta = 2 negyed. Egész = 4 negyed. Két nyolcad = 1 negyed.|Hány negyed egy egész kotta?
+utem|utemek: 2, ido: 2
+p|egész kotta=4 negyed;fél kotta=2 negyed;két nyolcad=1 negyed
+S|Saját dallam|Kitalál és leír egy ütempárt.|Kérdés–felelet: az első két ütem kérdez, a második felel, és nyugodtan fejezi be.|Énekelj egy kérdést, és felelj rá!
+o|Kitalálok egy ritmust.;Hangokat adok hozzá.;Leírom.;Elénekelem másnak.
+v|Milyen a jó „felelet” vége?|nyugodt, megérkezik;félbemarad;mindig a legmagasabb hang
+#4
+@t0
+S|Régi és új stílusú népdal|Két jellemzőt ismer.|Régi: a dallam fentről lefelé ereszkedik, gyakran ötfokú. Új: az első sor a végén visszatér.|Melyikben tér vissza az első sor?
+c|Régi vagy új stílusú?|régi:ereszkedő dallam,gyakran ötfokú;új:visszatérő első sor,kupolás dallam
+v|Melyik jellemző az új stílusú népdalra?|a végén visszatér az első sor;nincs dallama;csak két hangja van
+S|Néptánc tájak|Párosítja.|Csárdás: országszerte. Botoló, verbunk: férfitánc. Karikázó: lányok körtánca.|Melyik a lányok tánca?
+p|karikázó=lányok körtánca;verbunk=toborzó férfitánc;csárdás=páros tánc
+v|A verbunk eredetileg:|katonatoborzó tánc;altatódal;gyerekjáték
+S|Tempo giusto|Érti a kötött ritmust.|Tempo giusto: feszes, lépésre énekelhető. Parlando: beszédszerű, szabad.|Melyikre lehetne menetelni?
+c|Tempo giusto vagy parlando?|tempo giusto:táncdal,feszes ritmus;parlando:beszédszerű,szabad tempó
+v|Menetelni melyikre lehet?|tempo giusto;parlando;egyikre sem
+@t1
+S|Kodály: Háry János|Ismeri a mű meséjét, hangszerét.|Háry nagyot mond a kocsmában. Különleges hangszer: a cimbalom. A zene egy nagy „tüsszentéssel” kezdődik.|Miért tüsszent a zenekar?
+v|Melyik magyar hangszer szól a Háry Jánosban?|a cimbalom;a szaxofon;a duda
+i|Háry János nagyotmondó obsitos+;A művet Mozart írta-;A zenekar az elején „tüsszent”+
+S|Mozart|Tudja a legfontosabbakat.|Salzburgban született, ötévesen már komponált. Az éj királynője: A varázsfuvola.|Mit csináltál te ötévesen?
+kivolt|nyomok: „Salzburgban született.” „Már ötévesen zenét szerzett.” „Ő írta A varázsfuvolát.”; opciók: „Mozart”, „Bartók Béla”, „Erkel Ferenc” (Mozart)
+v|Melyik Mozart műve?|A varázsfuvola;Bánk bán;János vitéz
+S|A zenekar|Elhelyezi a hangszercsoportokat.|Elöl a vonósok, középen a fafúvók, mögöttük a rézfúvók, hátul az ütők.|Miért hátul vannak az ütők?
+hangszer|—
+o|vonósok;fafúvósok;rézfúvósok;ütősök
+@t2
+S|Négynegyed|Kitölti az ütemet.|4/4: négy negyed, vagy két fél, vagy egy egész.|Hány fél kotta fér 4/4-be?
+utem|utemek: 2, ido: 4
+v|Hány fél kotta fér egy 4/4-es ütembe?|2;4;1
+S|Zenei hangsúly|Megtalálja a súlyos részt.|Magyarban a szó elején a hangsúly: „AL-ma”. A dalokban is így kezdődik az ütem.|Hol a hangsúly a „ka-la-pács” szóban?
+v|Hol van a hangsúly a magyar szavakban?|az első szótagon;az utolsón;bárhol
+i|Az ütem első hangja hangsúlyos+;A magyar szó végét hangsúlyozzuk-;A hangsúly segít együtt énekelni+
+S|Ritmuskánon|Két szólamot tart.|1. csoport kezd, a 2. csoport egy ütemmel később. Az ujjaimon számolok.|Melyik csoportban lennél?
+ritmus|minta: [„ta”, „titi”, „ta”, „titi”]
+o|Megtanuljuk együtt.;Az első csoport kezd.;A második egy ütemmel később belép.;Külön fejezzük be.
+@t3
+S|Hétfokú hangsor|Dó–dó' sort énekel.|dó – ré – mi – fá – szó – lá – ti – dó'. Az ötfokúból a fá és a ti hiányzik.|Melyik két hang hiányzik az ötfokúból?
+o|dó;ré;mi;fá;szó;lá
+v|Melyik két hang nincs az ötfokú sorban?|fá és ti;dó és ré;mi és szó
+S|Fokozatos hangerő|Crescendo, decrescendo.|< erősít, > halkít. Mint a felkelő és a lenyugvó nap.|Hol halkítanál egy altatóban?
+p|<=fokozatosan erősít;>=fokozatosan halkít;f=erősen;p=halkan
+c|Erősít vagy halkít?|erősít:felkelő nap,közeledő menet;halkít:lenyugvó nap,elvonuló vihar
+S|Hallásjáték|Dallamot hasonlít.|Két dallam: majdnem egyforma, de a másodikban egy hang magasabb. Melyik?|Milyen jelet mutatsz, ha magasabb lett?
+hangkoz|—
+v|szó – mi – dó után: szó – mi – lá. Hol a változás?|az utolsó hangnál;az elsőnél;nincs változás
+@t4
+S|Módosítójel|Tudja: kereszt emel, bé leszállít.|♯ fél hanggal följebb, ♭ fél hanggal lejjebb. A zongorán ezek gyakran fekete billentyűk.|Mit csinál a ♯?
+p|♯=fél hanggal magasabb;♭=fél hanggal mélyebb;violinkulcs=a g helye
+v|Mit jelent a ♭?|fél hanggal mélyebb;kétszer hosszabb;ismételd
+S|ABC-s hangnevek|Párosítja a dó=c hangokat.|c – d – e – f – g – a – h – c. A g a 2. vonalon van.|Melyik hang jön az f után?
+o|c;d;e;f;g;a
+v|Melyik hang van az 5 vonal 2. vonalán violinkulcsnál?|g;c;h
+S|Kottából egyedül|Önállóan megtanul egy rövid dalt.|Ritmus → hangnevek → lassan énekelve → szöveggel → végleges tempóban.|Melyik lépés a legnehezebb neked?
+o|ritmus tapsolva;hangnevek kimondva;lassan énekelve;szöveggel;jó tempóban
+i|Lassan kezdve könnyebb megtanulni+;Rögtön a leggyorsabban kell-;A kotta segít felidézni a dalt+

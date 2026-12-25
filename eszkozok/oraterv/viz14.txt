@@ -1,0 +1,264 @@
+#1
+@t0
+S|Vonalak és formák|Felismeri az egyenes, hullámos, cikcakkos vonalat és a kört, négyzetet, háromszöget.|A tenger hulláma hullámos vonal. A ház négyzet, a teteje háromszög, a nap kör.|Milyen formákból rajzolnál házat?
+p|nap=kör;háztető=háromszög;ablak=négyzet;tenger=hullámos vonal
+v|Melyik alakú a labda képe?|kör;négyzet;háromszög
+S|Meleg és hideg színek|Csoportosítja a színeket.|A tűz, a nap: piros, narancs, sárga – meleg. A víz, a jég: kék – hideg.|Milyen színekkel festenél nyarat?
+hidegmeleg|—
+c|Meleg vagy hideg szín?|meleg:piros,sárga,narancs;hideg:kék,türkiz
+S|Milyen a felülete?|Megkülönbözteti a simát és az érdeset.|Az üveg sima, a fakéreg érdes. Papír alá teszek egy levelet, átdörzsölöm: előjön a rajza.|Mit tudnál így átdörzsölni?
+c|Sima vagy érdes?|sima:tükör,tányér;érdes:fakéreg,dörzspapír,szivacs
+o|A levelet a papír alá teszem.;Megfogom a papírt.;Zsírkrétával dörzsölöm.;Megjelenik a levél rajza.
+@t1
+S|Meseszereplőt rajzolok|Kitalálja, miről ismerjük fel a szereplőt.|A királynak koronája van, a boszorkánynak seprűje. A jel elárulja, ki ő.|Miről ismernéd fel a tündért?
+p|király=korona;boszorkány=seprű;tündér=varázspálca;szakács=fakanál
+v|Miről ismered fel a királyt?|a koronájáról;az orráról;a cipőjéről
+S|Hol játszódik?|Helyszínt rajzol a szereplő mögé.|Sárkány + barlang, hal + tenger. A háttér is mesél.|Hol lakik a te sárkányod?
+p|sárkány=barlang;hal=tenger;űrhajós=Hold;farkas=erdő
+o|Kitalálom, ki a szereplő.;Lerajzolom nagyra.;Megrajzolom a helyszínt.;Kiszínezem.
+S|Gyurmából, agyagból|Térbeli figurát készít.|Gömb: fej, hurka: láb, lap: fül. A gyurmafigurát körbe lehet járni.|Mit gyúrnál gömbből és hurkából?
+c|Síkbeli vagy térbeli?|síkbeli:rajz,festmény;térbeli:gyurmafigura,bábu,szobor
+p|gömb=fej;hurka=láb;lapos korong=fül
+@t2
+S|Jelek körülöttem|Megmondja egy jel jelentését.|Piros lámpa: állj! Zöld lámpa: mehetsz. Áthúzott kutya: kutyával tilos.|Milyen jelet láttál ma?
+p|piros lámpa=állj;zöld lámpa=mehetsz;áthúzott fagyi=fagyival tilos bemenni
+v|Mit jelent a piros lámpa?|állj meg;fuss;énekelj
+S|Egyszerű jel rajzolása|Leegyszerűsít egy tárgyat.|A szív: szeretet. A nap: jó idő. Pár vonal elég, hogy mindenki értse.|Milyen jelet tennél a szobád ajtajára?
+p|szív=szeretet;nap=jó idő;hangjegy=zene;könyv=olvasás
+i|A jó jel egyszerű+;A jelhez sok szöveg kell-;A jelet az is érti, aki nem tud olvasni+
+S|Minta és ritmus|Folytat egy díszítősort.|Szív, virág, szív, virág… Ez jön: szív. A terítőn, tányéron is ilyen minta van.|Találj ki egy mintát két formából!
+v|Kör, négyzet, kör, négyzet, kör… Mi jön?|négyzet;kör;háromszög
+e|szív;virág;szív;virág
+@t3
+S|Honnan tudok meg valamit?|Felsorol forrásokat.|Könyvből, felnőttől, filmből, az internetről. Internetet felnőttel nézek.|Honnan tudnád meg, mit eszik a sün?
+c|Kép vagy hang?|kép:könyv képe,plakát;hang:rádió,telefonhívás
+i|Az internetet felnőttel használom+;A könyvből is tanulhatok+;Minden mese igaz-
+S|Mese vagy valóság?|Megkülönbözteti.|A beszélő medve: mese. A mézet evő medve: valóság.|Mi igaz és mi mese a kedvenc filmedben?
+c|Mese vagy valóság?|mese:beszélő autó,repülő szőnyeg;valóság:tehén a réten,hulló hó
+v|Melyik nem létezik?|a tűzokádó sárkány;az elefánt;a bálna
+S|Okosan a képernyővel|Szabályokat mond.|Egy mese után kikapcsolom. Ha valami ijesztő, szólok. Vacsora közben nincs képernyő.|Mit teszel, ha ijesztő képet látsz?
+v|Ijesztő képet látsz. Mit teszel?|szólok anyának vagy apának;nézem tovább;elbújok
+c|Jó ötlet vagy nem?|jó:megkérdezem, nézhetem-e,kikapcsolom, ha vége;nem jó:éjjel titokban nézem,közel hajolok
+@t4
+S|Képek sorban|Történetet mond 3 képről.|1. A cica meglátja a gombolyagot. 2. Játszik vele. 3. Belegabalyodik.|Mi lehet a negyedik kép?
+o|A cica meglátja a gombolyagot.;Játszani kezd vele.;Belegabalyodik.;Kiszabadítják.
+v|Mi lehet a történet vége?|a cica kiszabadul és alszik;a cica megrajzolja a házat;semmi
+S|Pörgetős füzet|Érti, hogy a sok kép mozgásnak látszik.|Minden lapon kicsit feljebb van a labda. Gyorsan pörgetem: a labda ugrik!|Mit mozgatnál így?
+o|Lerajzolom a labdát lent.;A következő lapon kicsit feljebb.;Megint feljebb.;Gyorsan pörgetem.
+i|A mesefilm sok-sok képből áll+;A rajzok maguktól mozognak a papíron-;A képek között kis eltérés van+
+S|Hangok a képhez|Hangot párosít.|Nyíló ajtó: nyikorgás. Eső: kopogás. Hang nélkül kevésbé izgalmas a film.|Milyen hangot adnál a viharhoz?
+p|eső=kopogás;ajtó=nyikorgás;ló=patadobogás;óra=ketyegés
+v|Milyen zene illik az ijesztő részhez?|lassú, mély;vidám induló;altató
+@t5
+S|Mire való?|Tárgyat és feladatát párosítja.|A kanna azért kancsó alakú, hogy önteni lehessen. A füle azért van, hogy megfogjuk.|Miért van a bögrének füle?
+p|bögre füle=megfogom;kanna csőre=öntök belőle;táska pántja=vállra veszem
+v|Miért kerek a labda?|hogy guruljon;hogy álljon;hogy szép legyen
+S|Kitalált gép|Tervez egy varázstárgyat.|Rendrakó gép: hat karja van, kereke, és énekel közben.|Mit tudna a te varázsgéped?
+o|Kitalálom, mire való.;Megrajzolom a részeit.;Kiszínezem.;Elmesélem, hogyan működik.
+c|Valódi vagy kitalált tárgy?|valódi:porszívó,kanál;kitalált:repülő cipő,rendrakó gép
+S|Díszítés|Régi mintát ismer fel.|Hímzett terítőn virág, tulipán, szív. Régen minden faluban más volt.|Milyen mintát tennél egy tányérra?
+p|terítő=hímzés;tányér=festett virág;fakanál=faragott minta
+i|A népi mintában sok a virág+;A dísz mindig felesleges-;A hímzés tűvel és fonallal készül+
+@t6
+S|Az én házam|Leírja a lakóhelyét.|Van teteje, ajtaja, ablaka. Van családi ház, emeletes ház, tanya.|Milyen házban laksz?
+p|tető=véd az esőtől;ablak=beengedi a fényt;ajtó=itt megyünk be;kerítés=körbeveszi a kertet
+c|A ház része vagy nem?|a ház része:tető,ajtó,ablak;nem az:kutya,felhő
+S|Régi épületek|Tudja, mi a műemlék.|A vár, a régi templom sok száz éves. Vigyázunk rá, nem firkálunk a falára.|Láttál már várat?
+v|Mit szabad a vár falánál?|megnézni és lefényképezni;ráfirkálni;kivenni egy követ
+i|A műemlék régi és értékes+;A régi házat le kell bontani mind-;A várban régen laktak+
+S|Építsünk!|Kockából, dobozból épít.|Alul a nagy doboz, felül a kicsi: így nem dől fel.|Miért kerül alulra a nagy kocka?
+v|Miért tesszük alulra a nagy kockát?|hogy stabil legyen;hogy szebb legyen;mert kicsi
+o|nagy doboz alulra;közepes doboz rá;kis doboz a tetejére;zászló a csúcsra
+#2
+@t0
+S|Színkeverés|Kever zöldet, narancsot, lilát.|Kék + sárga = zöld. Piros + sárga = narancs. Kék + piros = lila.|Hogyan keversz lilát?
+szin|cel: kek+sarga
+p|kék + sárga=zöld;piros + sárga=narancs;piros + kék=lila
+S|Kicsi és nagy, közel és távol|Használja a méretet.|A közeli fa nagy, a távoli kicsi, és feljebb rajzolom a papíron.|Hogyan rajzolnál messzi hajót?
+c|Közelinek vagy távolinak látszik?|közeli:nagy,lent a lapon;távoli:apró,feljebb a lapon
+v|Azt szeretnéd, hogy a ház messze legyen. Milyenre rajzolod?|kicsire;óriásira;pirosra
+S|Világos és sötét|Színt világosít, sötétít.|Kék + fehér: világoskék. Kék + kevés fekete: sötétkék.|Hogyan lesz a pirosból rózsaszín?
+tonus|szin: kek
+v|Piros + fehér:|rózsaszín;zöld;fekete
+@t1
+S|Illusztráció|Képet készít egy meséhez.|Kiválasztom a legizgalmasabb pillanatot: a kismalac kidugja a fejét az ablakon.|Melyik mesejelenetet rajzolnád le?
+o|Meghallgatom a mesét.;Kiválasztok egy jelenetet.;Megrajzolom a szereplőket.;Hozzárajzolom a hátteret.
+v|Mi az illusztráció?|egy szöveghez készült kép;egy hangszer;egy betű
+S|Érzelmek az arcon|Arcot rajzol érzelemmel.|Felfelé ívelő száj: vidám. Leeső szemöldök, lefelé száj: szomorú. Kerek szem, nyitott száj: meglepett.|Hogyan rajzolnál dühös arcot?
+p|felfelé ívelő száj=vidám;könnycsepp=szomorú;tágra nyílt szem=meglepett;összehúzott szemöldök=dühös
+v|Milyen szemöldököt kap a dühös figura?|összehúzottat;felfelé ívelőt;semmilyet
+S|Anyagok, technikák|Eszközt választ.|Ceruza: vékony vonal. Zsírkréta: vastag, színes. Vízfesték: áttetsző.|Mivel festenél eget?
+p|ceruza=vékony vonal;vízfesték=áttetsző szín;olló és ragasztó=papírkép;agyag=térbeli forma
+c|Rajzeszköz vagy festőeszköz?|rajz:ceruza,filctoll;festés:ecset,vízfesték
+@t2
+S|Piktogramok|Olvas és készít piktogramot.|Kés-villa: étterem. Nyíl futó emberrel: vészkijárat. Kosár: szemét.|Milyen jelet tennél a könyvtárra?
+p|kés és villa=étterem;futó ember nyíllal=vészkijárat;szemetes=ide dobd;kerekesszék=akadálymentes
+v|Mit jelez a zöld tábla futó emberrel?|vészkijáratot;futóversenyt;iskolát
+S|Plakát|Tudja, mi kell rá.|Nagy cím, egy jó kép, hol és mikor. Messziről is olvasható.|Mi legyen a farsangi plakáton?
+c|Kell a plakátra vagy nem?|kell:mikor lesz,hol lesz,nagy kép;nem kell:a teljes mese,a leckém
+o|cím;kép;hol és mikor;ellenőrzöm, messziről látszik-e
+S|Régi jelek|Megfejt egyszerű képírást.|Az egyiptomiak képekkel írtak: hullám = víz, madár, szem. Mi is üzenhetünk képekkel.|Írj üzenetet három rajzzal!
+v|Az egyiptomi képírásban a hullámos vonal ezt jelentette:|vizet;kenyeret;házat
+i|Régen képekkel is írtak+;A mosolygó fej is üzenet+;A képírást csak hallani lehet-
+@t3
+S|Hír, mese, reklám|Megkülönbözteti.|Hír: mi történt ma. Mese: kitalált. Reklám: azt akarja, hogy vegyél valamit.|Melyiket láttad ma?
+c|Mese vagy reklám?|mese:Volt egyszer egy…,a róka beszél;reklám:Vedd meg most!,Csak ma olcsóbb!
+v|Mit akar a reklám?|hogy megvegyünk valamit;hogy aludjunk;hogy tanuljunk
+S|Keresés felnőttel|Kérdést fogalmaz.|„Mit eszik a pingvin?” – rövid, pontos kérdés. Megnézünk két oldalt is.|Mit keresnél meg ma?
+o|Kitalálom a kérdést.;Szólok egy felnőttnek.;Megkeressük.;Megnézzük másik helyen is.
+i|Két forrás jobb, mint egy+;Ami az interneten van, mind igaz-;Beírhatom a lakcímem bárhová-
+S|Kép és valóság|Tudja, hogy a képet át lehet alakítani.|A képen óriási az eper, mert közelről fényképezték.|Készítettél már vicces fotót?
+v|Miért látszik óriásinak a hangya a képen?|mert nagyon közelről fényképezték;mert megnőtt;mert messze van
+i|A fényképet át lehet alakítani+;Minden kép pontosan a valóságot mutatja-;Más fotóját megkérdezem, mielőtt megmutatom+
+@t4
+S|Képregény|Olvas szövegbuborékot.|Sima buborék: beszél. Felhő alakú: gondol. BUMM: hang.|Mit gondolhat a macska az egérről?
+p|sima buborék=beszél;felhő buborék=gondol;BUMM=zaj;üres kocka végén=vége
+o|bemutatom a szereplőt;történik valami baj;megoldja;jó vége lesz
+S|Stop-motion|Lépésenként animál.|Fénykép, kicsit mozdítok a kisautón, megint fénykép. Tíz képből már látszik, hogy megy.|Mivel csinálnál ilyen filmet?
+o|Beállítom a kisautót.;Lefényképezem.;Arrébb tolom egy kicsit.;Újra lefényképezem.;Lejátszom a képeket.
+v|Miért mozdítom csak kicsit?|hogy folyamatosnak látsszon a mozgás;mert nehéz;hogy hamar vége legyen
+S|Zene és hangulat|Zenét választ képhez.|Naplemente: lassú zene. Üldözés: gyors dob.|Milyen zene kell egy bújócskához?
+p|naplemente=lassú, halk;üldözés=gyors dobolás;születésnap=vidám ének
+v|Néma film alá mit tettek régen?|zongorajátékot;semmit;kutyaugatást
+@t5
+S|Tárgytervezés|Funkcióból indul ki.|Gyerekszék: alacsony, kerek sarkú, könnyű. Miért? Hogy ne üsd meg magad.|Milyen legyen egy jó tolltartó?
+c|Jó gyerekszék vagy nem?|jó:kerek sarok,könnyű,stabil;nem jó:éles sarok,billegő láb
+v|Miért csúszásmentes a tornacipő talpa?|hogy ne essünk el;hogy szép legyen;hogy hangos legyen
+S|Népviselet, jelmez|Felismer díszítést.|Kalocsai minta: sok színes virág. Matyó: Mezőkövesd, piros-fekete sűrű hímzés.|Milyen virágot hímeznél?
+p|kalocsai=színes virágok;matyó=Mezőkövesd sűrű hímzése;kékfestő=kék alapon fehér minta
+i|A népviselet ünnepi öltözet is volt+;A kékfestő kék anyagon fehér mintás+;Minden falunak ugyanolyan volt a ruhája-
+S|Tükrözött minta|Szimmetrikusat készít.|Félbehajtott papír, kivágás a hajtásnál: szív vagy pillangó lesz.|Mi lesz, ha a hajtásnál fél szívet vágsz?
+tukor|—
+v|Mi tükrös?|a pillangó;a csiga;az ötös szám
+@t6
+S|Épületek és feladatuk|Párosít.|Iskola, kórház, templom, bolt: másképp néz ki, mert mást csinálunk benne.|Miért van sok ablaka az iskolának?
+p|iskola=tanulunk;kórház=gyógyítanak;könyvtár=könyveket kölcsönzünk;pályaudvar=vonatra szállunk
+v|Miért magas a toronyóra helye?|hogy messziről lássák;hogy hűvös legyen;hogy a madarak nézzék
+S|Régi parasztház|Megnevezi részeit.|Fehér fal, nádtető, tornác, kemence. A tornácon árnyékban ültek.|Miért volt jó a tornác?
+p|nádtető=nádból készült;tornác=fedett, oszlopos folyosó;kemence=itt sült a kenyér
+i|A kemencében kenyeret sütöttek+;A parasztház felhőkarcoló volt-;A vastag vályogfal nyáron hűvösen tart+
+S|Térkép az utcámról|Rajzol felülnézetet.|Mintha madár volnék: a ház téglalap, a fa kör, az út csík.|Mit lát a madár a házadból?
+v|Felülről nézve a kerek asztal:|kör;négyzet;vonal
+o|Megrajzolom az utat.;Berajzolom a házakat.;Jelölöm a fákat.;Bejelölöm a saját házunkat.
+#3
+@t0
+S|Portré|Megrajzolja az arc arányait.|A szem az arc közepén van, nem a homlokon! Az orr a szem és az áll között félúton.|Hol van a szem az arcon: fent vagy középen?
+v|Hol van a szem a fej magasságában?|nagyjából középen;egészen fent;az állnál
+o|Tojás alakú fejet rajzolok.;Félúton halvány vonalat húzok.;Ide kerül a szem.;Megrajzolom az orrot és a szájat.
+S|Kompozíció|Elrendezi a képet.|Ami fontos, az nagy vagy világos. Üres hely is kell, hogy „levegője” legyen.|Hová tennéd a főszereplőt?
+c|Kiemeli a főszereplőt vagy elrejti?|kiemeli:nagyobb,élénkebb szín;elrejti:apró,a háttérrel egyszínű
+v|Mi emeli ki a kék tengeren a hajót?|a piros vitorla;a kék vitorla;ha eltűnik
+S|Kollázs és hangulat|Papírokból épít hangulatot.|Őszi kollázs: barna, sárga papír, falevél, zsineg.|Mit ragasztanál egy vidám kollázsra?
+p|őszi hangulat=barna és sárga;téli hangulat=kék és fehér;vidám hangulat=sok élénk szín
+o|Kitalálom a hangulatot.;Válogatok színeket.;Elrendezem ragasztás nélkül.;Felragasztom.
+@t1
+S|Mit üzen a kép?|Megfejti egy plakát üzenetét.|Nagy vízcsepp, benne Föld: „Vigyázz a vízre!”|Milyen képpel üzennéd: „Ne szemetelj”?
+o|Mit látok?;Mi a legnagyobb rajta?;Mit akar, hogy tegyek?
+v|Áthúzott mobil a mozi falán. Mit üzen?|kapcsold ki a telefont;itt telefont árulnak;vegyél jegyet
+S|Térkép és jelmagyarázat|Olvas térképjelet.|Kék vonal: folyó. Zöld folt: erdő. Kereszt: templom.|Milyen jele lenne az iskoládnak?
+v|A térképen kék vonal kanyarog. Mi az?|folyó;út;kerítés
+p|kék vonal=folyó;zöld folt=erdő;fekete-fehér csíkos vonal=vasút
+S|Címer|Jelképet tervez.|Oroszlán: bátorság. Könyv: tudás. Búza: földművelés. A címer pajzs alakú.|Mi lenne a családod címerén?
+p|oroszlán=bátorság;könyv=tudás;búzakalász=földművelés;galamb=béke
+v|Milyen alakú legtöbbször a címer?|pajzs;kör alakú óra;háromszög
+@t2
+S|Műsorfajták|Csoportosít.|Híradó, mesefilm, ismeretterjesztő, reklám, sport.|Melyikből lehet a legtöbbet tanulni?
+c|Ismeretterjesztő vagy szórakoztató?|ismeretterjesztő:film a bálnákról,műsor a vulkánokról;szórakoztató:rajzfilm,vetélkedő
+p|híradó=friss hírek;időjárás-jelentés=milyen idő lesz;reklám=vásárlásra biztat
+S|Reklámtrükkök|Felismeri őket.|A reklámhamburger szebb, mint a valódi. Vidám zene, boldog család: hogy jó érzésed legyen.|Melyik reklám dalát tudod?
+i|A reklámban szebbnek mutatják a terméket+;A reklám mindig a teljes igazat mondja-;A gyerekeknek szóló reklám is vásárlásra biztat+
+v|Miért van a joghurtos dobozon rajzfilmfigura?|hogy a gyerek megkívánja;hogy egészségesebb legyen;véletlenül
+S|Biztonság a neten|Szabályokat alkalmaz.|Nem adok meg nevet, címet. Jelszó titkos. Ha furcsa üzenet jön, szólok.|Kinek mondhatod el a jelszavad?
+v|Egy ismeretlen a játékban a címedet kéri. Mit teszel?|nem írom meg, és szólok egy felnőttnek;megírom;meghívom
+c|Megoszthatom vagy nem?|megoszthatom:a kedvenc állatom,egy rajzom;nem oszthatom meg:lakcímem,jelszavam,iskolám neve
+@t3
+S|Nézőpont|Alulról, felülről fényképez.|Alulról a kutya óriásnak látszik, felülről kicsinek.|Honnan fényképeznél egy tornyot, hogy magasnak lássék?
+v|Azt szeretnéd, hogy a hős hatalmasnak lássék. Honnan nézed?|alulról;felülről;hátulról
+c|Nagynak vagy kicsinek mutatja?|nagynak:alulnézet,nagyon közelről;kicsinek:felülnézet,nagyon messziről
+S|Fő- és mellékszereplő|Azonosítja őket.|Főszereplő: vele történik a legtöbb. Mellékszereplő: segíti vagy akadályozza.|Ki a főszereplő a kedvenc mesédben?
+p|főszereplő=róla szól a történet;segítő=vele tart a bajban;ellenfél=akadályozza
+o|bevezetés;bonyodalom;legizgalmasabb rész;megoldás
+S|Fény és hangulat|Fényt választ.|Alulról világító lámpa: ijesztő. Lágy napfény: barátságos.|Milyen fény kell egy kísértethistóriához?
+c|Barátságos vagy ijesztő?|barátságos:reggeli napfény,gyertya az asztalon;ijesztő:alulról világító lámpa,villámlás
+v|Miért sötét az izgalmas jelenet?|mert nem látjuk, mi jön;mert elromlott a lámpa;mert spórolnak
+@t4
+S|Csomagolás|Tervez dobozt.|Véd, tájékoztat, tetszetős. A tojástartó nem véletlenül rekeszes.|Milyen csomagolást terveznél egy tányérnak?
+p|tojástartó=rekeszek védik;üvegpalack=visszaváltható;papírdoboz=összehajtható
+v|Mi a csomagolás első feladata?|megvédeni, ami benne van;csillogni;drágának lenni
+S|Használati tárgy vagy dísz?|Megkülönbözteti.|A festett tányér a falon: dísztárgy. Ugyanaz az asztalon: használati tárgy.|Van otthon ilyen tárgyatok?
+c|Használati vagy dísztárgy?|használati:kanál,vödör,szék;dísz:porcelán balerina,falikép
+i|Egy tárgy lehet szép és hasznos is+;A dísztárggyal mosogatunk-;A fazekas agyagból dolgozik+
+S|Vizuális ritmus|Mintasort tervez.|Hullám–pont–hullám–pont a cserépkorsó szélén. Ismétlés = ritmus.|Milyen mintasort tennél egy korsóra?
+v|Mitől lesz ritmusa a mintának?|az ismétlődéstől;a zenétől;a mérettől
+tukor|—
+@t5
+S|Nézetek|Felismer elöl-, oldal-, felülnézetet.|Autó: oldalról két kerék látszik, elölről lámpák, felülről a tető.|Hány kereke látszik az autónak oldalról?
+nezet|irany: elol
+v|Honnan látszik a ház teteje a legjobban?|felülről;oldalról;alulról
+S|Alaprajz|Olvas alaprajzot.|A fal vastag vonal, az ajtó negyedkör, az ablak keskeny téglalap.|Rajzold le a szobád alaprajzát!
+alaprajz|kor: 4
+p|vastag vonal=fal;negyedkör=nyíló ajtó;téglalap négy lábbal=asztal
+S|Település|Falut, várost hasonlít.|Falu: kertes házak, egy főutca. Város: emeletes házak, villamos, sok bolt.|Mit terveznél a lakóhelyedre?
+c|Falu vagy város?|falu:baromfiudvar,egy főutca;város:metró,bevásárlóközpont,felhőkarcoló
+o|főtér;utak;házak;park és játszótér
+#4
+@t0
+S|Alak mozgásban|Pálcikavázzal indul.|Először pálcikaember: futó, ugró. Aztán „ráhúzom” a testet és a ruhát.|Hogyan áll a keze a futónak?
+o|pálcikaváz;ízületek helye;a test formája;ruha és arc
+v|A futó ember karja:|be van hajlítva, ellentétesen a lábbal;le van ragasztva;fölfelé áll
+S|Színhangulat|Színnel fejez ki érzést.|Kék kép: hideg, magányos. Sárga: vidám. Csontváry fáin izzik a fény.|Milyen színű volna a mérgesség?
+szinkor|szin: piros
+p|kék árnyalatok=nyugodt vagy szomorú;élénk sárga=vidám;fekete és vörös=feszült
+S|Montázs|Meglepő képet épít.|Halfejű ember, almafán növő cipő: két kép egyesítve új gondolatot ad.|Mit raknál össze két állatból?
+v|Mi a montázs?|különböző képrészletekből összeállított új kép;egy ecset;keretezés
+i|A montázshoz régi újságok jók+;A montázsban lehetetlen dolog is lehet+;A montázst csak festeni lehet-
+@t1
+S|Piktogramrendszer|Egységes jeleket tervez.|Az olimpiai sportjelek egyforma vastag vonalból állnak, mégis felismerhetők.|Rajzolj jelet az úszáshoz!
+v|Miért jó az egyszerű jel a repülőtéren?|mert minden nyelven érthető;mert olcsó;mert színes
+c|Jó piktogram vagy nem?|jó:egyszerű,messziről látszik;nem jó:tele apró szöveggel,halvány
+S|Befolyásoló kép|Felismeri a meggyőzést.|Plakát: kisgyerek és kutya: „Fogadj örökbe!” Az érzelmeinkre hat.|Milyen kép győzne meg téged?
+o|Megnézem a képet.;Megfigyelem, mit érzek.;Megkeresem, ki üzen.;Eldöntöm, egyetértek-e.
+p|kiskutya szomorú szemmel=örökbefogadás;füstölgő gyár=környezetvédelem;mosolygó sportoló=sportolj
+S|Idővonal rajzban|Időt ábrázol.|Egy fa négy évszakban egy lapon. Vagy: baba, gyerek, felnőtt egymás mellett.|Hogyan rajzolnád le a napodat?
+o|rügy;virág;gyümölcs;kopasz ág
+v|Hogyan mutatod meg, hogy telik az idő?|egymás utáni képekkel;egyetlen vonallal;sehogy
+@t2
+S|Hogyan készül a műsor?|Ismeri a szerepeket.|Forgatókönyvíró, rendező, operatőr, vágó. A vágó rakja össze a jeleneteket.|Melyik lennél szívesen?
+p|operatőr=kezeli a kamerát;rendező=irányít;vágó=összeállítja a jeleneteket;színész=játszik
+o|forgatókönyv;forgatás;vágás;bemutató
+S|Hír vagy álhír?|Ellenőriz.|„Háromfejű macska a Balatonnál!” Ki írta? Van másutt is? Gyanús a fotó?|Mit tennél, ha ilyet olvasnál?
+c|Gyanús vagy megbízható?|gyanús:nincs szerző,csupa nagybetűs cím;megbízható:megnevezi a forrást,több helyen olvasható
+v|Hihetetlen hírt olvasol. Mit teszel először?|megnézem, írja-e más megbízható oldal is;továbbküldöm;elhiszem
+S|Médianapló|Számolja az idejét.|Hétfő: 40 perc mese, 30 perc játék = 70 perc. Mennyi a hét?|Mennyi volt a tegnapi képernyőidőd?
+v|30 perc játék és 45 perc film. Összesen:|75 perc;65 perc;15 perc
+i|Alvás előtt jobb kikapcsolni a képernyőt+;A képernyőidő a mozgásra szánt időből is elvesz+;Minél több képernyő, annál jobb-
+@t3
+S|Plánok|Megnevezi a képkivágást.|Totál: egész táj. Kistotál: egész alak. Közeli: arc.|Melyik mutatja legjobban a félelmet?
+p|totál=az egész táj;egész alakos kép=tetőtől talpig;közeli=az arc
+v|A könnycseppet melyik kép mutatja meg?|a közeli;a totál;a felülnézet
+S|Történet hat képben|Megtervez egy képes forgatókönyvet.|1. hol vagyunk, 2. ki ő, 3. baj, 4. próbálkozás, 5. megoldás, 6. vége.|Mi legyen a baj a te történetedben?
+o|Hol vagyunk?;Ki a főszereplő?;Mi a baj?;Hogyan próbálja megoldani?;Mi lesz a vége?
+v|Melyik kép kerül az elejére?|amelyik megmutatja, hol vagyunk és ki a szereplő;a megoldás;a vége felirat
+S|Hang, zene, csend|Hatást tervez hanggal.|A csend is hatás: mielőtt megijedünk, elnémul a zene.|Hol tennél csendet a filmedbe?
+c|Feszült vagy vidám?|feszült:csend és lépések,mély, lassú zene;vidám:madárcsicsergés,gyors furulya
+v|Mitől ijedünk meg a filmben?|csend után hirtelen hangtól;a cím betűitől;a színes ruhától
+@t4
+S|Tervezés lépésről lépésre|Ismeri a tervező útját.|Kérdés: kinek készül? Ötletek → vázlat → modell → kipróbálás → javítás.|Mit találnál ki a nagymamádnak?
+o|Kinek készül?;Ötleteket gyűjtök.;Vázlatot rajzolok.;Modellt készítek.;Kipróbálom és javítom.
+v|Miért készítünk modellt?|hogy kipróbáljuk, működik-e;hogy eldobjuk;hogy ne kelljen rajzolni
+S|Kézműves mesterségek|Párosítja mestert és anyagot.|Fazekas: agyag. Szövő: fonal. Kovács: vas. Kosárfonó: vessző.|Melyiket próbálnád ki?
+p|fazekas=agyag;kovács=vas;takács=fonal;kosárfonó=vessző
+c|Mester vagy eszköz?|mester:fazekas,kovács,takács;eszköz:korong,kalapács,szövőszék
+S|Formaegyszerűsítés|Állatból mintát készít.|Madár → pár ív. A hímzett madár sem fotó: mégis tudjuk, hogy madár.|Hogyan egyszerűsítenél egy halat?
+o|Lerajzolom a madarat.;Elhagyom az apró részleteket.;Marad pár fő vonal.;Ismétlem mintának.
+i|Az egyszerű minta könnyebben ismételhető+;Minden tollat meg kell rajzolni-;A népművészetben sok az egyszerűsített madár és virág+
+@t5
+S|Magyarország híres épületei|Felismeri őket.|Országház, Halászbástya, Hollókő, egri vár, pannonhalmi apátság.|Melyikben jártál?
+p|Országház=Budapest, Duna-part;Hollókő=ófalu, világörökség;egri vár=Dobó István;Pannonhalma=ezeréves apátság
+v|Melyik falu ófaluja világörökség?|Hollókő;Siófok;Gyula
+S|Alaprajz mérettel|Egyszerű léptéket használ.|1 kocka = 1 lépés. A szobám 5 lépés hosszú: 5 kocka.|Hány lépés a szobád?
+alaprajz|kor: 5
+v|1 kocka = 1 méter. A szoba 4 kocka hosszú. Mennyi a valóságban?|4 méter;4 cm;40 méter
+S|Zöld város|Tervez élhető teret.|Fák, padok, bicikliút, játszótér, kuka. Mindenkinek jó: kerekesszékkel is járható.|Mit tennél a főtérre?
+c|Jobbá teszi a teret vagy rontja?|jobbá teszi:fák,padok,akadálymentes járda;rontja:szemét,csupa parkoló
+o|Megnézem, mi hiányzik.;Megkérdezem a lakókat.;Vázlatot rajzolok.;Megépítem modellben.

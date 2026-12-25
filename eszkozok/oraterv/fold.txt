@@ -1,0 +1,242 @@
+#7
+@t0
+S|Szélességi és hosszúsági körök|Tudja: az Egyenlítő és a kezdő hosszúsági kör a két kiindulás.|Egyenlítő: 0° szélesség. Greenwich: 0° hosszúság. Budapest kb. é. sz. 47,5°, k. h. 19°.|Északra vagy délre van Budapest az Egyenlítőtől?
+p|Egyenlítő=0° szélesség;Északi-sark=90° északi szélesség;kezdő hosszúsági kör=Greenwich;Ráktérítő=kb. 23,5° északi szélesség
+v|Mit mutat az „é. sz. 47°”?|az Egyenlítőtől északra 47 fokra vagyunk;keletre 47 fokra;47 kilométert
+S|Helymeghatározás|Fokhálózat alapján megtalál egy helyet.|Olvasd le előbb a szélességet, utána a hosszúságot: é. sz. 40°, ny. h. 74° – New York.|Melyik félgömbön van a d. sz. 34°, k. h. 151° (Sydney)?
+o|Megkeresem a szélességi kört.;Megkeresem a hosszúsági kört.;Megnézem, hol metszik egymást.;Leolvasom, mi van ott.
+v|Sydney: d. sz. 34°, k. h. 151°. Hol van?|a déli és a keleti félgömbön;az északi és a keleti félgömbön;a déli és a nyugati félgömbön
+S|Világtájak|Meghatározza a fő- és mellékvilágtájakat.|A térképen fent van észak. Észak és kelet között: északkelet. Pécs Budapesttől délnyugatra van.|Merre van Debrecen Budapesttől?
+p|fent=észak;jobbra=kelet;lent=dél;balra=nyugat
+v|Észak és nyugat között van:|északnyugat;délkelet;északkelet
+S|Méretarány|Kiszámolja a valódi távolságot.|1 : 100 000 azt jelenti: 1 cm a térképen 100 000 cm = 1 km a valóságban. 4 cm = 4 km.|1 : 50 000 méretaránynál 2 cm hány km?
+terkep|lepes: 5, kockak: 6
+v|1 : 100 000 a méretarány. 7 cm a térképen a valóságban:|7 km;70 km;700 m
+S|Szintvonalak|Leolvassa a magasságot és a lejtő meredekségét.|A szintvonal az azonos magasságú pontokat köti össze. Ahol sűrűn vannak, meredek a lejtő; ahol ritkán, lankás.|Hol mennél fel könnyebben: ahol sűrűek vagy ahol ritkák a szintvonalak?
+v|Mit jelentenek a sűrű szintvonalak?|meredek lejtőt;síkságot;tavat
+c|Meredek vagy lankás?|meredek:sűrű szintvonalak,sziklafal;lankás:ritka szintvonalak,alföldi rét
+@t1
+S|Mi az érték?|Megkülönbözteti a természeti és kulturális értéket.|Öreg fa, forrás, védett rét: természeti. Templom, népszokás, helyi étel, régi ház: kulturális.|Mi a kedvenc helyed a lakóhelyeden, és melyik fajta érték?
+c|Természeti vagy kulturális érték?|természeti:öreg tölgyfa,forrás,védett rét;kulturális:templom,népdal,helyi étel
+v|A település híres pogácsája:|kulturális érték;természeti érték;egyik sem
+S|Hol lakom? A táj|Leírja lakóhelye fekvését: táj, felszín, víz.|„Dombok közt, egy patak völgyében, 200 m magasan.” Pár mondat elég, ha konkrét.|Milyen a felszín, ahol laksz: sík, dombos vagy hegyes?
+o|Megkeresem a térképen a lakóhelyemet.;Megnézem, melyik tájon fekszik.;Leolvasom a tengerszint feletti magasságát.;Megkeresem a legközelebbi folyót vagy tavat.
+i|A tengerszint feletti magasság leolvasható a térképről+;Minden település folyó mellett van-;A település neve gyakran elárul valamit a múltjáról+
+S|A település múltja|Kérdez és forrást keres.|Régi fényképek, címer, utcanevek, idős szomszéd. Jó kérdés: „Mi volt itt, amikor ön gyerek volt?”|Kit kérdeznél meg, és mit?
+c|Nyitott vagy zárt kérdés?|nyitott:Hogyan éltek akkor?,Miért változott meg a főtér?;zárt:Volt itt vasút?,Itt született?
+v|Melyik forrás a legmegbízhatóbb egy régi esemény évszámához?|a levéltári irat vagy helytörténeti könyv;egy névtelen hozzászólás;egy tréfás videó
+S|Értéktár készítése|Összeállít egy adatlapot egy értékről.|Név, hely, fénykép, miért fontos, ki védi. Például: „Szent István-kút – 1896 – a régi piactér emléke.”|Melyik értéket választanád elsőnek?
+o|Kiválasztok egy értéket.;Adatokat gyűjtök róla.;Lefényképezem.;Leírom, miért fontos.;Bemutatom az osztálynak.
+i|A leírásban megjelölöm a forrást+;Más képét engedély nélkül közzétehetem-;Az értéktárba helyi étel is kerülhet+
+S|Hogyan óvjuk?|Javaslatot tesz egy érték megőrzésére.|Tábla, takarítás, bemutató nap, védetté nyilvánítás. A „látogatás is terhel”: ösvény, szemetes kell.|Mit tennél, ha szemetes volna a forrás környéke?
+okozat|párok: [[„szemét kerül a forrásba”,„ihatatlanná válik a víz”],[„tábla mutatja be a régi házat”,„többen értik meg az értékét”],[„senki nem javítja a tetőt”,„beázik és tönkremegy az épület”]]
+v|Mi segít legtöbbet egy régi szokás megőrzésében?|ha a fiatalok is megtanulják és gyakorolják;ha bezárják egy fiókba;ha elfelejtik
+@t2
+S|Hazánk fekvése|Elmondja: Közép-Európa, Kárpát-medence, hét szomszéd.|Szomszédaink: Szlovákia, Ukrajna, Románia, Szerbia, Horvátország, Szlovénia, Ausztria. Tengerpartunk nincs.|Melyik szomszédunk van északra?
+v|Hány országgal határos Magyarország?|héttel;öttel;kilenccel
+p|Szlovákia=észak;Románia=kelet;Szerbia=dél;Ausztria=nyugat
+S|Medencejelleg|Megmagyarázza, mit jelent a medence.|A Kárpátok, az Alpok és a Dinári-hegység veszik körül. A folyók a peremről a medence közepe felé tartanak.|Miért folynak a folyóink az Alföld felé?
+i|Az ország kétharmada 200 m-nél alacsonyabban fekszik+;Legmagasabb pontunk a Kékestető, 1014 m+;A Balaton a legmagasabban fekvő tájunk-
+okozat|párok: [[„hegyek vesznek körül minket”,„a folyók a medence közepe felé tartanak”],[„a hegyek felfogják a csapadékot”,„a medence közepe szárazabb”],[„kicsi a lejtés az Alföldön”,„lassan folynak a folyók”]]
+S|Éghajlatunk|Jellemzi a kontinentális éghajlatot, olvas diagramot.|Négy évszak, meleg nyár, hideg tél. Évi középhőmérséklet kb. 10–11 °C, csapadék 500–800 mm; nyugaton több, az Alföld közepén kevesebb.|Hol esik kevesebb eső: Szombathelyen vagy Szolnokon?
+v|Hol a legkevesebb a csapadék?|az Alföld középső részén;a nyugati határszélen;a hegyekben
+v|A januári középhőmérséklet −2 °C, a júliusi 21 °C. Az évi közepes hőingás:|23 °C;19 °C;21 °C
+S|Folyóink és tavaink|Megnevezi a Dunát, Tiszát, Drávát, Balatont.|Vízjárás: a vízszint változása. A Duna két árhulláma: kora tavasszal a jeges ár, nyár elején a zöldár (alpi hóolvadás és eső).|Mitől árad a Duna júniusban?
+p|Duna=legnagyobb folyónk;Tisza=az Alföld nagy folyója;Balaton=Közép-Európa legnagyobb tava;Hévízi-tó=meleg vizű gyógytó
+v|Mi a vízjárás?|a folyó vízszintjének ingadozása az év során;a folyó hossza;a hajók száma
+S|Folyószabályozás és talaj|Mérlegeli a Tisza-szabályozás hatását.|A 19. században átvágták a kanyarokat, gátakat építettek (Széchenyi, Vásárhelyi): kevesebb árvíz, több szántó, de gyorsabb árhullám és szárazabb, helyenként szikes talaj.|Mondj egy jót és egy rosszat a szabályozásról!
+okozat|párok: [[„átvágták a Tisza kanyarjait”,„rövidebb és gyorsabb lett a folyó”],[„gátakat építettek”,„szántóföldek lettek az ártérből”],[„elmaradt a rendszeres elöntés”,„szárazabbá vált a táj”]]
+i|A csernozjom (feketeföld) nagyon termékeny+;A futóhomok kiváló búzaföld-;A szikes talaj sok sót tartalmaz+
+@t3
+S|Az Alföld arca|Leírja a felszínét és keletkezését.|Tökéletesnek látszó síkság: folyók hordaléka töltötte fel, a szél homokot és löszt rakott rá.|Miért ilyen sík az Alföld?
+o|A terület lesüllyedt.;Tenger, majd tó borította.;A folyók hordalékkal töltötték fel.;A szél homokot és löszt halmozott rá.
+i|Az Alföld a legnagyobb tájunk+;Az Alföldet folyók töltötték fel+;Az Alföldön van a legmagasabb hegyünk-
+S|Az Alföld részei|Párosítja a tájakat és jellegzetességüket.|Hortobágy: puszta. Kiskunság (Duna–Tisza köze): homok, tanyák. Hajdúság: löszös, termékeny. Nyírség: homok, alma.|Hol legel a szürkemarha?
+p|Hortobágy=szikes puszta, legelő;Hajdúság=termékeny löszhát;Nyírség=homok, almáskertek;Duna–Tisza köze=homokhátság, tanyák
+v|Melyik táj híres az almáról?|a Nyírség;a Hortobágy;a Bükk
+S|Gazdálkodás|Összekapcsolja a talajt és a termést.|Feketeföld: búza, kukorica. Homok: szőlő, gyümölcs. Szikes: legelő, juh. Makó: hagyma; Kalocsa, Szeged: paprika.|Mit termesztenél homokos talajon?
+p|Makó=hagyma;Kalocsa=fűszerpaprika;Kecskemét=barack;Szabolcs=alma
+okozat|párok: [[„sok a napsütés”,„beérik a paprika és a dinnye”],[„szikes a talaj”,„inkább legeltetnek rajta”],[„kevés az eső”,„öntözni kell”]]
+S|Tanyavilág|Elmondja, miért alakult ki, és milyen ma az élet ott.|A török kor után nagy határú mezővárosok maradtak; az emberek a földjük mellett építettek házat. Ma: csend, de messze az iskola, a bolt.|Miben lehet nehéz a tanyán?
+c|A tanyasi élet előnye vagy nehézsége?|előny:csend és tiszta levegő,sok hely az állatoknak;nehézség:messze az iskola,sáros út télen
+v|Miért költöztek ki az emberek a tanyákra?|hogy közel legyenek a megművelt földjükhöz;a tenger miatt;a bányák miatt
+S|A Kisalföld|Összeveti az Alfölddel.|A Duna, a Rába töltötte fel, csapadékosabb, fejlett ipara van: Győr autógyára. Szigetköz: vízivilág; Fertő tó: világörökség.|Miben más, mint az Alföld?
+c|Alföld vagy Kisalföld?|Alföld:Hortobágy,Debrecen,Szeged;Kisalföld:Győr,Szigetköz,Mosonmagyaróvár
+i|A Kisalföld a Dunántúl északnyugati részén van+;Győr a Tisza partján fekszik-;A Kisalföld csapadékosabb az Alföldnél+
+@t4
+S|Dombság vagy hegység?|Magasság alapján eldönti.|Síkság 0–200 m, dombság 200–500 m, középhegység 500–1500 m. A Kékes 1014 m.|Mi a 300 m magas Zselic?
+v|Egy vidék 200–500 m magas, lankás. Ez:|dombság;síkság;magashegység
+p|síkság=0–200 m;dombság=200–500 m;középhegység=500–1500 m
+S|Dunántúli-középhegység|Megnevezi a részeit és kőzeteit.|Bakony, Vértes, Gerecse, Pilis: mészkő és dolomit. A Bakonyban bauxitot bányásztak. A Balaton-felvidék tanúhegye a Badacsony: bazalt.|Milyen kőzet a Badacsony?
+c|Mészkő/dolomit vagy vulkáni?|mészkő és dolomit:Bakony,Vértes,Pilis;vulkáni:Badacsony,Szent György-hegy
+i|A Badacsony bazaltból áll+;A mészkőhegységben gyakoriak a barlangok+;A Bakony az Alföldön van-
+S|Északi-középhegység|Megnevezi a tagjait nyugatról keletre.|Börzsöny, Cserhát, Mátra, Bükk, Zempléni-hegység. Vulkáni: Börzsöny, Mátra, Zemplén. Mészkő: Bükk.|Melyikben van a Kékes?
+o|Börzsöny;Cserhát;Mátra;Bükk;Zempléni-hegység
+p|Mátra=Kékestető;Bükk=mészkőfennsík, lipicai ménes;Zempléni-hegység=Tokaj közelében;Börzsöny=a Dunakanyarnál
+S|Karsztvidék|Sorba rakja a cseppkő keletkezését.|A szén-dioxidos esővíz oldja a mészkövet; a barlangban a víz lecsöppen, a mészkő kiválik. Aggtelek: Baradla-barlang, világörökség.|Honnan lóg a függőcseppkő?
+o|Az esővíz szén-dioxidot vesz fel.;Feloldja a mészkövet a repedésekben.;Barlang keletkezik.;A lecsöppenő vízből mészkő válik ki.;Cseppkő nő.
+v|Hogyan növekszik a függőcseppkő?|fentről lefelé, nagyon lassan;lentről fölfelé, egy nap alatt;oldalra
+S|Dombvidékek, turizmus|Ismeri a Dunántúli-dombságot, az Alpokalját, és egy útitervet készít.|Zala, Somogy, Tolna, Baranya dombjai, köztük a Mecsek (Pécs). Alpokalja: Kőszeg, Írott-kő (kb. 880 m), a legcsapadékosabb vidék.|Mit néznél meg Pécs környékén?
+p|Mecsek=Pécs;Alpokalja=Kőszeg;Villány=bor;Aggtelek=cseppkőbarlang
+i|Az Alpokalja kapja a legtöbb csapadékot+;A Mecsek az Északi-középhegység része-;Tokaj-hegyalja világörökség+
+@t5
+S|Népességünk|Olvas korfát, érti a természetes fogyást.|Kb. 9,5 millióan élünk itt. Természetes fogyás: többen halnak meg, mint ahányan születnek. Az öregedő társadalom korfája alul keskeny.|Mit jelent, ha a korfa alul keskeny?
+v|1000 lakosra 9 születés és 13 halálozás jut. Ez:|természetes fogyás;természetes szaporodás;bevándorlás
+okozat|párok: [[„kevés gyerek születik”,„öregszik a társadalom”],[„sok az idős ember”,„több orvosra és ápolóra van szükség”],[„sok fiatal elköltözik a faluból”,„bezárhat az iskola”]]
+S|Falu és város|Összeveti őket, ismeri a közigazgatást.|19 vármegye + Budapest. Vármegyeszékhely: pl. Zala – Zalaegerszeg. Városban több munkahely, kórház; faluban nagyobb kert, csend.|Mi a te vármegyéd székhelye?
+p|Zala=Zalaegerszeg;Heves=Eger;Baranya=Pécs;Békés=Békéscsaba
+v|Hány vármegyéje van Magyarországnak Budapesten kívül?|19;12;25
+S|Nemzetiségeink|Megnevez néhányat, tiszteli őket.|13 elismert nemzetiség: roma, német, szlovák, horvát, román, szerb és mások. Saját iskola, tánc, étel, kétnyelvű tábla.|Milyen nemzetiség él a környékeden?
+i|Magyarországon 13 elismert nemzetiség él+;A nemzetiségeknek joguk van a saját nyelvükhöz+;Minden nemzetiségi egy faluban lakik-
+v|Miért van néhány településen kétnyelvű helységnévtábla?|mert nemzetiségi közösség él ott;díszítésből;tévedésből
+S|Gazdaság és közlekedés|Érti: ipar, szolgáltatás, tranzitforgalom, területi különbség.|Járműipar: Győr, Kecskemét, Debrecen. Az utak nagy része Budapesten át fut. Tranzit: más ország áruja csak átmegy rajtunk.|Miért jön hozzánk ennyi kamion?
+c|Mezőgazdaság, ipar vagy szolgáltatás?|mezőgazdaság:búzatermesztés,juhtartás;ipar:autógyártás,gyógyszergyártás;szolgáltatás:szálloda,fodrász,iskola
+v|Mi a tranzitforgalom?|az áru vagy utas csak áthalad az országon;belföldi kirándulás;az iskolabusz
+S|Hungarikumok|Felsorol néhányat, és megindokolja, mitől az.|Pálinka, tokaji aszú, Pick szalámi, matyó hímzés, halasi csipke. Egyedi, magyar, minőségi.|Melyiket vinnéd ajándékba egy spanyol családnak?
+c|Hungarikum vagy nem?|hungarikum:tokaji aszú,matyó hímzés,halasi csipke;nem az:pizza,croissant
+i|A hungarikumok listáját bizottság állítja össze+;Minden finom étel hungarikum-;A táncházmódszer is hungarikum+
+@t6
+S|A Kárpát-medence|Megnevezi a határoló hegységeket és nagy tájait.|Északnyugati-, Északkeleti-, Keleti- és Déli-Kárpátok. Belül: Alföld, Kisalföld, Erdélyi-medence. Ma több ország osztozik rajta.|Melyik hegység van keleten?
+i|A Kárpát-medencét hegyek veszik körül+;Az egész Kárpát-medence Magyarország területe ma-;Az Erdélyi-medence a része+
+v|Melyik ma nem Magyarország része?|az Erdélyi-medence;a Kisalföld déli része;a Hortobágy
+S|Erdély és a Székelyföld|Megnevez városokat, tájakat.|Ma Románia része. Kolozsvár, Marosvásárhely, Csíkszereda. Hargita, Szent Anna-tó (vulkáni krátertó), székelykapu.|Mi különleges a Szent Anna-tóban?
+p|Kolozsvár=Erdély nagyvárosa;Szent Anna-tó=vulkáni krátertó;székelykapu=faragott díszes kapu;Parajd=sóbánya
+v|Melyik országhoz tartozik ma Erdély?|Romániához;Szlovákiához;Szerbiához
+S|Felvidék és Kárpátalja|Elhelyezi őket, városokat mond.|Felvidék: ma Szlovákia – Pozsony, Kassa, Komárom; Magas-Tátra (Gerlachfalvi-csúcs, 2655 m). Kárpátalja: ma Ukrajna – Ungvár, Munkács, Beregszász.|Hol van a Magas-Tátra?
+c|Felvidék vagy Kárpátalja?|Felvidék:Pozsony,Kassa,Komárom;Kárpátalja:Ungvár,Munkács,Beregszász
+v|Melyik országhoz tartozik ma Kárpátalja?|Ukrajnához;Lengyelországhoz;Ausztriához
+S|Délvidék és Őrvidék|Elhelyezi őket.|Délvidék (Vajdaság): ma nagyrészt Szerbia – Szabadka, Újvidék; sík, termékeny. Őrvidék (Burgenland): Ausztria – Kismarton.|Melyik táj hasonlít az Alföldre?
+p|Vajdaság=Szerbia;Erdély=Románia;Felvidék=Szlovákia;Őrvidék=Ausztria
+i|A Vajdaság termékeny síkság+;Szabadka a Tátrában van-;Szabadkán magyarok is élnek+
+S|Népek együtt|Érti a trianoni békeszerződés hatását, a kisebbség és az autonómia fogalmát.|1920-ban Magyarország elvesztette területe kb. kétharmadát; sok magyar határon túlra került. Kisebbség: egy országban kevesebben vannak. Autonómia: önkormányzás a saját ügyekben.|Mi segít egy kisebbségnek megőrizni a nyelvét?
+okozat|párok: [[„1920-ban új határokat húztak”,„sok magyar egy másik országban találta magát”],[„van anyanyelvi iskola”,„a gyerekek megtanulnak magyarul írni”],[„sok fiatal külföldre költözik”,„csökken a helyi közösség”]]
+v|Mi az autonómia?|egy közösség maga dönthet bizonyos ügyeiben;háború;új pénznem
+#8
+@t0
+S|Európa helye|Elhelyezi, megnevezi a határait.|Északon a Jeges-tenger, nyugaton az Atlanti-óceán, délen a Földközi-tenger, keleten az Urál. A második legkisebb kontinens.|Mi választja el Európát Ázsiától?
+p|észak=Jeges-tenger;nyugat=Atlanti-óceán;dél=Földközi-tenger;kelet=Urál hegység
+v|Melyik hegység Európa és Ázsia hagyományos határa?|az Urál;az Alpok;a Pireneusok
+S|Partok|Megkülönbözteti a tagolt és tagolatlan partot, a fjordot, a deltát.|Norvégia: fjordok – gleccser vájta, tenger öntötte el. Duna-delta: a folyó hordalékot rak le. A Temze: tölcsértorkolat.|Hogyan keletkezett a fjord?
+p|fjord=gleccser vájta mély öböl;delta=hordalékból épült, ágakra szakadó torkolat;tölcsértorkolat=az árapály kiszélesíti;félsziget=három oldalról víz veszi körül
+o|A gleccser mély völgyet váj.;A jég elolvad.;Megemelkedik a tenger szintje.;A tenger elönti a völgyet: fjord.
+S|Hegységek és síkságok|Megkülönbözteti az öreg és a fiatal hegységeket.|Alpok: fiatal, magas, csipkés (Mont Blanc kb. 4806 m). Skandináv-hegység, Urál: öreg, lekopott. Kelet-európai-síkság: hatalmas.|Miért lekopottabb az Urál?
+c|Fiatal vagy öreg hegység?|fiatal:Alpok,Pireneusok,Kárpátok;öreg:Urál,Skandináv-hegység
+v|Miért alacsonyabbak az öreg hegységek?|évmilliók alatt lepusztultak;az emberek lehordták;elsüllyedtek a tengerben
+S|A jég nyomában|Tudja, mit alakított a jégkorszak.|Finnország tavai, a morénadombok, az U alakú völgyek a gleccserek munkája.|Honnan vannak Finnország tavai?
+i|A gleccser U alakú völgyet váj+;A gleccser lassan mozgó jég+;A jégkorszakban egész Európa sivatag volt-
+okozat|párok: [[„a jég mélyedéseket vájt”,„tavak keletkeztek Finnországban”],[„melegszik az éghajlat”,„visszahúzódnak az alpi gleccserek”],[„a gleccser törmeléket tolt maga előtt”,„morénadombok maradtak”]]
+S|Éghajlatok|Megkülönbözteti: óceáni, kontinentális, mediterrán.|Óceáni: enyhe tél, hűvös nyár, egész évben eső (Írország). Kontinentális: nagy hőingás (Ukrajna). Mediterrán: száraz, forró nyár, enyhe, esős tél (Görögország).|Miért enyhe a tél Írországban?
+p|óceáni=kis hőingás, sok eső;kontinentális=hideg tél, meleg nyár;mediterrán=száraz nyár, esős tél
+v|Mi melegíti Nyugat-Európa partjait télen?|az Észak-atlanti-áramlás;az Alpok;a Duna
+@t1
+S|Az Európai Unió|Tudja a célját, tagságunkat, intézményt mond.|27 tagállam. Magyarország 2004-ben lépett be. Szabad utazás, munka, áru. Az euró közös pénz, de nem mindenütt (nálunk forint).|Miben könnyíti meg az EU az utazást?
+v|Mikor lett Magyarország az EU tagja?|2004-ben;1989-ben;2014-ben
+i|Az EU-nak 27 tagállama van+;Minden EU-tagország eurót használ-;EU-polgárként más tagállamban is dolgozhatsz+
+S|Nyugat-Európa gazdasága|Érti a „kék banán” és az agglomeráció fogalmát.|Az Angliától Észak-Olaszországig húzódó sűrűn lakott, fejlett sáv a „kék banán”. Agglomeráció: a nagyváros és a vele összenőtt települések (Párizs, London).|Miért költöznek ide a fiatalok?
+v|Mi az agglomeráció?|egy nagyváros és a vele szorosan összekapcsolódó települések;egy falu;egy erdő
+okozat|párok: [[„sok a jól fizető állás”,„vendégmunkások érkeznek”],[„nagyon sokan költöznek a városba”,„drágulnak a lakások”],[„sok pénz jut kutatásra”,„új találmányok születnek”]]
+S|Hollandia: föld a tengerből|Megmagyarázza a poldert és a gátakat.|Az ország kb. negyede a tengerszint alatt van. Gát, szivattyú, csatorna: így lesz polder. Tulipán, tejtermék, Rotterdam kikötője.|Mire kellettek a szélmalmok?
+o|Gátat építenek a sekély víz köré.;Kiszivattyúzzák a vizet.;Csatornákat ásnak.;A sós talajt javítják.;Megművelik a földet.
+v|Mi a polder?|a tengertől elhódított, gáttal védett föld;egy sajtfajta;egy hajó
+S|A Brit-szigetek és Franciaország|Összeveti két ország jellemzőit.|Egyesült Királyság: óceáni éghajlat, London pénzügyi központ, 2020-ban kilépett az EU-ból. Franciaország: sokféle táj, bor, sajt, sok atomerőmű, turizmus.|Mi a különbség Anglia és az Egyesült Királyság között?
+c|Egyesült Királyság vagy Franciaország?|Egyesült Királyság:Temze,Edinburgh,Skócia;Franciaország:Szajna,Marseille,Provence
+i|Az Egyesült Királyság 2020-ban kilépett az EU-ból+;Skócia Franciaország része-;Franciaország a világ egyik leglátogatottabb országa+
+S|Észak-Európa|Jellemzi a skandináv országokat.|Kevés ember, magas életszínvonal. Norvégia: olaj, hal, vízenergia. Svédország: fa, vasérc. Finnország: tavak, erdő. Izland: vulkánok, gejzírek, hőenergia.|Miből van sok áram Norvégiában?
+p|Norvégia=fjordok, kőolaj, halászat;Svédország=vasérc, faipar;Finnország=ezer tó országa;Izland=gejzírek, vulkánok
+v|Mivel fűtenek sok izlandi házat?|a föld hőjével (geotermikus energiával);barnaszénnel;napelemmel
+@t2
+S|Dél-Európa természete|Megnevezi a félszigeteket, a mediterrán tájat.|Ibériai-, Appennini-, Balkán-félsziget. Vulkánok: Etna, Vezúv. Olajfa, szőlő, citrom: bírják a száraz nyarat.|Miért kicsi és bőrszerű az olajfa levele?
+p|Ibériai-félsziget=Spanyolország, Portugália;Appennini-félsziget=Olaszország;Balkán-félsziget=Görögország, Bulgária
+v|Miért jó az olajfának a kicsi, kemény levél?|kevesebb vizet párologtat;gyorsabban fut;több árnyékot ad
+S|Napfényövezet és turizmus|Mérlegeli a turizmus hatását.|Spanyolország: több mint 80 millió vendég évente. Jó: munkahely, bevétel. Rossz: vízhiány, zsúfoltság, drága lakás.|Mondj egy előnyt és egy hátrányt!
+c|A turizmus előnye vagy hátránya?|előny:munkahelyek,bevétel,szép városok felújítása;hátrány:vízhiány,zsúfoltság,szemét a parton
+okozat|párok: [[„sok üvegházat építenek Andalúziában”,„egész évben van zöldség”],[„sok vizet használnak”,„süllyed a talajvíz szintje”],[„tele van a part szállodával”,„nehéz megfizetni a lakást a helyieknek”]]
+S|Kelet-Európa|Jellemzi a síkságot és a kontinentális éghajlatot.|Kelet-európai-síkság: tajga, erdő, füves puszta (feketeföld). Ukrajna gabonája az egész világnak fontos. Leghosszabb folyó: Volga.|Miért fontos a világnak Ukrajna?
+v|Európa leghosszabb folyója:|a Volga;a Duna;a Rajna
+i|A feketeföld nagyon termékeny+;Kelet-Európa telei enyhék-;A Volga a Kaszpi-tengerbe ömlik+
+S|Közép-Európa|Megnevezi az országokat, érti a gazdasági szerkezetváltást.|Németország, Lengyelország, Csehország, Ausztria, Svájc, Szlovákia, Magyarország. 1990 után bányák, gyárak zártak be, új ipar és szolgáltatás jött.|Mi történt a bányavárosokkal 1990 után?
+okozat|párok: [[„1990 után bezártak a bányák”,„sokan munkanélküliek lettek”],[„autógyár települt a városba”,„új munkahelyek nyíltak”],[„kevés gyerek születik”,„öregszik a társadalom”]]
+p|Németország=Berlin;Lengyelország=Varsó;Csehország=Prága;Ausztria=Bécs
+S|Három térség összevetése|Táblázat szerint hasonlít.|Szempontok: éghajlat, termény, ipar, gond. Dél: mediterrán, olajbogyó, turizmus, vízhiány. Kelet: kontinentális, gabona, nyersanyag. Közép: gépipar.|Melyik térség hol erős?
+c|Dél-, Kelet- vagy Közép-Európa?|Dél:olajfa,Athén,Etna;Kelet:Volga,Kijev,tajga;Közép:Prága,Bécs,Varsó
+v|Melyik országban NEM mediterrán az éghajlat?|Lengyelország;Görögország;Málta
+@t3
+S|Afrika felszíne és vizei|Megnevezi a nagy tájakat.|Szahara, Kongó-medence, Kelet-afrikai-magasföld, Kilimandzsáró (5895 m), Atlasz. Nílus: 6650 km.|Miért van hó a Kilimandzsárón az Egyenlítő közelében?
+p|Szahara=a legnagyobb forró sivatag;Kongó-medence=esőerdő;Kilimandzsáró=Afrika legmagasabb hegye;Nílus=a világ egyik leghosszabb folyója
+v|Miért havas a Kilimandzsáró teteje?|mert fölfelé haladva csökken a hőmérséklet;mert messze van az Egyenlítőtől;mert só fedi
+S|Éghajlati övek tükörben|Sorba rakja az öveket az Egyenlítőtől.|Egyenlítői (esőerdő) – átmeneti (szavanna) – térítői (sivatag) – mediterrán. Az Egyenlítőtől északra és délre is ugyanígy.|Mi következik az esőerdő után észak felé?
+o|egyenlítői öv: esőerdő;átmeneti öv: szavanna;térítői öv: sivatag;mediterrán part
+c|Esőerdő, szavanna vagy sivatag?|esőerdő:gorilla,egész évben eső;szavanna:zsiráf,száraz és esős évszak;sivatag:teve,oázis
+S|Élet a szárazságban|Leírja az oázis- és a nomád gazdálkodást.|Oázis: víz tör fel, datolyapálma, kertek. Nomád pásztor: vándorol az állatokkal a legelő után.|Miért nem laknak a nomádok kőházban?
+v|Mi a nomád pásztor élete?|az állatokkal vándorol a legelők után;halat fog;gyárban dolgozik
+i|Az oázisban datolyapálmát termesztenek+;A Szahara egésze homokdűne-;Az oázis vize a mélyből jön+
+S|Elsivatagosodás és éhezés|Ok-okozati láncot mond.|Kevesebb eső + túllegeltetés + fakivágás → a szél elhordja a talajt → nő a sivatag → kevesebb élelem (Száhel-övezet).|Mit tehet egy falu ellene?
+o|Túl sok állat legel egy helyen.;Eltűnik a növénytakaró.;A szél elhordja a termőtalajt.;Terjed a sivatag.;Kevesebb lesz az élelem.
+v|Mi a Száhel?|a Szahara déli peremén lévő, aszályoktól sújtott öv;egy folyó;egy hegycsúcs
+S|Népesség és Közel-Kelet|Érti a népességrobbanást, ismeri a térség kincsét és gondját.|Afrika lakosságának átlagéletkora kb. 19 év. A Közel-Kelet: kőolaj a Perzsa-öbölnél, kevés víz, három világvallás szülőhelye.|Miért kell sok iskola Afrikában?
+okozat|párok: [[„sok gyerek születik, és egyre kevesebben halnak meg”,„gyorsan nő a népesség”],[„sok a kőolaj, kevés a víz”,„tengervizet sótalanítanak”],[„sok fiatal keres munkát”,„gyorsan nőnek a nagyvárosok”]]
+i|Afrika egyetlen ország-;A kőolajat gyakran tankhajók szállítják+;Jeruzsálem három vallásnak is szent városa+
+@t4
+S|Ázsia óriásai|Megnevezi a legnagyobbakat.|Himalája: Csomolungma 8849 m. Tibeti-fennsík. Bajkál-tó: a legmélyebb. Jangce: Ázsia leghosszabb folyója.|Hogyan keletkezett a Himalája?
+p|Csomolungma=8849 m, a legmagasabb hegy;Bajkál-tó=a legmélyebb tó;Jangce=Ázsia leghosszabb folyója
+v|Miért nő ma is a Himalája?|mert az Indiai-lemez nekinyomul az Eurázsiai-lemeznek;mert hordják rá a földet;mert olvad rajta a hó
+S|Monszun|Megmagyarázza az irányváltó szelet és hatását.|Nyáron az óceán felől nedves szél fúj: özönvízszerű eső. Télen a szárazföld felől száraz szél. A rizs ettől függ.|Mi történik, ha késik a monszun?
+o|Nyáron felmelegszik a szárazföld.;A levegő fölemelkedik.;Az óceán felől nedves levegő áramlik be.;Hatalmas esők hullanak.;Elárasztják a rizsföldeket.
+okozat|párok: [[„elmarad a monszun”,„aszály, rossz rizstermés”],[„túl erős a monszun”,„árvíz”],[„teraszokat építenek a hegyoldalban”,„megmarad a víz és a talaj”]]
+S|Kína és India|Összehasonlít.|Mindkettőben kb. 1,4 milliárd ember él. Kína: a „világ gyára”. India: szoftver, textil, sok fiatal. Mindkettőben nagy a különbség gazdag és szegény vidék között.|Mit hordasz, ami ott készült?
+c|Kína vagy India?|Kína:Peking,Nagy Fal,Jangce;India:Újdelhi,Tádzs Mahal,Gangesz
+i|Kína és India is több mint egymilliárd ember otthona+;A Tádzs Mahal Japánban van-;Rizst teraszokon is termesztenek+
+S|Japán és Délkelet-Ázsia|Érti a világgazdasági súlyt, a monokultúra veszélyét.|Japán: kevés nyersanyag, sok tudás – autó, elektronika; gyakori földrengés. Monokultúra: egyetlen növény mindenütt (olajpálma).|Miért kockázatos, ha egy ország csak egyféle terményt termel?
+v|Mi a monokultúra veszélye?|egy kártevő vagy áresés mindent tönkretehet;túl változatos lesz;túl sok lesz a faj
+okozat|párok: [[„kőzetlemezek határán fekszik Japán”,„gyakori a földrengés”],[„kevés a nyersanyag”,„behozatalra szorulnak”],[„olajpálmát ültetnek az esőerdő helyére”,„eltűnnek az orangutánok élőhelyei”]]
+S|Ausztrália|Jellemzi: száraz, elszigetelt, különleges élővilág.|A legkisebb kontinens; belseje sivatag, az emberek a parton élnek. Erszényesek: kenguru, koala. Nagy-korallzátony: a melegedő tenger fehéríti.|Miért csak ott élnek kenguruk a természetben (Új-Guineával együtt)?
+v|Miért különleges Ausztrália élővilága?|régóta elszigetelt a többi kontinenstől;mert hideg;mert telepítették
+i|Ausztrália lakosságának zöme a partvidéken él+;A koala medve-;A korallzátony a túl meleg vízben kifehéredik+
+@t5
+S|Amerika tájai|Elhelyezi: Kordillerák, Andok, Amazonas-medence, Nagy-tavak.|Nyugaton végig magas hegyek, középen síkság, keleten öreg hegyek. Amazonas: a legbővizűbb folyó.|Merre húzódnak Amerika magas hegyei?
+p|Andok=Dél-Amerika nyugati hegylánca;Amazonas=a legbővizűbb folyó;Nagy-tavak=az USA és Kanada határán;Mississippi=Észak-Amerika nagy folyója
+v|Hol vannak Amerika legmagasabb hegységei?|a nyugati parton;a keleti parton;középen
+S|Farm és ültetvény|Összeveti őket.|Farm (USA): kevés ember, sok gép, saját föld, búza, kukorica. Ültetvény (Latin-Amerika): sok munkás, egy növény – kávé, banán – kivitelre.|Melyiken dolgozik több gép?
+c|Farmgazdaság vagy ültetvény?|farm:sok gép,búza,kukorica;ültetvény:sok kézi munkás,kávé,banán
+v|Hová kerül az ültetvényen termelt kávé nagy része?|más országokba, exportra;a helyi iskolába;a tengerbe
+S|Az esőerdő pusztulása|Okokat és következményt mond.|Szarvasmarha-legelő, szója, fakitermelés, aranybánya. Következmény: kevesebb faj, több szén-dioxid, kimosódó talaj.|Mi közünk nekünk ehhez?
+okozat|párok: [[„legelőt égetnek az erdő helyén”,„szén-dioxid jut a levegőbe”],[„kivágják a fákat”,„az eső kimossa a tápanyagot”],[„eltűnik az élőhely”,„fajok halnak ki”]]
+i|Az Amazonas-medence esőerdeje a legnagyobb a Földön+;Az esőerdő talaja kivágás után is évtizedekig termékeny-;Az újrahasznosított papír segít az erdőnek+
+S|Emberek és városok|Érti: őslakos, rezervátum, nyomornegyed.|Az őslakosok ezrek óta itt élnek (inka, maja, navahó). Rezervátum: nekik fenntartott terület. Nyomornegyed: gyorsan nőtt, szegény városrész (favela).|Miért költöznek sokan a nagyvárosba?
+v|Mi a rezervátum az USA-ban?|az őslakos népeknek fenntartott terület;állatkert;autópálya
+p|őslakos=akinek ősei a gyarmatosítás előtt is ott éltek;favela=nyomornegyed Brazíliában;agglomeráció=nagyváros és környéke
+S|Két Amerika|Összehasonlítja a fejlettséget és a turizmust.|USA, Kanada: centrum – csúcstechnológia, Szilícium-völgy. Latin-Amerika egy része: periféria – nyersanyag, turizmus (Machu Picchu, Karib-tenger).|Mi segíthet egy szegényebb országnak?
+c|Észak-Amerika vagy Latin-Amerika?|Észak-Amerika:Szilícium-völgy,Kanada,Niagara-vízesés;Latin-Amerika:Machu Picchu,Brazília,Andok
+v|Mi a globalizáció?|a világ gazdaságának és kultúrájának szoros összekapcsolódása;egy földgömb;egyetlen ország uralma
+@t6
+S|Miért vannak övezetek?|Megmagyarázza a napsugarak hajlásszögével.|Az Egyenlítőnél közel merőlegesen, a sarkoknál laposan érkezik a fény: ugyanaz a sugárzás nagyobb területet melegít.|Mikor melegebb: délben vagy este, és miért?
+v|Miért hideg a sarkvidék?|kis szögben érik a napsugarak;messze van a Naptól;mert fehér a jegesmedve
+i|A Föld tengelyferdesége miatt vannak évszakok+;Nyáron azért van meleg nálunk, mert közelebb vagyunk a Naphoz-;Merőleges napsugár jobban melegít+
+S|Éghajlati diagram|Leolvassa a hőmérsékletet és a csapadékot.|Vonal: hőmérséklet. Oszlop: csapadék. Egyenletes 26 °C és sok eső: egyenlítői. Nyáron esőtlen, enyhe télen esős: mediterrán.|Melyik éghajlat, ahol a tél −20 °C, a nyár +18 °C?
+p|vonal=hőmérséklet;oszlop=csapadék;hőingás=a legmelegebb és leghidegebb hónap különbsége
+v|Január −6 °C, július 20 °C. Az évi közepes hőingás:|26 °C;14 °C;20 °C
+S|Forró övezet|Három övét jellemzi.|Egyenlítői: egész évben meleg, esős. Átmeneti: száraz és esős évszak. Térítői: sivatag. (Itt van a monszunvidék is.)|Hány évszak van a szavannán?
+c|Melyik öv?|egyenlítői:esőerdő,minden nap eső;átmeneti:szavanna,két évszak;térítői:sivatag,kevés eső
+v|Mi jellemző a térítői övre?|nagyon kevés csapadék, forró nappalok;hó egész évben;sűrű esőerdő
+S|Mérsékelt és hideg övezet|Sorolja az öveiket.|Meleg-mérsékelt: mediterrán. Valódi mérsékelt: óceáni, kontinentális, sivatagi. Hideg-mérsékelt: tajga. Hideg övezet: tundra, jégvilág.|Melyikben él Magyarország?
+o|mediterrán táj;lombhullató erdő;tajga;tundra;állandóan fagyos jégvilág
+v|Melyik övezetben fekszik Magyarország?|a mérsékelt övezetben;a forró övezetben;a hideg övezetben
+S|Függőleges övezetesség|Fölfelé haladva változik a növényzet.|1000 m-enként kb. 6 °C-kal hidegebb. Lombos erdő → fenyves → havasi gyep → szikla, hó. Olyan, mintha észak felé utaznál.|Lent 20 °C van. Mennyi 2000 méterrel feljebb?
+v|Lent 20 °C van. 2000 m-rel feljebb kb.:|8 °C;14 °C;32 °C
+o|lombos erdő;tűlevelű erdő;törpefenyves;havasi gyep;örök hó
+@t7
+S|A pénz és a valuta|Átvált két pénznem között.|Ha 1 euró 400 forint, 10 euró 4000 forint. A pénzváltó vételi és eladási árfolyama különbözik.|1 euró 400 Ft. Hány euró 2000 Ft?
+v|1 euró = 400 Ft. 12 euró hány forint?|4800 Ft;412 Ft;480 Ft
+p|euró=az EU sok országának pénze;forint=Magyarország;font=Egyesült Királyság;dollár=USA
+S|Családi költségvetés|Bevételt és kiadást csoportosít, egyenleget számol.|Bevétel 500 000 Ft, kiadás 460 000 Ft: marad 40 000 Ft. Először a rezsi és az étel, aztán a kívánság.|Mi legyen, ha a kiadás nagyobb, mint a bevétel?
+c|Bevétel vagy kiadás?|bevétel:fizetés,családi pótlék;kiadás:villanyszámla,élelmiszer,mozijegy
+v|Bevétel: 480 000 Ft, kiadás: 450 000 Ft. Marad:|30 000 Ft;930 000 Ft;−30 000 Ft
+S|Megtakarítás és hitel|Érti a kamatot és az eladósodás veszélyét.|100 000 Ft hitel évi 10% kamattal: egy év múlva 110 000 Ft-ot kell visszafizetni. A betétre te kapsz kamatot.|Mikor lehet értelme hitelt felvenni?
+v|50 000 Ft kölcsön, évi 10% kamat, egy év múlva egyben fizeted vissza. Mennyit?|55 000 Ft;50 010 Ft;60 000 Ft
+i|A hitelt vissza kell fizetni, kamattal együtt+;Egyik hitelből törleszteni a másikat jó megoldás-;Érdemes vésztartalékot félretenni+
+S|A munka világa|Értelmez egy álláshirdetést, ismeri a fogalmakat.|Bruttó fizetés: adó előtt. Nettó: amit kézhez kapsz. Munkaszerződés nélkül ne dolgozz: nincs védelem, nincs biztosítás.|Mit kérdeznél egy állásinterjún?
+p|bruttó=levonások előtti fizetés;nettó=amit kézhez kapsz;munkanélküli=dolgozna, de nincs állása;munkaszerződés=írásos megállapodás
+o|Elolvasom az álláshirdetést.;Önéletrajzot írok.;Elmegyek az interjúra.;Aláírom a munkaszerződést.;Elkezdek dolgozni.
+S|Globalizáció, tőzsde|Végigköveti egy világtermék útját; tudja, mi a részvény.|Farmer: gyapot Indiából, varrás Bangladesben, tervezés az USA-ban. Részvény: egy cég kis darabja; az ára felfelé és lefelé is mehet.|Hol készült a pólód? Nézd meg a címkét!
+o|Megtermelik a gyapotot.;Fonalat és anyagot szőnek.;Megvarrják a nadrágot.;Hajóval szállítják.;Megveszed a boltban.
+i|A részvény ára csökkenhet is+;A tőzsdén mindig nyer az ember-;Egy világterméket több országban állítanak elő+

@@ -1,0 +1,98 @@
+#5
+@t0
+S|¿Qué siento?|Nombra sus emociones y sabe qué hacer con ellas.|Marta perdió el partido: siente rabia. Respira, bebe agua y luego habla. La emoción no es mala; lo importante es qué hacemos con ella.|¿Qué haces tú cuando te enfadas?
+p|alegría=he recibido una buena noticia;miedo=oigo un ruido en la oscuridad;tristeza=mi amiga se muda;sorpresa=me hacen una fiesta inesperada
+i|Todas las emociones son útiles+;Llorar es de débiles-;Hablar de lo que siento ayuda+
+S|Autoestima|Reconoce sus puntos fuertes y lo que quiere mejorar.|«Dibujo bien, me cuesta leer en voz alta, pero practico cada día.» Eso es una autoestima sana: ni presumir ni machacarse.|Di una cosa que se te da bien.
+v|¿Cuál es una frase de autoestima sana?|Me he equivocado, lo intentaré otra vez;Soy un desastre en todo;Soy mejor que todos
+c|¿Me ayuda o me hace daño?|me ayuda:pido ayuda,sigo practicando;me hace daño:me insulto,me comparo todo el rato
+S|Iguales y diferentes|Entiende que somos distintos y con el mismo valor.|Unos llevan gafas, otros hablan otro idioma en casa, otros van en silla de ruedas. Todos tienen los mismos derechos.|¿En qué os parecéis y en qué sois distintos tú y tu mejor amigo?
+i|Todas las personas tienen los mismos derechos+;Quien es diferente vale menos-;Podemos aprender de quien es distinto+
+v|Llega una compañera que no habla español. ¿Qué haces?|la invito a jugar y le enseño palabras;me río de ella;hago como si no existiera
+S|Decidir y hacerse responsable|Piensa antes de actuar y asume las consecuencias.|Rompo un vaso: 1) lo digo, 2) pido perdón, 3) ayudo a arreglarlo. Eso es ser responsable.|¿Qué harías si rompes algo sin que nadie te vea?
+o|Me paro a pensar.;Miro qué opciones tengo.;Pienso en las consecuencias.;Decido y me hago responsable.
+okozat|parejas: [[«digo la verdad aunque me cueste»,«los demás confían en mí»],[«prometo y no cumplo»,«dejan de creerme»],[«pido perdón y lo arreglo»,«la amistad se recupera»]]
+S|Redes y ciberacoso|Sabe reconocerlo y pedir ayuda.|Si alguien se burla de ti en un chat: no contestes, guarda la captura, bloquea y cuéntaselo a un adulto. Teléfono 017 (INCIBE) o 116 111.|¿A quién se lo contarías?
+o|No contesto con insultos.;Guardo una captura.;Bloqueo a la persona.;Se lo cuento a un adulto.
+i|Reenviar una burla también hace daño+;Mi contraseña la puede saber todo el mundo-;Contar que alguien sufre acoso no es ser chivato+
+@t1
+S|Dialogar|Escucha, argumenta y respeta el turno.|«Yo creo que… porque…» Un argumento da una razón; un insulto no.|Completa: Creo que el recreo debería ser más largo porque…
+c|¿Argumento o no?|argumento:porque así descansamos más,porque lo dice un estudio;no es argumento:porque lo digo yo,porque eres tonto
+v|¿Qué hace un buen oyente?|mira, espera su turno y pregunta;interrumpe;piensa en otra cosa
+S|Normas de convivencia|Entiende para qué sirven las normas y cómo se cambian.|Sin semáforos habría accidentes. En clase votamos las normas juntos: así todos las cumplimos mejor.|¿Qué norma añadirías a tu clase?
+p|semáforo=evita accidentes;turno de palabra=todos pueden hablar;silencio en la biblioteca=se puede leer
+i|En democracia las decisiones se votan+;Una norma injusta se puede cambiar hablando+;Las normas solo son para los niños-
+S|Derechos de la infancia|Nombra varios derechos y los relaciona con ejemplos.|Convención sobre los Derechos del Niño, 1989: derecho a la educación, a la salud, a jugar, a un nombre, a ser protegido.|¿Qué derecho te parece más importante y por qué?
+p|ir a la escuela=derecho a la educación;ir al médico=derecho a la salud;recreo=derecho a jugar;decir lo que pienso=derecho a opinar
+v|Un niño de ocho años trabaja todo el día en una fábrica. ¿Qué derecho se incumple?|el derecho a la educación y a ser protegido;el derecho a trabajar;ninguno
+S|Igualdad entre chicas y chicos|Reconoce estereotipos y reparte tareas.|«El fútbol es de chicos» es un estereotipo. En casa todos podemos poner la mesa, cocinar y ordenar.|¿Qué tarea de casa haces tú?
+c|¿Estereotipo o hecho?|estereotipo:los chicos no lloran,el rosa es de chicas;hecho:hay mujeres astronautas,hay hombres enfermeros
+i|Chicas y chicos pueden elegir cualquier profesión+;Las tareas de casa son solo de las madres-;Nadie puede obligarte a dar un beso+
+S|Un mundo más justo|Relaciona pobreza, causas y soluciones.|Comercio justo: quien cultiva el cacao cobra un precio digno. También ayuda no tirar comida y donar.|¿Qué podríamos hacer en el cole?
+okozat|parejas: [[«no hay escuela en el pueblo»,«muchos niños no aprenden a leer»],[«pagan un precio justo por el cacao»,«la familia puede vivir mejor»],[«hacemos una recogida de alimentos»,«ayudamos a familias cercanas»]]
+v|¿Qué es el comercio justo?|pagar un precio digno a quien produce;comprar siempre lo más barato;regalar todo
+@t2
+S|Cuidar a los seres vivos|Sabe qué necesita un animal y qué es el maltrato.|Un perro necesita agua, comida, paseo, veterinario y cariño. No es un juguete: vive más de diez años.|¿Qué tendrías que hacer cada día si tuvieras un perro?
+c|¿Cuidado o maltrato?|cuidado:agua limpia,paseos,visita al veterinario;maltrato:dejarlo al sol sin agua,abandonarlo
+i|Un animal también siente dolor+;Se puede abandonar a un perro si cansa-;Si veo maltrato aviso a un adulto+
+S|Todo está conectado|Explica una cadena de consecuencias en la naturaleza.|Menos abejas → menos flores polinizadas → menos fruta → menos comida para animales y personas.|¿Qué pasaría si desaparecieran las lombrices?
+o|Usamos demasiado insecticida.;Mueren muchas abejas.;Se polinizan menos flores.;Hay menos fruta.
+v|¿Por qué dependemos de las abejas?|porque polinizan las plantas que comemos;porque hacen ruido;porque pican
+S|Cambio climático|Distingue causas y soluciones.|Quemar petróleo, carbón y gas aumenta el CO₂ y la Tierra se calienta. Soluciones: ir andando, renovables, ahorrar energía.|¿Qué puede hacer tu familia esta semana?
+c|¿Causa o solución?|causa:quemar carbón,talar bosques;solución:ir en bici,energía solar,plantar árboles
+i|El hielo de los polos se está derritiendo+;El cambio climático no nos afecta-;Apagar la luz ahorra energía+
+S|Reducir, reutilizar, reciclar|Usa bien los contenedores.|Azul: papel. Amarillo: envases. Verde: vidrio. Marrón: orgánico. Lo mejor es no generar basura.|¿Dónde va una lata de refresco?
+c|¿Qué contenedor?|azul:periódico,caja de cartón;amarillo:lata,botella de plástico;verde:tarro de cristal,botella de vidrio;marrón:cáscara de plátano,restos de comida
+o|Reducir;Reutilizar;Reciclar
+S|Mi compromiso|Escribe un compromiso concreto y lo revisa.|«Durante dos semanas iré andando al cole los martes y jueves.» Es concreto y se puede comprobar.|¿Cuál será tu compromiso?
+v|¿Qué compromiso es concreto?|Cerraré el grifo mientras me lavo los dientes;Seré bueno;Salvaré el mundo mañana
+o|Elijo un problema.;Pienso qué puedo hacer yo.;Lo escribo con fecha.;Lo hago.;Reviso si lo he cumplido.
+#6
+@t0
+S|Pensamiento crítico|Diferencia hecho, opinión y bulo.|Hecho: se puede comprobar. Opinión: «me gusta». Bulo: noticia falsa que busca sorprenderte.|«El agua hierve a 100 °C al nivel del mar.» ¿Hecho u opinión?
+c|¿Hecho u opinión?|hecho:Madrid es la capital de España,un año tiene doce meses;opinión:el verano es la mejor estación,ese libro es aburrido
+o|Miro quién lo publica.;Compruebo la fecha.;Busco si otros medios lo cuentan.;Decido si lo comparto.
+S|Emociones más complejas|Reconoce celos, culpa y frustración, y las regula.|Celos: mi amigo juega con otro. En vez de enfadarme, digo: «Me gustaría jugar con vosotros».|¿Cuándo has sentido frustración?
+p|celos=temo perder el cariño de alguien;culpa=siento que he hecho daño;frustración=no consigo lo que quiero;orgullo=me alegro de mi esfuerzo
+v|Un amigo no te invita. ¿Qué frase ayuda?|Me he sentido triste, ¿podemos hablar?;Ya no eres nadie para mí;Me vengaré
+S|Mi cuerpo es mío|Conoce los límites, el consentimiento y a quién pedir ayuda.|Nadie puede tocarte si no quieres. Si algo te hace sentir mal, di NO, aléjate y cuéntalo a un adulto de confianza. Teléfono 116 111.|¿Quiénes son tus tres adultos de confianza?
+i|Puedo decir no aunque sea alguien conocido+;Los secretos que me hacen sentir mal hay que contarlos+;Si alguien insiste mucho tengo que aceptar-
+v|Alguien te pide una foto privada por internet. ¿Qué haces?|no la envío y se lo cuento a un adulto;la envío si es simpático;le pido yo otra
+S|Dilemas morales|Analiza un dilema con razones.|Ves a tu amigo copiar en un examen. ¿Lealtad o justicia? Miramos: ¿quién sale perjudicado?, ¿y si lo hicieran todos?|¿Qué harías tú y por qué?
+o|Describo la situación.;Pienso quién se ve afectado.;Comparo las opciones.;Elijo y explico mi razón.
+okozat|parejas: [[«copio en el examen»,«no sé lo que no he aprendido»],[«hablo con mi amigo en privado»,«puede corregirlo sin vergüenza»],[«todos copian»,«las notas ya no son justas»]]
+S|Mi proyecto|Se marca una meta con pasos.|Meta: tocar una canción con la guitarra en junio. Pasos: acordes, 15 minutos al día, enseñarla a mi familia.|¿Qué meta tienes para este curso?
+v|¿Cuál es una meta bien planteada?|Leeré un libro al mes hasta junio;Quiero ser perfecto;Algún día haré algo
+i|Equivocarse forma parte de aprender+;Todas las personas deben querer lo mismo-;Una meta grande se divide en pasos+
+@t1
+S|La Constitución|Sabe qué es y qué valores recoge.|1978. Valores superiores: libertad, justicia, igualdad y pluralismo político (artículo 1).|¿Qué significa que la ley es igual para todos?
+v|¿De qué año es la Constitución española actual?|1978;1812;2004
+p|libertad=puedo pensar y opinar;igualdad=la ley es la misma para todos;justicia=dar a cada uno lo que le corresponde;pluralismo=pueden existir ideas y partidos distintos
+S|Legal y moral|Distingue norma legal y norma moral.|No robar: legal y moral. Dejar el asiento a una persona mayor: moral, no hay multa.|¿Mentir a un amigo es ilegal?
+c|¿Norma legal o solo moral?|legal:pararse en el semáforo rojo,pagar en la tienda;solo moral:dar las gracias,consolar a un amigo
+i|Una ley injusta se puede cambiar por votación+;Todo lo que no está prohibido está bien-;Las normas morales nacen del respeto+
+S|Derechos humanos|Relaciona artículos con ejemplos.|Declaración Universal, 1948: todos los seres humanos nacen libres e iguales. Prohíbe la esclavitud.|¿Conoces a alguien que luchó por los derechos?
+kivolt|pistas: «Estuvo 27 años en la cárcel.» «Luchó contra el apartheid en Sudáfrica.» «Fue presidente de su país en 1994.»; opciones: «Nelson Mandela», «Cristóbal Colón», «Pablo Picasso» (Nelson Mandela)
+v|¿Cuándo se aprobó la Declaración Universal de los Derechos Humanos?|en 1948;en 1492;en 2010
+S|Prevenir la violencia|Reconoce señales de una relación que no es sana.|Controlar tu móvil, decirte con quién puedes ir o insultarte no es amor. Pide ayuda: 016, 116 111 o tu tutora.|¿Qué le dirías a una amiga que lo sufre?
+c|¿Relación sana o señal de alarma?|sana:me escucha,respeta mi no;señal de alarma:me revisa el móvil,me prohíbe amigos
+i|Los celos demuestran amor-;Pedir ayuda es de valientes+;Nadie merece que le insulten+
+S|Decidir en grupo|Organiza una asamblea.|Tema → turno de palabra → propuestas → votación → acuerdo escrito. La minoría también merece respeto.|¿Qué llevarías a la asamblea de clase?
+o|Se presenta el tema.;Cada uno da su opinión por turnos.;Se escriben las propuestas.;Se vota.;Se apunta el acuerdo.
+v|Han votado 14 a favor y 9 en contra. ¿Qué hacemos?|se aprueba y escuchamos también a los 9;los 9 se van;no vale
+@t2
+S|Los límites del planeta|Comprende que los recursos se acaban.|Si cada persona gastara como en un país rico, harían falta varias Tierras. Renovable: sol, viento. No renovable: petróleo.|¿Por qué no podemos usar petróleo para siempre?
+c|¿Renovable o no renovable?|renovable:sol,viento,agua en movimiento;no renovable:petróleo,carbón,gas natural
+v|¿Qué significa sostenible?|usar hoy sin quitarles los recursos a los de mañana;gastar todo rápido;no usar nada
+S|Consumo responsable|Decide antes de comprar.|Preguntas: ¿lo necesito?, ¿de dónde viene?, ¿se puede arreglar? Una camiseta gasta unos 2700 litros de agua.|¿Qué fue lo último que compraste sin necesitarlo?
+o|¿Lo necesito?;¿Puedo arreglar lo que tengo?;¿Puedo comprarlo usado?;Compro algo que dure.
+i|Fabricar ropa gasta mucha agua+;Tirar comida no gasta recursos-;Arreglar es mejor que tirar+
+S|Moverse mejor|Elige transporte según salud, seguridad y clima.|1 km: andando. 3 km: bici con casco. 20 km: tren o bus. El coche con una sola persona es lo que más contamina.|¿Cómo vas al cole? ¿Podría ser mejor?
+v|¿Qué transporte contamina menos por persona?|la bicicleta;el coche con una persona;el avión
+c|¿Seguro o peligroso?|seguro:llevar casco,cruzar por el paso de peatones;peligroso:mirar el móvil al cruzar,ir en patinete sin luces
+S|Los ODS|Sabe qué son y elige uno.|17 Objetivos de Desarrollo Sostenible de la ONU para 2030: fin de la pobreza, hambre cero, educación, agua limpia, acción por el clima…|¿Cuál te importa más?
+p|hambre cero=que todos tengan comida;agua limpia=que todos puedan beber;acción por el clima=frenar el calentamiento;educación de calidad=que todos vayan a la escuela
+v|¿Cuántos Objetivos de Desarrollo Sostenible hay?|17;7;100
+S|Proyecto por el planeta|Planifica una acción con la clase.|Problema: mucho papel de aluminio en el recreo. Acción: fiambrera reutilizable. Medir: pesar la basura antes y después.|¿Qué medirías para saber si funciona?
+o|Buscamos un problema.;Medimos cómo está ahora.;Hacemos la acción.;Medimos otra vez.;Contamos el resultado.
+okozat|parejas: [[«llevamos fiambrera»,«hay menos papel de aluminio en la basura»],[«cerramos el grifo»,«se gasta menos agua»],[«plantamos flores en el patio»,«vienen más insectos»]]

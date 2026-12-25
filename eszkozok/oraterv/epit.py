@@ -26,7 +26,9 @@ def fel(sor,g,hol):
         k,_,o=m.partition('|'); C=[x.split(':',1) for x in o.split(';')]
         if any(len(x)!=2 for x in C) or len(C)<2: hiba.append(f'{hol} c: {sor}')
         tip,mit='csoport',(f"Pregunta: {Q(k)} Grupos: " if ES else f"Kérdés: {Q(k)} Csoportok: ")+'; '.join(f"{Q(a)} → {', '.join(Q(z.strip()) for z in re.split(r',(?! )',b))}" for a,b in C)+'.'
-    elif t=='o': tip,mit='sorrend',('elementos en orden correcto: ' if ES else 'elemek helyes sorrendben: ')+'['+', '.join(map(Q,m.split(';')))+'].'
+    elif t=='o':
+        if len(set(m.split(';')))!=len(m.split(';')) or len(m.split(';'))>6: hiba.append(f'{hol} o: ismétlődő vagy 6-nál több elem (ismétlődésnél e| kell): {sor}')
+        tip,mit='sorrend',('elementos en orden correcto: ' if ES else 'elemek helyes sorrendben: ')+'['+', '.join(map(Q,m.split(';')))+'].'
     elif t=='h': tip,mit='hallas','szavak: ['+', '.join('['+','.join(map(Q,x.split('=',1)))+']' for x in m.split(';'))+'].'
     elif t=='e': tip,mit='epito',('elementos en orden: ' if ES else 'elemek sorrendben: ')+'['+', '.join(map(Q,m.split(';')))+'].'
     elif t=='b': tip,mit='parbeszed',('diálogo: ' if ES else 'párbeszéd: ')+m

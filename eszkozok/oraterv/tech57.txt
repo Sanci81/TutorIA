@@ -1,0 +1,153 @@
+#5
+@t0
+S|Nyersanyag, alapanyag, termék|Sorba rendez.|Vasérc (nyersanyag) → acél (alapanyag) → bicikliváz (termék).|Mi a papír nyersanyaga?
+o|vasérc;acél;bicikliváz
+c|Nyersanyag vagy késztermék?|nyersanyag:kőolaj,vasérc,rönkfa;késztermék:szék,vödör,csavar
+S|Alakítás|Felismer műveleteket.|Darabolás: fűrész. Fúrás. Csiszolás. Hajlítás. Öntés.|Melyik műveletet próbáltad már?
+p|fűrész=darabolás;fúró=lyuk készítése;csiszolópapír=felület simítása;kalapács=szegezés
+c|Anyag eltávolításával jár vagy anélkül?|eltávolítással:fúrás,fűrészelés,csiszolás;anélkül:hajlítás,gyúrás
+S|Energiaforrások|Megújulót elkülönít.|Nap, szél, víz: megújul. Szén, olaj, gáz: elfogy.|Van napelem a környéketeken?
+c|Megújuló vagy nem megújuló?|megújuló:nap,szél,víz;nem megújuló:szén,kőolaj,földgáz
+okozat|párok: [[„szenet égetünk”,„szennyeződik a levegő”],[„kivágjuk az erdőt”,„lemosódik a talaj”],[„napelemet szerelünk”,„kevesebb szén kell”]]
+@t1
+S|Mérés milliméterre|Pontosan mér.|3 cm 4 mm = 34 mm. A műszaki rajzon minden méret milliméter.|Hány milliméter a körmöd?
+v|5 cm 2 mm =|52 mm;520 mm;7 mm
+p|vonalzó=hosszúság;tolómérő=pontos vastagság;szögmérő=szög;mérőszalag=szoba hossza
+S|Vonalfajták|Olvas műszaki rajzot.|Vastag folytonos: látható él. Szaggatott: takart él. Vékony pontvonal: tengely.|Melyikkel rajzolod a rejtett élt?
+p|vastag folytonos=látható él;szaggatott=takart él;pontvonal=középvonal
+v|A doboz hátsó, elölről nem látható élét így rajzolom:|szaggatott vonallal;vastag folytonossal;sehogy
+S|Méretarány|Átszámol.|M 1:10: a rajzon 5 cm, a valóságban 50 cm. M 2:1: nagyítás.|Mekkora egy 1:10 rajzon a 80 cm-es asztal?
+v|M 1:10, a rajzon 6 cm. A valóságban:|60 cm;6 cm;16 cm
+c|Kicsinyítés vagy nagyítás?|kicsinyítés:M 1:10,M 1:50;nagyítás:M 2:1,M 5:1
+@t2
+S|A papír útja|Sorba rendez.|Fa → rost → pép → szitálás → préselés → szárítás. Kínában találták fel, közel 2000 éve.|Miért jó a papírt újrahasznosítani?
+o|fa;rostok;pép;préselés;szárítás
+v|Hol találták fel a papírt?|Kínában;Angliában;Peruban
+S|Papírfajták|Célhoz választ.|Selyempapír, rajzlap, karton, hullámkarton: a hullám üreges, ezért könnyű és erős.|Miből készítenél makettet?
+p|hullámkarton=szállítódoboz;selyempapír=csomagolás belül;rajzlap=festés;karton=makett
+v|Mitől erős a hullámkarton?|a két lap közti hullámtól;a barna színétől;a súlyától
+S|Szálirány|Kísérletből következtet.|Az egyik irányban szépen hajlik, tépődik; a másikban gyűrődik, cakkos.|Mi történik, ha rossz irányban hajtod?
+v|Szálirányban tépve a szakadás:|egyenesebb;cakkosabb;ugyanolyan
+i|Nedvesen gyengébb a papír+;Bármelyik irányban egyformán hajlik-;A papír nedvességet szív+
+@t3
+S|Szálasanyagok|Csoportosít.|Növényi: pamut, len. Állati: gyapjú, selyem. Mesterséges: poliészter.|Nézd meg a címkét: miből van a pólód?
+c|Növényi, állati vagy mesterséges?|növényi:pamut,len;állati:gyapjú,selyem;mesterséges:poliészter,nejlon
+v|Miből készül a selyem?|a selyemhernyó gubójából;fakéregből;olajból
+S|Szövés és kötés|Megkülönböztet.|Szövés: két fonalrendszer keresztezi egymást; nem nyúlik. Kötés: szemek, hurkok; nyúlik.|A zoknid szövött vagy kötött?
+c|Szövött vagy kötött?|szövött:farmer,lepedő;kötött:zokni,pulóver
+o|szál;fonal;szövet;szabás;ruha
+S|Kezelési címke|Értelmez jelet.|Dézsa 30-cal: 30 fokon mosható. Áthúzott vasaló: nem vasalható.|Mi történik a gyapjúval 60 fokon?
+p|dézsa 30-cal=30 fokos mosás;áthúzott vasaló=nem vasalható;áthúzott háromszög=nem fehéríthető
+v|Gyapjúpulóvert 60 fokon mosol. Mi lesz?|összemegy;megnő;kifehéredik
+@t4
+S|A fa szerkezete|Megnevez részeket.|Kéreg, háncs, évgyűrűk: egy év egy világos és egy sötét sáv.|Hány éves egy fa 40 évgyűrűvel?
+v|A tönkön 25 évgyűrű van. Hány éves körülbelül?|25;50;12
+p|kéreg=védi a fát;évgyűrű=egy év növekedése;gyökér=vizet szív
+S|Keményfa, puhafa|Hasonlít.|Körömpróba: a fenyő benyomódik, a tölgy, bükk nem.|Miből legyen a parketta?
+c|Keményfa vagy puhafa?|keményfa:tölgy,bükk,akác;puhafa:fenyő,nyár,fűz
+v|Parkettának melyik jobb?|tölgy;fenyő;nyár
+S|Mesterséges lapok|Érti, miért készítik.|Rétegelt lemez: vékony rétegek keresztbe ragasztva. Forgácslap: forgács és ragasztó.|Miből van az íróasztalod?
+p|rétegelt lemez=keresztbe ragasztott rétegek;forgácslap=összepréselt forgács;tömör fa=egy darab deszka
+i|A rétegelt lemez kevésbé vetemedik+;A forgácslap jól tűri a vizet-;A forgácslaphoz hulladékfa is jó+
+#6
+@t0
+S|Érctől a fémig|Sorba rendez.|Vasérc + koksz a nagyolvasztóban → nyersvas → acél.|Miért kell nagy hő?
+o|ércbányászat;olvasztás;nyersvas;acélgyártás;termék
+v|Mi az acél?|vas és kevés szén ötvözete;tiszta alumínium;műanyag
+S|Fémek tulajdonságai|Választ célra.|Réz: jól vezeti az áramot. Alumínium: könnyű. Acél: erős, de rozsdásodik.|Miből legyen egy repülő?
+p|réz=villanyvezeték;alumínium=repülőgép;acél=híd;arany=ékszer
+c|Rozsdásodik vagy nem?|rozsdásodik:vasszög,acéllánc;nem rozsdásodik:arany,alumínium,réz
+S|Védelem, újrahasznosítás|Indokol.|A rozsdához víz és levegő kell; festék, olaj távol tartja. Az alumíniumdoboz újraolvasztása a nyersgyártás energiájának csak kis részét kéri.|Hová dobod az üdítősdobozt?
+okozat|párok: [[„lekopott a festék”,„rozsdásodik a kerítés”],[„beolajozzuk a láncot”,„nem rozsdásodik”],[„újraolvasztjuk a dobozt”,„sok energiát spórolunk”]]
+v|Mi kell a rozsdásodáshoz?|víz és levegő;csak fény;csak hideg
+@t1
+S|Mi a műanyag?|Tudja az eredetét.|Többnyire kőolajból készül. Könnyű, nem rozsdásodik, de sokáig nem bomlik le.|Sorolj fel öt műanyag tárgyat!
+v|Miből készül a legtöbb műanyag?|kőolajból;homokból;agyagból
+i|A műanyag jól szigetel+;A műanyag zacskó egy hét alatt lebomlik-;A műanyag könnyű+
+S|Hőre lágyuló, hőre keményedő|Megkülönböztet.|Lágyuló: PET-palack, melegítve újraformálható. Keményedő: konnektor, serpenyőfogó: nem olvad meg, inkább elszenesedik.|Miért nem lehet a fogó hőre lágyuló?
+c|Hőre lágyuló vagy keményedő?|lágyuló:PET-palack,nejlonzacskó;keményedő:konnektor háza,serpenyő fogója
+v|Melyiket lehet melegítve újraformálni?|a hőre lágyulót;a hőre keményedőt;egyiket sem
+S|Kevesebb műanyag|Alternatívát mond.|Kulacs a palack helyett. 1 palack naponta = évente 365.|Mit cserélnél le?
+p|eldobható palack=kulacs;nejlonzacskó=vászontáska;műanyag evőeszköz=fém evőeszköz
+v|Napi 2 palack helyett kulacs. 30 nap alatt hány palackot spórolsz?|60;32;15
+@t2
+S|Egyszerű gépek|Felismeri.|Emelő: mérleghinta, olló. Lejtő: rámpa. Ék: balta. Csiga: zászlórúd.|Melyik van a játszótéren?
+p|emelő=mérleghinta;lejtő=kerekesszékes rámpa;ék=balta;csiga=zászló felhúzása
+v|Hol fogod meg az ajtót, hogy könnyen nyíljon?|a zsanértól távol;a zsanér mellett;mindegy
+S|Erőgép, munkagép|Elkülönít.|Motor (erőgép) → lánc, szíj (közlőmű) → fűnyírókés (munkagép).|Mi az erőgép a biciklin?
+o|erőgép;közlőmű;munkagép
+p|villanymotor=erőgép;ékszíj=közlőmű;mosógép dobja=munkagép része
+S|Gépek régen és ma|Időrendbe tesz.|Kerék, vízimalom, gőzgép, villanymotor, robot.|Mi változott a gőzgéppel?
+o|kerék;vízimalom;gőzgép;villanymotor;ipari robot
+okozat|párok: [[„feltalálták a gőzgépet”,„gyárak épültek”],[„lett villanymotor”,„csendesebbek a gépek”],[„robot festi az autót”,„az ember nem lélegzi be a gőzt”]]
+@t3
+S|Az áramkör részei|Megnevezi.|Elem, vezeték, kapcsoló, izzó. Csak zárt körben folyik áram.|Miért nem ég a lámpa, ha elvágod a drótot?
+p|elem=áramforrás;izzó=fogyasztó;kapcsoló=nyit és zár;huzal=vezeti az áramot
+v|Mikor világít az izzó?|ha zárt a kör;ha nyitott a kör;mindig
+S|Vezető, szigetelő|Csoportosít.|Réz, vas vezet; műanyag, fa nem. Ezért műanyag a drót burka.|Mit próbálnál ki: gemkapocs vagy radír?
+c|Vezető vagy szigetelő?|vezető:rézdrót,gemkapocs,alufólia;szigetelő:radír,műanyag vonalzó,száraz fa
+v|Miért van műanyag a vezeték körül?|hogy ne rázzon meg;hogy színes legyen;hogy vezessen
+S|Biztonság|Tudja a szabályokat.|Kísérlet csak zsebteleppel! Konnektorhoz nem nyúlok, vizes kézzel soha.|Mit teszel, ha sérült kábelt látsz?
+c|Szabad vagy életveszélyes?|szabad:kísérlet zsebteleppel,elemlámpa bekapcsolása;életveszélyes:konnektor piszkálása,hajszárító a kádnál,sérült kábel megfogása
+i|Vizes kézzel nem nyúlok kapcsolóhoz+;Leszakadt vezetékhez közel mehetek-;Sérült kábelnél szólok felnőttnek+
+#7
+@t0
+S|Fogaskerék és forgásirány|Megállapít irányt.|Két kapcsolódó fogaskerék ellentétesen forog. Három: az első és a harmadik egyfelé.|Merre forog a negyedik?
+v|Az 1. kerék jobbra forog. Merre a 2.?|balra;jobbra;áll
+v|Láncnál (bicikli) a két kerék iránya:|azonos;ellentétes;változó
+S|Áttétel számítása|Fogszámból számol.|Hajtó 40 fog, hajtott 10 fog: a kicsi 4-szer fordul, míg a nagy egyszer.|Mi történik fordítva?
+v|Hajtó: 36 fog, hajtott: 12 fog. A hajtott hányat fordul a hajtó egy fordulatára?|3;24;1/3
+c|Gyorsít vagy lassít?|gyorsít:nagy hajtja a kicsit,48 → 12 fog;lassít:kicsi hajtja a nagyot,10 → 40 fog
+S|Váltás a biciklin|Alkalmazza.|Hegyre fel: hátul nagy lánckerék: könnyebb tekerni, lassabb. Síkon: hátul kicsi.|Melyik fokozat kell a dombra?
+v|Meredek dombra hátul melyik lánckerék kell?|a nagy;a kicsi;mindegy
+p|lánchajtás=kerékpár;szíjhajtás=régi varrógép;fogaskerék=óra;csavarorsó=satu
+@t1
+S|Gépelemek|Csoportosít.|Kötőelem: csavar, szegecs. Forgást segít: csapágy, tengely.|Hol van csapágy a gördeszkán?
+p|csavar=oldható kötés;hegesztés=nem oldható kötés;csapágy=csökkenti a súrlódást;rugó=energiát tárol
+c|Oldható vagy nem oldható kötés?|oldható:csavar,tépőzár;nem oldható:hegesztés,szegecs,ragasztás
+S|Alak és feladat|Indokol.|Üreges cső: könnyű és erős, mint a bicikli váza. Háromszögelés merevít.|Miért háromszögekből áll a daru?
+v|Mitől merev a rácsos daru?|a háromszögektől;a festéktől;a magasságától
+i|A cső könnyebb, mint a tömör rúd+;A négyzetes keret magában merev-;Az átló merevíti a keretet+
+S|Modell készítése|Megtervez csapatban.|Emelő modell: váz, tengely, kar, ellensúly. Ki rajzol, ki vág, ki szerel?|Te melyik feladatot vállalnád?
+o|ötlet;vázlat;alkatrészlista;összeszerelés;próba és javítás
+v|A darumodell előrebillen. Mit teszel?|ellensúlyt teszek hátra;hosszabb kart adok;átfestem
+@t2
+S|Soros kapcsolás|Következtet.|Egymás után: ha egy izzó kiég, mind elalszik. Több izzó: halványabbak.|Mi történik a régi karácsonyi égősorral?
+v|Sorosan három izzó, egyet kicsavarsz.|mind elalszik;kettő ég;mind ég
+v|Sorba kötve több izzó, ugyanaz az elem. A fényük:|halványabb;erősebb;nem változik
+S|Párhuzamos kapcsolás|Felismeri otthon.|Külön ágak: a konyhai lámpa ég, ha a szobait lekapcsolom.|Melyik a jobb otthonra?
+c|Soros vagy párhuzamos?|soros:egyetlen ág,egy hiba mindent leállít;párhuzamos:lakás lámpái,minden ág külön működik
+i|A lakásban a fogyasztók párhuzamosan vannak kötve+;Párhuzamosnál egy kiégett izzó mindent leállít-;Az elágazás a csomópont+
+S|Kapcsolók logikája|ÉS, VAGY.|Két kapcsoló sorosan: mindkettő kell (biztonság: présgép két gombja). Párhuzamosan: elég az egyik (két csengőgomb).|Melyik kell a présgéphez?
+v|Két csengőgomb: bármelyikre szól. A gombok:|párhuzamosan vannak;sorosan vannak;nincsenek bekötve
+p|soros kapcsolók=ÉS: mindkettő kell;párhuzamos kapcsolók=VAGY: elég az egyik
+@t3
+S|Háztartási gépek|Elemzi, mi mivé alakul.|Hajszárító: villany → hő + mozgás. Mixer: villany → mozgás.|Mivé alakít a tévé?
+p|vasaló=hő;ventilátor=mozgás;lámpa=fény;hangszóró=hang
+c|Főleg hőt vagy mozgást ad?|hő:vasaló,vízforraló,kenyérpirító;mozgás:mixer,ventilátor
+S|Fogyasztás|Számol kWh-t.|Teljesítmény × idő: 2 kW-os vízforraló fél óra = 1 kWh. A címke A-tól G-ig: A a legtakarékosabb.|Mennyi 1 kW-os hősugárzó 3 óra alatt?
+v|1000 W-os hősugárzó 4 óráig megy. Fogyasztása:|4 kWh;250 kWh;4000 kWh
+v|Az energiacímkén melyik a legjobb?|A;G;D
+S|Szerelés, karbantartás|Lépéseket követ.|Áramtalanítok, szétszedek, sorba rakom a csavarokat, tisztítok, összeszerelek.|Miért sorba a csavarokat?
+o|áramtalanítás;szétszerelés;tisztítás;összeszerelés;próba
+i|Szerelés előtt kihúzom a konnektorból+;Rövidzárnál a kismegszakító lekapcsol+;A tévét magam szedem szét-
+@t4
+S|Vezérlés|Meghatároz.|Mosógép időkapcsolóval: megy 30 percig, nem nézi, tiszta-e. Nincs visszacsatolás.|Mondj még ilyen gépet!
+v|Mi hiányzik a vezérlésből a szabályozáshoz képest?|a visszajelzés;az áram;a gép
+c|Vezérlés vagy szabályozás?|vezérlés:lépcsőházi időkapcsoló,közlekedési lámpa fix idővel;szabályozás:hűtő hőfoka,termosztátos fűtés
+S|Szabályozás|Kört rajzol.|Termosztát: mér → összehasonlít → beavatkozik → újra mér.|Mit tesz, ha 18 fok van, és 21-re állítottad?
+o|mérés;összehasonlítás a beállítottal;beavatkozás;újra mérés
+v|Beállítva 21 °C, a szobában 23 °C. A fűtés:|kikapcsol;bekapcsol;erősebben fűt
+S|Automaták körülöttünk|Érzékelőt, beavatkozót azonosít.|Automata ajtó: érzékelő: mozgás, beavatkozó: motor.|Mi az érzékelő az utcai lámpánál?
+p|utcai lámpa=fényérzékelő;automata ajtó=mozgásérzékelő;füstjelző=füstérzékelő;fűtés=hőmérő
+okozat|párok: [[„besötétedik”,„felkapcsol az utcai lámpa”],[„füstöt érzékel”,„sípol a jelző”],[„megtelik a tartály”,„elzár a szelep”]]
+@t5
+S|Tervezés igényből|Megfogalmaz célt, feltételt.|Riasztó fiókra: jelezzen, ha kinyitják; olcsó, elemes, fiókba férjen.|Milyen gondot oldanál meg?
+o|gond megfogalmazása;ötletek;kapcsolási rajz;építés;tesztelés
+c|Cél vagy feltétel?|cél:szóljon, ha kinyitják;feltétel:elemről menjen,férjen a fiókba,legyen olcsó
+S|Kapcsolási rajz|Olvas jeleket.|Elem: hosszú és rövid vonal. Izzó: kör, benne X. Kapcsoló: nyitott vonalka.|Rajzold le: elem, kapcsoló, izzó egy körben!
+p|kör X-szel=izzó;hosszú és rövid vonal=elem;nyitott vonalka=kapcsoló;kör M betűvel=motor
+v|A LED nem világít, pedig zárt a kör. Mit próbálsz először?|megfordítom a LED-et;nagyobb feszültséget kötök rá;kidobom
+S|Hibakeresés és bemutatás|Rendszeresen keres hibát.|Elem jó? Érintkezés jó? LED iránya? Egyszerre egy dolgot változtatok.|Hogyan mutatnád be egy percben?
+o|megnézem az elemet;ellenőrzöm az érintkezéseket;megnézem a LED irányát;javítok;újra tesztelek
+i|Egyszerre csak egy dolgot változtatok+;Ha nem megy, mindent újraépítek rögtön-;A tesztet felírom+

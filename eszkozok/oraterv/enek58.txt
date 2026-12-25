@@ -1,0 +1,284 @@
+#5
+@t0
+S|Ereszkedő dallam|Felismeri a régi stílust.|A dallam fentről indul és lefelé ereszkedik, mint a hegyről legördülő kő. Gyakran csak öt hang.|Melyik régi dalt ismered?
+c|Régi stílus vagy nem?|régi:ereszkedő dallam,ötfokú hangsor;nem régi:kupolás ív,visszatérő első sor
+v|Hány hangú a pentaton hangsor?|5;7;3
+S|Kvintváltás|Érti az ismétlést öt hanggal lejjebb.|Az első fél dallam öt hanggal mélyebben újra felhangzik. „Röpülj, páva” – ilyen.|Miért könnyű megjegyezni az ilyen dalt?
+v|Kvintváltásnál a dallam második fele:|öt hanggal mélyebben szól;kétszer gyorsabb;ugyanott marad
+o|első sor fent;második sor fent;ugyanaz öt hanggal lejjebb;zárás mélyen
+S|Parlando, rubato|Megkülönbözteti a tempó giustótól.|Parlando: beszédszerű, mintha mesélnék. Rubato: szabadon nyújtott.|Melyik illik egy szomorú balladához?
+c|Kötött vagy szabad ritmus?|kötött:táncdal,induló;szabad:parlando,rubato
+v|Az öreg pásztor mesélve énekel. Ez:|parlando;tempo giusto;kánon
+@t1
+S|Visszatérő forma|Megjelöl sorokat betűkkel.|A B B A vagy A A B A: az utolsó sor ugyanaz, mint az első.|Hogyan jelölnéd: eleje visszatér a végén?
+e|A sor;A sor;B sor;A sor
+v|Melyik visszatérő szerkezet?|AABA;ABCD;AABB
+S|Kupola|Lerajzolja a dallam ívét.|Mint a dombra fel és le: mélyen kezd, középen a legmagasabb, a végén megint lent.|Rajzold a levegőbe!
+p|kupolás ív=új stílus;ereszkedő ív=régi stílus;egyenes vonal=egy hangon marad
+v|Hol a legmagasabb a kupolás dallam?|középen;az elején;a végén
+S|Tempo giusto|Énekel feszes ritmusban.|Lépésre, táncra való. Sok új stílusú dal katonadal is.|Tudsz rá egyenletesen lépni?
+i|Az új stílusú népdal gyakran táncos, feszes+;Az új stílus is népzene+;Az új népdal első sora sosem tér vissza-
+c|Régi vagy új stílus?|régi:ötfokú hangsor,ereszkedő dallam;új:AABA forma,kupolás dallam
+@t2
+S|Páros, páratlan|Megkülönbözteti hallás után.|2/4: menetelés, BAL-jobb. 3/4: keringő, EGY-két-há.|Melyikre keringőznél?
+utem|utemek: 2, ido: 3
+v|Melyik páratlan lüktetésű?|3/4;2/4;4/4
+S|Nyújtott, éles, szinkópa|Párosítja a képletet.|Nyújtott: hosszú–rövid. Éles: rövid–hosszú. Szinkópa: rövid–hosszú–rövid.|Tapsold le mindhármat, melyik a legnehezebb?
+p|nyújtott=hosszú – rövid;éles=rövid – hosszú;szinkópa=rövid – hosszú – rövid
+v|rövid – hosszú – rövid. Ez:|szinkópa;nyújtott;egész kotta
+S|Ütemek kitöltése|Számol értékekkel.|4/4-ben: fél + negyed + negyed. 2/4-ben: negyed + két nyolcad.|Mivel egészítenéd ki: fél + …, 4/4-ben?
+utem|utemek: 2, ido: 4
+v|4/4-es ütemben van egy fél kotta. Mennyi hiányzik?|két negyed;egy negyed;négy negyed
+@t3
+S|Szolmizáció|Sorba rakja a hangokat.|dó ré mi fá szó lá ti dó'. A kézjelek is segítenek.|Melyik jön a szó után?
+o|dó;ré;mi;fá;szó;lá
+v|Melyik hang van közvetlenül a szó alatt?|fá;lá;mi
+S|Hangközök|Megnevez hangközt.|Hangok száma a két véggel együtt: dó–ré szekund (2), dó–mi terc (3), dó–szó kvint (5), dó–dó' oktáv (8).|Hány hang a dó–fá?
+hangkoz|—
+p|szekund=2;terc=3;kvint=5;oktáv=8
+S|Pentaton|Összerak ötfokú sort.|Nincs benne fá és ti: nincs félhanglépés, ezért olyan nyugodt.|Improvizálj öt hanggal!
+v|Melyik hang NINCS az ötfokú sorban?|fá;szó;ré
+i|A zongora fekete billentyűi ötfokú sort adnak+;Az ötfokúban van félhang-;Sok régi népdal ötfokú+
+@t4
+S|Vonósok|Sorba rakja méret szerint.|Hegedű, brácsa, cselló, nagybőgő: minél nagyobb, annál mélyebb.|Melyiket játsszák állva, óriási?
+o|hegedű;brácsa;cselló;nagybőgő
+v|Miért mélyebb a nagybőgő?|hosszabbak, vastagabbak a húrjai;mert barna;mert halkabb
+S|Fúvósok|Fafúvó, rézfúvó.|A fuvola ma fémből van, mégis fafúvó! Trombita, kürt, harsona, tuba: réz.|Hallottál már oboát?
+c|Fafúvós vagy rézfúvós?|fafúvós:fuvola,oboa,klarinét,fagott;rézfúvós:trombita,kürt,harsona,tuba
+v|A mai fuvola fémből készül. Melyik csoport?|fafúvós;rézfúvós;vonós
+S|Ütők és egyéb|Azonosít.|Dallamütős: xilofon. Ritmusütős: dob, cintányér. Üstdob hangolható.|Melyik ütőn lehet dallamot játszani?
+c|Dallamot is játszik vagy csak ritmust?|dallamot is:xilofon,marimba;csak ritmust:cintányér,triangulum,kisdob
+p|dob=ritmus;xilofon=dallam;üstdob=hangolható dob
+@t5
+S|G-kulcs|Megtalálja a g-t.|A csiga a második vonalat öleli: g'. Onnan lépegetek föl és le.|Hol van az a'?
+v|Violinkulcsnál a második vonalon:|g;e;c
+o|e;f;g;a;h;c
+S|Vonal és köz|Olvas hangneveket.|Vonalak alulról: e g h d f. Közök: f a c e.|Mi van a második közben?
+c|Vonalon vagy közben?|vonalon:e',g',h';közben:f',a',c''
+v|Melyik hang van a legalsó vonalon?|e';g';f''
+S|Kottából dallam|Egyesít.|Kulcs → előjegyzés → ütem → ritmus → hangok.|Mit nézel meg először?
+o|kulcs;ütemmutató;ritmus tapsolva;hangnevek;éneklés
+p|ütemvonal=ütemet határol;pótvonal=az öt vonalon kívül;kettős vonal=szakasz vége
+@t6
+S|Kánon|Belép időben.|Az első csoport a dal elején, a második egy sorral később.|Hol van a belépés a Boci, bociban?
+v|A kánonban a szólamok:|ugyanazt éneklik eltolva;mást-mást énekelnek;egyszerre kezdenek
+o|első csoport kezd;második belép;együtt szólnak;az első befejezi;a második befejezi
+S|Szólamtartás|Figyel két dologra.|Saját dallamom hangosan a fejemben, a többieket halkan hallom.|Mi segít, hogy ne menj át a másik szólamra?
+i|Figyelem a saját belépésemet+;Minél hangosabban, annál jobb-;Hallgatom a másik szólamot is+
+c|Segíti vagy rontja a közös éneklést?|segíti:karnagyra figyelek,egyszerre veszünk levegőt;rontja:túlkiabálom a társam,sietek
+S|Összhang|Leírja, mit hall.|Dó és mi együtt lágyan szól; dó és ré együtt súrlódik.|Melyik tetszik jobban, miért?
+v|Kellemesen összecsengő (konszonáns) hangköz:|terc;kis szekund;egyik sem
+p|egyszólamú=egy dallam;kétszólamú=két dallam egyszerre;kánon=ugyanaz eltolva
+#6
+@t0
+S|Gregorián ének|Jellemez.|Latin, egyszólamú, hangszer nélkül, szabad ritmusú. Szerzetesek énekelték.|Milyen érzés hallgatni?
+i|A gregorián latin nyelvű+;A gregoriánt dob kíséri-;A gregorián egyszólamú+
+v|Ki énekelte jellemzően?|szerzetesek;rockegyüttes;katonazenekar
+S|Hangjegyírás kezdete|Sorba rendez.|Először csak jelek a szöveg fölött (neumák), majd Arezzói Guido vonalai és a szolmizáció.|Miért volt jó, hogy leírták?
+o|szájhagyomány;neumák;vonalrendszer;mai kotta
+v|Arezzói Guido nevéhez fűződik:|a szolmizáció és a vonalak;a zongora;a hanglemez
+S|Trubadúrok|Egyházi és világi zene.|Trubadúr: lovagi szerelmes dal lanttal, saját nyelvén.|Miről énekelnél trubadúrként?
+c|Egyházi vagy világi?|egyházi:gregorián,zsoltár;világi:trubadúrdal,vásári tánc
+p|trubadúr=lovagi dal;szerzetes=gregorián;igric=vándorénekmondó
+@t1
+S|Több szólam|Érti a madrigált.|4–5 énekes, mindegyiknek önálló dallam, világi szöveg, gyakran szerelemről.|Miért nehezebb, mint a kánon?
+v|Mi a madrigál?|többszólamú világi énekmű;zongoradarab;gregorián ének
+c|Középkor vagy reneszánsz?|középkor:egyszólamú latin ének;reneszánsz:madrigál,udvari táncpár,kottanyomtatás
+S|Táncpárok|Összehasonlít tempót.|Pavane: lassú, páros lüktetés, vonulás. Gaillarde: gyors, ugrós, hármas.|Melyiket táncolnád?
+p|pavane=lassú, páros;gaillarde=gyors, hármas;lant=pengetős hangszer
+v|Melyik tánc az ugrós, gyors?|gaillarde;pavane;gregorián
+S|Reneszánsz hangszerek|Felismer.|Lant, furulya, viola da gamba, csembaló.|Melyikhez hasonlít a gitár?
+v|A gitárhoz melyik hasonlít?|a lant;a furulya;a dob
+c|Fúvós vagy húros?|fúvós:furulya,görbekürt;húros:lant,viola da gamba
+@t2
+S|Tinódi, az énekmondó|Elhelyezi időben.|Tinódi Lantos Sebestyén a 16. században várostromokról énekelt, pl. Eger viadaláról: élő híradó.|Miről szólna ma a hírmondó dala?
+v|Miről szólnak a históriás énekek?|csatákról, történelmi eseményekről;receptekről;állatokról
+kivolt|nyomok: „A 16. században élt.” „Várról várra járt a hírekkel.” „Lanttal kísérte énekeit.”; opciók: „Tinódi Lantos Sebestyén”, „Kodály Zoltán”, „Liszt Ferenc” (Tinódi Lantos Sebestyén)
+S|Virágének|Megfejt jelképet.|A virág: a szeretett lány. Szerelmes dal képekben.|Milyen virág lenne, akit szeretsz?
+v|Kit jelent a „virágom” a virágénekben?|a szerelmest;egy kerti rózsát;a királyt
+c|Históriás ének vagy virágének?|históriás:várostrom,hősi csata;virágének:szerelem,rózsaszál
+S|Kuruc kor|Köti a történelemhez.|Tárogató, Rákóczi-nóta, bujdosóénekek a 18. század elejéről.|Mit érezhetett egy bujdosó?
+p|tárogató=kuruc kor hangszere;lant=Tinódi hangszere;bujdosóének=a bukás utáni szomorúság
+o|Tinódi énekei;kuruc dalok;verbunkos;népdalgyűjtés
+@t3
+S|Szomszéd népek|Összehasonlít.|Szlovák, román, szerb, osztrák dallamok: hasonló dallamok vándoroltak a határon át.|Milyen külföldi dalt ismersz?
+i|A dallamok vándorolnak a népek között+;Minden nép zenéje teljesen egyforma-;Bartók más népek zenéjét is gyűjtötte+
+v|Bartók a magyar mellett gyűjtött:|román és szlovák népzenét is;csak operákat;semmit
+S|Táncok Európában|Országhoz köt.|Flamenco: Spanyolország, gitár, kasztanyetta, sarokdobogás. Polka: Csehország. Tarantella: Olaszország.|Melyiket ismered fel?
+p|flamenco=Spanyolország;tarantella=Olaszország;polka=Csehország;csárdás=Magyarország
+v|Melyik hangszer jellemző a flamencóra?|a gitár;a duda;a cimbalom
+S|Népi hangszerek|Csoportosít.|Skót duda, orosz balalajka, magyar cimbalom, ír hárfa.|Melyik szól a legszokatlanabbul?
+p|balalajka=orosz;duda=skót (de magyar is van);cimbalom=magyar
+c|Pengetős vagy fúvós?|pengetős:balalajka,gitár,hárfa;fúvós:duda,tárogató,pánsíp
+@t4
+S|Pontozott ritmus|Számol ponttal.|A pont a fele értékkel nyújt: pontozott negyed = negyed + nyolcad = 3 nyolcad.|Mennyi egy pontozott fél?
+v|Pontozott fél kotta hány negyed?|3;2;4
+p|pontozott negyed=3 nyolcad;pontozott fél=3 negyed;fél=2 negyed
+S|Triola|Egyenletesen oszt háromfelé.|Egy negyednyi idő alatt három egyforma hang: tri-o-la.|Mondd: tri-o-la, miközben lépsz!
+v|Triolában egy negyed alatt hány hang szól?|három;kettő;négy
+i|A triola három egyforma hosszú hang+;A triola két hang-;A triola egy lépésre elfér+
+S|6/8 és felütés|Felismeri.|6/8: EGY-két-há-NÉGY-öt-hat, ringató, mint a hajó. Felütés: a dal a súlytalan részen indul.|Melyik dal ringat?
+v|A 6/8 két fő súlya:|az 1. és a 4.;a 2. és az 5.;a 3. és a 6.
+v|Mi a felütés?|csonka ütem a dal elején;a dob neve;a dal vége
+@t5
+S|Dúr|Felépíti a sort.|Dó-ról indul: egész–egész–fél–egész–egész–egész–fél. Fényes, derűs.|Milyen idő lenne a dúr?
+e|egész;egész;fél;egész;egész;egész;fél
+v|Hol van félhang a dúr sorban?|mi–fá és ti–dó között;dó–ré között;sehol
+S|Moll|Összeveti.|Lá-ról indul: lá ti dó ré mi fá szó lá. Sötétebb. A különbség a harmadik hang!|Mit fejeznél ki mollban?
+c|Inkább dúr vagy moll?|dúr:dó-ról indul,nagy terc;moll:lá-ról indul,kis terc
+i|A mollban írt zene mindig szomorú-;A moll harmadik foka mélyebb, mint a dúré+;A dúr és a moll is hétfokú+
+S|Alaphang, hangnem|Megtalálja az alaphangot.|A dal legtöbbször „hazatér”: az utolsó hang elárulja az alaphangot.|Melyik hang érződik befejezésnek?
+v|Hol keresed leghamarabb az alaphangot?|a dal utolsó hangjánál;a leghangosabbnál;a leggyorsabbnál
+p|C-dúr=c az alaphang;a-moll=a az alaphang;G-dúr=g az alaphang
+@t6
+S|Kereszt, bé, feloldó|Megadja a hatását.|♯ fél hanggal fel, ♭ fél hanggal le, ♮ visszaállítja.|Mi lesz az f-ből ♯-tel?
+p|♯=fél hanggal följebb;♭=fél hanggal lejjebb;♮=visszaállít
+v|f + ♯ =|fisz;esz;b
+S|Előjegyzés|Megkülönbözteti az alkalmi jeltől.|A kulcs után álló jel az egész darabra érvényes; a hang előtti csak az ütem végéig.|Miért spórol ez írást?
+v|Az ütem közepén, egy hang előtt álló ♯ meddig érvényes?|az ütem végéig;az egész darabon át;egyetlen másodpercig
+c|Egész darabra vagy egy ütemre?|egész darabra:kulcs utáni jel,előjegyzés;egy ütemre:hang előtti jel,alkalmi módosítás
+S|Hangnem felismerése|Kis táblázatot használ.|Nincs jel: C-dúr. 1♯: G-dúr. 1♭: F-dúr.|Mi a hangnem 1♯-tel?
+p|nincs előjegyzés=C-dúr;egy ♯=G-dúr;egy ♭=F-dúr
+v|G-dúrban melyik hang módosul?|f-ből fisz;c-ből cisz;h-ból b
+#7
+@t0
+S|Barokk hangzás|Jellemez.|Díszes, lendületes, teraszos dinamika: hirtelen hangos–halk. Csembaló és mély dallam kíséri: basso continuo.|Mi díszes egy barokk templomban?
+v|Mi a basso continuo?|végigvonuló basszuskíséret;szóló dob;énekkar
+i|A barokk kor kb. 1600–1750+;A barokk zenekarban szintetizátor szólt-;Bach, Händel, Vivaldi barokk szerző+
+S|Bach és a fúga|Érti a felépítést.|Egy téma egyedül indul, a többi szólam sorban belép ugyanazzal. Mint egy kánon, de szabadabb.|Hányszor hallod a témát?
+o|egyedül szól a téma;belép a 2. szólam;belép a 3. szólam;együtt szőnek tovább
+kivolt|nyomok: „Eisenachban született 1685-ben.” „Kiváló orgonista volt.” „A Tamás-templom karnagya volt Lipcsében.”; opciók: „Johann Sebastian Bach”, „Joseph Haydn”, „Liszt Ferenc” (Johann Sebastian Bach)
+S|Szvit és verseny|Párosít műfajt.|Szvit: táncok sora. Concerto: szólista és zenekar párbeszéde. Vivaldi: A négy évszak.|Melyik évszakot írnád meg zenében?
+p|szvit=táncok sorozata;concerto=szólista és zenekar;oratórium=nagy énekes mű színpad nélkül;fúga=egy téma több szólamban
+v|Ki írta A négy évszakot?|Vivaldi;Mozart;Bartók
+@t1
+S|Klasszikus egyensúly|Összeveti a barokkal.|Áttekinthető, kiegyensúlyozott, énekelhető dallam, kérdés–felelet: periódus (4 + 4 vagy 8 + 8 ütem).|Miben más, mint Bach?
+c|Barokk vagy klasszikus?|barokk:csembaló,fúga;klasszikus:periódus,vonósnégyes
+v|A periódus két fele:|kérdés és felelet;fúga és szvit;ének és dob
+S|Haydn|Tud róla két tényt.|Eszterházán szolgált, több mint száz szimfóniát írt. Üstdob-szimfónia: a halk rész után nagy ütés!|Miért tett ilyet szerinted?
+v|Hol dolgozott Haydn sokáig?|az Esterházyaknál, Eszterházán;Párizsban az operában;Amerikában
+p|Üstdob-szimfónia=Haydn;Varázsfuvola=Mozart;Für Elise=Beethoven
+S|Vonósnégyes|Megnevezi a tagokat.|Két hegedű, brácsa, cselló. Négy okos ember beszélgetése.|Melyik szólamot játszanád?
+v|Melyik NINCS a vonósnégyesben?|nagybőgő;brácsa;cselló
+o|1. hegedű;2. hegedű;brácsa;cselló
+@t2
+S|A sorsmotívum|Felismeri.|Rövid-rövid-rövid-HOSSZÚ. Ebből az apró magból nő ki az egész V. szimfónia első tétele.|Tapsold le!
+v|A sorsmotívum ritmusa:|három rövid, egy hosszú;két hosszú;egy rövid
+i|A motívum rövid, felismerhető zenei gondolat+;Az V. szimfóniát Vivaldi írta-;A motívum többször visszatér+
+S|Beethoven élete|Ok–okozat.|Elveszítette a hallását, mégis komponált: fejben hallotta. A IX. bemutatóján meg kellett fordítani, hogy lássa a tapsot.|Mi adhatott neki erőt?
+p|romlott a hallása=beszélgetőfüzetet használt;fejben hallotta a zenét=süketen is komponált;kórust tett a szimfóniába=újfajta mű született
+v|Melyik szimfónia végén szól az Örömóda?|a IX.;az V.;a III.
+S|Tételek|Sorba rak.|Gyors – lassú – táncos – gyors finálé.|Miért kell a lassú tétel?
+o|gyors nyitótétel;lassú tétel;menüett vagy scherzo;gyors finálé
+p|allegro=gyors;adagio=lassú;scherzo=tréfás, gyors;finálé=zárótétel
+@t3
+S|Rondó|Követi a visszatérőt.|A–B–A–C–A: mint a refrén. Gondolj a szendvicstoronyra!|Melyik mai műfajban van refrén?
+e|A;B;A;C;A
+v|A–B–A–C–A. Ez:|rondó;variáció;fúga
+S|Variáció|Felismer változtatást.|Ugyanaz a téma: most gyorsabb, most mollban, most díszítve.|Hogyan változtatnád meg a Boci, bocit?
+c|Mi változhat a variációban?|változhat:tempó,díszítés,hangnem;felismerhető marad:téma,alapgondolat
+v|Mozart „Hull a pelyhes” dallamára írt műve:|variációsorozat;rondó;opera
+S|Szonátaforma|Tudja a három részt.|Expozíció: bemutatja a témákat; kidolgozás: kalandok; visszatérés: hazaérkezés.|Melyik meséhez hasonlít?
+o|expozíció;kidolgozás;visszatérés
+p|expozíció=a témák bemutatása;kidolgozás=a témák átalakítása;visszatérés=a témák újra
+@t4
+S|Műdal és népdal|Elkülöníti.|Műdal: ismert szerző, gyakran vers. Népdal: szájról szájra.|Melyik verset zenésítenéd meg?
+c|Műdal vagy népdal?|műdal:Schubert: A pisztráng,Kodály-dal versre;népdal:ismeretlen szerző,változatokban él
+v|Mitől műdal a műdal?|ismert zeneszerzője van;hosszú;mindig vidám
+S|Kórusok|Megnevezi a szólamokat.|Szoprán, alt: nők, gyerekek. Tenor, basszus: férfiak.|Te melyikben énekelnél?
+o|szoprán;alt;tenor;basszus
+v|A legmélyebb férfi szólam:|basszus;alt;szoprán
+S|Dinamika|Olvas jeleket.|pp – p – mp – mf – f – ff.|Hol tennél pp-t egy éjszakai dalba?
+o|pp;p;mp;mf;f;ff
+p|crescendo=erősödik;decrescendo=halkul;sforzato=hirtelen hangsúly
+@t5
+S|Szinkópa|Megüti a hangsúlyeltolást.|A hangsúly a súlytalan helyre csúszik: ettől „ugrik” a zene, a jazz is.|Tapsolj a két lépés közé!
+v|Mit csinál a szinkópa a hangsúllyal?|eltolja súlytalan helyre;megszünteti;megduplázza
+e|rövid;hosszú;rövid
+S|Triola pontosan|Összeveti két nyolcaddal.|Két nyolcad: ti-ti. Triola: tri-o-la. Ugyanannyi idő, más osztás.|Váltogasd: ti-ti, tri-o-la!
+v|Egy triola és két nyolcad ideje:|ugyanannyi;a triola hosszabb;a triola rövidebb
+c|Kettéosztás vagy hármas osztás?|kettő:két nyolcad,ti-ti;három:triola,6/8 fél üteme
+S|Átkötés|Érti a két hang összekötését.|Az ívvel összekötött két egyforma hang egy hosszabb hang; ütemvonalon is átér.|Mikor kell átkötés?
+v|Negyed és nyolcad átkötve ugyanazon a hangon:|3 nyolcad;2 nyolcad;4 nyolcad
+i|Az átkötött második hangot nem ütjük meg újra+;Az átkötés más magasságú hangokat köt-;Az átkötés átléphet ütemvonalat+
+@t6
+S|Kvintkör|Kvinttel lép.|C → G → D → A: öt hangot felfelé, mindig egy ♯-tel több. Lefelé: F, B: ♭-k.|Mi jön A után?
+o|C-dúr;G-dúr;D-dúr;A-dúr;E-dúr
+p|C-dúr=0 jel;G-dúr=1 ♯;D-dúr=2 ♯;F-dúr=1 ♭
+S|Párhuzamos hangnem|Párosít.|Ugyanaz az előjegyzés: C-dúr és a-moll. A moll egy kis terccel mélyebb.|Mi a G-dúr párja?
+p|C-dúr=a-moll;G-dúr=e-moll;F-dúr=d-moll
+v|A G-dúr párhuzamos mollja:|e-moll;g-moll;c-moll
+S|Keresztek sorrendje|Megjegyzi.|Fisz, cisz, gisz, disz… A bék: b, esz, asz… fordított irány.|Miért hasznos ez a zongorázónak?
+o|fisz;cisz;gisz;disz
+v|D-dúrban melyik két hang emelt?|fisz és cisz;b és esz;gisz és disz
+#8
+@t0
+S|Romantikus zene|Jellemez.|Érzelem, természet, mese, nagy zenekar, zongora. A 19. század.|Mit érzel egy Chopin-darabnál?
+c|Klasszikus vagy romantikus?|klasszikus:Haydn,kiegyensúlyozott forma;romantikus:Chopin,szenvedélyes hang
+v|A romantika kora főleg:|19. század;16. század;21. század
+S|Programzene, dal|Összeköt művet és tartalmat.|Zene, ami történetet fest: Smetana: Moldva – a folyó útja. Schubert: A rémkirály – vágtató zongora.|Mi a vágta a zongorán?
+p|Moldva=egy folyó útja;A rémkirály=éjszakai lovaglás;Egy kiállítás képei=séta képek között
+v|Ki írta a Moldvát?|Smetana;Mozart;Bach
+S|Liszt Ferenc|Tud róla.|Doborjánban született, Európát meghódító zongorista; Magyar rapszódiák. Ő volt a Zeneakadémia első elnöke.|Milyen lehetett egy sztár az 1840-es években?
+kivolt|nyomok: „Csodagyerek volt.” „Magyar rapszódiákat írt.” „A Zeneakadémia első elnöke.”; opciók: „Liszt Ferenc”, „Erkel Ferenc”, „Joseph Haydn” (Liszt Ferenc)
+i|Liszt a szólózongora-est egyik megteremtője+;Liszt a barokk korban élt-;Liszt írta a Magyar rapszódiákat+
+@t1
+S|Verbunkos|Felismeri.|Toborzótánc: lassú, majd friss; pontozott ritmus, bokázó zárlat, cigánybandák játszották.|Miért táncoltak a toborzók?
+v|Mire való volt eredetileg a verbunk?|katonatoborzásra;altatásra;temetésre
+o|lassú, díszes rész;gyorsuló rész;friss, táncos rész;bokázó zárlat
+S|Erkel Ferenc|Összegez.|A Himnusz zenéje, Hunyadi László, Bánk bán: a magyar nemzeti opera megteremtője.|Melyik Erkel-részletet ismered?
+p|Bánk bán=Katona József drámájából;Hunyadi László=benne a Meghalt a cselszövő;Himnusz=Kölcsey versére
+v|Ki írta a Himnusz szövegét?|Kölcsey Ferenc;Erkel Ferenc;Vörösmarty Mihály
+S|Opera|Megnevezi részeit.|Nyitány, ária, duett, recitativo (énekbeszéd), kórus.|Melyik részben beszél énekelve?
+p|nyitány=zenekari bevezető;ária=szólóének;recitativo=énekbeszéd;duett=két énekes
+c|Énekes vagy hangszeres rész?|énekes:ária,duett,kórus;hangszeres:nyitány,közjáték
+@t2
+S|Népzenegyűjtés|Leírja, hogyan történt.|Fonográffal, viaszhengerrel járták a falvakat 1905-től. Idős emberek énekeltek a tölcsérbe.|Te kit vennél fel?
+o|elutaznak a faluba;felveszik a dalt fonográffal;lekottázzák;összehasonlítják;feldolgozzák
+v|Mivel vették fel a dalokat?|fonográffal;telefonnal;CD-vel
+S|Kodály|Tud művet és módszert.|„Legyen a zene mindenkié!” Énekléssel, szolmizálással tanít; világszerte használják. Háry János, Psalmus Hungaricus.|Neked mi segít kottát olvasni?
+p|Kodály=Háry János;Bartók=A kékszakállú herceg vára;Erkel=Bánk bán
+i|A Kodály-módszer alapja az éneklés+;A Kodály-módszert csak itthon ismerik-;A Kodály-módszer kézjeleket is használ+
+S|Bartók|Felismeri a feldolgozást.|Gyermekeknek: népdal a zongorán. Mikrokozmosz: könnyűtől a nehézig. Aszimmetrikus „bolgár” ritmus.|Mit tenne Bartók a kedvenc népdaloddal?
+c|Eredeti népdal vagy feldolgozás?|eredeti:falusi énekes felvétele,lekottázott gyűjtés;feldolgozás:zongoradarab dallamára,zenekari szvit
+kivolt|nyomok: „Nagyszentmiklóson született 1881-ben.” „Mikrokozmosz címmel zongoradarabokat írt.” „1940-ben Amerikába emigrált.”; opciók: „Bartók Béla”, „Kodály Zoltán”, „Liszt Ferenc” (Bartók Béla)
+@t3
+S|Új hangzások|Elfogadja, megnevezi.|Disszonancia: feszült, súrlódó. Atonális: nincs alaphang, nincs „hazaérkezés”.|Milyen filmjelenethez illene?
+p|disszonancia=feszült hangzás;konszonancia=nyugodt hangzás;atonális=nincs alaphang
+v|Mi az atonális zene jellemzője?|nincs alaphangja;nincs hangja;csak dob van
+S|Hangfestés|Párosít hangszert, képet.|Debussy: a tenger csillogása hárfa, fuvola. Impresszionizmus: mint a festők, pillanatnyi fény.|Milyen hangszer a köd?
+p|Debussy=impresszionizmus, A tenger;Stravinsky=Tavaszi áldozat;Bartók=Concerto
+v|Melyik festészeti irány rokona Debussy zenéje?|impresszionizmus;gótika;barokk
+S|Filmzene|Elemez hatást.|Két hang, egyre gyorsabban: közeledik a veszély. Vezérmotívum: a hősnek saját dallama van.|Melyik filmzene jut eszedbe?
+o|csend;halk, mély hangok;gyorsuló ismétlés;hirtelen hangos csattanás
+v|Mi a vezérmotívum?|egy szereplőhöz kötődő dallam;a film címe;a stáblista
+@t4
+S|A blues gyökerei|Érti az eredetét.|Az Egyesült Államok déli részén, afroamerikai munkadalokból, spirituálékból született. 12 ütemes forma, „kék” hangok.|Miért lett szomorú a hangja?
+o|munkadalok, spirituálék;blues;New Orleans-i jazz;swing;rock and roll
+v|Hány ütemes a klasszikus blues forma?|12;7;100
+S|Improvizáció, swing|Meghatároz.|Improvizáció: a pillanatban kitalált dallam. Swing: hintázó nyolcadok, big band.|Tudsz improvizálni három hanggal?
+v|Mi az improvizáció?|rögtönzés játék közben;kotta másolása;gyakorlás
+p|Louis Armstrong=trombita, ének;big band=nagy jazz-zenekar;scat=szótagokkal éneklés
+S|Könnyűzene|Rendszerez.|Beat (1960-as évek), rock, diszkó, hip-hop, elektronikus. Felépítés: verze, refrén, híd.|Melyik stílust hallgatod?
+e|intró;verze;refrén;híd;refrén
+c|Akusztikus vagy elektronikus?|akusztikus:nagybőgő,zongora;elektronikus:szintetizátor,elektromos gitár
+@t5
+S|Szólamvezetés|Megkülönböztet.|Párhuzamos: együtt mennek. Ellenmozgás: egyik fel, másik le.|Melyik a nehezebb?
+p|párhuzamos mozgás=egy irányba;ellenmozgás=egymással szemben;kitartott hang=orgonapont
+v|Az egyik szólam fel, a másik le. Ez:|ellenmozgás;párhuzamos;szünet
+S|Hármashangzat|Felépíti.|dó–mi–szó: dúr. lá–dó–mi: moll. Három szólam, mindenki egy hang.|Melyik hangot énekelnéd?
+c|Dúr vagy moll hármas?|dúr:dó–mi–szó,szó–ti–ré;moll:lá–dó–mi,ré–fá–lá
+v|Melyik hang dönti el, hogy dúr vagy moll?|a középső (terc);a legalsó;a legfelső
+S|Karénekes|Alkalmaz próbatechnikát.|Bemelegítés, szólampróba, lassan együtt, dinamika, szöveg tisztán.|Mi volna a feladatod?
+o|bemelegítés;szólampróba;összeéneklés lassan;dinamika;előadás
+i|A közös levegővétel segít+;A karnagyot nem kell nézni-;A mássalhangzókat egyszerre mondjuk ki+
+@t6
+S|A partitúra|Eligazodik.|Fölülről: fafúvók, rézfúvók, ütők, vonósok. Függőlegesen: ami egyszerre szól.|Hol keresed a hegedűt?
+o|fafúvósok;rézfúvósok;ütősök;vonósok
+v|Ami a partitúrában egymás alatt van:|egyszerre szól;egymás után szól;szünet
+S|Korszakok sorban|Időrendbe rak.|Középkor, reneszánsz, barokk, klasszika, romantika, 20. század.|Melyik a kedvenced?
+o|gregorián;reneszánsz;barokk;klasszika;romantika;20. század
+p|barokk=Bach;klasszika=Mozart;romantika=Chopin;20. század=Bartók
+S|Elemzek egy művet|Szempontokkal ír.|Előadók? Tempó? Hangnem? Forma? Hangulat? Korszak, érvvel.|Melyik darabot választanád?
+o|meghallgatom;előadók, hangszerek;tempó és dinamika;forma;korszak és vélemény
+c|Tény vagy vélemény?|tény:3/4-es ütem,vonósnégyes játssza;vélemény:gyönyörű,unalmas

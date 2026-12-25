@@ -1,0 +1,284 @@
+#5
+@t0
+S|Lépésről lépésre|Hétköznapi feladatot lépésekre bont.|Melegszendvics: kenyér, sajt, sütő, várok, kiveszem. Ha a sorrend rossz, nem lesz szendvics.|Milyen lépésekből áll a fogmosás?
+o|Előveszem a kenyeret.;Ráteszem a sajtot.;Beteszem a sütőbe.;Megvárom, míg megolvad.;Kiveszem.
+v|Mi az algoritmus?|lépések sorozata, amely megold egy feladatot;egy számítógépes játék;egy billentyű
+S|Pontos utasítás|Egyértelmű utasítást ad.|„Menj egy kicsit előre” – mennyi az? „Lépj hármat előre” – ezt a gép is érti.|Hogyan mondanád pontosan: „Öntsd bele a tejet”?
+c|Pontos vagy homályos?|pontos:Lépj 3-at előre!,Fordulj 90 fokot jobbra!;homályos:Menj arrébb!,Várj egy kicsit!
+robot|nehezseg: 1
+S|Bemenet és kimenet|Megnevezi, mi megy be és mi jön ki.|Turmixgép: be banán és tej, ki turmix. Program: be két szám, ki az összegük.|Mi a be- és a kimenete a kenyérpirítónak?
+p|kenyérpirító=kenyér → pirítós;összeadó program=két szám → összeg;fordítóprogram=magyar szó → angol szó
+v|Egy program két szám közül a nagyobbat írja ki. Be: 7 és 12. Ki:|12;7;19
+@t1
+S|Ha… akkor… különben|Elágazást ír le.|HA esik az eső, AKKOR esernyőt viszek, KÜLÖNBEN napszemüveget.|Mondj egy saját ha–akkor szabályt!
+v|HA a szám páros, írd ki: A, KÜLÖNBEN írd ki: B. A szám 9. Mi jelenik meg?|B;A;9
+c|Lehet feltétel (igaz vagy hamis) vagy nem?|feltétel:esik az eső,a szám nagyobb 5-nél;nem feltétel:fuss gyorsan!,öntözz meg!
+S|Ismétlés: a ciklus|Rövidít ismétléssel.|Négyzet rajzolása: ismételd 4-szer: menj előre, fordulj 90 fokot. Négy sor helyett egy ciklus.|Mit ismételsz naponta többször?
+v|Ismételd 3-szor: tapsolj kettőt! Hány taps?|6;5;3
+v|Szabályos háromszöghöz hányszor kell ismételni: „menj előre, fordulj”?|3-szor;4-szer;2-szer
+S|A változó|Érti, hogy a változó értéket tárol.|Mint egy felcímkézett doboz: pont = 0. Ha találok egy érmét, pont = pont + 1.|Mit tárolna egy játékban az „élet” nevű változó?
+v|pont = 5. Aztán: pont = pont + 2. Mennyi a pont?|7;5;52
+c|Szám vagy szöveg?|szám:12,3,5;szöveg:alma,Szia!
+@t2
+S|Blokkok|Megmondja, mire való egy blokk.|Esemény: „amikor a zászlóra kattintanak”. Mozgás: „menj 10 lépést”. Ismétlés: „ismételd 10-szer”.|Melyik blokkal kezdődik a program?
+p|esemény blokk=elindítja a programot;mozgás blokk=elmozdítja a szereplőt;ismétlés blokk=többször csinálja;feltétel blokk=ha … akkor
+robot|nehezseg: 2
+S|Első program|Összerakja a sorrendet.|Zászló → ismételd 10-szer → menj 10 lépést → mondd: Szia!|Mennyit lép összesen a macska?
+v|Ismételd 10-szer: menj 5 lépést. Összesen:|50 lépés;15 lépés;10 lépés
+o|Kattintás a zászlóra;Menj a kapuhoz!;Fordulj meg!;Mondd: Megérkeztem!
+S|Hibakeresés|Megtalálja a hibát.|A macska háromszöget rajzolt négyzet helyett. Csak 3-szor ismételt! Javítom 4-re.|Mit teszel először, ha nem működik a program?
+o|Lefuttatom.;Megnézem, hol tér el a várttól.;Egyetlen dolgot javítok.;Újra kipróbálom.
+v|A szereplő túlmegy a falon. Mit ellenőrzöl?|hány lépést megy;a program nevét;a képernyő fényét
+@t3
+S|E-mail írása|Megírja a részeit.|Címzett, tárgy, megszólítás, üzenet, elköszönés. Tárgy: „Házi feladat – 5. b”.|Mit írnál tárgynak, ha beteg vagy?
+o|megszólítás;miért írok;kérés vagy kérdés;köszönés és név
+c|Jó tárgy vagy nem?|jó:Matek házi – Kiss Anna 5. b,Kérdés a keddi kirándulásról;nem jó:Fontos!!!,szia
+S|Felhő és megosztás|Tudja, mi a felhő.|A fájl nem csak az én gépemen van, hanem egy távoli szerveren; más gépről is elérem. Megosztáskor eldöntöm: csak nézheti, vagy írhat is bele?|Mikor adnál „csak megtekintés” jogot?
+p|megtekintő=csak nézheti;szerkesztő=módosíthatja is;link bárkinek=akinél a link van, látja
+i|A felhőben lévő fájlt más gépről is elérem+;A nyilvános linket csak én láthatom-;Megosztás előtt megnézem, kinek adom+
+S|Biztonságban|Felismer gyanús üzenetet, jó jelszót épít.|„Nyertél egy telefont, küldd el a jelszavad 5 percen belül!” – sürget, ajándékot ígér, jelszót kér. Csalás.|Mit teszel egy ilyen üzenettel?
+gyanus|—
+jelszo|—
+@t4
+S|Mi a robot?|Megkülönbözteti a robotot.|Érzékel → dönt → cselekszik. A robotporszívó nekimegy a széknek, irányt vált. A kenyérpirító nem robot.|Van nálatok robot?
+c|Robot vagy egyszerű gép?|robot:robotporszívó,önvezető kocsi;egyszerű gép:olló,bicikli,lámpa
+o|érzékel;feldolgoz és dönt;cselekszik
+S|Érzékelők|Párosítja a szenzort.|Ultrahang: távolság. Fényérzékelő: világos vagy sötét. Nyomásérzékelő: hozzáért valami.|Melyik emberi érzékhez hasonlít a fényérzékelő?
+p|távolságérzékelő=milyen messze a fal;fényérzékelő=világos vagy sötét;hőmérő=milyen meleg van;nyomásérzékelő=hozzáért valamihez
+v|A kézszárító magától bekapcsol. Mit használ?|közelségérzékelőt;hőmérőt;mikrofont
+S|Vezérlés|Szabályt ír érzékelőhöz.|HA a fal közelebb van 20 cm-nél, AKKOR állj meg és fordulj.|Írj szabályt egy automata öntözőhöz!
+v|HA a föld száraz, öntözz! Most nedves a föld. Mit csinál?|nem öntöz;öntöz;elromlik
+i|A robot azt teszi, amire programozták+;A robot szenzor nélkül is látja a falat-;A robot magától lesz kíváncsi-
+@t5
+S|Mozgatás parancsokkal|Útvonalat programoz.|Előre 2, jobbra fordul, előre 1. A „jobbra” a robot jobbja, nem az enyém!|Merre van a jobbja, ha szembe néz veled?
+robot|nehezseg: 2
+v|A robot északra néz, jobbra fordul. Merre néz?|keletre;nyugatra;délre
+S|Rövidebb program|Ciklussal rövidít.|Előre, előre, előre, előre = ismételd 4-szer: előre.|Hogyan mondanád rövidebben: tapsol, tapsol, tapsol?
+v|Melyik ugyanaz, mint: előre, jobbra, előre, jobbra?|ismételd 2-szer: előre, jobbra;ismételd 4-szer: előre;ismételd 2-szer: jobbra
+robot|nehezseg: 3
+S|Tesztelés|Javít tesztelés után.|A robot egy kockával előbb állt meg. Lépésszám: 5 → 6. Újra próbálom.|Miért nem baj, ha elsőre nem sikerül?
+o|megírom;kipróbálom;megkeresem a hibát;kijavítom;újra kipróbálom
+v|A robot balra fordult jobbra helyett. Mit javítasz?|a fordulás irányát;a lépések számát;a robot színét
+@t6
+S|A gép részei|Csoportosítja a perifériákat.|Be: billentyűzet, egér, mikrofon. Ki: monitor, nyomtató, hangszóró.|Az érintőképernyő be- vagy kiviteli?
+c|Bemeneti vagy kimeneti?|bemeneti:billentyűzet,egér,mikrofon;kimeneti:monitor,nyomtató,hangszóró
+p|processzor=számol;háttértár=megőrzi a fájlokat;monitor=megmutatja a képet
+S|Fájl és mappa|Rendszerez.|Mappa: „5. osztály” → „Matek” → tortek.docx. A végződés (kiterjesztés) megmutatja, mi van benne.|Milyen mappáid lennének?
+p|.jpg=kép;.mp3=hang;.docx=szöveg;.mp4=videó
+c|Melyik mappába való?|Képek:nyaralas.jpg,kutya.png;Zene:dal.mp3;Szövegek:fogalmazas.docx
+S|Helyes testtartás és etika|Tudja a szabályokat.|Hát egyenes, szem 50–70 cm-re, 20 percenként messzire nézek. Más képét nem használom engedély nélkül.|Hogyan ülsz most?
+c|Jó vagy rossz szokás?|jó:egyenes hát,szünet és nyújtózás;rossz:sötétben képernyőzni,görnyedten ülni
+i|A képernyőtől kb. 50–70 cm-re ülök+;Az interneten talált kép mindig szabadon használható-;Megírom, honnan van a kép+
+#6
+@t0
+S|Gépelés|Ismeri a fontos billentyűket.|Shift: nagybetű. Backspace: a kurzor előtti betűt törli. Delete: a mögötte állót. Enter: új bekezdés.|Melyikkel írsz nagybetűt?
+p|Shift=nagybetű;Backspace=törli a kurzor előtti betűt;Delete=törli a kurzor utáni betűt;Enter=új bekezdés
+v|„almafa” – a kurzor az „alma” után áll. Backspace után mi marad?|almfa;almaa;alma
+S|Kijelölés, másolás|Lépésben végrehajt.|Kijelölöm → másolom → odakattintok → beillesztem. Kivágásnál az eredeti helyről eltűnik.|Mi a különbség a másolás és a kivágás között?
+o|Kijelölöm a mondatot.;Kivágom.;Az új helyre kattintok.;Beillesztem.
+c|Mi történik az eredetivel?|megmarad:másolás,mentés;eltűnik onnan:kivágás,törlés
+S|Mentés és ellenőrzés|Ment és ellenőriz.|Jó fájlnév: „tortenelem_beadando.docx”. A helyesírás-ellenőrző sem tud mindent: „egy szer” – két létező szó!|Miért rossz fájlnév az „asdf”?
+c|Jó fájlnév vagy nem?|jó:versek_oktober.docx,matek_hazi_12.docx;rossz:asdf.docx,vegleges_uj_jo_2.docx
+i|A piros hullám hibára figyelmeztet+;A helyesírás-ellenőrző minden hibát megtalál-;Érdemes gyakran menteni+
+@t1
+S|Karakterformázás|Kiválasztja a formázást.|Félkövér: fontos szó. Dőlt: könyvcím. Nem tarkítok hat színnel!|Mit tennél félkövérré ezen a lapon?
+p|félkövér=fontos szó kiemelése;dőlt=könyv címe;nagyobb betűméret=főcím
+v|Olvasható szöveghez hány betűtípus elég?|egy vagy kettő;hat;minden szóhoz más
+S|Bekezdés és oldal|Formáz igazítással, behúzással.|Balra zárt: könnyen olvasható. Középre: cím, meghívó. Margó: a lap üres széle.|Hová igazítanád a verset?
+p|margó=üres sáv a lap szélén;behúzás=beljebb kezdődő sor;középre zárás=címhez illik;sorköz=sorok közti távolság
+v|Mi a szabályos módja annak, hogy új oldalon kezdjek?|oldaltörést szúrok be;sok Entert ütök;új fájlt nyitok
+S|Kép a szövegben|Képet illeszt be arányosan.|A sarkánál fogva méretezem, így nem lapul el. Aláírom: mit látunk, honnan van.|Miért nem jó oldalról húzni a képet?
+v|Hol fogom meg a képet, hogy ne torzuljon?|a sarkánál;a tetejénél;az oldalánál
+o|A helyére kattintok.;Beszúrom a képet.;A sarkánál méretezem.;Beállítom a körbefuttatást.;Képaláírást írok.
+@t2
+S|Egy dia, egy gondolat|Lényeget emel ki.|Rossz: tele van szöveggel. Jó: cím, egy kép, 3–4 kulcsszó. A többit én mondom.|Mi lenne egy dián a kutyádról?
+c|Jó dia vagy rossz?|jó:rövid kulcsszavak,egy nagy kép;rossz:egész oldal szöveg,sárga betű fehér háttéren
+v|Mennyi szöveg kell egy diára?|néhány kulcsszó;az egész előadás;semmi, soha
+S|Felépítés és animáció|Sorrendbe rakja a diákat.|Cím → miről lesz szó → tartalom → összefoglalás → források. Az animáció segítsen, ne szórakoztasson.|Melyik dián mutatnád be magad?
+o|címdia;miről lesz szó;a tartalom diái;összefoglalás;források
+i|Minden betű repüljön be külön-;Egyszerű áttűnés elég+;A forrásokat a végén megadom+
+S|Előadás|Tudja, hogyan adjon elő.|A közönségre nézek, nem felolvasok. Elpróbálom, mérem az időt.|Mi segít neked, ha izgulsz?
+c|Segíti az előadást vagy rontja?|segíti:elpróbálom otthon,a hallgatókra nézek;rontja:háttal állok,felolvasom a diát
+o|Megtervezem.;Elkészítem.;Hangosan elpróbálom.;Előadom.;Válaszolok a kérdésekre.
+@t3
+S|Rajzprogram eszközei|Párosít.|Kitöltés: egész zárt terület. Radír, pipetta: felveszi a színt.|Mire jó a pipetta?
+p|ecset=szabadkézi vonal;kitöltő=zárt területet színez;pipetta=felvesz egy színt;radír=töröl
+v|Kitöltésnél az egész kép kék lett. Miért?|nem volt zárva a vonal;rossz a monitor;túl kicsi az ecset
+S|Vágás, forgatás, méret|Műveletet választ.|Körülvágás: elhagyom a felesleges szélt. Tükrözés, forgatás. Méret: 4000 képpont helyett 800 elég a honlapra.|Mit vágnál le egy fotóról?
+p|körülvágás=elhagyom a szélét;forgatás=elfordítom;tükrözés=jobb és bal felcserélődik;átméretezés=kisebb lesz a fájl
+v|A fénykép oldalt fekszik. Mit teszel?|elforgatom 90 fokkal;körülvágom;kiradírozom
+S|Képpontok|Érti a rasztert.|A fotó apró színes kockákból áll, mint a mozaik. Ha nagyon nagyítom, kockás lesz.|Mitől kockás a felnagyított kép?
+v|Hány képpont van egy 100 × 50-es képen?|5000;150;500
+i|A digitális fotó képpontokból áll+;Nagyításkor új részletek kerülnek a képre-;Több képpont általában nagyobb fájl+
+@t4
+S|Jó felvétel|Felkészül a felvételre.|Csendes hely, fény elölről, telefon támasztva. Aki szerepel, attól engedélyt kérek.|Hol vennél fel interjút?
+c|Jó vagy rossz felvétel?|jó:csendes szoba,fény elölről;rossz:szélben, az úton,ablak a szereplő mögött
+v|Osztálytársadról videót akarsz feltenni. Mit teszel előbb?|megkérdezem őt és a szüleit;felteszem;elküldöm a barátomnak
+S|Hangból számok|Érti a digitalizálást.|A mikrofon a hangot méri sokszor másodpercenként, és számokként menti. CD: 44 100 mérés másodpercenként.|Mi alakítja a hangot számokká?
+p|mikrofon=hang;kamera=mozgókép;lapolvasó=papírkép
+v|Mi történik, ha többször mérünk másodpercenként?|jobb lesz a hang, nagyobb a fájl;rosszabb lesz;semmi
+S|Vágás|Szerkeszt egyszerűen.|A felvétel elejéről levágom a „hallod, megy?” részt, címet teszek elé, zenét halkan alá.|Mit vágnál ki egy bakiból?
+o|Megnézem a felvételt.;Kivágom a felesleget.;Sorba rakom a részeket.;Címet és zenét adok hozzá.;Elmentem videóként.
+i|Szabadon felhasználható zenét keresek+;Az eredeti felvételt megőrzöm+;Bármelyik slágert használhatom nyilvános videóhoz-
+@t5
+S|Ügyek a neten|Felsorolja az e-szolgáltatásokat.|Időpontfoglalás, e-napló, jegyvásárlás. Gyorsabb, de vigyázni kell az adatokra.|Mit intéztek otthon a neten?
+c|Előny vagy veszély?|előny:nem kell sorban állni,éjjel is elérhető;veszély:adatlopás,hamis oldal
+p|e-napló=jegyek, hiányzások;online jegyvásárlás=vonatjegy telefonon;időpontfoglalás=orvoshoz sorban állás nélkül
+S|Adataim, lábnyomom|Megkülönbözteti, mi osztható meg.|Amit felteszek, ott maradhat akkor is, ha törlöm: valaki elmenthette.|Mit nem tennél ki soha?
+c|Megosztható nyilvánosan vagy nem?|megosztható:a kedvenc könyvem;nem:lakcím,jelszó,hogy üres a házunk nyáron
+jelszo|—
+S|Egyensúly|Felismeri a függés jeleit.|Jel: titokban, éjjel is; ideges, ha nincs nála; elmarad a foci. Segít: közös szabály, telefon éjjel a konyhában.|Mennyi képernyőidő tesz jót neked?
+c|Rendben vagy intő jel?|rendben:fél óra játék a lecke után,filmnézés a családdal;intő jel:éjszakai titkos játék,már nem jár edzésre
+i|Értesítések kikapcsolása segít+;A függőség csak felnőtteket érint-;Beszélhetek róla a szüleimmel+
+#7
+@t0
+S|Megértem a feladatot|Elkülöníti a be- és kimenetet.|„Írja ki az átlagomat!” Be: jegyek. Ki: átlag. Feltétel: legalább egy jegy.|Mi a bemenet, ha a buszmenetrendet keresed?
+o|Megértem a feladatot.;Megtervezem a lépéseket.;Leírom a kódot.;Tesztelem.;Javítom.
+p|bemenet=a jegyek;feldolgozás=összeadás és osztás;kimenet=az átlag
+S|Folyamatábra|Olvassa a jeleket.|Lekerekített: start, stop. Téglalap: utasítás. Rombusz: kérdés (igen–nem). Paralelogramma: be- és kivitel.|Mit rajzolnál a „Páros?” kérdéshez?
+p|rombusz=döntés;téglalap=művelet;lekerekített=start és stop;paralelogramma=beolvasás, kiírás
+v|Hány nyíl indul ki a rombuszból?|kettő: igen és nem;egy;egy sem
+S|Részfeladatok|Felbont egy nagyobb feladatot.|Kvízjáték: 1. kérdés megjelenítése, 2. válasz beolvasása, 3. ellenőrzés, 4. pontszám.|Bontsd fel: számkitalálós játék!
+o|A gép gondol egy számra.;Bekéri a tippet.;Megmondja: kisebb vagy nagyobb.;Ismétli, amíg el nem találod.;Kiírja, hány tipp kellett.
+v|1 és 100 közötti számot keresel, mindig felezel. Melyik jó első tipp?|50;1;99
+@t1
+S|Szekvencia és nyomkövetés|Végigköveti a változókat.|a = 3; b = a + 2; a = b · 2. Táblázatba írom: a 3, b 5, a 10.|Mennyi a és b, ha a = 1; b = a + 1; a = b + 1?
+v|a = 4; b = a − 1; a = a + b. Mennyi a?|7;4;3
+v|x = 2; x = x · 3; x = x + 1. Mennyi x?|7;9;6
+S|Elágazás több ággal|Összetett feltételt értelmez.|HA pont ≥ 90: 5-ös; KÜLÖNBEN HA pont ≥ 75: 4-es; … A sorrend számít!|Mit ír ki 80 pontra?
+v|HA kor < 6: ingyen; KÜLÖNBEN HA kor < 14: féláru; KÜLÖNBEN: teljes ár. A kor 14:|teljes ár;féláru;ingyen
+c|Igaz vagy hamis, ha x = 5?|igaz:x > 3,x ≤ 5;hamis:x < 5,x = 6
+S|Ciklusok|Számlálós és feltételes ciklust megkülönböztet.|Tudom, hányszor: számlálós. Addig, amíg…: feltételes. Összegzés: s = 0; i 1-től 4-ig: s = s + i → 10.|Melyik kell a „dobj, amíg hatost nem kapsz” feladathoz?
+v|s = 0; ismételd i = 1-től 5-ig: s = s + i. Mennyi s?|15;5;10
+c|Számlálós vagy feltételes?|számlálós:rajzolj 6 oldalt,írd ki 1-től 10-ig;feltételes:kérd a jelszót, amíg jó nem lesz,menj, amíg falat nem érzel
+@t2
+S|Eljárás|Névvel látja el az utasítássort.|ELJÁRÁS négyzet: ismételd 4-szer: előre 50, jobbra 90. Ezután csak: négyzet.|Milyen eljárást írnál a házrajzoláshoz?
+v|Mi az eljárás fő haszna?|egyszer írom meg, sokszor használom;hosszabb lesz a program;szebb a betűje
+o|ház: négyzet rajzolása;menj a bal felső sarokhoz;háromszög rajzolása;menj vissza
+S|Paraméter és függvény|Használ paramétert.|négyzet(80): 80-as oldal. A függvény eredményt ad vissza: duplája(7) = 14.|Mit ad vissza a terület(3, 4)?
+v|f(x) = x · 2 + 1. Mennyi f(5)?|11;10;7
+c|Eljárás vagy függvény?|eljárás:rajzolj négyzetet,játszd le a hangot;függvény:add vissza a nagyobbat,számold ki az átlagot
+S|Grafika szögekkel|Sokszöget programoz.|Szabályos n-szög: fordulás 360 : n. Hatszög: 60 fok.|Mekkorát fordul az ötszögnél?
+v|Szabályos nyolcszög: hány fokot fordul a teknőc?|45;60;80
+p|háromszög=120 fok;négyzet=90 fok;ötszög=72 fok;hatszög=60 fok
+@t3
+S|Szenzoradat|Értelmez mért értéket.|Távolság: 35 cm. Fény: 0–100. A mérés ingadozik: 34, 36, 35 → átlagot veszek.|Miért jó három mérés egy helyett?
+v|Mérések: 20, 22, 24. Mi az átlag?|22;24;66
+p|színérzékelő=vonalkövetés;ultrahangos érzékelő=akadály távolsága;giroszkóp=elfordulás szöge
+S|Küszöbérték|Határt választ.|Fekete vonal: 10, fehér lap: 90. Küszöb: 50. HA fény < 50: vonalon vagyok.|Mennyi legyen a küszöb, ha a fekete 20, a fehér 80?
+v|Fekete: 20, fehér: 80. Jó küszöb középen:|50;20;100
+c|Vonalon vagy mellette (küszöb: 50)?|vonalon:12,38;mellette:71,88
+S|Parkolósegítő|Szabályt készít több ággal.|> 100 cm: csend; 30–100: lassú sípolás; < 30: folyamatos hang.|Mit csinálna a te robotod 10 cm-nél?
+v|30 cm alatt folyamatosan sípol. 25 cm-nél:|folyamatosan sípol;csendben van;lassan sípol
+o|messze: csend;közeledik: lassú sípolás;nagyon közel: folyamatos hang;megáll
+@t4
+S|Vonalkövető robot|Érti az elágazást ciklusban.|Ismételd örökké: HA fekete: kicsit balra; KÜLÖNBEN: kicsit jobbra. Cikcakkban halad a vonal szélén.|Mi történne ciklus nélkül?
+v|Miért kell az „ismételd örökké”?|mert folyamatosan figyelnie kell;mert szebb;hogy leálljon
+o|méri a fényt;összehasonlítja a küszöbbel;fordul balra vagy jobbra;előre lép;újra mér
+S|Akadálykerülés|Tervez programot.|Amíg a távolság > 20: előre. Aztán: állj, hátra, fordulj 90 fokot, folytasd.|Merre forduljon, ha jobbról is fal van?
+o|méri a távolságot;túl közel van: megáll;hátrál egy kicsit;elfordul;továbbindul
+v|Ismételd, amíg a távolság > 20: előre 5. Most 32 cm van. Hány lépés után áll meg?|3;2;6
+S|Összetett feltétel|ÉS, VAGY.|ÉS: mindkettő kell. VAGY: elég az egyik. HA sötét VAGY köd van: lámpa be.|Mondj példát ÉS-re!
+v|HA sötét ÉS mozgás van: lámpa be. Sötét van, mozgás nincs.|nem kapcsol be;bekapcsol;villog
+c|Igaz-e: „meleg van VAGY süt a nap”?|igaz:meleg és borús idő,hideg és napos idő;hamis:hideg és borús idő,hideg éjszaka
+@t5
+S|Stílusok és szerkezet|Címsorstílust használ.|Címsor 1: fejezet, Címsor 2: alfejezet. Így a tartalomjegyzék magától elkészül.|Hogyan tagolnád a kutatásodat?
+o|címlap;tartalomjegyzék;bevezetés;fejezetek;források
+v|Miért jó a címsorstílus?|automatikusan készül belőle tartalomjegyzék;mert kék;kevesebb papír kell
+S|Tipográfia|Olvasható oldalt tervez.|Két betűtípus, bő sorköz, elég margó. Kötőjel (-) nem gondolatjel (–).|Mit javítanál egy zsúfolt plakáton?
+c|Jól olvasható vagy nem?|jól olvasható:fekete betű fehér lapon,bő sorköz;rosszul:sárga betű fehér lapon,csupa nagybetűs oldal
+i|A szóközzel igazítás elcsúszhat+;Írásjel elé szóközt teszünk-;Írásjel után szóköz jön+
+S|Formátumok|Formátumot választ.|.docx: szerkeszthető. .pdf: mindenhol ugyanúgy néz ki. .txt: csak szöveg.|Milyen formátumban küldenél önéletrajzot?
+p|.docx=tovább szerkeszthető;.pdf=mindenhol egyforma;.txt=formázás nélküli szöveg
+v|Nyomtatásra, változtatás nélkül küldöd. Melyik?|.pdf;.txt;.mp3
+@t6
+S|Élőfej, élőláb, oldalszám|Tudja, mire való.|Élőfej: minden lap tetején a cím. Élőláb: alul az oldalszám. Egyszer állítom be, minden oldalon ott van.|Mit tennél az élőfejbe?
+p|élőfej=a lap teteje;élőláb=a lap alja;oldalszám=automatikusan nő
+v|Kézzel írod az oldalszámot, aztán beszúrsz egy lapot. Mi történik?|elromlik a számozás;magától javul;semmi
+S|Táblázat a szövegben|Szerkeszt táblázatot.|Órarend: 6 oszlop, 8 sor. Cellaegyesítés a címnek. Fejlécsor félkövér.|Mit tennél táblázatba?
+v|Órarend: 1 fejlécsor és 7 óra. Hány sor?|8;7;6
+p|oszlop=függőleges;sor=vízszintes;cella=egyetlen rekesz;cellaegyesítés=több rekeszből egy
+S|Közös munka, források|Hivatkozik.|Közös dokumentum: megjegyzés, változások követése. Forrás: szerző, cím, webcím, dátum.|Hogyan osztanátok fel a munkát négyen?
+o|szerző;a cikk címe;webcím;letöltés dátuma
+c|Idézés vagy másolás forrás nélkül?|rendben:idézőjel és forrás,saját szavakkal és forrással;nincs rendben:kimásolt bekezdés név nélkül,más képe forrás nélkül
+@t7
+S|Profil és kép|Beállítja a láthatóságot.|Zárt profil, becenév, semleges kép. Kérdés: nagymamám is láthatná?|Milyen profilképet választanál?
+c|Biztonságos vagy kockázatos?|biztonságos:zárt profil,becenév;kockázatos:iskola neve és cím,ismeretlenek elfogadása
+v|A legtöbb közösségi oldal általában hány éves kor alatt nem enged regisztrálni?|13;6;18
+S|Csalók üzenetei|Felismeri az adathalászatot.|„A csomagja elakadt, fizessen 300 Ft-ot itt: csomag-hu.xyz” – furcsa cím, sürgetés. Nem kattintok, a hivatalos oldalt nyitom meg.|Honnan látszik, hogy hamis a link?
+gyanus|—
+o|Nem kattintok.;Megnézem a feladót és a címet.;Szólok egy felnőttnek.;Letiltom és jelentem.
+S|Hangnem és bántás|Kulturáltan ír; tudja, mit tegyen bántásnál.|Írásban nem hallani a hangsúlyt. Bántás esetén: képernyőkép, nem válaszolok, szólok, letiltom.|Mit írnál annak, akit a csoportban csúfolnak?
+v|Csúfoló képet küldtek egy osztálytársadról. Mit teszel?|nem küldöm tovább, és szólok;továbbküldöm;nevetek rajta
+i|A képernyőkép bizonyíték lehet+;Bántó üzenetre bántóval válaszolok-;Segítséget kérni nem árulkodás+
+#8
+@t0
+S|Cella, sor, oszlop|Megnevezi a cellát.|B3: B oszlop, 3. sor. Mint a torpedó játék.|Melyik cella van a C oszlop 5. sorában?
+tablazat|—
+v|Melyik cella van közvetlenül a B4 alatt?|B5;C4;B3
+S|Adatbevitel|Megkülönböztet szám, szöveg, dátum.|A szám jobbra, a szöveg balra igazodik. „12 db” szöveg lesz, nem lehet vele számolni!|Hogyan írnád be: 12 darab?
+c|Számként kezeli vagy szövegként?|szám:125,3,5;szöveg:12 db,alma
+i|A mértékegységet a fejlécbe írom+;A „12 db” cellával közvetlenül számolhatok-;A fejléc segít érteni az adatot+
+S|Kitöltés, másolás, rendezés|Gyorsan tölt ki.|1, 2 kijelölve, lehúzva: 3, 4, 5… Rendezéskor az egész táblázatot jelölöm ki, különben összekeverednek a sorok.|Mi jön: hétfő, kedd, … lehúzva?
+v|10, 20 kijelölve, lehúzva. Mi következik?|30;20;21
+v|Csak a nevek oszlopát rendezed, a jegyekét nem. Mi a baj?|más jegye kerül a névhez;semmi;törlődik a fájl
+@t1
+S|Az első képlet|Képletet ír = jellel.|=A1+B1. Ha A1 megváltozik, az eredmény is.|Mit írsz, ha A1 és A2 szorzata kell?
+v|A1 = 6, B1 = 4. Mennyi =A1*B1?|24;10;64
+p|összeg==A1+A2;szorzat==A1*A2;hányados==A1/A2;különbség==A1-A2
+S|Relatív hivatkozás|Tudja, mi történik másoláskor.|C1: =A1+B1. Lemásolva C2-be: =A2+B2. Követi a sort.|Mi lesz C5-ben?
+v|C2-ben: =A2*B2. Lemásolod C3-ba. Mi lesz ott?|=A3*B3;=A2*B2;=C2*B3
+o|=A1+B1;=A2+B2;=A3+B3;=A4+B4
+S|Abszolút hivatkozás|Használja a $ jelet.|Az áfa az E1-ben van: =B2*$E$1. Másoláskor az E1 rögzítve marad.|Mikor kell a $?
+c|Változik lefelé másoláskor vagy nem?|változik:A1,$B2;nem változik:$A$1,C$4
+v|Az euróárfolyam az F1 cellában van. Melyik képletet másolhatod le biztonsággal?|=B2*$F$1;=B2*F1;=B2*F2
+@t2
+S|SZUM, ÁTLAG, MAX, MIN|Függvényt választ.|=SZUM(B2:B6), =ÁTLAG(B2:B6), =MAX(…). A kettőspont: „-tól -ig”.|Melyik kell a legjobb jegyhez?
+p|összead==SZUM(B2:B6);átlagol==ÁTLAG(B2:B6);legnagyobb==MAX(B2:B6);megszámolja a számokat==DARAB(B2:B6)
+v|B2:B5 = 2, 4, 6, 8. Mennyi =ÁTLAG(B2:B5)?|5;20;4
+S|HA függvény|Feltételt ír.|=HA(B2>=50;"átment";"megbukott"). Három rész: feltétel; ha igaz; ha hamis.|Írj HA-t: 18 felett „felnőtt”!
+v|=HA(A1>10;"nagy";"kicsi"), A1 = 10. Mit ír ki?|kicsi;nagy;10
+o|=HA(;feltétel;mi legyen, ha igaz;mi legyen, ha hamis
+S|Diagram|Típust választ.|Kör: részek az egészből. Oszlop: összehasonlítás. Vonal: változás időben.|Milyen diagram illik a heti hőmérsékletre?
+p|kördiagram=az egész részei;oszlopdiagram=mennyiségek összehasonlítása;vonaldiagram=változás az időben
+i|A diagramnak címe is legyen+;Kördiagram jó a 24 órás hőmérséklethez-;A tengelyen jelöljük a mértékegységet+
+@t3
+S|Mintadia|Egységes kinézetet ad.|A mintadián egyszer állítom be a betűt, színt, logót; minden dia követi.|Mi legyen minden dián ugyanott?
+v|50 dián kell más betűtípus. Hol állítod át?|a mintadián;mind az 50-en egyenként;a nyomtatóban
+c|Egységes vagy zavaros?|egységes:azonos háttér,két betűtípus;zavaros:minden dia más színű,öt betűtípus
+S|Média és hivatkozás|Beilleszt videót, linket.|Rövid, 20–30 mp-es videó. Az offline példányban is benne legyen a fájl!|Mikor segít a videó?
+o|Kivágom a lényeges 20 másodpercet.;Beillesztem.;Kipróbálom hanggal.;Másik gépen is megnézem.
+i|A hosszú videó helyettesíti az előadót-;Előadás előtt kipróbálom a hangot+;A videó forrását is feltüntetem+
+S|Meggyőzés|Érvet, adatot, történetet kombinál.|Kérdéssel nyitok: „Tudtátok, hogy…?”, egy adat, egy történet, egy kérés.|Mivel kezdenéd a témádat?
+o|figyelemfelkeltő kérdés;a probléma;adat vagy példa;megoldás;kérés a hallgatókhoz
+c|Jó nyitás vagy gyenge?|jó:meglepő adat,rövid történet;gyenge:„Hát, sziasztok, nem készültem”,hosszú mentegetőzés
+@t4
+S|Raszter és vektor|Megkülönbözteti.|Raszter: képpontok (fotó). Vektor: képlettel leírt vonalak (logó) – akárhányszorosára nagyítható élesen.|Mi legyen egy plakát logója?
+c|Raszter vagy vektor?|raszter:fénykép,szkennelt lap;vektor:logó,betűkészlet,térképrajz
+v|Melyik marad éles óriásplakáton?|a vektoros logó;a kis fénykép;a képernyőkép
+S|Görbék és csomópontok|Érti a szerkesztést.|Két csomópont és egy ív. A csomópontot húzva a vonal hajlik. Szívhez elég pár csomópont.|Hány csomópont kell egy háromszöghöz?
+v|Hány csomópont kell legalább egy háromszöghöz?|3;1;12
+i|A csomópont áthelyezése alakítja a görbét+;A vektorkép képpontokból áll-;A kevesebb csomópont simább vonal+
+S|Fotózás|Beállít kompozíciót, fényt.|Harmadolás: a téma nem középen. Fény a hátam mögül. Méret: honlapra kisebb, nyomtatásra nagyobb felbontás.|Hová tennéd a horizontot?
+c|Javítja a képet vagy rontja?|javítja:harmadolás,tiszta háttér;rontja:ellenfény,remegő kéz
+v|10 cm széles képet nyomtatsz, 120 képponttal cm-enként. Hány képpont széles legyen?|1200;120;12
+@t5
+S|Vásárlás okosan|Ellenőriz webáruházat.|Cím, elérhetőség, elállási jog: online vásárlásnál az EU-ban 14 nap (vannak kivételek). Túl olcsó? Gyanús.|Mit néznél meg először egy új boltnál?
+c|Megbízható vagy gyanús?|megbízható:van cégnév és telefonszám,világos visszaküldés;gyanús:90% kedvezmény csak ma,csak előre utalás
+v|Az EU-ban hány napig gondolhatod meg magad a legtöbb online vásárlásnál?|14;3;365
+S|Bank és személyazonosság|Tudja a kétlépcsős azonosítást.|Jelszó + kód a telefonon. A bank soha nem kéri telefonon a jelszót vagy a teljes kódot.|Mit tennél, ha „a bank” hív és kódot kér?
+gyanus|—
+v|„A bankból” hívnak, és a kódodat kérik. Mit teszel?|leteszem, és a hivatalos számot hívom;bemondom;elküldöm e-mailben
+S|Digitális állampolgár|Mérlegel jogokat, felelősséget.|Jogom megtudni, milyen adatot tárolnak rólam, és kérhetem a törlését. Felelős vagyok azért, amit megosztok.|Melyik szabályt vennéd be egy osztálychatbe?
+i|Kérhetem az adataim törlését+;Névtelenül bármit szabad írni-;Az álhír továbbadása is árthat+
+p|jogom=megtudni, mit tárolnak rólam;felelősségem=átgondolni, mit osztok meg;védelmem=erős jelszó és kód
+@t6
+S|Kettes számrendszer|Átvált kis számokat.|A gépben két állapot van: 0 és 1. 13 = 8 + 4 + 1 → 1101.|Hogyan írnád le a 6-ot?
+binaris|szam: 13
+v|Mennyi az 1010 kettes számrendszerben?|10;8;5
+S|Kódolás|Érti a karakterkódot, a méretet.|Egy betű egy szám: A = 65. 8 bit = 1 bájt. Ékezetes betű helyett furcsa jel: rossz kódolás.|Mit gondolsz, miért lesz az „ő”-ből kérdőjel?
+v|Hány különböző érték fér el 1 bájton (8 biten)?|256;8;100
+o|bit;bájt;kilobájt;megabájt;gigabájt
+S|Hálózat|Leírja az utat.|Telefon → wifi-router → szolgáltató → szerver → vissza. Az adat kis csomagokban megy.|Mi a router dolga?
+o|beírom a címet;a router továbbítja;a szerver megkapja a kérést;visszaküldi az oldalt;megjelenik nálam
+p|router=összeköti az otthoni eszközöket az internettel;szerver=kiszolgálja a kéréseket;böngésző=megjeleníti az oldalt

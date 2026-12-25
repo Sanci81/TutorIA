@@ -1,0 +1,210 @@
+#7
+@t0
+S|Mivel foglalkozik a biológia?|Elmondja, hogy a biológia az élőlényeket vizsgálja, és felsorolja az életjelenségeket.|A macska eszik, lélegzik, mozog, növekszik, érzékel és szaporodik: ezek életjelenségek. A kő egyiket sem teszi.|Honnan tudod, hogy a fa él, pedig nem szalad el?
+c|Élő vagy élettelen?|élő:moha,gomba,hangya,tölgyfa;élettelen:kavics,üveg,felhő,jég
+i|A növények is lélegeznek+;Minden, ami mozog, élőlény-;A növekedés életjelenség+;A gombák élettelenek-
+S|A kutatás lépései|Sorba rakja a tudományos vizsgálat lépéseit.|Megfigyelem: az ablakban a bab gyorsabban nő. Kérdés: a fény miatt? Feltevés: igen. Kísérlet: egyik fényben, másik sötétben. Következtetés.|Mi jön a feltevés után?
+o|Megfigyelek valamit.;Kérdést teszek fel.;Feltevést fogalmazok meg.;Kísérletet végzek.;Következtetek.
+v|Mi a feltevés?|egy lehetséges válasz, amelyet kísérlettel ellenőrzünk;a kísérlet eredménye;egy biztosan igaz állítás
+S|Változó és kontroll|Érti, hogy egyszerre csak egy dolgot változtatunk.|Két egyforma cserép bab, ugyanannyi víz, ugyanolyan föld. Csak a fény más. Így tudjuk, hogy a különbséget a fény okozta.|Miért adunk mindkét cserépnek ugyanannyi vizet?
+v|A fény hatását vizsgálod a babon. Mi legyen különböző?|csak a megvilágítás;a fény és a víz is;minden körülmény
+i|A kísérletben egyszerre egy dolgot változtatunk+;Egyetlen babszem elég a biztos következtetéshez-;A kontrollcsoporthoz hasonlítunk+
+S|Mikroszkóp|Megnevezi a mikroszkóp fő részeit, és kiszámolja a nagyítást.|Szemlencse 10-szeres, tárgylencse 40-szeres: a nagyítás 10 · 40 = 400-szoros.|Mekkora a nagyítás 10-szeres szemlencsével és 10-szeres tárgylencsével?
+v|Szemlencse: 10-szeres, tárgylencse: 40-szeres. A teljes nagyítás:|400-szoros;50-szeres;30-szoros
+p|szemlencse=ebbe nézünk bele;tárgylencse=a vizsgált tárgyhoz közeli lencse;tárgyasztal=ide tesszük a metszetet;élességállító csavar=ezzel lesz éles a kép
+S|Régi és új elképzelések|Példával igazolja, hogy a tudás fejlődik.|Régen azt hitték, a romlott húsból magától lesz légy. Redi letakarta a húst: nem lett benne lárva. Tehát a legyek petéiből kelnek ki.|Miért nem lett lárva a letakart húson?
+okozat|párok: [[„Redi letakarta a húst”,„nem kerültek rá légypeték”],[„feltalálták a mikroszkópot”,„láthatóvá váltak a sejtek”],[„Pasteur felforralta a levest a zárt edényben”,„nem romlott meg”]]
+i|Egy új bizonyíték megváltoztathatja a régi elképzelést+;Ami egyszer könyvbe került, az már soha nem változik-;A tudósok ellenőrzik egymás eredményeit+
+@t1
+S|Az élet kezdete a Földön|Tudja, hogy az élet az ősóceánban, egysejtűekkel kezdődött.|A Föld kb. 4,6 milliárd éves. A legrégebbi életnyomok több mint 3,5 milliárd évesek: baktériumszerű egysejtűek a vízben.|Szárazföldön vagy vízben kezdődött az élet?
+v|Hol jelentek meg az első élőlények?|a vízben;a hegyekben;a levegőben
+o|Kialakul a Föld.;Megjelennek az első egysejtűek a vízben.;Kialakulnak a többsejtűek.;Az élőlények meghódítják a szárazföldet.
+S|A baktériumok|Tudja: egysejtűek, nincs sejtmagjuk; vannak hasznosak és károsak.|A joghurtot hasznos tejsavbaktériumok készítik. A lebontó baktériumok nélkül elborítana az elhalt anyag. A tüszős mandulagyulladást baktérium okozza.|Mondj egy hasznos baktériumot!
+c|Hasznos vagy káros a baktérium munkája?|hasznos:joghurt készítése,avar lebontása,savanyú káposzta;káros:mandulagyulladás,romlott étel,fogszuvasodás
+i|A baktériumnak nincs sejtmagja+;Minden baktérium betegséget okoz-;A bélrendszerünkben is élnek hasznos baktériumok+
+S|A sejt részei|Megnevezi a sejthártyát, a sejtplazmát, a sejtmagot és a mitokondriumot.|A sejt olyan, mint egy üzem: a sejtmag az iroda (az örökítőanyag, a DNS itt van), a mitokondrium az erőmű, a sejthártya a kapu.|Melyik sejtalkotó termeli az energiát?
+p|sejtmag=az örökítőanyagot tartalmazza;mitokondrium=energiát szabadít fel;sejthártya=határol, és anyagokat enged át;sejtplazma=ebben vannak a sejtalkotók
+v|Hol van a sejtmagvas sejtben a DNS legnagyobb része?|a sejtmagban;a sejthártyában;a zöld színtestben
+S|Növényi és állati sejt|Összehasonlítja a kettőt: sejtfal, zöld színtest, sejtnedvüreg.|Mindkettőben van sejtmag, sejthártya, mitokondrium. Csak a növényiben: sejtfal, zöld színtest, nagy sejtnedvüreg.|Miért zöld a falevél?
+v|Melyik sejtalkotó van meg a növényi ÉS az állati sejtben is?|sejtmag;sejtfal;zöld színtest
+c|Csak a növényi sejtben, vagy mindkettőben?|csak a növényiben:sejtfal,zöld színtest,nagy sejtnedvüreg;mindkettőben:sejtmag,sejthártya,mitokondrium
+S|Egysejtűtől a szervezetig|Sorba rakja: sejt – szövet – szerv – szervrendszer – szervezet.|Szívizomsejtek → szívizomszövet → szív → keringési szervrendszer → ember. A papucsállatka egyetlen sejtje mindent elvégez.|A gyomor sejt, szövet vagy szerv?
+o|sejt;szövet;szerv;szervrendszer;szervezet
+v|Mi a szövet?|hasonló felépítésű és működésű sejtek csoportja;egyetlen sejt;több szerv együtt
+@t2
+S|A földtörténet nagy lépései|Időrendbe teszi az élővilág mérföldköveit.|Ha a Föld története egyetlen nap volna, az ember az utolsó másodpercekben jelenne meg.|Mi volt előbb: a halak vagy az emlősök?
+o|egysejtűek;az első halak;a szárazföldi növények és kétéltűek;a dinoszauruszok kora;az ember megjelenése
+i|A dinoszauruszok és az emberek egy időben éltek-;Az élet nagyobb részében csak egysejtűek éltek a Földön+;A halak előbb jelentek meg, mint az emlősök+
+S|Ősmaradványok|Érti, hogyan keletkezik a kövület, és mit bizonyít.|Az elhalt csigát iszap borítja be, az iszap kővé válik, a váz nyoma megmarad. Az alsó kőzetréteg általában idősebb.|Melyik réteg az idősebb: az alsó vagy a felső?
+o|Az állat elpusztul.;Az iszap betakarja.;Az iszap kővé válik.;Évmilliók múlva a kutatók kiássák.
+v|Zavartalan kőzetrétegekben hol találod a régebbi ősmaradványt?|az alsóbb rétegben;a felsőbb rétegben;mindig a felszínen
+S|Természetes kiválasztódás|Megmagyarázza: a környezethez jobban illő egyedek több utódot hagynak.|Fehér hóban a fehér nyulat nehezebben veszi észre a róka, ezért több fehér nyúl éri meg a szaporodást, és több fehér utód születik.|Mi történne a fehér nyúllal, ha mindig zöld fű volna körülötte?
+okozat|párok: [[„havas a táj egész évben”,„a fehér bundájú állatok nagyobb eséllyel maradnak életben”],[„a magok kemények”,„az erős csőrű madarak több utódot nevelnek fel”],[„egy faj nem tud alkalmazkodni”,„kihalhat”]]
+v|Mit jelent, hogy egy élőlény „rátermett”?|abban a környezetben több életképes utódja lesz;mindenkinél erősebb;mindig ő a legnagyobb
+S|Hogyan lesz új faj?|Elmondja az elszigetelődés szerepét.|Egy pintycsapat szigetekre sodródik. Más szigeten más a táplálék, más csőr előnyös. Sok nemzedék után a csapatok már nem szaporodnak egymással: új fajok.|Miért lett más a csőrük a különböző szigeteken?
+o|A populáció két részre szakad.;Más környezetben élnek.;Más tulajdonságok lesznek előnyösek.;Sok nemzedék után új fajok alakulnak ki.
+i|Az evolúció sok nemzedék alatt zajlik+;A zsiráf nyaka azért hosszú, mert nyújtózkodott-;Az elszigetelődés segíti az új fajok kialakulását+
+S|Az emberi faj|Tudja, hogy minden ma élő ember egy fajhoz tartozik.|A bőrszín a napsugárzáshoz való alkalmazkodás. Minden ma élő ember ugyanahhoz a fajhoz tartozik: Homo sapiens; értékben nincs köztünk különbség.|Miért lehet előnyös a sötétebb bőr ott, ahol nagyon erős a napfény?
+v|Hány fajhoz tartoznak a ma élő emberek?|egyhez;háromhoz;öthöz
+i|Az ember a csimpánztól származik-;Az embernek és a csimpánznak volt közös őse+;Fajunk Afrikából terjedt el+
+@t3
+S|Miért csoportosítunk?|Érti a rendszerezés elvét: közös ős, közös tulajdonság.|A könyvtárban is polcok szerint rakjuk el a könyveket. Az élőlények neve kettős: Canis lupus a farkas (nemzetség + faj).|Melyik áll közelebb egymáshoz: farkas és kutya, vagy farkas és macska?
+v|Mi alapján soroljuk egy csoportba az élőlényeket?|a leszármazási rokonság alapján;a színük alapján;a méretük alapján
+o|faj;nemzetség;család;rend;osztály;törzs
+S|Gombák|Megindokolja, miért önálló ország a gombáké.|A gomba nem növény: nincs zöld színteste, nem készít magának táplálékot. Nem is állat: nem mozog, a táplálékot a fonalain át szívja fel.|Miért nem növény a gomba?
+c|Gomba, növény vagy állat?|gomba:csiperke,élesztő,penész;növény:moha,páfrány,búza;állat:csiga,méh,ponty
+i|A gomba fotoszintetizál-;Az élesztő is gomba+;Ismeretlen gombát csak szakellenőr vizsgálata után szabad megenni+
+S|Növénytörzsek|Megkülönbözteti: moha, páfrány, nyitvatermő, zárvatermő.|Moha: nincs valódi gyökere. Páfrány: spórás, van szállítószövete. Fenyő: magja tobozban, nyitott. Almafa: virágzik, magja termésbe zárva.|Melyik csoportba tartozik a cseresznyefa?
+p|moha=nincs valódi gyökere;páfrány=spórákkal szaporodik, van szállítószövete;fenyő=magja tobozban fejlődik;almafa=magja termésben van
+v|Miért zárvatermő az almafa?|mert a magja termésbe zárva fejlődik;mert télen bezárul;mert nincs virága
+S|Gerinctelen állatok|Csoportosítja a puhatestűeket, gyűrűsférgeket, ízeltlábúakat.|Csiga, kagyló: puhatestű. Földigiliszta: gyűrűsféreg. Rovar: 3 pár láb; pók: 4 pár láb; rák: általában 5 pár járóláb – mind ízeltlábú.|Rovar-e a pók?
+c|Melyik csoport?|puhatestű:csiga,kagyló,polip;rovar:méh,hangya,lepke;pókszabású:keresztespók,kullancs,skorpió
+v|A póknak hány pár lába van?|4 pár;3 pár;5 pár
+S|Gerincesek|Felsorolja az öt fő csoportot és egy-egy ismertetőjelüket.|Hal: kopoltyú, pikkely. Kétéltű: vízben fejlődő lárva. Hüllő: pikkelyes száraz bőr. Madár: toll. Emlős: szőr, tejjel táplál.|A denevér madár vagy emlős? Miért?
+c|Melyik gerinces csoport?|kétéltű:béka,szalamandra;hüllő:gyík,sikló;madár:gólya,pingvin;emlős:denevér,delfin
+i|A delfin emlős, tüdővel lélegzik+;A denevér madár, mert repül-;A pingvin madár, pedig nem repül+
+@t4
+S|Mi a biom?|Érti: az éghajlat határozza meg a növényzetet, az pedig az állatvilágot.|Ahol sok a csapadék és meleg van, esőerdő nő. Ahol meleg van, de kevés az eső, sivatag. A biom egy nagy, hasonló éghajlatú életközösség.|Mi hiányzik a sivatagban?
+okozat|párok: [[„egész évben meleg és csapadékos”,„trópusi esőerdő”],[„nagyon kevés a csapadék”,„sivatag”],[„hosszú, nagyon hideg tél, fagyott talaj”,„tundra”]]
+v|Mi határozza meg leginkább, milyen biom alakul ki?|a hőmérséklet és a csapadék;az állatok száma;az országhatárok
+S|A forró övezet biomjai|Jellemzi az esőerdőt, a szavannát és a sivatagot.|Esőerdő: emeletes, rengeteg faj. Szavanna: füves, elszórt fák, esős és száraz évszak, zsiráf, oroszlán. Sivatag: a kaktusz és a teve tartalékol.|Melyik biomban él a zsiráf?
+c|Hol él?|esőerdő:orángután,tukán,jaguár;szavanna:zsiráf,zebra,oroszlán;sivatag:teve,sivatagi róka
+i|Az esőerdőben él a szárazföldi fajok nagy része+;A teve púpjában víz van-;A szavannán van száraz évszak+
+S|A mérsékelt övezet biomjai|Jellemzi a lombhullató erdőt, a füves pusztát és a tajgát.|Lombos erdő: tölgy, bükk, négy évszak. Sztyepp, préri: fű, bölény. Tajga: fenyő, hosszú tél, barnamedve.|Miért hullatja le a tölgy a levelét ősszel?
+v|Miért jó a fának, hogy télen nincs levele?|kevesebb vizet párologtat, amikor a talajból nem tud eleget felvenni;mert így szebb;mert a levél elszökik
+p|lombhullató erdő=tölgy, őz;füves puszta=bölény, ürge;tajga=lucfenyő, barnamedve
+S|A hideg övezet|Bemutatja, hogyan alkalmazkodtak az állatok a hideghez.|Jegesmedve: vastag zsírréteg, sűrű bunda, kis fül. A sarki rókának kis füle van: kevés hőt veszít. A sivatagi róka füle nagy: hűti magát.|Miért kicsi a sarki róka füle?
+v|Miért nagy a sivatagi róka füle?|a hallás mellett a hőleadást is segíti;hogy melegítse;hogy repüljön vele
+i|Pingvin és jegesmedve a természetben nem találkozik+;A zsírréteg szigetel a hideg ellen+;A tundrán magas fák nőnek-
+S|A világtenger|Tudja: a legnagyobb életközösség; ismeri a tengeri tápláléklánc elejét.|A tengeri lánc elején parányi, napfényben élő növényi plankton áll: planktonikus algák → apró rákok → hering → tőkehal → fóka.|Miért kevés a zöld növény a tenger mélyén?
+o|növényi plankton;apró rák;hering;fóka;kardszárnyú delfin
+i|A tengeri algák sok oxigént termelnek+;A korall növény-;A mélytengerbe nem jut le a napfény+
+@t5
+S|Élettelen tényezők|Felsorolja: fény, hőmérséklet, víz, levegő, talaj.|A zsálya napfényes gyepen él, a páfrány árnyékos, nedves erdőben. Minden fajnak van tűrőképessége.|Mit tennél, ha a páfrányod a napos ablakban sárgul?
+c|Élő vagy élettelen környezeti tényező?|élettelen:fény,víz,hőmérséklet,szél;élő:ragadozó,beporzó méh,versenytárs
+v|Mi a tűrőképesség?|az a határ, amelyen belül a faj meg tud élni;az állat ereje;a növény magassága
+S|Táplálékhálózat|Termelőt, fogyasztót és lebontót nevez meg.|Fű (termelő) → nyúl (növényevő) → róka (ragadozó). Az elhalt részeket gombák, baktériumok bontják le, és a talaj tápanyagot kap.|Mi lenne, ha eltűnnének a lebontók?
+p|termelő=zöld növény;elsődleges fogyasztó=növényevő;másodlagos fogyasztó=növényevőt evő állat;lebontó=gomba, baktérium
+o|fű;sáska;gyík;kígyó;sas
+S|Piramis és energia|Érti, miért fogy az energia fölfelé.|Egy szinten az energiának csak nagyjából a tizede jut a következő szintre. 1000 egységnyi növényből kb. 100 egység növényevő, 10 egység ragadozó lesz.|Miért van kevesebb róka, mint nyúl?
+v|A termelőkben 1000 egység energia van. Nagyjából mennyi jut a növényevőkbe, ha a tizede adódik tovább?|100 egység;1000 egység;500 egység
+i|A piramis alján a termelők vannak+;A csúcsragadozókból van a legtöbb-;Az energia nagy része hővé alakul+
+S|Kapcsolatok az élőlények között|Megkülönbözteti: együttélés, élősködés, versengés, zsákmányszerzés.|Szimbiózis: mindkettőnek jó (virág és méh). Élősködés: egyiknek jó, másiknak rossz (kullancs és kutya). Versengés: két fa a fényért.|Milyen kapcsolat a bálna és a rajta utazó kagyló: kinek jó?
+p|virág és méh=mindkettőnek hasznos;kullancs és kutya=élősködés;róka és nyúl=zsákmányszerzés;két fa a fényért=versengés
+v|A gyökérgomba vizet ad a fának, a fa cukrot a gombának. Ez:|szimbiózis;élősködés;versengés
+S|Az állatok viselkedése|Megkülönbözteti az öröklött és a tanult viselkedést.|A pók tanulás nélkül szövi a hálót: öröklött. A kutya megtanulja, hogy a póráz csörgése sétát jelent: tanult.|Öröklött vagy tanult, hogy a cinke megtalálja az etetőt?
+c|Öröklött vagy tanult?|öröklött:hálószövés,kisbaba szopása,fészeképítés;tanult:pacsit adó kutya,útvonal megjegyzése,beszélő papagáj
+i|A kiskacsa az elsőként látott mozgó lényt követheti+;Minden viselkedés tanult-;A madárfiókák éneke részben tanulás eredménye+
+@t6
+S|Miért érték a sokféleség?|Érvel a biológiai sokféleség mellett.|Sokfajú rét: ha egy virág nem nyílik, van más a méheknek. Egyféle növényből álló táblán egy kártevő mindent elpusztíthat.|Miért sérülékeny az, ahol csak egyféle növény él?
+v|Melyik életközösség viseli el jobban a változást?|amelyikben sok faj él;amelyikben egyetlen faj él;mindegy
+okozat|párok: [[„eltűnnek a beporzók”,„kevesebb gyümölcs terem”],[„kivágják az erdőt a lejtőn”,„az eső lemossa a talajt”],[„kiszárítják a mocsarat”,„eltűnnek a vízimadarak”]]
+S|A védelem formái|Megkülönbözteti: védett, fokozottan védett faj; nemzeti park.|A fürge gyík védett, a kerecsensólyom fokozottan védett. A védett faj eszmei értékét forintban is megadják.|Szabad-e védett virágot szedni, ha sok van belőle?
+i|Védett növényt leszedni tilos+;A fészekből kiesettnek látszó madárfiókát mindig haza kell vinni-;Magyarországon tíz nemzeti park van+
+v|Mit tegyél, ha sérült védett madarat találsz?|értesítsd a felnőttet és a nemzeti parkot vagy a madármentőket;vidd haza háziállatnak;ne szólj senkinek
+S|Hazai nemzeti parkok|Párosítja a parkot és az értékét.|Hortobágy: puszta, szürke gém és daru; Aggtelek: cseppkőbarlang; Fertő–Hanság: sekély szikes tó; Duna–Ipoly: hegyek és folyó.|Melyik a legnagyobb füves puszta?
+p|Hortobágy=puszta, darvak;Aggtelek=cseppkőbarlangok;Fertő–Hanság=szikes tó, nádas;Bükk=karszthegység, erdők
+v|Melyik volt Magyarország első nemzeti parkja (1973)?|Hortobágyi;Balaton-felvidéki;Őrségi
+S|Veszélyek|Felsorolja: élőhelyvesztés, szennyezés, betelepített fajok, túlhasznosítás.|A parlagfűt és a selyemkórót behurcolták; kiszorítják a hazai fajokat. Az inváziós faj gyorsan terjed, mert nincs természetes ellensége.|Miért baj, ha valaki kiengedi az ékszerteknőst a tóba?
+okozat|párok: [[„kiengedik az ékszerteknőst a tóba”,„kiszorítja a védett mocsári teknőst”],[„útat építenek az erdőn át”,„feldarabolódik az élőhely”],[„sok műtrágya mosódik a tóba”,„elszaporodnak az algák”]]
+c|Hazai őshonos vagy inváziós?|őshonos:mocsári teknős,vörös mókus,tölgy;inváziós:selyemkóró,ékszerteknős,parlagfű
+S|Mit tehetek én?|Tervet készít egy kis természetvédelmi feladatra.|Madáretető télen, itató nyáron, ösvényen maradás, szemétszedés, méhbarát virágok.|Mit tennél te a saját utcádban?
+i|A madarat kenyérrel érdemes etetni-;A napraforgómag jó téli madáreleség+;Az erdőben az ösvényen maradunk+
+o|Kiválasztok egy problémát a környékemen.;Megtudom, mi okozza.;Tervet készítek egy felnőttel.;Megcsináljuk.;Megnézzük, segített-e.
+#8
+@t0
+S|Az ember hatása|Érti: az ember átalakítja a környezetét, és felel érte.|Ha többet veszünk ki, mint amennyi megújul, elfogy. Az erdőből annyi fát szabad kivágni, amennyi újranő: ez a fenntarthatóság.|Mit jelent, hogy egy halászat fenntartható?
+v|Egy tóban évente 100 hal nő fel. Mennyit lehet tartósan kifogni?|legfeljebb 100-at;500-at;az összeset
+i|A fenntarthatóság azt jelenti, hogy a jövő nemzedékeknek is jut+;A termőtalaj gyorsan, pár hét alatt újraképződik-;A pazarlás csökkentése segít+
+S|Növénytermesztés|Felsorolja, mi kell a növénynek, és hogyan védik a termést.|Víz, fény, levegő, tápanyag. A vetésforgó: egyik évben búza, másikban borsó, amely nitrogént juttat a talajba.|Miért nem vetnek minden évben ugyanoda kukoricát?
+okozat|párok: [[„vetésforgót alkalmaznak”,„a talaj nem merül ki”],[„túl sok műtrágyát szórnak ki”,„a felesleg a vizekbe mosódik”],[„katicabogarat telepítenek az üvegházba”,„kevesebb lesz a levéltetű”]]
+p|öntözés=vízpótlás;komposzt=természetes tápanyag;vetésforgó=évente más növény;katicabogár=levéltetűt eszik
+S|Haszonállatok|Összeveti a nagyüzemi és a szabad tartást.|Szabad tartású tyúk: kapirgál, mozog, több hely kell. Ketreces: kis hely, olcsóbb tojás, de az állat nem élhet a természetének megfelelően.|A tojáson az első szám mit árul el?
+v|A tojásra nyomtatott kód első számjegye 0. Ez azt jelenti:|ökológiai (bio) tartás;ketreces tartás;nulla tojás
+i|A tyúk természetes viselkedése a kapirgálás+;Az antibiotikumot csak szükség esetén szabad adni az állatoknak+;A tartás módja nem hat az állatokra-
+S|Globális gondok|Okokat és következményeket kapcsol össze.|Kipufogó, erőmű → több szén-dioxid → erősebb üvegházhatás → melegedés → olvadó gleccserek, aszályok.|Mi köze az autózásnak a gleccserekhez?
+o|Elégetjük a szenet, olajat, gázt.;Nő a levegő szén-dioxid-tartalma.;Erősödik az üvegházhatás.;Emelkedik az átlaghőmérséklet.;Olvadnak a gleccserek.
+c|Csökkenti vagy növeli a szén-dioxid-kibocsátást?|csökkenti:kerékpározás,napelem,szigetelt ház;növeli:repülőút,szénerőmű,üresen fűtött ház
+S|A saját lábnyomom|Kiszámol és értékel egy egyszerű szokást.|Csöpögő csap: ha 10 liter folyik el naponta, egy hónapban 300 liter. Egy fürdőkád kb. 150 liter.|Mennyi víz folyik el egy 30 napos hónapban, ha naponta 5 liter csöpög el?
+v|Naponta 5 liter csöpög el. Egy 30 napos hónapban ez:|150 liter;35 liter;1500 liter
+i|A saját kulacs csökkenti a hulladékot+;A legjobb hulladék az, ami nem keletkezik+;A kidobott étel előállítása nem kerül energiába-
+@t1
+S|Testtájak és szimmetria|Megnevezi a testtájakat, érti a kétoldali szimmetriát.|Fej, nyak, törzs, végtagok. Kívülről a test nagyjából tükrös, de belül a szív kissé balra, a máj jobbra van.|Belül is tükrös a testünk?
+p|koponya=fej;tüdő=mellkas;gyomor=has;boka=láb
+i|Minden ember testaránya pontosan egyforma-;A máj nagyobb része a jobb oldalon van+;Serdülőkorban a testarányok változnak+
+S|A bőr|Felsorolja a bőr rétegeit és feladatait.|Hámréteg: véd. Irharéteg: idegvégződések, izzadságmirigyek, hajszálerek. Zsírszövet: szigetel. A bőr véd, érzékel, hűt.|Miért izzadunk?
+p|hámréteg=külső védőréteg;irharéteg=idegek, mirigyek, hajszálerek;bőralja=zsírszövet, szigetel;izzadás=hűti a testet
+v|Hogyan hűt az izzadság?|párolgás közben hőt von el;lefesti a bőrt;elzárja a levegőt
+S|A csontváz|Megnevezi a fő csontokat, tudja a csontváz szerepét.|A csontváz tart, véd és mozgat az izmokkal. A koponya az agyat, a bordák a szívet és a tüdőt védik. A legnagyobb csont a combcsont.|Mit véd a bordakosár?
+p|koponya=az agyat védi;bordák=a szívet és a tüdőt védik;gerincoszlop=a gerincvelőt védi;combcsont=a leghosszabb csont
+i|A felnőtt embernek kb. 206 csontja van+;A csont élettelen, nem gyógyul-;A csontokhoz kalcium és D-vitamin kell+
+S|Ízületek és izmok|Megmagyarázza, hogyan mozdul a kar.|A bicepsz összehúzódik: a könyök behajlik, a tricepsz elernyed. Kinyújtáskor fordítva. Az izom csak húzni tud, tolni nem.|Melyik izom húzódik össze, amikor behajlítod a karod?
+v|Behajlítod a könyököd. Mi történik?|a bicepsz összehúzódik, a tricepsz elernyed;mindkettő összehúzódik;a csont meghajlik
+p|vállízület=gömbízület, sokfelé mozog;könyökízület=egy irányban hajlik;ín=az izmot a csonthoz rögzíti;porc=csökkenti a súrlódást
+S|Tartás, mozgás, testkép|Tudja, mi segíti a gerincet, és hogy a testek sokfélék.|Két vállon hordott táska, egyenes hát, napi mozgás. Mindenki más ütemben nő: ez természetes. A képeken gyakran átszerkesztett testeket látunk.|Miért jobb két vállon hordani a táskát?
+i|A testmozgás erősíti a csontokat is+;Minden kamasz ugyanakkor nő meg-;A reklámfotókat gyakran átszerkesztik+
+v|Mi tesz jót a gerincnek?|a rendszeres mozgás és a jó tartás;egész nap ülni;egy vállon hordani a nehéz táskát
+@t2
+S|Emésztés|Végigköveti a falat útját.|Száj (nyál, rágás) → nyelőcső → gyomor (sav) → vékonybél (felszívódás) → vastagbél (vízvisszaszívás) → végbél.|Hol szívódik fel a tápanyag nagy része?
+o|szájüreg;nyelőcső;gyomor;vékonybél;vastagbél
+v|Hol szívódik fel a tápanyagok nagy része?|a vékonybélben;a gyomorban;a szájban
+S|Tápanyagok|Csoportosítja: szénhidrát, zsír, fehérje, vitamin, ásványi anyag.|Kenyér, tészta: szénhidrát – energia. Hús, tojás, bab: fehérje – építőanyag. Olaj, dió: zsír – energiatartalék.|Melyik tápanyagból van sok a babban?
+c|Miből van benne a legtöbb?|szénhidrát:kenyér,rizs,burgonya;fehérje:sovány hús,tojásfehérje,hal;zsír:étolaj,vaj,dió
+i|A vitaminokból kevés is elég, de nélkülözhetetlenek+;A víz tápanyagként nem fontos-;A rost segíti a bélműködést+
+S|Légzés|Leírja a levegő útját és a gázcserét.|Orr → gége → légcső → hörgők → léghólyagok. Itt az oxigén a vérbe, a szén-dioxid a tüdőbe jut. A rekeszizom végzi a belégzést.|Mi cserélődik ki a léghólyagokban?
+o|orrüreg;gége;légcső;hörgők;léghólyagok
+v|A léghólyagban a vérbe jut:|az oxigén;a szén-dioxid;a szőlőcukor
+S|Vér és keringés|Megkülönbözteti a két vérkört és a vér sejtjeit.|Kis vérkör: szív–tüdő–szív (oxigénért megy). Nagy vérkör: szív–test–szív (oxigént visz). A szív kb. ökölnyi izom.|Miért megy a vér a tüdőbe?
+p|vörösvértest=oxigént szállít;fehérvérsejt=a kórokozók ellen véd;vérlemezke=a véralvadást segíti;vérplazma=a folyékony rész
+pulzus|mozgas: 20 guggolás
+S|Kiválasztás|Tudja: a vese szűri a vért, vizeletet készít.|A két vese a gerinc két oldalán van, naponta sokszor átszűri a vért; a fölösleges víz, só és karbamid a vizeletbe kerül.|Mi történik, ha keveset iszol?
+o|A vér a vesébe áramlik.;A vese kiszűri a salakanyagokat.;A vizelet a húgyvezetéken lefolyik.;Összegyűlik a húgyhólyagban.
+i|A bőr izzadással is választ ki sót és vizet+;Embernek csak egy veséje van-;A tüdő szén-dioxidot választ ki+
+@t3
+S|Érzékszervek|Párosítja az érzékszervet és az ingert.|Szem: fény. Fül: hang és egyensúly. Orr: szag. Nyelv: íz. Bőr: nyomás, hő, fájdalom. A képet nem a szem, hanem az agy „látja”.|Melyik érzékszerv segít az egyensúlyban is?
+p|szem=fény;fül=hang;orr=szaganyag;nyelv=íz;bőr=nyomás, hőmérséklet
+v|Hol alakul ki a látott kép értelme?|az agyban;a szemlencsében;a szemhéjban
+S|Az idegrendszer|Megnevezi: agy, gerincvelő, idegek; tudja a dolgukat.|Nagyagy: gondolkodás, beszéd. Kisagy: egyensúly, összehangolt mozgás. Agytörzs: légzés, szívműködés. Az idegek a hírvivők.|Mi irányítja a légzésedet alvás közben?
+p|nagyagy=gondolkodás, emlékezés;kisagy=mozgás összehangolása;agytörzs=légzés, szívverés;ideg=jelek továbbítása
+i|Alvás közben is dolgozik az agy+;Az emberek az agyuknak csak a 10%-át használják-;A sisak az agyat védi+
+S|A reflex|Sorba rakja a reflexív lépéseit.|Forró tűzhelyhez érsz: a kezed előbb rándul el, mint hogy fájna – a gerincvelő gyorsan válaszol, az agy később értesül.|Miért jó, hogy nem kell gondolkodni rajta?
+o|A bőr forróságot érez.;Az idegen jel fut a gerincvelőbe.;A gerincvelő parancsot küld.;Az izom elrántja a kezet.
+v|Miért gyors a visszahúzó reflex?|mert a gerincvelő azonnal válaszol;mert az agy hosszan gondolkodik;mert a kéz magától okos
+S|Hormonok|Érti: a hormon a vérrel utazó jel; példát mond.|Az inzulin csökkenti a vércukrot, a hasnyálmirigy termeli. Az adrenalin ijedtségre felgyorsítja a szívet. Az agyalapi mirigy irányítja a növekedést.|Mi gyorsabb: az idegi vagy a hormonális jel?
+p|inzulin=csökkenti a vércukorszintet;adrenalin=vészhelyzetre készít fel;növekedési hormon=a testmagasságra hat
+okozat|párok: [[„sok cukros ételt ettél”,„nő a vércukorszint”],[„megemelkedik a vércukorszint”,„inzulin kerül a vérbe”],[„megijedsz”,„gyorsabban ver a szíved”]]
+S|Az immunrendszer|Elmondja, hogyan véd a szervezet, és mire jó a védőoltás.|A fehérvérsejtek felismerik a kórokozót. A védőoltás „bemutatja” a legyengített kórokozót vagy egy részét: a szervezet megtanulja, emlékezik rá.|Miért nem betegszel meg kétszer egymás után ugyanattól a bárányhimlőtől?
+v|Mit tanul meg a szervezet a védőoltásból?|felismerni a kórokozót;elfelejteni a betegséget;gyorsabban futni
+i|Az antibiotikum a baktériumok ellen hat, a vírusok ellen nem+;Az allergia az immunrendszer túlzott válasza+;A láz mindig csak káros-
+@t4
+S|Az élet szakaszai|Sorba rakja az emberi élet szakaszait.|Magzati kor (kb. 9 hónap), csecsemőkor, kisgyermekkor, serdülőkor, felnőttkor, időskor.|Melyik szakaszban vagy most?
+o|magzati kor;csecsemőkor;kisgyermekkor;serdülőkor;felnőttkor;időskor
+i|A serdülés mindenkinél máskor kezdődik, és ez rendben van+;A magzat a méhen belül fejlődik+;A csecsemő már születésekor jár-
+S|Serdülőkor|Tárgyilagosan leírja a testi és lelki változásokat.|A hormonok hatására megnyúlik a test, változik a hang, megjelenik a szőrzet; ingadozhat a kedv. Ha kérdésed van, fordulj szülőhöz, orvoshoz, védőnőhöz.|Kihez fordulhatsz, ha kérdésed van a testedről?
+v|Mi indítja el a serdülés változásait?|a hormonok;az iskola;az időjárás
+i|A hangulat ingadozása a serdülőkorban gyakori+;A testi változásokról szégyen kérdezni-;Mindenkinek joga van a saját testéhez és a magánszférájához+
+S|A megtermékenyítéstől a születésig|Biológiai tényként írja le.|A petesejt és a hímivarsejt egyesül: ez a megtermékenyítés. A zigóta osztódik, beágyazódik a méhbe, és kb. 9 hónap alatt fejlődik ki a baba. A méhlepény táplálja.|Mi táplálja a magzatot?
+o|A petesejt és a hímivarsejt egyesül.;A zigóta osztódni kezd.;Beágyazódik a méhbe.;A magzat fejlődik.;Megszületik a baba.
+p|petesejt=női ivarsejt;hímivarsejt=férfi ivarsejt;méh=itt fejlődik a magzat;méhlepény=táplálja a magzatot
+S|Öröklődés|Érti: a tulajdonságok felét egyik, felét a másik szülőtől kapjuk.|A DNS a „receptkönyv”, egy gén egy recept. 46 kromoszómánk van: 23 az anyától, 23 az apától.|Miért hasonlítasz mindkét szülődre?
+v|Hány kromoszómát kap a gyerek az édesanyjától?|23-at;46-ot;2-t
+c|Főleg öröklött vagy tanult?|öröklött:szemszín,vércsoport,hajszín;tanult:anyanyelv,biciklizés,kézírás
+S|Felelősség és egészség|Tudja: a felelős döntés, a tisztaság és a hiteles forrás véd.|Kézmosás, tiszta fehérnemű, rendszeres orvosi vizsgálat. A párkapcsolat alapja a tisztelet és a beleegyezés: a nem az nem.|Honnan szereznél megbízható információt egy egészségügyi kérdésben?
+i|Egy kapcsolatban bármikor lehet nemet mondani+;Minden igaz, amit az interneten az egészségről írnak-;A higiénia a betegségek megelőzését szolgálja+
+c|Megbízható forrás vagy nem?|megbízható:gyermekorvos,iskolai védőnő,biológiatankönyv;nem megbízható:ismeretlen kommentelő,csodaszer reklámja,névtelen videó
+@t5
+S|Szív és érrendszer|Felsorolja a kockázati tényezőket.|Dohányzás, kevés mozgás, sok só, tartós stressz növeli a kockázatot; naponta legalább egy óra mozgás csökkenti.|Mit változtatnál a heti programodban?
+c|Védi vagy terheli a szívet?|védi:napi mozgás,zöldség és gyümölcs,elég alvás;terheli:dohányzás,sok só,egész napos ülés
+v|Mennyi mozgást ajánlanak a gyerekeknek és kamaszoknak naponta?|legalább 60 percet;5 percet;semennyit
+S|Fertőzések|Elmondja, hogyan terjednek és hogyan előzhetők meg.|Cseppfertőzés: köhögés. Piszkos kéz: hasmenés. Kullancs: Lyme-kór. Kézmosás legalább 20 másodpercig.|Hogyan véded a többieket, ha köhögsz?
+p|cseppfertőzés=nátha, influenza;szennyezett kéz=hasmenés;kullancscsípés=Lyme-kór;védőoltás=megelőzés
+o|Megnedvesítem a kezem.;Beszappanozom.;Legalább 20 másodpercig dörzsölöm.;Leöblítem.;Megtörlöm.
+S|Függőségek|Érvel a károsító szerek ellen, tudja, hol kérhet segítséget.|A nikotin függőséget okoz; az alkohol lassítja az agyat és károsítja a májat. A képernyőtől is lehet függni. Segítség: szülő, iskolapszichológus, 116-111 (Kék Vonal).|Mit mondanál, ha egy társad rábeszélne valamire?
+i|Az e-cigarettában is lehet függőséget okozó nikotin+;Egy barátnak mindig mindenben igazat kell adni-;Segítséget kérni bátorság+
+okozat|párok: [[„rendszeres dohányzás”,„károsodik a tüdő”],[„sok alkohol”,„károsodik a máj”],[„éjszakai képernyőzés”,„rossz alvás és figyelem”]]
+S|Elsősegély: mit tegyek?|Sorba rakja a teendőket.|1. Megnézem, biztonságos-e. 2. Megszólítom. 3. Hívom a 112-t, és elmondom: hol vagyok, mi történt, hányan sérültek. 4. Mellette maradok.|Mit mondasz a 112-nek?
+o|Megnézem, biztonságos-e a helyszín.;Megszólítom a sérültet.;Hívom a 112-t.;Elmondom, hol vagyok és mi történt.;Mellette maradok, amíg megjönnek.
+v|Mi az európai segélyhívó szám?|112;911;111
+S|Gyakori sérülések|Tudja az alapvető lépéseket.|Égés: 10–20 perc langyos-hűvös folyó víz, nem jég, nem vaj. Vérzés: nyomás tiszta kötéssel. Orrvérzés: előrehajol, összefogja az orrát.|Miért nem szabad jeget tenni az égésre?
+c|Helyes vagy helytelen?|helyes:égést folyó vízzel hűteni,vérző sebre nyomókötés,orrvérzésnél előrehajolni;helytelen:égésre vajat kenni,orrvérzésnél hátrahajtani a fejet,sérült gerincű embert elhúzni
+p|égés=hűvös folyó víz;erős vérzés=nyomás tiszta kötéssel;orrvérzés=előrehajol;ájulás=lefektetem, segítséget hívok

@@ -2924,7 +2924,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - KÉSZ 2026-12-25: 232 új témakör-terv, 861 lépés, mindegyikhez ellenőrző feladat és 1–2 másféle gyakorlás. HU: Magyar 1–8. (53 témakör), Angol 1–8. (64), Történelem 5–8. (25), Természettudomány 6. (8), Fizika 7–8. (10). ES: Lengua 1.º–6.º (36), Inglés 1.º–6.º (36).
 - Géppel ellenőrizve: minden témakörhöz betölt a terv (a tanár promptjába kerül), minden feladattípus az adott évfolyamon tényleg elérhető. A tananyag tényeit én írtam és egyszer átnéztem; ÉLŐBEN MÉG NEM próbálta gyerek, és független ellenőrzés még nem volt.
 - KÉSZ 2026-12-25 (2. átnézés, mind a 232 témakör feladatai és példái): 8 tárgyi vagy félreérthető mondat javítva (pl. a Toldi eseménysorrendje, 1956. október 23. estéje, a mérleghinta-feladat).
-- KÉSZ 2026-12-25: FELADAT-PRÓBA az óratervekhez (`eszkozok/oraterv/felproba.py`): minden feladat átmegy a program valódi ellenőrzőjén. 95 feladatot a program némán kihagyott volna (pl. csak 2 állításos igaz–hamis, túl hosszú kártya) – mind javítva, most 1865-ből 0 hibás. Új óraterv után MINDIG futtatni.
+- KÉSZ 2026-12-25: FELADAT-PRÓBA az óratervekhez (`eszkozok/oraterv/felproba.py`): minden feladat átmegy a program valódi ellenőrzőjén. 95 feladatot a program némán kihagyott volna (pl. csak 2 állításos igaz–hamis, túl hosszú kártya) – mind javítva, most 1863-ból 0 hibás. Új óraterv után MINDIG futtatni.
 - KÉSZ 2026-12-25 (app.py): a költői kép, érzelem és mondatrész feladat ékezettel vagy nőnemben írt válasznál eddig kimaradt; most elfogadja (HU + ES).
 - NYITOTT: a 2. tanításmérés (kb. 2,7 $) megmutatná, javult-e a tanár a tervektől. Sándor OK-ja kell.
 **Szülő:**
@@ -2940,8 +2940,25 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - NYITOTT: hirdetés CSAK akkor, ha a város már a főoldalon van.
 - NYITOTT (Sándor kérdésére, „Manhattan”): egy nagy stúdió játéka sok év munkája; a következő nagy lépés a házak és autók részletesebb modellje lenne.
 
+### 2026-12-25 délután – 1229a: évszakok, belső terek, állatok, foci, új film, 255 új óraterv (KÉSZ, Sándor még nem nézte meg)
+**A próbaoldal „Application failed to respond” hibája (Sándor képe, 14:59):** az előző feltöltésből kimaradt néhány új fájl (szuloi_lap.py, database.py, level.py, translations.py, oratervek). A teljes `git add` sorral megjavul. Új .py fájlnál MINDIG a teljes sort kell adni.
+**Tanítás (0 €, kézzel írt óratervek):**
+- KÉSZ 2026-12-25: 255 új témakör-terv, 936 lépés, 1872 feladat. HU: Biológia, Kémia, Földrajz 7–8., Etika 5–8., Állampolgári 8., Környezetismeret 1–2., Vizuális kultúra 1–4., Ének-zene 1–8., Digitális kultúra 5–8., Technika 1–7. ES: Educación Artística 1.º–6.º, Valores 5.º–6.º. (Digitális kultúra és Technika: a spanyol tananyagban nincs ilyen külön tárgy.)
+- Géppel ellenőrizve: mind betölt a tanár promptjába, minden feladat átmegy a program ellenőrzőjén (0 hibás). A tényeket én írtam; független ellenőrzés és élő próba gyerekkel NEM volt.
+- KÉSZ 2026-12-25 (app.py, HU + ES): ha egy „tedd sorba” feladatban ugyanaz a szó kétszer szerepelt (rövid–hosszú–rövid), a gyerek NEM tudta befejezni. Most kártyás kirakó lesz belőle.
+- KÉSZ 2026-12-25: a fizika sűrűség-feladatában a tizedesvessző kettévágta a kártyákat („fa (0” / „7)”) – javítva.
+- NYITOTT, terv nélküli tárgyak (ezeknél a tanár a tananyagból dolgozik, lépésterv nélkül): Etika 1–4., Vizuális kultúra 5–8., Dráma, Hon- és népismeret, Közösségi nevelés, Testnevelés, Német, Spanyol mint idegen nyelv; ES: Educación Física.
+**Város (1229a):**
+- KÉSZ 2026-12-25: ÉVSZAK ÉS IDŐJÁRÁS: a szigetnek saját, a dátumból számolt időjárása van (napos, felhős, köd, eső, karácsony körül hó); hidegben kabát, pulóver, sapka; esőben esernyő; karácsonyfa a főtéren; a fák színe évszak szerinti. A felső sávban időjárás-jel (telefonon nincs, mert nem fér el). ADATVÉDELEM: nincs GPS, nincs lekérdezés, semmit nem mentünk; az idő a gép saját órája. ELDÖNTENDŐ (Sándor): így maradjon, vagy mindig napos legyen?
+- KÉSZ 2026-12-25: BELSŐ TEREK mind a 31 helyen: mennyezet (gerenda, kazetta, álmennyezet, csillagos boltozat), falburkolat, árnyékok, padlóminta. Színház: festett kastélydíszlet, páholyok, reflektorok, csillár. Mozi: megvilágított előtér.
+- KÉSZ 2026-12-25: STADION: gyerekek fociznak, passzolnak a játékosnak is; a tizenegyes mozdulattal, vetődő kapussal.
+- KÉSZ 2026-12-25: ÁLLATOK: szőr, pikkely, toll, ráncos bőr fajonként, oroszlánsörény, csillogó szem. FÁK: fogazott és karéjos levelek erezettel. SZIKLÁK simábbak.
+- KÉSZ 2026-12-25: GITÁROS keze a húrokon; a kezek nem remegnek a filmben.
+- Ellenőrizve: 31 hely mindent megnyomva (HU 2. és 4., ES 3. osztály) 0 hiba; 30 ajtó jó; repülős bevezető végig HU + ES; telefonos sebesség a városban ugyanannyi, mint az 1228a-n (lassított gépen mérve, valódi telefonon NEM próbáltam).
+**Reklámfilm (új, 43 mp, HU + ES):** elöl a csetes óra (törtek, pizza), aztán a tanterv osztályról osztályra, utána a sziget, a végén a szülői oldal. Fájlok: `reklamfilm/varos_reklam2_hu.mp4`, `_es.mp4`. 0 €. NYITOTT: hirdetés csak akkor, ha a város a főoldalon van.
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1228a
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1229a
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -2959,10 +2976,16 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 16. [ ] Hang: „620”, „10 000” – HU és ES
 17. [ ] Emlékeztető e-mail a zsiráffal
 18. [ ] Zene a főtéren; kísérő választása és érkezés
-19. [ ] ÚJ reklámfilm HU és ES (reklamfilm mappa)
+19. [ ] ÚJ, 43 mp-es reklámfilm HU és ES: varos_reklam2_hu.mp4, varos_reklam2_es.mp4 (reklamfilm mappa)
 20. [ ] OpenAI ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt)
 21. [ ] Szülői oldal: „Hogy megy?” és a heti doboz a gyerekkártyán (HU és ES)
 22. [ ] Magyaróra vagy angolóra: a tanár lépésről lépésre halad, nem ugrál (HU), Lengua vagy Inglés (ES)
 23. [ ] Állatkert 2–3 percig nézve: nem mennek át egymáson
 24. [ ] Boltok kirakata nappal és este; piac a főtér közelében
 25. [ ] Felhők, csillagok este, több ember a főtéren – és hogy a telefonon nem lassabb-e
+26. [ ] Időjárás és téli ruha: a felső sávban az időjel (gépen), karácsonyfa a főtéren – és döntés: maradjon az időjárás, vagy mindig napos legyen?
+27. [ ] Belső terek: színház, mozi, templom, könyvtár (nézz fel a mennyezetre is)
+28. [ ] Stadion: beállni a focizó gyerekek közé, és egy tizenegyes
+29. [ ] Állatok közelről az állatkertben, fák levelei a parkban
+30. [ ] Egy óra az új tervekkel: pl. Digitális kultúra 5. vagy Ének 3. (HU), Educación Artística (ES)
+31. [ ] 2. tanításmérés (kb. 2,7 $, csak Sándor OK-jával)

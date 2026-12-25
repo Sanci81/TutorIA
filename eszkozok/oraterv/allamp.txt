@@ -1,0 +1,108 @@
+#8
+@t0
+S|A család szerepe|Felsorolja a család feladatait.|Gondoskodás, nevelés, biztonság, anyagi háttér, hagyomány átadása. Itt tanulunk meg először beszélni, köszönni, osztozni.|Mit tanultál a családodban, amit nem az iskolában?
+c|A család vagy az iskola fő feladata?|család:gondoskodás,biztonság otthon,családi hagyományok;iskola:tantárgyak tanítása,bizonyítvány
+i|A szocializáció a család után az iskolában folytatódik+;A gyerek jogai a családban is érvényesek+;Csak a nagycsalád igazi család-
+S|Hagyományos és mai család|Összehasonlítja a két modellt.|Régen: több nemzedék egy fedél alatt, sok gyerek, kötött szerepek. Ma: kisebb háztartás, mindkét szülő dolgozik, a szerepek megbeszélhetők.|Miben más a ti családotok, mint a dédszüleidé?
+c|Régebben vagy ma jellemzőbb?|régebben:három nemzedék együtt,kötött szerepek;ma:mindkét szülő dolgozik,kisebb háztartás
+v|Mit nevezünk nagycsaládnak régi értelemben?|több nemzedék közös háztartását;két barátot;egy iskolai osztályt
+S|Családtörténet|Interjút készít és családfát rajzol.|Dédszülő neve, születési helye, foglalkozása. Kérdés: „Mitől féltél gyerekként? Mi volt a kedvenc játékod?”|Kit kérdeznél meg először?
+o|Összeírom a kérdéseket.;Beszélgetek egy idősebb rokonnal.;Feljegyzem a neveket és évszámokat.;Megrajzolom a családfát.
+i|A családfa alján lehetek én+;Régi fényképre érdemes ráírni a neveket+;Az idősek emlékei nem érdekesek-
+S|Jogok és kötelességek a családban|Tudja, mit mond a törvény.|A szülő köteles gondoskodni és taníttatni; a gyereknek joga van a véleményéhez és a védelemhez, és kötelessége segíteni a korának megfelelően. Házasság: 18 évtől, korábban csak engedéllyel 16-tól.|Mi a te kötelességed otthon?
+c|A szülő vagy a gyerek kötelessége?|szülő:gondoskodás,taníttatás,képviselet;gyerek:tankötelezettség teljesítése,segítés otthon
+v|Hány éves kortól nagykorú valaki Magyarországon?|18;16;21
+@t1
+S|Bevételek|Csoportosítja a bevételeket.|Munkabér, családi pótlék, nyugdíj, bérbe adott lakás díja, kamat.|Milyen bevétele lehet egy családnak a fizetésen kívül?
+c|Munkából vagy más forrásból?|munkából:munkabér,vállalkozás bevétele;társadalmi juttatás:családi pótlék,nyugdíj;tulajdonból:bérleti díj,kamat
+v|A nyugdíj:|társadalmi juttatás;munkabér;nyeremény
+S|Kiadások|Rangsorolja őket.|Létszükségleti: lakbér, rezsi, étel, gyógyszer. Jóléti: mozi, nyaralás. Rendkívüli: elromlott mosógép.|Mi az első három kiadás, amit ki kell fizetni?
+c|Melyik kiadás?|létszükségleti:lakbér,élelmiszer,villanyszámla;jóléti:koncertjegy,nyaralás;rendkívüli:csőtörés,hirtelen autójavítás
+o|rezsi és lakbér;élelmiszer;tartalék félretétele;szórakozás
+S|Költségvetés|Egyenleget számol.|Bevétel 620 000 Ft. Kiadás: rezsi 90 000, lakbér 180 000, élelem 160 000, egyéb 120 000 = 550 000. Marad 70 000 Ft.|Mennyi marad, ha elromlik a hűtő, és 50 000 Ft a javítás?
+v|Marad 70 000 Ft, a hűtő javítása 50 000 Ft. Ezután marad:|20 000 Ft;120 000 Ft;50 000 Ft
+i|A hiányt először a nem szükséges kiadások csökkentésével pótoljuk+;A rendkívüli kiadásra tartalék kell+;A költségvetéshez elég a bevételt tudni-
+S|Megtakarítás, hitel, bank|Érti a THM-et és a biztonságot.|THM: a hitel teljes évi költsége százalékban – ezt hasonlítsd össze! Bankkártya PIN-kódját senkinek nem adjuk meg, a bank sem kéri telefonon.|Miért a THM-et nézzük, nem csak a kamatot?
+v|Két hitel: A – THM 9%, B – THM 14%. Melyik olcsóbb azonos összegnél és futamidőnél?|az A;a B;egyforma
+i|A bank soha nem kéri el a PIN-kódot telefonon+;Hitelt hitellel fizetni veszélyes+;A THM a bank neve-
+@t2
+S|Önkormányzat|Megnevezi a polgármestert, képviselőket, jegyzőt.|A helyi ügyekről a képviselő-testület dönt, élén a polgármester; őket ötévente választjuk. A jegyző a hivatal vezetője, a törvényességre figyel.|Ki a polgármester nálatok?
+p|polgármester=a települést vezeti, választják;képviselő-testület=helyi rendeleteket hoz;jegyző=a hivatal törvényes működéséért felel
+v|Ki dönt egy új játszótérről a faluban?|az önkormányzat képviselő-testülete;az Országgyűlés;az iskolaigazgató
+S|Intézmények|Tudja, hová forduljon.|Posta, könyvtár, iskola, orvosi rendelő, hivatal, tűzoltóság. Mindegyiknek más a dolga.|Hová mész, ha elveszett az irataid?
+p|elveszett személyi igazolvány=kormányablak;könyv kölcsönzése=könyvtár;tűz=tűzoltóság, 112;helyi adó=önkormányzati hivatal
+c|Helyi önkormányzat vagy más intézmény?|önkormányzat:óvoda fenntartása,köztéri padok,helyi utak;más:rendőrség,bíróság
+S|Civil szervezetek|Érti az alapítvány, egyesület, karitatív szervezet szerepét.|Állatmentő egyesület, vöröskereszt, falualapítvány. Önkéntesek és adományok tartják fenn.|Melyik civil szervezetnek segítenél?
+i|A civil szervezet az állampolgárok összefogásából jön létre+;A civil szervezet célja a haszonszerzés-;Az adó 1%-át fel lehet ajánlani civil szervezetnek+
+v|Mi a karitatív szervezet célja?|a rászorulók segítése;a nyereség;a választás megnyerése
+S|Településfejlesztés|Javaslatot fogalmaz meg.|Probléma: nincs biztonságos átkelő. Javaslat: zebra a suli előtt. Kinek: önkormányzat. Aláírásgyűjtés, levél, lakossági fórum.|Mit javasolnál a településednek?
+o|Megfogalmazzuk a problémát.;Megoldást javaslunk.;Aláírást gyűjtünk.;Levelet írunk az önkormányzatnak.;Részt veszünk a fórumon.
+c|Fenntartható fejlesztés vagy nem?|fenntartható:kerékpárút,faültetés,buszjárat sűrítése;nem az:a park leaszfaltozása,szemétlerakó a patak mellett
+@t3
+S|Nemzet és identitás|Meghatározza a nemzet fogalmát.|Közös nyelv, történelem, kultúra, összetartozás érzése. A nemzet tagjai külföldön is élhetnek: kb. 2 millió magyar él a szomszédos országokban.|Mitől magyar valaki, aki Kanadában él?
+i|A magyar nemzethez határon túli magyarok is tartoznak+;Nemzet és állampolgárság mindig ugyanaz-;A nyelv fontos összetartó erő+
+v|Mit jelent a nemzeti identitás?|a nemzethez tartozás tudatát és érzését;az útlevél színét;a lakcímet
+S|Jelképeink|Ismeri a zászlót, címert, himnuszt.|Piros: erő, fehér: hűség, zöld: remény. A Himnusz szövegét Kölcsey Ferenc írta 1823-ban, zenéjét Erkel Ferenc szerezte 1844-ben.|Mikor énekeljük a Himnuszt?
+p|Kölcsey Ferenc=a Himnusz szövege;Erkel Ferenc=a Himnusz zenéje;Vörösmarty Mihály=Szózat
+v|Mit jelképez a piros az Alaptörvény szerint?|az erőt;a hűséget;a reményt
+S|Nemzetiségek jogai|Felsorol jogokat.|13 elismert nemzetiség. Saját nyelvű iskola, önkormányzat, névhasználat, hagyományok. Példa: szerb tánc, sváb bál.|Milyen nemzetiségi szokást ismersz?
+i|A nemzetiségek saját önkormányzatot választhatnak+;Csak magyar nevet lehet viselni-;Van nemzetiségi nyelvű oktatás+
+c|Nemzetiségi jog vagy mindenkire vonatkozó kötelesség?|nemzetiségi jog:anyanyelvi iskola,nemzetiségi önkormányzat;mindenki kötelessége:adófizetés,törvények betartása
+S|Jogok, kötelességek, honvédelem|Megkülönbözteti őket; ismeri az EU-polgárságot.|Jog: szavazás 18 évtől, tanulás. Kötelesség: törvénytisztelet, adó, tankötelezettség, honvédelem. EU-polgárként bármely tagállamban tanulhatok, dolgozhatok.|Melyik kötelesség vonatkozik már most rád?
+c|Jog vagy kötelesség?|jog:szavazás,véleménynyilvánítás,gyülekezés;kötelesség:adófizetés,törvények betartása,tankötelezettség
+v|Milyen szolgálat a katonaság ma Magyarországon békeidőben?|önkéntes;mindenkinek kötelező;csak nőknek kötelező
+@t4
+S|Alaptörvény és hatalmi ágak|Megnevezi a három hatalmi ágat.|Törvényhozás: Országgyűlés. Végrehajtás: Kormány. Igazságszolgáltatás: bíróságok. Azért válnak szét, hogy egyik se legyen korlátlan.|Mi történne, ha egyetlen ember hozna törvényt, hajtaná végre és ítélkezne?
+p|Országgyűlés=törvényt hoz;Kormány=végrehajt;bíróság=ítélkezik;Alkotmánybíróság=az Alaptörvényt védi
+v|Miért választják szét a hatalmi ágakat?|hogy ellenőrizzék és korlátozzák egymást;hogy több épület legyen;megszokásból
+S|A vezető tisztségek|Megkülönbözteti a köztársasági elnököt és a miniszterelnököt.|A köztársasági elnök a nemzet egységét fejezi ki, aláírja a törvényeket; az Országgyűlés választja 5 évre. A miniszterelnök a Kormányt vezeti.|Ki írja alá a törvényeket?
+c|Köztársasági elnök vagy miniszterelnök?|köztársasági elnök:aláírja a törvényeket,a nemzet egységét jelképezi;miniszterelnök:a Kormányt vezeti,irányítja a minisztereket
+v|Hány évente van országgyűlési választás?|négyévente;évente;tízévente
+S|Hogyan lesz a törvény?|Sorba rakja a lépéseket.|Benyújtják a javaslatot → bizottság → vita → szavazás → az államfő aláírja → kihirdetik a Magyar Közlönyben.|Milyen törvényt javasolnál?
+o|Benyújtják a javaslatot.;Megvitatják.;Szavaznak róla.;A köztársasági elnök aláírja.;Kihirdetik.
+i|A 199 képviselő szavaz a törvényekről+;A törvény a képviselőkre nem vonatkozik-;A törvényt ki kell hirdetni+
+S|Bíróság, ügyész, ügyvéd|Megkülönbözteti a szerepeket, a polgári és büntetőpert.|Büntetőper: rablás – az ügyész vádol, az ügyvéd véd, a bíró dönt. Polgári per: két ember vitája, például tartozás.|Milyen per, ha a szomszédok a kerítésen vitáznak?
+p|ügyész=a vádat képviseli;ügyvéd=az ügyfelét védi vagy képviseli;bíró=ítéletet hoz;tanú=elmondja, amit látott
+c|Polgári vagy büntetőper?|polgári:válás,meg nem fizetett tartozás;büntető:rablás,garázdaság
+S|Adó és közteher|Érti, mire megy az adó.|Áfa: a boltban fizetjük (általában 27%). Személyi jövedelemadó: a fizetésből. Ebből lesz út, kórház, iskola.|Mondj három dolgot az utcádban, amit adóból építettek!
+v|Miből fizetik az állami iskolát?|az adókból;a tanárok zsebéből;adománygyűjtésből
+i|Az áfa benne van a bolti árban+;Gyerek is fizet áfát, amikor vásárol+;Az adó teljesen felesleges-
+@t5
+S|Kormányablak és ügyintézés|Tudja, hol mit intézhet.|Kormányablak: személyi igazolvány, útlevél, lakcímkártya. Online: ügyfélkapus belépés, digitális aláírás. Vidd magaddal a régi iratot!|Mit kell magaddal vinni, ha lejárt az igazolványod?
+p|személyi igazolvány=kormányablak;helyi adó=önkormányzat;csekk befizetése=posta vagy bank;online ügyintézés=elektronikus azonosítás
+o|Megnézem, milyen irat kell.;Időpontot foglalok.;Elviszem az iratokat.;Aláírom a kérelmet.;Átveszem az új okmányt.
+S|Diákmunka|Ismeri a szabályokat.|15 éves kortól nyáron, iskolaszövetkezeten vagy munkáltatón keresztül, írásos szerződéssel, szülői hozzájárulással. 18 év alatt legfeljebb napi 8 óra, éjszakai munka tilos.|Milyen diákmunkát vállalnál?
+c|Rendben van vagy gyanús?|rendben:írásos szerződés,pontos órabér,szülői hozzájárulás;gyanús:előre kér pénzt,„szerződés nem kell”
+v|Mit kérj, mielőtt dolgozni kezdesz?|írásos munkaszerződést;ajándékot;semmit
+S|Pályaorientáció|Megtervezi a következő lépéseket.|Gimnázium: érettségi, továbbtanulás. Technikum: érettségi és szakma. Szakképző iskola: szakma 3 év alatt.|Melyik illik hozzád, és miért?
+p|gimnázium=érettségi, általános műveltség;technikum=érettségi és szakmai oklevél;szakképző iskola=szakma 3 év alatt
+o|Feltérképezem az érdeklődésem.;Megnézem az iskolákat.;Elmegyek nyílt napra.;Jelentkezési sorrendet írok.;Beadjuk a jelentkezést.
+S|Önéletrajz és interjú|Megír egy rövid önéletrajzot.|Név, elérhetőség, tanulmányok, nyelv, tapasztalat, érdeklődés. Egy oldal, helyesírási hiba nélkül. Fénykép csak, ha kérik.|Mi kerülne a tiédbe?
+c|Önéletrajzba való vagy nem?|való:iskoláim,nyelvtudásom,önkéntes munka;nem való:a barátaim titkai,jelszavaim
+i|Az önéletrajzban csak igazat írunk+;Az interjúra időben érkezem+;Kérdezni az interjún tilos-
+@t6
+S|Fogyasztói jogok|Ismeri a jótállást, szavatosságot, a 14 napos elállást.|Online vett cipőt 14 napon belül indoklás nélkül visszaküldhetsz. Hibás telefon: jótállás (garancia). Blokkot őrizd meg!|Mi volt már hibás, amit vettetek?
+v|Interneten vettél egy pulóvert, nem tetszik. Mit tehetsz?|14 napon belül elállhatok a vásárlástól;semmit;kidobom
+i|A blokkot érdemes megőrizni+;Hibás termékért kérhetek javítást vagy cserét+;Leárazott terméknél nincs semmilyen jogom-
+S|Panasz lépésről lépésre|Tudja, hová forduljon.|1. Bolt, blokk. 2. Jegyzőkönyv, panaszkönyv. 3. Fogyasztóvédelem vagy békéltető testület.|Mit mondanál a boltban? Fogalmazd meg udvariasan!
+o|Visszaviszem a blokkal.;Elmondom a hibát.;Jegyzőkönyvet kérek.;Ha elutasítják, fogyasztóvédelemhez fordulok.
+c|Jó panasz vagy rossz panasz?|jó:pontosan leírom a hibát,nyugodt vagyok;rossz:kiabálok,sértegetem az eladót
+S|Trükkök|Felismeri a megtévesztést.|„Csak 9999 Ft!”, „Már csak 2 db!”, apró betű, előre bepipált extra, hamis akció.|Láttál már ilyet? Hol?
+c|Tisztességes vagy megtévesztő?|tisztességes:feltüntetett egységár,világos feltételek;megtévesztő:előre bepipált extra,kitalált régi ár
+v|2 liter üdítő 700 Ft, 1,5 liter 600 Ft. Melyik olcsóbb literenként?|a 2 literes (350 Ft/l);az 1,5 literes (400 Ft/l);egyforma
+S|Tudatos fogyasztó|Összekapcsolja a vásárlást és az ökológiai lábnyomot.|Tartós, javítható, helyi, csomagolásmentes. Lábnyom: mekkora terület kell ahhoz, ahogy élek.|Mivel csökkentenéd a lábnyomod?
+c|Csökkenti vagy növeli az ökológiai lábnyomot?|csökkenti:saját táska,használt ruha,helyi zöldség;növeli:repülővel hozott eper,egyszer használt pohár
+i|A nem megvett felesleges tárgy a legzöldebb+;A zöld címke mindig igaz-;Az élelmiszer kidobása is növeli a lábnyomot+
+@t7
+S|Köznevelés|Átlátja az iskolarendszert.|Óvoda (3 éves kortól kötelező) → általános iskola → középiskola → egyetem. Tankötelezettség: 16 éves korig.|Hol tartasz most, és mi jön utána?
+o|óvoda;általános iskola;középiskola;érettségi;egyetem
+v|Meddig tart a tankötelezettség Magyarországon?|16 éves korig;10 éves korig;25 éves korig
+S|Egészségügy|Tudja, kihez mikor forduljon.|Házi gyermekorvos: láz, köhögés. Szakorvos: beutalóval. Ügyelet: este, hétvégén. 112: életveszély.|Mikor hívod a 112-t?
+p|háziorvos=láz, torokfájás;szakrendelő=beutalóval, pl. szemészet;ügyelet=este vagy hétvégén;112=életveszély
+c|Háziorvos vagy 112?|háziorvos:torokfájás,igazolás;112:eszméletvesztés,erős mellkasi fájdalom,súlyos baleset
+S|Társadalombiztosítás|Érti a kockázatközösséget.|Aki dolgozik, járulékot fizet; ebből kap ellátást, aki beteg vagy nyugdíjas. TAJ-kártya mindig legyen nálad az orvosnál.|Miért jó, hogy mindenki fizet, nem csak a beteg?
+v|Mi az a TAJ-szám?|a társadalombiztosítási azonosító jelünk;egy telefonszám;a házszám
+i|A járulékból a beteg emberek ellátását is fizetik+;A nyugdíjasok ellátása a dolgozók befizetéséből is származik+;Csak az fizet, aki beteg-
+S|Szociális ellátás|Tudja, milyen segítség létezik.|Családi pótlék, gyermekétkeztetés, családsegítő, idősek nappali ellátása. Segítséget kérni jog, nem szégyen.|Hogyan segíthetne az osztály egy bajba jutott családnak?
+p|családi pótlék=gyermeket nevelőknek;családsegítő=nehéz helyzetben lévő családnak;étkeztetés=rászoruló gyerekeknek, időseknek
+i|A segítségkérés szégyen-;A szociális ellátás célja a biztonság+;Krízisben gyerek is hívhatja a 116-111-et+

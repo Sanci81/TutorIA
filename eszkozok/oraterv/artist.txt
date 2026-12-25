@@ -1,0 +1,318 @@
+#1
+@t0
+S|Mirar con atención|Mira una imagen y cuenta qué ve antes de decir si le gusta.|En el cuadro veo una casa roja, un árbol y tres pájaros. Primero miro todo, luego hablo.|Mira algo de tu habitación un ratito. ¿Qué tres cosas ves?
+o|Miro en silencio.;Digo lo que veo.;Digo lo que siento.
+v|¿Qué hacemos primero delante de un cuadro?|lo miramos con calma;lo tocamos;gritamos
+S|Escuchar en silencio|Entiende que el silencio ayuda a oír.|Cierra los ojos diez segundos: oyes un coche, un reloj, tu respiración.|¿Qué has oído?
+c|¿Suena fuerte o flojo?|fuerte:trueno,tambor,camión;flojo:susurro,hoja que cae,reloj
+i|El silencio nos ayuda a escuchar+;En un concierto hablamos alto-;El oído nos sirve para la música+
+S|Cómo me porto|Conoce las normas del teatro y del museo.|En el museo miro sin tocar. En el teatro escucho y al final aplaudo.|¿Cuándo aplaudimos?
+c|¿Sí o no en el teatro?|sí:escuchar,aplaudir al final,sentarse;no:gritar,correr,usar el móvil
+v|En el museo, los cuadros…|se miran, no se tocan;se tocan;se pintan
+S|¿Me gusta? ¿Por qué?|Da una razón sencilla.|«Me gusta porque tiene muchos colores alegres.»|¿Qué dibujo te gusta y por qué?
+e|Me;gusta;este;dibujo;alegre
+i|Podemos tener gustos distintos+;Si a mí no me gusta, es feo para todos-;Decir por qué me gusta es bonito+
+@t1
+S|Primero pienso|Planifica qué quiere crear.|Quiero hacer una tarjeta para la abuela: ¿qué dibujo?, ¿qué colores?|¿Para quién harías una tarjeta?
+o|Pienso qué quiero hacer.;Preparo los materiales.;Lo hago.;Recojo la mesa.
+v|Antes de empezar un dibujo es bueno…|pensar qué quiero dibujar;tirar las ceras;irme
+S|Probar sin miedo|Experimenta y ve el error como una idea.|La mancha de pintura se convirtió en un pez.|¿En qué convertirías una mancha azul?
+i|Una mancha puede ser una idea nueva+;Si me equivoco lo rompo todo-;Puedo probar varias veces+
+p|mancha azul=el mar;mancha amarilla=el sol;mancha verde=una rana
+S|¿Quién trabaja en el arte?|Nombra profesiones artísticas.|La pintora pinta, el músico toca, la bailarina baila, el actor actúa.|¿Cuál te gustaría probar?
+p|pintora=pincel;músico=violín;bailarina=zapatillas de ballet;fotógrafo=cámara
+v|¿Quién hace películas?|el director de cine;el panadero;el bombero
+S|Enseñar mi trabajo|Muestra su obra y valora la de otros.|«He pintado mi perro. Lo más difícil fueron las patas.»|¿Qué fue lo más divertido?
+v|Una compañera enseña su dibujo. ¿Qué dices?|Me gusta el color del cielo;Es muy feo;Nada, me doy la vuelta
+i|Todos los trabajos merecen respeto+;Solo vale el dibujo perfecto-;Guardar los materiales es parte del trabajo+
+@t2
+S|El punto y la línea|Reconoce y usa puntos y líneas.|Muchos puntos: la lluvia. Línea recta: el suelo. Línea ondulada: las olas.|¿Con qué línea dibujarías el mar?
+p|línea ondulada=las olas;línea recta=el suelo;línea en zigzag=las montañas;puntos=la nieve
+v|¿Qué línea parece una serpiente?|la ondulada;la recta;ninguna
+S|Los colores primarios|Conoce rojo, azul y amarillo.|Con tres colores hacemos muchos más. Azul y amarillo: verde.|¿Qué sale si mezclas azul y amarillo?
+szin|cel: kek+sarga
+v|Rojo + amarillo =|naranja;verde;morado
+S|Colores cálidos y fríos|Los distingue.|Cálidos: rojo, naranja, amarillo: el fuego, el sol. Fríos: azul, verde: el agua, el hielo.|¿El hielo tiene un color cálido o frío?
+hidegmeleg|—
+c|¿Cálido o frío?|cálido:rojo,naranja,amarillo;frío:azul,verde
+S|Texturas|Toca y describe superficies.|La corteza es rugosa, el cristal es liso, el algodón es suave. Podemos frotar una cera sobre una hoja y sale su dibujo.|¿Cómo es tu mochila al tocarla?
+c|¿Liso o rugoso?|liso:cristal,espejo,plato;rugoso:corteza,lija,piedra
+o|Pongo la hoja del árbol debajo del papel.;Sujeto el papel.;Froto con la cera.;Aparece la hoja.
+@t3
+S|Alto y bajo, largo y corto|Distingue cualidades del sonido.|El pajarito canta agudo, el oso gruñe grave. La campana suena largo, la palmada corto.|¿El silbato es agudo o grave?
+c|¿Agudo o grave?|agudo:pajarito,silbato,triángulo;grave:oso,tambor grande,trueno
+v|¿Qué sonido es corto?|una palmada;una sirena;una campana grande
+S|Instrumentos|Nombra varios y cómo suenan.|La guitarra se toca con los dedos, la flauta se sopla, el tambor se golpea.|¿Cómo se toca la trompeta?
+c|¿Cómo se toca?|se sopla:flauta,trompeta;se golpea:tambor,triángulo;se pulsan las cuerdas:guitarra,arpa
+p|flauta=soplar;tambor=golpear;guitarra=pulsar cuerdas
+S|Ritmo con el cuerpo|Repite un ritmo con palmas y pies.|Palma – palma – pie – pie. Lo repetimos despacio y luego más rápido.|¿Puedes hacer palma, pie, palma?
+v|La música va muy rápida. ¿Cómo andas?|con pasos rápidos;muy despacio;me siento
+i|Con las manos podemos hacer música+;El pulso es como el corazón: regular+;Para hacer música siempre hace falta un piano-
+S|Bailar y actuar|Imita con el cuerpo animales y emociones.|Camino como un elefante: lento y pesado. Como un ratón: rápido y pequeño.|¿Cómo caminaría una tortuga?
+p|elefante=pasos lentos y pesados;ratón=pasitos rápidos;pájaro=muevo los brazos;serpiente=me arrastro
+jelenet|—
+#2
+@t0
+S|El cuadro cuenta algo|Inventa qué pasa antes y después de una imagen.|Un niño con paraguas y botas: va a llover, luego saltará en los charcos.|¿Qué puede pasar después?
+o|Miro los personajes.;Miro el lugar.;Imagino qué pasa.;Lo cuento con mis palabras.
+v|En el cuadro hay nieve y bufandas. ¿Qué estación es?|invierno;verano;primavera
+S|Obras de aquí|Conoce artistas españoles.|Pablo Picasso nació en Málaga. Joan Miró pintaba estrellas y pájaros. Gaudí hizo la Sagrada Familia.|¿Has visto alguna obra de ellos?
+p|Picasso=pintor de Málaga;Miró=estrellas y pájaros;Gaudí=la Sagrada Familia
+v|¿Qué era Antoni Gaudí?|arquitecto;cantante;futbolista
+S|Escuchar la música|Reconoce si es alegre, triste, rápida o lenta.|Una nana es lenta y suave. Una marcha es rápida y fuerte.|¿Qué música pondrías para dormir?
+c|¿Nana o marcha?|nana:lenta,suave,para dormir;marcha:rápida,fuerte,para desfilar
+i|La música puede dar alegría o tristeza+;Todas las canciones son rápidas-;Podemos escuchar con los ojos cerrados+
+S|Ser buen público|Sabe estar en un espectáculo.|Entro sin correr, apago el sonido, miro, escucho y aplaudo.|¿Qué haces si tienes que ir al baño?
+o|Entro despacio.;Me siento.;Escucho en silencio.;Aplaudo al final.
+i|Comer patatas ruidosas molesta a los demás+;Puedo hablar con mi amigo durante la obra-;Aplaudir es dar las gracias+
+@t1
+S|Un plan en dibujos|Hace un boceto antes de la obra.|Boceto: un dibujo rápido a lápiz para probar la idea.|¿Qué dibujarías primero en un castillo?
+v|¿Qué es un boceto?|un dibujo rápido para preparar la obra;la obra terminada;un color
+o|Hago un boceto.;Elijo los colores.;Pinto.;Reviso y firmo.
+S|Crear juntos|Reparte tareas en un mural.|Mural del mar: unos hacen peces, otros algas, otros el fondo azul.|¿Qué parte te gustaría hacer?
+i|En un mural cada uno ayuda+;Es mejor que lo haga todo uno solo-;Nos ponemos de acuerdo antes de empezar+
+c|¿Ayuda o no ayuda al grupo?|ayuda:escuchar ideas,compartir ceras;no ayuda:borrar lo de otro,quitar el pincel
+S|Oficios del arte|Relaciona oficio y herramienta.|Escultora: cincel. Diseñador: ordenador. Directora de orquesta: batuta.|¿Quién usa una batuta?
+p|escultora=cincel;directora de orquesta=batuta;fotógrafa=cámara;costurero de teatro=aguja e hilo
+v|¿Quién hace los trajes de una obra de teatro?|el figurinista;el cartero;el médico
+S|Mejorar mi obra|Mira su trabajo y cambia algo.|«El cielo está vacío: añado nubes y un pájaro.»|¿Qué añadirías a tu último dibujo?
+v|Tu dibujo parece vacío. ¿Qué haces?|añado detalles al fondo;lo tiro;copio el del compañero
+i|Los artistas también corrigen+;Terminar rápido es lo más importante-;Estoy orgulloso de mi esfuerzo+
+@t2
+S|Líneas que cierran: el plano|Pasa de la línea a la forma.|Si la línea se cierra, sale una forma: círculo, cuadrado, triángulo. Con formas hago un robot.|¿Qué formas usarías para una casa?
+p|casa=cuadrado y triángulo;sol=círculo;puerta=rectángulo;porción de pizza=triángulo
+v|El tejado de la casa suele ser…|un triángulo;un círculo;una estrella
+S|Mezclar colores|Obtiene los secundarios.|Rojo + amarillo = naranja; azul + amarillo = verde; rojo + azul = morado.|¿Cómo haces morado?
+p|rojo + amarillo=naranja;azul + amarillo=verde;rojo + azul=morado
+szin|cel: piros+sarga
+S|Claro y oscuro|Aclara y oscurece un color.|Azul + blanco = azul claro. Azul + un poquito de negro = azul oscuro.|¿Cómo harías un rosa?
+tonus|szin: kek
+v|Rojo + blanco =|rosa;verde;negro
+S|Collage|Compone con papeles y objetos.|Recorto, coloco sin pegar, pruebo, y al final pego.|¿Qué usarías para la hierba?
+o|Recorto los papeles.;Los coloco sin pegar.;Pruebo otra posición.;Pego.
+c|¿Sirve para un collage?|sirve:papel de revista,hoja seca,botón;no sirve:sopa caliente,agua
+@t3
+S|Familias de instrumentos|Clasifica cuerda, viento, percusión.|Cuerda: violín. Viento: flauta. Percusión: tambor.|¿De qué familia es la trompeta?
+hangszer|—
+c|¿Qué familia?|cuerda:violín,guitarra;viento:flauta,trompeta;percusión:tambor,maracas
+S|Instrumentos caseros|Construye un cotidiáfono.|Una botella con arroz es una maraca. Vasos con distinta agua suenan distinto.|¿Qué puedes convertir en tambor?
+o|Lavo una botella pequeña.;Meto un poco de arroz.;Cierro bien el tapón.;Agito al ritmo.
+p|botella con arroz=maraca;caja=tambor;gomas en una caja=guitarra
+S|Rápido y lento: el tempo|Reconoce y cambia el tempo.|Tortuga: lento. Liebre: rápido. La misma canción cambia mucho.|Canta una canción lenta y luego rápida. ¿Cómo suena mejor?
+v|¿Qué es el tempo?|la velocidad de la música;el volumen;la letra
+utem|utemek: 1, ido: 2
+S|Teatro con sombras y gestos|Cuenta algo sin hablar.|Con las manos hago un pájaro de sombra. Con la cara digo «tengo frío».|¿Cómo dices «estoy cansado» sin hablar?
+p|bostezar=tengo sueño;temblar=tengo frío;tocarme la barriga=tengo hambre;saltar=estoy contento
+jelenet|—
+#3
+@t0
+S|Analizar una imagen|Distingue figura, fondo y colores.|Figura: el gato. Fondo: la ventana y la noche. Colores fríos: sensación tranquila.|¿Cuál es la figura y cuál el fondo en una foto tuya?
+p|figura=lo más importante;fondo=lo que hay detrás;primer plano=lo que está más cerca
+o|Digo qué veo.;Busco la figura y el fondo.;Miro los colores.;Digo qué me transmite.
+S|Arte de hace miles de años|Conoce Altamira.|En la cueva de Altamira (Cantabria) pintaron bisontes con ocre y carbón hace más de 14.000 años. María, una niña, los vio en 1879.|¿Por qué crees que pintaban animales?
+v|¿Qué animales son famosos en Altamira?|los bisontes;los leones;los pingüinos
+i|Usaban ocre y carbón para pintar+;Altamira está en Cantabria+;Pintaban con rotuladores-
+S|Músicas del mundo|Relaciona música y lugar.|Flamenco: Andalucía. Jota: Aragón. Sardana: Cataluña. Muñeira: Galicia.|¿Qué baile es típico de tu zona?
+p|flamenco=Andalucía;jota=Aragón;sardana=Cataluña;muñeira=Galicia
+v|¿Qué instrumento suena en la muñeira?|la gaita;el piano;la batería
+S|Opinar con respeto|Da una opinión con razones.|«No es mi estilo, pero me gusta cómo usa la luz.»|Di algo positivo de una canción que no te guste.
+c|¿Opinión respetuosa?|respetuosa:prefiero otros colores,me llama la atención el ritmo;no respetuosa:qué asco,eso lo hace cualquiera
+i|Puedo decir que no me gusta con respeto+;El silencio ayuda a apreciar la obra+;Si no la entiendo, no vale nada-
+@t1
+S|Fases de un proyecto|Ordena las fases.|Idea → boceto → materiales → realización → revisión → presentación.|¿En qué fase buscas materiales?
+o|idea;boceto;materiales;realización;revisión;presentación
+v|¿Para qué sirve la revisión?|para mejorar antes de presentar;para tirar todo;para copiar
+S|Buscar inspiración|Usa la observación y no copia sin decirlo.|Miro diez hojas distintas y diseño la mía. Si uso una idea de otra persona, digo su nombre.|¿Dónde buscas ideas tú?
+i|Inspirarse no es copiar+;Puedo poner mi nombre a la obra de otro-;La naturaleza da muchas ideas+
+c|¿Inspirarse o copiar?|inspirarse:usar sus colores en otro tema,mirar varias obras;copiar:calcar y firmar,decir que es mío
+S|El equipo de una obra|Conoce los oficios del teatro y del cine.|Guionista escribe, directora coordina, escenógrafo hace el decorado, técnico de luces ilumina.|¿Qué oficio elegirías?
+p|guionista=escribe el texto;escenógrafo=diseña el decorado;técnico de luces=ilumina;actriz=interpreta
+v|¿Quién decide cómo se mueven los actores?|la directora;el público;el taquillero
+S|Disfrutar del proceso|Valora lo aprendido.|«La primera flauta sonaba fatal; a la quinta vez salió.»|¿Qué has mejorado practicando?
+v|¿Qué frase valora el proceso?|He aprendido a mezclar mejor;Solo importa la nota;He acabado el primero
+i|Practicar un poco cada día ayuda+;Los errores enseñan+;Los artistas nacen sabiendo-
+@t2
+S|El círculo cromático|Encuentra el complementario.|Rojo–verde, azul–naranja, amarillo–morado: juntos resaltan mucho.|¿Qué color hace resaltar una fresa roja?
+szinkor|szin: piros
+p|rojo=verde;azul=naranja;amarillo=morado
+S|Luz y sombra|Da volumen con tonos.|La pelota: clara donde llega la luz, oscura al otro lado; y sombra en el suelo.|Si la luz viene de la izquierda, ¿dónde está la sombra?
+tonus|szin: kek
+v|La luz llega desde la izquierda. La sombra cae…|a la derecha;a la izquierda;arriba
+S|Cerca y lejos|Usa tamaño y posición.|Lo cercano: grande y abajo. Lo lejano: pequeño y más arriba. Lo cercano tapa a lo lejano.|¿Cómo dibujarías un barco lejano?
+c|¿Parece cerca o lejos?|cerca:grande,abajo del papel,con detalles;lejos:pequeño,más arriba,sin detalles
+v|Quieres que un árbol parezca lejano. Lo dibujas…|más pequeño y más arriba;más grande;fuera del papel
+S|La fotografía y el cómic|Lee planos, bocadillos y viñetas.|Primer plano: solo la cara. Plano general: todo el paisaje. El bocadillo con nube es un pensamiento.|¿Qué plano usarías para mostrar una lágrima?
+p|primer plano=la cara;plano general=todo el lugar;bocadillo de nube=pensamiento;onomatopeya=¡BUM!
+i|Antes de publicar una foto pido permiso+;La viñeta se lee de izquierda a derecha+;El cómic no cuenta historias-
+@t3
+S|Las notas en el pentagrama|Sitúa sol, mi, la y do.|Cinco líneas y cuatro espacios. La clave de sol nos dice que en la segunda línea está el sol.|¿Cuántas líneas tiene el pentagrama?
+v|¿Cuántas líneas tiene el pentagrama?|5;4;7
+o|do;re;mi;fa;sol;la
+S|Figuras y compás|Conoce blanca, negra y corchea.|Blanca: 2 tiempos. Negra: 1. Dos corcheas: 1. En un compás de 2/4 caben 2 tiempos.|¿Cuántas negras caben en 2/4?
+utem|utemek: 2, ido: 2
+p|redonda=4 tiempos;blanca=2 tiempos;negra=1 tiempo;corchea=medio tiempo
+S|Agudo y grave por el oído|Ordena alturas.|Cuanta menos agua tiene el vaso al golpearlo, más agudo suena.|¿Qué vaso suena más grave: el lleno o el vacío?
+poharak|—
+v|Golpeas dos vasos iguales. Suena más grave…|el que tiene más agua;el vacío;suenan igual
+S|Improvisar una escena|Crea personaje, lugar y problema.|Quién: una exploradora. Dónde: la selva. Problema: ha perdido el mapa. ¿Cómo lo resuelve?|Inventa un final.
+o|Elijo personaje.;Elijo lugar.;Pienso un problema.;Actúo la solución.
+jelenet|—
+#4
+@t0
+S|El cuadro y su época|Relaciona obra y contexto.|«Las meninas» (1656), Velázquez: la infanta Margarita, sus damas, un perro y el propio pintor en el palacio.|¿Dónde está el pintor en el cuadro?
+v|¿Quién pintó «Las meninas»?|Diego Velázquez;Pablo Picasso;Joan Miró
+i|En «Las meninas» aparece el propio pintor+;Está en el Museo del Prado+;Es una fotografía-
+S|Edificios que hablan|Reconoce estilos por sus señales.|Acueducto de Segovia: romano, arcos. Alhambra: arte islámico, azulejos y agua. Catedral de Burgos: gótica, alta, vidrieras.|¿Qué edificio antiguo conoces?
+p|Acueducto de Segovia=romano;Alhambra=islámico;Catedral de Burgos=gótico;Sagrada Familia=modernista
+v|¿Dónde está la Alhambra?|en Granada;en Bilbao;en Madrid
+S|Escucha activa|Sigue un instrumento y la estructura de la pieza.|Estribillo: se repite. Estrofa: cambia la letra. Busca cuándo vuelve el estribillo.|¿Qué canción conoces con estribillo?
+e|estrofa;estribillo;otra estrofa;estribillo
+v|¿Qué parte se repite igual?|el estribillo;la estrofa;el silencio
+S|Escribir una crítica corta|Título, autor, qué muestra, opinión con razón.|«La obra de títeres me gustó por la voz del dragón; el final fue demasiado rápido.»|Haz una crítica de una película en dos frases.
+o|Digo el título.;Cuento de qué va sin el final.;Digo qué me gustó y por qué.;La recomiendo o no.
+i|Una crítica puede decir cosas buenas y mejorables+;Contar el final gusta a todo el mundo-;Una razón hace fuerte mi opinión+
+@t1
+S|Planificar con tiempo|Hace una lista de tareas.|Teatro el viernes: lunes guion, martes decorado, miércoles ensayo, jueves ensayo general.|¿Qué harías tú el lunes?
+o|Escribimos el guion.;Hacemos el decorado.;Ensayamos.;Ensayo general.;Función.
+v|¿Para qué sirve el ensayo general?|para probar todo como el día de la función;para descansar;para cambiar de obra
+S|Experimentar con técnicas|Elige la técnica según lo que quiere expresar.|Acuarela: transparente. Témpera: cubre bien. Carboncillo: sombras fuertes.|¿Qué usarías para una tormenta?
+p|acuarela=transparente y suave;témpera=cubre bien;carboncillo=negro y sombras;cera=se frota
+v|Quieres un cielo transparente. Eliges…|acuarela;témpera espesa;rotulador negro
+S|Artistas y su trabajo|Entiende que el arte es un oficio que se paga.|Ilustradora, diseñadora de videojuegos, compositor, restauradora: estudian y practican años.|¿Por qué hay que pagar por la música?
+c|¿Artes plásticas, música o escena?|plásticas:escultora,ilustrador;música:compositora,violinista;escena:actriz,bailarín
+i|El autor tiene derechos sobre su obra+;Bajar todo gratis no perjudica a nadie-;Una restauradora repara cuadros antiguos+
+S|Autoevaluación|Usa dos estrellas y un deseo.|Dos estrellas: buenos colores, mucho detalle. Un deseo: acabar el fondo.|Di dos estrellas y un deseo de tu último trabajo.
+v|¿Qué es «dos estrellas y un deseo»?|dos cosas buenas y una por mejorar;un cuento;un color
+i|Evaluar es ver qué mejorar+;La crítica se hace al trabajo, no a la persona+;Si algo falla, no se vuelve a intentar-
+@t2
+S|Composición|Coloca los elementos con equilibrio.|Regla de los tercios: el barco no va en el centro, sino a un lado; así la imagen respira.|¿Dónde pondrías la luna?
+v|¿Qué dice la regla de los tercios?|colocar lo importante en las líneas que dividen en tres;poner todo en el centro;usar tres colores
+o|Elijo lo más importante.;Divido el papel en tercios.;Lo coloco en un cruce de líneas.;Completo el fondo.
+S|Simetría|Dibuja con eje de simetría.|La mariposa: doblo el papel, pinto un lado, aprieto y sale igual.|¿Qué cosas simétricas hay en tu casa?
+tukor|—
+c|¿Simétrico o no?|simétrico:mariposa,cara de frente,letra A;no simétrico:letra F,caracol,nube
+S|El color y la emoción|Elige paleta según la emoción.|Calma: azules y verdes. Energía: rojos y naranjas. Misterio: morados y negros.|¿Qué colores tendría un cuadro de miedo?
+p|calma=azules;energía=rojos y naranjas;misterio=morados oscuros
+szinkor|szin: kek
+S|Imagen en movimiento|Hace una animación simple.|Stop motion: muevo el muñeco un poquito, foto; otro poquito, foto. 12 fotos por segundo.|¿Cuántas fotos necesitas para 2 segundos?
+v|A 12 fotos por segundo, 3 segundos necesitan…|36 fotos;12 fotos;4 fotos
+o|Preparo la escena.;Hago una foto.;Muevo un poco el muñeco.;Hago otra foto.;Junto todas las fotos.
+@t3
+S|Cualidades del sonido|Usa altura, duración, intensidad y timbre.|Altura: agudo–grave. Duración: largo–corto. Intensidad: fuerte–suave. Timbre: quién suena.|¿Qué cualidad te dice que canta tu madre y no tu tía?
+p|altura=agudo o grave;duración=largo o corto;intensidad=fuerte o suave;timbre=qué instrumento suena
+v|Reconoces a tu amigo por teléfono gracias al…|timbre;tempo;compás
+S|La orquesta|Sitúa familias y agrupaciones.|Cuerda delante, viento en medio, percusión detrás. Dúo: 2, trío: 3, cuarteto: 4.|¿Dónde se sienta la percusión?
+hangszer|—
+p|dúo=2 músicos;trío=3 músicos;cuarteto=4 músicos;quinteto=5 músicos
+S|Compases 2/4, 3/4 y 4/4|Marca el tiempo fuerte.|2/4: marcha (UN-dos). 3/4: vals (UN-dos-tres). 4/4: muchas canciones pop.|¿Qué compás tiene el vals?
+utem|utemek: 2, ido: 3
+v|El vals va en…|3/4;2/4;4/4
+S|Danza|Aprende una coreografía de ocho tiempos.|4 pasos a la derecha, 4 a la izquierda, giro, palmada. Contamos hasta ocho.|Inventa un paso para el 7 y el 8.
+i|Contar ayuda a bailar juntos+;Antes de bailar calentamos+;En la danza no hay que escuchar la música-
+o|Escucho la música.;Marco el pulso.;Aprendo los pasos despacio.;Los hago a tempo.
+#5
+@t0
+S|Grandes obras y corrientes|Reconoce rasgos de tres corrientes.|Impresionismo: luz y pinceladas sueltas (Monet, Sorolla). Cubismo: figuras rotas en planos (Picasso). Surrealismo: sueños (Dalí).|¿A qué corriente pertenece un reloj que se derrite?
+p|impresionismo=pinceladas de luz;cubismo=formas geométricas;surrealismo=mundo de los sueños
+v|Joaquín Sorolla es famoso por pintar…|la luz y las playas de Valencia;relojes blandos;bisontes
+S|El «Guernica»|Interpreta símbolos y contexto.|Picasso, 1937: protesta por el bombardeo de Guernica en la Guerra Civil. Blanco, negro y gris; una madre, un caballo, una bombilla.|¿Por qué crees que no usó colores?
+v|¿Contra qué protesta el «Guernica»?|contra la guerra;contra la lluvia;contra el colegio
+i|Está en el Museo Reina Sofía de Madrid+;Está pintado con colores muy alegres-;Es un cuadro enorme+
+S|Mujeres artistas|Conoce creadoras y entiende por qué son menos conocidas.|Sofonisba Anguissola retrató a Felipe II. Frida Kahlo pintó sus autorretratos. María Blanchard, cubista de Santander.|¿Por qué en los museos hay menos obras firmadas por mujeres?
+p|Frida Kahlo=México, autorretratos;Sofonisba Anguissola=retrató a Felipe II;María Blanchard=pintora cubista de Santander
+okozat|parejas: [[«a las mujeres no se les permitía estudiar arte»,«pocas pudieron ser pintoras famosas»],[«su obra se atribuía a un hombre»,«sus nombres quedaron olvidados»],[«hoy se investiga su obra»,«los museos exponen a más artistas»]]
+S|Comparar dos obras|Compara con criterios.|Tema, colores, técnica, emoción. «Las dos muestran el mar; una es tranquila, la otra tormentosa.»|Compara dos portadas de libros.
+o|Elijo dos obras.;Miro tema, color y técnica.;Busco parecidos.;Busco diferencias.;Saco una conclusión.
+v|¿Qué criterio NO es artístico?|el precio de la entrada;el color;la técnica
+@t1
+S|De la idea al proyecto|Escribe un pequeño plan creativo.|Objetivo, público, materiales, tiempo, reparto. «Cartel para la fiesta del cole, A3, en dos sesiones.»|¿Qué objetivo tendría tu cartel?
+o|Defino el objetivo.;Hago varios bocetos.;Elijo el mejor.;Lo realizo.;Lo evalúo.
+v|¿Qué debe verse primero en un cartel?|el título o mensaje principal;mi nombre;el fondo
+S|Derechos de autor y licencias|Sabe usar imágenes de forma legal.|Creative Commons permite usar una obra citando al autor. Lo que está en internet no es gratis sin más.|¿Cómo citarías una foto?
+i|Internet no significa que sea libre+;Siempre cito al autor+;Si borro la firma, ya es mía-
+c|¿Correcto o incorrecto?|correcto:citar al autor,usar mi propia foto;incorrecto:quitar la marca de agua,decir que es mía
+S|Dirigir y colaborar|Asume un rol en el grupo.|Dirección, producción, diseño, interpretación. Cada rol tiene una lista de tareas.|¿Qué rol te va mejor y por qué?
+p|dirección=coordina las decisiones;producción=consigue materiales y tiempos;diseño=imagen y vestuario;interpretación=actúa o toca
+v|Hay dos ideas y no hay acuerdo. ¿Qué ayuda?|probar las dos y votar;gritar más;abandonar
+S|Evaluar con una rúbrica|Aplica criterios claros.|Creatividad, técnica, esfuerzo, trabajo en equipo: de 1 a 4. Justifica cada punto.|¿Qué nota te pones en técnica y por qué?
+i|Una rúbrica tiene criterios claros+;Evalúo por simpatía-;Puedo mejorar mi obra después de evaluarla+
+v|Un 2 en técnica y un 4 en creatividad significa…|buenas ideas, falta practicar la técnica;todo mal;todo perfecto
+@t2
+S|Leer un anuncio|Detecta el mensaje y el truco.|La hamburguesa del anuncio brilla porque la han preparado para la foto. ¿Qué quieren que sienta?|¿Qué anuncio te ha convencido alguna vez?
+c|¿Información o truco publicitario?|información:el precio,los ingredientes;truco:un famoso sonríe,música emocionante
+o|¿Quién lo hace?;¿Qué quiere que yo haga?;¿Qué trucos usa?;¿Es verdad?
+S|Perspectiva|Usa la línea del horizonte y un punto de fuga.|Las vías del tren parecen juntarse a lo lejos: ese es el punto de fuga.|¿Dónde se juntan las líneas de un pasillo?
+v|¿Qué es el punto de fuga?|donde parecen juntarse las líneas paralelas;un color;el borde del papel
+i|El horizonte está a la altura de los ojos+;Los postes lejanos se dibujan más pequeños+;En perspectiva todo mide lo mismo-
+S|Volumen y escultura|Trabaja en tres dimensiones.|Modelar: añadir barro. Tallar: quitar piedra. Construir: unir piezas. La escultura se ve desde todos los lados.|¿Modelar o tallar una vela?
+p|modelar=dar forma al barro;tallar=quitar material;construir=unir piezas;vaciar=llenar un molde
+c|¿Dos o tres dimensiones?|dos:cuadro,fotografía,cartel;tres:escultura,maqueta,jarrón
+S|Imagen digital|Edita con responsabilidad.|Recortar, brillo, contraste, capas. Editar una cara para burlarse no es arte: es hacer daño.|¿Qué cambiarías en una foto oscura?
+p|recortar=quitar los bordes;brillo=más claro u oscuro;contraste=más diferencia entre luz y sombra;capas=dibujar encima sin borrar
+i|Pido permiso antes de publicar la foto de alguien+;Una foto editada siempre muestra la verdad-;Guardo una copia del original+
+@t3
+S|Escalas y melodía|Entiende grados y escala de do mayor.|Do-re-mi-fa-sol-la-si-do. Entre mi-fa y si-do hay medio tono.|¿Entre qué notas hay medio tono?
+hangkoz|—
+v|¿Dónde hay medio tono en la escala de do?|mi-fa y si-do;do-re;sol-la
+S|Clasificar instrumentos|Usa cuerda, viento, percusión y electrónicos.|Piano: cuerda percutida. Saxofón: viento madera (por la caña). Sintetizador: electrónico.|¿Por qué el saxofón es viento madera si es de metal?
+c|¿Qué grupo?|cuerda:violonchelo,arpa;viento madera:clarinete,saxofón;viento metal:trompeta,trombón;electrónico:sintetizador,theremín
+v|El saxofón es viento madera porque…|suena con una caña;es marrón;es de madera
+S|Historia de la música, en tres paradas|Sitúa compositores.|Vivaldi, «Las cuatro estaciones» (Barroco). Mozart (Clasicismo). Manuel de Falla, «El amor brujo» (siglo XX, Cádiz).|¿Qué estación pintarías con sonidos y cómo?
+p|Vivaldi=«Las cuatro estaciones»;Mozart=«La flauta mágica»;Manuel de Falla=«El amor brujo»;Beethoven=«Novena sinfonía»
+o|Vivaldi;Mozart;Beethoven;Falla
+S|Crear una pieza|Compone con estructura A-B-A.|A: ritmo tranquilo, 8 tiempos. B: contraste rápido. A: vuelve el principio.|¿Qué contraste usarías en la parte B?
+o|parte A;parte B, distinta;parte A otra vez
+utem|utemek: 2, ido: 4
+#6
+@t0
+S|El arte como protesta y memoria|Relaciona arte y sociedad.|Goya pintó «El 3 de mayo en Madrid»: el farol ilumina a las víctimas, los soldados no tienen cara.|¿Por qué crees que no se ven las caras de los soldados?
+v|¿Qué ilumina Goya con el farol?|a las víctimas;a los soldados;al cielo
+p|Goya=«El 3 de mayo en Madrid»;Picasso=«Guernica»;Velázquez=«Las meninas»
+S|Arte de hoy|Valora instalaciones, grafiti y arte digital.|Un mural con permiso da vida al barrio; pintar una fachada sin permiso es un delito y cuesta limpiar.|¿Es arte una instalación hecha con basura?
+c|¿Arte urbano legal o vandalismo?|legal:mural con permiso,taller en un muro cedido;vandalismo:firmar en un monumento,pintar un tren sin permiso
+i|El arte puede hacernos pensar+;Solo es arte lo que parece real-;El arte puede usar materiales reciclados+
+S|Música y cine|Analiza la función de la banda sonora.|Sin música, la escena da menos miedo. Diegética: la oyen los personajes (una radio). Extradiegética: solo la oye el público.|¿La música de una persecución la oyen los personajes?
+v|El personaje enciende la radio y suena una canción. Es música…|diegética;extradiegética;muda
+okozat|parejas: [[«suenan violines agudos y rápidos»,«sentimos tensión»],[«suena un piano lento»,«sentimos tristeza»],[«se corta la música de golpe»,«esperamos un susto»]]
+S|Reseña crítica|Escribe una reseña con contexto y valoración.|Datos → contexto → análisis → valoración. Sin contar el final.|¿Qué obra reseñarías?
+o|Datos de la obra;Contexto;Análisis;Valoración personal
+i|Una reseña apoya la opinión en ejemplos+;«Es buena porque sí» es un buen argumento-;El contexto ayuda a entender la obra+
+@t1
+S|Producción completa|Organiza un corto o una exposición.|Preproducción: guion y plan. Producción: grabar. Posproducción: montar, sonido, títulos.|¿En qué fase se graba?
+o|guion;plan de rodaje;grabación;montaje;estreno
+c|¿Qué fase?|preproducción:guion,buscar localizaciones;producción:grabar,iluminar;posproducción:montaje,añadir música
+S|Storyboard|Dibuja las viñetas del rodaje.|Viñeta 1: plano general del parque. Viñeta 2: primer plano del balón. Debajo: sonido y duración.|Dibuja la primera viñeta de tu historia. ¿Qué plano es?
+p|plano general=muestra el lugar;primer plano=muestra la emoción;plano detalle=muestra un objeto;picado=la cámara mira desde arriba
+v|¿Para qué sirve el storyboard?|para planear cada plano antes de grabar;para vender entradas;para maquillar
+S|Industrias culturales|Conoce trabajos y derechos.|Editorial, discográfica, videojuegos, museo. Muchos oficios: sonidista, ilustradora, programador, comisaria.|¿Qué profesión no conocías?
+p|comisaria=organiza una exposición;sonidista=graba y mezcla;ilustradora=dibuja para libros;compositor=crea la música
+i|La piratería quita dinero a los creadores+;Un videojuego lo hace siempre una sola persona-;Un museo necesita muchos oficios+
+S|Defender mi obra|Explica decisiones.|«Elegí el azul para dar frío; quité el fondo para que mires la cara.»|¿Qué decisión tomaste en tu última obra y por qué?
+v|¿Qué explicación es mejor?|Usé líneas inclinadas para dar movimiento;Me salió así;No sé
+i|Explicar las decisiones ayuda a los demás a entender+;Una crítica me puede ayudar+;Mi obra no se puede cambiar nunca-
+@t2
+S|Punto de fuga y espacio|Construye una calle en perspectiva.|Horizonte, punto de fuga, líneas que llegan a él, verticales rectas.|¿Qué líneas NO van al punto de fuga?
+perspektiva|kor: 3
+o|Trazo el horizonte.;Marco el punto de fuga.;Dibujo las líneas hacia el punto.;Añado las verticales.;Borro lo que sobra.
+S|Color con intención|Usa armonía y contraste.|Análogos (azul–verde): calma. Complementarios (azul–naranja): fuerza. Muchos carteles de cine usan azul y naranja.|¿Qué paleta elegirías para una película de aventuras?
+szinkor|szin: sarga
+c|¿Análogos o complementarios?|análogos:azul y verde,rojo y naranja;complementarios:azul y naranja,rojo y verde
+S|Diseño gráfico|Diseña un logo sencillo.|Simple, reconocible, funciona pequeño y en blanco y negro.|¿Qué logo dibujarías para tu clase?
+v|Un buen logo es…|simple y reconocible;lleno de detalles pequeños;copiado de otro
+o|Escribo qué quiero transmitir.;Hago diez bocetos.;Elijo dos.;Los pruebo en pequeño.;Termino el definitivo.
+S|Imágenes falsas e IA|Comprueba una imagen antes de creerla.|Pistas: manos raras, texto sin sentido, sombras imposibles. Busco la imagen original y el autor.|¿Qué harías ante una foto sorprendente?
+i|Una imagen creada con IA puede parecer real+;Si es una foto, es verdad seguro-;Busco la fuente antes de compartir+
+o|Miro los detalles.;Busco quién la publicó.;Comparo con otras fuentes.;Decido si la comparto.
+@t3
+S|Intervalos y tonalidad|Reconoce modo mayor y menor.|Mayor: suele sonar luminoso. Menor: más melancólico. Do-sol es una quinta.|Tararea «Cumpleaños feliz»: ¿mayor o menor?
+hangkoz|—
+v|De do a sol hay una…|quinta;tercera;octava
+S|Músicas urbanas y tradición|Compara estilos y orígenes.|Blues → rock. Hip hop: Nueva York, años 70. Flamenco: Patrimonio de la Humanidad desde 2010.|¿Qué estilo escuchas y de dónde viene?
+p|hip hop=Nueva York, años 70;flamenco=Andalucía;samba=Brasil;tango=Río de la Plata
+i|El flamenco es Patrimonio Inmaterial de la Humanidad+;El rock nació del blues y otros estilos+;Toda la música popular es de España-
+S|Producción musical|Conoce pistas y mezcla.|Pista 1: batería. Pista 2: bajo. Pista 3: voz. Mezclar es equilibrar volúmenes.|¿Qué pista pondrías más fuerte en una balada?
+o|Grabo el ritmo.;Añado el bajo.;Añado la melodía o la voz.;Mezclo los volúmenes.;Exporto la canción.
+v|¿Qué es mezclar?|equilibrar el volumen de las pistas;cantar más fuerte;borrar la voz
+S|Teatro: texto y subtexto|Interpreta lo que no se dice.|«Qué bien, otra vez lentejas.» El tono dice lo contrario. Eso es subtexto.|Di «me encanta» de dos maneras distintas.
+v|«¡Qué puntual eres!», dice Ana mirando el reloj. Llegas una hora tarde. El subtexto es…|está molesta;está muy contenta;pregunta la hora
+jelenet|—
