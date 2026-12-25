@@ -3836,6 +3836,7 @@ def szuloi_jelentes(parent_id: int, napok: int = 7) -> dict[str, Any]:
                                .where(ChildCard.child_id == c.id)) or 0
 
             gyerekek.append({
+                "id": c.id,
                 "nev": c.name,
                 "osztaly": c.grade,
                 "perc": round(ossz),
@@ -3857,6 +3858,56 @@ def szuloi_jelentes(parent_id: int, napok: int = 7) -> dict[str, Any]:
             "gyerekek": gyerekek,
             "van_tanulas": any(g["perc"] > 0 for g in gyerekek),
         }
+    finally:
+        db.close()
+
+
+def szuloi_reszletek(parent_id: int, napok: int = 7) -> dict[int, dict[str, Any]]:
+    """A szülői lap részletei gyerekenként (2026-12-25): naponkénti percek, témakörök
+    a tudástérképpel, új szavak. CSAK meglévő tanulási adat; beszélgetés-szöveg NINCS benne."""
+    ma = datetime.now(timezone.utc).date()
+    hatar = ma - timedelta(days=max(1, napok) - 1)
+    hatar_ido = datetime.combine(hatar, datetime.min.time(), tzinfo=timezone.utc)
+    db = _session()
+    try:
+        ki: dict[int, dict[str, Any]] = {}
+        for c in db.scalars(select(Child).where(Child.parent_id == parent_id)).all():
+            napi: dict[date, float] = {}
+            targyak: dict[str, float] = {}
+            perc: dict[tuple, float] = {}
+            for t in db.scalars(select(ChildLearningTime).where(
+                    ChildLearningTime.child_id == c.id, ChildLearningTime.date >= hatar)).all():
+                p = float(t.minutes or 0.0)
+                if p > 0:
+                    napi[t.date] = napi.get(t.date, 0.0) + p
+                    targyak[t.subject] = targyak.get(t.subject, 0.0) + p
+                    k = (t.topic_id or "", t.grade)
+                    perc[(t.subject, *k)] = perc.get((t.subject, *k), 0.0) + p
+            orak = []
+            idk = select(ChatMessage.session_id).where(
+                ChatMessage.role == "user", ChatMessage.created_at >= hatar_ido)
+            for s in db.scalars(select(ChatSession).where(
+                    ChatSession.child_id == c.id, ChatSession.id.in_(idk))
+                    .order_by(ChatSession.id.desc()).limit(40)).all():
+                poz = s.curriculum_position if isinstance(s.curriculum_position, dict) else {}
+                tk = db.scalar(select(Tudasterkep).where(Tudasterkep.session_id == s.id))
+                try:
+                    elemek = (json.loads(tk.adat) if tk else {}).get("e") or {}
+                except Exception:
+                    elemek = {}
+                p = 0.0
+                for targy in {s.subject, s.language or s.subject}:
+                    p += perc.pop((targy, s.topic_id or "", s.grade), 0.0)
+                orak.append({"targy": s.subject, "nyelv": s.language or "", "topic_id": s.topic_id,
+                             "tema": poz.get("current_topic") or "", "perc": p, "elemek": elemek})
+            szavak = [{"sajat": v.word_native, "idegen": v.word_foreign, "nyelv": v.language or v.subject}
+                      for v in db.scalars(select(Vocabulary).where(
+                          Vocabulary.child_id == c.id, Vocabulary.learned_at >= hatar_ido)
+                          .order_by(Vocabulary.learned_at.desc()).limit(60)).all()]
+            ki[c.id] = {"napi": napi, "orak": orak, "szavak": szavak, "targyak": sorted(targyak.items(), key=lambda x: -x[1]),
+                        "perc": round(sum(napi.values())),
+                        "napok": len(napi)}
+        return ki
     finally:
         db.close()
 

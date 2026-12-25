@@ -43,6 +43,8 @@ SZOVEG = {
         "teljesitett": "Ami sikerült",
         "gyenge": "Amivel még küzd",
         "gyenge_alcim": "Ezeket érdemes vele átnézni.",
+        "mit": "Mit tanult?", "tudja": "már biztosan tudja", "kerdezd": "Kérdezd meg tőle ma este",
+        "valasz": "a válasz",
         "gyujtemeny": "{szavak} szó a szójegyzékben · {kartyak} kártya a gyűjteményben",
         "gomb": "Megnézem az oldalon",
         "cim": "Haladás-jelentés", "c_perc": "perc", "c_nap": "napon tanult", "c_kartya": "kártya összesen",
@@ -73,6 +75,8 @@ SZOVEG = {
         "teljesitett": "Lo que ha conseguido",
         "gyenge": "Lo que aún le cuesta",
         "gyenge_alcim": "Merece la pena repasarlo con él o ella.",
+        "mit": "¿Qué ha aprendido?", "tudja": "ya lo domina", "kerdezd": "Pregúntale esta noche",
+        "valasz": "la respuesta",
         "gyujtemeny": "{szavak} palabras en el vocabulario · {kartyak} cartas",
         "gomb": "Verlo en la página",
         "cim": "Informe de progreso", "c_perc": "minutos", "c_nap": "días de estudio", "c_kartya": "cartas en total",
@@ -181,6 +185,22 @@ def _gyerek_blokk(gy: dict, sz: dict) -> str:
             sorok.append(f'<p style="margin:10px 0 0;padding:11px 14px;background:#FFF4E0;border-radius:12px">'
                          f'💡 <b>{escape(sz["gyenge"])}:</b> {t}<br>'
                          f'<span style="color:#7A6A4F;font-size:14px">{escape(sz["gyenge_alcim"])}</span></p>')
+        # MIT TANULT, ÉS MIT KÉRDEZHET A SZÜLŐ (2026-12-25) – a szuloi_lap.py rendezi össze, ha van adat.
+        rz = gy.get("reszlet") or {}
+        if rz.get("temak"):
+            t = "<br>".join(
+                f'<b>{escape(str(x["nev"]))}</b>'
+                + (f' <span style="color:#17604A">– {escape(sz["tudja"])}: {escape(", ".join(x["tud"][:4]))}</span>' if x.get("tud") else "")
+                for x in rz["temak"][:3])
+            sorok.append(f'<p style="margin:14px 0 0;padding:11px 14px;background:#EEF4FB;border-radius:12px;line-height:1.55">'
+                         f'📘 <b>{escape(sz["mit"])}</b><br>{t}</p>')
+        if rz.get("kerdesek"):
+            t = "<br>".join(
+                f'• {escape(str(q["k"]))}'
+                + (f' <span style="color:#7A6A4F">({escape(sz["valasz"])}: {escape(str(q["v"]))})</span>' if q.get("v") else "")
+                for q in rz["kerdesek"][:2])
+            sorok.append(f'<p style="margin:10px 0 0;padding:11px 14px;background:#F6F4EE;border-radius:12px;line-height:1.55">'
+                         f'💬 <b>{escape(sz["kerdezd"])}</b><br>{t}</p>')
         if gy["szavak"]:
             sorok.append(f'<p style="margin:12px 0 0;color:#8A8F87;font-size:13px">📖 '
                          f'{escape(str(gy["szavak"]))} {escape(sz["c_szo"])}</p>')
@@ -269,6 +289,12 @@ def keszit(jelentes: dict, *, nyelv: str = "hu",
             if g["gyenge"]:
                 sorok.append("  " + sz["gyenge"] + ": " + ", ".join(
                     f'{x["nev"]} ({x["pont"]}%)' for x in g["gyenge"]))
+            rz = g.get("reszlet") or {}
+            if rz.get("temak"):
+                sorok.append("  " + sz["mit"] + " " + "; ".join(str(x["nev"]) for x in rz["temak"][:3]))
+            if rz.get("kerdesek"):
+                sorok.append("  " + sz["kerdezd"] + ": " + " / ".join(
+                    str(q["k"]) + (f' ({q["v"]})' if q.get("v") else "") for q in rz["kerdesek"][:2]))
         sorok.append("")
     sorok += [app_url, "", leiratkozo_url]
     return targy, html, "\n".join(sorok)

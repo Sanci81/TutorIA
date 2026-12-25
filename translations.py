@@ -705,11 +705,11 @@ TRANSLATIONS = {
     "hogymegy_cim": {"hu": "Hogy megy?", "es": "¿Cómo va?"},
     "hogymegy_bevezeto": {
         "hu": ("Itt látod, mit tanult a gyereked, mi ment jól, és mivel "
-               "küzd még. Ugyanaz, ami a levélben is szerepel — csak itt te "
-               "választod ki az időszakot."),
+               "küzd még. A városi sétát és a játékot nem számoljuk bele: "
+               "ez a tiszta tanulási idő."),
         "es": ("Aquí ves qué ha estudiado tu hijo o hija, qué le ha salido "
-               "bien y qué le cuesta todavía. Es lo mismo que enviamos por "
-               "correo; aquí eliges tú el período."),
+               "bien y qué le cuesta todavía. El paseo por la ciudad y los "
+               "juegos no cuentan: este es solo el tiempo de estudio."),
     },
     "hogymegy_nap": {"hu": "Ma", "es": "Hoy"},
     "hogymegy_het": {"hu": "Ez a hét", "es": "Esta semana"},
@@ -723,6 +723,22 @@ TRANSLATIONS = {
         "es": "Todavía no has añadido ningún niño.",
     },
     "hogymegy_perc": {"hu": "perc", "es": "minutos"},
+    "hogymegy_tanulas": {"hu": "tanulás", "es": "de estudio"},
+    "hogymegy_mit": {"hu": "Mit tanult?", "es": "¿Qué ha aprendido?"},
+    "hogymegy_tudja": {"hu": "Már biztosan tudja", "es": "Ya lo domina"},
+    "hogymegy_most": {"hu": "Most tanulja", "es": "Lo está aprendiendo"},
+    "hogymegy_gyakorolja": {"hu": "Ezt még gyakoroljuk", "es": "Esto lo seguimos practicando"},
+    "hogymegy_ujszavak": {"hu": "Új szavak", "es": "Palabras nuevas"},
+    "hogymegy_kerdezd": {"hu": "Kérdezd meg tőle ma este", "es": "Pregúntale esta noche"},
+    "hogymegy_kerdezd_alcim": {
+        "hu": "Nem kell értened hozzá. Hagyd, hogy ő tanítson téged: ettől még jobban megjegyzi.",
+        "es": "No hace falta que lo sepas tú. Deja que te lo enseñe: así lo recordará mucho mejor.",
+    },
+    "hogymegy_valasz": {"hu": "Megnézem a választ", "es": "Ver la respuesta"},
+    "gy_heti": {"hu": "Tanulás ezen a héten", "es": "Estudio de esta semana"},
+    "gy_heti_nincs": {"hu": "Ezen a héten még nem tanult.", "es": "Esta semana todavía no ha estudiado."},
+    "gy_heti_mit": {"hu": "Mit tanult?", "es": "¿Qué ha aprendido?"},
+    "gy_heti_legutobb": {"hu": "Legtöbbet ezzel", "es": "Sobre todo"},
     "hogymegy_napon": {"hu": "{napok} napon", "es": "en {napok} días"},
     "hogymegy_mivel": {"hu": "Mivel foglalkozott", "es": "Qué ha trabajado"},
     "hogymegy_sikerult": {"hu": "Ami sikerült", "es": "Lo que ha conseguido"},
