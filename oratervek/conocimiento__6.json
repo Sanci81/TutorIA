@@ -115,6 +115,10 @@
      "feladat_mit": "Pregunta: «Efecto del cambio climático:» Opciones: [«más sequías», «más dinosaurios»].",
      "gyakorlo": [
       {
+       "feladat": "halozat",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"halozat\", \"kor\": 5}"
+      },
+      {
        "feladat": "homero",
        "feladat_mit": "fok: 40."
       },
@@ -276,9 +280,17 @@
      "epul": [],
      "pelda": "Un cuchillo afilado corta mejor (más presión); el sonido no viaja en el vacío.",
      "kerdes": "¿Por qué corta mejor un cuchillo afilado?",
-     "feladat": "valaszt",
-     "feladat_mit": "Pregunta: «Corta mejor porque…» Opciones: [«concentra la fuerza en menos superficie», «pesa más»].",
+     "feladat": "erok",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"erok\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "hanghullam",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"hanghullam\", \"kor\": 4}"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Corta mejor porque…» Opciones: [«concentra la fuerza en menos superficie», «pesa más»]."
+      },
       {
        "feladat": "lezer",
        "feladat_mit": "nehezseg: 2."
@@ -401,9 +413,13 @@
      ],
      "pelda": "España es miembro de la UE desde 1986; muchos países usan el euro.",
      "kerdes": "¿Qué moneda se usa en España?",
-     "feladat": "valaszt",
-     "feladat_mit": "Pregunta: «Moneda de España:» Opciones: [«el euro», «el dólar»].",
+     "feladat": "vakterkep",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"vakterkep\", \"terkep\": \"europa\", \"kor\": 6}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Moneda de España:» Opciones: [«el euro», «el dólar»]."
+      },
       {
        "feladat": "parosit",
        "feladat_mit": "Pares: [[«España», «Madrid»], [«Francia», «París»], [«Italia», «Roma»], [«Hungría», «Budapest»]]."
@@ -425,6 +441,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Pregunta: «Diversidad cultural es…» Opciones: [«convivir personas de culturas distintas», «que todos sean iguales»].",
      "gyakorlo": [
+      {
+       "feladat": "vakterkep",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"vakterkep\", \"terkep\": \"vilag\", \"kor\": 6}"
+      },
       {
        "feladat": "igazhamis",
        "feladat_mit": "afirmaciones: la diversidad enriquece (verdadero)."

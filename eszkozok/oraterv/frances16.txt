@@ -1,0 +1,366 @@
+#1
+@t0
+S|Bonjour ! Salut ! Au revoir !|Saluda al llegar y se despide al irse.|«Bonjour !» = ¡Hola!, ¡Buenos días! «Salut !» = ¡Hola! (a un amigo). «Au revoir !» = ¡Adiós!|¿Qué dices en francés cuando te vas?
+v|Te vas a casa. ¿Qué dices?|Au revoir !;Bonjour !;Merci !
+p|Bonjour !=¡Hola!;Au revoir !=¡Adiós!;Merci !=¡Gracias!;S'il te plaît=Por favor
+S|Bonsoir, bonne nuit|Usa el saludo según la hora.|«Bonjour» de día, «Bonsoir» por la noche al llegar, «Bonne nuit» al ir a dormir.|Te vas a dormir. ¿Qué dices?
+v|Te vas a dormir. ¿Qué dices?|Bonne nuit !;Bonjour !;Salut !
+p|☀️ de día=Bonjour !;🌆 al anochecer=Bonsoir !;🛏️ a dormir=Bonne nuit !
+S|Ça va ?|Pregunta cómo está alguien y contesta.|«Ça va ?» (¿Qué tal?) – «Ça va bien, merci !» (¡Bien, gracias!) La ç suena como una s.|Ça va ? Contesta en francés.
+v|«Ça va ?»|Ça va bien, merci !;Au revoir !;Je m'appelle Ana.
+e|Ça;va;bien,;merci !
+@t1
+S|Les premières lettres|Relaciona la letra inicial con la palabra.|B como ballon ⚽, L como lune 🌙, P como pomme 🍎, C como chat 🐱. La «ch» francesa suena como «sh».|¿Con qué letra empieza «ballon»?
+p|⚽=ballon;🐱=chat;🌙=lune;🍎=pomme
+v|¿Con qué letra empieza «lune»? 🌙|l;b;p
+S|Letras que no suenan|Sabe que muchas letras finales no se pronuncian.|chat suena «sha»: la t no se oye. «ou» suena «u»: rouge, loup.|En «chat», ¿qué letra del final no suena?
+v|En «chat», ¿qué letra del final no suena? 🐱|t;a;u
+h|🐱=chat;🐭=souris;🔴=rouge;🐺=loup
+S|Comment ça s'écrit ?|Deletrea una palabra corta.|«Comment ça s'écrit ?» (¿Cómo se escribe?) – «L-U-N-E.»|¿Cómo deletreas «lune»?
+betukev|szo: «lune», kep: 🌙
+betukev|szo: «chat», kep: 🐱
+@t2
+S|Je m'appelle…|Dice su nombre y pregunta el de otro.|«Comment tu t'appelles ?» – «Je m'appelle Marta.»|Comment tu t'appelles ?
+e|Je;m'appelle;Marta.
+v|«Comment tu t'appelles ?»|Je m'appelle Leo.;Ça va bien.;C'est rouge.
+S|J'ai sept ans|Dice su edad con «j'ai», igual que «tengo».|«Quel âge as-tu ?» – «J'ai sept ans.» (Tengo siete años.)|Quel âge as-tu ?
+v|Tienes siete años. ¿Qué dices?|J'ai sept ans.;Je suis sept ans.;Je m'appelle sept.
+e|J'ai;sept;ans.
+S|J'habite à Madrid|Dice de dónde es y dónde vive.|«Tu viens d'où ?» – «Je viens d'Espagne.» «J'habite à Madrid.» (Vivo en Madrid.)|Où habites-tu ?
+p|Je m'appelle Ana.=Me llamo Ana.;Je viens d'Espagne.=Soy de España.;J'habite à Madrid.=Vivo en Madrid.
+v|«Où habites-tu ?»|J'habite à Madrid.;J'ai sept ans.;Bonne nuit !
+@t3
+S|Mère, père, frère, sœur|Nombra a su familia.|la mère la madre, le père el padre, le frère el hermano, la sœur la hermana, la grand-mère la abuela, le grand-père el abuelo.|¿Cómo se dice «hermana»?
+p|la mère=la madre;le père=el padre;le frère=el hermano;la sœur=la hermana
+h|👵=grand-mère;👴=grand-père;👶=bébé;👩=maman
+S|Voici ma mère|Presenta a alguien con mon, ma, mes.|«Voici mon père.» (Este es mi padre.) «Voici ma mère.» «Voici mes parents.» mon: masculino, ma: femenino, mes: varios.|Presenta a tu abuela en francés.
+e|Voici;ma;grand-mère.
+c|¿mon, ma o mes?|mon:père,frère;ma:mère,grand-mère;mes:parents,sœurs
+S|J'ai un frère|Dice cuántos hermanos tiene.|«J'ai un frère et une sœur.» (Tengo un hermano y una hermana.)|¿Tienes hermanos? Contesta: «J'ai …»
+v|«Tengo un hermano.»|J'ai un frère.;Je suis un frère.;Je m'appelle frère.
+e|J'ai;un frère;et;deux sœurs.
+@t4
+S|Rouge, bleu, jaune, vert|Nombra los colores.|rouge rojo, bleu azul, jaune amarillo, vert verde, noir negro, blanc blanco, marron marrón.|¿De qué color es el cielo, en francés?
+h|🔴=rouge;🔵=bleu;🟡=jaune;🟢=vert;⚫=noir
+p|rouge=rojo;bleu=azul;vert=verde;blanc=blanco
+S|C'est de quelle couleur ?|Contesta con una frase, y pone el color detrás.|«C'est de quelle couleur ?» (¿De qué color es?) – «C'est jaune.» «un crayon rouge» (un lápiz rojo)|🍌 C'est de quelle couleur ?
+v|🍌 «C'est de quelle couleur ?»|C'est jaune.;C'est vert.;C'est deux.
+e|C'est;un;crayon;rouge.
+S|Un, deux, trois… vingt|Cuenta hasta veinte.|un 1, deux 2, trois 3, quatre 4, cinq 5, six 6, sept 7, huit 8, neuf 9, dix 10, onze 11, douze 12, vingt 20.|¿Cómo se dice 7 en francés?
+szamangol|szam: 7
+p|un=1;trois=3;cinq=5;dix=10;vingt=20
+@t5
+S|Sac, livre, crayon, ciseaux|Nombra sus cosas.|le sac la mochila, le livre el libro, le crayon el lápiz, les ciseaux las tijeras, la chaise la silla, la porte la puerta.|✏️ ¿Cómo se dice?
+h|📖=livre;✏️=crayon;🎒=sac;🪑=chaise;🚪=porte
+p|la fenêtre=la ventana;la table=la mesa;les ciseaux=las tijeras;le tableau=la pizarra
+S|Un, une, des|Elige el artículo.|un livre (masculino), une chaise (femenino), des livres (varios). La -s del plural no suena.|¿«un chaise» o «une chaise»?
+c|¿un o une?|un:livre,crayon,sac;une:chaise,table,porte
+v|🪑 «C'est ___ chaise.»|une;un;des
+S|Qu'est-ce que c'est ?|Pregunta por los objetos.|«Qu'est-ce que c'est ?» (¿Qué es esto?) – «C'est un livre.» «Où est mon sac ?» (¿Dónde está mi mochila?)|📖 Qu'est-ce que c'est ?
+v|📖 «Qu'est-ce que c'est ?»|C'est un livre.;C'est une porte.;J'ai huit ans.
+e|Où;est;mon;sac ?
+#2
+@t0
+S|Chien, chat, oiseau, poisson|Nombra animales.|le chien el perro, le chat el gato, l'oiseau el pájaro (suena «uasó»), le poisson el pez, le cheval el caballo, la vache la vaca, la souris el ratón.|🐶 ¿Cómo se dice?
+h|🐶=chien;🐱=chat;🐦=oiseau;🐟=poisson;🐰=lapin
+memoria|parok: [[«🐴»,«cheval»],[«🐄»,«vache»],[«🐭»,«souris»],[«🐶»,«chien»]].
+S|Grand ou petit ?|Describe un animal con «est».|«Le cheval est grand.» (El caballo es grande.) «La souris est petite.» En femenino se añade -e.|¿Cómo es el elefante: grand o petit?
+v|«Le cheval est ___.»|grand;petit;quatre
+e|Le chien;est;très;grand.
+S|J'aime les chats|Dice qué animales le gustan y si tiene mascota.|«J'aime les chats.» (Me gustan los gatos.) «Tu as un animal ?» (¿Tienes mascota?) – «Oui, j'ai un chien.»|Tu as un animal ?
+b|A: Tu as un animal ? – B: Oui, j'ai un chien. (correcta) / Oui, je suis un chien. / J'ai sept ans.
+v|«Me gustan los perros.»|J'aime les chiens.;Je suis les chiens.;Je m'appelle chien.
+@t1
+S|Comment, où, combien|Elige la palabra para preguntar.|Comment ? ¿Cómo? Où ? ¿Dónde? Combien ? ¿Cuántos?|¿Con qué palabra preguntas por un lugar?
+p|Comment ?=¿Cómo?;Où ?=¿Dónde?;Combien ?=¿Cuántos?
+v|«___ est le chat ?» – «Dans la maison.»|Où;Comment;Combien
+S|Une petite conversation|Une saludo, nombre y edad en una conversación.|«Salut ! Comment tu t'appelles ?» – «Je m'appelle Luis. Et toi ?» – «Marta. Quel âge as-tu ?» – «J'ai sept ans.»|Comment tu t'appelles et quel âge as-tu ?
+o|Salut ! Comment tu t'appelles ?;Je m'appelle Marta. Et toi ?;Moi, c'est Luis. Quel âge as-tu ?;J'ai sept ans. Au revoir !
+b|A: Quel âge as-tu ? – B: J'ai sept ans. (correcta) / Je m'appelle sept. / C'est rouge.
+S|Je suis, j'ai|Distingue «soy» y «tengo».|«Je suis Luis.» (Soy Luis.) «J'ai une sœur.» (Tengo una hermana.) «J'ai sept ans.» (Tengo siete años.)|«___ un chien.» ¿Je suis o J'ai?
+c|¿Je suis o J'ai?|Je suis …:Luis,espagnol;J'ai …:un chien,sept ans,une sœur
+v|«___ deux frères.»|J'ai;Je suis;Je m'appelle
+@t2
+S|Yeux, oreilles, nez, bouche|Señala las partes de la cara.|les yeux los ojos, les oreilles las orejas, le nez la nariz (la z no suena), la bouche la boca, les cheveux el pelo, la tête la cabeza.|«Montre-moi ton nez !» ¿Qué señalas?
+arcresz|resz: ears
+p|les yeux=los ojos;le nez=la nariz;la bouche=la boca;les cheveux=el pelo
+S|Main, bras, jambe, pied|Nombra brazo, mano, pierna y pie.|le bras el brazo, la main la mano, la jambe la pierna, le pied el pie.|✋ ¿Cómo se dice?
+p|le bras=el brazo;la main=la mano;la jambe=la pierna;le pied=el pie
+memoria|parok: [[«👄»,«la bouche»],[«👂»,«l'oreille»],[«👃»,«le nez»],[«✋»,«la main»]].
+S|Montre-moi…!|Sigue instrucciones.|«Montre-moi ta main !» (¡Enséñame tu mano!) – «C'est ma main.»|«Montre-moi ta bouche !» ¿Qué enseñas?
+v|«Montre-moi ta bouche !» ¿Qué enseñas?|la boca;la nariz;la mano
+e|Montre-moi;ton;nez !
+@t3
+S|Cuisine, chambre, salle de bains|Nombra las habitaciones.|la maison la casa, la cuisine la cocina, la chambre el dormitorio, la salle de bains el baño, le lit la cama.|¿Dónde duermes, en francés?
+szoba|szoba: bedroom
+p|la cuisine=la cocina;la chambre=el dormitorio;la salle de bains=el baño;la fenêtre=la ventana
+S|Dans, sur, sous|Dice dónde está algo.|«Le chat est sous la table.» (El gato está debajo de la mesa.) dans = dentro, sur = encima, sous = debajo.|El libro está encima de la mesa. ¿Cómo lo dices?
+elolj|hol: under
+v|📖 está encima de la mesa:|Le livre est sur la table.;Le livre est sous la table.;Le livre est dans le sac.
+S|Il y a un lit|Cuenta lo que hay en su cuarto.|«Dans ma chambre, il y a un lit.» (En mi cuarto hay una cama.) il y a = hay.|¿Qué hay en tu cuarto?
+e|Il y a;un lit;et;une table.
+v|«il y a» significa…|hay;soy;tengo
+@t4
+S|Pain, lait, pomme, fromage|Nombra alimentos.|le pain el pan, le lait la leche, l'eau el agua (suena «o»), la pomme la manzana, le fromage el queso, l'œuf el huevo, le jus el zumo.|🧀 ¿Cómo se dice?
+h|🍞=pain;🥛=lait;🍎=pomme;🧀=fromage;🥚=œuf;🍌=banane
+szokereso|pregunta: «Busca la comida y la bebida.», palabras: [pain, lait, pomme, banane, jus]
+S|J'aime, je n'aime pas|Expresa gustos; la negación tiene dos partes: n'… pas.|«J'aime les pommes.» (Me gustan las manzanas.) «Je n'aime pas le lait.» (No me gusta la leche.)|Di una comida que no te gusta.
+v|«No me gusta la leche.»|Je n'aime pas le lait.;J'aime le lait.;Je suis le lait.
+e|Je;n'aime;pas;le lait.
+S|Tu aimes…?|Hace una encuesta.|«Tu aimes les bananes ?» – «Oui, c'est délicieux !» (¡Está riquísimo!) / «Non.»|Tu aimes le fromage ?
+b|A: Tu aimes les bananes ? – B: Oui, c'est délicieux ! (correcta) / Oui, je suis une banane. / J'ai huit ans.
+v|«C'est délicieux !» significa…|¡Está riquísimo!;¡Hace frío!;¡Adiós!
+@t5
+S|Lundi, mardi, mercredi…|Nombra los días, con minúscula como en español.|lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.|¿Qué día viene después de lundi?
+o|lundi;mardi;mercredi;jeudi;vendredi;samedi
+p|lundi=lunes;vendredi=viernes;dimanche=domingo;aujourd'hui=hoy
+S|Quel temps fait-il ?|Dice qué tiempo hace.|il fait beau = hace buen tiempo, il pleut = llueve, il fait froid = hace frío, il fait chaud = hace calor, c'est nuageux = está nublado.|☀️ Quel temps fait-il ?
+idojaras|ido: rainy
+p|☀️=Il fait beau.;🌧️=Il pleut.;☁️=C'est nuageux.;⛄=Il fait froid.
+S|Aujourd'hui, c'est lundi|Une el día y el tiempo.|«Aujourd'hui, c'est lundi. Il fait beau.» (Hoy es lunes. Hace buen tiempo.) demain = mañana.|¿Cómo dices: Hoy hace frío?
+e|Aujourd'hui,;il;fait;froid.
+v|«Hoy es viernes.»|Aujourd'hui, c'est vendredi.;Demain, c'est vendredi.;Aujourd'hui, il fait froid.
+#3
+@t0
+S|é, è, ê|Distingue la e cerrada y la e abierta.|é cerrada: école, bébé, café. è y ê abiertas: mère, père, fenêtre.|¿«école» lleva é o è?
+c|¿é o è / ê?|é:école,bébé,café;è / ê:mère,père,fenêtre
+v|«escuela» en francés:|école;ècole;ecole
+S|Finales mudas|Sabe qué letras del final no suenan.|No suenan la -t de petit, la -s de chats, la -z de nez, ni -ent en los verbos: ils parlent. Sí suenan: sac, mer.|En «petit», ¿qué letra final no suena?
+c|¿Suena la última letra?|sí suena:sac,mer,avec;no suena:petit,chats,nez
+v|«ils parlent» suena igual que…|il parle;il parlé;ils parlons
+S|Mayúscula, punto, interrogación|Escribe bien una frase corta.|En francés el signo ? solo va al final, con un espacio delante: «Ça va ?»|¿Cómo se escribe «Ça va» como pregunta?
+v|¿Cuál está bien escrito en francés?|Comment ça va ?;¿Comment ça va ?;comment ça va.
+hibavadasz|texto: «Mon pere boit un cafe.», errores: [[«pere»,«père»],[«cafe»,«café»]]
+@t1
+S|Je me lève|Usa los verbos reflexivos.|se lever (levantarse) → je me lève, tu te lèves, il/elle se lève. «Je me lève à sept heures.»|«Tu ___ lèves à huit heures.»
+v|«Me levanto.»|Je me lève.;Je lève me.;Je se lève.
+e|Je;me lève;à;sept heures.
+S|À sept heures et demie|Dice la hora con à.|7:00 sept heures, 7:30 sept heures et demie, 12:00 midi. «À huit heures et demie, je vais à l'école.»|«huit heures et demie», ¿qué hora es?
+p|7:00=sept heures;7:30=sept heures et demie;8:30=huit heures et demie;12:00=midi
+v|«huit heures et demie» =|8:30;7:30;8:15
+S|Je vais à l'école|Cuenta su día con el verbo aller.|aller: je vais, tu vas, il/elle va, nous allons. «Je prends le petit-déjeuner. Après, je vais à l'école.»|¿Qué haces por la tarde?
+o|Je me lève.;Je prends le petit-déjeuner.;Je vais à l'école.;Je joue avec mes amis.;Je dors.
+ragozas|ige: «aller», filas: [[«je»,«vais»],[«tu»,«vas»],[«il / elle»,«va»],[«nous»,«allons»]]
+@t2
+S|J'ai faim, j'ai soif|Dice si tiene hambre o sed, como en español: con «tener».|«J'ai faim.» (Tengo hambre.) «J'ai soif.» (Tengo sed.)|Quieres agua. ¿Qué dices?
+v|«Tengo sed.»|J'ai soif.;Je suis soif.;J'ai faim.
+p|J'ai faim.=Tengo hambre.;J'ai soif.=Tengo sed.;commander=pedir;l'addition=la cuenta
+S|Du, de la, des|Usa el partitivo para una cantidad no exacta.|le pain → du pain; la soupe → de la soupe; les pommes → des pommes. «Je mange du pain.» (Como pan.)|«Je mange ___ fromage.»
+c|¿du, de la o des?|du:pain,fromage,lait;de la:soupe,confiture;des:pommes,bananes
+v|«Je mange ___ fromage.» (le fromage)|du;de la;des
+S|Je voudrais une soupe|Pide en un restaurante.|«Vous désirez ?» (¿Qué desea?) – «Je voudrais une soupe, s'il vous plaît.» – «L'addition, s'il vous plaît !»|Pide un zumo en francés.
+b|A: Vous désirez ? – B: Je voudrais un jus de pomme, s'il vous plaît. (correcta) / Je suis un jus. / À huit heures.
+o|Bonjour ! Vous désirez ?;Je voudrais une soupe, s'il vous plaît.;Et comme boisson ?;De l'eau. Et l'addition, s'il vous plaît !
+@t3
+S|Rue, magasin, gare|Nombra los sitios de la ciudad.|la ville la ciudad, la rue la calle, le magasin la tienda, la gare la estación, le feu el semáforo.|¿Dónde coges el tren, en francés?
+varosom|szint: 1
+p|la gare=la estación;le magasin=la tienda;la rue=la calle;le feu=el semáforo
+S|À gauche, à droite, tout droit|Pide y da indicaciones.|«Où est la gare ?» – «Va tout droit, puis tourne à gauche.» (Ve todo recto y luego gira a la izquierda.)|¿Qué significa «tout droit»?
+p|à gauche=a la izquierda;à droite=a la derecha;tout droit=todo recto
+b|A: Où est le parc ? – B: Va tout droit, puis à droite. (correcta) / Le parc a huit ans. / Je m'appelle parc.
+S|Il y a, en face de|Describe su ciudad.|«Dans ma ville, il y a un parc.» (En mi ciudad hay un parque.) en face de = enfrente de, à côté de = al lado de.|¿Qué hay en tu ciudad?
+varosom|szint: 2
+e|Dans ma ville,;il y a;un grand;parc.
+@t4
+S|Pantalon, veste, chaussures, bonnet|Nombra la ropa.|le pantalon el pantalón, le tee-shirt la camiseta, la veste la chaqueta, les chaussures los zapatos, le bonnet el gorro.|👖 ¿Cómo se dice?
+h|👕=tee-shirt;👖=pantalon;👟=chaussures;👗=robe;🧦=chaussettes
+p|la veste=la chaqueta;le bonnet=el gorro;les chaussures=los zapatos;la neige=la nieve
+S|Un pantalon vert, une veste verte|Dice qué lleva y concuerda el color.|«Je porte un pantalon vert et une veste verte.» En femenino se suele añadir -e: vert – verte, noir – noire.|«une veste ___ (noir)»
+c|¿vert o verte?|vert:un pantalon …,un bonnet …;verte:une veste …,une robe …
+oltoz|ruhak: [[red, hat], [blue, T-shirt]]
+S|Il fait froid, je porte…|Une el tiempo y la ropa.|«Il neige.» (Nieva.) «Il fait froid. Je porte une veste et un bonnet.»|Il fait froid. ¿Qué llevas?
+v|❄️ «Il fait froid. Je porte ___.»|une veste;un tee-shirt;des lunettes de soleil
+p|Il pleut.=Llueve.;Il neige.=Nieva.;Il fait froid.=Hace frío.;Il fait chaud.=Hace calor.
+@t5
+S|Nager, lire, dessiner, danser|Nombra aficiones.|nager nadar, lire leer, dessiner dibujar, danser bailar, jouer au foot jugar al fútbol, faire du vélo montar en bici.|🚲 ¿Cómo se dice?
+h|🏊=nager;📚=lire;🎨=dessiner;💃=danser;🚲=faire du vélo
+p|nager=nadar;lire=leer;dessiner=dibujar;danser=bailar
+S|Jouer au foot, faire du vélo|Distingue jouer à y faire de.|Juegos y deportes de pelota: jouer au foot. Otras actividades: faire du vélo, faire de la natation. «J'aime nager.» (Me gusta nadar.)|«Je ___ du vélo.»
+c|¿jouer o faire?|jouer:au foot,au tennis;faire:du vélo,de la natation
+v|«Me gusta bailar.»|J'aime danser.;J'aime je danse.;Je suis danser.
+S|On va au parc ?|Propone un plan y contesta.|«On va au cinéma ?» (¿Vamos al cine?) «Tu as envie de jouer ?» (¿Te apetece jugar?) – «Oui, avec plaisir !»|Invita a un amigo a jugar.
+b|A: On va au parc ? – B: Oui, avec plaisir ! (correcta) / J'ai neuf ans. / C'est un ballon.
+v|«Tu as envie de jouer ?» significa…|¿Te apetece jugar?;¿Tienes frío?;¿A qué hora juegas?
+#4
+@t0
+S|Grand, blond, gentil|Nombra el aspecto y el carácter.|grand alto, petit bajo, blond rubio, brun moreno, gentil amable, drôle divertido, calme tranquilo.|¿Cómo se dice «divertido»?
+p|grand=alto;gentil=amable;drôle=divertido;calme=tranquilo
+c|¿Aspecto o carácter?|aspecto:grand,blond,petit;carácter:gentil,drôle,calme
+S|Elle a les yeux bleus|Describe con avoir: tiene el pelo…, los ojos…|«Elle a les cheveux blonds.» (Tiene el pelo rubio.) «Il a les yeux bleus.» (Tiene los ojos azules.)|«Il ___ les cheveux bruns.»
+e|Elle;a;les yeux;bleus.
+v|«Il ___ les cheveux bruns.»|a;est;ont
+S|Il est petit, elle est petite|Concuerda el adjetivo y une con et y mais.|petit – petite – petits – petites. «Ma sœur est petite, mais très drôle.» (pero muy divertida)|«Ma mère est ___ (grand).»
+v|«Ma mère est ___.» (alta)|grande;grand;grands
+szovegertes|frases: «Mon amie s'appelle Léna.» «Elle est petite et elle a les cheveux bruns.» «Elle est très drôle.»; pregunta: «Comment sont les cheveux de Léna ?»
+@t1
+S|Des questions et des réponses|Hace y contesta preguntas de los temas del curso.|«Qu'est-ce que tu aimes faire ?» «Quel temps fait-il ?» «Où habites-tu ?» «Quel âge as-tu ?»|Hazme una pregunta en francés.
+p|Qu'est-ce que tu aimes faire ?=J'aime nager.;Quel temps fait-il ?=Il fait beau.;Où habites-tu ?=À Séville.;Quel âge as-tu ?=J'ai neuf ans.
+v|«Quel temps fait-il ?»|Il pleut.;J'ai neuf ans.;Au parc.
+S|Parle-moi de ta famille !|Cuenta algo con dos o tres frases seguidas.|«Parle-moi de ta famille !» – «J'ai une sœur. Elle s'appelle Eva et elle aime danser.»|Parle-moi de ta famille !
+e|Ma sœur;s'appelle;Eva;et;elle;aime danser.
+o|Salut ! Tu fais quoi samedi ?;Je joue au foot. Et toi ?;Moi, je fais du vélo.;Super ! On fait du vélo ensemble ?
+S|Et toi ?|Mantiene la conversación.|Truco: contesta, añade un detalle y devuelve la pregunta: «J'aime la pizza au fromage. Et toi ?»|Tu aimes la pizza ? Contesta y pregunta tú.
+b|A: J'aime faire du vélo. Et toi ? – B: Moi, je préfère nager. Tu aimes nager ? (correcta) / Tu es un vélo. / C'est lundi.
+hibavadasz|texto: «Mon sœur aime danser et moi, j'aime lit.», errores: [[«Mon»,«Ma»],[«lit»,«lire»]]
+@t2
+S|Matière, récréation, cour|Nombra asignaturas y lugares.|la matière la asignatura, la récréation el recreo, l'emploi du temps el horario, la cour el patio, les devoirs los deberes.|¿Cómo se dice «recreo»?
+p|la matière=la asignatura;la récréation=el recreo;l'emploi du temps=el horario;la cour=el patio
+szokital|szo: classe, pregunta: Es la sala donde trabajan el maestro y los alumnos.
+S|Le lundi, j'ai maths|Usa «le» con los días para lo habitual.|«Le lundi, j'ai maths.» (Los lunes tengo mates.) «Tu as français quand ?» (¿Cuándo tienes francés?)|Empieza así: «Le mardi, …»
+e|Le lundi,;j'ai;maths;et;français.
+v|«Los viernes tengo música.»|Le vendredi, j'ai musique.;Le vendredi, je suis musique.;Le vendredi, il y a dimanche.
+S|Ma matière préférée|Habla de su asignatura favorita y da una razón.|«Ma matière préférée, c'est le dessin, parce que c'est amusant.» (porque es divertido)|Quelle est ta matière préférée ?
+b|A: Quelle est ta matière préférée ? – B: C'est le dessin, parce que c'est amusant. (correcta) / C'est lundi matin. / Le maître est grand.
+v|«Ma matière préférée, c'est ___.»|la musique;le lundi;la cour
+@t3
+S|Argent, prix, cher|Nombra lo necesario para comprar.|l'argent el dinero, le prix el precio, cher caro, pas cher barato, acheter comprar, payer pagar, la monnaie el cambio.|¿Cuál es el contrario de «cher»?
+p|cher=caro;pas cher=barato;acheter=comprar;payer=pagar
+v|El contrario de «cher»:|pas cher;grand;content
+S|C'est combien ?|Pregunta el precio.|«C'est combien ?» (¿Cuánto es?) – «Cinq euros.» «Combien coûte le livre ?» (¿Cuánto cuesta el libro?)|¿Cómo preguntas cuánto cuesta el libro?
+e|Combien;coûte;le;livre ?
+v|«¿Cuánto es?»|C'est combien ?;C'est quand ?;C'est où ?
+S|Je voudrais… Voilà !|Compra con educación.|«Je voudrais un sac, s'il vous plaît.» – «Voilà !» (¡Aquí tiene!) – «Merci beaucoup !»|Pide pan en francés.
+o|Bonjour ! Vous désirez ?;Je voudrais du pain, s'il vous plaît.;Voilà ! Deux euros, s'il vous plaît.;Merci. Au revoir !
+b|A: Bonjour ! Vous désirez ? – B: Je voudrais un sac, s'il vous plaît. (correcta) / Je suis un sac. / Il fait beau.
+@t4
+S|Content, triste, fâché, fatigué|Nombra emociones y sensaciones.|content contento, triste triste, fâché enfadado, fatigué cansado. «J'ai peur.» = Tengo miedo.|😡 ¿Cómo se dice?
+h|😀=content;😢=triste;😡=fâché;😴=fatigué
+p|content=contento;fâché=enfadado;fatigué=cansado;J'ai peur.=Tengo miedo.
+S|Il est content, elle est contente|Concuerda el adjetivo con la persona.|«Il est content.» «Elle est contente.» «Elle est fatiguée.» En femenino se añade -e; triste no cambia.|«Marie est ___ (fatigué).»
+c|¿Él o ella?|il est …:content,fâché;elle est …:contente,fatiguée
+v|«Ma sœur est ___.»|contente;content;contents
+S|Pourquoi ? Parce que…|Explica por qué.|«Pourquoi tu es triste ?» – «Parce que j'ai perdu mon stylo.» (Porque he perdido mi boli.)|Pourquoi es-tu content aujourd'hui ?
+b|A: Pourquoi tu es triste ? – B: Parce que mon chien est malade. (correcta) / À neuf heures. / Je m'appelle triste.
+v|«Pourquoi tu es fatigué ?»|Parce qu'il est tard.;C'est ma sœur.;Deux euros.
+@t5
+S|Forêt, rivière, montagne, arbre|Nombra la naturaleza.|la forêt el bosque, la rivière el río, la montagne la montaña, l'arbre el árbol, la fleur la flor.|⛰️ ¿Cómo se dice?
+h|🌳=arbre;🌸=fleur;⛰️=montagne;🏞️=rivière
+p|la forêt=el bosque;un animal sauvage=un animal salvaje;un animal de la ferme=un animal de granja;protéger=proteger
+S|Les lions vivent en Afrique|Habla de uno o de varios animales.|Uno: «Le lion vit en Afrique.» Varios: «Les lions vivent en Afrique.» «L'ours mange du poisson.» (El oso come pescado.)|«L'ours ___ du poisson.» ¿mange o mangent?
+c|¿Uno o varios?|uno:Le lion vit …,L'ours mange …;varios:Les lions vivent …,Les ours mangent …
+v|«L'ours ___ du poisson.»|mange;mangent;manges
+S|Il faut protéger la nature|Usa il faut para la obligación.|«Il faut protéger la forêt.» (Hay que proteger el bosque.) «Il ne faut pas jeter de plastique.» (No hay que tirar plástico.)|¿Qué hay que hacer para cuidar la naturaleza?
+e|Il faut;protéger;la nature.
+c|¿Ayuda a la naturaleza?|oui:planter des arbres,recycler;non:jeter du plastique,casser des branches
+#5
+@t0
+S|Et, mais, parce que, ou|Une frases con conectores.|et = y, mais = pero, parce que = porque, ou = o. ¡Ojo! où, con acento, es «dónde».|¿Qué significa «mais»?
+p|et=y;mais=pero;parce que=porque;ou=o
+v|«J'aime le foot, ___ je préfère nager.»|mais;ou;parce que
+S|Lire une histoire|Lee un texto corto y contesta.|«Tom a un petit chien. Il s'appelle Coco.» Qui est Coco ? – Le chien de Tom.|Qui est Coco ?
+szovegertes|frases: «Tom a un petit chien.» «Le chien s'appelle Coco.» «Coco adore jouer sur la plage.»; pregunta: «Où joue Coco ?»
+v|«Qu'est-ce que ça veut dire ?» significa…|¿Qué significa eso?;¿Qué hora es?;¿Quién lo dice?
+S|Une carte postale|Escribe una postal.|«Chère Mamie, je suis à Paris. Il fait beau et on mange bien. Bisous, Luis.» (Besos) on = nosotros, al hablar.|¿Cómo empieza una postal en francés?
+o|Chère Mamie,;je suis à Paris.;Il fait beau et on mange bien.;Bisous, Luis
+v|Así se despide una postal:|Bisous;Chère Mamie;Bonjour
+@t1
+S|J'ai joué|Forma el pasado con avoir + participio.|jouer → j'ai joué, manger → j'ai mangé, visiter → j'ai visité. «Samedi, j'ai joué au foot.»|«Hier, j'ai ___ (manger) une pizza.»
+p|jouer=joué;manger=mangé;visiter=visité;regarder=regardé
+v|«Samedi, ___ joué au foot.» (yo)|j'ai;je suis;je vais
+S|Je suis allé|Usa être con aller y rester.|aller → je suis allé, rester → je suis resté. Una chica escribe: je suis allée. Con avoir: j'ai vu (he visto), j'ai fait (he hecho).|«Je ___ allé au cinéma.»
+c|¿avoir o être?|avoir (j'ai):joué,vu,mangé;être (je suis):allé,resté
+v|«Je ___ allé au cinéma.»|suis;ai;vais
+S|J'étais à la maison|Cuenta su fin de semana con conectores.|«Où étais-tu ?» – «J'étais à la maison.» «J'avais faim.» (Tenía hambre.) puis = luego, après = después.|Qu'est-ce que tu as fait le week-end dernier ?
+o|Samedi, je suis allé en ville.;J'ai vu un film avec ma sœur.;Après, on a mangé une pizza.;Dimanche, je suis resté à la maison.
+b|A: Où étais-tu hier ? – B: J'étais chez mes grands-parents. (correcta) / Je vais partir demain. / À huit heures et demie.
+@t2
+S|Je vais apprendre|Habla del futuro cercano: aller + infinitivo.|«Je vais apprendre le français.» (Voy a aprender francés.) je vais, tu vas, il va, nous allons, ils vont.|«Nous ___ voyager en train.»
+ragozas|ige: «aller», filas: [[«je»,«vais»],[«tu»,«vas»],[«il / elle»,«va»],[«nous»,«allons»],[«vous»,«allez»],[«ils / elles»,«vont»]]
+e|L'année prochaine,;je;vais;apprendre;le français.
+S|Je voudrais devenir médecin|Dice qué quiere ser de mayor, sin artículo.|«Je voudrais devenir médecin.» (Me gustaría ser médico.) un acteur – une actrice, un chanteur – une chanteuse.|Qu'est-ce que tu voudrais devenir ?
+p|un acteur=une actrice;un chanteur=une chanteuse;un cuisinier=une cuisinière;un infirmier=une infirmière
+b|A: Tu veux faire quoi plus tard ? – B: Je voudrais devenir cuisinière. (correcta) / Il est midi. / Hier, j'ai mangé.
+S|Peut-être, plus tard, le rêve|Habla de sus planes y sueños.|peut-être = quizás, plus tard = más tarde, espérer = esperar que algo pase, le rêve = el sueño. «J'espère voyager beaucoup.»|Quel est ton rêve ?
+p|peut-être=quizás;plus tard=más tarde;le rêve=el sueño;le métier=la profesión
+e|Plus tard,;je voudrais;voyager;en Afrique.
+@t3
+S|La France, la Belgique, le Canada|Nombra países donde se habla francés y sus capitales.|la France – Paris; la Belgique – Bruxelles (Bruselas); le Canada – Ottawa.|Quelle est la capitale de la Belgique ?
+p|la France=Paris;la Belgique=Bruxelles;le Canada=Ottawa
+i|Paris est la capitale de la France.+;Au Canada, on parle aussi français.+;Bruxelles est la capitale de la France.-
+S|En France, au Canada, à Paris|Pone la preposición correcta.|País femenino: en France. País masculino: au Canada. Ciudad: à Paris. en train = en tren, en avion = en avión.|«J'habite ___ Canada.»
+c|¿en, au o à?|en:France,Belgique;au:Canada,Maroc;à:Paris,Bruxelles
+v|«Je voudrais aller ___ France.»|en;au;à
+S|Plus grand que|Compara dos ciudades.|«Paris est plus grand que Lyon.» (más grande que) moins … que = menos … que.|«Madrid est ___ grand que Tolède.»
+e|Paris;est;plus;grand;que;Lyon.
+v|«Le train est plus rapide ___ le bus.»|que;de;comme
+@t4
+S|Tête, ventre, gorge, jambe|Nombra las partes del cuerpo y la salud.|la tête la cabeza, le ventre la barriga, la gorge la garganta, la jambe la pierna, malade enfermo, en bonne santé sano.|¿Cómo se dice «garganta»?
+p|la tête=la cabeza;le ventre=la barriga;la gorge=la garganta;le médecin=el médico
+v|El contrario de «malade»:|en bonne santé;fatigué;grand
+S|J'ai mal à la tête|Dice qué le duele.|«J'ai mal à la tête.» (Me duele la cabeza.) à + le = au: «J'ai mal au ventre.» à + les = aux: «J'ai mal aux jambes.»|«J'ai mal ___ ventre.»
+c|¿à la, au o aux?|à la:tête,gorge;au:ventre,bras;aux:jambes,oreilles
+e|J'ai;mal;à la;gorge.
+S|Tu devrais dormir|Da un consejo.|«Je ne me sens pas bien.» (No me encuentro bien.) – «Tu devrais dormir.» (Deberías dormir.)|Tu amigo está cansado. ¿Qué le aconsejas?
+b|A: Je ne me sens pas bien. – B: Tu devrais rentrer à la maison. (correcta) / Tu es une tête. / Ça fait trois euros.
+c|¿Bueno o malo para la salud?|bon:boire de l'eau,manger des fruits;mauvais:dormir trop peu,manger seulement des chips
+@t5
+S|Content, surpris, fier|Nombra emociones en una historia.|surpris = sorprendido, fier = orgulloso, fâché = enfadado. «J'ai eu peur.» (Tuve miedo.) «Je suis fier de toi.» (Estoy orgulloso de ti.)|¿Qué significa «fier»?
+p|content=contento;surpris=sorprendido;fier=orgulloso;fâché=enfadado
+v|Has ganado un premio. ¿Cómo estás?|fier;fâché;triste
+S|Soudain, enfin, à la fin|Ordena una historia con conectores.|d'abord = primero, soudain = de repente, enfin = por fin, à la fin = al final.|¿Qué palabra anuncia una sorpresa?
+p|d'abord=primero;soudain=de repente;enfin=por fin;à la fin=al final
+o|D'abord, on marchait dans la forêt.;Soudain, on a entendu un bruit.;Enfin, on a vu que c'était un chat !;À la fin, tout le monde a ri.
+S|Il faisait beau. Soudain…|Distingue el fondo (imparfait) y la acción (passé composé).|Fondo: «Il faisait beau.» (Hacía buen tiempo.) Acción: «Soudain, il a commencé à pleuvoir.» (De repente empezó a llover.)|«J'étais content parce que nous ___ gagné.»
+c|¿Fondo o acción?|fondo (imparfait):Il faisait beau.,J'étais au parc.;acción (passé composé):Le chien est parti.,Il a crié.
+szovegertes|frases: «Dimanche, j'étais au parc avec ma famille.» «Soudain, mon chien est parti.» «J'étais triste, mais enfin on l'a retrouvé.»; pregunta: «Pourquoi l'enfant était-il triste ?»
+#6
+@t0
+S|Portable, ordinateur, mot de passe|Nombra la tecnología.|le portable el móvil, l'ordinateur el ordenador, le mot de passe la contraseña, télécharger descargar, la publicité la publicidad, sûr seguro.|¿Qué significa «télécharger»?
+p|le portable=el móvil;l'ordinateur=el ordenador;le mot de passe=la contraseña;télécharger=descargar
+c|¿Seguro o peligroso?|sûr (seguro):un long mot de passe,bloquer un inconnu;dangereux (peligroso):publier son adresse,partager son mot de passe
+S|On doit, on ne doit pas|Da consejos generales con on.|on = uno, la gente. «On ne doit pas donner son mot de passe.» (No se debe dar la contraseña.) «On doit faire des pauses.»|Di un consejo: «On ne doit pas …»
+e|On;ne doit pas;donner;son mot de passe.
+v|«On ___ faire des pauses.»|doit;dois;doivent
+S|Pour + infinitivo|Dice para qué usa algo.|«J'utilise mon portable pour écouter de la musique.» (para escuchar música)|¿Para qué usas internet? Contesta en francés.
+e|J'utilise;cette application;pour;apprendre;le français.
+v|«J'utilise l'ordinateur ___ faire mes devoirs.»|pour;par;avec
+@t1
+S|À mon avis…|Da su opinión.|«À mon avis, c'est bien.» (En mi opinión…) «Je suis d'accord.» (Estoy de acuerdo.) «Je ne suis pas d'accord.»|Qu'est-ce que tu penses des devoirs ?
+p|à mon avis=en mi opinión;d'accord=de acuerdo;l'avantage=la ventaja;l'inconvénient=el inconveniente
+e|Je;ne suis pas;d'accord;avec toi.
+S|Parce que, donc|Da la causa y la consecuencia.|parce que = porque (causa); donc = así que (consecuencia): «Il pleut, donc je reste à la maison.»|«Je suis fatigué, ___ je vais au lit.»
+v|«Je suis fatigué, ___ je vais au lit.»|donc;parce que;pourtant
+c|El móvil en clase: ¿ventaja o inconveniente?|avantage:On peut chercher des mots.,On peut appeler les parents.;inconvénient:Ça dérange le cours.,On n'écoute pas.
+S|Pourtant…|Contradice con respeto.|«Le film est long, pourtant il est intéressant.» (sin embargo) «Je comprends, mais je ne suis pas d'accord.»|¿Cómo dices con respeto que no estás de acuerdo?
+b|A: Les devoirs sont inutiles. – B: Je ne suis pas d'accord, parce qu'on apprend beaucoup. (correcta) / Les devoirs sont mardi. / Je m'appelle avis.
+v|¿Cuál es la respuesta más respetuosa?|Je comprends, mais je ne suis pas d'accord.;Non ! C'est bête !;Tu ne comprends rien !
+@t2
+S|Équipe, but, gagner|Nombra el deporte.|l'équipe el equipo, le but el gol, gagner ganar, perdre perder, s'entraîner entrenar, le joueur el jugador.|¿Cuál es el contrario de «gagner»?
+p|l'équipe=el equipo;gagner=ganar;perdre=perder;s'entraîner=entrenar
+v|El contrario de «gagner»:|perdre;jouer;commencer
+S|Deux fois par semaine|Dice con qué frecuencia hace algo.|une fois = una vez, deux fois = dos veces, par semaine = por semana, tous les jours = todos los días.|Combien de fois par semaine fais-tu du sport ?
+o|jamais;une fois par mois;deux fois par semaine;tous les jours
+e|Je;m'entraîne;deux fois;par semaine.
+S|On a gagné !|Cuenta un partido e invita a alguien.|«Mon équipe a gagné le match.» «On a perdu.» «Tu veux venir avec nous ?» (¿Quieres venir con nosotros?)|Cuenta un partido en dos frases.
+v|«Mon équipe a ___ le match 3 à 1.»|gagné;gagner;gagne
+b|A: On joue au basket samedi. Tu veux venir ? – B: Oui, avec plaisir ! À quelle heure ? (correcta) / Le ballon est samedi. / Je suis un but.
+@t3
+S|Fête, défilé, costume|Nombra una fiesta.|la fête la fiesta, le défilé el desfile, le costume el disfraz, décorer decorar, la coutume la costumbre, le cadeau el regalo.|¿Qué significa «le défilé»?
+p|le défilé=el desfile;le costume=el disfraz;la coutume=la costumbre;le cadeau=el regalo
+v|La fiesta nacional de Francia es el…|14 de julio;25 de diciembre;6 de enero
+S|En France, on fête…|Habla de costumbres con on.|«En France, on fête le 14 juillet.» (En Francia se celebra el 14 de julio.) «À Noël, on décore le sapin.» (el abeto)|¿Qué se hace en Navidad en España? Contesta en francés.
+e|En France,;on;fête;le 14 juillet.
+c|¿Qué fiesta es?|le 14 juillet:le feu d'artifice,le défilé;Noël:le sapin,les cadeaux
+S|Comme, différent de|Compara dos fiestas.|«C'est comme chez nous.» (Es como en nuestro país.) «C'est différent de notre fête.» (Es diferente de nuestra fiesta.)|¿En qué se parecen la Navidad francesa y la española?
+v|«C'est différent ___ notre fête.»|de;que;comme
+szovegertes|frases: «Le 14 juillet, c'est la fête nationale en France.» «Le matin, il y a un grand défilé à Paris.» «Le soir, on regarde le feu d'artifice.»; pregunta: «Qu'est-ce qu'on regarde le soir ?»
+@t4
+S|Billet, quai, départ|Nombra lo necesario para viajar.|le billet el billete, le quai el andén, le départ la salida, l'arrivée la llegada, les bagages el equipaje.|¿Qué significa «l'arrivée»?
+p|le billet=el billete;le quai=el andén;le départ=la salida;l'arrivée=la llegada
+o|Bonjour ! Vous désirez ?;Deux billets pour Paris, s'il vous plaît.;Ça fait quarante euros.;Voilà. Le train part de quel quai ?
+S|À quelle heure part le train ?|Pregunta de dos maneras.|«Est-ce que le train part à neuf heures ?» (¿Sale el tren a las nueve?) «À quelle heure part le train ?» (¿A qué hora sale?)|¿Cómo preguntas a qué hora sale el tren?
+e|À quelle heure;part;le;train ?
+v|«___ le bus va à la gare ?»|Est-ce que;Qu'est-ce que;Quelle
+S|Je voudrais réserver une chambre|Pide con cortesía.|«Je voudrais réserver une chambre.» (reservar una habitación) «La carte, s'il vous plaît !» «L'addition, s'il vous plaît !»|Pide la cuenta en francés.
+b|A: Vous avez choisi ? – B: Oui, je voudrais la soupe, s'il vous plaît. (correcta) / Non, je suis la soupe. / Du quai numéro trois.
+c|¿Dónde lo dices?|à l'hôtel:Je voudrais une chambre.,Voici mon passeport.;à la gare:Deux billets pour Lyon !,C'est quel quai ?;au restaurant:La carte, s'il vous plaît !,Je voudrais la soupe.
+@t5
+S|Bon en maths|Dice en qué es bueno.|«Je suis bon en maths, mais mauvais en dessin.» Una chica dice: bonne, mauvaise. difficile = difícil, utile = útil.|¿En qué asignatura eres bueno? Contesta en francés.
+e|Je;suis;bon;en;maths.
+p|la matière=la asignatura;la note=la nota;réviser=repasar;améliorer=mejorar
+S|Je dois réviser|Habla de obligaciones con devoir.|je dois, tu dois, il/elle doit, nous devons, ils doivent. «Je dois réviser pour l'examen.» (Tengo que repasar.)|«Nous ___ finir le projet.»
+ragozas|ige: «devoir», filas: [[«je»,«dois»],[«tu»,«dois»],[«il / elle»,«doit»],[«nous»,«devons»],[«vous»,«devez»],[«ils / elles»,«doivent»]]
+v|«Nous ___ finir le projet pour vendredi.»|devons;dois;doivent
+S|Mon plan de travail|Hace un plan de estudio.|«Lundi, je vais réviser le vocabulaire. Jeudi, je vais faire des exercices.» la date limite = la fecha límite.|Qu'est-ce que tu vas réviser cette semaine ?
+o|D'abord, je lis mes notes.;Ensuite, je révise le vocabulaire.;Après, je fais des exercices.;À la fin, je fais une pause.
+e|Demain,;je;vais;réviser;mes notes.

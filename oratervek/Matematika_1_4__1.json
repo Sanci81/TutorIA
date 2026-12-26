@@ -797,6 +797,10 @@
      "feladat_mit": "sor: [2,4,6,8,10,12], hiany: [3,5].",
      "gyakorlo": [
       {
+       "feladat": "szaztabla",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
+      {
        "feladat": "sorozat",
        "feladat_mit": "sor: [5,10,15,20,25,30], hiany: [2,4]."
       },
@@ -870,6 +874,10 @@
      "feladat_mit": "sor: [12,13,14,15,16,17], hiany: [2,4].",
      "gyakorlo": [
       {
+       "feladat": "szaztabla",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
+      {
        "feladat": "szam",
        "feladat_mit": "muvelet: „14, 15, …, 17 – mi hiányzik?” (16)"
       },
@@ -890,6 +898,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Kérdés: „Mik a 9 szomszédjai?” Opciók: [„8 és 10”, „7 és 11”, „9 és 10”].",
      "gyakorlo": [
+      {
+       "feladat": "szaztabla",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
       {
        "feladat": "szam",
        "feladat_mit": "muvelet: „Mi a 15 nagyobbik szomszédja?” (16)"
@@ -1065,9 +1077,13 @@
      ],
      "pelda": "A 14 kétjegyű: 1 tízes és 4 egyes; a 7 egyjegyű.",
      "kerdes": "Melyik szám kétjegyű?",
-     "feladat": "valaszt",
-     "feladat_mit": "Kérdés: „Melyik szám kétjegyű?” Opciók: [„16”, „6”, „9”].",
+     "feladat": "betuir",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"betuir\", \"jel\": \"358\"}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik szám kétjegyű?” Opciók: [„16”, „6”, „9”]."
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "Csoportok: [„egyjegyű”, „kétjegyű”], elemek: 3, 13, 8, 20, 11, 5."
@@ -1141,6 +1157,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Kérdés: „Hogy írjuk számmal: tizenhat?” Opciók: [„16”, „61”, „6”].",
      "gyakorlo": [
+      {
+       "feladat": "betuir",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"betuir\", \"jel\": \"27\"}"
+      },
       {
        "feladat": "parosit",
        "feladat_mit": "Párok: [ [„tizenegy”, „11”], [„tizenöt”, „15”], [„húsz”, „20”] ]."

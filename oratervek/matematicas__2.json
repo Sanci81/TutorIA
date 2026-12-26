@@ -248,9 +248,13 @@
      "epul": [],
      "pelda": "3 platos con 4 fresas: 4 + 4 + 4 = 3 × 4 = 12.",
      "kerdes": "5 platos con 2 manzanas. ¿Cuántas manzanas?",
-     "feladat": "csop",
-     "feladat_mit": "n: 5, k: 2.",
+     "feladat": "szorzohalo",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szorzohalo\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "csop",
+       "feladat_mit": "n: 5, k: 2."
+      },
       {
        "feladat": "racs",
        "feladat_mit": "sor: 3, oszlop: 5."
@@ -293,6 +297,10 @@
      "feladat": "villam",
      "feladat_mit": "tablak: [5, 10].",
      "gyakorlo": [
+      {
+       "feladat": "szorzohalo",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szorzohalo\", \"kor\": 4}"
+      },
       {
        "feladat": "sorozat",
        "feladat_mit": "sor: [5,10,15,20,25,30], hiany: [1,4]."
@@ -530,6 +538,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Pregunta: «5, 10, 15, 20 – ¿regla?» Opciones: [«+5», «+10», «×2»].",
      "gyakorlo": [
+      {
+       "feladat": "szaztabla",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
       {
        "feladat": "sorozat",
        "feladat_mit": "sor: [3,6,9,12,15,18], hiany: [2,4]."

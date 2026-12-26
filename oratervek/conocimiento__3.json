@@ -386,6 +386,10 @@
      "feladat_mit": "Pregunta: «¿Qué río pasa por Sevilla?» Opciones: [«Guadalquivir», «Ebro», «Duero»].",
      "gyakorlo": [
       {
+       "feladat": "vakterkep",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"vakterkep\", \"terkep\": \"spanyol\", \"kor\": 6}"
+      },
+      {
        "feladat": "parosit",
        "feladat_mit": "Pares: [[«Pirineos», «cordillera»], [«Ebro», «río»], [«Mediterráneo», «mar»]]."
       },
@@ -422,9 +426,13 @@
      "epul": [],
      "pelda": "España tiene 17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla).",
      "kerdes": "¿En qué comunidad está Arcos de la Frontera?",
-     "feladat": "valaszt",
-     "feladat_mit": "Pregunta: «¿En qué comunidad está Arcos de la Frontera?» Opciones: [«Andalucía», «Galicia», «Aragón»].",
+     "feladat": "vakterkep",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"vakterkep\", \"terkep\": \"spanyol\", \"kor\": 6}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿En qué comunidad está Arcos de la Frontera?» Opciones: [«Andalucía», «Galicia», «Aragón»]."
+      },
       {
        "feladat": "szam",
        "feladat_mit": "muvelet: «comunidades autónomas» (17)"

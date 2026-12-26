@@ -90,9 +90,13 @@
      "epul": [],
      "pelda": "La célula es la unidad más pequeña con vida; se ve con microscopio.",
      "kerdes": "¿Qué instrumento usamos para ver células?",
-     "feladat": "valaszt",
-     "feladat_mit": "Pregunta: «Para ver células usamos…» Opciones: [«el microscopio», «el telescopio», «la regla»].",
+     "feladat": "sejt",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"sejt\", \"kor\": 6}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «Para ver células usamos…» Opciones: [«el microscopio», «el telescopio», «la regla»]."
+      },
       {
        "feladat": "igazhamis",
        "feladat_mit": "afirmaciones: todos los seres vivos tienen células (verdadero); una piedra tiene células (falso)."
@@ -135,6 +139,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Pregunta: ««La planta crece hacia la luz» es función de…» Opciones: [«relación», «reproducción», «nutrición»].",
      "gyakorlo": [
+      {
+       "feladat": "verkor",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"verkor\"}"
+      },
       {
        "feladat": "parosit",
        "feladat_mit": "Pares: [[«comer», «nutrición»], [«reaccionar al frío», «relación»], [«poner huevos», «reproducción»]]."
@@ -314,6 +322,10 @@
      "feladat_mit": "elementos: [«idea», «dividir en partes», «programar cada parte», «probar», «mejorar»].",
      "gyakorlo": [
       {
+       "feladat": "rendezes",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"rendezes\"}"
+      },
+      {
        "feladat": "valaszt",
        "feladat_mit": "Pregunta: «Descomponer es…» Opciones: [«dividir un problema en partes», «borrar el programa»]."
       },
@@ -356,6 +368,10 @@
      "feladat_mit": "Pregunta: «El programa falla:» Opciones: [«busco el error paso a paso», «lo tiro»].",
      "gyakorlo": [
       {
+       "feladat": "rendezes",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"rendezes\"}"
+      },
+      {
        "feladat": "okozat",
        "feladat_mit": "parok: [[«falta una orden», «el personaje no salta»]]."
       },
@@ -383,9 +399,17 @@
      "epul": [],
      "pelda": "Se habla español en España y en gran parte de América (México, Argentina, Colombia…).",
      "kerdes": "¿En qué continente está México?",
-     "feladat": "valaszt",
-     "feladat_mit": "Pregunta: «México está en…» Opciones: [«América», «Europa», «Asia»].",
+     "feladat": "vakterkep",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"vakterkep\", \"terkep\": \"europa\", \"kor\": 6}",
      "gyakorlo": [
+      {
+       "feladat": "vakterkep",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"vakterkep\", \"terkep\": \"vilag\", \"kor\": 6}"
+      },
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «México está en…» Opciones: [«América», «Europa», «Asia»]."
+      },
       {
        "feladat": "parosit",
        "feladat_mit": "Pares: [[«Madrid», «España»], [«Buenos Aires», «Argentina»], [«Ciudad de México», «México»]]."
@@ -428,6 +452,10 @@
      "feladat": "korszak",
      "feladat_mit": "—",
      "gyakorlo": [
+      {
+       "feladat": "idoszalag",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"idoszalag\", \"kor\": 5}"
+      },
       {
        "feladat": "szazad",
        "feladat_mit": "evek: [1789, 1492, 1978, 711]."

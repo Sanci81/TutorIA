@@ -111,9 +111,13 @@
      ],
      "pelda": "La raíz toma agua; las hojas fabrican alimento con la luz; la flor da el fruto.",
      "kerdes": "¿Qué parte toma el agua de la tierra?",
-     "feladat": "parosit",
-     "feladat_mit": "Pares: [[«raíz», «toma agua»], [«tallo», «sostiene»], [«hojas», «fabrican alimento»], [«flor», «da el fruto»]].",
+     "feladat": "viragresz",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"viragresz\", \"kor\": 6}",
      "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«raíz», «toma agua»], [«tallo», «sostiene»], [«hojas», «fabrican alimento»], [«flor», «da el fruto»]]."
+      },
       {
        "feladat": "valaszt",
        "feladat_mit": "Pregunta: «¿Qué parte toma el agua?» Opciones: [«la raíz», «la flor»]."
@@ -259,6 +263,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Pregunta: «¿Cuándo es más corta la sombra?» Opciones: [«al mediodía», «por la mañana temprano», «al atardecer»].",
      "gyakorlo": [
+      {
+       "feladat": "nappal",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"nappal\", \"kor\": 5}"
+      },
       {
        "feladat": "valaszt",
        "feladat_mit": "Pregunta: «La sombra aparece cuando…» Opciones: [«un objeto tapa la luz», «hay mucho ruido»]."

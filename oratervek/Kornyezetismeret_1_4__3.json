@@ -61,6 +61,10 @@
      "feladat_mit": "Kérdés: „A citrom savanyúságát mivel érezzük?” Opciók: [„nyelvvel”, „füllel”, „szemmel”].",
      "gyakorlo": [
       {
+       "feladat": "erzek",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"erzek\", \"kor\": 7}"
+      },
+      {
        "feladat": "parosit",
        "feladat_mit": "Párok: [ [„szem”, „látás”], [„fül”, „hallás”], [„orr”, „szaglás”], [„nyelv”, „ízlelés”], [„bőr”, „tapintás”] ]."
       },
@@ -320,6 +324,10 @@
      "feladat_mit": "elemek: [„reggel”, „délelőtt”, „dél”, „délután”, „este”].",
      "gyakorlo": [
       {
+       "feladat": "nappal",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"nappal\", \"kor\": 5}"
+      },
+      {
        "feladat": "arnyek",
        "feladat_mit": "napszak: reggel."
       },
@@ -379,9 +387,13 @@
      ],
      "pelda": "A Föld 1 nap alatt fordul meg a tengelye körül, 1 év alatt kerüli meg a Napot.",
      "kerdes": "Mennyi idő alatt kerüli meg a Föld a Napot?",
-     "feladat": "valaszt",
-     "feladat_mit": "Kérdés: „A Föld a Napot mennyi idő alatt kerüli meg?” Opciók: [„1 év”, „1 nap”, „1 hónap”].",
+     "feladat": "nappal",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"nappal\", \"kor\": 5}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A Föld a Napot mennyi idő alatt kerüli meg?” Opciók: [„1 év”, „1 nap”, „1 hónap”]."
+      },
       {
        "feladat": "igazhamis",
        "feladat_mit": "állítások: a Föld forgása miatt van nappal és éjszaka (igaz); a Nap kering a Föld körül (hamis)."
@@ -434,6 +446,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Kérdés: „Mi kell a babszem csírázásához?” Opciók: [„víz, levegő, meleg”, „csak sötét”, „só”].",
      "gyakorlo": [
+      {
+       "feladat": "viragresz",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"viragresz\", \"kor\": 6}"
+      },
       {
        "feladat": "ciklus",
        "feladat_mit": "allat: lepke."

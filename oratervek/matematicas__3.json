@@ -94,6 +94,10 @@
      "feladat_mit": "tablak: [6, 7, 8, 9].",
      "gyakorlo": [
       {
+       "feladat": "szorzohalo",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szorzohalo\", \"kor\": 4}"
+      },
+      {
        "feladat": "szam",
        "feladat_mit": "jel: «*», a: 9, b: 7 (63)"
       },

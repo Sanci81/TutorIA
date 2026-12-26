@@ -169,7 +169,10 @@
     for (let i = 0; i < nCars; i++) { const c = newCar(rnd() < .75 ? HOME : work[Math.floor(rnd() * work.length)]); if (c) { c.home = HOME; onLane[c.lane].push(c); } }
     G.bus.forEach((line, li) => { for (let k = 0; k < 2; k++) { const b = newBus(line, k * 1.5 + li * 0.4 + 0.2); onLane[b.lane].push(b); } });
     for (let i = 0; i < (opt.peds || 70); i++) newPed();
-    function iranyba(v) { const ln = L[v.lane], d = U.tangentAt(ln.pl, v.s), a = v.szog || 0, c = Math.cos(a), s = Math.sin(a), r = [-d[1], d[0]]; v.p = U.pointAt(ln.pl, v.s); v.r = r; v.dir = [d[0] * c + r[0] * s, d[1] * c + r[1] * s]; v.c = [v.p[0] + r[0] * v.lat, v.p[1] + r[1] * v.lat]; }
+    function iranyba(v) { const ln = L[v.lane], d = U.tangentAt(ln.pl, v.s), a = v.szog || 0, c = Math.cos(a), s = Math.sin(a), r = [-d[1], d[0]]; v.p = U.pointAt(ln.pl, v.s); v.r = r; v.dir = [d[0] * c + r[0] * s, d[1] * c + r[1] * s]; v.c = [v.p[0] + r[0] * v.lat, v.p[1] + r[1] * v.lat];
+      // az ELSŐ TENGELY a sáv közepén megy (nem a jármű közepe): így a busz orra nem lóg át a szembejövő sávba a kanyarban
+      const LT = v.kind === 'busz' ? 3.3 : 1.32; if (v.parked || v.ki || a) { v.f = null; v.rk = null; return; } let i = v.pi, s1 = v.s + LT, l1 = ln; while (s1 > l1.len && v.path && (i + 1 < v.path.length || v.loop)) { s1 -= l1.len; i = (i + 1) % v.path.length; l1 = L[v.path[i]]; } if (s1 > l1.len) { v.f = null; v.rk = null; return; }
+      const q = U.pointAt(l1.pl, s1), e = U.tangentAt(l1.pl, s1); v.f = [q[0] - e[1] * v.lat, q[1] + e[0] * v.lat]; let h = v.rk || [v.c[0] - v.dir[0] * LT, v.c[1] - v.dir[1] * LT], hx = v.f[0] - h[0], hz = v.f[1] - h[1], l = Math.hypot(hx, hz) || 1; if (l > LT * 2 + 4) { hx = v.dir[0]; hz = v.dir[1]; l = 1; } v.rk = [v.f[0] - hx / l * LT * 2, v.f[1] - hz / l * LT * 2]; }
     // ---- gyalogosok kikerülik egymást: jobbra tartanak, aki útban van, azt oldalt megkerülik; ha nincs hely, lelassítanak ----
     const SAVOK = [.42, 0, -.42, .8, -.8], VAR = [0, .65, -.65, 1.25, -1.25];
     function kikerul(dt) { const H = new Map(), key = (x, y) => Math.floor(x / 4) + ',' + Math.floor(y / 4);
@@ -243,7 +246,7 @@
       vehicles.forEach(v => { if (v.parked) iranyba(v); });
     }
     // ---- ütközés-ellenőrzés (forgatott téglalapok) ----
-    function corners(v) { const d = v.dir || [1, 0], r = [-d[1], d[0]], c = v.c || v.p; const hl = v.len / 2, hw = v.w / 2;
+    function corners(v) { let d = v.dir || [1, 0], c = v.c || v.p; if (v.f && v.rk) { const x = v.f[0] - v.rk[0], z = v.f[1] - v.rk[1], l = Math.hypot(x, z) || 1; d = [x / l, z / l]; c = [(v.f[0] + v.rk[0]) / 2, (v.f[1] + v.rk[1]) / 2]; } const r = [-d[1], d[0]]; const hl = v.len / 2, hw = v.w / 2;
       return [[c[0] + d[0] * hl + r[0] * hw, c[1] + d[1] * hl + r[1] * hw], [c[0] + d[0] * hl - r[0] * hw, c[1] + d[1] * hl - r[1] * hw], [c[0] - d[0] * hl - r[0] * hw, c[1] - d[1] * hl - r[1] * hw], [c[0] - d[0] * hl + r[0] * hw, c[1] - d[1] * hl + r[1] * hw]]; }
     function sep(A, B) { for (const P of [A, B]) for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], n = [b[1] - a[1], a[0] - b[0]]; let amin = Infinity, amax = -Infinity, bmin = Infinity, bmax = -Infinity; A.forEach(q => { const x = q[0] * n[0] + q[1] * n[1]; amin = Math.min(amin, x); amax = Math.max(amax, x); }); B.forEach(q => { const x = q[0] * n[0] + q[1] * n[1]; bmin = Math.min(bmin, x); bmax = Math.max(bmax, x); }); if (amax < bmin || bmax < amin) return true; } return false; }
     function checkCollisions() { const mv = vehicles.filter(v => v.p); for (let i = 0; i < mv.length; i++) for (let j = i + 1; j < mv.length; j++) { const a = mv[i], b = mv[j]; if (dist(a.p, b.p) > 14) continue; if (!sep(corners(a), corners(b))) stats.collisions.push({t: Math.round(time * 10) / 10, a: a.id, b: b.id, p: a.p.map(Math.round), la: L[a.lane].type, lb: L[b.lane].type}); } }

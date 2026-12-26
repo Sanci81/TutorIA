@@ -1,0 +1,203 @@
+#7
+@t0
+S|-aba, -ía|Képzi a folyamatos múltat: régen így volt, ezt szoktam.|hablar → hablaba, comer → comía, vivir → vivía. „Antes vivía en un pueblo.” (Régen faluban laktam.)|„Antes mi abuela ___ (cocinar) mucho.”
+ragozas|ige: „jugar (imperfecto)”, sorok: [[„yo”,„jugaba”],[„tú”,„jugabas”],[„él / ella”,„jugaba”],[„nosotros”,„jugábamos”],[„ellos”,„jugaban”]]
+v|„De pequeño ___ en un pueblo.” (vivir, yo)|vivía;viviré;vive
+S|Era, iba, veía|Ismeri a három rendhagyó alakot.|Csak három rendhagyó ige van: ser → era, ir → iba, ver → veía. „Cuando era pequeño, iba al parque cada día.”|„Cuando ___ (yo, ser) pequeño…”
+p|ser=era;ir=iba;ver=veía;tener=tenía
+v|„De pequeña, cada domingo ___ a casa de mis abuelos.”|iba;voy;iré
+S|Solía jugar|Szokásról mesél: soler + főnévi igenév.|„Solía jugar en la calle.” (Az utcán szoktam játszani.) mientras = miközben.|¿Qué solías hacer de pequeño?
+e|De pequeño;solía;jugar;en la calle.
+szovegertes|mondatok: „Cuando era pequeña, vivía en un pueblo.” „Cada día jugaba con mi hermano en el jardín.” „Por la noche mi abuelo nos contaba historias.”; kérdés: „¿Quién contaba historias?”
+@t1
+S|Hablé, hablaste, habló|Képzi a befejezett múltat: egyszer megtörtént, vége.|hablar: hablé, hablaste, habló, hablamos, hablaron. comer: comí, comiste, comió, comimos, comieron.|„Ayer Ana ___ (hablar) con el profesor.”
+ragozas|ige: „hablar (indefinido)”, sorok: [[„yo”,„hablé”],[„tú”,„hablaste”],[„él / ella”,„habló”],[„nosotros”,„hablamos”],[„ellos”,„hablaron”]]
+v|„Ayer Ana ___ con el profesor.”|habló;hablo;hablé
+S|Fui, hice, tuve, dije|Ismeri a leggyakoribb rendhagyó alakokat.|ir → fui, hacer → hice, tener → tuve, decir → dije, ver → vi.|Mi a „hacer” múlt ideje (yo)?
+p|ir=fui;hacer=hice;tener=tuve;decir=dije
+igeido|mondat: „Anoche ___ una película muy buena.”, opciók: [vi, veo, veré], jó: vi
+S|Leía cuando sonó…|Szembeállítja a két múltat: háttér = imperfecto, esemény = indefinido.|„Jugaba en el parque cuando de repente empezó a llover.” (Éppen játszottam, amikor hirtelen eleredt az eső.)|„Dormía cuando ___ (sonar) el teléfono.”
+c|Háttér vagy esemény?|háttér (imperfecto):Hacía sol.,Yo leía en el jardín.;esemény (indefinido):De repente llegó Ana.,Sonó el teléfono.
+v|„Dormía cuando ___ el teléfono.”|sonó;sonaba;suena
+o|El sábado fui al cine con Ana.;Compramos las entradas.;De repente se apagó la luz.;Al final vimos la película.
+@t2
+S|El profesor – la profesora|Képzi a foglalkozásnevek nőnemű alakját.|el médico – la médica, el ingeniero – la ingeniera, el cocinero – la cocinera. el dentista – la dentista: a szó nem változik.|Hogy mondod egy nőről: mérnök?
+p|el profesor=la profesora;el ingeniero=la ingeniera;el médico=la médica;el cocinero=la cocinera
+v|„Mi tía es ___.” (mérnök)|ingeniera;ingeniero;ingenieras
+S|Mi madre es médica|Névelő nélkül mondja a foglalkozást.|„Mi madre es médica.” (nincs una!) „Quiero ser cocinero.” (Szakács szeretnék lenni.) Jelzővel már kell: „Es una médica muy buena.”|„Mi padre es un profesor.” Mi a felesleges?
+v|„Anyukám orvos.”|Mi madre es médica.;Mi madre está médica.;Mi madre hay médica.
+e|Mi tío;es;cocinero;en un restaurante.
+S|Quiero ser, pienso estudiar|Beszél a terveiről.|„Quiero ser ingeniera.” „Pienso estudiar idiomas.” (Nyelveket szándékozom tanulni.) „Mi sueño es viajar.” (Az álmom az utazás.)|¿Qué quieres ser de mayor?
+b|A: ¿Qué quieres ser de mayor? – B: Quiero ser veterinaria. (jó) / Quiero ser las ocho. / Soy de Hungría.
+p|ganar dinero=pénzt keresni;los estudios=tanulmányok;conseguir=elérni, megszerezni;el sueño=álom
+@t3
+S|Contraseña, subir, usuario|Megnevezi a média szavait.|el móvil mobil, la contraseña jelszó, subir feltölteni, la publicidad reklám, el usuario felhasználó, adicto függő.|Mit jelent: „la contraseña”?
+p|la contraseña=jelszó;subir=feltölteni;la publicidad=reklám;el mensaje=üzenet
+c|¿Seguro o peligroso?|seguro:una contraseña larga,bloquear a desconocidos;peligroso:publicar tu dirección,compartir la contraseña
+S|Me intereso por, para|Érdeklődést és célt fejez ki.|interesarse por: „Me intereso por la música.” (Érdekel a zene.) Cél: „Uso el móvil para hablar con mis amigos.” (hogy beszéljek)|¿Para qué usas el móvil?
+v|„Me intereso ___ la tecnología.”|por;para;con
+e|Uso;esta aplicación;para;aprender;español.
+S|Se habla, se puede|Általános alanyt fejez ki a se szóval.|„Aquí se habla español.” (Itt spanyolul beszélnek.) „No se puede usar el móvil en clase.” (Órán nem lehet mobilozni.)|¿Qué no se puede hacer en clase?
+v|„En clase no ___ usar el móvil.”|se puede;puede se;me puede
+szovegertes|mondatok: „Muchos jóvenes usan el móvil varias horas al día.” „Los expertos recomiendan hacer pausas.” „Por la noche es mejor apagarlo.”; kérdés: „¿Qué recomiendan los expertos?”
+@t4
+S|Equipo, ganar, perder|Megnevezi a sport szavait.|el equipo csapat, la competición verseny, ganar nyerni, perder veszíteni, entrenar edzeni, estar en forma jó formában lenni.|Mi a „ganar” ellentéte?
+p|el equipo=csapat;ganar=nyerni;perder=veszíteni;el entrenamiento=edzés
+v|A „ganar” ellentéte:|perder;entrenar;correr
+S|Una vez a la semana|Megmondja, milyen gyakran csinál valamit.|una vez al día (naponta egyszer), dos veces a la semana (hetente kétszer), todos los días (minden nap).|¿Cuántas veces a la semana haces deporte?
+o|nunca;una vez al mes;una vez a la semana;todos los días
+e|Entreno;dos veces;a la semana;con mi equipo.
+S|Estoy corriendo|Éppen folyó cselekvést mond: estar + -ando, -iendo.|jugar → jugando, correr → corriendo. „Ahora estoy entrenando.” (Éppen edzek.)|¿Qué estás haciendo ahora?
+c|Éppen most vagy rendszeresen?|éppen most:Estoy corriendo.,Está nadando.;rendszeresen:Corro los lunes.,Nada cada semana.
+v|„Mira, Ana está ___.” (nadar)|nadando;nada;nadiendo
+@t5
+S|Reciclar, ahorrar, proteger|Megnevezi a környezetvédelem szavait.|la basura szemét, reciclar újrahasznosítani, ahorrar takarékoskodni, proteger védeni, la contaminación szennyezés, renovable megújuló.|Mit jelent: „ahorrar”?
+p|la basura=szemét;ahorrar=takarékoskodni;proteger=védeni;renovable=megújuló
+c|¿Bueno o malo para el planeta?|bueno:reciclar papel,ir en bici;malo:malgastar agua,tirar plástico al río
+S|Hay que, se debe|Kötelességet fejez ki.|„Hay que reciclar.” (Újra kell hasznosítani.) „Se debe ahorrar agua.” „Debemos proteger el bosque.” (Védenünk kell az erdőt.)|¿Qué hay que hacer en casa?
+e|Hay;que;separar;la basura.
+v|„___ proteger la naturaleza.” (kell)|Hay que;Hay;Es
+S|Para que|Célt mond más alannyal: para que + kötőmód.|Ugyanaz az alany: „Apago la luz para ahorrar energía.” Más alany: „Reciclamos para que el mundo esté limpio.” (hogy tiszta legyen)|„Plantamos árboles para que el aire ___ limpio.”
+v|„Reciclamos para que el mundo ___ limpio.”|esté;está;estar
+szovegertes|mondatok: „Nuestro colegio tiene un huerto.” „Recogemos agua de lluvia para regar las plantas.” „En otoño plantamos árboles nuevos.”; kérdés: „¿Para qué usan el agua de lluvia?”
+@t6
+S|Discutir, reconciliarse|Megnevezi a barátság és az érzelmek szavait.|la amistad barátság, discutir veszekedni, reconciliarse kibékülni, sincero őszinte, celoso féltékeny, confiar en megbízni valakiben.|Mit jelent: „sincero”?
+p|discutir=veszekedni;reconciliarse=kibékülni;sincero=őszinte;celoso=féltékeny
+v|A „discutir” után két jó barát:|se reconcilian;se pelean siempre;no hablan nunca más
+S|Ser o estar|Tulajdonságnál ser, pillanatnyi érzésnél estar.|„Ana es sincera.” (Őszinte ember.) „Hoy Ana está triste.” (Ma szomorú.)|„Hoy ___ contento.” soy vagy estoy?
+c|ser vagy estar?|ser:Ana … simpática.,Mi amigo … sincero.;estar:Hoy Ana … triste.,Ahora … contenta con la nota.
+v|„Hoy mi amiga ___ triste.”|está;es;hay
+S|Me alegro de, lo siento|Örömöt fejez ki és bocsánatot kér.|„Me alegro de verte.” (Örülök, hogy látlak.) „Lo siento, perdóname.” (Sajnálom, bocsáss meg.)|¿Cómo pides perdón a un amigo?
+b|A: ¡Has perdido mi libro! – B: Lo siento mucho. Te compro otro. (jó) / Me alegro mucho. / El libro es verde.
+o|No me invitaste a tu fiesta.;¡Ay, lo siento mucho!;Me puse muy triste.;Te entiendo. ¿Vienes a mi casa el sábado?
+@t7
+S|España, Argentina, Perú, Colombia|Megnevez spanyol nyelvű országokat és fővárosukat.|España – Madrid, Argentina – Buenos Aires, Perú – Lima, Colombia – Bogotá.|¿Cuál es la capital de Argentina?
+p|España=Madrid;Argentina=Buenos Aires;Perú=Lima;Colombia=Bogotá
+i|Lima es la capital de Perú.+;El idioma oficial de Brasil es el español.-;Madrid es la capital de España.+
+S|En, a, de + país|Jó elöljárót tesz az országnév elé.|„Vivo en España.” „Voy a México.” „Soy de Perú.” Az országnév előtt általában nincs névelő.|„Este verano viajamos ___ Colombia.”
+c|en, a vagy de?|en:Vivo … Chile.,Trabajo … Cuba.;a:Viajo … Perú.,Voy … México.;de:Soy … España.,Vengo … Argentina.
+v|„Mi profesora es ___ Argentina.”|de;a;por
+S|Se habla, se celebra|Érti az ismertetők se-szerkezetét.|„En México se habla español.” (beszélnek) „En noviembre se celebra el Día de Muertos.” (megünneplik)|¿Qué lengua se habla en México?
+szovegertes|mondatok: „México es un país muy grande.” „Su capital es una de las ciudades más grandes del mundo.” „Allí se celebra el Día de Muertos en noviembre.”; kérdés: „¿Cuándo se celebra el Día de Muertos?”
+p|la frontera=határ;la población=lakosság;el monumento=műemlék;famoso=híres
+@t8
+S|Mezcla, añade, corta|Tegezve utasít.|mezclar → mezcla (keverd össze), añadir → añade (add hozzá), cortar → corta (vágd fel). Rendhagyó: poner → pon, hacer → haz.|Mi a „cortar” tegező felszólító alakja?
+p|mezclar=¡mezcla!;añadir=¡añade!;poner=¡pon!;hacer=¡haz!
+v|„___ el pan en trozos.” (cortar, tú)|Corta;Corte;Cortas
+S|Tú – usted|Megkülönbözteti a tegező és a magázó felszólítást.|tú: habla, come, abre. usted: hable, coma, abra. „Abra el libro, por favor.” (Nyissa ki a könyvet!)|Egy felnőttet kérsz: „¡Espera!” vagy „¡Espere!”?
+c|¿tú o usted?|tú:¡Habla!,¡Come!,¡Abre!;usted:¡Hable!,¡Coma!,¡Abra!
+v|Egy idős néninek mondod:|Espere un momento, por favor.;Espera un momento.;Esperas un momento.
+S|No hables|Tilt: no + kötőmód.|„¡No hables!” (Ne beszélj!) „¡No corras!” (Ne fuss!) Az -ar igéknél e, az -er és -ir igéknél a lesz a végén.|Hogy mondod: Ne egyél!?
+p|¡Habla!=¡No hables!;¡Come!=¡No comas!;¡Corre!=¡No corras!;¡Abre!=¡No abras!
+o|Primero lava la fruta.;Luego corta la fruta en trozos.;Después mezcla la fruta con yogur.;Por último añade un poco de miel.
+@t9
+S|Más … que, menos … que|Összehasonlít két dolgot.|„El tren es más rápido que el autobús.” (gyorsabb, mint) „El gato es menos ruidoso que el perro.” (kevésbé zajos)|„Madrid es más grande ___ Toledo.”
+e|Madrid;es;más;grande;que;Toledo.
+v|„Mi hermano es más alto ___ yo.”|que;de;como
+S|El más … de|Felsőfokot használ.|„Es la chica más rápida de la clase.” (a leggyorsabb lány az osztályban) A „-ban, -ben” itt de.|„Es el edificio más alto ___ la ciudad.”
+v|„Es el edificio más alto ___ la ciudad.”|de;que;por
+e|Es;la montaña;más alta;de;España.
+S|Mejor, peor, tan … como|Ismeri a rendhagyó fokozást és az egyenlőséget.|bueno → mejor (jobb), malo → peor (rosszabb). „Soy tan alto como tú.” (olyan magas vagyok, mint te)|Mi a „bueno” középfoka?
+p|bueno=mejor;malo=peor;tan … como=olyan …, mint;parecido=hasonló
+hibavadasz|szöveg: „Este libro es mejor de la película y más largo como el otro.”, hibák: [[„de”,„que”],[„como”,„que”]]
+#8
+@t0
+S|Viajaré, viajarás, viajará|Képzi a jövő időt: a főnévi igenévhez teszi a végződést.|viajar + -é, -ás, -á, -emos, -éis, -án. „Viajaré por el mundo.” (Beutazom a világot.) „Vivirás en Madrid.”|„En el futuro yo ___ (vivir) en Madrid.”
+ragozas|ige: „viajar (futuro)”, sorok: [[„yo”,„viajaré”],[„tú”,„viajarás”],[„él / ella”,„viajará”],[„nosotros”,„viajaremos”],[„ellos”,„viajarán”]]
+v|„En el futuro ___ en Madrid.” (yo, vivir)|viviré;vivía;vivirá
+S|Haré, podré, tendré, vendré|Ismeri a rendhagyó töveket.|hacer → haré, poder → podré, tener → tendré, venir → vendré. Csak a tő más, a végződés ugyanaz.|Mi a „tener” jövő ideje (yo)?
+p|hacer=haré;poder=podré;tener=tendré;venir=vendré
+igeido|mondat: „Dentro de diez años ___ un coche eléctrico.”, opciók: [tendré, tuve, tenía], jó: tendré
+S|Probablemente habrá más robots|Feltételez a jövőről.|„Probablemente habrá más robots.” (Valószínűleg több robot lesz.) „¿Qué hora será?” (Vajon hány óra lehet?)|¿Cómo será el mundo dentro de cincuenta años?
+p|probablemente=valószínűleg;dentro de=múlva;tal vez=talán;predecir=megjósolni
+szovegertes|mondatok: „Dentro de veinte años habrá más coches eléctricos.” „Probablemente trabajaremos más desde casa.” „Pero los amigos seguirán siendo importantes.”; kérdés: „¿Desde dónde trabajaremos más?”
+@t1
+S|Hablaría, haría, podría|Képzi a feltételes módot.|főnévi igenév + -ía, -ías, -ía, -íamos, -ían: hablaría (beszélnék). A rendhagyó tő ugyanaz, mint a jövőnél: haría, podría, tendría.|„Yo ___ (viajar) a Perú.”
+ragozas|ige: „poder (condicional)”, sorok: [[„yo”,„podría”],[„tú”,„podrías”],[„él / ella”,„podría”],[„nosotros”,„podríamos”],[„ellos”,„podrían”]]
+p|hablar=hablaría;hacer=haría;poder=podría;tener=tendría
+S|¿Podría ayudarme?|Udvariasan kér.|„¿Podría ayudarme, por favor?” (Segítene kérem?) „Me gustaría un vaso de agua.” (Szeretnék egy pohár vizet.)|Kérj udvariasan egy pohár vizet!
+b|A: ¿Qué desea? – B: Me gustaría un vaso de agua, por favor. (jó) / Soy un vaso. / Ayer a las cinco.
+c|¿Cortés o descortés? (udvarias vagy sem)|cortés:¿Podría repetirlo?,Me gustaría un zumo.;descortés:¡Dame eso!,¡Repite!
+S|Yo en tu lugar…|Tanácsot ad.|„Yo que tú hablaría con ella.” „Yo en tu lugar estudiaría más.” (A helyedben többet tanulnék.)|Un amigo está muy cansado. ¿Qué le aconsejas?
+e|Yo;en tu lugar;hablaría;con el profesor.
+v|„Yo que tú ___ más.” (descansar)|descansaría;descansaba;descansé
+@t2
+S|Hable, coma, tenga|Képzi a kötőmódot a jelen idejű yo-alakból.|hablo → hable, como → coma, tengo → tenga, vengo → venga, hago → haga. Rendhagyó: ser → sea, ir → vaya.|Mi a „venir” kötőmódja (tú)?
+p|hablar=hable;comer=coma;tener=tenga;ser=sea
+ragozas|ige: „venir (subjuntivo)”, sorok: [[„yo”,„venga”],[„tú”,„vengas”],[„él / ella”,„venga”],[„nosotros”,„vengamos”],[„ellos”,„vengan”]]
+S|Quiero que vengas|Ha mástól akar valamit, kötőmódot használ.|„Quiero venir.” (Én akarok jönni.) „Quiero que vengas.” (Azt akarom, hogy te gyere.) „Espero que estés bien.” (Remélem, jól vagy.)|„Mi madre quiere que yo ___ (estudiar) más.”
+v|„Mi madre quiere que yo ___ más.”|estudie;estudio;estudiar
+c|Főnévi igenév vagy kötőmód?|főnévi igenév:Quiero ir al cine.,Espero aprobar.;kötőmód:Quiero que vayas al cine.,Espero que apruebes.
+S|Ojalá, es importante que|Kívánságot és értékelést mond.|„¡Ojalá haga sol!” (Bárcsak sütne a nap!) „Es importante que descanses.” (Fontos, hogy pihenj.)|Mit kívánsz holnapra? „¡Ojalá …!”
+v|„¡Ojalá ___ buen tiempo mañana!”|haga;hace;hacer
+e|Es importante;que;bebas;mucha agua.
+@t3
+S|Si llueve, me quedaré en casa|Valós feltételt mond: si + jelen idő, a másik fele jövő idő.|„Si llueve, me quedaré en casa.” (Ha esik, otthon maradok.) A si után nem állhat jövő idő!|„Si ___ (estudiar, tú), aprobarás.”
+v|„Si ___ mañana, no iremos a la playa.”|llueve;lloverá;llover
+p|Si estudias,=aprobarás el examen.;Si llueve,=nos quedaremos en casa.;Si tienes hambre,=te haré un bocadillo.
+S|Si tuviera dinero, viajaría|Nem valós feltételt mond: si + tuviera, a másik fele -ría.|tener → tuviera, ser → fuera, poder → pudiera. „Si tuviera dinero, viajaría.” (Ha lenne pénzem, utaznék.)|„Si ___ (ser, yo) invisible…”
+p|tener=tuviera;ser=fuera;poder=pudiera;hacer=hiciera
+v|„Si tuviera tiempo, ___ más.”|leería;leeré;leo
+S|¿Real o irreal?|Megkülönbözteti a két feltételt.|Lehetséges: „Si tengo tiempo, te llamaré.” Képzelet: „Si tuviera alas, volaría.” (Ha lenne szárnyam, repülnék.)|¿Qué harías si fueras invisible?
+c|¿Real o irreal?|real:Si hace sol, iremos al parque.,Si tengo tiempo, te llamaré.;irreal:Si tuviera alas, volaría.,Si fuera rico, viajaría más.
+e|Si;fuera;rico,;viajaría;por el mundo.
+@t4
+S|Aprobar, suspender, objetivo|Megnevezi a továbbtanulás szavait.|el instituto középiskola, aprobar sikeresen vizsgázni, suspender megbukni, las notas jegyek, el objetivo cél, la solicitud jelentkezés.|Mit jelent: „aprobar un examen”?
+p|aprobar=sikeresen vizsgázni;suspender=megbukni;el objetivo=cél;la solicitud=jelentkezés
+v|Az „aprobar” ellentéte:|suspender;estudiar;decidir
+S|No sé si…|Függő kérdést alkot.|„¿Viene Ana?” → „No sé si viene.” (Nem tudom, jön-e.) „¿Cuándo es?” → „¿Sabes cuándo es el examen?” A kérdőszón itt is ékezet van.|„¿Tiene tiempo?” → „No sé …”
+e|¿Sabes;cuándo;es;el examen?
+v|„No sé ___ aprobaré.”|si;que;porque
+S|No creo que sea fácil|Kétséget kötőmóddal, célt para-val fejez ki.|„Creo que es fácil.” – „No creo que sea fácil.” Cél: „Estudio para aprobar.” „Te ayudo para que apruebes.”|„No creo que el examen ___ (ser) fácil.”
+v|„No creo que el examen ___ difícil.”|sea;es;será
+b|A: ¿Qué quieres hacer después del colegio? – B: Quiero ir al instituto y aprender idiomas. (jó) / Ayer soy instituto. / Hace mucho viento.
+@t5
+S|Novela, argumento, papel|Megnevezi a könyv és a film részeit.|la novela regény, el argumento cselekmény, el actor színész, el papel szerep, el estreno bemutató, el público közönség.|Mit jelent egy filmnél: „el argumento”?
+p|el argumento=cselekmény;el papel=szerep;el estreno=bemutató;el público=közönség
+v|„La película no es aburrida, es ___.”|emocionante;cansada;fría
+S|Creo que – No creo que|Állító véleménynél kijelentő mód, tagadónál kötőmód.|„Creo que la novela es buena.” „No creo que la película sea buena.”|„No creo que la película ___ (ser) aburrida.”
+v|„No creo que la película ___ aburrida.”|sea;es;está
+c|es vagy sea?|es:Creo que … buena.,Me parece que … larga.;sea:No creo que … buena.,No me parece que … larga.
+S|Lo mejor es el final|A lo + melléknév szerkezettel értékel és ajánl.|„Lo mejor es el final.” (A legjobb a vége.) „Te la recomiendo.” (Ajánlom neked.)|¿Qué es lo mejor de tu libro favorito?
+e|Lo;mejor;de la película;es;el final.
+o|He leído una novela nueva.;La historia pasa en Madrid.;La protagonista es una chica valiente.;Te la recomiendo porque es emocionante.
+@t6
+S|Currículum, puesto, puntual|Megnevezi a munka világának szavait.|las prácticas szakmai gyakorlat, el currículum önéletrajz, el puesto állás, puntual pontos, responsable felelősségteljes, el sueldo fizetés.|Mit jelent: „puntual”?
+p|el currículum=önéletrajz;el puesto=állás;puntual=pontos;el sueldo=fizetés
+v|Aki mindig időben érkezik, az …|puntual;aburrido;caro
+S|Usted|Következetesen magáz.|Az usted után az ige olyan, mint az él/ella után: „¿Tiene un momento?” „Gracias por su ayuda.” (Köszönöm a segítségét.)|A főnöködtől kérdezel. „¿Tienes tiempo?” vagy „¿Tiene tiempo?”
+c|¿A quién se lo dices?|al jefe:¿Tiene un momento?,Gracias por su ayuda.;a un amigo:¿Tienes un momento?,Gracias por tu ayuda.
+v|Így kezdődik egy hivatalos levél:|Estimada señora López:;¡Hola, guapa!;¿Qué tal, López?
+S|Una carta formal|Bemutatkozik egy hivatalos levélben.|„Me llamo Anna Kis. Estoy interesada en las prácticas.” (Érdekel a gyakorlat.) Fiú: interesado. A végén: „Le saluda atentamente”.|¿Cuáles son tus puntos fuertes? (erősségek)
+o|Estimado señor García:;Estoy interesada en las prácticas de su empresa.;Soy puntual y responsable.;Le saluda atentamente, Anna Kis
+b|A: ¿Por qué quiere hacer prácticas aquí? – B: Porque me interesa la tecnología. (jó) / Porque usted se llama jefe. / A las nueve.
+@t7
+S|Problema, solución, consejo|Megnevezi a gond és a segítség szavait.|la solución megoldás, el consejo tanács, preocuparse aggódni, intentar megpróbálni, el apoyo támogatás. Figyeld: el problema – a-ra végződik, mégis hímnemű!|el problema vagy la problema?
+p|la solución=megoldás;el consejo=tanács;intentar=megpróbálni;el apoyo=támogatás
+v|„No te preocupes.” =|Ne aggódj!;Ne siess!;Ne beszélj!
+S|Deberías, podrías|Tanácsot ad.|„Deberías dormir más.” (Többet kellene aludnod.) „Podrías hablar con tu profesora.” (Beszélhetnél a tanárnőddel.)|Un amigo siempre está cansado. ¿Qué le dices?
+e|Deberías;hablar;con;tu profesora.
+v|„Siempre estoy cansado.” – „___ acostarte antes.”|Deberías;Debo;Deben
+S|Te recomiendo que…|Együttérez, és kötőmóddal javasol.|„Lo siento mucho.” „Te recomiendo que hables con él.” (Azt ajánlom, beszélj vele.) „Entiendo cómo te sientes.” (Értem, mit érzel.)|„Te recomiendo que ___ (descansar).”
+v|„Te recomiendo que ___ con él.”|hables;hablas;hablar
+b|A: He discutido con mi mejor amigo. – B: Lo siento mucho. Te recomiendo que hables con él. (jó) / Discutir es verde. / Son las cuatro y media.
+@t8
+S|Siglo, conmemorar, antepasado|Megnevezi a történelem és az ünnepek szavait.|el siglo évszázad, la independencia függetlenség, conmemorar megemlékezni, el antepasado ős. Mexikóban novemberben van az El Día de Muertos.|¿En qué país se celebra el Día de Muertos?
+p|el siglo=évszázad;la independencia=függetlenség;conmemorar=megemlékezni;el antepasado=ős
+v|Mivel dobálják meg egymást a La Tomatina ünnepén?|paradicsommal;naranccsal;virággal
+S|Fue construida, se celebró|Múlt idejű szenvedő és se-szerkezetet használ.|„La Alhambra fue construida en la Edad Media.” (A középkorban épült.) „La fiesta se celebró en la plaza.” (A téren ünnepeltek.)|„La catedral ___ construida en el siglo XIII.”
+v|„La catedral ___ construida en el siglo XIII.”|fue;ha;tuvo
+e|La Alhambra;fue;construida;en;la Edad Media.
+S|Cuando vaya a España…|Jövőre utaló cuando után kötőmódot használ.|Mindig: „Cuando llega el verano, voy a la playa.” Majd egyszer: „Cuando llegue el verano, iré a la playa.”|„Cuando ___ (ir, yo) a España, visitaré Granada.”
+v|„Cuando ___ a España, visitaré Granada.”|vaya;voy;iré
+szovegertes|mondatok: „El Día de Muertos se celebra en México a principios de noviembre.” „Las familias ponen flores, velas y fotos en un altar.” „Así recuerdan con alegría a sus antepasados.”; kérdés: „¿Qué ponen las familias en el altar?”
+@t9
+S|Itinerario, alojamiento, reservar|Megnevezi az utazás szavait.|el itinerario útiterv, reservar lefoglalni, el alojamiento szállás, el pasaporte útlevél, recomendable ajánlott, la vuelta visszaút.|Mit jelent: „reservar”?
+p|reservar=lefoglalni;el alojamiento=szállás;el pasaporte=útlevél;la vuelta=visszaút
+o|Primero elijo el destino.;Luego reservo el alojamiento.;Después hago la maleta.;Por último salgo de viaje.
+S|Por, para, hasta|Megkülönbözteti a három elöljárót.|para = cél, valakinek: „Es para ti.” (Neked van.) por = útvonal, ok: „Viajamos por Francia.” (Franciaországon át) hasta = -ig: „hasta el domingo”.|„Este regalo es ___ ti.”
+c|por vagy para?|por:Paseamos … la ciudad.,Gracias … todo.;para:Este regalo es … ti.,Estudio … aprobar.
+v|„Nos quedamos aquí ___ el domingo.” (vasárnapig)|hasta;para;por
+S|Además, sin embargo|Összefüggően beszámol, kötőelemekkel.|„Al principio llovió mucho. Sin embargo, el viaje fue genial. Además, conocimos a gente simpática.” (Mégis… Ráadásul…)|Cuenta un viaje en tres frases.
+p|sin embargo=mégis, azonban;además=ráadásul;por eso=ezért;al final=végül
+szovegertes|mondatok: „Al principio nuestro tren llegó con dos horas de retraso.” „Sin embargo, pudimos visitar el museo.” „Además, conocimos a gente muy simpática.”; kérdés: „¿Qué problema hubo al principio?”

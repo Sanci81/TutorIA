@@ -177,6 +177,10 @@
      "feladat_mit": "jel: „-”, a: 10, b: 4 (6)",
      "gyakorlo": [
       {
+       "feladat": "koord",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"koord\", \"kor\": 4}"
+      },
+      {
        "feladat": "diagram",
        "feladat_mit": "cim: „Eladott fagyi”, adatok: [[„H”,20],[„K”,35],[„Sz”,25]]."
       },
@@ -463,9 +467,13 @@
      "epul": [],
      "pelda": "A tükörkép ugyanolyan messze van a tengelytől, csak a túloldalon.",
      "kerdes": "Ha egy pont 3 cm-re van a tengelytől, milyen messze van a tükörképétől?",
-     "feladat": "szam",
-     "feladat_mit": "jel: „*”, a: 3, b: 2 (6)",
+     "feladat": "mozgat",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"mozgat\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "jel: „*”, a: 3, b: 2 (6)"
+      },
       {
        "feladat": "tukor",
        "feladat_mit": "—"
@@ -487,6 +495,10 @@
      "feladat": "szam",
      "feladat_mit": "muvelet: „a téglalap szimmetriatengelyei” (2)",
      "gyakorlo": [
+      {
+       "feladat": "mozgat",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"mozgat\", \"kor\": 4}"
+      },
       {
        "feladat": "valaszt",
        "feladat_mit": "Kérdés: „Hány szimmetriatengelye van a szabályos háromszögnek?” Opciók: [„3”, „1”, „6”]."
@@ -653,6 +665,10 @@
      "feladat_mit": "muvelet: „8 + 5 + 7” (20)",
      "gyakorlo": [
       {
+       "feladat": "kordiagram",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"kordiagram\"}"
+      },
+      {
        "feladat": "tablazat",
        "feladat_mit": "fejlec: [„Sport”,„Fő”], ertekek: [[„foci”,8],[„kosár”,5],[„úszás”,7]]."
       },
@@ -673,6 +689,10 @@
      "feladat": "diagram",
      "feladat_mit": "cim: „Kedvenc sport”, adatok: [[„⚽”,8],[„🏀”,5],[„🏊”,7]].",
      "gyakorlo": [
+      {
+       "feladat": "kordiagram",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"kordiagram\"}"
+      },
       {
        "feladat": "diagram",
        "feladat_mit": "cim: „Iskolába jutás”, adatok: [[„🚶”,12],[„🚌”,9],[„🚗”,4]]."

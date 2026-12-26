@@ -407,6 +407,10 @@
      "feladat_mit": "Kérdés: „Legnagyobb nagytájunk:” Opciók: [„Alföld”, „Kisalföld”, „Északi-középhegység”].",
      "gyakorlo": [
       {
+       "feladat": "vakterkep",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"vakterkep\", \"terkep\": \"magyar\", \"kor\": 6}"
+      },
+      {
        "feladat": "parosit",
        "feladat_mit": "Párok: [ [„Kékes”, „Mátra”], [„Balaton”, „Dunántúl”], [„Hortobágy”, „Alföld”] ]."
       },
@@ -424,9 +428,13 @@
      ],
      "pelda": "Duna, Tisza, Dráva, Rába; Balaton, Velencei-tó, Fertő.",
      "kerdes": "Melyik folyó szeli ketté Budapestet?",
-     "feladat": "valaszt",
-     "feladat_mit": "Kérdés: „Budapesten átfolyik:” Opciók: [„Duna”, „Tisza”, „Rába”].",
+     "feladat": "vakterkep",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"vakterkep\", \"terkep\": \"magyar\", \"csak\": \"viz\", \"kor\": 6}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Budapesten átfolyik:” Opciók: [„Duna”, „Tisza”, „Rába”]."
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "Csoportok: [„folyó”, „tó”], elemek: Tisza, Balaton, Dráva, Velencei-tó, Rába, Fertő."
@@ -445,9 +453,13 @@
      ],
      "pelda": "Debrecen (Alföld, kelet), Szeged (a Tisza mentén), Pécs (Mecsek), Győr (Kisalföld).",
      "kerdes": "Melyik város van a Mecsek lábánál?",
-     "feladat": "valaszt",
-     "feladat_mit": "Kérdés: „A Mecsek lábánál:” Opciók: [„Pécs”, „Győr”, „Debrecen”].",
+     "feladat": "vakterkep",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"vakterkep\", \"terkep\": \"magyar\", \"csak\": \"varos\", \"kor\": 6}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „A Mecsek lábánál:” Opciók: [„Pécs”, „Győr”, „Debrecen”]."
+      },
       {
        "feladat": "parosit",
        "feladat_mit": "Párok: [ [„Szeged”, „Tisza”], [„Győr”, „Kisalföld”], [„Pécs”, „Mecsek”] ]."
@@ -552,6 +564,10 @@
      "feladat": "parosit",
      "feladat_mit": "Párok: [ [„gyökér”, „vízfelvétel”], [„szár”, „szállítás”], [„levél”, „táplálékkészítés”], [„virág”, „szaporodás”] ].",
      "gyakorlo": [
+      {
+       "feladat": "viragresz",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"viragresz\", \"kor\": 6}"
+      },
       {
        "feladat": "valaszt",
        "feladat_mit": "Kérdés: „Melyik rész szívja fel a vizet?” Opciók: [„gyökér”, „virág”, „termés”]."

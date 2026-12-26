@@ -61,6 +61,10 @@
      "feladat_mit": "muvelet: «300 : 4» (75)",
      "gyakorlo": [
       {
+       "feladat": "kordiagram",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"kordiagram\"}"
+      },
+      {
        "feladat": "parosit",
        "feladat_mit": "Pares: [[«50 %», «1/2»], [«25 %», «1/4»], [«10 %», «1/10»]]."
       },
@@ -186,6 +190,10 @@
      "gyakorlo": [
       {
        "feladat": "aranyos",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"aranyos\", \"kor\": 4}"
+      },
+      {
+       "feladat": "aranyos",
        "feladat_mit": "kor: 4."
       },
       {
@@ -205,6 +213,10 @@
      "feladat": "szam",
      "feladat_mit": "muvelet: «80 × 15 : 100» (12)",
      "gyakorlo": [
+      {
+       "feladat": "kordiagram",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"kordiagram\"}"
+      },
       {
        "feladat": "szam",
        "feladat_mit": "muvelet: «20 % de 450» (90)"
@@ -369,6 +381,10 @@
      "feladat_mit": "muvelet: «3²» (9)",
      "gyakorlo": [
       {
+       "feladat": "mozgat",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"mozgat\", \"kor\": 4}"
+      },
+      {
        "feladat": "valaszt",
        "feladat_mit": "Pregunta: «Ampliamos un cuadrado de lado 2 al doble. ¿Área nueva?» Opciones: [«16», «8», «4»]."
       },
@@ -422,9 +438,13 @@
      "epul": [],
      "pelda": "Un giro de 90° gira la figura; la traslación solo la desplaza.",
      "kerdes": "¿Cuántos grados gira el minutero en 15 minutos?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: «360 : 4» (90)",
+     "feladat": "mozgat",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"mozgat\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «360 : 4» (90)"
+      },
       {
        "feladat": "tukor",
        "feladat_mit": "—"
@@ -548,6 +568,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Pregunta: «Eje vertical desde 90: ¿qué pasa?» Opciones: [«exagera las diferencias», «no pasa nada»].",
      "gyakorlo": [
+      {
+       "feladat": "kordiagram",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"kordiagram\"}"
+      },
       {
        "feladat": "igazhamis",
        "feladat_mit": "afirmaciones: un eje que no empieza en 0 puede exagerar diferencias (verdadero)."

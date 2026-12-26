@@ -1,0 +1,312 @@
+#1
+@t0
+S|¿Por qué calentamos?|Dice que el calentamiento prepara el cuerpo.|El gato se estira antes de saltar. Nosotros también: primero brazos en círculo, luego correr.|¿Qué haces primero en Educación Física?
+o|caminar despacio;mover los brazos en círculo;correr y jugar
+i|Después de calentar es más fácil moverse+;Calentar es solo para mayores-;Empezamos despacio+
+S|Agua, fruta y descanso|Distingue hábitos que ayudan y hábitos que no.|Después de correr, el cuerpo pide agua. ¡Y por la noche pide dormir!|¿Qué bebes después de correr?
+c|¿Le va bien a tu cuerpo?|sí:beber agua,comer fruta,dormir bien;no:solo dulces,estar sentado todo el día
+v|¿Qué bebemos después de correr?|agua;café;nada
+@t1
+S|Preparo mi ropa|Elige ropa y calzado para hacer deporte.|Con botas de agua no se corre bien. Con zapatillas atadas, ¡a volar!|¿Sabes atarte los cordones?
+c|¿Qué me pongo para correr?|sí:zapatillas,camiseta,pantalón corto;no:chanclas,abrigo largo
+o|me pongo la ropa de deporte;me ato los cordones;caliento;juego
+S|Cuido el material|Sabe recoger y compartir el material.|Las pelotas viven en su caja. Si las dejamos en el suelo, alguien tropieza.|¿Quién guarda las pelotas en tu clase?
+i|Al terminar, recogemos las pelotas+;Comparto el aro con mis compañeros+;Puedo tirar las raquetas al suelo-
+v|¿Por qué recogemos las pelotas?|para que nadie tropiece;para esconderlas;porque pesan
+@t2
+S|Correr, saltar, lanzar|Nombra los movimientos básicos.|La rana salta, el caballo corre y el cangrejo va de lado. ¿A quién imitas?|¿Qué animal sabes imitar?
+p|correr=como el caballo;saltar=como la rana;reptar=como la serpiente;ir de lado=como el cangrejo
+v|¿Qué animal salta con las dos patas a la vez?|la rana;el caracol;el pez
+S|Me muevo por el espacio|Usa delante, detrás, dentro y fuera.|El aro es mi casa: salto dentro, salto fuera. ¡Sin pisar el borde!|¿Estás ahora dentro o fuera de clase?
+c|¿Dónde está?|dentro del aro:piso el centro,mi casa;fuera del aro:piso el patio,alrededor
+v|Salto y caigo en el centro del aro. ¿Dónde estoy?|dentro;fuera;debajo
+S|Mantengo el equilibrio|Sabe que abrir los brazos ayuda a no caerse.|El equilibrista abre los brazos. Prueba sobre una línea del suelo.|¿Cuántos segundos aguantas con un pie?
+v|¿Qué ayuda a mantener el equilibrio?|abrir los brazos;cerrar los ojos;correr
+i|Miro hacia delante+;Me muevo despacio+;Empujo a los demás-
+@t3
+S|Juegos de siempre|Conoce la rayuela, el escondite y el pilla-pilla.|Tu abuela también jugaba a la rayuela. Solo hacen falta una tiza y una piedra.|¿A qué juegas en el recreo?
+p|rayuela=saltamos por casillas;escondite=nos escondemos;comba=saltamos una cuerda
+v|¿Qué necesito para la rayuela?|una tiza y una piedra;una raqueta;un balón
+S|Bailamos|Sigue el ritmo con el cuerpo.|El tambor suena lento: pasos lentos. Suena rápido: ¡pasos rápidos!|¿Qué música te hace bailar?
+c|¿Cómo me muevo?|música lenta:pasos suaves,giro despacio;música rápida:saltos,palmas rápidas
+i|Escucho la música y sigo el ritmo+;Todos podemos bailar+;Si alguien se equivoca, me río de él-
+@t4
+S|Jugamos al aire libre|Elige ropa y protección según el tiempo.|En verano, gorra y crema. En invierno, abrigo y guantes. ¡Y a jugar!|¿Qué llevas en verano al parque?
+c|¿Cuándo lo uso?|en verano:gorra,crema solar;en invierno:guantes,bufanda
+v|Hace mucho sol. ¿Qué me pongo?|una gorra;unos guantes;una bufanda
+S|Cuidamos el parque|Sabe cómo se cuida el entorno al jugar.|El parque es de todos. Si dejo basura en el suelo, un pájaro puede hacerse daño.|¿Dónde tiras la basura en el parque?
+i|Llevo la basura a la papelera+;Arranco las flores para jugar-;Camino por el camino+
+v|¿Dónde va la botella de plástico vacía?|al contenedor amarillo;al río;debajo del banco
+#2
+@t0
+S|¿Por qué calentamos?|Dice que el calentamiento prepara el cuerpo.|El gato se estira antes de saltar. Nosotros también: primero brazos en círculo, luego correr.|¿Qué haces primero en Educación Física?
+o|caminar despacio;mover los brazos en círculo;correr y jugar
+i|Después de calentar es más fácil moverse+;Calentar es solo para mayores-;Empezamos despacio+
+S|Agua, fruta y descanso|Distingue hábitos que ayudan y hábitos que no.|Después de correr, el cuerpo pide agua. ¡Y por la noche pide dormir!|¿Qué bebes después de correr?
+c|¿Le va bien a tu cuerpo?|sí:beber agua,comer fruta,dormir bien;no:solo dulces,estar sentado todo el día
+v|¿Qué bebemos después de correr?|agua;café;nada
+@t1
+S|Preparo mi ropa|Elige ropa y calzado para hacer deporte.|Con botas de agua no se corre bien. Con zapatillas atadas, ¡a volar!|¿Sabes atarte los cordones?
+c|¿Qué me pongo para correr?|sí:zapatillas,camiseta,pantalón corto;no:chanclas,abrigo largo
+o|me pongo la ropa de deporte;me ato los cordones;caliento;juego
+S|Cuido el material|Sabe recoger y compartir el material.|Las pelotas viven en su caja. Si las dejamos en el suelo, alguien tropieza.|¿Quién guarda las pelotas en tu clase?
+i|Al terminar, recogemos las pelotas+;Comparto el aro con mis compañeros+;Puedo tirar las raquetas al suelo-
+v|¿Por qué recogemos las pelotas?|para que nadie tropiece;para esconderlas;porque pesan
+@t2
+S|Correr, saltar, lanzar|Nombra los movimientos básicos.|La rana salta, el caballo corre y el cangrejo va de lado. ¿A quién imitas?|¿Qué animal sabes imitar?
+p|correr=como el caballo;saltar=como la rana;reptar=como la serpiente;ir de lado=como el cangrejo
+v|¿Qué animal salta con las dos patas a la vez?|la rana;el caracol;el pez
+S|Me muevo por el espacio|Usa delante, detrás, dentro y fuera.|El aro es mi casa: salto dentro, salto fuera. ¡Sin pisar el borde!|¿Estás ahora dentro o fuera de clase?
+c|¿Dónde está?|dentro del aro:piso el centro,mi casa;fuera del aro:piso el patio,alrededor
+v|Salto y caigo en el centro del aro. ¿Dónde estoy?|dentro;fuera;debajo
+S|Mantengo el equilibrio|Sabe que abrir los brazos ayuda a no caerse.|El equilibrista abre los brazos. Prueba sobre una línea del suelo.|¿Cuántos segundos aguantas con un pie?
+v|¿Qué ayuda a mantener el equilibrio?|abrir los brazos;cerrar los ojos;correr
+i|Miro hacia delante+;Me muevo despacio+;Empujo a los demás-
+@t3
+S|Juegos de siempre|Conoce la rayuela, el escondite y el pilla-pilla.|Tu abuela también jugaba a la rayuela. Solo hacen falta una tiza y una piedra.|¿A qué juegas en el recreo?
+p|rayuela=saltamos por casillas;escondite=nos escondemos;comba=saltamos una cuerda
+v|¿Qué necesito para la rayuela?|una tiza y una piedra;una raqueta;un balón
+S|Bailamos|Sigue el ritmo con el cuerpo.|El tambor suena lento: pasos lentos. Suena rápido: ¡pasos rápidos!|¿Qué música te hace bailar?
+c|¿Cómo me muevo?|música lenta:pasos suaves,giro despacio;música rápida:saltos,palmas rápidas
+i|Escucho la música y sigo el ritmo+;Todos podemos bailar+;Si alguien se equivoca, me río de él-
+@t4
+S|Jugamos al aire libre|Elige ropa y protección según el tiempo.|En verano, gorra y crema. En invierno, abrigo y guantes. ¡Y a jugar!|¿Qué llevas en verano al parque?
+c|¿Cuándo lo uso?|en verano:gorra,crema solar;en invierno:guantes,bufanda
+v|Hace mucho sol. ¿Qué me pongo?|una gorra;unos guantes;una bufanda
+S|Cuidamos el parque|Sabe cómo se cuida el entorno al jugar.|El parque es de todos. Si dejo basura en el suelo, un pájaro puede hacerse daño.|¿Dónde tiras la basura en el parque?
+i|Llevo la basura a la papelera+;Arranco las flores para jugar-;Camino por el camino+
+v|¿Dónde va la botella de plástico vacía?|al contenedor amarillo;al río;debajo del banco
+#3
+@t0
+S|El corazón late más rápido|Explica qué pasa en el cuerpo al correr.|Ponte la mano en el pecho antes y después de correr. ¡Menudo tambor!|¿Cuándo late más rápido tu corazón?
+i|Al correr, el corazón late más rápido+;Al descansar, vuelve a la calma+;El corazón solo late cuando corro-
+o|estoy en reposo;corro;el corazón late rápido;descanso y me calmo
+S|Una hora al día|Conoce la recomendación de moverse unos 60 minutos al día.|Ir andando al cole, el recreo y la bici de la tarde: ¡ya casi tienes tu hora!|¿Cuántos minutos te has movido hoy?
+v|¿Cuánto tiempo recomienda la OMS moverse al día, de media, a los niños?|60 minutos;5 minutos;6 horas
+c|¿Cuenta como moverse?|sí:ir andando al cole,montar en bici,bailar;no:ver la tele,dormir la siesta
+S|Postura e higiene|Distingue una buena postura y la higiene después del deporte.|La mochila, en los dos hombros. Y después de sudar, ducha y camiseta limpia.|¿Cómo llevas la mochila?
+v|¿Cómo se lleva la mochila?|en los dos hombros;en un hombro;arrastrando
+i|Después de sudar me ducho+;Me cambio de camiseta+;Sentarse encorvado es bueno para la espalda-
+@t1
+S|Calentamiento y vuelta a la calma|Ordena las partes de una sesión.|Una sesión es como un cuento: principio, aventura y final tranquilo.|¿Qué haces al final de la clase?
+o|calentamiento;juego principal;vuelta a la calma;guardar el material
+c|¿En qué momento?|al principio:trote suave,mover las articulaciones;al final:estirar despacio,respirar hondo
+S|Me organizo con el grupo|Reparte tareas y respeta los turnos.|Lucía marca, Leo cuenta y Ana arbitra. En la siguiente ronda, cambiamos.|¿Qué papel te gusta más?
+i|Todos cambiamos de papel+;Solo juegan los que ganan-;Espero mi turno+
+v|Hay una pelota y cuatro niños. ¿Qué hacemos?|nos turnamos;se la queda uno;nos vamos
+S|Seguridad|Reconoce situaciones seguras y peligrosas.|La colchoneta debajo de la espaldera no es para dormir: es para caer sin daño.|¿Qué miras antes de saltar?
+c|¿Es seguro?|seguro:colchoneta debajo,cordones atados;peligroso:suelo mojado,empujar en la escalera
+v|¿Qué hago antes de lanzar la pelota?|miro que no haya nadie delante;cierro los ojos;lanzo deprisa
+@t2
+S|Botar, pasar, lanzar|Distingue acciones con el balón.|En baloncesto avanzo botando. Si veo a una compañera sola, ¡se la paso!|¿Cuándo pasas el balón?
+p|botar=avanzo con el balón;pasar=se lo doy a un compañero;lanzar=intento meter canasta
+v|En baloncesto, ¿cómo avanzo con el balón?|botando;con el balón bajo el brazo;con el pie
+S|Atacar y defender|Sabe qué hace cada equipo con y sin balón.|Con balón atacamos; sin balón defendemos. ¡Y cambia en un segundo!|¿Prefieres atacar o defender?
+c|¿Atacar o defender?|atacar:busco un sitio libre,pido el pase;defender:tapo a un rival,protejo la portería
+o|recuperamos el balón;miro quién está libre;paso;corro a otro sitio
+S|El salto de longitud|Ordena las fases del salto.|Carrera, batida, vuelo y caída: cuatro partes, como un trampolín.|¿Con qué pie saltas mejor?
+o|carrera;batida;vuelo;caída
+v|¿Con cuántos pies se salta en el salto de longitud?|con uno;con dos;con ninguno
+@t3
+S|Juegos populares|Conoce juegos populares de distintos lugares.|En muchos pueblos se juega a la petanca, a los bolos o a las chapas. ¡Pregunta a tus abuelos!|¿Qué juego te ha enseñado un mayor?
+p|petanca=bolas cerca de una pequeña;bolos=tirar los palos con una bola;pelota vasca=golpear contra un frontón
+v|¿En qué juego golpeamos la pelota contra un frontón?|pelota vasca;bolos;petanca
+S|Bailes tradicionales|Relaciona un baile con su lugar.|La jota se baila dando saltitos y con castañuelas. La sardana, en corro y de la mano.|¿Qué baile hay en tu fiesta?
+p|sardana=Cataluña;sevillanas=Andalucía;jota=Aragón y otras tierras;muñeira=Galicia
+i|La sardana se baila en corro+;Las sevillanas son de Galicia-;Cada tierra tiene sus bailes+
+S|Todos jugamos|Rechaza los estereotipos en el deporte.|Alexia Putellas ganó dos Balones de Oro. El fútbol es de quien lo quiera jugar.|¿Qué deporte te gustaría probar?
+i|Las chicas y los chicos pueden hacer cualquier deporte+;El ballet es solo para chicas-;Adaptamos el juego para que jueguen todos+
+v|Un compañero va en silla de ruedas. ¿Qué hacemos?|adaptamos las reglas para jugar juntos;jugamos sin él;le decimos que mire
+@t4
+S|Moverse por la ciudad|Conoce normas para ir a pie y en bici.|Casco puesto, luces y por el carril bici. ¡Y en el paso de peatones, me bajo!|¿Vas en bici al cole?
+i|Llevo el casco abrochado+;De noche llevo luces+;Voy en bici con auriculares-
+v|¿Por dónde va la bici si hay carril bici?|por el carril bici;por la acera;por el medio de la carretera
+S|Excursión a la naturaleza|Prepara lo necesario y respeta el entorno.|Agua, gorra, calzado cómodo y una bolsa para la basura. ¡Todo listo!|¿Qué ruta conoces cerca?
+c|¿Lo meto en la mochila?|sí:agua,gorra,bolsa para la basura;no:zapatos nuevos de fiesta,la consola
+i|Me traigo mi basura a casa+;Doy patatas fritas a los animales salvajes-;Sigo el camino marcado+
+#4
+@t0
+S|El corazón late más rápido|Explica qué pasa en el cuerpo al correr.|Ponte la mano en el pecho antes y después de correr. ¡Menudo tambor!|¿Cuándo late más rápido tu corazón?
+i|Al correr, el corazón late más rápido+;Al descansar, vuelve a la calma+;El corazón solo late cuando corro-
+o|estoy en reposo;corro;el corazón late rápido;descanso y me calmo
+S|Una hora al día|Conoce la recomendación de moverse unos 60 minutos al día.|Ir andando al cole, el recreo y la bici de la tarde: ¡ya casi tienes tu hora!|¿Cuántos minutos te has movido hoy?
+v|¿Cuánto tiempo recomienda la OMS moverse al día, de media, a los niños?|60 minutos;5 minutos;6 horas
+c|¿Cuenta como moverse?|sí:ir andando al cole,montar en bici,bailar;no:ver la tele,dormir la siesta
+S|Postura e higiene|Distingue una buena postura y la higiene después del deporte.|La mochila, en los dos hombros. Y después de sudar, ducha y camiseta limpia.|¿Cómo llevas la mochila?
+v|¿Cómo se lleva la mochila?|en los dos hombros;en un hombro;arrastrando
+i|Después de sudar me ducho+;Me cambio de camiseta+;Sentarse encorvado es bueno para la espalda-
+@t1
+S|Calentamiento y vuelta a la calma|Ordena las partes de una sesión.|Una sesión es como un cuento: principio, aventura y final tranquilo.|¿Qué haces al final de la clase?
+o|calentamiento;juego principal;vuelta a la calma;guardar el material
+c|¿En qué momento?|al principio:trote suave,mover las articulaciones;al final:estirar despacio,respirar hondo
+S|Me organizo con el grupo|Reparte tareas y respeta los turnos.|Lucía marca, Leo cuenta y Ana arbitra. En la siguiente ronda, cambiamos.|¿Qué papel te gusta más?
+i|Todos cambiamos de papel+;Solo juegan los que ganan-;Espero mi turno+
+v|Hay una pelota y cuatro niños. ¿Qué hacemos?|nos turnamos;se la queda uno;nos vamos
+S|Seguridad|Reconoce situaciones seguras y peligrosas.|La colchoneta debajo de la espaldera no es para dormir: es para caer sin daño.|¿Qué miras antes de saltar?
+c|¿Es seguro?|seguro:colchoneta debajo,cordones atados;peligroso:suelo mojado,empujar en la escalera
+v|¿Qué hago antes de lanzar la pelota?|miro que no haya nadie delante;cierro los ojos;lanzo deprisa
+@t2
+S|Botar, pasar, lanzar|Distingue acciones con el balón.|En baloncesto avanzo botando. Si veo a una compañera sola, ¡se la paso!|¿Cuándo pasas el balón?
+p|botar=avanzo con el balón;pasar=se lo doy a un compañero;lanzar=intento meter canasta
+v|En baloncesto, ¿cómo avanzo con el balón?|botando;con el balón bajo el brazo;con el pie
+S|Atacar y defender|Sabe qué hace cada equipo con y sin balón.|Con balón atacamos; sin balón defendemos. ¡Y cambia en un segundo!|¿Prefieres atacar o defender?
+c|¿Atacar o defender?|atacar:busco un sitio libre,pido el pase;defender:tapo a un rival,protejo la portería
+o|recuperamos el balón;miro quién está libre;paso;corro a otro sitio
+S|El salto de longitud|Ordena las fases del salto.|Carrera, batida, vuelo y caída: cuatro partes, como un trampolín.|¿Con qué pie saltas mejor?
+o|carrera;batida;vuelo;caída
+v|¿Con cuántos pies se salta en el salto de longitud?|con uno;con dos;con ninguno
+@t3
+S|Juegos populares|Conoce juegos populares de distintos lugares.|En muchos pueblos se juega a la petanca, a los bolos o a las chapas. ¡Pregunta a tus abuelos!|¿Qué juego te ha enseñado un mayor?
+p|petanca=bolas cerca de una pequeña;bolos=tirar los palos con una bola;pelota vasca=golpear contra un frontón
+v|¿En qué juego golpeamos la pelota contra un frontón?|pelota vasca;bolos;petanca
+S|Bailes tradicionales|Relaciona un baile con su lugar.|La jota se baila dando saltitos y con castañuelas. La sardana, en corro y de la mano.|¿Qué baile hay en tu fiesta?
+p|sardana=Cataluña;sevillanas=Andalucía;jota=Aragón y otras tierras;muñeira=Galicia
+i|La sardana se baila en corro+;Las sevillanas son de Galicia-;Cada tierra tiene sus bailes+
+S|Todos jugamos|Rechaza los estereotipos en el deporte.|Alexia Putellas ganó dos Balones de Oro. El fútbol es de quien lo quiera jugar.|¿Qué deporte te gustaría probar?
+i|Las chicas y los chicos pueden hacer cualquier deporte+;El ballet es solo para chicas-;Adaptamos el juego para que jueguen todos+
+v|Un compañero va en silla de ruedas. ¿Qué hacemos?|adaptamos las reglas para jugar juntos;jugamos sin él;le decimos que mire
+@t4
+S|Moverse por la ciudad|Conoce normas para ir a pie y en bici.|Casco puesto, luces y por el carril bici. ¡Y en el paso de peatones, me bajo!|¿Vas en bici al cole?
+i|Llevo el casco abrochado+;De noche llevo luces+;Voy en bici con auriculares-
+v|¿Por dónde va la bici si hay carril bici?|por el carril bici;por la acera;por el medio de la carretera
+S|Excursión a la naturaleza|Prepara lo necesario y respeta el entorno.|Agua, gorra, calzado cómodo y una bolsa para la basura. ¡Todo listo!|¿Qué ruta conoces cerca?
+c|¿Lo meto en la mochila?|sí:agua,gorra,bolsa para la basura;no:zapatos nuevos de fiesta,la consola
+i|Me traigo mi basura a casa+;Doy patatas fritas a los animales salvajes-;Sigo el camino marcado+
+#5
+@t0
+S|Mido mi pulso|Calcula las pulsaciones por minuto a partir de 15 segundos.|He contado 30 latidos en 15 segundos: 30 × 4 = 120 pulsaciones por minuto.|¿Por qué multiplicamos por 4?
+v|Cuentas 25 latidos en 15 segundos. ¿Cuántas pulsaciones por minuto son?|100;25;250
+i|Después de correr el pulso sube+;Se puede medir en la muñeca+;En reposo es cuando más rápido late-
+S|Energía y descanso|Relaciona alimentación, sueño y rendimiento.|El plátano antes del partido ayuda. Dormir poco, no: las piernas pesan más.|¿Cuántas horas duermes?
+c|¿Ayuda a rendir?|ayuda:dormir bien,beber agua,fruta;no ayuda:bebidas energéticas,cena muy pesada
+v|¿Cuántas horas de sueño se recomiendan entre los 6 y los 12 años?|de 9 a 12;de 4 a 5;2
+S|Pantallas y movimiento|Planea equilibrar pantallas y actividad.|Por cada rato largo sentado, una pausa activa: levántate, estira y vuelve.|¿Cuándo haces tu pausa?
+o|me doy cuenta de que llevo mucho sentado;me levanto;estiro y me muevo;vuelvo a la tarea
+i|Moverse mejora el ánimo+;Estar sentado 5 horas seguidas es sano-;Caminar también cuenta+
+@t1
+S|Planifico un entrenamiento|Ordena y justifica las partes de una sesión de 30 minutos.|5 minutos de calentamiento, 20 de parte principal y 5 de vuelta a la calma: ¡30!|¿Qué pondrías en la parte principal?
+v|Sesión de 30 minutos: 5 de calentamiento y 5 de vuelta a la calma. ¿Cuánto dura la parte principal?|20 minutos;30 minutos;10 minutos
+o|calentamiento;parte principal;vuelta a la calma;anotar cómo me he sentido
+S|Capacidades físicas|Distingue resistencia, fuerza, velocidad y flexibilidad.|El maratón pide resistencia; el sprint, velocidad; el espagat, flexibilidad.|¿Cuál es tu punto fuerte?
+p|resistencia=correr 20 minutos;fuerza=hacer flexiones;velocidad=un sprint de 30 metros;flexibilidad=estirar
+c|¿Qué trabajo?|resistencia:nadar un rato largo,ruta en bici;fuerza:trepar la cuerda,sentadillas
+S|Primeros pasos ante una lesión|Sabe pedir ayuda y qué no hacer.|Un tobillo torcido: paro, me siento y aviso a un adulto. Y al 112 si es grave.|¿A quién avisas en el cole?
+o|paro de jugar;aviso a un adulto;frío con un paño, si lo dice el adulto;descanso
+i|En una emergencia llamo al 112+;Si duele, sigo jugando más fuerte-;No muevo a alguien con un golpe fuerte en el cuello+
+@t2
+S|Pienso antes de pasar|Elige la mejor opción en una situación de juego.|Dos rivales me tapan y Sara está sola. La decisión buena es pasar.|¿Qué miras antes de decidir?
+v|Dos rivales te tapan y tu compañera está libre. ¿Qué haces?|le paso el balón;tiro a ciegas;me quedo parado
+o|miro el campo;busco al compañero libre;paso;me muevo a otro espacio
+S|Defensa individual y en zona|Distingue dos formas de defender.|En individual sigo siempre a la misma jugadora. En zona, cuido un trozo del campo.|¿Cuál cansa más?
+p|defensa individual=sigo a un rival;defensa en zona=cuido un espacio;contraataque=robo y ataco rápido
+v|Robáis el balón y atacáis deprisa. ¿Cómo se llama?|contraataque;saque;tiempo muerto
+S|Mejoro mi técnica|Recibe una corrección y la aplica.|“Codo hacia dentro”, dice el entrenador. Pruebo diez tiros: ahora entran siete.|¿Qué consejo te ha ayudado?
+i|Practicar poco a poco mejora la técnica+;Si fallo, es que no valgo-;Un consejo concreto ayuda más que un grito+
+o|observo;pruebo despacio;recibo un consejo;vuelvo a probar
+@t3
+S|Deportes olímpicos y paralímpicos|Conoce el sentido de los Juegos Olímpicos y Paralímpicos.|En 1992 los Juegos fueron en Barcelona. Teresa Perales ha ganado decenas de medallas paralímpicas nadando.|¿Qué deporte olímpico te gusta?
+v|¿En qué ciudad española se celebraron los Juegos Olímpicos de 1992?|Barcelona;Sevilla;Valencia
+i|Los cinco aros olímpicos representan la unión de los continentes+;Los Juegos Paralímpicos son para deportistas con discapacidad+;Los Juegos se celebran todos los meses-
+S|Danza y cultura|Relaciona danzas del mundo con su origen.|El flamenco nació en Andalucía; el tango, en el Río de la Plata; la samba, en Brasil.|¿Qué paso te gustaría aprender?
+p|flamenco=Andalucía;tango=Argentina y Uruguay;samba=Brasil;sirtaki=Grecia
+v|¿Qué baile es de Brasil?|la samba;el tango;la jota
+S|Juego limpio|Aplica el juego limpio en casos reales.|El balón ha salido y la árbitra no lo ha visto. Tú lo dices. Eso vale más que un gol.|¿Lo dirías?
+c|¿Es juego limpio?|sí:reconocer mi falta,ayudar a levantarse;no:perder tiempo a propósito,burlarse del rival
+v|Ganáis 9 a 0. ¿Qué haces?|felicito al rival por su esfuerzo;me burlo;me voy sin saludar
+@t4
+S|Actividad en la naturaleza|Calcula el tiempo de una ruta y prepara el material.|En llano andamos unos 4 km por hora. Una ruta de 8 km: 2 horas, más los descansos.|¿Cuánto tardarías en 12 km?
+v|Andamos 4 km por hora. ¿Cuánto tardamos en 12 km sin parar?|3 horas;4 horas;12 horas
+c|¿Lo reviso antes de salir?|sí:el tiempo,el mapa,el agua;no:la marca de la ropa,el color de la mochila
+S|Deporte sostenible|Propone acciones sostenibles en el deporte.|Cantimplora en lugar de botella, bici en lugar de coche: el planeta también entrena.|¿Qué puedes cambiar tú?
+c|¿Es sostenible?|sí:cantimplora,ir andando al entreno,regalar botas usadas;no:botellas de un solo uso,luces encendidas en el campo vacío
+i|Si las botas ya no me valen, puedo donarlas+;Dejo los envoltorios en el campo-;Compartir coche contamina menos+
+@t5
+S|Conozco mis emociones al competir|Nombra lo que siente al ganar y al perder.|Perder da rabia. Es normal. Respiro, doy la mano y pienso qué mejorar.|¿Qué haces cuando pierdes?
+o|noto que estoy enfadado;respiro hondo;doy la mano al rival;pienso qué puedo mejorar
+i|Sentir nervios antes de competir es normal+;Enfadarse da derecho a insultar-;De una derrota también se aprende+
+S|Mis metas|Se pone una meta pequeña y medible.|No «quiero ser el mejor», sino «voy a aguantar 10 minutos corriendo en marzo».|¿Cuál es tu meta?
+v|¿Qué meta se puede medir?|correr 10 minutos sin parar;ser genial;mejorar algo algún día
+o|elijo una meta;hago un plan;practico;compruebo si lo he logrado
+@t6
+S|Reglas justas|Explica por qué hacen falta reglas y árbitros.|Sin reglas, cada uno contaría los goles a su manera. La regla es la misma para todos.|¿Qué regla cambiarías?
+i|Las reglas son iguales para todos+;Las normas se pueden acordar entre todos+;El capitán puede saltarse las reglas-
+v|¿Para qué sirve una regla?|para que el juego sea justo;para que gane siempre el mismo;para jugar menos
+S|Igualdad en el deporte|Reconoce discriminaciones y propone soluciones.|En clase siempre tenían el balón los mismos tres. Votamos: cada cuatro minutos, cambio.|¿Todos tocan el balón en tu recreo?
+c|¿Es justo?|justo:repartir el tiempo de juego,mezclar los equipos;injusto:elegir siempre a los mismos,excluir por ser chica
+v|Un grupo ocupa siempre todo el patio. ¿Qué propones?|turnos para usar el patio;que mande el más fuerte;no salir al recreo
+@t7
+S|Mi huella al hacer deporte|Compara el impacto de distintas opciones.|Ir en bici al entreno no echa humo. Cuatro coches con un niño cada uno, sí.|¿Cómo vas a entrenar?
+c|¿Contamina?|no echa humo:andar,bici,patinete sin motor;echa humo:coche,moto
+v|Cuatro niños van al mismo entreno en coche. ¿Qué es mejor?|compartir un solo coche;ir cada uno en el suyo;dar una vuelta más larga
+S|Cuido los espacios naturales|Conoce normas básicas en montaña y playa.|«Llévate solo fotos, deja solo huellas»: ni flores arrancadas ni basura.|¿Qué has visto tirado en la playa?
+i|Me llevo mi basura+;Hago fuego en el bosque en verano-;No me salgo del sendero+
+v|¿Qué dejamos en la playa al irnos?|solo las huellas;las botellas;la comida que sobra
+#6
+@t0
+S|Mido mi pulso|Calcula las pulsaciones por minuto a partir de 15 segundos.|He contado 30 latidos en 15 segundos: 30 × 4 = 120 pulsaciones por minuto.|¿Por qué multiplicamos por 4?
+v|Cuentas 25 latidos en 15 segundos. ¿Cuántas pulsaciones por minuto son?|100;25;250
+i|Después de correr el pulso sube+;Se puede medir en la muñeca+;En reposo es cuando más rápido late-
+S|Energía y descanso|Relaciona alimentación, sueño y rendimiento.|El plátano antes del partido ayuda. Dormir poco, no: las piernas pesan más.|¿Cuántas horas duermes?
+c|¿Ayuda a rendir?|ayuda:dormir bien,beber agua,fruta;no ayuda:bebidas energéticas,cena muy pesada
+v|¿Cuántas horas de sueño se recomiendan entre los 6 y los 12 años?|de 9 a 12;de 4 a 5;2
+S|Pantallas y movimiento|Planea equilibrar pantallas y actividad.|Por cada rato largo sentado, una pausa activa: levántate, estira y vuelve.|¿Cuándo haces tu pausa?
+o|me doy cuenta de que llevo mucho sentado;me levanto;estiro y me muevo;vuelvo a la tarea
+i|Moverse mejora el ánimo+;Estar sentado 5 horas seguidas es sano-;Caminar también cuenta+
+@t1
+S|Planifico un entrenamiento|Ordena y justifica las partes de una sesión de 30 minutos.|5 minutos de calentamiento, 20 de parte principal y 5 de vuelta a la calma: ¡30!|¿Qué pondrías en la parte principal?
+v|Sesión de 30 minutos: 5 de calentamiento y 5 de vuelta a la calma. ¿Cuánto dura la parte principal?|20 minutos;30 minutos;10 minutos
+o|calentamiento;parte principal;vuelta a la calma;anotar cómo me he sentido
+S|Capacidades físicas|Distingue resistencia, fuerza, velocidad y flexibilidad.|El maratón pide resistencia; el sprint, velocidad; el espagat, flexibilidad.|¿Cuál es tu punto fuerte?
+p|resistencia=correr 20 minutos;fuerza=hacer flexiones;velocidad=un sprint de 30 metros;flexibilidad=estirar
+c|¿Qué trabajo?|resistencia:nadar un rato largo,ruta en bici;fuerza:trepar la cuerda,sentadillas
+S|Primeros pasos ante una lesión|Sabe pedir ayuda y qué no hacer.|Un tobillo torcido: paro, me siento y aviso a un adulto. Y al 112 si es grave.|¿A quién avisas en el cole?
+o|paro de jugar;aviso a un adulto;frío con un paño, si lo dice el adulto;descanso
+i|En una emergencia llamo al 112+;Si duele, sigo jugando más fuerte-;No muevo a alguien con un golpe fuerte en el cuello+
+@t2
+S|Pienso antes de pasar|Elige la mejor opción en una situación de juego.|Dos rivales me tapan y Sara está sola. La decisión buena es pasar.|¿Qué miras antes de decidir?
+v|Dos rivales te tapan y tu compañera está libre. ¿Qué haces?|le paso el balón;tiro a ciegas;me quedo parado
+o|miro el campo;busco al compañero libre;paso;me muevo a otro espacio
+S|Defensa individual y en zona|Distingue dos formas de defender.|En individual sigo siempre a la misma jugadora. En zona, cuido un trozo del campo.|¿Cuál cansa más?
+p|defensa individual=sigo a un rival;defensa en zona=cuido un espacio;contraataque=robo y ataco rápido
+v|Robáis el balón y atacáis deprisa. ¿Cómo se llama?|contraataque;saque;tiempo muerto
+S|Mejoro mi técnica|Recibe una corrección y la aplica.|“Codo hacia dentro”, dice el entrenador. Pruebo diez tiros: ahora entran siete.|¿Qué consejo te ha ayudado?
+i|Practicar poco a poco mejora la técnica+;Si fallo, es que no valgo-;Un consejo concreto ayuda más que un grito+
+o|observo;pruebo despacio;recibo un consejo;vuelvo a probar
+@t3
+S|Deportes olímpicos y paralímpicos|Conoce el sentido de los Juegos Olímpicos y Paralímpicos.|En 1992 los Juegos fueron en Barcelona. Teresa Perales ha ganado decenas de medallas paralímpicas nadando.|¿Qué deporte olímpico te gusta?
+v|¿En qué ciudad española se celebraron los Juegos Olímpicos de 1992?|Barcelona;Sevilla;Valencia
+i|Los cinco aros olímpicos representan la unión de los continentes+;Los Juegos Paralímpicos son para deportistas con discapacidad+;Los Juegos se celebran todos los meses-
+S|Danza y cultura|Relaciona danzas del mundo con su origen.|El flamenco nació en Andalucía; el tango, en el Río de la Plata; la samba, en Brasil.|¿Qué paso te gustaría aprender?
+p|flamenco=Andalucía;tango=Argentina y Uruguay;samba=Brasil;sirtaki=Grecia
+v|¿Qué baile es de Brasil?|la samba;el tango;la jota
+S|Juego limpio|Aplica el juego limpio en casos reales.|El balón ha salido y la árbitra no lo ha visto. Tú lo dices. Eso vale más que un gol.|¿Lo dirías?
+c|¿Es juego limpio?|sí:reconocer mi falta,ayudar a levantarse;no:perder tiempo a propósito,burlarse del rival
+v|Ganáis 9 a 0. ¿Qué haces?|felicito al rival por su esfuerzo;me burlo;me voy sin saludar
+@t4
+S|Actividad en la naturaleza|Calcula el tiempo de una ruta y prepara el material.|En llano andamos unos 4 km por hora. Una ruta de 8 km: 2 horas, más los descansos.|¿Cuánto tardarías en 12 km?
+v|Andamos 4 km por hora. ¿Cuánto tardamos en 12 km sin parar?|3 horas;4 horas;12 horas
+c|¿Lo reviso antes de salir?|sí:el tiempo,el mapa,el agua;no:la marca de la ropa,el color de la mochila
+S|Deporte sostenible|Propone acciones sostenibles en el deporte.|Cantimplora en lugar de botella, bici en lugar de coche: el planeta también entrena.|¿Qué puedes cambiar tú?
+c|¿Es sostenible?|sí:cantimplora,ir andando al entreno,regalar botas usadas;no:botellas de un solo uso,luces encendidas en el campo vacío
+i|Si las botas ya no me valen, puedo donarlas+;Dejo los envoltorios en el campo-;Compartir coche contamina menos+
+@t5
+S|Conozco mis emociones al competir|Nombra lo que siente al ganar y al perder.|Perder da rabia. Es normal. Respiro, doy la mano y pienso qué mejorar.|¿Qué haces cuando pierdes?
+o|noto que estoy enfadado;respiro hondo;doy la mano al rival;pienso qué puedo mejorar
+i|Sentir nervios antes de competir es normal+;Enfadarse da derecho a insultar-;De una derrota también se aprende+
+S|Mis metas|Se pone una meta pequeña y medible.|No «quiero ser el mejor», sino «voy a aguantar 10 minutos corriendo en marzo».|¿Cuál es tu meta?
+v|¿Qué meta se puede medir?|correr 10 minutos sin parar;ser genial;mejorar algo algún día
+o|elijo una meta;hago un plan;practico;compruebo si lo he logrado
+@t6
+S|Reglas justas|Explica por qué hacen falta reglas y árbitros.|Sin reglas, cada uno contaría los goles a su manera. La regla es la misma para todos.|¿Qué regla cambiarías?
+i|Las reglas son iguales para todos+;Las normas se pueden acordar entre todos+;El capitán puede saltarse las reglas-
+v|¿Para qué sirve una regla?|para que el juego sea justo;para que gane siempre el mismo;para jugar menos
+S|Igualdad en el deporte|Reconoce discriminaciones y propone soluciones.|En clase siempre tenían el balón los mismos tres. Votamos: cada cuatro minutos, cambio.|¿Todos tocan el balón en tu recreo?
+c|¿Es justo?|justo:repartir el tiempo de juego,mezclar los equipos;injusto:elegir siempre a los mismos,excluir por ser chica
+v|Un grupo ocupa siempre todo el patio. ¿Qué propones?|turnos para usar el patio;que mande el más fuerte;no salir al recreo
+@t7
+S|Mi huella al hacer deporte|Compara el impacto de distintas opciones.|Ir en bici al entreno no echa humo. Cuatro coches con un niño cada uno, sí.|¿Cómo vas a entrenar?
+c|¿Contamina?|no echa humo:andar,bici,patinete sin motor;echa humo:coche,moto
+v|Cuatro niños van al mismo entreno en coche. ¿Qué es mejor?|compartir un solo coche;ir cada uno en el suyo;dar una vuelta más larga
+S|Cuido los espacios naturales|Conoce normas básicas en montaña y playa.|«Llévate solo fotos, deja solo huellas»: ni flores arrancadas ni basura.|¿Qué has visto tirado en la playa?
+i|Me llevo mi basura+;Hago fuego en el bosque en verano-;No me salgo del sendero+
+v|¿Qué dejamos en la playa al irnos?|solo las huellas;las botellas;la comida que sobra

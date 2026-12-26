@@ -1,0 +1,248 @@
+#1
+@t0
+S|¡Hola! ¡Adiós!|Köszön spanyolul, amikor találkozik és amikor elköszön.|„¡Hola!” = Szia! (ejtsd: ola, a h néma). „¡Adiós!” = Viszlát!|Hogyan köszönsz el spanyolul?
+v|Hazamész a barátodtól. Mit mondasz spanyolul?|¡Adiós!;¡Hola!;¡Por favor!
+p|¡Hola!=Szia! (jövök);¡Adiós!=Viszlát! (megyek);¡Gracias!=Köszönöm!
+S|Buenos días, buenas tardes|A napszakhoz illő köszönést mondja.|Délelőtt: „¡Buenos días!” (Jó reggelt!) Délután: „¡Buenas tardes!” (Jó napot!)|Reggel belépsz az osztályba. Hogyan köszönsz a tanárodnak?
+v|🌅 Reggel van. Hogyan köszönsz?|¡Buenos días!;¡Buenas tardes!;¡Adiós!
+p|¡Buenos días!=Jó reggelt!;¡Buenas tardes!=Jó napot! (délután);por favor=kérem;gracias=köszönöm
+S|¿Cómo te llamas? – Me llamo…|Megkérdezi a másik nevét, és megmondja a sajátját.|„¿Cómo te llamas?” (Hogy hívnak?) – „Me llamo Bence.” (Bencének hívnak.) Az ll hangja j.|¿Cómo te llamas? Válaszolj spanyolul!
+v|„¿Cómo te llamas?” – mit válaszolsz?|Me llamo Anna.;¡Adiós!;¡Gracias!
+e|Me;llamo;Anna.
+p|sí=igen;no=nem;yo soy=én vagyok;tú eres=te vagy
+@t1
+S|Uno, dos, tres, cuatro, cinco|Elszámol ötig, és rámutat a mennyiségre.|uno 1, dos 2, tres 3, cuatro 4, cinco 5.|Hogy van spanyolul a 3?
+szamangol|szám: 3
+p|uno=1;dos=2;tres=3;cuatro=4;cinco=5
+S|Seis, siete, ocho, nueve, diez|Elszámol tízig.|seis 6, siete 7, ocho 8 (ejtsd: ocso), nueve 9, diez 10.|Mi jön a „siete” után?
+o|seis;siete;ocho;nueve;diez
+szamangol|szám: 8
+S|¿Cuántos? – Hány?|Érti a kérdést, és számmal felel.|🐶🐶 „¿Cuántos perros?” (Hány kutya?) – „Dos.” (Kettő.)|🍎🍎🍎 ¿Cuántas manzanas? (Hány alma?)
+v|🐶🐶 „¿Cuántos perros?”|dos;tres;cinco
+v|⭐⭐⭐⭐ „¿Cuántas estrellas?”|cuatro;seis;nueve
+@t2
+S|Rojo, azul, amarillo, verde|Megnevez négy színt.|rojo piros (ejtsd: roho), azul kék, amarillo sárga (ejtsd: amarijo), verde zöld.|Milyen színű a fű spanyolul?
+h|🔴=rojo;🔵=azul;🟡=amarillo;🟢=verde
+p|rojo=piros;azul=kék;amarillo=sárga;verde=zöld
+S|Negro, blanco, naranja, rosa, marrón|Megnevez még öt színt.|negro fekete, blanco fehér, naranja narancssárga, rosa rózsaszín, marrón barna.|Milyen színű a hó spanyolul?
+p|negro=fekete;blanco=fehér;naranja=narancssárga;marrón=barna
+v|Milyen színű a hó? ⛄|blanco;negro;marrón
+S|¿De qué color es? – Es rojo.|Megkérdezi és megmondja a színt mondatban.|„¿De qué color es?” (Milyen színű?) – „Es rojo.” (Piros.)|🐸 ¿De qué color es?
+v|🐸 „¿De qué color es?”|Es verde.;Es azul.;Es dos.
+e|Es;rojo;y;azul.
+@t3
+S|La cabeza, el ojo, la nariz|Megnevezi az arc részeit.|la cabeza fej, el ojo szem, la oreja fül, la nariz orr, la boca száj, el pelo haj.|Mivel szagolsz spanyolul?
+arcresz|rész: nose
+p|el ojo=szem;la oreja=fül;la nariz=orr;la boca=száj
+S|La mano, el brazo, el pie|Megnevezi a többi testrészt, névelővel.|el brazo kar, la mano kéz, el pie lábfej. A spanyol szavak hímneműek (el) vagy nőneműek (la); a névelőt együtt tanuljuk a szóval.|✋ Hogy van spanyolul?
+p|la mano=kéz;el brazo=kar;el pie=lábfej;la cabeza=fej
+memoria|parok: [[„👁️”,„el ojo”],[„👂”,„la oreja”],[„👃”,„la nariz”],[„✋”,„la mano”]]
+S|Enséñame…|Követi a spanyol utasítást.|„Enséñame la nariz.” (Mutasd az orrod!) – rámutat az orrára.|„Enséñame la mano.” Mit mutatsz?
+v|„Enséñame la mano.” Mit mutatsz?|a kezemet;a lábamat;a fülemet
+arcresz|rész: ears
+@t4
+S|Mamá, papá, hermano, hermana|Megnevezi a szűk családot.|mamá anya, papá apa, el hermano fiútestvér, la hermana lánytestvér.|Hogy van spanyolul: lánytestvér?
+p|mamá=anya;papá=apa;el hermano=fiútestvér;la hermana=lánytestvér
+v|A fiútestvéred spanyolul:|el hermano;la hermana;la abuela
+S|La abuela, el abuelo, el bebé|Megnevezi a nagyszülőket és a kisbabát.|la abuela nagymama, el abuelo nagypapa, el bebé kisbaba. Az -a vége gyakran nőt, az -o férfit jelent.|Ki az „abuelo”?
+h|👵=la abuela;👴=el abuelo;👶=el bebé;👩=mamá
+v|Ki az „abuelo”?|nagypapa;nagymama;kisbaba
+S|Este es mi papá.|Bemutatja a családját mondatban.|„Este es mi papá.” (Ő az apukám.) „Esta es mi mamá.” (Ő az anyukám.) Fiúnál este, lánynál esta.|Mutasd be a nagymamádat spanyolul!
+e|Esta;es;mi;mamá.
+c|Este es… vagy Esta es…?|Este es …:mi papá,mi hermano,mi abuelo;Esta es …:mi mamá,mi hermana,mi abuela
+@t5
+S|Perro, gato, pájaro, pez|Felismeri és megnevezi az állatokat.|el perro kutya, el gato macska, el pájaro madár (ejtsd: páharo), el pez hal.|🐶 Hogy van spanyolul?
+h|🐶=perro;🐱=gato;🐦=pájaro;🐟=pez;🐰=conejo
+memoria|parok: [[„🐶”,„perro”],[„🐱”,„gato”],[„🐦”,„pájaro”],[„🐟”,„pez”]]
+S|Caballo, vaca, conejo, ratón|Megnevez még négy állatot, névelővel.|el caballo ló, la vaca tehén, el conejo nyúl, el ratón egér. „La vaca es grande.” (A tehén nagy.)|Melyik nagy (grande): „el ratón” vagy „el caballo”?
+p|el caballo=ló;la vaca=tehén;el conejo=nyúl;el ratón=egér
+v|Melyik állat nagy (grande)?|el caballo;el ratón;el pájaro
+S|Me gusta el perro.|Megmondja, melyik állat tetszik neki.|„Me gusta el perro.” (Tetszik a kutya.) „Me gusta el gato.” (Tetszik a macska.)|Melyik állat tetszik? Fejezd be: „Me gusta …”
+e|Me;gusta;el;perro.
+v|„Tetszik a macska.” spanyolul:|Me gusta el gato.;Me llamo gato.;Este es mi gato.
+#2
+@t0
+S|Pelota, muñeca, coche, osito|Megnevezi a játékait.|la pelota labda, la muñeca baba (az ñ hangja ny), el coche autó (ejtsd: kocse), el osito mackó, el juego társasjáték.|🚗 Hogy van spanyolul?
+h|⚽=la pelota;🚗=el coche;🧸=el osito;🎲=el juego
+p|la pelota=labda;la muñeca=baba;el coche=autó;el osito=mackó
+S|Tengo una pelota.|Megmondja, mije van.|„Tengo una pelota.” (Van egy labdám.) „Tengo un coche.” (Van egy autóm.)|Hogyan mondod: Van egy autóm?
+e|Tengo;una;pelota;nueva.
+v|„Van egy babám.” spanyolul:|Tengo una muñeca.;Soy una muñeca.;Me llamo muñeca.
+S|Una pelota, dos pelotas|Tudja, hogy több tárgynál -s kerül a szó végére.|una pelota – dos pelotas; un coche – tres coches.|„dos coche” vagy „dos coches”?
+v|🚗🚗 Melyik a helyes?|dos coches;dos coche;coche dos
+c|Egy vagy több?|egy:una pelota,un coche;több:dos pelotas,tres coches
+S|Mi juguete favorito|Megmondja, mi a kedvenc játéka.|„Mi juguete favorito es el osito.” (A kedvenc játékom a mackó.) „Es mío.” (Az enyém.)|Mit jelent: „favorito”?
+v|Mit jelent: „favorito”?|kedvenc;új;nagy
+b|A: ¿Cuál es tu juguete favorito? – B: Mi juguete favorito es el coche. (jó) / Tengo ocho años. / Hace frío.
+@t1
+S|Pan, leche, agua, manzana|Megnevez ételeket, italokat.|el pan kenyér, la leche tej, el agua víz, la manzana alma, el plátano banán, el queso sajt, el huevo tojás, el zumo gyümölcslé.|🥛 Hogy van spanyolul?
+h|🍞=el pan;🥛=la leche;🍎=la manzana;🍌=el plátano;🥚=el huevo;🧀=el queso
+szokereso|kérdés: „Keresd meg az ételeket és italokat!”, szavak: [pan, leche, queso, zumo, huevo]
+S|Me gusta – No me gusta|Megmondja, mit szeret és mit nem.|„Me gusta el queso.” (Szeretem a sajtot.) „No me gusta la leche.” (Nem szeretem a tejet.)|Hogyan mondod: Nem szeretem a sajtot?
+v|„Nem szeretem a sajtot.” spanyolul:|No me gusta el queso.;Me gusta el queso.;Soy el queso.
+e|No;me gusta;la;leche.
+S|¿Te gusta…?|Megkérdezi a másikat, és röviden válaszol.|„¿Te gusta el plátano?” (Szereted a banánt?) – „Sí, me gusta.” / „No, no me gusta.”|¿Te gusta la manzana?
+b|A: ¿Te gusta el plátano? – B: Sí, me gusta mucho. (jó) / Sí, soy un plátano. / Es amarillo.
+v|„¿Te gusta la leche?” – Mit válaszolsz, ha nem szereted?|No, no me gusta.;Sí, me gusta.;Gracias, adiós.
+@t2
+S|Camiseta, pantalones, zapatos, gorra|Megnevezi a ruháit.|la camiseta póló, los pantalones nadrág, los zapatos cipő, el vestido ruha, la gorra sapka, la chaqueta dzseki, los calcetines zokni.|👖 Hogy van spanyolul?
+h|👕=la camiseta;👖=los pantalones;👗=el vestido;🧦=los calcetines;🧢=la gorra
+p|los zapatos=cipő;la chaqueta=dzseki;los calcetines=zokni;el vestido=ruha
+S|Llevo…|Elmondja, mi van rajta.|„Llevo una camiseta roja.” (Piros póló van rajtam.) Az ll hangja j.|Mondj egy ruhát, ami most rajtad van!
+oltoz|ruhák: [[red, hat], [blue, T-shirt]]
+e|Llevo;una;camiseta;roja.
+S|Los zapatos, los calcetines|Tudja, hogy a páros ruhadarab többes számban áll: los.|el zapato = egy darab cipő, los zapatos = egy pár. „Hace frío. Ponte la chaqueta.” (Hideg van. Vedd fel a dzsekidet!)|👟👟 „el zapato” vagy „los zapatos”?
+v|👟👟 Melyik a helyes?|los zapatos;el zapato;los zapato
+c|Egy darab vagy pár?|egy darab:la gorra,el vestido;pár:los zapatos,los calcetines
+@t3
+S|Libro, lápiz, mochila, mesa|Megnevezi a tanterem tárgyait.|el libro könyv, el lápiz ceruza, la mochila iskolatáska, la mesa asztal, la silla szék, la puerta ajtó, la ventana ablak, la pizarra tábla.|✏️ Hogy van spanyolul?
+h|📖=el libro;✏️=el lápiz;🎒=la mochila;🪑=la silla;🚪=la puerta
+p|la pizarra=tábla;la ventana=ablak;la mesa=asztal;la puerta=ajtó
+S|un vagy una?|Kiválasztja a határozatlan névelőt.|el szónál un: un libro, un lápiz. la szónál una: una mesa, una silla.|„un mochila” vagy „una mochila”?
+c|un vagy una?|un:libro,lápiz,coche;una:mochila,silla,mesa
+nevelo|mod: es
+S|¡Abre! ¡Cierra! ¡Mira! ¡Escucha!|Követi az utasításokat.|„Abre el libro.” (Nyisd ki a könyvet!) „Cierra la puerta.” (Csukd be az ajtót!)|„Cierra el libro.” Mit csinálsz?
+v|„Cierra el libro.” Mit csinálsz?|becsukom a könyvet;kinyitom a könyvet;leülök
+p|abre=nyisd ki;cierra=csukd be;mira=nézd;escucha=figyelj, hallgasd
+@t4
+S|De once a veinte|Elszámol 11-től 20-ig.|once 11, doce 12, trece 13, quince 15, veinte 20.|Hogy van spanyolul a 12?
+p|once=11;doce=12;trece=13;quince=15;veinte=20
+szamangol|szám: 15
+S|¿Cuántos años tienes?|Megkérdezi és megmondja a kort.|„¿Cuántos años tienes?” (Hány éves vagy?) – „Tengo ocho años.” (Nyolcéves vagyok.) Szó szerint: „van nyolc évem”.|¿Cuántos años tienes? Válaszolj!
+b|A: ¿Cuántos años tienes? – B: Tengo ocho años. (jó) / Soy ocho. / Me llamo Leo.
+e|Tengo;ocho;años.
+S|¿Más o menos?|Összehasonlít két mennyiséget.|„Doce es más que diez.” (A 12 több, mint a 10.) menos = kevesebb.|Melyik több: „quince” vagy „doce”?
+v|Melyik a több (más)?|quince;doce;once
+o|diez;once;doce;trece;quince;veinte
+@t5
+S|Hace sol, llueve, hace viento|Megnevezi az időjárást.|hace sol süt a nap, llueve esik az eső, está nublado felhős, hace viento fúj a szél.|☀️ ¿Qué tiempo hace? (Milyen idő van?)
+idojaras|idő: sunny
+p|hace sol=süt a nap;llueve=esik az eső;está nublado=felhős az ég;hace viento=fúj a szél
+S|Hace calor. Hace frío.|Mondatban beszél az időről.|„Hace frío.” (Hideg van.) „Hace calor.” (Meleg van.) Az időjárásnál gyakran a hace szó kell.|Télen hideg van. Hogy mondod spanyolul?
+v|⛄ Melyik mondat igaz?|Hace frío.;Hace calor.;Hace sol y calor.
+e|Hoy;hace;mucho;frío.
+S|Primavera, verano, otoño, invierno|Megnevezi a négy évszakot.|la primavera tavasz, el verano nyár, el otoño ősz, el invierno tél. la nieve = hó.|Melyik évszakban esik a hó?
+o|primavera;verano;otoño;invierno
+v|Mikor építünk hóembert?|en invierno;en verano;en primavera
+#3
+@t0
+S|Profesor, clase, recreo, mates|Megnevezi az iskola szavait és néhány tantárgyat.|el colegio iskola, el profesor tanár, la clase tanóra, el recreo szünet, las mates matek, los deberes házi feladat.|Hogy van spanyolul: szünet?
+p|el profesor=tanár;la clase=tanóra;el recreo=szünet;los deberes=házi feladat
+szokital|szó: recreo, kérdés: Az órák között van, ilyenkor játszunk és eszünk.
+S|Tengo, tienes|Elmondja, milyen órája van.|„Hoy tengo mates.” (Ma matekom van.) „¿Tienes español?” (Van spanyolod?) – „Sí.”|Milyen órád van ma? „Hoy tengo …”
+e|Hoy;tengo;clase de;música.
+ragozas|ige: „tener”, sorok: [[„yo”,„tengo”],[„tú”,„tienes”],[„él / ella”,„tiene”]]
+S|Yo hablo, tú hablas|Az -ar végű igénél a yo után -o, a tú után -as végződést tesz.|hablar (beszélni) → yo hablo, tú hablas. estudiar (tanulni) → yo estudio, tú estudias.|„Tú ___ (hablar) español.”
+v|„Tú ___ español.” (beszélsz)|hablas;hablo;hablar
+c|yo vagy tú?|yo:hablo,estudio,canto;tú:hablas,estudias,cantas
+@t1
+S|Habitación, cocina, baño, jardín|Megnevezi a ház részeit.|la habitación szoba, la cocina konyha, el baño fürdőszoba, la cama ágy, el jardín kert.|Hol főzünk spanyolul?
+szoba|szoba: kitchen
+p|la cocina=konyha;el baño=fürdőszoba;la cama=ágy;el jardín=kert
+S|En, sobre, debajo de|Megmondja, hol van valami.|„El gato está debajo de la mesa.” (A macska az asztal alatt van.) en = benne, sobre = rajta, debajo de = alatta.|A könyv az asztalon van. Hogy mondod?
+elolj|hol: under
+v|📖 az asztalon van:|El libro está sobre la mesa.;El libro está debajo de la mesa.;El libro está en el jardín.
+S|Hay una cama|Elmondja, mi van a szobájában, a hay szóval.|„En mi habitación hay una cama.” (A szobámban van egy ágy.) „Hay dos sillas.” (Van két szék.) A hay többnél sem változik.|¿Qué hay en tu habitación?
+e|En mi habitación;hay;una;cama.
+v|„___ dos ventanas en la cocina.”|Hay;Está;Es
+@t2
+S|Desayuno, comida, cena|Megnevezi a napi étkezéseket.|el desayuno reggeli, la comida ebéd, la cena vacsora.|Mikor van az „el desayuno”?
+o|el desayuno;la comida;la cena
+p|por la mañana=reggel;al mediodía=délben;por la noche=este
+S|Tengo hambre. Tengo sed.|Megmondja, ha éhes vagy szomjas.|„Tengo hambre.” (Éhes vagyok.) „Tengo sed.” (Szomjas vagyok.) „¡Qué rico!” (De finom!)|Szomjas vagy. Mit mondasz?
+v|Vizet szeretnél inni. Mit mondasz?|Tengo sed.;Tengo hambre.;Tengo ocho años.
+p|comer=enni;beber=inni;el plato=tányér;la taza=csésze
+S|Yo como, ella come|Ragozza az -er és -ir végű igéket.|comer → como, comes, come. escribir (írni) → escribo, escribes, escribe.|„Ana ___ (beber) leche.”
+v|„Ana ___ leche.”|bebe;bebo;bebes
+ragozas|ige: „comer”, sorok: [[„yo”,„como”],[„tú”,„comes”],[„él / ella”,„come”],[„nosotros”,„comemos”]]
+@t3
+S|Me levanto|Visszaható igét használ: me kerül elé.|levantarse (felkelni) → „Me levanto.” (Felkelek.) lavarse (mosakodni) → „Me lavo.” (Mosakszom.)|Hogy mondod: Mosakszom?
+v|„Felkelek.” spanyolul:|Me levanto.;Levanto me.;Yo levantarse.
+e|Me;levanto;a las;siete.
+S|Por la mañana|Elmondja a reggelét sorrendben.|„Me levanto. Me lavo. Desayuno. Voy al colegio.” (Felkelek. Mosakszom. Reggelizem. Iskolába megyek.)|Mi az első dolgod reggel spanyolul?
+o|Me levanto.;Me lavo.;Desayuno.;Voy al colegio.
+p|jugar=játszani;leer=olvasni;dormir=aludni;levantarse=felkelni
+S|Y, luego, cada día|Összeköti a mondatokat.|„Juego y leo. Luego ceno.” (Játszom és olvasok. Aztán vacsorázom.) cada día = minden nap.|Mit jelent: „luego”?
+v|Mit jelent: „luego”?|aztán;mert;de
+e|Luego;voy;al;colegio.
+@t4
+S|Nadar, dibujar, cantar, bailar|Megnevezi a kedvelt időtöltéseket.|nadar úszni, dibujar rajzolni, cantar énekelni, bailar táncolni, montar en bici biciklizni.|🚲 Hogy van spanyolul?
+h|🏊=nadar;🎨=dibujar;🎤=cantar;💃=bailar;🚲=montar en bici
+szokereso|kérdés: „Keresd meg a hobbikat!”, szavak: [nadar, cantar, bailar, leer]
+S|Me gusta nadar|A me gusta után főnévi igenevet mond.|„Me gusta nadar.” (Szeretek úszni.) „Me gusta cantar.” (Szeretek énekelni.)|Hogyan mondod: Szeretek rajzolni?
+v|„Szeretek táncolni.” spanyolul:|Me gusta bailar.;Me gusta bailo.;Bailar me gusto.
+e|Me gusta;jugar;al;fútbol.
+S|¡Vamos a jugar!|Javasol valamit a barátjának.|„¡Vamos a jugar al fútbol!” (Focizzunk!) – „¡Vale, vamos!” (Jó, menjünk!)|Hívd a barátodat úszni!
+b|A: ¡Vamos a jugar al fútbol! – B: ¡Vale, vamos! (jó) / Tengo nueve años. / Es una pelota.
+p|juntos=együtt;divertido=szórakoztató;¡Vamos!=Menjünk!;¡Vale!=Rendben!
+@t5
+S|De lunes a domingo|Sorba mondja a napokat.|lunes, martes, miércoles, jueves, viernes, sábado, domingo. Spanyolul kisbetűvel, mint magyarul!|Mi jön a „lunes” után?
+o|lunes;martes;miércoles;jueves;viernes;sábado
+p|lunes=hétfő;viernes=péntek;domingo=vasárnap;la semana=hét (7 nap)
+S|De enero a diciembre|Megnevezi a hónapokat.|enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre.|Melyik hónapban van karácsony?
+p|enero=január;mayo=május;julio=július;diciembre=december
+v|Melyik hónapban van karácsony?|diciembre;mayo;julio
+S|El lunes, en mayo|Tudja: napnál el, hónapnál en.|„El lunes tengo música.” (Hétfőn énekem van.) „En mayo hace calor.” (Májusban meleg van.)|„___ junio hace calor.” el vagy en?
+c|el vagy en?|el:lunes,viernes,domingo;en:mayo,enero,diciembre
+v|„___ viernes tengo español.”|El;En;A
+#4
+@t0
+S|Calle, tienda, parque, hospital|Megnevezi a város helyeit.|la ciudad város, la calle utca, la tienda bolt, el parque park, el hospital kórház, el autobús busz. „Vivo en Szeged.” (Szegeden lakom.)|Hol gyógyítanak spanyolul?
+varosom|szint: 1
+p|el hospital=kórház;la calle=utca;la tienda=bolt;cerca=közel;lejos=messze
+S|¿Hay un parque? – No hay…|Állít, kérdez és tagad a hay szóval.|„Hay un parque.” (Van egy park.) „¿Hay un hospital?” (Van kórház?) „No hay cine.” (Nincs mozi.)|Kérdezd meg, van-e itt iskola!
+b|A: ¿Hay un parque aquí? – B: Sí, hay un parque grande. (jó) / Sí, soy un parque. / Tengo dos años.
+v|„Nincs mozi.” spanyolul:|No hay cine.;Hay un cine.;¿Hay un cine?
+S|Al lado de, enfrente de|Megmondja, mi hol van.|„La tienda está al lado del colegio.” (A bolt az iskola mellett van.) enfrente de = szemben. de + el = del.|Mit jelent: „enfrente de”?
+varosom|szint: 2
+v|A park az iskola mellett van:|El parque está al lado del colegio.;El parque está en el colegio.;El parque está lejos del colegio.
+@t1
+S|Dinero, precio, barato, caro|Megnevezi a vásárlás szavait.|el dinero pénz, el precio ár, barato olcsó, caro drága, comprar venni, pagar fizetni, la bolsa szatyor.|Mi a „caro” ellentéte?
+p|barato=olcsó;caro=drága;comprar=venni;pagar=fizetni
+v|A „caro” ellentéte:|barato;grande;frío
+S|¿Cuánto cuesta?|Megkérdezi az árat.|„¿Cuánto cuesta el libro?” (Mennyibe kerül a könyv?) – „Cuesta cinco euros.”|Hogyan kérdezed meg az árat?
+e|¿Cuánto;cuesta;el;libro?
+v|Hogyan kérdezed meg egy labda árát?|¿Cuánto cuesta la pelota?;¿Dónde está la pelota?;¿De qué color es la pelota?
+S|Quiero… Quisiera…, por favor|Udvariasan kér a boltban.|„Quiero una manzana, por favor.” Még udvariasabb: „Quisiera una bolsa.” (Szeretnék egy szatyrot.) „Aquí tienes.” (Tessék.)|Kérj egy szatyrot spanyolul!
+b|A: ¡Hola! ¿Qué quieres? – B: Quisiera una manzana, por favor. (jó) / Soy una manzana. / Hace calor.
+o|¡Hola! Quisiera una bolsa, por favor.;Aquí tienes. Son dos euros.;Toma, dos euros. ¡Muchas gracias!;¡Adiós!
+@t2
+S|Mi animal favorito es…|Elmondja a kedvenceit.|„Mi animal favorito es el perro.” „Mi comida favorita es la pizza.” Nőnemű szónál: favorita.|¿Cuál es tu comida favorita?
+e|Mi;color;favorito;es;el azul.
+b|A: ¿Cuál es tu animal favorito? – B: Mi animal favorito es el gato. (jó) / Tengo mates. / Es lunes.
+S|¿Por qué? – Porque…|Megindokolja a választását.|„¿Por qué te gustan los perros?” (Miért szereted a kutyákat?) – „Porque son divertidos.” (Mert viccesek.) Kérdésben két szó, válaszban egy szó.|Mit jelent: „porque”?
+v|„¿Por qué te gusta el verano?”|Porque hace calor.;Me llamo verano.;Son las tres.
+p|¿por qué?=miért?;porque=mert;la canción=dal;la película=film
+S|Mi texto corto|Három mondatot kapcsol össze.|„Mi canción favorita es alegre. Me gusta porque es divertida. La canto con mi hermana.” (A nővéremmel éneklem.)|Írj egy mondatot a kedvenc ételedről, és indokold meg!
+szovegertes|mondatok: „Me llamo Lili.” „Mi comida favorita es la pizza.” „Me gusta porque está muy rica.”; kérdés: „¿Por qué le gusta la pizza a Lili?”
+hibavadasz|szöveg: „Mi comida favorito es la pizza porque están rica.”, hibák: [[„favorito”,„favorita”],[„están”,„está”]]
+@t3
+S|Árbol, flor, hoja, río|Megnevezi a természet elemeit.|el árbol fa, la flor virág, la hoja levél, el río folyó, la montaña hegy, el bosque erdő.|🌳 Hogy van spanyolul?
+h|🌳=el árbol;🌸=la flor;🍃=la hoja;⛰️=la montaña;🏞️=el río
+p|el bosque=erdő;el río=folyó;la montaña=hegy;crecer=nőni
+S|En otoño caen las hojas.|Jelen időben beszél az évszakok változásáról.|„En primavera crecen las flores.” (Tavasszal nőnek a virágok.) „En otoño caen las hojas.” (Ősszel hullanak a levelek.)|Mi történik ősszel?
+p|en primavera=Crecen las flores.;en verano=Hace calor.;en otoño=Caen las hojas.;en invierno=Hace frío.
+v|🍂 „En otoño ___ las hojas.”|caen;cae;caer
+S|Una flor roja|A melléknevet a főnév UTÁN teszi, és egyezteti.|un árbol alto (egy magas fa), una flor roja (egy piros virág). Magyarul fordított a sorrend: piros virág.|„una roja flor” vagy „una flor roja”?
+v|„egy piros virág” spanyolul:|una flor roja;una roja flor;un flor rojo
+e|La;flor;pequeña;es;roja.
+@t4
+S|Navidad, Pascua, cumpleaños|Megnevezi az ünnepeket és kellékeiket.|la Navidad karácsony, la Pascua húsvét, el cumpleaños születésnap, el regalo ajándék, la tarjeta képeslap.|Mi az az „el regalo”?
+p|la Navidad=karácsony;la Pascua=húsvét;el cumpleaños=születésnap;el regalo=ajándék
+szokital|szó: regalo, kérdés: Születésnapra és karácsonyra kapod, papírba csomagolva.
+S|En Navidad, en mi cumpleaños|Megmondja, melyik ünnepen mit csinálnak.|„En Navidad celebramos con la familia.” (Karácsonykor a családdal ünneplünk.) Spanyolországban január 6-án a háromkirályok (los Reyes Magos) hoznak ajándékot.|¿Qué haces en tu cumpleaños?
+v|„___ Navidad estamos en casa.”|En;El;A
+v|Kik hozzák Spanyolországban az ajándékot január 6-án?|a háromkirályok;a húsvéti nyúl;a fogtündér
+S|¡Ven a mi fiesta!|Meghív valakit.|„Te invito a mi fiesta.” (Meghívlak a bulimra.) „¡Ven el sábado!” (Gyere szombaton!)|Hívd meg a barátodat a szülinapodra!
+o|Querida Ana:;El sábado es mi cumpleaños.;¡Ven a mi fiesta!;Un beso, Max
+b|A: Te invito a mi fiesta. – B: ¡Muchas gracias! ¿Cuándo es? (jó) / Soy una fiesta. / Hace frío.
+@t5
+S|Ayer fui al parque|Elmondja, hová ment tegnap.|„Ayer fui al parque.” (Tegnap a parkba mentem.) „Hoy voy al colegio.” (Ma iskolába megyek.)|„Ayer ___ al cine.” voy vagy fui?
+v|„Ayer ___ al cine.”|fui;voy;va
+p|hoy=ma;ayer=tegnap;la semana pasada=múlt héten;después=azután
+S|Jugué, era|Felismeri a gyakori igék múlt idejét.|juego (játszom) → jugué (játszottam): „Jugué al fútbol.” es (van) → era (volt): „Era un día bonito.” (Szép nap volt.)|Mi a „juego” múlt ideje?
+c|Hoy vagy ayer?|hoy:juego,voy,es;ayer:jugué,fui,era
+igeido|mondat: „Ayer ___ con mi pelota.”, opciók: [jugué, juego, juega], jó: jugué
+S|Mi excursión|Elmesél egy tegnapi eseményt négy mondatban.|„Ayer fui al bosque. Era un día bonito. Jugué con mi hermano. Después fui a casa, contento.” (elégedetten)|Mesélj egy mondatban a hétvégédről!
+o|Ayer fui al bosque.;Era un día bonito.;Jugué con mi hermano.;Después fui a casa.
+szovegertes|mondatok: „La semana pasada fui de excursión.” „Fui al bosque con mi clase.” „Hacía frío, pero era muy divertido.”; kérdés: „¿Adónde fue la clase?”

@@ -36,9 +36,13 @@
      "epul": [],
      "pelda": "Divisores de 12: 1, 2, 3, 4, 6, 12. Múltiplos de 4: 4, 8, 12…",
      "kerdes": "¿Cuántos divisores tiene 18?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: «divisores de 18 (1, 2, 3, 6, 9, 18)» (6)",
+     "feladat": "szita",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szita\"}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «divisores de 18 (1, 2, 3, 6, 9, 18)» (6)"
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "Grupos: [«divisor de 24», «no divisor»], elementos: 3, 5, 6, 8, 9, 12."
@@ -61,6 +65,10 @@
      "feladat_mit": "Pregunta: «¿2.154 divisible por 3?» Opciones: [«Sí, 2+1+5+4 = 12», «No»].",
      "gyakorlo": [
       {
+       "feladat": "szita",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szita\"}"
+      },
+      {
        "feladat": "venn",
        "feladat_mit": "a: «divisible por 3», b: «par» – elementos: 12 (1,1), 9 (1,0), 8 (0,1), 7 (0,0)."
       },
@@ -78,9 +86,13 @@
      ],
      "pelda": "7 es primo (1 y 7); 9 no (1, 3, 9). El 1 no es primo.",
      "kerdes": "¿Cuál es primo: 21, 23 o 27?",
-     "feladat": "valaszt",
-     "feladat_mit": "Pregunta: «¿Cuál es primo?» Opciones: [«23», «21», «27»].",
+     "feladat": "szita",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szita\"}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Cuál es primo?» Opciones: [«23», «21», «27»]."
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "Grupos: [«primo», «compuesto»], elementos: 2, 9, 11, 15, 17, 25."
@@ -228,6 +240,10 @@
      "feladat_mit": "muvelet: «10 % de 20» (2)",
      "gyakorlo": [
       {
+       "feladat": "kordiagram",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"kordiagram\"}"
+      },
+      {
        "feladat": "szam",
        "feladat_mit": "muvelet: «25 % de 60» (15)"
       },
@@ -329,6 +345,10 @@
      "feladat": "szam",
      "feladat_mit": "muvelet: «ejes del triángulo equilátero» (3)",
      "gyakorlo": [
+      {
+       "feladat": "mozgat",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"mozgat\", \"kor\": 4}"
+      },
       {
        "feladat": "harom",
        "feladat_mit": "szempont: oldal."
@@ -490,6 +510,10 @@
      "feladat": "szam",
      "feladat_mit": "muvelet: «(4 + 6 + 8 + 10) : 4» (7)",
      "gyakorlo": [
+      {
+       "feladat": "kordiagram",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"kordiagram\"}"
+      },
       {
        "feladat": "atlag",
        "feladat_mit": "tornyok: [2,4,6]."

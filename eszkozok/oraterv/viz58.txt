@@ -1,0 +1,284 @@
+#5
+@t0
+S|Tény vagy vélemény egy képről?|Szétválasztja, amit lát, attól, amit érez.|„A képen három hajó van.” – ez tény, bárki megszámolhatja. „Szomorú kép.” – ez vélemény, és kérdezhetem: miért érzed így?|Mondj egy tényt és egy véleményt a kedvenc képedről!
+c|Tény vagy vélemény?|tény:a háttér kék,két ember ül az asztalnál,a kép szélesebb, mint magas;vélemény:unalmas,gyönyörű,nyugtalanító
+i|A véleményhez is tartozik indoklás+;A tényeket a képen meg lehet mutatni+;Egy képről csak egyféle vélemény lehet-
+S|Az ókori Egyiptom képei|Felismeri az egyiptomi emberábrázolást.|Fej és láb oldalról, szem és váll szemből: az egyiptomi festő mindent a legjobban felismerhető oldaláról mutatott. A fáraó azért nagy, mert fontos.|Miért nagyobb a fáraó a többi embernél?
+v|Miért nagyobb a fáraó a képen, mint a szolga?|mert fontosabb;mert közelebb áll;mert elrajzolták
+c|Egyiptomi ábrázolás: melyik nézet?|oldalról:fej,láb;szemből:szem,váll
+S|Görög vázaképek|Jellemzi a feketealakos vázát, és felhasználja a stílusát.|Vörös agyagon fekete alakok, bekarcolt vonalakkal: futók, birkózók, istenek. Képzelj el így egy mai gördeszkást!|Milyen mai sportot rajzolnál görög vázára?
+i|A feketealakos vázán az alakok feketék+;A görögök sosem festettek sportolókat-;A vázakép történetet is mesélhet+
+o|Kiválasztok egy mai sportot.;Megrajzolom oldalnézetből.;Az alakot feketére festem.;Bekarcolom a részleteket.
+@t1
+S|Karaktert tervezek|Külső jegyekkel mutatja meg egy figura jellemét.|A gonosz varázsló hegyes, a jóságos óriás kerek formákból áll. A forma beszél, mielőtt a figura megszólalna.|Milyen formákból rajzolnál egy félénk szörnyet?
+p|hegyes, szúrós formák=veszélyes szereplő;kerek, puha formák=barátságos szereplő;magas, merev alak=szigorú szereplő
+v|Félénk szereplőt rajzolsz. Melyik testtartás illik hozzá?|behúzott nyak, lesütött szem;kidüllesztett mell;széttárt karok
+S|Érzetekből kép|Hangot, tapintást, ízt képi eszközzel fejez ki.|Dörgés: vastag, cikkcakkos fekete vonal. Eper íze: puha, piros folt. Nem tárgyat rajzolsz, hanem érzést!|Hogyan rajzolnád le a csendet?
+p|dörgés=vastag, cikkcakkos vonal;lágy zene=hosszú, hullámzó vonal;eső kopogása=apró, sűrű pontok
+hidegmeleg|—
+S|Ábrázoló és elvont|Megkülönbözteti a figuratív és a nonfiguratív képet.|Ha felismerem rajta a lovat, figuratív. Ha csak foltok, vonalak és színek beszélnek, nonfiguratív. Mindkettő hathat rád.|Melyik áll hozzád közelebb?
+c|Figuratív vagy nonfiguratív?|figuratív:portré,tájkép,csendélet almával;nonfiguratív:csak színes foltok,egymást metsző vonalak
+i|A nonfiguratív kép is kifejezhet érzést+;A figuratív képen felismerhető dolog van+;A nonfiguratív kép mindig rontott rajz-
+@t2
+S|Közel és távol: képkivágás|Megnevezi a nagytotált, a félközelit és a közelit.|Nagytotál: hol vagyunk? Félközeli: ki beszél? Közeli: mit érez? A filmes ezekkel meséli el a történetet.|Melyikkel mutatnád meg a könnycseppet?
+p|nagytotál=az egész helyszín látszik;félközeli=derékig vagy mellkasig látszik valaki;közeli=csak az arc látszik
+v|Egy szereplő rémületét akarod megmutatni. Mit választasz?|közelit az arcáról;nagytotált a városról;üres eget
+S|Fény és szín hatása|Megmondja, hogyan kelt hangulatot a fény és a szín.|Ugyanaz a szoba: déli napfényben vidám, egyetlen gyertyánál titokzatos. A fény a hangulat festője.|Milyen fényben játszódna egy rejtélyes jelenet?
+tonus|szin: kek
+c|Milyen hangulat?|vidám:erős napfény,élénk sárga;titokzatos:sötét háttér, egy gyertya,hosszú árnyékok
+S|Nézőpont|Tudja, mit tesz az alsó és a felső nézőpont.|Alulról fotózva a macska oroszlánnak tűnik. Felülről a tanár is kicsi. A nézőpont dönti el, ki az erős.|Hogyan fotóznál le egy játékfigurát, hogy óriásnak látszódjon?
+v|Hogyan lesz a játékfigurából óriás a fotón?|alulról, közelről fotózom;felülről, messziről;becsukom a szemem
+p|alulról nézve=hatalmasnak látszik;felülről nézve=kicsinek látszik;szemmagasságból=egyenrangúnak látszik
+@t3
+S|Hogyan mutatták a teret régen?|Felismeri a takarást, a kiterített teret és a perspektívát.|Az egyiptomi kertben a tavat felülről, a fákat oldalról látod egyszerre. Ez nem hiba: így minden felismerhető.|Hogyan rajzolnád le a szobádat egyszerre felülről és oldalról?
+p|takarás=ami elöl van, eltakarja a hátsót;kiterített tér=felülnézet és oldalnézet egy képen;perspektíva=ami távol van, kisebb
+v|Két fa közül az egyik eltakarja a másikat. Melyik van közelebb?|amelyik takar;amelyiket takarják;egyik sem
+S|Egy iránypontos perspektíva|Megérti az iránypont és a horizont szerepét.|Állj egy hosszú, egyenes úton: a két széle messze összefut egy pontba. Az a pont az iránypont (más néven enyészpont), a horizonton.|Hol láttál már ilyen összefutó vonalakat?
+o|Meghúzom a horizontot.;Kijelölöm rajta az iránypontot.;Az út széleit az iránypontba vezetem.;Távolodva egyre kisebb fákat rajzolok.
+i|A párhuzamos út szélei a képen összetartanak+;A távoli dolgok kisebbnek látszanak+;A horizont mindig a lap legalján van-
+S|Idő a képen: képregény|Kockákra bont egy rövid eseményt.|Pizzaevés négy kockában: doboz, első falat, félig üres doboz, morzsák. A kockák közötti időt te képzeled hozzá.|Melyik négy pillanatot rajzolnád le a reggeledből?
+o|Doboz érkezik.;Kinyitom a dobozt.;Beleharapok.;Már csak morzsa maradt.
+c|Mozgást vagy állapotot mutat?|mozgás:képregénykockák,fotósorozat,film;állapot:csendélet,igazolványkép
+@t4
+S|Plakát: egy pillantás alatt|Megtervez egy jól érthető plakátot.|Egy plakátra három másodpercig néznek. Egy nagy kép, egy rövid mondat, elég hely körülötte.|Mi lenne a plakátod egyetlen mondata?
+c|Jó plakát?|segít:nagy cím,egy erős kép,elég üres hely;ront:tíz betűtípus,hosszú szöveg apró betűkkel
+v|Mit lássanak meg először a plakáton?|a legfontosabb üzenetet;a nyomda címét;az apró betűt
+S|Reklám: mi igaz belőle?|Felismeri a túlzást és a befolyásolást egy reklámban.|„Ettől a cipőtől repülsz!” Nem fogsz. A reklám érzést ad el: gyorsaságot, menőséget. Kérdezd meg: mi az, ami ténylegesen igaz?|Melyik reklám maradt meg benned, és miért?
+c|Tény vagy reklámfogás?|tény:200 gramm van benne,pamutból készült;reklámfogás:a világ legjobbja,ettől mindenki szeretni fog
+i|A reklám célja, hogy vásároljunk+;A reklámban minden szó szerint igaz-;A szép zene és a mosoly is befolyásol+
+S|Kép és szöveg együtt|Megfigyeli, hogyan változik a kép jelentése a felirattól.|Futó kisfiú a képen. Felirat 1: „Megnyerte!” Felirat 2: „Lekésett!” Ugyanaz a kép, két történet.|Adj két különböző címet a legutóbbi fotódnak!
+v|Mit tesz a képaláírás?|irányítja, hogyan értem a képet;semmit;elrontja a színeket
+p|futó gyerek + „Megnyerte!”=boldog történet;futó gyerek + „Lekésett!”=izgatott történet;esős ablak + „Végre itthon!”=meghitt történet
+@t5
+S|Dédszüleink tárgyai|Összehasonlít régi és mai tárgyat ugyanarra a célra.|Mángorló és vasaló, köpülő és bolti vaj. Ugyanaz a szükség, más megoldás. Mit nyertünk és mit vesztettünk?|Van régi tárgy a családodban?
+p|köpülő=vajat készítettek vele;mángorló=ruhát simítottak vele;rokka=fonalat fontak vele
+i|Régen sok tárgyat otthon készítettek+;A régi tárgyak díszítése mindig felesleges volt-;Egy tárgy elárulja, hogyan éltek használói+
+S|Mintát tervezek|Motívumból ismétlődő mintát alkot.|Egy tulipán: motívum. Tulipán, levél, tulipán, levél: minta. Krumplinyomattal egy délután alatt kész a csomagolópapír!|Mi lenne a te saját motívumod?
+o|Megrajzolom a motívumot.;Kivágom a krumpliba.;Befestem a nyomatot.;Egyenlő távolságra nyomtatom.
+tukor|—
+S|Hasznos tárgyat tervezek|Tárgyat tervez cél, anyag és használó szerint.|Tolltartó nagymamának: könnyen nyíljon, és ne guruljon el. Először a használóra gondolok, aztán a díszre.|Kinek és mit terveznél?
+o|Megkérdezem, mire van szüksége.;Vázlatokat rajzolok.;Kiválasztom az anyagot.;Elkészítem.;Kipróbáltatom vele.
+c|Mire való az anyag?|puha, meleg:gyapjú,filc;kemény, tartós:fa,fém
+@t6
+S|Mire való egy tér?|Megfigyeli, hogyan hat ránk egy tér.|A könyvtárban suttogunk, a tornateremben kiabálunk. A magas mennyezet, a szőnyeg, a fény mind súg valamit.|Hol érzed magad a legjobban az iskolában?
+p|puha szőnyeg, kis lámpa=otthonosság;magas, visszhangos csarnok=ünnepélyesség;színes padok, növények=beszélgetésre hív
+v|Olvasósarkot tervezel. Mi kell oda leginkább?|jó fény és kényelmes ülés;hangos zene;futópálya
+S|Híres magyar épületek|Összeköti az épületet a tervezőjével.|Steindl Imre tervezte az Országházat, Ybl Miklós az Operaházat, Pollack Mihály a Nemzeti Múzeumot. A Nemzeti Múzeum oszlopai a görög templomokat idézik.|Melyikben jártál már?
+p|Országház=Steindl Imre;Operaház=Ybl Miklós;Magyar Nemzeti Múzeum=Pollack Mihály
+v|Melyik épület idézi oszlopaival a görög templomokat?|a Magyar Nemzeti Múzeum;egy panelház;a Lánchíd
+S|Áttervezek egy buszmegállót|Problémát keres, és több ötletet rajzol.|Mi a baj? Beesik az eső, este sötét. Három vázlat, három megoldás. Nem az első ötlet a legjobb, hanem az, amelyik megoldja a bajt.|Mit javítanál a ti buszmegállótokon?
+o|Megnézem, mi a gond.;Három vázlatot rajzolok.;Kiválasztom a legjobbat.;Kidolgozom, és megmutatom.
+c|Baj vagy megoldás?|baj:beesik az eső,este sötét,nincs hová ülni;megoldás:tető,lámpa,pad
+#6
+@t0
+S|Román vagy gótikus?|Megkülönbözteti a román és a gótikus templomot.|Román: vastag fal, kis ablak, félkörív – mint egy vár. Gótikus: csúcsív, óriási színes ablak, minden az ég felé tör.|Melyikben lenne több fény?
+c|Román vagy gótikus?|román:félkörív,vastag fal,kis ablak;gótikus:csúcsív,rózsaablak,támív
+v|A jáki templom kapuja félköríves. Melyik stílus?|román;gótikus;modern
+S|Reneszánsz: az ember a középpontban|Három jellemzőt mond a reneszánsz képről.|Leonardo Utolsó vacsoráján minden vonal Jézus feje felé fut. A tér igazinak hat, az arcok éreznek. Ez akkor új volt!|Hová vezeti a szemedet a kép?
+i|A reneszánsz festők szívesen használtak perspektívát+;Leonardo festette az Utolsó vacsorát+;A reneszánsz emberábrázolás nem figyelt a test arányaira-
+p|Leonardo da Vinci=Utolsó vacsora;Michelangelo=Dávid-szobor;Raffaello=Athéni iskola
+S|Régi stílus, mai téma|Egy stílus jegyeivel mai témát dolgoz fel.|Gótikus üvegablak, rajta egy biciklis futár. A régi forma új tartalmat kap: ettől lesz meglepő.|Milyen mai jelenetet tennél üvegablakra?
+o|Kiválasztok egy stílust.;Összeírom a jegyeit.;Kitalálok egy mai témát.;Megrajzolom a stílus szabályaival.
+c|Mi való egy üvegablakra?|jellemző:vastag fekete körvonal,tiszta színes felületek;nem jellemző:elmosódott ceruzarajz,apró szürke satírozás
+@t1
+S|Egy hely, amit kitaláltam|Részletesen elképzel és leír egy helyszínt.|Nem „egy erdő”, hanem: ködös erdő, kék gombákkal, a fák közt lámpások. Minél pontosabban látod, annál jobb lesz a rajz.|Írd le három részlettel a kitalált helyedet!
+c|Pontos vagy általános leírás?|pontos:ködös erdő kék gombákkal,repedt falú, dőlt torony;általános:egy erdő,egy ház
+o|Lehunyom a szemem, és elképzelem.;Leírom a részleteket.;Képeket gyűjtök hozzá.;Vázlatot készítek.
+S|Ihletet gyűjtök|Többféle forrásból gyűjt képet, és nem másol.|Sárkányt rajzolok: nézek hozzá gyíkot, denevérszárnyat, bőrráncot. Három valódi dologból lesz egy új lény.|Milyen állatokból raknál össze egy új lényt?
+p|gyík=pikkelyes bőr a sárkányhoz;denevér=hártyás szárny a sárkányhoz;sas=karmok a sárkányhoz
+i|Az ihlet nem másolás+;A valóság megfigyelése segít a fantáziarajznál+;Más rajzát sajátomként beadhatom-
+S|Vegyes technika, kollázs|Anyagokat társít egy hatás kedvéért.|A viharhoz tépett szürke papír, a tengerhez alufólia, a hajóhoz egy régi jegy. A tépett szél egészen mást mond, mint a nyírt.|Milyen anyagból lenne a naplementéd?
+p|tépett papírszél=nyugtalan, vad hatás;ollóval vágott szél=rendezett hatás;alufólia=csillogó víz
+szinkor|szin: kek
+@t2
+S|Kiemelés|Három módszert ismer a figyelem irányítására.|Kilenc szürke lufi, egy piros. Hová nézel? A kiemeléshez nem kell nagy dolog: elég, ha valami más, mint a többi.|Hogyan emelnéd ki magad egy osztályképen?
+c|Kiemel vagy elrejt?|kiemel:egyetlen piros a szürkék közt,éles a téma, homályos a háttér;elrejt:ugyanolyan szín, mint a háttér,a kép szélére szorítva
+v|Mitől ugrik ki egy forma a képből?|mert eltér a többitől;mert ugyanolyan;mert kisbetűs
+S|Film: vágás|Érti, mit tesz két egymás utáni kép.|Arc. Leves. Azt hiszed: éhes. Arc. Koporsó. Azt hiszed: szomorú. Pedig az arc ugyanaz! Ezt teszi a vágás.|Milyen két képet tennél egymás mellé?
+v|Ugyanaz az arc leves után éhesnek, koporsó után szomorúnak látszik. Mi változott?|a mellette álló kép;az arc;a néző szeme
+p|gyors vágások=izgalom;hosszú, lassú kép=nyugalom;vágás az arcra=mit érez a szereplő?
+S|Melyik médium illik hozzá?|A mondanivalóhoz választ médiumot.|Egy pillanat: fotó. Egy folyamat: film. Egy vélemény sok szereplővel: képregény. A tartalom választja a formát.|Hogyan mesélnéd el a születésnapodat?
+p|egyetlen erős pillanat=fotó;mozgás és hang=film;párbeszéd rajzokkal=képregény;szabályok és döntések=számítógépes játék
+i|Egy történetet többféle médiumban is el lehet mondani+;A fotó hangot is ad-;A rajzos forgatókönyv segít a filmkészítésben+
+@t3
+S|Horizont és iránypont a gyakorlatban|Egy iránypontos szobát szerkeszt.|Rajzolj egy téglalapot: ez a hátsó fal. A sarkaiból húzz vonalat az iránypontból kifelé. Kész a szoba!|Hol van a szemed magassága a rajzon?
+perspektiva|kor: 2
+o|Megrajzolom a hátsó falat.;Kijelölöm az iránypontot.;A sarkokon át vonalat húzok kifelé.;Berajzolom az ablakot és az ajtót.
+S|Tér a híres képeken|Megfigyeli, melyik kép milyen térmódszert használ.|Vermeer szobáiban az ablakból jön a fény, a padló kockái befelé vezetnek. Brueghel Bábel tornyánál a parányi emberek árulják el, mekkora a torony.|Honnan tudod, hogy a torony hatalmas?
+p|Vermeer=csendes szoba, fény az ablakból;Brueghel: Bábel tornya=parányi emberek egy óriási épületnél;Leonardo: Utolsó vacsora=a vonalak a középső alakhoz futnak
+v|Honnan látszik, hogy Brueghel tornya óriási?|a mellette lévő emberek parányiak;rá van írva;piros
+S|Folyamatábra|Lépéseket és döntést rajzol folyamatábrán.|Olvad a jég: szilárd, csöpög, tócsa. Nyilak kötik össze. Aki nem tud magyarul, az is érti!|Mit rajzolnál le folyamatábrán?
+o|Jégkocka a tányéron.;Csöpögni kezd.;Kis jég, nagy tócsa.;Csak víz maradt.
+c|Mihez való?|folyamatábra:teafőzés lépései,jég olvadása;alaprajz:a szobám felülről,az iskola földszintje
+@t4
+S|Környezetbarát csomagolás|Csomagolást tervez cél és anyag szerint.|A tojástartó zseniális: véd, egymásra rakható, papírból van. A jó csomagolás véd, tájékoztat, és nem lesz belőle szeméthegy.|Melyik csomagolás bosszant a legjobban?
+c|Jó csomagolás?|jó:újrahasznosítható papír,pont akkora, mint a termék;rossz:háromszoros műanyag,óriási doboz kis tárgynak
+o|Megmérem a terméket.;Anyagot választok.;Megtervezem a feliratot.;Hajtogatok egy próbadarabot.
+S|Hír vagy kitaláció?|Megkülönbözteti a valós és a fiktív elemet.|A híradóban a riporter valódi, a filmben színész játssza. De egy reklám is felveheti a híradó ruháját! Nézd meg, ki készítette és miért.|Láttál már hírnek álcázott reklámot?
+c|Valós vagy fiktív?|valós:időjárás-jelentés,sporteredmény;fiktív:mesefilm,képregényhős kalandja
+i|A reklám néha hírnek öltözik+;Egy filmbeli jelenet is alapulhat valódi eseményen+;Ami a képernyőn van, az mind megtörtént-
+S|Szóval vagy képpel?|Példán mutatja meg, mit mond el jobban a szó és mit a kép.|Írd le egy barátodnak a menekülési útvonalat szavakkal: hosszú. Rajzold le: egy pillantás. De azt, hogy „tegnap” vagy „talán”, szóval könnyebb.|Mit rajzolnál le szívesebben, mint hogy elmagyarázd?
+c|Mivel könnyebb elmondani?|képpel:útvonal a térképen,egy arc,egy bútor összeszerelése;szóval:„talán holnap”,egy vicc,egy ígéret
+v|Kijárat van arra. Melyik jelzést érti meg egy külföldi is?|zöld tábla futó emberrel;hosszú magyar mondat;üres tábla
+@t5
+S|A divat változik|Két kor öltözékét hasonlítja össze, és okokat mond.|A hatalmas fodros gallér régen megmutatta, hogy viselője nem dolgozik kétkezi munkát. A farmer eredetileg munkaruha volt, ma divat. A ruha üzen.|Mit üzen a mai ruhád?
+p|farmernadrág=eredetileg munkaruha volt;népviselet=elárulta, melyik faluból jött valaki;egyenruha=megmutatja, hová tartozol
+i|A ruha elárulhat valamit viselőjéről+;A farmert eredetileg királyok hordták-;A divat gyakran visszahoz régi formákat+
+S|Népi motívumok|Felismer néhány magyar díszítőmotívumot.|A matyó hímzés élénk, tele nagy rózsákkal; a kalocsai is virágos, színes; a buzsáki szívekkel, tulipánokkal díszít. Minden táj más.|Melyik motívum tetszik a legjobban?
+p|matyó hímzés=Mezőkövesd vidéke;kalocsai hímzés=Kalocsa környéke;halasi csipke=Kiskunhalas
+c|Gyakori népi motívum?|gyakori:tulipán,rózsa,madár;nem népi:okostelefon,űrhajó
+S|Saját pecsét|Jelképet tervez magának.|Szeretek futni, és Nyilas vagyok: egy cipő, benne egy nyíl. Jó jel az, amit kicsiben is felismerni.|Milyen jel illene hozzád?
+o|Összeírom, mi jellemző rám.;Kiválasztok egy-két jelet.;Leegyszerűsítem.;Kicsiben is kipróbálom.
+v|Melyik a jó pecsétminta?|egyszerű, kicsiben is felismerhető;tele apró részlettel;olvashatatlan felirat
+@t6
+S|Oszlopok és formák|Felismeri az ókori elemeket későbbi épületeken.|Oszlop, háromszögű orom (timpanon), szimmetria: ezek a görög templomból valók. Nézd meg a Nemzeti Múzeumot: mindhárom ott van!|Láttál a környékeden oszlopos épületet?
+p|timpanon=háromszögű orom;oszlopfő=az oszlop díszes teteje;kupola=félgömb alakú tető
+v|Melyik három elem utal görög templomra?|oszlop, timpanon, szimmetria;üvegfal, lift, lapostető;csúcsív, rózsaablak, támív
+S|Alaprajz és vázlat|Egyszerű alaprajzot készít.|Képzeld, hogy leemeled a tetőt, és felülről nézel be. A falak vastag vonalak, az ajtó egy rés, a bútor téglalap.|Rajzold le fejben a szobádat felülről: mi van az ajtóval szemben?
+i|Az alaprajz felülnézetet mutat+;Az alaprajzon a falak vonalak+;Az alaprajzon a függöny színe a legfontosabb-
+o|Megmérem a szobát.;Megrajzolom a falakat.;Jelölöm az ajtót és az ablakot.;Berajzolom a bútorokat.
+S|Tárgy a jövőből|Egy tárgy funkcióját megtartva új formát ad neki.|Egy szék 2100-ból: levelekből nőtt, és követ, ha elfáradsz. De ülni kell tudni rajta, különben nem szék!|Milyen lesz a cipő száz év múlva?
+c|Funkció vagy forma?|funkció:ülni lehet rajta,vizet tart;forma:levél alakú,kék és csíkos
+v|Széket tervezel. Mi maradjon meg mindenképp?|hogy ülni lehessen rajta;a barna szín;a négy láb
+#7
+@t0
+S|Figuratív és nonfiguratív a modern művészetben|Összehasonlít egy ábrázoló és egy elvont művet.|Munkácsy arcain minden ránc látszik. Vasarely képein csak négyzetek és körök vannak, mégis kidomborodik a vászon! Két út, mindkettő pontos munka.|Melyiket nézegetnéd tovább?
+c|Kihez köthető?|Munkácsy Mihály:drámai jelenetek,sötét háttér, megvilágított arcok;Victor Vasarely:térhatású négyzetek és körök,op-art
+i|Az op-art szemünk becsapásával kelt térhatást+;Vasarely magyar származású volt+;A nonfiguratív mű mindig véletlenül készül-
+S|Barokk vagy huszadik század?|Stílusjegyek alapján érvel.|Barokk: mozgás, drámai fény, hullámzó formák. Huszadik század: egyszerűsítés, torzítás, új anyagok. Nézd, mit akar elérni: lenyűgözni vagy megkérdőjelezni?|Melyik hat rád erősebben?
+c|Barokk vagy modern?|barokk:drámai fény-árnyék,aranyozott díszek,hullámzó homlokzat;modern:acél és üveg,letisztult forma,talált tárgy a kiállításon
+v|Caravaggio képein éles fény esik a sötétből az arcokra. Mit ér el vele?|drámai hatást;szomorú színeket spórol;távolságot mér
+S|Parafrázis: új változat egy régi műre|Megérti és elkészíti egy mű átdolgozását.|Mona Lisa fülhallgatóval: rögtön felismered, és mégis új. A parafrázis akkor jó, ha a változtatásnak oka van.|Melyik híres képet írnád át, és mit üzennél vele?
+o|Kiválasztok egy ismert művet.;Megfigyelem a jegyeit.;Eldöntöm, mit üzenek.;Egy ponton megváltoztatom.
+i|A parafrázisban felismerhető az eredeti+;A parafrázis ugyanaz, mint a másolás-;A változtatásnak jelentése van+
+@t1
+S|Zene képpé írva|Zenei élményt formákkal, színekkel fejez ki.|Dobszóló: szétszórt fekete ékek. Hegedű: egyetlen hosszú, hajló vonal. Hallgasd végig csukott szemmel, aztán rajzolj!|Milyen színű a kedvenc dalod?
+p|gyors dobszóló=sűrű, szaggatott foltok;lassú hegedű=hosszú, hajló vonal;erősödő zene=egyre nagyobb formák
+tonus|szin: piros
+S|Elvont fogalom ábrázolása|Egy fogalomhoz képi megfelelőt keres.|Szabadság: nyitott kalitka. Kicsit elcsépelt? Akkor inkább: egy lábnyom, ami letér a járdáról. A második ötlet gyakran jobb.|Hogyan rajzolnád le a hűséget?
+p|szabadság=nyitott ajtó, messze futó út;szorongás=szűk tér, közelítő falak;harmónia=egyensúlyban lévő formák
+v|Melyik ábrázolja a szorongást kép útján, szöveg nélkül?|kis alak, köré záruló falak;a „szorongás” szó nagybetűvel;mosolygó nap
+S|Művészek és stílusuk|Négy alkotót köt össze jellemzőjével.|Van Gogh örvénylő ecsetvonásai, Escher lehetetlen lépcsői, Monet ugyanazt a témát festi más-más fényben. Pár jegy, és máris felismered őket.|Melyik alkotó világában sétálnál egy napot?
+p|van Gogh=örvénylő, vastag ecsetvonások;M. C. Escher=lehetetlen lépcsők;Monet=ugyanaz a téma más-más fényben;Csontváry=ragyogó, különös tájak
+c|Impresszionizmus vagy szürrealizmus?|impresszionizmus:pillanatnyi fény,Monet;szürrealizmus:álomszerű jelenet,Dalí,elfolyó órák
+@t2
+S|Kameramozgás és plán|Megnevezi a mozgást és a hatását.|A kamera lassan közelít az arcához: tudjuk, hogy most jön rá. Ugyanez távolodva: egyedül maradt. A mozgás is mesél.|Milyen kameramozgás illik egy búcsúhoz?
+p|lassú ráközelítés=egyre fontosabb lesz a szereplő;távolodás=magány, befejezés;remegő kézikamera=feszültség, jelenlét
+v|A szereplő rájön az igazságra. Mit tesz a rendező?|lassan ráközelít az arcára;az eget mutatja;lekapcsolja a hangot és kész
+S|Storyboard|Hat kockában megtervez egy jelenetet.|Fotó egy üres hintáról. Mi történt előtte? Mi lesz utána? Hat kocka, minden kocka alatt: plán, hang, idő.|Mi történt az üres hintánál?
+o|Kitalálom az alaphelyzetet.;Felbontom jelenetekre.;Kockánként plánt választok.;Alá írom a hangot és az időt.
+c|Mi kerül a storyboardra?|igen:rajzolt kocka,plán,hang,időtartam;nem:a színész cipőmérete,a mozijegy ára
+S|Hogyan beszél egy híroldal?|Megnevezi a híroldal elemeit és szándékukat.|A legnagyobb cím a legfontosabb? Vagy csak a legkattinthatóbb? A szerkesztő sorrendje már vélemény.|Mire kattintottál ma, és miért?
+p|cím=kedvet csinál az olvasáshoz;képaláírás=megmondja, mit látunk;banner=hirdetés sávban;link=másik oldalra visz
+i|A cím mérete azt sugallja, mi a fontos+;A banner általában hirdetés+;A képaláírás felesleges, mert a kép magáért beszél-
+@t3
+S|Két iránypontos perspektíva|Sarkával felénk néző testet szerkeszt.|Állj egy ház sarkához: az egyik fal balra, a másik jobbra fut össze a horizonton. Két fal, két iránypont.|Melyik épületet rajzolnád így?
+perspektiva|kor: 3
+o|Meghúzom a horizontot.;Kijelölök két iránypontot.;Megrajzolom a ház függőleges sarokélét.;Az élek végeit összekötöm az iránypontokkal.
+S|Lehetetlen terek|Megérti az axonometria és a térillúzió elvét.|Escher vízesése felfelé folyik – és mégis hiszel neki. Az axonometriában a távoli él sem kisebb, ezért becsapható a szemünk.|Mit rajzolnál, ami a valóságban nem létezhet?
+i|Axonometriában a párhuzamos élek párhuzamosak maradnak+;Escher képein lehetetlen épületek is vannak+;Axonometriában a távoli dolgok mindig kisebbek-
+c|Perspektíva vagy axonometria?|perspektíva:a távoli kisebb,van iránypont;axonometria:a távoli ugyanakkora,a párhuzamosak nem futnak össze
+S|Hogyan született a mozgókép?|Időrendbe teszi a mozgókép első lépéseit.|Muybridge fényképezőgépek sorával vette fel a vágtázó lovat: van pillanat, amikor egyik lába sem éri a földet! Alig húsz évvel később a Lumière testvérek már vászonra vetítettek.|Mit lepleznél le lassított felvétellel?
+idovonal|események: [[„Muybridge lófotói”, 1878], [„A Lumière testvérek nyilvános vetítése”, 1895], [„Az első egész estés Disney-rajzfilm”, 1937]]
+v|Miért látunk mozgást a filmen?|sok, alig eltérő állókép váltja egymást gyorsan;a vászon mozog;a szereplők a vászon mögött állnak
+@t4
+S|Tipográfia|A betű formáját a tartalomhoz választja.|Írd le „horrorfilm” gömbölyű, rózsaszín betűkkel. Nevetséges, ugye? A betűnek hangja van.|Milyen betűvel írnád ki a nevedet egy koncertplakátra?
+p|vastag, tömör betű=erő, figyelmeztetés;vékony, írott betű=elegancia, meghívó;kerek, színes betű=játék, gyerekeknek
+v|Veszélyt jelző táblát tervezel. Melyik betű jó?|vastag, jól olvasható;cirádás, vékony;egészen halványszürke
+S|Adatból kép: infografika|Számadatot érthető ábrává alakít.|„Naponta 150 liter vizet használsz.” Hány vödör ez? Tizenöt tízliteres. Tizenöt vödröt rajzolok: máris felfogod.|Milyen számot rajzolnál le szívesen magadról?
+v|150 liter víz hány tízliteres vödör?|15;150;1500
+o|Kiválasztom az adatot.;Keresek hozzá kézzelfogható hasonlatot.;Lerajzolom.;Címet adok neki.
+S|Hangulattérkép|Saját jelrendszert alkot.|A lakóhelyem térképe érzésekkel: sárga, ahol jó lenni; szürke, ahol sietek; piros, ahol egyszer elestem. Jelmagyarázat nélkül más nem érti!|Mi lenne sárga a te térképeden?
+o|Megrajzolom a környéket.;Kitalálom a színek jelentését.;Kiszínezem a helyeket.;Elkészítem a jelmagyarázatot.
+i|A jelmagyarázat megmondja, mit jelentenek a színek+;A szubjektív térkép a saját élményemről szól+;Minden térkép ugyanazt mutatja-
+@t5
+S|Áttervezem|Egy tárgyat új célra tervez át.|Esernyőből napellenző? Farmerből táska? Kérdezd: mit tart meg, mit cserél le, kinek jó.|Milyen régi holmiból lenne új?
+o|Megvizsgálom a tárgyat.;Kitűzöm az új célt.;Vázlatokat készítek.;Modellt készítek, és kipróbálom.
+p|farmernadrág=táska lehet belőle;üvegpalack=lámpa lehet belőle;raklap=pad lehet belőle
+S|Nézetek és metszet|Megkülönbözteti az elöl-, oldal-, felülnézetet és a metszetet.|A bögre felülről kör, oldalról téglalap füllel. Ha kettévágod gondolatban, látod, milyen vastag a fala: ez a metszet.|Milyen a ceruzád felülnézetben?
+p|felülnézet=a bögre köre látszik;oldalnézet=a bögre füle és magassága látszik;metszet=a fal vastagsága látszik
+v|Meg akarod mutatni, milyen vastag egy váza fala. Mit rajzolsz?|metszetet;felhőt;csak a színét
+S|Személyes stílus és népi minta|Hagyományos motívumot használ mai környezetben.|Egy kalocsai virág óriásira nagyítva a közösségi ház falán: ismerős, és mégis friss. A lépték megváltoztatja a mintát.|Hová festenél óriásmintát?
+c|Mit változtat a tervező?|lépték:óriásira nagyítom,egészen aprón ismétlem;szín:csak feketével használom,neonzöldre cserélem
+i|Egy hagyományos minta mai tárgyon is élhet+;A stílusodat csak drága ruhával mutathatod meg-;A lépték változtatása új hatást ad+
+@t6
+S|2D-ből 3D|Síkból térbelit készít és fordítva.|Hajts félbe egy lapot, vágj be kettőt a hajtásnál, nyomd ki: kiugrik egy doboz. Ez a pop-up lelke!|Mi ugorjon ki a képeslapodból?
+o|Félbehajtom a lapot.;Két párhuzamos bevágást ejtek a hajtásnál.;Kinyomom a csíkot.;Ráragasztom a figurát.
+c|2D vagy 3D?|2D:alaprajz,fotó,plakát;3D:makett,szobor,pop-up doboz
+S|Helyi probléma, saját megoldás|Egy valós gondot elemez és megoldást tervez.|Az udvar sarkában mindig sár van. Miért? Ott vágunk át. Ne tiltsuk: tegyünk oda járólapot! A jó terv a szokásból indul.|Mi zavar az iskolád udvarán?
+o|Megfigyelem a gondot.;Megkeresem az okát.;Több megoldást rajzolok.;Makettet készítek.;Bemutatom, és javítok rajta.
+v|Mindenki átvág a füvön, ezért kikopott. Mi a legokosabb terv?|oda építünk ösvényt, ahol járnak;még egy tábla;nem csinálunk semmit
+S|Klasszikus és modern épület|Anyag és szerkezet alapján összehasonlít.|A kőtemplom falai tartják a tetőt, ezért vastagok. A felhőkarcolót acélváz tartja, a fala lehet üveg. Az új anyag új formát szült.|Miért nem építettek a középkorban üvegfalú tornyot?
+c|Kőépület vagy felhőkarcoló?|kőépület:vastag teherhordó fal,boltív;felhőkarcoló:acélváz,üveghomlokzat,lift
+p|a fal tartja a tetőt=vastagra kell építeni;acélváz tartja a házat=a fal lehet üvegből;van biztonságos lift=érdemes magasra építeni
+#8
+@t0
+S|Stílusok sorban|Időrendbe állít fő művészettörténeti korszakokat.|Román, gótika, reneszánsz, barokk, klasszicizmus. Mindegyik válasz az előzőre: a klasszicizmus megunta a barokk cirádát, és visszatért az egyenes oszlophoz.|Melyik korban élnél építészként?
+o|román;gótika;reneszánsz;barokk;klasszicizmus
+p|gótika=csúcsív és rózsaablak;reneszánsz=arány és perspektíva;barokk=mozgalmas, drámai formák;klasszicizmus=antik oszlopok, nyugalom
+S|A 20. század irányzatai|Négy irányzatot köt össze jellemzőjével.|A kubista egyszerre több oldalról mutatja az arcot. Az expresszionista kiáltja az érzést. A pop-art konzervdobozt állít ki. Mind azt kérdezi: mi a művészet?|Szerinted egy konzervdoboz lehet műalkotás?
+p|kubizmus=több nézőpont egy képen;expresszionizmus=felerősített érzés, torzított forma;szürrealizmus=álom és képzelet;pop-art=hétköznapi tárgyak, reklámok
+i|Picasso neve a kubizmushoz is kötődik+;A pop-art a reklámok világából is merít+;A szürrealisták csak pontos térképeket festettek-
+S|Kortárs mű: hogyan nézzem?|Érvel egy meglepő műről, tisztelettel.|„Ezt én is meg tudnám csinálni!” Lehet. De te csináltad meg? Kérdezz inkább: miből van, mekkora, hol áll, mit kezd velem?|Melyik kortárs mű lepett meg?
+c|Érv vagy odamondás?|érv:A mérete miatt kicsinek érzem magam.,A rozsda az elmúlást idézi.;odamondás:Ez hülyeség.,Ilyet bárki tud.
+o|Megnézem, és leírom, mit látok.;Megkeresem az anyagát és méretét.;Megfogalmazom, hogyan hat rám.;Utánanézek a szándéknak.
+@t1
+S|Fogalomból tabló|Gyűjt és csoportosít műveket egy fogalomhoz.|Téma: magány. Hopper kávézója, egy üres pad fotója, egy hosszú árnyék. Más kor, más technika, egy érzés.|Milyen három képet tennél a „barátság” tablóra?
+o|Kiválasztom a fogalmat.;Képeket gyűjtök hozzá.;Közös vonásokat keresek.;Elrendezem és feliratozom.
+c|Magány vagy együttlét?|magány:üres pad,egyetlen ablakfény éjjel;együttlét:közös asztal,egymásba kulcsolt kezek
+S|Vita egy műről|Érveket ütköztet, és elfogadja, hogy több értelmezés lehet.|Szerintem a széttört tükör dühöt mutat. Szerinted újrakezdést. Mindketten a képre mutatunk, és elmondjuk, miért. Így vitázunk.|Mikor győzött meg valaki a véleményeddel szemben?
+i|Egy műnek több jó értelmezése lehet+;Az érvelésben a mű részleteire hivatkozom+;Aki hangosabb, annak van igaza-
+v|Melyik a jó érv?|„A hideg kékek miatt érzem magányosnak.”;„Mert csak.”;„Mert te nem értesz hozzá.”
+S|Médiumcsere|Egy művet másik médiumba ültet át.|Van Gogh szobája tízmásodperces videóban: nyikorgó szék, belengő függöny. Mi marad meg, ha kép helyett hang meséli el?|Melyik festményből lenne jó dal?
+c|Mi menthető át képből hangba?|átmenthető:hangulat,ritmus,feszültség;nem menthető át:a festék színe,a keret mérete
+o|Kiválasztom a művet.;Megkeresem a lényegét.;Kiválasztom az új médiumot.;Elkészítem és összevetem.
+@t2
+S|Időszervezés a filmben|Ismeri a lassítást, a gyorsítást és az időugrást.|Három másodperc esés lassítva egy örökkévalóság. Tíz év egyetlen vágással elmúlik. A film szabadon bánik az idővel.|Mit lassítanál le a mai napodból?
+p|lassítás=megnyújt egy fontos pillanatot;gyorsítás=hosszú folyamat röviden;visszatekintés=korábbi esemény jelenete;időugrás=átlép egy eseménytelen részt
+v|A rügy kinyílása két hét. Hogyan mutatnád meg tíz másodpercben?|gyorsított felvétellel;lassítva;egyetlen fotóval
+S|A hang szerepe|Megkülönbözteti a zajt, a zenét, a beszédet és a csendet.|Vedd le a hangot egy ijesztő jelenetről: nem is ijesztő! Tedd alá cirkuszi zenét: vicces. A hang fele a filmnek.|Melyik film zenéjét ismered fel két hangból?
+p|nyikorgó ajtó=zaj, feszültség;lassú zongora=szomorú hangulat;hirtelen csend=várakozás
+i|Ugyanaz a kép más zenével mást jelenthet+;A csend is filmes eszköz+;A hangot mindig a felvétel helyén rögzítik-
+S|Etűd készítése|Egy fogalomból rövid filmet tervez.|Téma: várakozás. Egy láb, ami dobol. Egy óra. Egy ajtó. Egy percnél ne legyen hosszabb, és egyetlen szó se hangozzon el!|Milyen három képpel mutatnád meg a várakozást?
+o|Kiválasztom a fogalmat.;Storyboardot rajzolok.;Felveszem a jeleneteket.;Megvágom.;Hangot teszek alá.
+v|Mivel mutatod meg szó nélkül a várakozást?|doboló láb, óra, ajtó;a „várakozás” felirat;fekete kép
+@t3
+S|Tér és kor|Térábrázolásokat köt korhoz.|Középkor: az arany háttér a mennyet jelenti, nem az eget. Reneszánsz: kiszámított mélység. Impresszionizmus: a levegő és a fény maga a tér.|Melyik tér áll közelebb hozzád?
+p|középkori kép=arany háttér, a fontos alak nagyobb;reneszánsz kép=kiszerkesztett perspektíva;impresszionista kép=vibráló fény és levegő;kubista kép=több nézőpont egyszerre
+o|egyiptomi falkép;középkori miniatúra;reneszánsz perspektíva;impresszionista tájkép;kubista csendélet
+S|Városkép két iránypontból|Utcasarkot szerkeszt.|Az ablakok élei is az iránypontokba tartanak. Ha egy ablak „kilóg”, ott csúszott el a vonalzó.|Hol lenne a szemmagasságod az utcán?
+perspektiva|kor: 4
+i|Az ablakok élei is az iránypontok felé tartanak+;A függőleges élek itt függőlegesek maradnak+;Két iránypontnál nincs horizont-
+S|Stop motion|Megtervez és elkészít egy rövid animációt.|Másodpercenként 12 kép: egy ötmásodperces filmhez 60 fotó kell. Kicsit mozdítom, kattintok, kicsit mozdítom… Türelemjáték, de él!|Mi keljen életre az asztalodon?
+v|12 kép kell egy másodperchez. Hány kép kell 5 másodperchez?|60;17;50
+o|Rögzítem a kamerát.;Kicsit elmozdítom a figurát.;Fotót készítek.;Sokszor ismétlem.;Egymás után lejátszom a képeket.
+@t4
+S|A manipulált kép|Felismeri a vágással, retussal, felirattal való befolyásolást.|Levágod a kép szélét, és eltűnik a tömeg. Vagy épp tízből száz lesz. Nem hazudtál szóval – mégis becsaptál valakit.|Hogyan ellenőriznél egy gyanús fotót?
+c|Mivel befolyásol?|vágással:lemarad a fél tömeg,csak a dühös arc látszik;felirattal:félrevezető képaláírás,túlzó cím
+i|A gép ma már valósághű hamis képet is készíthet+;Fordított képkereséssel megtalálható a kép korábbi helye+;Egy fotó mindig a teljes igazságot mutatja-
+S|Kampány egy jó ügyért|Célcsoporthoz igazítja az üzenetet.|„Ne dobd el!” – senkit nem érdekel. „Ezt a palackot az unokád is látni fogja.” – ez megállít. Kinek szól? Mit tegyen?|Milyen ügyért állnál ki?
+o|Kiválasztom az ügyet.;Eldöntöm, kinek szól.;Megírom az egy mondatot.;Képet keresek hozzá.;Kipróbálom valakin.
+v|Melyik üzenet a legkonkrétabb?|„Kapcsold le a villanyt, ha kimész!”;„Legyünk jobbak!”;„A bolygó fontos.”
+S|Prezentáció|Kevés szöveggel, erős képpel ad elő.|Ha a dián minden rajta van, rád miért figyelnének? Egy dia, egy gondolat, egy kép. A többit te mondod.|Mi volt a legjobb előadás, amit láttál?
+c|Jó dia?|jó:egy nagy kép és egy mondat,jól látható betű;rossz:húsz sor szöveg,sárga betű fehéren
+i|Az előadó meséli el, a dia csak segít+;Minél több effekt, annál jobb-;Érdemes próbát tartani+
+@t5
+S|Design: forma és funkció|Elemzi egy tárgy használhatóságát.|Az az ajtó, amit mindenki rossz irányba tol, rosszul van tervezve – nem te vagy ügyetlen. A jó tárgy elárulja, hogyan használd.|Melyik tárgy idegesít, és miért?
+p|kilincs=húzd vagy nyomd le;sima lap az ajtón=told meg;bordázott kupak=csavard
+v|Mindenki rossz irányba tolja az ajtót. Kinek a hibája?|a tervezésé;az embereké;az időjárásé
+S|Fenntartható divat|Megvizsgálja egy ruha útját és hatását.|Egy pamutpóló elkészítéséhez több ezer liter víz is kellhet. Ha kétszer annyi ideig hordod, a rá jutó hatás a felére csökken.|Melyik a legrégebbi ruhád, amit még hordasz?
+c|Fenntarthatóbb?|igen:megjavítom,használtat veszek,cserélek a barátommal;nem:egyszer hordom,akcióban hármat veszek feleslegesen
+p|nagyon olcsó a póló=könnyebben kidobjuk;kétszer annyi ideig hordom=feleannyi hatás jut egy évre;megjavítom a cipzárt=nem kell új kabát
+S|Hagyomány ma|Hagyományos technikát mai tárgyra alkalmaz.|A nemezelés több ezer éves: gyapjú, meleg víz, szappan, türelem. És tökéletes laptoptok lesz belőle.|Melyik régi mesterséget tanulnád meg?
+o|Szétterítem a gyapjút.;Meleg, szappanos vízzel meglocsolom.;Dörzsölöm, amíg összeáll.;Kiöblítem és megszárítom.
+p|nemezelés=gyapjúból, szappanos vízzel;fazekasság=agyagból, korongon;szövés=szálakból, szövőszéken
+@t6
+S|Bauhaus és magyar kapcsolatai|Megnevezi a Bauhaus fő elvét és egy magyar alkotóját.|Moholy-Nagy László a Bauhausban tanított, Breuer Marcell a biciklikormányból kapott ötletet a csővázas székhez. Elvük: a szép és a hasznos együtt jár.|Ültél már csővázas széken?
+p|Breuer Marcell=csővázas szék;Moholy-Nagy László=fény, fotó és új anyagok;Bauhaus=német művészeti iskola
+i|A Bauhausban fontos volt a használhatóság+;Breuer Marcell magyar származású volt+;A Bauhaus a cirádás díszítésről híres-
+S|Közösségi tér tervezése|A használók igényei alapján tervez.|Kérdezz meg három embert: egy kisgyereket, egy kamaszt, egy nagyapát. Három igény, egy tér. A padot árnyékba, a kosárpalánkot a padtól messzebbre!|Kinek terveznél teret a lakóhelyeden?
+c|Kinek a legfontosabb?|kisgyereknek:homokozó,alacsony kerítés;kamasznak:kosárpalánk,hely a beszélgetéshez;idősnek:árnyékos pad,sima járda
+o|Megkérdezem a használókat.;Felmérem a helyet.;Alaprajzot készítek.;Makettet építek.;Véleményt kérek, és javítok.
+S|Portfólió|Válogat és rendszerez saját munkáiból.|Nem a tíz legszebb kell, hanem az öt, ami megmutatja, honnan hová jutottál. A félresikerült is lehet benne, ha tudod, mit tanultál belőle.|Melyik munkádra vagy a legbüszkébb, és miért?
+o|Összegyűjtöm a munkáimat.;Kiválogatom a legfontosabbakat.;Sorrendbe teszem.;Pár mondatot írok mindegyikhez.
+i|A portfólió a fejlődést is megmutatja+;Minden munkámat bele kell tenni-;A rövid magyarázat segít megérteni a munkát+

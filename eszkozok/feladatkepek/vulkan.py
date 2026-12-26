@@ -1,0 +1,63 @@
+# Vulkán metszete: 3D hegy (hátsó fele), elöl a vágott földfal rétegekkel, magmakamrával, kürtővel; izzó láva, füst
+import sys; sys.path.insert(0, '/tmp/blk'); from seged import *
+import cv2, cairocffi as ca
+mag = float(sys.argv[1]) if len(sys.argv) > 1 else 2; W, H = 300, 340   # svg: x 340..640 → 0..300
+sc = uj(W, H, mag, 110, vilag=(.60, .74, .95), ero=.42, doles=19); rng = np.random.default_rng(3)
+CX, TALP, CSU = 146., 214., 74.      # hegy közepe, a talaj magassága, a kráterperem (svg y)
+def z1(n, sk): k = rng.normal(size=(max(2, n[0] // sk + 2), max(2, n[1] // sk + 2))).astype(np.float32); k = cv2.GaussianBlur(k, (0, 0), 1.); k = cv2.resize(k / k.std(), (n[1], n[0]), interpolation=cv2.INTER_CUBIC); return k
+NX, NY = 460, 300; X = np.linspace(-40, W + 40, NX); Y = np.linspace(0, 210, NY); GX, GY = np.meshgrid(X, Y)   # GY: mélység hátrafelé
+r = np.hypot(GX - CX, GY); fok = np.arctan2(GY, GX - CX); zaj = z1((NY, NX), 60) * .5 + z1((NY, NX), 26) * .28 + z1((NY, NX), 11) * .15 + z1((NY, NX), 5) * .07
+prof = np.interp(r, [0, 9, 14, 17, 26, 45, 70, 100, 135, 180, 400], [132, 133, 139, 140, 120, 86, 52, 26, 9, 2, 0]); bord = np.sin(fok * 17 + z1((NY, NX), 34) * 1.3 + r * .02) * np.interp(r, [14, 30, 80, 140], [0, 3.4, 3.2, 0]); mag_ = prof + bord + zaj * np.interp(r, [0, 14, 20, 60, 140, 260], [.4, .8, 2.2, 3.4, 1.6, 1.8])
+# lavafolyas medre a jobb elso lejton
+lf = lambda rr: np.interp(rr, [10, 24, 60, 100, 130], [.30, .22, .13, .12, .15]) + .02 * np.sin(rr * .13); szel = np.interp(r, [14, 24, 60, 100, 128], [6.0, 7.5, 11, 15, 19]); lavat = np.abs((fok - lf(r)) * r); LA = np.clip(1 - lavat / szel, 0, 1) * (r > 11) * (r < 126 + 6 * zaj); LA2 = np.clip(1 - np.abs((fok - (2.72 + .12 * np.sin(r * .07))) * r) / np.interp(r, [14, 30, 72], [3.4, 3.8, 5.5]), 0, 1) * (r > 11) * (r < 74 + 5 * zaj); LAV = np.maximum(LA, LA2); mag_ += np.where(LAV > 0, 4.2 * np.sqrt(np.clip(LAV * 1.8, 0, 1)), 0); mag_[r < 11] = 133 - (11 - r[r < 11]) * .5
+V = np.stack([GX * .01, GY * .01, -(TALP - mag_) * .01], -1).reshape(-1, 3); F = [(j * NX + i, j * NX + i + 1, (j + 1) * NX + i + 1, (j + 1) * NX + i) for j in range(NY - 1) for i in range(NX - 1)]
+lej = np.hypot(*np.gradient(mag_, Y, X)); K = np.zeros((NY, NX, 4), np.float32); K[..., 3] = 1; n2 = z1((NY, NX), 7) * .6 + z1((NY, NX), 3) * .4
+def ke(a, b, w): return a + (b - a) * np.clip(w, 0, 1)[..., None]
+C3 = lambda h: np.array(lin(h), np.float32); fu = ke(C3('#5f8f35'), C3('#8aa94a'), .5 + .35 * zaj); fu = ke(fu, C3('#3f6b2a'), .5 * (n2 > .8)); szik = ke(C3('#5c4a40'), C3('#8a7464'), .45 + .35 * zaj + .15 * n2); szik = ke(szik, C3('#3a302b'), np.interp(r, [16, 30, 60], [.75, .45, 0]) + .25 * (bord < -1.5)); hat = np.clip((mag_ - 26 + 10 * zaj + 6 * n2) / 16, 0, 1); C = ke(fu, szik, np.maximum(hat, np.clip((lej - .95) * 2, 0, 1) * (mag_ > 8)))
+kereg = z1((NY, NX), 6) * .55 + z1((NY, NX), 3) * .45; izz = np.where(LAV > 0, np.clip(LAV * 1.5, 0, 1), 0) * np.clip(1.05 - np.clip(kereg - .35, 0, 1) * np.interp(r, [14, 60, 126], [.35, .9, 1.5]), .05, 1); izz = np.where(r < 11, 1.0, izz); C = np.where((LAV > 0)[..., None], C3('#1a0e0a'), C)
+o = ob('hegy', V, F, None); m = o.data
+def szinreteg(nev, A): L = m.color_attributes.new(nev, 'FLOAT_COLOR', 'POINT'); L.data.foreach_set('color', A.astype(np.float32).reshape(-1, 4).ravel())
+K[..., :3] = C; szinreteg('szin', K); I4 = np.ones((NY, NX, 4), np.float32); lz = np.clip(izz, 0, 1)[..., None]; I4[..., :3] = np.where(lz > .55, C3('#ff7a12') + (C3('#ffe07a') - C3('#ff7a12')) * np.clip((lz - .55) / .45, 0, 1), C3('#5a0a02') + (C3('#ff7a12') - C3('#5a0a02')) * np.clip(lz / .55, 0, 1)) * (lz > .02); szinreteg('izz', I4)
+a = An('hegy', erdes=.92, fenye=.15); q = a.n.new('ShaderNodeVertexColor'); q.layer_name = 'szin'; a.szinez(q.outputs[0]); q2 = a.n.new('ShaderNodeVertexColor'); q2.layer_name = 'izz'; a.kot(q2.outputs[0], a.p.inputs['Emission Color']); a.p.inputs['Emission Strength'].default_value = 2.3; a.dudor(a.zaj(16, 9, .68), .55, .035); m.materials.append(a.m)
+# ---- elso, vagott foldfal: festett retegek ----
+TW, TH = int(380 * 4.4), int(420 * 4.4); sf = ca.ImageSurface(ca.FORMAT_RGB24, TW, TH); x = ca.Context(sf); x.scale(4.4, 4.4)   # texturaban: X -40..340, y 0..330 (svg)
+yy, xx = (np.mgrid[0:TH, 0:TW] / 4.4).astype(np.float32); xx = xx - 40; Z = lambda s: cv2.resize(z1((TH // 4, TW // 4), s), (TW, TH), interpolation=cv2.INTER_CUBIC); g1, g2, g3 = Z(70), Z(20), Z(5); finom = z1((TH, TW), 4) * .5 + z1((TH, TW), 2) * .5
+el = np.interp(xx[0], X, mag_[0]); fel = TALP - el[None, :]; ferd = yy + 5 * g1 + 2.2 * g2 + .10 * np.abs(xx - CX) * 0 - np.interp(np.abs(xx - CX), [0, 40, 110, 300], [34, 24, 5, 0])
+RET = [('#6d4a2f', 0), ('#8d6a45', 8), ('#a98052', 24), ('#7f5c3f', 40), ('#b18a5e', 58), ('#8a6349', 74), ('#6f5140', 92), ('#9a7253', 108), ('#5f463b', 126)]; T0 = TALP - 2; K2 = np.zeros((TH, TW, 3), np.float32); K2[:] = [int('#6d4a2f'[i:i + 2], 16) for i in (1, 3, 5)]
+for c, h in RET: w = np.clip((ferd - (T0 + h)) * 1.4, 0, 1)[..., None]; K2 += (np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], np.float32) - K2) * w; K2 *= (1 - .30 * np.exp(-((ferd - T0 - h) / 1.1) ** 2))[..., None]
+hegyb = np.clip((T0 + 3 - ferd) * .5, 0, 1)[..., None]; csik = .5 + .5 * np.sin((np.hypot(xx - CX, (yy - fel) * 0) * .16 + (yy + np.abs(xx - CX) * 1.05) * .36 + g2 * .8)); K2 += ((np.array([92, 74, 64.]) * (.78 + .34 * csik)[..., None]) - K2) * hegyb
+K2 *= (1 + .085 * finom + .07 * g3 + .05 * g2)[..., None]; kov = (Z(4) > 1.55); K2 = np.where(kov[..., None], K2 * 1.22 + 10, K2); K2 *= np.interp(yy, [150, 370], [1.02, .66])[..., None]
+fuv = np.clip(1 - (yy - fel) / 3.2, 0, 1) * (np.abs(xx - CX) > 100) * (xx < CX + 100); fuv = np.maximum(fuv, np.clip(1 - (yy - fel) / 3.2, 0, 1) * (xx > CX + 134)); K2 += (np.array([88, 128, 48.]) - K2) * fuv[..., None]
+# magmakamra, kurto, oldalag
+kam = 1 - np.sqrt(((xx - CX - 2 + 3 * g1) / 66) ** 2 + ((yy - 287 + 2.5 * g2) / 27) ** 2); kw = np.interp(yy, [70, 90, 180, 262], [8.5, 6.6, 7.0, 12]) + .9 * g2; kx = CX + 2.2 * np.sin(yy * .05) * np.interp(yy, [80, 120, 260], [0, 1, 0]); kur = 1 - np.abs(xx - kx) / kw; kur = np.where((yy > fel - 1) & (yy < 280), kur, -1)
+t = np.clip((yy - 128) / 52, 0, 1); ox = CX + 54 * (1 - t) ** 1.15; old = 1 - np.abs(xx - ox) / 3.6; old = np.where((yy > 128) & (yy < 180), old, -1); lvs = np.interp(xx, [CX + 9, CX + 14, CX + 60, CX + 120, CX + 132], [0, 5.5, 5.5, 7.5, 0]) + .5 * g2; lav = np.where((xx > CX + 10) & (xx < CX + 132), 1 - np.abs(yy - fel - lvs * .45) / np.maximum(lvs * .62, .1), -1); M = np.maximum(np.maximum(np.maximum(kam * 1.6, kur * .9), old * .8), lav * .7); be = np.clip(M * 14, 0, 1); perem = np.exp(-(np.minimum(M, 0) / .11) ** 2) * (M < 0) * (yy > fel)
+K2 *= (1 - .55 * perem)[..., None]; K2 += np.array([120, 34, 6.]) * (perem * .75)[..., None]; aram = .5 + .5 * np.sin(g2 * 2.2 + yy * .10 + g1 * 2); mz = np.clip(M * 1.9, 0, 1) * (.72 + .30 * aram) + .06 * g3; MZ = np.array([214, 44, 8.]) + (np.array([255, 150, 30.]) - np.array([214, 44, 8.])) * np.clip(mz * 1.7, 0, 1)[..., None]; MZ += (np.array([255, 236, 150.]) - MZ) * np.clip((mz - .55) * 1.9, 0, 1)[..., None]; K2 += (MZ - K2) * be[..., None]; E2 = MZ * be[..., None] + np.array([150, 40, 6.]) * (perem * .30)[..., None]
+cv2.imwrite('/tmp/blk/ki/fal.png', np.clip(K2, 0, 255).astype(np.uint8)[..., ::-1]); cv2.imwrite('/tmp/blk/ki/fal_e.png', np.clip(E2, 0, 255).astype(np.uint8)[..., ::-1]); cv2.imwrite('/tmp/blk/ki/fal_d.png', np.clip(128 + 26 * g3 + 22 * finom, 0, 255).astype(np.uint8))
+fa = An('fal', erdes=.9, fenye=.12); fa.kep('/tmp/blk/ki/fal.png'); e = fa.kep('/tmp/blk/ki/fal_e.png', cel=None); fa.kot(e.outputs[0], fa.p.inputs['Emission Color']); fa.p.inputs['Emission Strength'].default_value = 1.15; d = fa.kep('/tmp/blk/ki/fal_d.png', szinter='Non-Color', cel=None); fa.dudor(d.outputs[0], .5, .02)
+del K2, E2, MZ, g1, g2, g3, finom, M, kam, kur, old, lvs, lav, be, perem, aram, mz, xx, yy, ferd, kov, csik, hegyb; import gc; gc.collect()
+n = NX; Va = [(X[i] * .01, 0, -(TALP - mag_[0, i]) * .01) for i in range(n)] + [(X[i] * .01, 0, -4.15) for i in range(n)]; Fa = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]; UV = [((v[0] * 100 + 40) / 380, 1 - (-v[2] * 100) / 420) for v in Va]; ob('fal', Va, Fa, fa, sima=False, uv=UV)
+# azonosito sikok (kamra, kurto) az elso falhoz tapasztva – csak a maszkhoz
+def sikfolt(nev, pts): ob(nev, [(p[0] * .01, -.004, -p[1] * .01) for p in pts], [tuple(range(len(pts)))], None, sima=False)
+an = np.linspace(0, 2 * np.pi, 48, endpoint=False); sikfolt('id_kamra', [(CX + 2 + 66 * math.cos(q), 287 + 27 * math.sin(q)) for q in an]); ys = np.linspace(82, 264, 24); sikfolt('id_kurto', [(CX - 8.5 + (0 if y < 200 else -2), y) for y in ys] + [(CX + 8.5 + (0 if y < 200 else 2), y) for y in ys[::-1]])
+rk = np.linspace(15, 124, 30); sz = np.interp(rk, [14, 24, 60, 100, 128], [7, 8.5, 12, 16, 20]); fl = lf(rk); bal = [(CX + q * math.cos(f + s / q), q * math.sin(f + s / q), q) for q, f, s in zip(rk, fl, sz)]; job = [(CX + q * math.cos(f - s / q), q * math.sin(f - s / q), q) for q, f, s in zip(rk, fl, sz)]
+VL = [(p[0] * .01, max(0, p[1]) * .01 - .01, -(TALP - np.interp(p[2], [0, 9, 14, 17, 26, 45, 70, 100, 135], [132, 133, 139, 140, 120, 86, 52, 26, 9])) * .01 + .07) for p in bal + job]; k = len(rk); ob('id_lava', VL, [(i, i + 1, k + i + 1, k + i) for i in range(k - 1)], None, sima=False)
+an2 = np.linspace(0, np.pi, 24); ob('id_krater', [((CX + 19 * math.cos(q)) * .01, 19 * math.sin(q) * .01 - .012, -(TALP - 142) * .01 + .02) for q in an2] + [((CX + 19 * math.cos(q)) * .01, -.02, -(TALP - 128) * .01) for q in an2], [(i, i + 1, 24 + i + 1, 24 + i) for i in range(23)], None, sima=False)
+for q in ('id_kamra', 'id_kurto', 'id_lava', 'id_krater'): bpy.data.objects[q].hide_render = True
+# ---- fust: duzzadt gomolyok ----
+fm = An('fust', '#c9c3bd', erdes=1, sss=.6, sssr=(.12, .10, .09), fenye=0); fm.dudor(fm.zaj(7, 8, .62), .55, .05); P = []; rng = np.random.default_rng(11)
+for i in range(64): t = i / 63; cx = CX + 2 + 46 * t ** 1.5 + rng.normal(0, 3 + 10 * t); cy = CSU + 1 - 66 * t ** .9 + rng.normal(0, 3 + 5 * t); rr = 5.5 + 15 * t ** .8 + rng.uniform(-2, 3.5); P.append((cx, cy, 6 + rng.normal(0, 4 + 9 * t), rr))
+bpy.ops.object.select_all(action='DESELECT'); L = [gomb((p[0] * .01, p[2] * .01, -p[1] * .01), p[3] * .01, None, 'fustg', 3) for p in P]
+for q in L: q.select_set(True)
+bpy.context.view_layer.objects.active = L[0]; bpy.ops.object.join(); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); fo = bpy.context.object; fo.name = 'x_fust'; rm = fo.modifiers.new('r', 'REMESH'); rm.mode = 'VOXEL'; rm.voxel_size = .0115; tx = bpy.data.textures.new('t', 'CLOUDS'); tx.noise_scale = .11; tx.noise_depth = 4; dm = fo.modifiers.new('d', 'DISPLACE'); dm.texture = tx; dm.strength = .11; dm.mid_level = .48; tx2 = bpy.data.textures.new('t2', 'CLOUDS'); tx2.noise_scale = .045; tx2.noise_depth = 5; d2 = fo.modifiers.new('d2', 'DISPLACE'); d2.texture = tx2; d2.strength = .040; d2.mid_level = .5; rm.use_smooth_shade = True; fo.data.materials.clear(); fo.data.materials.append(fm.m)
+for i, (px, py, e, c) in enumerate(((CX, CSU - 8, 10, (1, .42, .10)), (CX + 12, CSU - 22, 5, (1, .5, .16)))): l = bpy.data.lights.new('iz', 'POINT'); l.energy = e; l.color = c; l.shadow_soft_size = .08; q = bpy.data.objects.new('iz', l); sc.collection.objects.link(q); q.location = (px * .01, .04, -py * .01)
+# fak a hegy labanal
+rng = np.random.default_rng(8); lo = An('lomb', '#3f6f2c', erdes=.9, fenye=.1); lo2 = An('lomb2', '#5c8a37', erdes=.9, fenye=.1); tr = An('torzs', '#5b4330', erdes=.9)
+for i in range(130):
+    px, py = rng.uniform(-30, W + 30), rng.uniform(4, 175); rr = math.hypot(px - CX, py)
+    if rr < 112 or abs((math.atan2(py, px - CX) - lf(rr)) * rr) < 24: continue
+    j, i2 = int(np.clip(np.searchsorted(Y, py), 0, NY - 1)), int(np.clip(np.searchsorted(X, px), 0, NX - 1)); h = mag_[j, i2]; s = rng.uniform(.6, 1.15); zt = -(TALP - h) * .01; cso([(px * .01, py * .01, zt - .01), (px * .01, py * .01, zt + .045 * s)], .006 * s, tr, simit=False, nev='x_t')
+    g = gomb((px * .01, py * .01, zt + .072 * s), (.034 * s, .034 * s, .040 * s), lo if rng.random() < .6 else lo2, 'x_l', 3); dm = g.modifiers.new('d', 'DISPLACE'); tt = bpy.data.textures.new('tt', 'CLOUDS'); tt.noise_scale = .25; dm.texture = tt; dm.strength = .45
+nap((.52, .60, -.62), 3.3, (1, .95, .86), 3); feny((-1.5, -6, 1.0), (1.5, 0, -1.8), 4, 130, (.86, .92, 1))
+ment('/tmp/blk/ki/vulkan.png')
+for q in ('id_kamra', 'id_kurto', 'id_lava', 'id_krater'): bpy.data.objects[q].hide_render = False
+print(maszk('/tmp/blk/ki/vulkan_id.png', {'id_kamra': 'kamra', 'id_kurto': 'kurto', 'id_lava': 'lava', 'id_krater': 'krater'}))

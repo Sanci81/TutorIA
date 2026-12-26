@@ -1198,9 +1198,13 @@
      "epul": [],
      "pelda": "6 · 4: 6 csoport 4-esével, vagy 6 sor, 4 oszlop.",
      "kerdes": "Hány négyzet van egy 7 soros, 6 oszlopos táblában?",
-     "feladat": "racs",
-     "feladat_mit": "sor: 7, oszlop: 6.",
+     "feladat": "szorzohalo",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szorzohalo\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "racs",
+       "feladat_mit": "sor: 7, oszlop: 6."
+      },
       {
        "feladat": "csop",
        "feladat_mit": "n: 5, k: 4."
@@ -1264,6 +1268,10 @@
      "feladat": "villam",
      "feladat_mit": "tablak: [6, 7, 8, 9].",
      "gyakorlo": [
+      {
+       "feladat": "szorzohalo",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szorzohalo\", \"kor\": 4}"
+      },
       {
        "feladat": "szam",
        "feladat_mit": "jel: „*”, a: 9, b: 7 (63)"

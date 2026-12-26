@@ -90,9 +90,13 @@
      "epul": [],
      "pelda": "Biodiversidad = la variedad de seres vivos de un lugar: plantas, animales, hongos…",
      "kerdes": "¿Dónde hay más biodiversidad?",
-     "feladat": "valaszt",
-     "feladat_mit": "Pregunta: «¿Dónde hay más biodiversidad?» Opciones: [«en un bosque», «en un aparcamiento»].",
+     "feladat": "halozat",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"halozat\", \"kor\": 5}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Pregunta: «¿Dónde hay más biodiversidad?» Opciones: [«en un bosque», «en un aparcamiento»]."
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "Grupos: [«planta», «animal», «hongo»], elementos: encina, lince, champiñón, águila, romero, seta."
@@ -114,6 +118,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Pregunta: «¿Qué animal ibérico estuvo muy amenazado?» Opciones: [«lince ibérico», «gato doméstico», «gallina»].",
      "gyakorlo": [
+      {
+       "feladat": "halozat",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"halozat\", \"kor\": 5}"
+      },
       {
        "feladat": "okozat",
        "feladat_mit": "parok: [[«se destruye su hábitat», «la especie desaparece»], [«se protege el espacio», «la población se recupera»]]."
@@ -405,6 +413,10 @@
      "feladat_mit": "—",
      "gyakorlo": [
       {
+       "feladat": "idoszalag",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"idoszalag\", \"kor\": 5}"
+      },
+      {
        "feladat": "sorrend",
        "feladat_mit": "elementos: [«Prehistoria», «Edad Antigua», «Edad Media», «Edad Moderna», «Edad Contemporánea»]."
       },
@@ -443,9 +455,13 @@
      ],
      "pelda": "1492: llegada de Colón a América, comienzo de la Edad Moderna.",
      "kerdes": "¿En qué siglo está el año 1492?",
-     "feladat": "szazad",
-     "feladat_mit": "evek: [1492, 711, 1812, 1978].",
+     "feladat": "idoszalag",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"idoszalag\", \"kor\": 5}",
      "gyakorlo": [
+      {
+       "feladat": "szazad",
+       "feladat_mit": "evek: [1492, 711, 1812, 1978]."
+      },
       {
        "feladat": "szam",
        "feladat_mit": "muvelet: «siglo del año 1492» (15)"

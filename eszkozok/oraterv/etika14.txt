@@ -1,0 +1,244 @@
+#1
+@t0
+S|Ez vagyok én|Bemutatkozik, és mond magáról két jó dolgot.|Zsófi vagyok. Szeretek énekelni, és ügyesen kötöm a cipőmet. Neked is van, amiben ügyes vagy!|Mondj egy dolgot, amiben ügyes vagy!
+c|Tud ilyet egy elsős?|ügyesen megy:egyedül öltözik,énekel,rajzol;még tanulja:autót vezet,egyedül főz ebédet
+i|Mindenki ügyes valamiben+;Aki hibázik, buta-;Gyakorlással fejlődünk+
+S|Az érzéseim|Megnevezi az öröm, a bánat, a harag és a félelem érzését.|Elveszett a kedvenc macim: szomorú vagyok. Meglett: örülök! Minden érzésnek neve van.|Mikor örültél legutóbb?
+p|örül=mosolyog;szomorú=sír;fél=elbújik;mérges=összehúzza a szemöldökét
+v|Bence tornya ledőlt. Mit érezhet?|csalódott;álmos;éhes
+S|Kitűzök egy kis célt|Kiválaszt egy kis célt, és tudja, hogy lépésenként éri el.|Meg akarok tanulni ugrókötelezni. Ma egyet ugrom, holnap kettőt. Így megy ez!|Mit szeretnél megtanulni?
+o|Kitalálom, mit szeretnék.;Minden nap gyakorolok egy kicsit.;Sikerül, és örülök!
+i|Ha elsőre nem sikerül, újra próbálom+;Segítséget kérni szabad+;Csak az számít, aki elsőre tudja-
+@t1
+S|A családom|Megnevezi, kikből áll a családja; tudja, hogy a családok sokfélék.|Van, aki anyával és apával él. Van, aki a nagymamával is. Van, ahol egy szülő van. Mind család!|Kik laknak veled?
+p|nagymama=anya vagy apa anyukája;testvér=ugyanazok a szüleink;nagynéni=anya vagy apa lánytestvére
+i|A családok sokfélék+;Csak a nagy család igazi család-;A családban vigyázunk egymásra+
+S|Segítek otthon|Kiválaszt egy feladatot, amit otthon elvégez.|Kati megterít. Nem nagy dolog? De igen! Így hamarabb ülhet le mindenki vacsorázni.|Miben segítesz otthon?
+c|Kinek való feladat?|gyereknek:megterít,elpakolja a játékait,megöntözi a virágot;felnőttnek:gázt gyújt,orvost hív,kifizeti a számlát
+v|Anya sokat dolgozott, és fáradt. Mit teszel?|segítek elpakolni;kiabálok, hogy játsszon velem;szétdobálom a játékokat
+S|Családi ünnepek|Megkülönbözteti a születésnapot, a névnapot és a karácsonyt.|Születésnapon torta és gyertya. Karácsonykor fa és együttlét. Anyák napján virág és ölelés.|Melyik családi ünnepet várod a legjobban?
+p|születésnap=annyi gyertya, ahány éves vagyok;anyák napja=virág anyának;karácsony=feldíszített fa
+o|Meghívjuk a vendégeket.;Megterítünk.;Elfújom a gyertyákat.;Megköszönöm az ajándékot.
+@t2
+S|Az osztályom|Tudja, hogy az osztály közösség, ahol mindenki fontos.|Peti locsolja a virágot. Luca letörli a táblát. Együtt szép a terem!|Mi a te feladatod az osztályban?
+c|Jó az osztálynak?|jó:segítek a padtársamnak,megvárom a soromat,visszarakom a ceruzát;nem jó:közbekiabálok,lökdösődöm,elveszem másét
+i|Az osztályban mindenki számít+;Az új gyerekkel nem kell szóba állni-;Együtt több minden sikerül+
+S|Kérem, köszönöm, bocsánat|Használja az udvarias szavakat.|„Kérlek, add ide a pirosat!” – „Tessék!” – „Köszönöm!” Három szó, és mindenki jobban érzi magát.|Mikor mondjuk, hogy bocsánat?
+p|kérek valamit=„Kérlek!”;kaptam valamit=„Köszönöm!”;véletlenül meglöktem valakit=„Bocsánat!”
+helyzet|—
+S|Barátság|Tudja, hogyan lehet valakivel barátkozni.|Az új kislány egyedül áll az udvaron. Odamész: „Szia! Játszol velünk?” Így kezdődik a barátság.|Hogyan hívnál valakit játszani?
+v|Valaki egyedül ül a szünetben. Mit teszel?|odamegyek, és hívom játszani;kinevetem;elveszem a labdáját
+o|Odamegyek.;Köszönök, és megmondom a nevem.;Megkérdezem, játszik-e velem.;Együtt játszunk.
+@t3
+S|Magyarország és a zászló|Felismeri a magyar zászlót, ismeri a színeit.|A zászlónk piros, fehér és zöld. Ünnepen kitűzzük a kokárdát.|Hol láttál már magyar zászlót?
+o|piros;fehér;zöld
+i|A magyar zászló piros-fehér-zöld+;Magyarország fővárosa Budapest+;A magyar zászló kék-sárga-
+S|Ünnepeink|Összeköti az ünnepet a jelképével.|Március 15-én kokárdát hordunk. Augusztus 20-án tűzijáték és új kenyér van.|Mit csináltatok március 15-én?
+p|március 15.=kokárda;augusztus 20.=új kenyér és tűzijáték;húsvét=festett tojás;mikulás=kitisztított csizma
+v|Mit tűzünk ki március 15-én?|kokárdát;álarcot;jelvényt a kedvenc játékunkkal
+S|Ahol élek|Mond egy szép vagy fontos helyet a lakóhelyéről.|Nálunk van egy öreg templom és egy nagy tó. Ezek a mi kincseink, vigyázunk rájuk.|Mi szép van ott, ahol élsz?
+c|Mire vigyázunk a lakóhelyünkön?|közös kincs:játszótér,könyvtár,park;saját dolog:tolltartó,fogkefe,bicikli
+i|A játszótér mindenkié+;A szobrot szabad összefirkálni-;A parkban a kukába dobjuk a szemetet+
+@t4
+S|Vigyázok az állatokra|Tudja, mire van szüksége egy háziállatnak.|A cicának étel, friss víz, szeretet és orvos is kell. Ő nem játék: él és érez.|Mire van szüksége egy kutyának?
+c|Kell a kutyának?|kell neki:friss víz,séta,simogatás;nem jó neki:csokoládé,rángatás,egyedül a forró autóban
+i|Az állat is érez fájdalmat+;Evés közben zavarhatom a kutyát-;Idegen kutyát csak engedéllyel simogatok+
+S|Vigyázok a növényekre|Tudja, mi kell a növénynek, és miért kellenek a fák.|A mag földet, vizet és fényt kér. A fa árnyékot, levegőt és gyümölcsöt ad cserébe.|Mit ad nekünk a fa?
+o|Elültetem a magot.;Megöntözöm.;Kibújik a kis hajtás.;Kinyílik a virág.
+v|Mi kell a virágnak, hogy nőjön?|víz és fény;csokoládé;sötét szekrény
+S|Nem pazarolok|Mond két dolgot, amivel óvja a természetet.|Fogmosás közben elzárom a csapot. Így sok pohár víz megmarad.|Mivel tudsz ma vizet spórolni?
+c|Óvja a természetet?|óvja:elzárom a csapot,lekapcsolom a villanyt,kukába dobom a papírt;nem óvja:folyatom a vizet,eldobom a szemetet
+i|A villanyt lekapcsolom, ha kimegyek+;A papír másik oldalára is rajzolhatok+;A vízből mindig végtelen sok van-
+@t5
+S|Mesék, amelyek tanítanak|Egy mese végén elmondja, mit tanult belőle.|A hangya egész nyáron gyűjtött, a tücsök csak hegedült. Télen kiderült, miért jó előre gondolkodni.|Melyik mese hősét szereted, és miért?
+v|Mit tanít a hangya és a tücsök meséje?|jó előre készülni;sose zenélj;a hangyák rosszak
+o|Nyáron a hangya gyűjt.;A tücsök csak hegedül.;Megjön a tél.;A tücsök éhes, a hangyának van étele.
+S|Jó és rossz tettek|Szétválasztja a kedves és a bántó tettet.|Visszaadtad az elhagyott sapkát: ez jó tett. Senki nem látta? Akkor is jó!|Mi volt a mai jó tetted?
+c|Jó tett vagy rossz tett?|jó tett:visszaadom, amit találtam,megvigasztalom a barátomat,igazat mondok;rossz tett:csúfolódom,elveszem másét
+helyzet|—
+S|Karácsony és húsvét története|Tudja, hogy ezek az ünnepek egy régi bibliai történethez is kötődnek.|A keresztények karácsonykor Jézus születését ünneplik. Ezért látsz jászolt a fa alatt: ott feküdt a kisbaba.|Mit láttál már betlehemi jászolban?
+p|karácsony=Jézus születése;betlehemi csillag=megmutatta az utat;jászol=ide fektették a kisbabát
+i|A keresztények karácsonykor Jézus születését ünneplik+;Van, aki más ünnepet tart, és ez rendben van+;Mindenkinek kötelező ugyanúgy ünnepelni-
+#2
+@t0
+S|Mit szeretek, mit nem?|Megmondja, mit kedvel és mit nem, és miért.|Szeretem az esőt, mert kopog. Nem szeretem a sietést, mert izgulok tőle. Mindkettő én vagyok.|Mit nem szeretsz, és miért?
+i|Szabad mást szeretni, mint a barátom+;Ha valamit nem szeretek, elmondhatom kedvesen+;Mindenkinek ugyanazt kell szeretnie-
+v|A barátod focizni akar, te rajzolni. Mi a jó megoldás?|előbb foci, aztán rajz;megsértődöm;soha többé nem játszunk
+S|Az érzések ereje|Felismeri, hogy ugyanaz az érzés lehet kicsi és nagy.|Kicsit bosszús vagyok, ha eltörik a ceruzám. Nagyon mérges, ha szándékosan eltörik. Ilyenkor lassan elszámolok tízig.|Mitől nyugszol meg, ha mérges vagy?
+o|Észreveszem, hogy mérges vagyok.;Megállok.;Lassan elszámolok tízig.;Szavakkal elmondom, mi bánt.
+c|Segít megnyugodni?|segít:mély levegő,beszélgetés,séta;nem segít:ütés,csapkodás,kiabálás
+S|Hibázni ér|Érti, hogy a hibából tanulni lehet.|Először csálé volt a „k” betűm. Megnéztem, hol csúszott el, és ma már szép. A hiba megmutatta, mit gyakoroljak.|Miben javultál tavaly óta?
+v|Elrontottál egy feladatot. Mit gondolj?|megnézem, hol csúszott el;buta vagyok;soha többet nem próbálom
+i|A hiba segít tanulni+;A nagyok sosem hibáznak-;A „még nem tudom” azt jelenti, hogy meg fogom tanulni+
+@t1
+S|Rokonaink|Megnevezi a tágabb család tagjait.|Apa testvére a nagybátyám. Az ő lánya az unokatestvérem. Együtt nagy család vagyunk!|Van unokatestvéred? Hogy hívják?
+p|nagybácsi=anya vagy apa fiútestvére;unokatestvér=a nagynéném vagy a nagybátyám gyereke;dédnagymama=a nagyszülőm anyukája
+i|A nagynéném gyereke az unokatestvérem+;A nagypapám az anyukám vagy az apukám apukája+;Az unokatestvérem a testvérem-
+S|Jól esik, rosszul esik|Szavakkal elmondja, mi esett jól vagy rosszul.|„Rosszul esett, hogy nem vártatok meg.” Ez jobb, mint becsapni az ajtót, mert így tudják, mi a baj.|Mi esett jól tegnap?
+c|Jól esik vagy rosszul esik?|jól esik:megdicsérnek,megölelnek,megvárnak;rosszul esik:kinevetnek,félbeszakítanak,becsapnak
+v|A testvéred elvette a radírodat. Mit mondasz?|„Kérd el előbb, kérlek!”;„Utállak!”;semmit, de én is elveszek valamit
+S|Együtt készülünk|Részt vesz egy ünnep előkészítésében.|Karácsony előtt anya süt, apa fát hoz, én csillagot vágok. Mindenkinek jut munka, ezért közös az ünnep.|Mit szoktál készíteni ünnep előtt?
+o|Megbeszéljük, mi kell.;Bevásárolunk.;Feldíszítjük a lakást.;Együtt ünneplünk.
+i|Az ünnepi készülődésben a gyerek is segíthet+;Csak az ajándék számít-;Egy saját rajz is lehet ajándék+
+@t2
+S|Szabályok, amelyek segítenek|Érti, mire jók az osztály szabályai.|Ha mindenki egyszerre beszél, senki nem hall semmit. Ezért jelentkezünk. A szabály nekünk segít.|Melyik szabály segít neked a legtöbbet?
+p|jelentkezem=mindenkit hallunk;sorban állok=nincs lökdösődés;nem szaladok a lépcsőn=nem esik el senki
+v|Miért jelentkezünk az órán?|hogy mindenkit meghalljunk;hogy fáradjon a kezünk;mert úgy szép
+S|Együtt dolgozunk|Megmondja, mi segíti és mi akadályozza a közös munkát.|Négyen plakátot készítünk: ketten vágnak, egy ragaszt, egy ír. Ha mindenki vágna, sosem lenne kész.|Te mit vállalnál egy plakátnál?
+c|Segíti a közös munkát?|segíti:figyelek a másikra,elosztjuk a feladatot,megdicsérem a társam;akadályozza:mindent én akarok,félrevonulok,veszekszem
+o|Megbeszéljük a tervet.;Elosztjuk, ki mit csinál.;Dolgozunk.;Megnézzük, és kijavítjuk.
+S|Szavakkal nem bántunk|Megkülönbözteti a tréfát a csúfolódástól, és tudja, kihez forduljon.|Tréfa: mindketten nevetünk. Csúfolódás: csak az egyikünk nevet. Ha valakit bántanak, szólni kell egy felnőttnek. Ez nem árulkodás!|Kinek szólnál, ha valakit csúfolnak?
+v|Valakit csúfolnak az udvaron. Mit teszel?|szólok egy felnőttnek, és mellé állok;én is csúfolom;elfordulok, mintha nem látnám
+i|Ha segítséget kérek valakinek, az nem árulkodás+;A csúfnév mindig vicces-;Az üzenetben írt szó is fájhat+
+@t3
+S|Jelképeink|Felismeri a zászlót, a címert és a Himnuszt mint nemzeti jelképet.|A Himnusz alatt felállunk és csendben vagyunk. Így mutatjuk, hogy fontos nekünk.|Mikor hallottad legutóbb a Himnuszt?
+p|Himnusz=felállva hallgatjuk;zászló=piros, fehér, zöld;kokárda=március 15-én tűzzük ki
+v|Mit teszünk, amikor a Himnusz szól?|felállunk;futkározunk;tapsolunk közben
+S|Augusztus 20. és Szent István|Tudja, hogy István volt az első magyar király.|István király több mint ezer éve alapította meg a magyar államot. Augusztus 20-án rá emlékezünk.|Mit szoktak csinálni augusztus 20-án?
+i|Szent István volt az első magyar király+;Augusztus 20-án Szent Istvánra emlékezünk+;Szent István tíz éve élt-
+v|Ki volt az első magyar király?|Szent István;Mátyás király;Petőfi Sándor
+S|Senki se maradjon ki|Észreveszi, ha valakit kihagynak.|Ádám mindig egyedül eszik. Ma melléültetek. Ő mosolygott, és kiderült: tud füllel mozogni!|Volt, hogy te maradtál ki? Milyen volt?
+c|Befogad vagy kirekeszt?|befogad:odahívom az asztalunkhoz,megtanítom a játékot;kirekeszt:nem adom oda a labdát,összesúgunk mögötte
+o|Észreveszem, hogy valaki egyedül van.;Odamegyek hozzá.;Meghívom közénk.;Együtt játszunk.
+@t4
+S|Veszélyben lévő állatok|Mond egy veszélyeztetett állatot és egy okot.|A sün kertekben él. Ha mindent lebetonozunk, nincs hol laknia. Egy avarkupac neki palota!|Melyik állatot szeretnéd megmenteni?
+p|sün=avarkupacot kér télre;gólya=fészket rak a magasban;méh=virágra van szüksége
+i|Az állatok otthona az erdő, a rét és a tó+;A méhek segítenek, hogy legyen gyümölcs+;A természetben minden állat felesleges-
+S|Mit veszünk meg?|Megkülönbözteti, amire szüksége van, attól, amit csak szeretne.|Cipő kell, mert kinőttem. Az ötödik plüsst csak szeretném. Mindkettő érthető, de nem ugyanaz.|Mi az, amire tényleg szükséged van?
+c|Szükségem van rá, vagy csak szeretném?|szükségem van rá:meleg kabát,étel,füzet;csak szeretném:tizedik matrica,újabb plüss,csillogó toll
+v|Mit tehetsz a kinőtt ruháddal?|odaadom valakinek, akire jó;kidobom a parkban;elrejtem örökre
+S|Szétválogatom a szemetet|Tudja, mi hová kerül.|A papírdoboz a papírhoz, az üveg az üveghez kerül. Így új doboz és új üveg lesz belőle.|Ti szétválogatjátok otthon a szemetet?
+c|Hová dobod?|papír:újság,kartondoboz;üveg:befőttesüveg,szörpös üveg;műanyag:ásványvizes palack,joghurtos pohár
+i|A papírból újra papír lehet+;Az elem a rendes kukába való-;A kevesebb szemét a legjobb+
+@t5
+S|Az irgalmas szamaritánus|Ismeri a történetet, és érti, ki volt a jó felebarát.|Egy ember sebesülten feküdt az út szélén. Ketten elmentek mellette. A harmadik, egy idegen, megállt és segített neki.|Mit tettél volna te?
+o|Egy embert megsebesítenek az úton.;Ketten elmennek mellette.;Egy idegen megáll.;Bekötözi, és fogadóba viszi.
+v|Ki segített a sebesült emberen?|egy idegen;senki;egy oroszlán
+S|Szabályok a régi történetekben|Felismer egy együttélési szabályt egy történetben.|A Bibliában ez áll: ne lopj, ne hazudj. Ma is így élünk jól együtt.|Miért rossz, ha valaki hazudik?
+p|ne lopj=nem veszem el másét;ne hazudj=igazat mondok;tiszteld szüleidet=szépen beszélek velük
+c|Mit tartunk be?|helyes:igazat mondok,visszaadom a kölcsönkért könyvet;helytelen:elveszem másét,másra fogom a hibámat
+S|Ünnepek sokféle családban|Tudja, hogy a zsidó és a keresztény családok más-más ünnepeket is tartanak.|Dávidék hanukakor esténként eggyel több gyertyát gyújtanak. Annáék adventkor a koszorún gyújtanak gyertyát. Mindkettő fényt hoz a télbe.|Nálatok mikor ég gyertya?
+p|advent=koszorú négy gyertyával;hanuka=esténként eggyel több gyertya;húsvét=locsolás és festett tojás
+i|Különböző családok különböző ünnepeket tartanak+;Tiszteljük más ünnepét is+;Csak egyféle ünnep létezik a világon-
+#3
+@t0
+S|Erősség és fejlesztenivaló|Megnevez egy erősségét és egy fejlesztendő dolgát.|„Jól futok, de türelmetlen vagyok a társasjátéknál.” Mindkettőt jó tudni magunkról: az egyikre építünk, a másikon dolgozunk.|Mi az, amin dolgozni szeretnél?
+c|Belső vagy külső tulajdonság?|belső:kitartó,kedves,bátor;külső:szőke,magas,szeplős
+i|Erőssége mindenkinek van+;A türelem fejleszthető+;Aki egyszer lusta volt, az mindig lusta marad-
+S|Vegyes érzések|Érti, hogy egyszerre két érzése is lehet.|Örülsz a tábornak, de izgulsz is. Ez teljesen rendben van: a két érzés elfér egymás mellett.|Mikor voltál egyszerre boldog és izgatott?
+p|irigykedem=nekem is kellene, ami másé;büszke vagyok=megdolgoztam érte, és sikerült;csalódott vagyok=nem az lett, amit vártam
+v|Holnap szerepelsz, és remeg a gyomrod. Mit jelent ez?|izgulok, mert fontos nekem;beteg vagyok, sosem szerepelhetek;nem szeretem a verset
+S|Cél lépésekben|Rövid távú célt tűz ki, és lépésekre bontja.|Cél: két hét múlva fejből tudom a hetes szorzótáblát. Naponta két szorzás, vasárnap próba. Ez egy jó terv, mert kicsi és mérhető.|Mi a célod erre a hétre?
+o|Kiválasztom a célt.;Kis lépésekre bontom.;Minden nap teszek érte.;Ellenőrzöm, hol tartok.
+v|Melyik a jó cél?|naponta 10 percet olvasok;holnapra mindent tudok;majd egyszer ügyes leszek
+@t1
+S|A család véd és támaszt ad|Megmondja, miben ad biztonságot a család.|Étel, meleg otthon, ölelés, meghallgatás: ezek együtt adnak biztonságot.|Mikor érzed magad otthon biztonságban?
+c|Testi vagy lelki szükséglet?|testi:étel,meleg ruha,alvás;lelki:ölelés,meghallgatás,bátorítás
+i|A meghallgatás is gondoskodás+;A gyereknek joga van a biztonsághoz+;Csak az étel számít-
+S|Kihez fordulhatok?|Megnevez legalább két felnőttet, akitől segítséget kérhet.|Van jó titok: a meglepetésbuli. És van rossz titok: amitől félsz vagy fáj. A rossz titkot mindig el kell mondani egy felnőttnek, akiben bízol. Nem te vagy a hibás.|Melyik két felnőttnek mondanád el, ha baj van?
+c|Jó titok vagy rossz titok?|jó titok:meglepetésbuli,eldugott ajándék;rossz titok:valaki bánt, és azt kéri, hallgass,valaki megfenyegetett
+v|Valaki bánt téged, és azt mondja, ne szólj senkinek. Mit teszel?|elmondom egy felnőttnek, akiben bízom;hallgatok örökre;magamat hibáztatom
+S|Változások a családban|Érti, hogy a család élete változik, és ez érzésekkel jár.|Megszületett a kistestvéred: örülsz, de néha kevesebb idő jut rád. Mondd el! „Jó lenne ma csak kettesben mesélni.”|Mi változott nálatok mostanában?
+okozat|párok: [[„kistestvér születik”,„anyának kevesebb ideje jut rám”],[„elköltözünk”,„hiányoznak a régi barátaim”],[„elmondom, mi bánt”,„közösen kitalálunk valamit”]]
+o|Észreveszem, mit érzek.;Kiválasztok egy jó pillanatot.;Elmondom, mi bánt.;Együtt keresünk megoldást.
+@t2
+S|A helyem az osztályban|Megmondja, mivel járul hozzá az osztály munkájához.|Van, aki jó ötletet ad, van, aki lerajzolja, és van, aki megvigasztalja a többieket. Mindhárom kell.|Te mit adsz az osztálynak?
+p|ötletadó=kitalálja, mit csináljunk;szervező=elosztja a feladatokat;békítő=segít, ha vita van
+i|Egy csapatban sokféle ember kell+;A csendes gyereknek is lehet jó ötlete+;Csak a leghangosabb számít-
+S|Vélemény bántás nélkül|Elmondja a véleményét úgy, hogy nem bánt vele.|„Ez rossz!” helyett: „Nekem jobban tetszene, ha a cím nagyobb lenne.” Ugyanaz a gondolat, de segít.|Hogyan mondanád meg, hogy nem tetszik egy rajz?
+c|Segít vagy bánt?|segít:Szerintem elférne még egy ablak.,Tetszik a színe!;bánt:Ez borzalmas!,Te sosem tudsz rajzolni!
+v|Melyik a tiszteletteljes vélemény?|„Én másképp csinálnám, megmutatom?”;„Ez vacak!”;„Hagyd, úgysem megy neked!”
+S|Üzenetek a telefonon|Tudja, hogy az írott szó is bánthat, és mit tegyen, ha bántó üzenetet kap.|Üzenetben nem látszik az arcod. Amit viccnek szántál, a másik sértésnek olvashatja. Küldés előtt olvasd el az ő szemével!|Mit teszel, ha csúnya üzenetet kapsz?
+o|Nem válaszolok dühből.;Megőrzöm az üzenetet.;Megmutatom egy felnőttnek.;Letiltjuk azt, aki bántott.
+i|Üzenetben is lehet valakit megbántani+;Más fotóját engedély nélkül szabad továbbküldeni-;Bántó üzenetnél szólok egy felnőttnek+
+@t3
+S|Nemzeti ünnepeink|Három nemzeti ünnepet köt össze az eseményével.|1848. március 15.: a pesti forradalom. Augusztus 20.: Szent István. 1956. október 23.: szabadságharc. Mindháromnál a szabadságra vagy a hazára emlékezünk.|Melyik ünnepen volt műsor az iskolában?
+p|március 15.=1848-as forradalom;augusztus 20.=Szent István, az államalapító;október 23.=1956-os forradalom
+o|Szent István megalapítja a magyar államot.;Kitör az 1848-as forradalom.;Kitör az 1956-os forradalom.
+S|A lakóhelyem értékei|Megnevez egy természeti és egy épített értéket.|Természeti érték: egy öreg tölgy. Épített érték: a vár. Mindkettőt óvni kell, mert ha elvész, nem lesz másik.|Mit mutatnál meg egy vendégnek?
+c|Természeti vagy épített érték?|természeti:barlang,öreg tölgyfa,tó;épített:vár,templom,régi híd
+i|A népdal is érték, pedig nem lehet megfogni+;A műemléket szabad összefirkálni-;A helyi szokásokat is érdemes megőrizni+
+S|Kiközösítés|Felismeri a kiközösítés jeleit, és tudja, mit tehet.|Lili hozzászól, de mindenki elfordul. Nem ütötte meg senki, mégis fáj. A kiközösítés ellen elég egy ember, aki odafordul.|Mit mondanál Lilinek?
+v|Az osztályban megegyeztek, hogy nem szólnak valakihez. Mit teszel?|odamegyek hozzá, és szólok egy tanárnak;én sem szólok hozzá;örülök, hogy nem én vagyok
+helyzet|—
+@t4
+S|Miért kell az élővilág?|Megmondja, hogyan függenek egymástól az élőlények.|Ha eltűnnek a méhek, kevesebb virágot poroznak be, kevesebb lesz az alma. Egy kis állat, nagy hatás!|Mi történne, ha nem lennének fák?
+okozat|párok: [[„kevesebb a méh”,„kevesebb gyümölcs terem”],[„kivágják az erdőt”,„elveszítik otthonukat az állatok”],[„fát ültetünk”,„több lesz az árnyék”]]
+i|A méhek beporozzák a virágokat+;A fák oxigént adnak+;A rovarok mind feleslegesek-
+S|Okosan vásárolok|Összehasonlít két terméket a természet szempontjából.|Két alma: az egyik a szomszéd faluból jött, a másik repülővel. A közeli alma útja kevesebb füstöt okozott.|Mit nézel meg vásárlás előtt?
+c|Kevésbé terheli a természetet?|kevésbé:helyi alma,vászontáska,javított játék;jobban:egyszer használatos pohár,messziről hozott eper télen
+v|Elszakadt a táskád. Mi a legjobb első ötlet?|megjavítjuk;azonnal veszünk hármat;eldobjuk az erdőben
+S|Takarékosság otthon|Tervet készít egy takarékos szokásra.|Egy csöpögő csap egy nap alatt megtölthet egy vödröt. Szólj, és megjavítjuk: víz és pénz is marad.|Mit változtatnál meg otthon?
+o|Megfigyelem, hol pazarolunk.;Kitalálok egy megoldást.;Megbeszélem a családdal.;Egy hétig kipróbáljuk.
+i|A töltőt kihúzom, ha nem használom+;A zuhanyzás általában kevesebb víz, mint a teli kád+;A takarékosság csak a felnőttek dolga-
+@t5
+S|Helyes vagy helytelen?|Megindokolja, miért helyes vagy helytelen egy tett.|Találtál egy pénztárcát. Senki nem lát. A kérdés nem az, hogy lebuksz-e, hanem hogy a másiknak mennyire hiányzik.|Mit tennél a pénztárcával?
+v|Véletlenül eltörted a vázát. Mi a helyes?|elmondom, és segítek feltakarítani;a macskára fogom;eldugom a szekrény mögé
+c|Helyes vagy helytelen?|helyes:bevallom a hibámat,visszaviszem a talált tárgyat;helytelen:másra fogom,megtartom a másét
+S|Bibliai történetek: Noé és a szivárvány|Ismeri Noé történetét, és elmondja, mit üzen.|Noé hajót épített, és minden állatból vitt magával. Az özönvíz után szivárvány jelent meg: a remény jele.|Te mit vinnél magaddal a bárkára?
+o|Noé bárkát épít.;Felviszi az állatokat.;Megjön az özönvíz.;Megjelenik a szivárvány.
+p|bárka=nagy hajó;galamb=olajágat hozott vissza;szivárvány=a remény jele
+S|Honnan jön a kultúránk?|Példát mond arra, mit örököltünk a régiektől.|A vasárnapi pihenőnap, a harangszó, sok keresztnevünk (János, Anna, Dávid) mind a Biblia világából jön. A színház és az olimpia az ókori görögöktől.|Tudod, honnan ered a neved?
+p|olimpia=ókori görögök;vasárnapi pihenőnap=keresztény hagyomány;latin betűk=ókori rómaiak
+i|A János és a Dávid név a Bibliában is szerepel+;Az olimpia ókori görög eredetű+;A betűinket tavaly találták ki-
+#4
+@t0
+S|Önismeret: hogyan látnak mások?|Összeveti, hogyan látja magát ő és hogyan mások.|Azt hiszem, csendes vagyok. A barátom szerint jó hallgatóság. Ugyanaz a dolog, két szempontból!|Mit mondana rólad a legjobb barátod?
+i|Mások olyan erősséget is láthatnak bennem, amit én nem+;Egyetlen rossz vélemény megmutatja, milyen vagyok-;Az önismeret fejlődik+
+v|Valaki azt mondja: „Te mindig ügyetlen vagy.” Mi igaz ebből?|egy rossz pillanat nem én vagyok;biztosan igaza van;soha többé nem próbálok semmit
+S|Az érzelmeim kezelése|Kiválaszt egy hozzá illő módszert a feszültség oldására.|Dolgozat előtt gyorsan ver a szívem. Négyig számolva belélegzem, hatig számolva kifújom. Ötször. Máris könnyebb.|Neked mi válik be, ha izgulsz?
+c|Mikor segít?|dolgozat előtt:lassú légzés,gyakorlás előző nap;veszekedés után:séta egyedül,őszinte bocsánatkérés
+o|Megállok.;Megnevezem, mit érzek.;Kiválasztok egy megoldást.;Megnézem, segített-e.
+S|Döntés és következmény|Átgondolja, mi lesz a döntése következménye.|Ha most játszom, este lesz a lecke, és fáradt leszek. Ha most megírom, este szabad vagyok. Én döntök, de előre látom, mi lesz.|Melyik döntésedre vagy büszke?
+okozat|párok: [[„késő estig játszom”,„reggel fáradt vagyok”],[„előre készülök”,„nyugodtan megyek a dolgozatra”],[„betartom az ígéretemet”,„megbíznak bennem”]]
+v|Megígérted, hogy segítesz, de épp jó játék kezdődik. Mit teszel?|előbb segítek, aztán játszom;úgy teszek, mintha elfelejtettem volna;azt mondom, beteg vagyok
+@t1
+S|Szerepek a családban|Megérti, hogy a feladatokat meg lehet osztani és cserélni.|Nálunk apa főz, anya szereli a biciklit. Nálatok lehet, hogy fordítva. Az a jó, ha mindenkire jut munka is, pihenés is.|Nálatok ki mit csinál?
+i|Főzni apa is tud+;A házimunka mindenkié, aki otthon él+;A gyereknek semmi dolga otthon-
+c|Mi igazságos?|igazságos:mindenki kiveszi a részét,a beteg most pihenhet;igazságtalan:mindig egyvalaki mosogat,a kicsire hagyjuk a nehezet
+S|Stressz és segítség|Felismeri a stressz jeleit, és tudja, kitől kérhet segítséget.|Hasfájás, rossz alvás, ingerültség: a tested így szól, ha sok a gond. Ha elmondod, már nem egyedül viszed.|Kivel beszélnéd meg, ha sok a gondod?
+v|Hetek óta rosszul alszol a gondjaid miatt. Mit teszel?|elmondom egy felnőttnek, akiben bízom;titkolom, nehogy gyengének tartsanak;éjjel telefonozom
+c|Jelzés vagy megoldás?|jelzés:hasfájás,rossz alvás,ingerültség;megoldás:beszélgetés,mozgás,pihenés
+S|Vita és kibékülés|Kompromisszumot keres egy családi vitában.|Te filmet néznél, a bátyád meccset. Ma meccs, holnap film: senki nem kapott meg mindent, de mindketten nyertetek.|Mikor kötöttél jó kompromisszumot?
+o|Meghallgatjuk egymást.;Mindenki elmondja, mi fontos neki.;Keresünk közös megoldást.;Betartjuk, amit megbeszéltünk.
+v|Mi a kompromisszum?|mindketten engedünk egy kicsit;mindig a nagyobb dönt;aki hangosabb, az nyer
+@t2
+S|Együttműködés|Felismeri, mi viszi előre és mi hátráltatja a csapatot.|A csapat vesztésre állt. Az egyik kiabált, a másik ezt mondta: „Próbáljuk passzokkal!” Melyik segített?|Milyen csapattárs vagy te?
+c|Előre visz vagy hátráltat?|előre visz:ötletet adok,bátorítok,elvégzem a részem;hátráltat:a másikat hibáztatom,megsértődöm,feladom
+i|Vesztesen is lehet méltósággal játszani+;A jó csapattárs csak magára figyel-;A hibát közösen javítjuk+
+S|Tisztelet a neten|Betartja a digitális udvariasság szabályait.|Csoportos fotó készült rólatok. Mielőtt felteszed, megkérdezed: „Mindenkinek jó?” Ha valaki nemet mond, nem kerül fel.|Mit kérdezel meg, mielőtt képet küldesz valakiről?
+v|A barátod nem szeretné, hogy megoszd a közös képet. Mit teszel?|nem osztom meg;megosztom, mert én jól nézek ki;megosztom, de nem szólok
+gyanus|—
+S|Kiállok valakiért|Tudja, hogyan segíthet biztonságosan, ha valakit bántanak.|Nem kell verekedned. Állj a bántott mellé, hívd el onnan, és szóljatok felnőttnek. Aki néz és hallgat, azt a bántó helyeslésnek veszi.|Láttál már ilyet? Mit tettél?
+o|Észreveszem, hogy valakit bántanak.;Odaállok mellé.;Elhívom onnan.;Együtt szólunk egy felnőttnek.
+helyzet|—
+@t3
+S|Nemzet és haza|Megfogalmazza, mi köti össze a magyarokat.|Közös nyelv, közös dalok, közös történetek. Magyar az is, aki Erdélyben, Felvidéken, Vajdaságban vagy épp Spanyolországban él.|Mi jut eszedbe arról a szóról, hogy haza?
+i|Magyarok a határainkon túl is élnek+;A közös nyelv összeköt+;Csak az magyar, aki Budapesten lakik-
+c|Mi köti össze egy nemzet tagjait?|összeköt:közös nyelv,ünnepek,népdalok;nem ettől függ:hajszín,kedvenc étel,magasság
+S|Ünnepkörök|Megkülönbözteti az állami, a családi és az egyházi ünnepet.|Október 23. állami ünnep, a születésnapod családi, a pünkösd egyházi ünnep. A karácsony egyszerre családi és egyházi.|Melyik ünnep miért fontos nektek?
+c|Milyen ünnep?|állami:március 15.,október 23.;családi:születésnap,szülők házassági évfordulója;egyházi:pünkösd,húsvét
+p|advent=várakozás karácsonyra;pünkösd=ötven nappal húsvét után;mindenszentek=november 1.
+S|Szabály, jog, felelősség|Érti, hogy a jogokhoz felelősség tartozik.|Jogod van tanulni. És felelősséged, hogy a másik is tudjon tanulni melletted. A kettő együtt jár.|Mondj egy jogot és a hozzá tartozó felelősséget!
+p|jogom van tanulni=nem zavarom az órát;jogom van véleményt mondani=nem sértek meg vele senkit;jogom van játszani a játszótéren=nem rongálom meg
+i|A gyerekeknek is vannak jogaik+;A jog azt jelenti, hogy bármit megtehetek-;A felelősség a másikra figyelést is jelenti+
+@t4
+S|Egyensúly a természetben|Példán mutatja be, hogyan borulhat fel az egyensúly.|Ha eltűnik a bagoly, elszaporodnak az egerek, és megeszik a termést. A bagoly tehát a gazda barátja.|Melyik állatról derült ki, hogy hasznos?
+okozat|párok: [[„eltűnik a bagoly”,„elszaporodnak az egerek”],[„sok az egér”,„kevesebb gabona marad”],[„odút teszünk ki”,„visszatérnek a madarak”]]
+v|Mi történik, ha eltűnnek a ragadozó madarak?|elszaporodnak a rágcsálók;több lesz a gabona;semmi
+S|Fogyasztói szokások|Megvizsgál egy terméket a születésétől a kidobásáig.|Egy pamutpóló útja: gyapotföld, fonoda, varroda, hajó, bolt, szekrény. Rengeteg víz és munka van benne: ezért hordjuk sokáig.|Hány éve hordod a legrégebbi ruhádat?
+o|Megterem a gyapot.;Fonalat fonnak belőle.;Megvarrják a pólót.;Elszállítják a boltba.;Megvesszük és hordjuk.
+c|Hosszabb életet ad egy tárgynak?|igen:megjavítom,továbbadom,kölcsönkérem;nem:egyszer használom,divatból kidobom
+S|Tegyünk érte!|Kis környezetvédelmi tervet készít.|Az osztály megszámolta: egy hét alatt 40 palackot dobtak ki. Kulacsot hoztak, a következő héten 6 volt. Mérni és változtatni: ez működik.|Mit mérnél meg az osztályban?
+o|Megmérjük, mennyi a szemét.;Megbeszéljük, min változtatunk.;Egy hétig kipróbáljuk.;Újra megmérjük.
+v|40 palackból 6 lett egy hét alatt. Mennyivel kevesebb ez?|34-gyel;46-tal;24-gyel
+@t5
+S|Tízparancsolat és mai szabályok|Összeköti a régi parancsokat a mai együttélési szabályokkal.|„Ne ölj, ne lopj, ne hazudj” – több ezer éves mondatok, és ma is a törvények alapjai közé tartoznak.|Melyik szabályt tartod a legfontosabbnak?
+p|„Ne lopj!”=tiszteld a más tulajdonát;„Ne tégy hamis tanúságot!”=ne hazudj másról;„Tiszteld apádat és anyádat!”=becsüld meg, aki felnevel
+i|A Tízparancsolat zsidó és keresztény szent szövegben is szerepel+;A lopás ma már megengedett-;A szabályok az együttélést segítik+
+S|A tékozló fiú|Ismeri a példázatot, és megfogalmazza az üzenetét.|A fiú elkérte az örökségét, és mindet elköltötte. Szegényen hazament. Az apja nem szidta le: megölelte. A történet a megbocsátásról szól.|Te megbocsátottál már valakinek?
+o|A fiú elkéri az örökségét.;Mindent elkölt.;Szegényen hazaindul.;Az apja megöleli.
+v|Miről szól a tékozló fiú története?|a megbocsátásról;a gazdagság fontosságáról;egy utazó kereskedőről
+S|Európa közös öröksége|Megnevez néhány közös európai értéket és eredetét.|A demokrácia szó görög, a jog alapjai rómaiak, a felebaráti szeretet bibliai gondolat. Ezekből épült Európa kultúrája.|Mit jelent szerinted: emberi méltóság?
+p|demokrácia=ókori Görögország;írott jog=ókori Róma;felebaráti szeretet=bibliai tanítás
+c|Európai közös érték?|igen:szabadság,emberi méltóság,egyenlőség a törvény előtt;nem:erősebb joga,kirekesztés,zsarnokság

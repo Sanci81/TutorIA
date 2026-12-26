@@ -1,0 +1,202 @@
+#7
+@t0
+S|ging, kam, sah, machte|Ismeri a gyakori igék elbeszélő múltját.|gehen → ging, kommen → kam, sehen → sah, machen → machte, sein → war, haben → hatte.|Mi a „kommen” elbeszélő múltja?
+p|gehen=ging;kommen=kam;sehen=sah;machen=machte
+v|„Früher ___ ich jeden Tag in den Kindergarten.”|ging;gehe;gegangen
+S|Als ich klein war, …|Als kötőszóval mesél a múltról; a mellékmondat végén áll az ige.|„Als ich fünf war, bekam ich einen Hund.” (Amikor ötéves voltam, kaptam egy kutyát.) A vessző után rögtön a másik ige jön.|„Als ich klein ___, …”
+e|Als;ich;klein;war,;hatte;ich;einen Teddy.
+v|Melyik szórend jó?|Als ich klein war, spielte ich oft draußen.;Als ich war klein, ich spielte oft draußen.;Als ich klein war, ich spielte oft draußen.
+S|Perfekt oder Präteritum?|Tudja: beszélgetésben főleg Perfekt, írott mesében Präteritum.|Beszélgetés: „Gestern habe ich einen Film gesehen.” Mesekönyv: „Der König sah den Wald.”|Mesét írsz. Melyik illik oda: „kam” vagy „ist gekommen”?
+c|Hol tipikus?|beszélgetés (Perfekt):Ich habe schon gegessen.,Er ist gerade gekommen.;írott mese (Präteritum):Der Prinz kam nach Hause.,Sie sah den Drachen.
+szovegertes|mondatok: „Als ich klein war, wohnten wir auf dem Dorf.” „Ich spielte jeden Tag mit meinem Bruder im Garten.” „Einmal fanden wir eine alte Münze.”; kérdés: „Was fanden die Kinder?”
+@t1
+S|Arzt – Ärztin|Képzi a foglalkozásnevek nőnemű alakját.|der Lehrer – die Lehrerin, der Arzt – die Ärztin, der Ingenieur – die Ingenieurin, der Koch – die Köchin.|Hogy mondod egy nőről: mérnök?
+p|der Lehrer=die Lehrerin;der Arzt=die Ärztin;der Koch=die Köchin;der Ingenieur=die Ingenieurin
+v|Egy nő gyógyít. „Sie ist ___.”|Ärztin;Arzt;Arztin
+S|Er ist Lehrer – névelő nélkül|Névelő nélkül mondja a foglalkozást.|„Meine Mutter ist Ingenieurin.” (nincs eine!) „Ich möchte Arzt werden.” (Orvos szeretnék lenni.)|„Meine Mutter ist eine Lehrerin.” Mi a felesleges?
+v|„Anyukám tanár.” németül:|Meine Mutter ist Lehrerin.;Meine Mutter hat Lehrerin.;Meine Mutter Lehrerin ist.
+e|Mein Onkel;ist;Koch;von Beruf.
+S|Ich werde … lernen|Jövő időben beszél a terveiről: werden + főnévi igenév a végén.|ich werde, du wirst, er wird. „Ich werde eine Ausbildung machen.” (Szakmát fogok tanulni.)|Was wirst du in zehn Jahren machen?
+ragozas|ige: „werden”, sorok: [[„ich”,„werde”],[„du”,„wirst”],[„er / sie”,„wird”],[„wir”,„werden”]]
+b|A: Was möchtest du werden? – B: Ich möchte Ingenieurin werden. (jó) / Ich werde zwölf Uhr. / Ich bin ein Beruf.
+@t2
+S|weil, dass|A mellékmondat végére teszi az igét.|„Ich lerne Deutsch, weil es wichtig ist.” (mert fontos) „Ich glaube, dass er recht hat.” (hogy igaza van)|„Ich gehe ins Bett, weil ich müde ___.”
+e|Ich bleibe zu Hause,;weil;ich;krank;bin.
+v|Melyik a helyes?|Ich denke, dass das gut ist.;Ich denke, dass das ist gut.;Ich denke, dass ist das gut.
+S|wenn, obwohl|Feltételt és ellentétet fejez ki.|wenn = ha, amikor; obwohl = bár, habár. „Wenn es regnet, bleibe ich zu Hause.” „Er geht raus, obwohl es regnet.”|Mit jelent: „obwohl”?
+p|weil=mert;dass=hogy;wenn=ha;obwohl=bár, habár
+v|„Sie geht schwimmen, ___ das Wasser kalt ist.”|obwohl;weil;dass
+S|deshalb, trotzdem|A deshalb és a trotzdem után rögtön az ige jön.|„Ich bin müde, deshalb gehe ich ins Bett.” (ezért) „Ich bin müde, trotzdem lerne ich.” (mégis)|„Es regnet, ___ nehme ich einen Schirm.”
+v|„Es regnet, ___ nehme ich einen Regenschirm.”|deshalb;trotzdem;obwohl
+c|Handy in der Schule: Vorteil oder Nachteil?|Vorteil:Man kann Wörter suchen.,Man kann die Eltern anrufen.;Nachteil:Es stört den Unterricht.,Man passt nicht auf.
+@t3
+S|Wo? + dem, der|A hol? kérdésre részes esetet használ.|„Das Bild hängt an der Wand.” (die Wand) „Das Buch liegt auf dem Tisch.” (der Tisch) in dem = im, an dem = am.|„Die Katze liegt unter ___ Bett.” (das Bett)
+v|Wo? „Die Katze liegt unter ___ Bett.” (das Bett)|dem;das;den
+p|im=in dem;ins=in das;am=an dem;ans=an das
+S|Wohin? + den, die, das|A hová? kérdésre tárgyesetet használ.|„Ich lege das Buch auf den Tisch.” (Az asztalra teszem.) „Wir gehen ins Kino.” (in das Kino)|„Ich gehe in ___ Park.” (der Park)
+v|Wohin? „Ich lege das Buch auf ___ Tisch.” (der Tisch)|den;dem;der
+c|Wo? oder Wohin?|Wo?:auf dem Tisch,in der Schule,im Park;Wohin?:auf den Tisch,in die Schule,in den Park
+S|stehen – stellen, liegen – legen|Megkülönbözteti az állapotot és a mozgatást.|liegen fekszik – legen fektet, stehen áll – stellen állít. „Ich stelle die Flasche auf den Tisch. Jetzt steht sie auf dem Tisch.”|„Ich ___ das Buch auf den Tisch.” liege vagy lege?
+v|„Die Flasche ___ auf dem Tisch.”|steht;stellt;legt
+hibavadasz|szöveg: „Ich lege das Handy auf dem Tisch. Jetzt legt es dort.”, hibák: [[„dem”,„den”],[„legt”,„liegt”]]
+@t4
+S|App, Nachricht, Passwort|Megnevezi a média szavait.|die Nachricht üzenet vagy hír, das Passwort jelszó, hochladen feltölteni, die Werbung reklám, süchtig függő, der Nutzer felhasználó.|Mit jelent: „hochladen”?
+p|die Nachricht=üzenet;das Passwort=jelszó;hochladen=feltölteni;die Werbung=reklám
+c|Sicher oder gefährlich?|sicher:ein langes Passwort,Fremde blockieren;gefährlich:die Adresse posten,das Passwort teilen
+S|Ich interessiere mich für…|Vonzatos visszaható igét használ.|sich interessieren für: „Ich interessiere mich für Musik.” sich informieren über: „Ich informiere mich über Sport.”|Wofür interessierst du dich?
+v|„Ich interessiere mich ___ Technik.”|für;über;an
+p|ich=mich;du=dich;er / sie=sich;wir=uns
+S|um … zu|Célt fejez ki.|„Ich benutze das Handy, um Nachrichten zu schreiben.” (hogy üzeneteket írjak) A zu közvetlenül az ige előtt áll.|Wozu benutzt du das Internet?
+e|Ich benutze die App,;um;Deutsch;zu;lernen.
+v|„Ich spare Geld, um ein Buch ___.”|zu kaufen;kaufen zu;kaufe
+@t5
+S|gewinnen, verlieren, trainieren|Megnevezi a sport szavait.|die Mannschaft csapat, der Wettkampf verseny, gewinnen nyerni, verlieren veszíteni, der Verein egyesület, die Bewegung mozgás.|Mi a „gewinnen” ellentéte?
+p|die Mannschaft=csapat;der Wettkampf=verseny;gewinnen=nyerni;verlieren=veszíteni
+v|A „gewinnen” ellentéte:|verlieren;trainieren;anfangen
+S|Einmal in der Woche|Megmondja, milyen gyakran csinál valamit.|einmal am Tag naponta egyszer, zweimal in der Woche hetente kétszer, jeden Samstag minden szombaton.|Wie oft machst du Sport?
+o|nie;einmal im Monat;einmal in der Woche;jeden Tag
+e|Ich;trainiere;zweimal in der Woche;im Verein.
+S|Ich wasche mir die Hände|Részes esetű visszaható névmást használ, ha tárgy is van a mondatban.|„Ich wasche mich.” (Megmosakszom.) – „Ich wasche mir die Hände.” (Megmosom a kezem.) mir, dir, sich.|„Ich putze ___ die Zähne.” mich vagy mir?
+v|„Ich putze ___ die Zähne.”|mir;mich;mein
+szovegertes|mondatok: „Lena trainiert dreimal in der Woche im Verein.” „Vor dem Training isst sie Obst.” „Am Samstag hat ihre Mannschaft gewonnen.”; kérdés: „Wann hat die Mannschaft gewonnen?”
+@t6
+S|Müll trennen, Wasser sparen|Megnevezi a környezetvédelem szavait.|der Müll szemét, trennen szétválogatni, schützen védeni, sparen takarékoskodni, erneuerbar megújuló, das Klima éghajlat.|Mit jelent: „den Müll trennen”?
+p|der Müll=szemét;schützen=védeni;sparen=takarékoskodni;erneuerbar=megújuló
+c|Gut oder schlecht für die Umwelt?|gut:Müll trennen,Fahrrad fahren;schlecht:Wasser verschwenden,Plastik wegwerfen
+S|Man sollte…|Általános alannyal javasol.|„Man sollte weniger Plastik benutzen.” (Kevesebb műanyagot kellene használni.) man = az ember, bárki.|Mondj egy javaslatot: „Man sollte …”
+e|Man;sollte;den Müll;trennen.
+v|„Man ___ Wasser sparen.” (kellene)|sollte;sollten;solltest
+S|um … zu, damit|Célt mond: azonos alanynál um … zu, eltérőnél damit.|„Ich fahre Rad, um die Umwelt zu schützen.” „Ich mache das Licht aus, damit wir Strom sparen.” (hogy áramot takarítsunk meg)|„Wir pflanzen Bäume, ___ die Luft sauber bleibt.”
+v|„Wir pflanzen Bäume, ___ die Luft sauber bleibt.”|damit;um;obwohl
+szovegertes|mondatok: „Unsere Schule hat einen Garten.” „Wir sammeln Regenwasser, um Wasser zu sparen.” „Im Herbst pflanzen wir neue Bäume.”; kérdés: „Warum sammeln sie Regenwasser?”
+@t7
+S|sich streiten, sich vertragen|Megnevezi a barátság és az érzelmek szavait.|sich streiten veszekedni, sich vertragen kibékülni, vertrauen megbízni, ehrlich őszinte, eifersüchtig féltékeny, die Entschuldigung bocsánatkérés.|Mi a „sich streiten” ellentéte?
+p|sich streiten=veszekedni;sich vertragen=kibékülni;ehrlich=őszinte;traurig=szomorú
+v|A „sich streiten” ellentéte:|sich vertragen;sich ärgern;sich waschen
+S|sich freuen auf – über|Tudja: auf = előre örül, über = már megtörtént dolognak örül.|„Ich freue mich auf die Ferien.” (még csak lesz) „Ich freue mich über dein Geschenk.” (már megkaptam)|A nyári szünet még hátravan: auf vagy über?
+c|auf oder über?|auf (még csak lesz):die Party morgen,die Ferien im Juli;über (már megvan):deinen Brief von gestern,die gute Note von heute
+v|„Danke! Ich freue mich ___ dein Geschenk.”|über;auf;für
+S|Es tut mir leid|Bocsánatot kér.|„Es tut mir leid.” (Sajnálom.) „Entschuldigung, das war nicht nett.” „Ich kaufe es dir neu.” (dir = neked, es = azt)|Wie entschuldigst du dich bei einem Freund?
+b|A: Du hast mein Buch verloren! – B: Es tut mir leid. Ich kaufe dir ein neues. (jó) / Ich freue mich sehr. / Das Buch ist grün.
+o|Du hast mich nicht eingeladen.;Oh, das tut mir leid!;Ich war echt traurig.;Das verstehe ich. Kommst du am Samstag?
+@t8
+S|Deutschland, Österreich, die Schweiz|Megnevezi a német nyelvű országokat és fővárosukat.|Deutschland – Berlin, Österreich – Wien, die Schweiz – Bern (itt ül a kormány), Liechtenstein – Vaduz.|Was ist die Hauptstadt von Österreich?
+p|Deutschland=Berlin;Österreich=Wien;die Schweiz=Bern;Liechtenstein=Vaduz
+i|Wien ist die Hauptstadt von Österreich.+;München ist die Hauptstadt von Deutschland.-;Die Alpen sind ein Gebirge.+
+S|in, nach, aus|Jó elöljárót tesz az országnév elé.|„Ich fahre nach Österreich.” „Ich wohne in Deutschland.” A névelős országnévnél: „Ich fahre in die Schweiz.” „Ich komme aus der Schweiz.”|„Wir fahren ___ Österreich.”
+v|„Wir fahren ___ Österreich.”|nach;in;zu
+v|„Im Sommer fahren wir ___ Schweiz.”|in die;nach;zu
+S|Hier wird Deutsch gesprochen|Érti a szenvedő szerkezetet az ismertetőkben.|„In Österreich wird Deutsch gesprochen.” (Ausztriában németül beszélnek.) wird + befejezett igenév.|Mit jelent: „Hier wird Deutsch gesprochen.”?
+v|„In Deutschland ___ Deutsch gesprochen.”|wird;hat;ist
+szovegertes|mondatok: „In der Schweiz werden vier Sprachen gesprochen.” „Die größte Stadt ist Zürich.” „Das Land hat viele Berge und Seen.”; kérdés: „Wie viele Sprachen werden in der Schweiz gesprochen?”
+@t9
+S|Klein, kleiner, am kleinsten|Fokozza a mellékneveket.|klein – kleiner – am kleinsten; groß – größer – am größten; alt – älter – am ältesten.|Mi a „schnell” felsőfoka?
+o|klein;kleiner;am kleinsten
+p|schnell=am schnellsten;alt=am ältesten;groß=am größten;hoch=am höchsten
+S|Gut, besser, am besten|Ismeri a rendhagyó fokozást.|gut – besser – am besten; viel – mehr – am meisten; gern – lieber – am liebsten; hoch – höher – am höchsten.|Mi a „viel” középfoka?
+p|gut=besser;viel=mehr;gern=lieber;hoch=höher
+v|„Ich esse Erdbeeren ___.” (a legszívesebben)|am liebsten;am gernsten;am meist
+S|so … wie, als|Egyenlőséget és különbséget fejez ki.|„Anna ist so groß wie Ben.” (olyan magas, mint) „Anna ist größer als Tim.” (magasabb, mint)|„Das Buch ist spannender ___ der Film.”
+c|wie vagy als?|wie (egyforma):so alt … du,genauso groß … er;als (különböző):älter … du,besser … gestern
+hibavadasz|szöveg: „Berlin ist größer wie Wien, aber Wien ist älterer.”, hibák: [[„wie”,„als”],[„älterer”,„älter”]]
+#8
+@t0
+S|Ich wäre, ich hätte|Ismeri a feltételes alakokat.|ich bin → ich wäre (lennék), ich habe → ich hätte (volna, lenne valamim), ich kann → ich könnte (tudnék). „Ich hätte gern mehr Zeit.”|Hogy mondod: madár lennék?
+p|ich bin=ich wäre;ich habe=ich hätte;ich kann=ich könnte;ich mache=ich würde machen
+v|„Ich ___ gern ein Vogel.”|wäre;hätte;würde
+S|Wenn ich Zeit hätte, würde ich…|Feltételes mondatot alkot.|„Wenn ich reich wäre, würde ich die Welt sehen.” (Ha gazdag lennék, megnézném a világot.) A vessző után rögtön a würde jön.|Was würdest du machen, wenn du reich wärst?
+e|Wenn;ich;Zeit;hätte,;würde;ich;mehr lesen.
+v|„Wenn ich ein Fahrrad hätte, ___ ich ans Meer fahren.”|würde;werde;wäre
+S|Könnten Sie mir helfen?|Udvariasan kér.|„Könnten Sie mir bitte helfen?” udvariasabb, mint a „Helfen Sie mir!” „Ich hätte gern ein Wasser.” (Egy vizet szeretnék.)|Kérj udvariasan egy pohár vizet!
+b|A: Könnten Sie mir bitte helfen? – B: Ja, natürlich. Was brauchen Sie? (jó) / Ja, ich wäre Hilfe. / Gestern um acht.
+c|Höflich oder unhöflich?|höflich:Könnten Sie das wiederholen?,Ich hätte gern ein Wasser.;unhöflich:Gib mir das!,Sag das noch mal!
+@t1
+S|Der Mann, der …|Alanyesetű vonatkozó névmást használ; a mellékmondat végén áll az ige.|„Das ist der Mann, der nebenan wohnt.” (aki a szomszédban lakik) „Das ist die Frau, die Deutsch unterrichtet.”|„Das ist das Kind, ___ Klavier spielt.”
+v|„Das ist die Frau, ___ Deutsch unterrichtet.”|die;der;das
+e|Das ist;der Junge,;der;nebenan;wohnt.
+S|Der Film, den ich mag|Tárgyesetben a hímnemből den lesz.|„Das ist der Film, den ich gestern gesehen habe.” (amit láttam) „Das ist das Buch, das ich lese.”|„Der Stift, ___ ich benutze, ist neu.”
+v|„Der Stift, ___ ich benutze, ist neu.”|den;der;dem
+v|„Das ist der Hund, ___ immer bellt.” (aki ugat)|der;den;dem
+S|Ein Gerät, mit dem man…|Körülír egy tárgyat vagy személyt.|„Das ist ein Gerät, mit dem man telefonieren kann.” (das Handy) „Das ist eine Person, die Brot backt.” (der Bäcker)|„Das ist ein Raum, in dem man kocht.” Was ist das?
+p|eine Person, die Brot backt=der Bäcker;ein Gerät, mit dem man telefoniert=das Handy;ein Raum, in dem man kocht=die Küche;ein Tier, das bellt=der Hund
+v|„Das ist etwas, womit man schreibt.”|der Stift;das Fenster;der Stuhl
+@t2
+S|Es wird gemacht|Képzi a jelen idejű szenvedő szerkezetet: werden + befejezett igenév.|„Man backt das Brot.” → „Das Brot wird gebacken.” (A kenyeret megsütik.) Többes szám: „Die Autos werden gebaut.”|„Die Schokolade ___ in der Fabrik hergestellt.”
+v|„Die Schuhe ___ in Italien hergestellt.”|werden;wird;haben
+e|Das Brot;wird;in der Bäckerei;gebacken.
+S|von und durch|Megnevezi, ki vagy mi okozza a cselekvést.|von + személy: „Das Bild wird von einem Kind gemalt.” durch + ok, eszköz: „Das Haus wird durch den Sturm zerstört.”|„Der Kuchen wird ___ meiner Oma gebacken.”
+v|„Der Kuchen wird ___ meiner Oma gebacken.”|von;durch;für
+c|von oder durch?|von:dem Lehrer,meiner Mutter;durch:den Sturm,das Feuer
+S|Zuerst, danach, schließlich|Folyamatot ír le.|„Zuerst wird die Milch erhitzt. Danach wird Kakao dazugegeben. Schließlich wird alles gerührt.” (Végül mindent megkeverünk.)|Wie wird Tee gemacht?
+o|Zuerst wird das Wasser gekocht.;Dann wird der Tee in die Tasse gegeben.;Danach wird das heiße Wasser dazugegossen.;Schließlich wird der Tee getrunken.
+p|herstellen=előállítani;der Schritt=lépés;das Material=anyag;schließlich=végül
+@t3
+S|Prüfung, Zeugnis, Ziel|Megnevezi a továbbtanulás szavait.|die Prüfung vizsga, bestehen sikeresen letenni, das Zeugnis bizonyítvány, das Ziel cél, sich entscheiden dönteni.|Mit jelent: „eine Prüfung bestehen”?
+p|die Prüfung=vizsga;das Zeugnis=bizonyítvány;das Ziel=cél;sich entscheiden=dönteni
+v|„eine Prüfung bestehen” =|sikeresen vizsgázni;vizsgára jelentkezni;megbukni a vizsgán
+S|Ich weiß nicht, ob…|Függő kérdést alkot; az ige a végére kerül.|„Kommt er?” → „Ich weiß nicht, ob er kommt.” (jön-e) „Wann ist die Prüfung?” → „Weißt du, wann die Prüfung ist?”|„Hat sie Zeit?” → „Ich weiß nicht, ob …”
+e|Weißt du,;wann;die Prüfung;ist?
+v|„Ich weiß nicht, ___ ich die Prüfung bestehe.”|ob;dass;weil
+S|Ich hoffe, … zu …|Terveiről beszél: zu + főnévi igenév.|„Ich habe vor, das Gymnasium zu besuchen.” (Azt tervezem, hogy gimnáziumba járok.) Jelen idővel is: „Nächstes Jahr gehe ich aufs Gymnasium.”|Was hast du nach der achten Klasse vor?
+e|Ich hoffe,;die Prüfung;zu;bestehen.
+b|A: Was hast du nach der achten Klasse vor? – B: Ich möchte das Gymnasium besuchen. (jó) / Ich war gestern Schule. / Um acht Uhr, danke.
+@t4
+S|Lärm oder Ruhe?|Megnevezi a város és a vidék szavait.|die Großstadt nagyváros, das Dorf falu, die Miete lakbér, der Lärm zaj, die Ruhe csend, umziehen költözni.|Hol van több „Lärm”: falun vagy nagyvárosban?
+p|das Dorf=falu;der Lärm=zaj;die Miete=lakbér;umziehen=költözni
+c|Was ist typisch?|Stadt:viel Verkehr,hohe Mieten;Land:frische Luft,viel Ruhe
+S|Die Ruhe des Dorfes|Birtokos esetet használ.|der, das → des …-s: „die Straßen des Dorfes” (a falu utcái). die → der: „der Lärm der Stadt” (a város zaja).|„das Zentrum ___ Stadt” (die Stadt)
+v|„das Zentrum ___ Stadt” (die Stadt)|der;des;die
+v|„die Häuser ___ Dorfes” (das Dorf)|des;der;dem
+S|Einerseits – andererseits|Két oldalról érvel, és ragozza a melléknevet: die große Stadt, in der großen Stadt.|„Einerseits ist die große Stadt laut, andererseits gibt es viele Angebote.” (Egyrészt…, másrészt…)|Wo möchtest du leben und warum?
+e|Einerseits;ist;die Stadt;laut,;andererseits;interessant.
+v|„Ich wohne in dem ___ Haus.” (klein)|kleinen;kleine;kleines
+@t5
+S|Roman, Handlung, Rolle|Megnevezi a könyv és a film részeit.|der Roman regény, die Handlung cselekmény, der Schauspieler színész, die Rolle szerep, das Publikum közönség, der Auftritt fellépés.|Mit jelent: „die Handlung”?
+p|die Handlung=cselekmény;der Schauspieler=színész;die Rolle=szerep;das Publikum=közönség
+v|„Der Film war gar nicht langweilig, er war ___.”|spannend;müde;kalt
+S|Ein spannender Film|Határozatlan névelő után ragozza a melléknevet.|ein spannender Film (der), eine gute Rolle (die), ein neues Buch (das). Tárgyeset: „Ich habe einen spannenden Film gesehen.”|„Das ist ein ___ (neu) Buch.”
+c|Melyik alak illik oda?|spannender:ein … Roman,ein … Film;spannende:eine … Handlung,eine … Geschichte;spannendes:ein … Buch,ein … Theaterstück
+v|„Ich habe einen ___ Film gesehen.” (gut)|guten;guter;gutes
+S|Ich finde, dass… Ich würde … empfehlen|Véleményt mond és ajánl.|„Ich finde, dass die Handlung spannend ist.” „Ich würde diesen Roman empfehlen, weil er lustig ist.”|Welches Buch würdest du empfehlen?
+e|Ich finde,;dass;der Film;zu lang;ist.
+o|Ich habe ein neues Buch gelesen.;Die Geschichte spielt in Wien.;Die Hauptperson ist ein mutiges Mädchen.;Ich würde das Buch empfehlen, weil es spannend ist.
+@t6
+S|Lebenslauf, Stelle, pünktlich|Megnevezi a munka világának szavait.|das Praktikum szakmai gyakorlat, der Lebenslauf önéletrajz, die Stelle állás, pünktlich pontos, zuverlässig megbízható, die Fähigkeit képesség.|Mit jelent: „zuverlässig”?
+p|der Lebenslauf=önéletrajz;die Stelle=állás;pünktlich=pontos;zuverlässig=megbízható
+v|Aki mindig időben érkezik, az …|pünktlich;langweilig;teuer
+S|Sie oder du?|Következetesen használja a Sie-formát.|Hivatalos helyen: „Haben Sie kurz Zeit?” „Vielen Dank für Ihre Hilfe.” A magázó Sie és Ihr mindig nagybetűs.|A főnöködtől kérdezel. „Haben Sie Zeit?” vagy „Hast du Zeit?”
+c|Wem sagst du das?|dem Chef:Haben Sie kurz Zeit?,Vielen Dank für Ihre Hilfe.;dem Freund:Hast du kurz Zeit?,Danke für deine Hilfe.
+v|Az állásinterjún kérdezel:|Könnten Sie mir sagen, wann ich anfange?;Sag mal, wann fange ich an?;Wann fängst du an?
+S|Im Vorstellungsgespräch|Bemutatkozik munkahelyi helyzetben.|„Guten Tag, mein Name ist Anna Kis. Ich interessiere mich für das Praktikum. Ich bin pünktlich und lerne gern.”|Erzähl etwas über deine Stärken! (erősségek)
+o|Guten Tag, mein Name ist Anna Kis.;Ich interessiere mich für das Praktikum.;Ich bin pünktlich und lerne gern.;Vielen Dank für das Gespräch.
+b|A: Warum möchten Sie hier ein Praktikum machen? – B: Weil ich mich für Technik interessiere. (jó) / Weil Sie Chef heißen. / Um neun Uhr.
+@t7
+S|Problem und Lösung|Megnevezi a gond és a segítség szavait.|die Lösung megoldás, der Rat tanács, sich Sorgen machen aggódni, versuchen megpróbálni, die Unterstützung támogatás.|Mit jelent: „der Rat”?
+p|die Lösung=megoldás;der Rat=tanács;versuchen=megpróbálni;die Unterstützung=támogatás
+v|„Mach dir keine Sorgen!” =|Ne aggódj!;Ne siess!;Ne beszélj!
+S|Du solltest…|Tanácsot ad a sollte és a müsste szóval.|„Du solltest mehr schlafen.” (Többet kellene aludnod.) „Man müsste früher anfangen.” (Korábban kellene kezdeni.)|A barátod mindig fáradt. Mit tanácsolsz neki németül?
+e|Du;solltest;mit deiner Lehrerin;sprechen.
+v|„Ich bin immer müde.” – „Du ___ früher ins Bett gehen.”|solltest;sollte;sollten
+S|An deiner Stelle würde ich…|Együttérez, és óvatosan javasol.|„Das tut mir leid.” „An deiner Stelle würde ich mit ihm reden.” (A helyedben beszélnék vele.)|Egy barátod összeveszett valakivel. Mit mondasz?
+b|A: Ich habe Streit mit meinem besten Freund. – B: Das tut mir leid. An deiner Stelle würde ich mit ihm reden. (jó) / Streit ist grün. / Um halb neun.
+c|Parancs vagy udvarias javaslat?|parancs:Geh zum Arzt!,Ruf sie an!;javaslat:Du könntest sie anrufen.,An deiner Stelle würde ich warten.
+@t8
+S|Mauer, Wiedervereinigung, Feiertag|Megnevezi a német történelem kulcsszavait.|die Berliner Mauer: a berlini fal (1961–1989). die Wiedervereinigung: az újraegyesítés (1990). Október 3. német nemzeti ünnep: Tag der Deutschen Einheit.|Wann ist die Mauer gefallen?
+p|die Mauer=fal;die Wiedervereinigung=újraegyesítés;der Feiertag=ünnepnap;das Ereignis=esemény
+o|1961: Die Berliner Mauer wird gebaut.;1989: Die Mauer fällt.;1990: Deutschland ist wieder ein Land.
+S|Wurde gebaut|Múlt idejű szenvedő szerkezetet használ.|„Die Mauer wurde 1961 gebaut.” (Megépítették.) Többes szám: „Viele Familien wurden getrennt.” (Elválasztották őket.)|„Das Haus ___ 1900 gebaut.”
+v|„Die Mauer ___ 1961 gebaut.”|wurde;wird;hat
+e|Diese Kirche;wurde;im 18. Jahrhundert;gebaut.
+S|Als, nachdem|Időbeli sorrendet fejez ki.|„Als die Mauer fiel, feierten die Menschen.” (Amikor leomlott…) „Nachdem wir gegessen hatten, gingen wir nach Hause.” (Miután ettünk…)|Mit jelent: „nachdem”?
+v|„___ die Mauer fiel, tanzten die Menschen auf der Straße.”|Als;Wenn;Ob
+szovegertes|mondatok: „Das Oktoberfest in München ist weltberühmt.” „Es wurde 1810 zum ersten Mal gefeiert.” „Es beginnt schon im September.”; kérdés: „In welchem Monat beginnt das Oktoberfest?”
+@t9
+S|Reisepass, Unterkunft, buchen|Megnevezi az utazás szavait.|die Unterkunft szállás, buchen lefoglalni, der Reisepass útlevél, besichtigen megnézni, unterwegs útközben, die Rückreise visszaút.|Mit jelent: „buchen”?
+p|buchen=lefoglalni;die Unterkunft=szállás;der Reisepass=útlevél;die Rückreise=visszaút
+o|Zuerst wähle ich ein Reiseziel.;Dann buche ich die Unterkunft.;Danach packe ich den Koffer.;Am Ende fahre ich los.
+S|Ich bin geflogen, ich werde fliegen|Vált a múlt és a jövő idő között.|múlt: „Letztes Jahr bin ich nach Rom geflogen.” jövő: „Nächstes Jahr werde ich nach Wien fahren.”|Wohin wirst du als Nächstes reisen?
+c|Múlt vagy jövő?|múlt:Ich bin geflogen.,Wir haben gebucht.;jövő:Ich werde fliegen.,Wir werden buchen.
+igeido|mondat: „Nächsten Sommer ___ wir nach Österreich fahren.”, opciók: [werden, sind, haben], jó: werden
+S|Ein Reisebericht|Összefüggően beszámol, kötőelemekkel.|„Am Anfang hatten wir Verspätung. Trotzdem war die Reise toll. Außerdem war das Essen lecker.” (Mégis jó volt. Ráadásul finom volt az étel.)|Erzähl von einer Reise in drei Sätzen!
+p|trotzdem=mégis;außerdem=ráadásul;deshalb=ezért;zum Schluss=végül
+szovegertes|mondatok: „Am Anfang hatte unser Zug zwei Stunden Verspätung.” „Trotzdem haben wir das Museum noch besichtigt.” „Außerdem haben wir neue Freunde getroffen.”; kérdés: „Was war am Anfang das Problem?”

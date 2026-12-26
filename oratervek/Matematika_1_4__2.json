@@ -59,9 +59,13 @@
      ],
      "pelda": "3 tányéron 4-4 eper: 4 + 4 + 4 = 3 · 4 = 12.",
      "kerdes": "5 tányéron 2-2 alma. Hány alma van összesen?",
-     "feladat": "csop",
-     "feladat_mit": "n: 5, k: 2.",
+     "feladat": "szorzohalo",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szorzohalo\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "csop",
+       "feladat_mit": "n: 5, k: 2."
+      },
       {
        "feladat": "racs",
        "feladat_mit": "sor: 3, oszlop: 5."
@@ -177,9 +181,13 @@
      ],
      "pelda": "3 sor, 4 oszlop = 4 sor, 3 oszlop: 12 négyzet mindkettőben.",
      "kerdes": "Ha 4 · 6 = 24, mennyi 6 · 4?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: „4 · 6 = 24, tehát 6 · 4 = …” (24)",
+     "feladat": "szorzohalo",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szorzohalo\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „4 · 6 = 24, tehát 6 · 4 = …” (24)"
+      },
       {
        "feladat": "racs",
        "feladat_mit": "sor: 4, oszlop: 6."
@@ -275,6 +283,10 @@
      "feladat_mit": "jel: „+”, a: 50, b: 30 (80)",
      "gyakorlo": [
       {
+       "feladat": "szaztabla",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
+      {
        "feladat": "szam",
        "feladat_mit": "jel: „-”, a: 90, b: 40 (50)"
       },
@@ -358,6 +370,10 @@
      "feladat": "szam",
      "feladat_mit": "jel: „+”, a: 46, b: 32 (78)",
      "gyakorlo": [
+      {
+       "feladat": "szaztabla",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
       {
        "feladat": "szam",
        "feladat_mit": "jel: „-”, a: 85, b: 43 (42)"
@@ -448,6 +464,10 @@
      "feladat": "villam",
      "feladat_mit": "tablak: [3, 4].",
      "gyakorlo": [
+      {
+       "feladat": "szorzohalo",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szorzohalo\", \"kor\": 4}"
+      },
       {
        "feladat": "szam",
        "feladat_mit": "jel: „*”, a: 3, b: 9 (27)"
@@ -960,6 +980,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Kérdés: „5, 10, 15, 20 – mi a szabály?” Opciók: [„+5”, „+10”, „·2”].",
      "gyakorlo": [
+      {
+       "feladat": "szaztabla",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
       {
        "feladat": "sorozat",
        "feladat_mit": "sor: [3,6,9,12,15,18], hiany: [2,4]."

@@ -1,0 +1,204 @@
+#5
+@t0
+S|Ich bin, du bist, er ist|Hiánytalanul ragozza a sein igét.|ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie sind. „Wir sind aus Ungarn.”|„Wir ___ aus Ungarn.” Mi kell ide?
+ragozas|ige: „sein”, sorok: [[„ich”,„bin”],[„du”,„bist”],[„er / sie”,„ist”],[„wir”,„sind”],[„ihr”,„seid”]]
+v|„Wir ___ aus Ungarn.”|sind;seid;bin
+S|Wer, wie, wo, woher, was|Kiválasztja a kérdőszót; a kérdőszó után az ige jön.|„Wie heißt du?” „Wo wohnst du?” „Woher kommst du?” – „Ich komme aus Ungarn.”|„___ wohnst du?” – „In Pécs.”
+p|Wer?=Ki?;Wo?=Hol?;Woher?=Honnan?;Wie?=Hogyan?
+e|Woher;kommst;du?
+v|„___ kommst du?” – „Aus Ungarn.”|Woher;Wo;Wer
+S|Ich stelle mich vor|Négy mondatban bemutatkozik.|„Ich heiße Nóra. Ich komme aus Ungarn. Ich wohne in Győr. Ich spreche Ungarisch und Deutsch.”|Stell dich vor! Mondj két mondatot magadról!
+o|Hallo! Ich heiße Nóra.;Ich komme aus Ungarn.;Ich wohne in Győr.;Ich spreche Ungarisch und Deutsch.
+b|A: Wie heißt du? – B: Ich heiße Peter. (jó) / Ich wohne in Wien. / Ich bin zwölf.
+@t1
+S|der, die, das – Eltern und Geschwister|A névelőjével együtt tanulja a családszavakat.|der Bruder, die Schwester, die Großmutter, der Großvater, die Tante nagynéni, der Onkel nagybácsi. Csak többes számban: die Eltern szülők, die Geschwister testvérek.|Mit jelent: „die Geschwister”?
+p|die Eltern=szülők;die Geschwister=testvérek;die Tante=nagynéni;der Onkel=nagybácsi
+c|der vagy die?|der:Bruder,Onkel,Großvater;die:Schwester,Tante,Großmutter
+S|Ich habe, du hast, er hat|Ragozza a haben igét, és elmondja, hány testvére van.|ich habe, du hast, er/sie hat, wir haben, ihr habt, sie haben. „Ich habe zwei Geschwister.”|„Er ___ eine Schwester.”
+ragozas|ige: „haben”, sorok: [[„ich”,„habe”],[„du”,„hast”],[„er / sie”,„hat”],[„wir”,„haben”],[„ihr”,„habt”]]
+v|„Er ___ eine Schwester.”|hat;hast;habe
+S|mein, dein, sein, ihr|Birtokos névelőt használ: fiúé sein, lányé ihr.|„Das ist Tom. Sein Bruder heißt Max.” „Das ist Anna. Ihr Bruder heißt Leo.” Nőnemű szónál -e: meine Tante.|Anna kutyája: „___ Hund ist braun.”
+v|„Das ist Anna. ___ Hund ist braun.”|Ihr;Sein;Mein
+p|ich=mein;du=dein;er=sein;sie (ő, lány)=ihr
+hibavadasz|szöveg: „Das ist meine Bruder. Er heiße Max.”, hibák: [[„meine”,„mein”],[„heiße”,„heißt”]]
+@t2
+S|Von zwanzig bis hundert|Elszámol százig; előbb az egyest mondja, aztán a tízest.|21 = einundzwanzig („egy-és-húsz”), 35 = fünfunddreißig, 40 = vierzig, 100 = hundert.|Hogy van németül a 43?
+v|43 németül:|dreiundvierzig;vierunddreißig;vierzigdrei
+p|21=einundzwanzig;35=fünfunddreißig;53=dreiundfünfzig;100=hundert
+S|Der erste, der dritte|Sorszámnevet használ a dátumban.|1. = der erste, 2. = der zweite, 3. = der dritte, 7. = der siebte, 20. = der zwanzigste. Mikor? am dritten Mai.|Hogy mondod: harmadik?
+p|1.=der erste;2.=der zweite;3.=der dritte;7.=der siebte
+v|„Ich habe am ___ Mai Geburtstag.” (3.)|dritten;drei;dreite
+S|Wann hast du Geburtstag?|Megkérdezi és megmondja a születésnapot.|„Wann hast du Geburtstag?” – „Am zehnten Juli.” „Ich werde elf.” (Tizenegy leszek.)|Wann hast du Geburtstag?
+b|A: Wann hast du Geburtstag? – B: Am zehnten Juli. (jó) / Ich bin zehn. / In Budapest.
+e|Ich;habe;am zehnten Juli;Geburtstag.
+@t3
+S|ein, eine – kein, keine|Főnevet tagad a kein szóval.|„Das ist ein Heft.” – „Das ist kein Heft.” „Das ist eine Tafel.” – „Das ist keine Tafel.”|„Das ist ___ Tafel, das ist ein Fenster.”
+v|„Das ist ___ Tafel, das ist ein Fenster.”|keine;kein;nicht
+c|kein vagy keine?|kein:Heft,Lehrer,Klassenzimmer;keine:Tafel,Pause,Note
+S|den, einen – tárgyeset|Tudja, hogy tárgyesetben csak a hímnem változik: der → den, ein → einen.|„Der Lehrer ist nett.” → „Ich sehe den Lehrer.” „Ich habe einen Stift.” A die és a das nem változik.|„Ich habe ___ Stundenplan.” (der)
+v|„Ich habe ___ Stift.” (der Stift)|einen;ein;eine
+v|„Siehst du ___ Lehrer?” (der Lehrer)|den;der;das
+S|Mein Stundenplan|Beszél az órarendjéről, ragozott igékkel.|„Am Montag haben wir Deutsch. Mein Lieblingsfach ist Sport. Mathe finde ich schwierig.” (nehéz)|Was ist dein Lieblingsfach?
+ragozas|ige: „lernen”, sorok: [[„ich”,„lerne”],[„du”,„lernst”],[„er / sie”,„lernt”],[„wir”,„lernen”],[„ihr”,„lernt”]]
+b|A: Was ist dein Lieblingsfach? – B: Mein Lieblingsfach ist Kunst. (jó) / Um acht Uhr. / Der Lehrer ist nett.
+@t4
+S|Zimmer und Möbel|Megnevezi a lakás részeit és a bútorokat.|die Wohnung lakás, das Badezimmer fürdőszoba, der Schrank szekrény, das Sofa kanapé, der Teppich szőnyeg, gemütlich otthonos.|Mit jelent: „der Schrank”?
+p|der Schrank=szekrény;der Teppich=szőnyeg;die Wohnung=lakás;gemütlich=otthonos
+szokital|szó: Sofa, kérdés: A nappaliban áll, és erre ülsz, ha filmet nézel.
+S|Wo? – auf dem Tisch, in der Küche|A hol? kérdésre részes esettel felel: der, das → dem; die → der.|„Das Buch ist auf dem Tisch.” (der Tisch) „Die Katze ist in der Küche.” (die Küche) in dem = im.|„Das Buch ist unter ___ Bett.” (das Bett)
+c|dem vagy der? (Wo?)|dem:auf … Tisch,unter … Bett,neben … Schrank;der:in … Küche,neben … Tür,in … Wohnung
+v|„Die Lampe steht neben ___ Sofa.” (das Sofa)|dem;das;der
+S|Es gibt einen Schrank|Leírja a szobáját; az es gibt után tárgyeset áll.|„In meinem Zimmer gibt es einen Schrank, eine Lampe und ein Bett.” oben = fent.|Was gibt es in deinem Zimmer?
+v|„Es gibt ___ Teppich.” (der Teppich)|einen;ein;der
+szovegertes|mondatok: „Meine Wohnung ist klein, aber gemütlich.” „Mein Zimmer ist oben.” „Neben dem Bett steht ein Schrank.”; kérdés: „Wo steht der Schrank?”
+@t5
+S|Ich mag – ich möchte|Megkülönbözteti, mit szeret általában, és mit kér most.|„Ich mag Käse.” (Szeretem a sajtot.) „Ich möchte einen Saft.” (Egy gyümölcslevet szeretnék.)|Étteremben kérsz. „Ich mag…” vagy „Ich möchte…”?
+c|Ízlés vagy kérés?|ízlés:Ich mag Obst.,Käse schmeckt mir.;kérés:Ich möchte ein Brot.,Ich möchte bestellen.
+v|Az étteremben kérsz valamit:|Ich möchte einen Saft, bitte.;Ich mag Saft.;Ich bin ein Saft.
+S|nicht vagy kein?|Főnévnél kein, igénél és melléknévnél nicht.|„Ich esse kein Obst.” (főnév) „Der Käse schmeckt mir nicht.” (ige) „Das ist nicht gut.” (melléknév)|„Ich esse ___ Gemüse.” nicht vagy kein?
+v|„Ich esse ___ Gemüse.” (das Gemüse)|kein;nicht;keine
+v|„Das schmeckt mir ___.”|nicht;kein;keine
+S|Brot – Brote, Ei – Eier|Képzi a gyakori többes számokat, és rendel az étteremben.|-e: das Brot – die Brote; -er: das Ei – die Eier; -n: die Banane – die Bananen; -s: die Pizza – die Pizzas. „Die Rechnung, bitte!” (A számlát kérem!)|Mi az „Ei” többes száma?
+p|das Brot=die Brote;das Ei=die Eier;die Banane=die Bananen;die Pizza=die Pizzas
+o|Guten Tag! Was möchten Sie bestellen?;Ich möchte eine Suppe, bitte.;Hat es geschmeckt?;Ja, sehr gut. Die Rechnung, bitte!
+@t6
+S|Haustier und Bauernhof|Megnevezi az állatokat, és egy szóval jellemzi őket.|das Haustier háziállat, der Bauernhof tanya, das Fell szőr, wild vad, gefährlich veszélyes, süß aranyos.|Mit jelent: „gefährlich”?
+p|das Haustier=háziállat;der Bauernhof=tanya;gefährlich=veszélyes;das Fell=szőr, bunda
+i|Der Löwe ist wild.+;Das Pferd ist ein Vogel.-;Die Katze hat ein Fell.+
+S|ihn, sie, es|A főnév helyett tárgyesetű névmást tesz.|„Ich habe einen Hund. Ich füttere ihn.” (Etetem őt.) die Katze → sie, das Pferd → es. mich = engem, dich = téged.|„Das ist mein Hund. Ich mag ___.”
+v|„Das ist mein Hund. Ich mag ___.”|ihn;er;es
+p|der Hund=Ich füttere ihn.;die Katze=Ich füttere sie.;das Pferd=Ich füttere es.
+S|Er kann schnell laufen|A können igével elmondja, mit tud egy állat; a második ige a mondat végén áll.|ich kann, du kannst, er kann. „Mein Hund kann schnell laufen.” (Gyorsan tud futni.)|Was kann ein Vogel?
+e|Mein Hund;kann;sehr schnell;laufen.
+v|„Ein Fisch ___ schwimmen.”|kann;kannst;können
+@t7
+S|Kleidung und Aussehen|Megnevezi a ruhákat és a külsőt leíró szavakat.|das Hemd ing, der Mantel kabát, die Hose nadrág, blond szőke, groß magas, klein alacsony, aussehen valahogy kinézni.|Mit jelent: „das Hemd”?
+p|das Hemd=ing;der Mantel=kabát;die Hose=nadrág;die Schuhe=cipő
+v|„Sie ist nicht klein, sie ist ___.”|groß;blond;rot
+S|Ich trage, du trägst|Tudja, hogy a tragen igében az a hangból ä lesz.|ich trage, du trägst, er/sie trägt, wir tragen. „Er trägt einen Mantel.”|„Sie ___ (tragen) eine Hose.”
+ragozas|ige: „tragen”, sorok: [[„ich”,„trage”],[„du”,„trägst”],[„er / sie”,„trägt”],[„wir”,„tragen”]]
+v|„Er ___ einen Mantel.”|trägt;tragt;trage
+S|Ein roter Mantel, eine rote Hose|Melléknevet tesz a főnév elé, és leír valakit.|der: ein roter Mantel; die: eine rote Hose; das: ein rotes Hemd.|„ein ___ (blau) Hemd”?
+c|Milyen végződés?|-er (der):ein alter Mantel,ein roter Schuh;-e (die):eine blaue Hose,eine neue Jacke;-es (das):ein weißes Hemd,ein rotes T-Shirt
+szovegertes|mondatok: „Meine Schwester ist groß und blond.” „Sie trägt heute eine blaue Hose.” „Ihr Mantel ist neu.”; kérdés: „Welche Farbe hat die Hose?”
+@t8
+S|Ich stehe auf, es fängt an|Elváló igekötős igéket használ.|aufstehen → „Ich stehe um halb sieben auf.” anfangen → „Die Schule fängt um acht an.” Az igekötő a mondat végére kerül.|„Der Film ___ um sechs ___.” (anfangen)
+e|Die Schule;fängt;um acht;an.
+v|„Ich stehe um sieben Uhr ___.”|auf;an;aus
+S|Halb acht, Viertel nach|Megmondja az időt.|7:30 = halb acht (félúton nyolc felé, mint a magyar fél nyolc), 7:15 = Viertel nach sieben, 7:45 = Viertel vor acht.|Mennyi az idő: „halb neun”?
+p|7:15=Viertel nach sieben;7:30=halb acht;7:45=Viertel vor acht;8:00=acht Uhr
+v|„halb neun” =|8:30;9:30;8:15
+S|Immer, oft, selten, nie|Elmeséli a napját, és megmondja, milyen gyakran csinál valamit.|immer mindig, oft gyakran, selten ritkán, nie soha. „Ich frühstücke immer um sieben.”|Was machst du immer am Vormittag?
+o|nie;selten;oft;immer
+e|Ich;frühstücke;immer;um sieben Uhr.
+@t9
+S|gern, lieber|Fokozza a tetszést.|„Ich lese gern, aber ich schwimme lieber.” (Szívesen olvasok, de szívesebben úszom.)|Mit csinálsz szívesebben: lesen vagy schwimmen?
+v|„Ich lese gern, aber ich tanze ___.” (szívesebben)|lieber;gerner;gern mehr
+e|Ich;fahre;lieber;Fahrrad.
+S|Ich fahre, du fährst|Ragozza a spielen és a fahren igét.|ich fahre, du fährst, er fährt; ich spiele, du spielst, er spielt. „Fährst du gern Fahrrad?”|„Er ___ (fahren) gern Fahrrad.”
+ragozas|ige: „fahren”, sorok: [[„ich”,„fahre”],[„du”,„fährst”],[„er / sie”,„fährt”],[„wir”,„fahren”]]
+v|„Er ___ gern Fahrrad.”|fährt;fahrt;fahre
+S|Hast du Lust? – Komm!|Megbeszél egy programot.|„Hast du Lust, ins Kino zu gehen?” (Van kedved moziba menni?) – „Ja, gern! Wann treffen wir uns?” (Mikor találkozunk?)|Hívd a barátodat úszni!
+b|A: Hast du Lust, Fußball zu spielen? – B: Ja, gern! Wann? (jó) / Fußball ist rund. / Das ist mein Hobby Montag.
+p|Komm mit!=Gyere velem!;sammeln=gyűjteni;das Treffen=találkozó;die Freizeit=szabadidő
+#6
+@t0
+S|war, hatte|Múlt időben mondja el, hol volt és mije volt.|ich war, du warst, er war, wir waren; ich hatte, du hattest, er hatte. „Ich war krank.” „Ich hatte keine Zeit.”|„Wir ___ letzte Woche in Wien.”
+ragozas|ige: „sein, múlt idő (war)”, sorok: [[„ich”,„war”],[„du”,„warst”],[„er / sie”,„war”],[„wir”,„waren”],[„ihr”,„wart”]]
+v|„Wir ___ letzte Woche in Wien.”|waren;war;sind
+S|Gestern war ich…|Az időhatározó után az ige jön, csak utána az alany.|„Ich war gestern zu Hause.” → „Gestern war ich zu Hause.”|Kezdd így: „Letzte Woche …”
+e|Letzte Woche;war;ich;krank.
+v|Melyik a helyes szórend?|Gestern war ich im Kino.;Gestern ich war im Kino.;Gestern im Kino ich war.
+S|Spannend oder langweilig?|Elmondja, milyen volt a nyaralása.|der Urlaub nyaralás, spannend izgalmas, langweilig unalmas, plötzlich hirtelen, danach azután. „Der Urlaub war spannend.”|Wann warst du im Urlaub, und wie war es?
+p|spannend=izgalmas;langweilig=unalmas;plötzlich=hirtelen;danach=azután
+b|A: Wo warst du gestern? – B: Ich war zu Hause, ich war krank. (jó) / Ich bin morgen zu Hause. / Um acht Uhr.
+@t1
+S|Ich habe gespielt|Képzi a haben segédigés múltat.|haben + ge-…-t: spielen → gespielt, machen → gemacht. A be- és er- kezdetű igénél nincs ge-: besuchen → besucht, erzählen → erzählt.|„Ich habe meine Oma ___ (besuchen).”
+p|spielen=gespielt;machen=gemacht;besuchen=besucht;erzählen=erzählt
+v|„Was hast du gestern ___?”|gemacht;machen;machst
+S|Ich bin gefahren|Helyváltoztató igénél sein segédigét használ.|fahren → ich bin gefahren, gehen → ich bin gegangen, kommen → ich bin gekommen; és a bleiben (maradni) is: ich bin geblieben.|„Ich ___ nach Wien gefahren.” habe vagy bin?
+c|haben vagy sein?|haben:gespielt,gemacht,gegessen;sein:gefahren,gegangen,geblieben
+v|„Ich ___ nach Wien gefahren.”|bin;habe;hatte
+S|Zuerst, dann, danach|Elmesél egy napot; a befejezett igenév a mondat végén áll.|„Zuerst habe ich gefrühstückt. Dann bin ich in die Stadt gefahren. Danach habe ich Freunde besucht.”|Was hast du am Wochenende gemacht?
+e|Ich;habe;gestern;meine Oma;besucht.
+o|Zuerst habe ich gefrühstückt.;Dann bin ich in die Stadt gefahren.;Danach habe ich meine Freunde besucht.;Am Abend bin ich zu Hause geblieben.
+@t2
+S|können, müssen, dürfen|Ragozza a módbeli segédigéket: az ich és az er alak egyforma.|ich kann, du kannst, er kann; ich muss, du musst, er muss; ich darf, du darfst, er darf.|„Er ___ (müssen) lernen.”
+ragozas|ige: „müssen”, sorok: [[„ich”,„muss”],[„du”,„musst”],[„er / sie”,„muss”],[„wir”,„müssen”],[„ihr”,„müsst”]]
+p|können=tud, képes;müssen=kell;dürfen=szabad;wollen=akar
+S|Ich muss heute lernen|A főnévi igenevet a mondat végére teszi.|„Ich muss heute Mathe lernen.” (Ma matekot kell tanulnom.) „Kannst du mir helfen?” (Tudsz segíteni?)|Tedd sorba: lernen – ich – muss – heute
+e|Ich;muss;heute;Mathe;lernen.
+v|Melyik a helyes?|Kannst du mir bitte helfen?;Kannst du helfen mir bitte?;Kannst helfen du mir bitte?
+S|Verboten! – nicht dürfen|Szabályt és tiltást mond.|„Man darf hier nicht laufen.” (Itt nem szabad futni.) erlaubt = szabad, verboten = tilos.|Was darf man in der Schule nicht?
+v|🚳 Mit jelent a tábla?|Man darf hier nicht Rad fahren.;Man muss hier Rad fahren.;Man will hier Rad fahren.
+c|Erlaubt oder verboten? (in der Klasse)|erlaubt:Fragen stellen,ein Buch lesen;verboten:laut schreien,auf dem Tisch stehen
+@t3
+S|Kopf, Bauch, Hals, Bein|Megnevezi a testrészeket és a betegség szavait.|der Kopf fej, der Bauch has, der Hals nyak vagy torok, das Bein láb, die Schmerzen fájdalom, gesund egészséges, krank beteg.|Mit jelent: „der Bauch”?
+p|der Bauch=has;der Hals=nyak, torok;das Bein=láb;die Schmerzen=fájdalom
+v|A „krank” ellentéte:|gesund;müde;groß
+S|Mir tut der Kopf weh|Részes esettel mondja el, mije fáj.|„Mir tut der Kopf weh.” (Fáj a fejem.) Többes számnál: „Mir tun die Beine weh.” dir = neked, ihm = neki (fiú), ihr = neki (lány).|„Mir ___ die Beine weh.”
+e|Mir;tut;der Bauch;weh.
+v|„Mir ___ die Augen weh.”|tun;tut;tust
+S|Beim Arzt|Párbeszédet folytat az orvosnál.|„Was fehlt dir?” (Mi a baj?) – „Ich fühle mich nicht gut. Ich habe Halsschmerzen.” (Nem érzem jól magam. Fáj a torkom.)|Was sagst du beim Arzt?
+o|Guten Tag! Was fehlt dir?;Ich habe Halsschmerzen.;Seit wann hast du Schmerzen?;Seit gestern.
+b|A: Wie fühlst du dich? – B: Ich fühle mich nicht gut. (jó) / Ich fühle Arzt. / Ich heiße gut.
+@t4
+S|Kasse, Kilo, Packung|Megnevezi a vásárlás szavait és a mennyiségeket.|die Kasse pénztár, der Kunde vevő, ein Kilo Äpfel, eine Packung Reis, eine Flasche Wasser.|Hogy mondod: egy kiló alma?
+p|die Kasse=pénztár;der Kunde=vevő;die Packung=csomag;teuer=drága
+v|„Ich möchte ein ___ Äpfel, bitte.”|Kilo;Wasser;Euro
+S|mit der Karte, zum Supermarkt|A mit, bei, zu után részes esetet használ.|zu dem = zum: zum Supermarkt; zu der = zur: zur Post. „Ich bezahle mit der Karte.” (die Karte → der)|„Ich gehe ___ Supermarkt.” zum vagy zur?
+c|zum vagy zur?|zum:Supermarkt,Arzt,Bahnhof;zur:Schule,Post,Kasse
+v|„Ich bezahle mit ___ Karte.” (die Karte)|der;die;dem
+S|Wie viel kostet…?|Árat kérdez és összehasonlít.|„Wie viel kostet der Saft?” – „Zwei Euro zwanzig.” „Der Käse ist teurer als das Brot.” (drágább, mint)|Kérdezd meg az alma árát!
+b|A: Wie viel kosten die Äpfel? – B: Ein Kilo kostet zwei Euro. (jó) / Die Äpfel sind rot. / Ja, gern.
+o|Guten Tag! Was möchten Sie?;Ein Kilo Äpfel, bitte.;Das macht zwei Euro fünfzig.;Bitte schön. Auf Wiedersehen!
+@t5
+S|Links, rechts, geradeaus|Érti és használja az irányokat.|links balra, rechts jobbra, geradeaus egyenesen, die Kreuzung kereszteződés, die Ampel jelzőlámpa, der Platz tér.|Mit jelent: „geradeaus”?
+p|links=balra;rechts=jobbra;geradeaus=egyenesen;die Kreuzung=kereszteződés
+varosom|szint: 2
+S|Wohin? – zu, nach|Megmondja, hová megy.|zum Bahnhof (az állomásra), zur Post (a postára), nach Wien (Bécsbe): városnál és országnál nach.|„Ich fahre ___ Berlin.”
+v|„Ich fahre ___ Berlin.”|nach;zu;in
+c|zum, zur vagy nach?|zum:Bahnhof,Supermarkt;zur:Post,Ampel;nach:Wien,Österreich
+S|Gehen Sie geradeaus!|Udvariasan útbaigazít.|„Entschuldigung, wo ist die Post?” – „Gehen Sie geradeaus und dann links.” Barátnak: „Geh geradeaus!”|Egy felnőttnek magyarázol. Mit mondasz?
+b|A: Entschuldigung, wo ist der Bahnhof? – B: Gehen Sie an der Ampel nach rechts. (jó) / Der Bahnhof ist müde. / Ich heiße Bahnhof.
+v|Felnőtt idegennek mondod:|Gehen Sie nach links!;Geh nach links!;Gehst du nach links?
+@t6
+S|Es regnet, es schneit|Személytelen mondatban beszél az időjárásról.|„Es regnet.” (Esik.) „Es schneit.” (Havazik.) „Es ist windig.” „Es sind zwanzig Grad.” (Húsz fok van.)|Wie ist das Wetter heute?
+p|Es regnet.=Esik az eső.;Es schneit.=Havazik.;Die Sonne scheint.=Süt a nap.;Es ist windig.=Fúj a szél.
+v|☔ „Heute ___.”|regnet es;es regnet;regnen es
+S|Wärmer als|Középfokkal hasonlít össze.|warm → wärmer, kalt → kälter, schön → schöner. „Im Sommer ist es wärmer als im Frühling.”|„Im Winter ist es ___ (kalt) als im Herbst.”
+p|warm=wärmer;kalt=kälter;schön=schöner;gut=besser
+v|„Der Juli ist wärmer ___ der Mai.”|als;wie;dass
+S|Jahreszeiten vergleichen|Összehasonlítja az évszakokat.|„Ich mag den Herbst. Das Wetter ändert sich oft. Es ist kühler als im Sommer, aber die Blätter sind bunt.” (színesek)|Welche Jahreszeit magst du? Warum?
+szovegertes|mondatok: „Im Herbst ändert sich das Wetter oft.” „Am Morgen sind es nur fünf Grad.” „Am Nachmittag scheint manchmal die Sonne.”; kérdés: „Wie viel Grad sind es am Morgen?”
+i|Im Winter ist es kälter als im Sommer.+;Im Juli schneit es in Ungarn oft.-;Im Herbst fallen die Blätter.+
+@t7
+S|Weihnachten, Ostern, Adventskranz|Megnevezi az ünnepek szavait.|der Adventskranz adventi koszorú: négy gyertya, minden vasárnap eggyel több ég. der Brauch szokás, feiern ünnepelni, schenken ajándékozni.|Hány gyertya van az adventi koszorún?
+p|der Brauch=szokás;feiern=ünnepelni;schenken=ajándékozni;der Feiertag=ünnepnap
+v|Hány gyertya ég advent második vasárnapján?|zwei;vier;drei
+S|Ich schenke meiner Mutter…|Megmondja, kinek mit ajándékoz: a „kinek” részes eset.|der Vater → meinem Vater, die Mutter → meiner Mutter. „Ich schenke meinem Vater ein Buch.”|„Ich schenke ___ Oma Blumen.” (die Oma)
+v|„Ich schenke ___ Mutter eine Karte.”|meiner;meine;meinem
+e|Ich;schenke;meinem Vater;ein Buch.
+S|Am, im, um – die Einladung|Időpontot ad meg, és meghívót ír.|am Samstag (nap), im Dezember (hónap), um drei Uhr (óra). „Ich lade dich ein.” (Meghívlak.)|„Die Party ist ___ Samstag ___ drei Uhr.”
+c|am, im vagy um?|am:Samstag,Abend;im:Dezember,Winter;um:drei Uhr,halb acht
+o|Liebe Lena,;am Samstag feiere ich Geburtstag.;Die Party ist um drei Uhr bei mir.;Kannst du kommen?;Dein Ben
+@t8
+S|Zug, Fahrkarte, Koffer|Megnevezi az utazás szavait.|der Zug vonat, das Flugzeug repülőgép, die Fahrkarte menetjegy, der Koffer bőrönd, die Verspätung késés, umsteigen átszállni.|Mit jelent: „umsteigen”?
+p|der Zug=vonat;die Fahrkarte=menetjegy;der Koffer=bőrönd;die Verspätung=késés
+szokital|szó: Koffer, kérdés: Utazás előtt ebbe pakolod a ruháidat.
+S|Mit dem Zug nach Berlin|Megmondja, mivel és hová utazik.|„Ich fahre mit dem Zug nach Berlin.” mit dem Bus, mit dem Auto, mit der Straßenbahn (villamossal).|„Wir fahren mit ___ Zug.” (der Zug)
+v|„Wir fahren mit ___ Zug.”|dem;der;den
+e|Wir;fahren;mit dem Zug;nach Wien.
+S|Der Zug ist abgefahren|Elváló igekötős igét tesz múlt időbe: az igekötő és az ige közé -ge- kerül.|abfahren → ist abgefahren (elindult), ankommen → ist angekommen (megérkezett), umsteigen → ist umgestiegen.|„Der Zug ist um acht ___ (ankommen).”
+v|„Der Zug ist schon ___.” (abfahren)|abgefahren;geabfahren;abfahren
+b|A: Wann fährt der Zug nach Wien ab? – B: Um neun Uhr von Gleis drei. (jó) / Mit dem Koffer. / Ich bin ein Zug.
+@t9
+S|Hast du am Montag Zeit?|Időpontot kérdez és javasol.|„Hast du am Montag Zeit?” – „Leider nicht, ich habe einen Termin.” – „Und am Dienstag?”|Kérdezd meg a barátodat, ráér-e szombaton!
+b|A: Hast du am Mittwoch Zeit? – B: Leider nicht. Geht es am Donnerstag? (jó) / Mittwoch ist blau. / Ich habe zwei Mittwoch.
+p|der Termin=megbeszélt időpont;leider=sajnos;absagen=lemondani;vorschlagen=javasolni
+S|Am Montag gehe ich…|Megfordítja a szórendet az időhatározó után.|„Ich gehe am Montag schwimmen.” → „Am Montag gehe ich schwimmen.”|Kezdd így: „Am Freitag …”
+e|Am Freitag;habe;ich;frei.
+v|Melyik a helyes?|Am Wochenende bin ich beschäftigt.;Am Wochenende ich bin beschäftigt.;Am Wochenende beschäftigt ich bin.
+S|Zuerst die Zeit, dann der Ort|Előbb az időt, aztán a helyet mondja.|„Ich gehe morgen um acht Uhr in die Schule.” (idő → hely)|„Wir treffen uns …” Melyik jön előbb: „um drei Uhr” vagy „vor dem Kino”?
+e|Wir;treffen uns;am Samstag um drei;vor dem Kino.
+o|Hallo! Wollen wir ins Kino gehen?;Ja, gern! Hast du am Samstag Zeit?;Ja, um drei Uhr.;Super, dann treffen wir uns vor dem Kino.

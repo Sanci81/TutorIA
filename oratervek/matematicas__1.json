@@ -21,6 +21,10 @@
      "feladat_mit": "muvelet: «¿Cuántas manzanas hay: 🍎🍎🍎🍎🍎🍎🍎🍎🍎?» (9)",
      "gyakorlo": [
       {
+       "feladat": "szaztabla",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
+      {
        "feladat": "strigula",
        "feladat_mit": "—"
       },
@@ -59,9 +63,13 @@
      ],
      "pelda": "Cuarenta y ocho = 48; noventa = 90.",
      "kerdes": "¿Cómo se escribe «sesenta y tres»?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: «sesenta y tres» (63)",
+     "feladat": "betuir",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"betuir\", \"jel\": \"58\"}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: «sesenta y tres» (63)"
+      },
       {
        "feladat": "parosit",
        "feladat_mit": "Pares: [[«treinta y uno», «31»], [«setenta», «70»], [«doce», «12»]]."
@@ -83,6 +91,10 @@
      "feladat": "szam",
      "feladat_mit": "muvelet: «69 + 1» (70)",
      "gyakorlo": [
+      {
+       "feladat": "szaztabla",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
       {
        "feladat": "sorozat",
        "feladat_mit": "sor: [64,65,66,67,68,69], hiany: [2,4]."
@@ -494,6 +506,10 @@
      "feladat": "sorozat",
      "feladat_mit": "sor: [5,10,15,20,25,30], hiany: [3,5].",
      "gyakorlo": [
+      {
+       "feladat": "szaztabla",
+       "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"szaztabla\", \"kor\": 6}"
+      },
       {
        "feladat": "sorozat",
        "feladat_mit": "sor: [2,4,6,8,10,12], hiany: [2,4]."

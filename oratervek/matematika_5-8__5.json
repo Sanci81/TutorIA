@@ -404,6 +404,10 @@
      "feladat_mit": "Kérdés: „Osztható-e 3-mal a 2154?” Opciók: [„igen, 2+1+5+4 = 12”, „nem”].",
      "gyakorlo": [
       {
+       "feladat": "szita",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szita\"}"
+      },
+      {
        "feladat": "venn",
        "feladat_mit": "a: „3-mal osztható”, b: „páros” – elemek: 12 (1,1), 9 (1,0), 8 (0,1), 7 (0,0), 30 (1,1)."
       },
@@ -421,9 +425,13 @@
      ],
      "pelda": "A 12 osztói: 1, 2, 3, 4, 6, 12. A 4 többszörösei: 4, 8, 12, 16…",
      "kerdes": "Hány osztója van a 18-nak?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: „a 18 osztóinak száma (1, 2, 3, 6, 9, 18)” (6)",
+     "feladat": "szita",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szita\"}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „a 18 osztóinak száma (1, 2, 3, 6, 9, 18)” (6)"
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "Csoportok: [„osztója a 24-nek”, „nem osztója”], elemek: 3, 5, 6, 8, 9, 12."
@@ -442,9 +450,13 @@
      ],
      "pelda": "A 7 prím (osztói: 1, 7); a 9 nem (1, 3, 9). Az 1 nem prím.",
      "kerdes": "Melyik prím: 21, 23, 27?",
-     "feladat": "valaszt",
-     "feladat_mit": "Kérdés: „Melyik prímszám?” Opciók: [„23”, „21”, „27”].",
+     "feladat": "szita",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szita\"}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Melyik prímszám?” Opciók: [„23”, „21”, „27”]."
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "Csoportok: [„prím”, „összetett”], elemek: 2, 9, 11, 15, 17, 25."
@@ -1033,6 +1045,10 @@
      "gyakorlo": [
       {
        "feladat": "aranyos",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"aranyos\", \"kor\": 4}"
+      },
+      {
+       "feladat": "aranyos",
        "feladat_mit": "kor: 3."
       },
       {
@@ -1050,6 +1066,10 @@
      "feladat": "szam",
      "feladat_mit": "muvelet: „300 : 4” (75)",
      "gyakorlo": [
+      {
+       "feladat": "kordiagram",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"kordiagram\"}"
+      },
       {
        "feladat": "szazalek",
        "feladat_mit": "—"

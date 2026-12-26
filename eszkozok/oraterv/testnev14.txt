@@ -1,0 +1,340 @@
+#1
+@t0
+S|Miért melegítünk be?|Elmondja, hogy a bemelegítés megmozgatja és felkészíti a testünket.|Reggel a nyuszi is nyújtózik, mielőtt ugrál. Mi is így teszünk: előbb karkörzés, aztán futás!|Mit csinálsz először tornaórán?
+o|lassú járás;karkörzés és hajolgatás;futás és játék
+i|Bemelegítés után könnyebb mozogni+;A bemelegítés csak a felnőtteknek kell-;Lassan kezdjük a mozgást+
+S|Sorban állunk|Ismeri a sort, a kört és a párt.|Ha körben állunk, mindenki lát mindenkit. Ha sorban, egymás mögött vagyunk.|Hogyan álltok, amikor kört játszotok?
+p|sor=egymás mögött állunk;kör=mindenki befelé néz;pár=ketten vagyunk együtt
+v|Hogyan állunk, ha mindenki lát mindenkit?|körben;sorban;hátat fordítva
+@t1
+S|Kúszás és mászás|Megkülönbözteti a kúszást és a mászást.|A kígyó kúszik: a hasa a földön van. A maci mászik: a kezén és a talpán megy.|Mutasd meg: hogyan megy a maci?
+c|Hogyan mozog?|kúszik, a hasa a földön:kígyó,giliszta;négykézláb mászik:maci,kisbaba
+v|Melyik állat kúszik hason?|kígyó;kutya;ló
+S|Mászunk a bordásfalra|Tudja, hogy mászás közben erősen kapaszkodunk, és csak engedéllyel mászunk.|Kati a bordásfalon egyszerre csak egy kezét vagy egy lábát mozdítja. Így biztosan áll!|Mire figyelsz, amikor mászol?
+i|Mászás közben kapaszkodom+;A bordásfalról leugrani a tetejéről jó ötlet-;Megvárom, amíg az előttem lévő leér+
+o|kérek engedélyt;felmászom, közben kapaszkodom;lassan lemászom
+@t2
+S|Járunk és futunk|Megkülönbözteti a járást és a futást.|Járáskor az egyik lábad mindig a földön van. Futáskor egy pillanatra mindkettő a levegőben!|Mikor futsz a leggyorsabban?
+c|Hol szabad futni?|itt futhatok:tornaterem,udvar,játszótér;itt csak járok:lépcső,ebédlő,folyosó
+v|Mikor van egy pillanatra mindkét lábad a levegőben?|futás közben;járás közben;ülés közben
+S|Rajt és megállás|Tudja, hogy jelre indulunk, és biztonságosan megállunk.|„Vigyázz, kész, rajt!” – csak a rajt szóra indulunk. A végén lassítunk, nem csapódunk a falnak.|Melyik szóra indulsz el?
+o|vigyázz;kész;rajt;futás;lassítás
+i|A rajt jel előtt elindulni nem ér+;Futás közben előre nézek+;A falnál kell hirtelen megállni-
+@t3
+S|Ugrunk, szökdelünk|Megkülönbözteti az egylábas és a páros lábas ugrást.|A gólya egy lábon ugrál, a béka két lábbal egyszerre. Te melyiket tudod?|Hányszor tudsz egy lábon ugrani?
+c|Hány lábbal?|egy lábon:gólya játék,ugróiskola egyes kockái;két lábbal:béka ugrás,zsákban futás
+v|Melyik állat ugrik két lábbal egyszerre?|béka;csiga;hal
+S|Puhán érkezünk|Tudja, hogy ugrás után behajlított térddel, halkan érkezünk.|A cica puhán ér földet: be is hajlítja a lábát. Ha te is így teszel, nem fáj a talpad.|Hogyan ér földet a cica?
+i|Behajlított térddel érkezem+;Nyújtott, merev lábbal érkezni jó-;Akkor jó az érkezés, ha halk+
+o|nekifutok;elrugaszkodom;repülök;puhán érkezem
+@t4
+S|Dobjunk célba!|Tudja, hogy dobás előtt a célra nézünk.|Peti a kosárra néz, aztán dob. Ha a felhőket nézi, a labda is arra megy!|Mire nézel, mielőtt dobsz?
+o|megfogom a labdát;a célra nézek;eldobom
+v|Mire nézek dobás előtt?|a célra;a cipőmre;a plafonra
+S|Vigyázunk egymásra|Csak oda dob, ahol nem áll senki.|Mielőtt dobok, megnézem: áll ott valaki? Ha igen, szólok, és várok.|Mit teszel, ha valaki a cél előtt áll?
+i|Csak akkor dobok, ha szabad a pálya+;Követ is dobhatok a többiek felé-;Dobás után megvárom, míg mindenki végez+
+c|Mivel dobhatok a tornateremben?|ezzel igen:babzsák,szivacslabda,gumilabda;ezzel nem:kő,cipő,kulacs
+@t5
+S|Egyensúlyozunk|Tudja, hogy a kinyújtott kar segít egyensúlyozni.|A kötéltáncos kitárja a karját. Próbáld ki te is egy vonalon!|Mit csinálsz a karoddal, ha billegsz?
+v|Mi segít az egyensúlyozásban?|kinyújtott kar;becsukott szem;gyors ugrálás
+i|A padon lassan lépkedek+;Előre nézek, nem a plafonra+;A padon lökdösődni jó játék-
+S|Függünk és támaszkodunk|Megkülönbözteti a függést és a támaszt.|A majom az ágon függ: a keze fent van. Fekvőtámaszban a kezünk a földön tart meg.|Hol tudsz függeszkedni a játszótéren?
+c|Mi ez?|függés, a kezem fent fogja:mászóka rúdja,bordásfal;támasz, a kezem lent tart:fekvőtámasz,maci járás
+v|Mit csinál a majom az ágon?|függ;kúszik;úszik
+@t6
+S|Labdázunk|Megkülönbözteti a gurítást, a dobást, a pattogtatást és a rúgást.|A labda gurul, repül vagy pattan. Az döntsd el te, hogyan játszol vele!|Mit csinálsz a legszívesebben a labdával?
+p|gurítás=a földön halad;dobás=a levegőben repül;pattogtatás=a földről visszajön;rúgás=a lábammal csinálom
+v|Mivel rúgunk?|lábbal;kézzel;fejjel
+S|Elkapom a labdát|Tudja, hogy elkapáskor a labdára nézünk, és két kézzel fogjuk.|Zsófi kosarat formál a kezéből, és végig a labdát nézi. Meg is van!|Hogyan tartod a kezed, ha labdát vársz?
+o|a labdára nézek;kinyújtom a két kezem;elkapom;magamhoz húzom
+i|Elkapáskor a labdát nézem+;Két kézzel könnyebb elkapni+;Becsukott szemmel a legjobb elkapni-
+@t7
+S|Szabályok a játékban|Tudja, hogy a játék szabályai mindenkire érvényesek.|Fogócskában, akit megfognak, az lesz a fogó. Ha mindenki betartja, jó a játék!|Melyik a kedvenc fogócskád?
+i|A szabály mindenkire érvényes+;Ha vesztek, abbahagyhatom és kiabálhatok-;A végén megköszönjük a játékot+
+v|Mit teszel, ha megfogtak a fogócskában?|én leszek a fogó;elbújok otthon;letagadom
+S|Népi játékok|Ismer néhány régi népi játékot.|A „Bújj, bújj, zöld ág” játékot a nagymamád is játszotta. Két gyerek kaput tart, a többi átbújik.|Játszottál már ilyet?
+p|Bújj, bújj, zöld ág=kapu alatt bújunk át;Adj, király, katonát=áttörjük a láncot;ugróiskola=kockákon ugrálunk
+v|Melyik játékhoz kell kapu a kezünkből?|Bújj, bújj, zöld ág;ugróiskola;bújócska
+@t8
+S|Birkózunk, de vigyázva|Tudja, hogy a küzdőjáték játék: nem fájunk egymásnak.|Két medvebocs dögönyözi egymást, de nem harapnak. Mi is így játsszuk: ha a másik azt mondja, stop, megállunk.|Mit teszel, ha a párod azt mondja: stop?
+i|A stop szóra rögtön megállok+;Ütni és rúgni szabad-;A játék előtt és után köszönünk egymásnak+
+v|Mit teszek, ha a társam azt mondja: stop?|azonnal megállok;jobban szorítom;nevetek és folytatom
+S|Húzunk, tolunk|Megkülönbözteti a húzást és a tolást.|Kötélhúzásnál magunk felé húzunk. A nehéz dobozt inkább toljuk.|Mit szoktál tolni?
+c|Húzás vagy tolás?|húzás:kötélhúzás,szánkó madzaggal;tolás:babakocsi,bevásárlókocsi
+v|Mit csinálunk kötélhúzáskor?|húzunk;tolunk;ugrunk
+@t9
+S|Mozgás a szabadban|Tudja, milyen ruha kell kint az évszakhoz.|Nyáron sapka és víz, télen meleg kabát. Így egész évben kint lehet játszani!|Mit szeretsz kint játszani?
+c|Mikor viseljük kint?|nyáron:napsapka,rövidnadrág;télen:sál,kesztyű
+i|Nyáron sok vizet iszom+;Erős napon árnyékban is játszhatunk+;Esőben papucsban a legjobb futni-
+S|Séta az erdőben|Tudja, hogyan viselkedünk a természetben.|Az erdőben halkan megyünk, így őzet is láthatunk. A szemetet hazavisszük.|Mit láttál már az erdőben?
+i|A szemetet hazaviszem+;Az ismeretlen bogyót megkóstolom-;Együtt maradok a többiekkel+
+v|Mit teszel az üres üdítős dobozzal az erdőben?|hazaviszem;eldobom a bokorba;elásom
+@t10
+S|Biztonság a víznél|Tudja, hogy csak felnőtt mellett megyünk vízbe.|A medence mellett sétálunk, mert a csempe csúszik. A vízbe csak akkor megyünk, ha a felnőtt szól.|Ki vigyáz rád a víznél?
+i|Csak felnőtt mellett megyek a vízbe+;A medence mellett futni jó-;Úszás előtt lezuhanyozom+
+v|Miért nem futunk a medence mellett?|mert csúszik a csempe;mert hideg a víz;mert nagy a zaj
+S|Barátkozunk a vízzel|Ismeri az első vízhez szoktató lépéseket.|Először csak a lábunk vizes, aztán buborékot fújunk, végül lebegünk, mint a csillag.|Szeretsz buborékot fújni a vízbe?
+o|beleteszem a lábam;leülök a sekély vízbe;buborékot fújok;lebegek segítséggel
+v|Melyik segít lebegni a kicsiknek?|úszódeszka;kő;cipő
+@t11
+S|Szép tartás|Tudja, hogy egyenes háttal ülünk és állunk.|Képzeld, hogy egy könyv van a fejeden. Ha görbén ülsz, leesik!|Hogyan ülsz most?
+c|Melyik jó a hátadnak?|jó neki:egyenes hát,talpak a földön;nem jó neki:görbe hát,egész nap ülés
+i|A hátizsákot két vállon hordom+;Görbén ülni egészséges-;Ülés után jó egyet nyújtózni+
+S|Erős láb, ügyes talp|Ismer egy-két lábtornát.|Szedj fel egy zsebkendőt a lábujjaddal! Vicces, és erősíti a talpad.|Sikerült felszedni?
+v|Melyik erősíti a talpad?|zsebkendő felszedése lábujjal;tévénézés;görbe ülés
+i|Mezítláb a füvön járni jó a talpnak+;A túl kicsi cipő jó a lábnak-;Lábujjhegyen járni is torna+
+#2
+@t0
+S|Miért melegítünk be?|Elmondja, hogy a bemelegítés megmozgatja és felkészíti a testünket.|Reggel a nyuszi is nyújtózik, mielőtt ugrál. Mi is így teszünk: előbb karkörzés, aztán futás!|Mit csinálsz először tornaórán?
+o|lassú járás;karkörzés és hajolgatás;futás és játék
+i|Bemelegítés után könnyebb mozogni+;A bemelegítés csak a felnőtteknek kell-;Lassan kezdjük a mozgást+
+S|Sorban állunk|Ismeri a sort, a kört és a párt.|Ha körben állunk, mindenki lát mindenkit. Ha sorban, egymás mögött vagyunk.|Hogyan álltok, amikor kört játszotok?
+p|sor=egymás mögött állunk;kör=mindenki befelé néz;pár=ketten vagyunk együtt
+v|Hogyan állunk, ha mindenki lát mindenkit?|körben;sorban;hátat fordítva
+@t1
+S|Kúszás és mászás|Megkülönbözteti a kúszást és a mászást.|A kígyó kúszik: a hasa a földön van. A maci mászik: a kezén és a talpán megy.|Mutasd meg: hogyan megy a maci?
+c|Hogyan mozog?|kúszik, a hasa a földön:kígyó,giliszta;négykézláb mászik:maci,kisbaba
+v|Melyik állat kúszik hason?|kígyó;kutya;ló
+S|Mászunk a bordásfalra|Tudja, hogy mászás közben erősen kapaszkodunk, és csak engedéllyel mászunk.|Kati a bordásfalon egyszerre csak egy kezét vagy egy lábát mozdítja. Így biztosan áll!|Mire figyelsz, amikor mászol?
+i|Mászás közben kapaszkodom+;A bordásfalról leugrani a tetejéről jó ötlet-;Megvárom, amíg az előttem lévő leér+
+o|kérek engedélyt;felmászom, közben kapaszkodom;lassan lemászom
+@t2
+S|Járunk és futunk|Megkülönbözteti a járást és a futást.|Járáskor az egyik lábad mindig a földön van. Futáskor egy pillanatra mindkettő a levegőben!|Mikor futsz a leggyorsabban?
+c|Hol szabad futni?|itt futhatok:tornaterem,udvar,játszótér;itt csak járok:lépcső,ebédlő,folyosó
+v|Mikor van egy pillanatra mindkét lábad a levegőben?|futás közben;járás közben;ülés közben
+S|Rajt és megállás|Tudja, hogy jelre indulunk, és biztonságosan megállunk.|„Vigyázz, kész, rajt!” – csak a rajt szóra indulunk. A végén lassítunk, nem csapódunk a falnak.|Melyik szóra indulsz el?
+o|vigyázz;kész;rajt;futás;lassítás
+i|A rajt jel előtt elindulni nem ér+;Futás közben előre nézek+;A falnál kell hirtelen megállni-
+@t3
+S|Ugrunk, szökdelünk|Megkülönbözteti az egylábas és a páros lábas ugrást.|A gólya egy lábon ugrál, a béka két lábbal egyszerre. Te melyiket tudod?|Hányszor tudsz egy lábon ugrani?
+c|Hány lábbal?|egy lábon:gólya játék,ugróiskola egyes kockái;két lábbal:béka ugrás,zsákban futás
+v|Melyik állat ugrik két lábbal egyszerre?|béka;csiga;hal
+S|Puhán érkezünk|Tudja, hogy ugrás után behajlított térddel, halkan érkezünk.|A cica puhán ér földet: be is hajlítja a lábát. Ha te is így teszel, nem fáj a talpad.|Hogyan ér földet a cica?
+i|Behajlított térddel érkezem+;Nyújtott, merev lábbal érkezni jó-;Akkor jó az érkezés, ha halk+
+o|nekifutok;elrugaszkodom;repülök;puhán érkezem
+@t4
+S|Dobjunk célba!|Tudja, hogy dobás előtt a célra nézünk.|Peti a kosárra néz, aztán dob. Ha a felhőket nézi, a labda is arra megy!|Mire nézel, mielőtt dobsz?
+o|megfogom a labdát;a célra nézek;eldobom
+v|Mire nézek dobás előtt?|a célra;a cipőmre;a plafonra
+S|Vigyázunk egymásra|Csak oda dob, ahol nem áll senki.|Mielőtt dobok, megnézem: áll ott valaki? Ha igen, szólok, és várok.|Mit teszel, ha valaki a cél előtt áll?
+i|Csak akkor dobok, ha szabad a pálya+;Követ is dobhatok a többiek felé-;Dobás után megvárom, míg mindenki végez+
+c|Mivel dobhatok a tornateremben?|ezzel igen:babzsák,szivacslabda,gumilabda;ezzel nem:kő,cipő,kulacs
+@t5
+S|Egyensúlyozunk|Tudja, hogy a kinyújtott kar segít egyensúlyozni.|A kötéltáncos kitárja a karját. Próbáld ki te is egy vonalon!|Mit csinálsz a karoddal, ha billegsz?
+v|Mi segít az egyensúlyozásban?|kinyújtott kar;becsukott szem;gyors ugrálás
+i|A padon lassan lépkedek+;Előre nézek, nem a plafonra+;A padon lökdösődni jó játék-
+S|Függünk és támaszkodunk|Megkülönbözteti a függést és a támaszt.|A majom az ágon függ: a keze fent van. Fekvőtámaszban a kezünk a földön tart meg.|Hol tudsz függeszkedni a játszótéren?
+c|Mi ez?|függés, a kezem fent fogja:mászóka rúdja,bordásfal;támasz, a kezem lent tart:fekvőtámasz,maci járás
+v|Mit csinál a majom az ágon?|függ;kúszik;úszik
+@t6
+S|Labdázunk|Megkülönbözteti a gurítást, a dobást, a pattogtatást és a rúgást.|A labda gurul, repül vagy pattan. Az döntsd el te, hogyan játszol vele!|Mit csinálsz a legszívesebben a labdával?
+p|gurítás=a földön halad;dobás=a levegőben repül;pattogtatás=a földről visszajön;rúgás=a lábammal csinálom
+v|Mivel rúgunk?|lábbal;kézzel;fejjel
+S|Elkapom a labdát|Tudja, hogy elkapáskor a labdára nézünk, és két kézzel fogjuk.|Zsófi kosarat formál a kezéből, és végig a labdát nézi. Meg is van!|Hogyan tartod a kezed, ha labdát vársz?
+o|a labdára nézek;kinyújtom a két kezem;elkapom;magamhoz húzom
+i|Elkapáskor a labdát nézem+;Két kézzel könnyebb elkapni+;Becsukott szemmel a legjobb elkapni-
+@t7
+S|Szabályok a játékban|Tudja, hogy a játék szabályai mindenkire érvényesek.|Fogócskában, akit megfognak, az lesz a fogó. Ha mindenki betartja, jó a játék!|Melyik a kedvenc fogócskád?
+i|A szabály mindenkire érvényes+;Ha vesztek, abbahagyhatom és kiabálhatok-;A végén megköszönjük a játékot+
+v|Mit teszel, ha megfogtak a fogócskában?|én leszek a fogó;elbújok otthon;letagadom
+S|Népi játékok|Ismer néhány régi népi játékot.|A „Bújj, bújj, zöld ág” játékot a nagymamád is játszotta. Két gyerek kaput tart, a többi átbújik.|Játszottál már ilyet?
+p|Bújj, bújj, zöld ág=kapu alatt bújunk át;Adj, király, katonát=áttörjük a láncot;ugróiskola=kockákon ugrálunk
+v|Melyik játékhoz kell kapu a kezünkből?|Bújj, bújj, zöld ág;ugróiskola;bújócska
+@t8
+S|Birkózunk, de vigyázva|Tudja, hogy a küzdőjáték játék: nem fájunk egymásnak.|Két medvebocs dögönyözi egymást, de nem harapnak. Mi is így játsszuk: ha a másik azt mondja, stop, megállunk.|Mit teszel, ha a párod azt mondja: stop?
+i|A stop szóra rögtön megállok+;Ütni és rúgni szabad-;A játék előtt és után köszönünk egymásnak+
+v|Mit teszek, ha a társam azt mondja: stop?|azonnal megállok;jobban szorítom;nevetek és folytatom
+S|Húzunk, tolunk|Megkülönbözteti a húzást és a tolást.|Kötélhúzásnál magunk felé húzunk. A nehéz dobozt inkább toljuk.|Mit szoktál tolni?
+c|Húzás vagy tolás?|húzás:kötélhúzás,szánkó madzaggal;tolás:babakocsi,bevásárlókocsi
+v|Mit csinálunk kötélhúzáskor?|húzunk;tolunk;ugrunk
+@t9
+S|Mozgás a szabadban|Tudja, milyen ruha kell kint az évszakhoz.|Nyáron sapka és víz, télen meleg kabát. Így egész évben kint lehet játszani!|Mit szeretsz kint játszani?
+c|Mikor viseljük kint?|nyáron:napsapka,rövidnadrág;télen:sál,kesztyű
+i|Nyáron sok vizet iszom+;Erős napon árnyékban is játszhatunk+;Esőben papucsban a legjobb futni-
+S|Séta az erdőben|Tudja, hogyan viselkedünk a természetben.|Az erdőben halkan megyünk, így őzet is láthatunk. A szemetet hazavisszük.|Mit láttál már az erdőben?
+i|A szemetet hazaviszem+;Az ismeretlen bogyót megkóstolom-;Együtt maradok a többiekkel+
+v|Mit teszel az üres üdítős dobozzal az erdőben?|hazaviszem;eldobom a bokorba;elásom
+@t10
+S|Biztonság a víznél|Tudja, hogy csak felnőtt mellett megyünk vízbe.|A medence mellett sétálunk, mert a csempe csúszik. A vízbe csak akkor megyünk, ha a felnőtt szól.|Ki vigyáz rád a víznél?
+i|Csak felnőtt mellett megyek a vízbe+;A medence mellett futni jó-;Úszás előtt lezuhanyozom+
+v|Miért nem futunk a medence mellett?|mert csúszik a csempe;mert hideg a víz;mert nagy a zaj
+S|Barátkozunk a vízzel|Ismeri az első vízhez szoktató lépéseket.|Először csak a lábunk vizes, aztán buborékot fújunk, végül lebegünk, mint a csillag.|Szeretsz buborékot fújni a vízbe?
+o|beleteszem a lábam;leülök a sekély vízbe;buborékot fújok;lebegek segítséggel
+v|Melyik segít lebegni a kicsiknek?|úszódeszka;kő;cipő
+@t11
+S|Szép tartás|Tudja, hogy egyenes háttal ülünk és állunk.|Képzeld, hogy egy könyv van a fejeden. Ha görbén ülsz, leesik!|Hogyan ülsz most?
+c|Melyik jó a hátadnak?|jó neki:egyenes hát,talpak a földön;nem jó neki:görbe hát,egész nap ülés
+i|A hátizsákot két vállon hordom+;Görbén ülni egészséges-;Ülés után jó egyet nyújtózni+
+S|Erős láb, ügyes talp|Ismer egy-két lábtornát.|Szedj fel egy zsebkendőt a lábujjaddal! Vicces, és erősíti a talpad.|Sikerült felszedni?
+v|Melyik erősíti a talpad?|zsebkendő felszedése lábujjal;tévénézés;görbe ülés
+i|Mezítláb a füvön járni jó a talpnak+;A túl kicsi cipő jó a lábnak-;Lábujjhegyen járni is torna+
+#3
+@t0
+S|A bemelegítés sorrendje|Sorba rakja a bemelegítés lépéseit, és megmondja, mire jó.|Az autó is lassan indul télen. A mi izmaink is: előbb lassú mozgás, aztán gyorsabb.|Mi történik a szíveddel futás közben?
+o|könnyű futás;fejkörzés és vállkörzés;törzshajlítás;lábkörzés és nyújtás
+i|Bemelegítés után ritkább a sérülés+;Rögtön teljes erőből kell futni-;A szív futáskor gyorsabban ver+
+S|Pihenünk is|Tudja, hogy a gyakorlás után lazítunk és nyújtunk.|Edzés után a focisták is nyújtanak. Lassú légzés, laza izmok: így holnap is jól esik majd mozogni.|Hogyan szoktál lazítani?
+v|Mit teszünk az óra legvégén?|lassan lélegzünk és nyújtunk;teljes erőből futunk;azonnal lefekszünk
+c|Melyik mikor jó?|bemelegítés:karkörzés,könnyű futás;levezetés:lassú nyújtás,mély légzés
+@t1
+S|Mászás biztonságosan|Tudja a hármas szabályt: két kéz és egy láb, vagy két láb és egy kéz mindig fog.|A hegymászó mindig három ponton kapaszkodik, és csak a negyediket mozdítja.|Hány ponton kapaszkodsz, ha egyszerre csak egy kezed mozdul?
+v|Mászás közben egyik kezedet elengeded. Hány pont tart még?|három;egy;négy
+i|Mindig csak egy kezemet vagy lábamat mozdítom+;Mászás közben ugrok át a másik kötélre-;Szőnyeg van alattam+
+S|Kötélmászás|Ismeri a mászókulcsot: a láb szorítja a kötelet.|Ha csak a kezed húz, hamar elfáradsz. Ha a lábad is szorít, sokkal könnyebb!|Mi segít a kezednek a kötélen?
+o|megfogom a kötelet;a lábammal rászorítok;a karommal feljebb húzom magam;kezet váltva lejövök
+v|Miért nem csúszunk le gyorsan a kötélen?|mert megégeti a tenyerünket;mert unalmas;mert hideg a kötél
+@t2
+S|Gyors futás és kitartó futás|Megkülönbözteti a vágtát és a hosszútávfutást.|A gepárd nagyon gyors, de hamar elfárad. A futóbajnok a hosszú távon beosztja az erejét.|Melyik megy neked jobban?
+c|Melyik milyen futás?|rövid és gyors:60 méter,váltófutás,fogócska;hosszú és egyenletes:kocogás,maraton
+v|Hogyan futsz, ha 10 percig kell futni?|egyenletesen, nem túl gyorsan;az elején teljes erőből;csukott szemmel
+S|A futás technikája|Tudja, mit csinál a kar, a tekintet és a láb futáskor.|A karod hajlítva előre-hátra jár, mint a gőzmozdony kerekén a rúd. A tekinteted előre néz.|Merre nézel futás közben?
+i|A karom hajlítva előre-hátra jár+;Futás közben a lábfejemet nézem-;Laza a vállam+
+p|kar=hajlítva előre-hátra jár;tekintet=előre néz;váll=laza
+@t3
+S|Távolugrás|Sorba rakja a távolugrás négy részét.|Nekifutás, elugrás, repülés, érkezés: négy rész, mint a négy ütem a dalban.|Melyik részt gyakorolnád?
+o|nekifutás;elugrás;repülés;érkezés
+v|Hány lábbal ugrunk el távolugrásnál?|egy lábbal;két lábbal;kézzel
+S|Ugrókötél|Tudja, mitől lesz ügyes az ugrókötelezés.|A kötelet a csuklód hajtja, és elég kicsit ugrani. Nem kell magasra!|Hányat tudsz ugrani hiba nélkül?
+i|A csuklóm hajtja a kötelet+;Minél magasabbra kell ugrani-;Lábujjhegyre érkezem+
+v|Mi fejlődik a legtöbbet ugrókötelezéskor?|az állóképesség;a hajunk;a látásunk
+@t4
+S|Egykezes felső dobás|Tudja, hogy jobbkezes dobónál a bal láb van elöl.|Ha jobb kézzel dobsz, a bal lábad lép előre. Így az egész tested segít.|Melyik kezeddel dobsz?
+v|Jobb kézzel dobsz. Melyik lábad van elöl?|a bal;a jobb;mindkettő
+o|oldalt állok a célnak;hátraviszem a kezem;átlépek az első lábamra;eldobom
+S|Hogyan ütünk?|Megkülönbözteti a dobást és az ütést.|A teniszező ütővel üt, a röplabdás a kezével. A labda nem marad a kezükben.|Játszottál már tollasozni?
+c|Dobás vagy ütés?|dobás:kosárlabda passz,célba dobás;ütés:tollaslabda,asztalitenisz
+i|Az ütőnek a tollaslabdában fontos szerepe van+;Ütés közben a labdát sokáig fogom-;Ütés előtt megnézem, hogy nem áll-e mellettem valaki+
+@t5
+S|Támaszok|Felismeri a mellső fekvőtámaszt és a guruló átfordulást.|Fekvőtámaszban a tested egyenes, mint a deszka. Guruláskor kicsi vagy, mint a labda.|Melyikhez kell erősebb kar?
+p|fekvőtámasz=egyenes test, mint a deszka;guruló átfordulás=összehúzott test, mint a labda;mérlegállás=egy lábon állok
+i|Guruláskor az államat a mellkasomhoz húzom+;Guruláskor a fejem tetejére támaszkodom-;Szőnyegen gyakorolunk+
+S|Segítségnyújtás|Tudja, hogy tornánál a társ segít és biztosít.|Amíg Marci a gerendán megy, Lili mellette halad, és nyújtja a kezét. Ez a biztosítás.|Kinek segítettél már tornaórán?
+v|Mit tesz az, aki biztosít?|mellette áll, és segít, ha billeg;megijeszti;elmegy inni
+i|A segítő végig figyel+;A gerendán lökdösődni jó-;Leszállás előtt megállok+
+@t6
+S|Pattogtatás és átadás|Megkülönbözteti a labdavezetést és az átadást.|Kosárlabdában pattogtatva haladunk. Ha a társad jobb helyen áll, add át neki!|Mikor adod át a labdát?
+p|labdavezetés=pattogtatva haladok;átadás=a társamnak dobom;kapura lövés=gólt szeretnék
+v|Kosárlabdában hogyan haladhatsz a labdával?|pattogtatva;a hónom alatt futva;rúgva
+S|Csapatjáték|Tudja, hogy a csapatban mindenkinek van dolga.|A kapus véd, a támadó gólt szeretne, a védő őrzi az ellenfelet. Egyik sem elég egyedül!|Te hol játszol szívesen?
+p|kapus=védi a kaput;támadó=gólt szeretne;védő=akadályozza az ellenfelet
+i|A jó csapattárs passzol+;Csak az a fontos, aki gólt lő-;Az ellenfélnek is gratulálunk+
+@t7
+S|Fair play|Megmondja, mit jelent a tisztességes játék.|Bence bevallja, hogy vonalra lépett. Veszített egy pontot, de mindenki megtapsolta. Ez a fair play!|Te is bevallanád?
+i|Bevallom, ha hibáztam+;Ha a bíró nem látta, letagadom-;Kezet fogunk a végén+
+v|Melyik a fair play?|segítek felállni az ellenfélnek;ellökök valakit;kinevetem a vesztest
+S|Játékok a nagyszüleink korából|Ismer több magyar népi játékot.|Métát, bigét és ipi-apacsot játszottak a falusi gyerekek. A métához bot kellett és labda.|Mit játszott a nagypapád?
+p|méta=bottal ütött labda, futás;ipi-apacs=bújócska;Adj, király, katonát=áttörjük a láncot
+v|Melyik játékhoz kell bot és labda?|méta;ipi-apacs;fogócska
+@t8
+S|Tisztelet a küzdőjátékban|Tudja, hogy a judo is meghajlással kezdődik és végződik.|A judósok meghajolnak egymásnak. Azt jelenti: tisztellek, és vigyázok rád.|Miért jó ez a szokás?
+o|meghajlás a küzdelem előtt;küzdelem a szabályok szerint;stop jelre megállás;meghajlás a végén
+v|Mit jelent a meghajlás a judóban?|tisztelem a társamat;fáj a hátam;vége a tanításnak
+S|Hogyan esünk jól?|Tudja, hogy esésnél gömbölyűre húzzuk magunkat.|A sündisznó összegömbölyödik. Ha elesel, te is húzd be az állad, és gurulj!|Mit húzol be, ha hátraesel?
+i|Hátraeséskor behúzom az állam+;Kinyújtott, merev karral jó megállítani az esést-;Az esést szőnyegen gyakoroljuk+
+v|Mire hasonlítasz, ha jól gurulsz?|labdára;deszkára;létrára
+@t9
+S|Túrázunk|Összeállítja, mi kell egy túrához.|Víz, enni való, esőkabát, térkép: ha ez megvan, nem érhet meglepetés.|Hová mennél túrázni?
+c|Mi kell a túrára?|kell:víz,esőkabát,kényelmes cipő;itthon marad:papucs,televízió
+v|Mit teszel, ha eltévedtél a csoporttól?|ott maradok, és hangosan szólok;egyedül elindulok valamerre;elbújok
+S|Mozgás minden évszakban|Párosítja az évszakot és a kinti sportot.|Télen szánkó, tavasszal bicikli, nyáron úszás, ősszel túra: egész évben van mit csinálni.|Melyik a kedvenced?
+p|tél=szánkózás;nyár=úszás a strandon;ősz=túrázás a színes erdőben
+i|Biciklizéskor sisakot veszek+;Hőségben délben jó a legtöbbet futni-;Sötétben fényvisszaadó mellény kell+
+@t10
+S|Az uszoda szabályai|Tudja az uszoda fő szabályait, és meg is indokolja őket.|Zuhany a medence előtt: így tiszta marad a víz. Futni nem szabad: csúszós a csempe.|Melyik szabályt tartod a legfontosabbnak?
+p|zuhanyozunk=hogy tiszta maradjon a víz;nem futunk=mert csúszik a csempe;nem lökünk senkit a vízbe=mert veszélyes
+i|Evés után rögtön hosszú távot úszom-;Szólok, ha valaki bajban van+;Csak ott ugrok, ahol szabad+
+S|Úszásnemek|Felismeri a gyorsúszást, a mellúszást és a hátúszást.|Hátúszáskor az eget nézed, mellúszáskor úgy rúgsz, mint a béka.|Melyiket próbáltad már?
+p|hátúszás=az eget nézem;mellúszás=a lábam úgy rúg, mint a béka;gyorsúszás=a karom felváltva előre nyúl
+v|Melyik úszásnál rúg a láb úgy, mint a békáé?|mellúszás;hátúszás;gyorsúszás
+@t11
+S|A gerincünk|Tudja, hogy a gerinc tart minket, és mi terheli meg.|A gerinc sok kis csontból áll, mint egy gyöngysor. A nehéz, félvállas táska elhúzza.|Hány vállon hordod a táskád?
+v|Hogyan jó hordani az iskolatáskát?|két vállon;egy vállon;kézben húzva a földön
+i|A gerinc sok kis csontból áll+;Óránként jó felállni és nyújtózni+;Minél nehezebb a táska, annál jobb-
+S|Gyakorlatok a jó tartásért|Ismer néhány hátat és hasat erősítő gyakorlatot.|A „szuperhős” gyakorlat: hason fekve felemeled a karod és a lábad. Számolj ötig!|Meddig bírod?
+c|Mit erősít?|a hátat:szuperhős hason fekve,törzsemelés hason fekve;a hasat:felülés,lábemelés háton fekve
+v|Hol fekszel a szuperhős gyakorlatnál?|hason;háton;oldalt a széken
+#4
+@t0
+S|A bemelegítés sorrendje|Sorba rakja a bemelegítés lépéseit, és megmondja, mire jó.|Az autó is lassan indul télen. A mi izmaink is: előbb lassú mozgás, aztán gyorsabb.|Mi történik a szíveddel futás közben?
+o|könnyű futás;fejkörzés és vállkörzés;törzshajlítás;lábkörzés és nyújtás
+i|Bemelegítés után ritkább a sérülés+;Rögtön teljes erőből kell futni-;A szív futáskor gyorsabban ver+
+S|Pihenünk is|Tudja, hogy a gyakorlás után lazítunk és nyújtunk.|Edzés után a focisták is nyújtanak. Lassú légzés, laza izmok: így holnap is jól esik majd mozogni.|Hogyan szoktál lazítani?
+v|Mit teszünk az óra legvégén?|lassan lélegzünk és nyújtunk;teljes erőből futunk;azonnal lefekszünk
+c|Melyik mikor jó?|bemelegítés:karkörzés,könnyű futás;levezetés:lassú nyújtás,mély légzés
+@t1
+S|Mászás biztonságosan|Tudja a hármas szabályt: két kéz és egy láb, vagy két láb és egy kéz mindig fog.|A hegymászó mindig három ponton kapaszkodik, és csak a negyediket mozdítja.|Hány ponton kapaszkodsz, ha egyszerre csak egy kezed mozdul?
+v|Mászás közben egyik kezedet elengeded. Hány pont tart még?|három;egy;négy
+i|Mindig csak egy kezemet vagy lábamat mozdítom+;Mászás közben ugrok át a másik kötélre-;Szőnyeg van alattam+
+S|Kötélmászás|Ismeri a mászókulcsot: a láb szorítja a kötelet.|Ha csak a kezed húz, hamar elfáradsz. Ha a lábad is szorít, sokkal könnyebb!|Mi segít a kezednek a kötélen?
+o|megfogom a kötelet;a lábammal rászorítok;a karommal feljebb húzom magam;kezet váltva lejövök
+v|Miért nem csúszunk le gyorsan a kötélen?|mert megégeti a tenyerünket;mert unalmas;mert hideg a kötél
+@t2
+S|Gyors futás és kitartó futás|Megkülönbözteti a vágtát és a hosszútávfutást.|A gepárd nagyon gyors, de hamar elfárad. A futóbajnok a hosszú távon beosztja az erejét.|Melyik megy neked jobban?
+c|Melyik milyen futás?|rövid és gyors:60 méter,váltófutás,fogócska;hosszú és egyenletes:kocogás,maraton
+v|Hogyan futsz, ha 10 percig kell futni?|egyenletesen, nem túl gyorsan;az elején teljes erőből;csukott szemmel
+S|A futás technikája|Tudja, mit csinál a kar, a tekintet és a láb futáskor.|A karod hajlítva előre-hátra jár, mint a gőzmozdony kerekén a rúd. A tekinteted előre néz.|Merre nézel futás közben?
+i|A karom hajlítva előre-hátra jár+;Futás közben a lábfejemet nézem-;Laza a vállam+
+p|kar=hajlítva előre-hátra jár;tekintet=előre néz;váll=laza
+@t3
+S|Távolugrás|Sorba rakja a távolugrás négy részét.|Nekifutás, elugrás, repülés, érkezés: négy rész, mint a négy ütem a dalban.|Melyik részt gyakorolnád?
+o|nekifutás;elugrás;repülés;érkezés
+v|Hány lábbal ugrunk el távolugrásnál?|egy lábbal;két lábbal;kézzel
+S|Ugrókötél|Tudja, mitől lesz ügyes az ugrókötelezés.|A kötelet a csuklód hajtja, és elég kicsit ugrani. Nem kell magasra!|Hányat tudsz ugrani hiba nélkül?
+i|A csuklóm hajtja a kötelet+;Minél magasabbra kell ugrani-;Lábujjhegyre érkezem+
+v|Mi fejlődik a legtöbbet ugrókötelezéskor?|az állóképesség;a hajunk;a látásunk
+@t4
+S|Egykezes felső dobás|Tudja, hogy jobbkezes dobónál a bal láb van elöl.|Ha jobb kézzel dobsz, a bal lábad lép előre. Így az egész tested segít.|Melyik kezeddel dobsz?
+v|Jobb kézzel dobsz. Melyik lábad van elöl?|a bal;a jobb;mindkettő
+o|oldalt állok a célnak;hátraviszem a kezem;átlépek az első lábamra;eldobom
+S|Hogyan ütünk?|Megkülönbözteti a dobást és az ütést.|A teniszező ütővel üt, a röplabdás a kezével. A labda nem marad a kezükben.|Játszottál már tollasozni?
+c|Dobás vagy ütés?|dobás:kosárlabda passz,célba dobás;ütés:tollaslabda,asztalitenisz
+i|Az ütőnek a tollaslabdában fontos szerepe van+;Ütés közben a labdát sokáig fogom-;Ütés előtt megnézem, hogy nem áll-e mellettem valaki+
+@t5
+S|Támaszok|Felismeri a mellső fekvőtámaszt és a guruló átfordulást.|Fekvőtámaszban a tested egyenes, mint a deszka. Guruláskor kicsi vagy, mint a labda.|Melyikhez kell erősebb kar?
+p|fekvőtámasz=egyenes test, mint a deszka;guruló átfordulás=összehúzott test, mint a labda;mérlegállás=egy lábon állok
+i|Guruláskor az államat a mellkasomhoz húzom+;Guruláskor a fejem tetejére támaszkodom-;Szőnyegen gyakorolunk+
+S|Segítségnyújtás|Tudja, hogy tornánál a társ segít és biztosít.|Amíg Marci a gerendán megy, Lili mellette halad, és nyújtja a kezét. Ez a biztosítás.|Kinek segítettél már tornaórán?
+v|Mit tesz az, aki biztosít?|mellette áll, és segít, ha billeg;megijeszti;elmegy inni
+i|A segítő végig figyel+;A gerendán lökdösődni jó-;Leszállás előtt megállok+
+@t6
+S|Pattogtatás és átadás|Megkülönbözteti a labdavezetést és az átadást.|Kosárlabdában pattogtatva haladunk. Ha a társad jobb helyen áll, add át neki!|Mikor adod át a labdát?
+p|labdavezetés=pattogtatva haladok;átadás=a társamnak dobom;kapura lövés=gólt szeretnék
+v|Kosárlabdában hogyan haladhatsz a labdával?|pattogtatva;a hónom alatt futva;rúgva
+S|Csapatjáték|Tudja, hogy a csapatban mindenkinek van dolga.|A kapus véd, a támadó gólt szeretne, a védő őrzi az ellenfelet. Egyik sem elég egyedül!|Te hol játszol szívesen?
+p|kapus=védi a kaput;támadó=gólt szeretne;védő=akadályozza az ellenfelet
+i|A jó csapattárs passzol+;Csak az a fontos, aki gólt lő-;Az ellenfélnek is gratulálunk+
+@t7
+S|Fair play|Megmondja, mit jelent a tisztességes játék.|Bence bevallja, hogy vonalra lépett. Veszített egy pontot, de mindenki megtapsolta. Ez a fair play!|Te is bevallanád?
+i|Bevallom, ha hibáztam+;Ha a bíró nem látta, letagadom-;Kezet fogunk a végén+
+v|Melyik a fair play?|segítek felállni az ellenfélnek;ellökök valakit;kinevetem a vesztest
+S|Játékok a nagyszüleink korából|Ismer több magyar népi játékot.|Métát, bigét és ipi-apacsot játszottak a falusi gyerekek. A métához bot kellett és labda.|Mit játszott a nagypapád?
+p|méta=bottal ütött labda, futás;ipi-apacs=bújócska;Adj, király, katonát=áttörjük a láncot
+v|Melyik játékhoz kell bot és labda?|méta;ipi-apacs;fogócska
+@t8
+S|Tisztelet a küzdőjátékban|Tudja, hogy a judo is meghajlással kezdődik és végződik.|A judósok meghajolnak egymásnak. Azt jelenti: tisztellek, és vigyázok rád.|Miért jó ez a szokás?
+o|meghajlás a küzdelem előtt;küzdelem a szabályok szerint;stop jelre megállás;meghajlás a végén
+v|Mit jelent a meghajlás a judóban?|tisztelem a társamat;fáj a hátam;vége a tanításnak
+S|Hogyan esünk jól?|Tudja, hogy esésnél gömbölyűre húzzuk magunkat.|A sündisznó összegömbölyödik. Ha elesel, te is húzd be az állad, és gurulj!|Mit húzol be, ha hátraesel?
+i|Hátraeséskor behúzom az állam+;Kinyújtott, merev karral jó megállítani az esést-;Az esést szőnyegen gyakoroljuk+
+v|Mire hasonlítasz, ha jól gurulsz?|labdára;deszkára;létrára
+@t9
+S|Túrázunk|Összeállítja, mi kell egy túrához.|Víz, enni való, esőkabát, térkép: ha ez megvan, nem érhet meglepetés.|Hová mennél túrázni?
+c|Mi kell a túrára?|kell:víz,esőkabát,kényelmes cipő;itthon marad:papucs,televízió
+v|Mit teszel, ha eltévedtél a csoporttól?|ott maradok, és hangosan szólok;egyedül elindulok valamerre;elbújok
+S|Mozgás minden évszakban|Párosítja az évszakot és a kinti sportot.|Télen szánkó, tavasszal bicikli, nyáron úszás, ősszel túra: egész évben van mit csinálni.|Melyik a kedvenced?
+p|tél=szánkózás;nyár=úszás a strandon;ősz=túrázás a színes erdőben
+i|Biciklizéskor sisakot veszek+;Hőségben délben jó a legtöbbet futni-;Sötétben fényvisszaadó mellény kell+
+@t10
+S|Az uszoda szabályai|Tudja az uszoda fő szabályait, és meg is indokolja őket.|Zuhany a medence előtt: így tiszta marad a víz. Futni nem szabad: csúszós a csempe.|Melyik szabályt tartod a legfontosabbnak?
+p|zuhanyozunk=hogy tiszta maradjon a víz;nem futunk=mert csúszik a csempe;nem lökünk senkit a vízbe=mert veszélyes
+i|Evés után rögtön hosszú távot úszom-;Szólok, ha valaki bajban van+;Csak ott ugrok, ahol szabad+
+S|Úszásnemek|Felismeri a gyorsúszást, a mellúszást és a hátúszást.|Hátúszáskor az eget nézed, mellúszáskor úgy rúgsz, mint a béka.|Melyiket próbáltad már?
+p|hátúszás=az eget nézem;mellúszás=a lábam úgy rúg, mint a béka;gyorsúszás=a karom felváltva előre nyúl
+v|Melyik úszásnál rúg a láb úgy, mint a békáé?|mellúszás;hátúszás;gyorsúszás
+@t11
+S|A gerincünk|Tudja, hogy a gerinc tart minket, és mi terheli meg.|A gerinc sok kis csontból áll, mint egy gyöngysor. A nehéz, félvállas táska elhúzza.|Hány vállon hordod a táskád?
+v|Hogyan jó hordani az iskolatáskát?|két vállon;egy vállon;kézben húzva a földön
+i|A gerinc sok kis csontból áll+;Óránként jó felállni és nyújtózni+;Minél nehezebb a táska, annál jobb-
+S|Gyakorlatok a jó tartásért|Ismer néhány hátat és hasat erősítő gyakorlatot.|A „szuperhős” gyakorlat: hason fekve felemeled a karod és a lábad. Számolj ötig!|Meddig bírod?
+c|Mit erősít?|a hátat:szuperhős hason fekve,törzsemelés hason fekve;a hasat:felülés,lábemelés háton fekve
+v|Hol fekszel a szuperhős gyakorlatnál?|hason;háton;oldalt a széken

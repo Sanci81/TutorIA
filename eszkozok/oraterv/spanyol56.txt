@@ -1,0 +1,204 @@
+#5
+@t0
+S|Soy, eres, es|Hiánytalanul ragozza a ser igét.|yo soy, tú eres, él/ella es, nosotros somos, vosotros sois, ellos son. „Somos de Hungría.” (Magyarországról jöttünk.)|„Nosotros ___ de Hungría.”
+ragozas|ige: „ser”, sorok: [[„yo”,„soy”],[„tú”,„eres”],[„él / ella”,„es”],[„nosotros”,„somos”],[„vosotros”,„sois”],[„ellos”,„son”]]
+v|„Nosotros ___ de Hungría.”|somos;son;soy
+S|Quién, cómo, dónde, de dónde, qué|Kiválasztja a megfelelő kérdőszót.|„¿Cómo te llamas?” „¿Dónde vives?” „¿De dónde eres?” – „Soy de Hungría.” A kérdőszón mindig ékezet van.|„¿___ vives?” – „En Pécs.”
+p|¿Quién?=Ki?;¿Dónde?=Hol?;¿De dónde?=Honnan?;¿Cómo?=Hogyan?
+v|„¿___ eres?” – „Soy de Hungría.”|De dónde;Dónde;Quién
+S|Me presento|Négy mondatban bemutatkozik.|„Me llamo Nóra. Soy de Hungría. Vivo en Győr. Hablo húngaro y español.” el país, la ciudad: a főnév hímnemű (el) vagy nőnemű (la).|¡Preséntate! Mondj két mondatot magadról!
+o|¡Hola! Me llamo Nóra.;Soy de Hungría.;Vivo en Győr.;Hablo húngaro y español.
+b|A: ¿Cómo te llamas? – B: Me llamo Pedro. (jó) / Vivo en Madrid. / Tengo doce años.
+c|el vagy la?|el:país,idioma,nombre;la:ciudad,dirección,calle
+@t1
+S|Padres, tía, primo|Megnevezi a rokonait.|los padres szülők, el abuelo nagyapa, la tía nagynéni, el primo unokatestvér, los hijos valakinek a gyerekei, casado házas.|Mit jelent: „los padres”?
+p|los padres=szülők;la tía=nagynéni;el primo=unokatestvér;los hijos=valakinek a gyerekei
+c|Férfi vagy nő?|férfi:el abuelo,el tío,el primo;nő:la hermana,la tía,la abuela
+S|Tengo, tienes, tiene|Ragozza a tener igét, és elmondja, hány testvére van.|yo tengo, tú tienes, él/ella tiene, nosotros tenemos, vosotros tenéis, ellos tienen. „Tengo dos hermanos.”|„Ana ___ un primo.”
+ragozas|ige: „tener”, sorok: [[„yo”,„tengo”],[„tú”,„tienes”],[„él / ella”,„tiene”],[„nosotros”,„tenemos”],[„vosotros”,„tenéis”],[„ellos”,„tienen”]]
+v|„Mis padres ___ dos hijos.”|tienen;tiene;tengo
+S|Mi, tu, su, nuestro|Birtokos melléknevet használ, és egyezteti a melléknevet.|„Su hermana es alta.” (a lánytestvére magas) „Mis hermanos son altos.” alto – alta – altos – altas. nuestro = a mi …-unk.|„Mis hermanas son ___ (alto).”
+p|én=mi;te=tu;ő=su;mi (többen)=nuestro
+v|„Mis hermanas son ___.” (magasak)|altas;altos;alta
+hibavadasz|szöveg: „Mi hermana es alto y mis primos son simpático.”, hibák: [[„alto”,„alta”],[„simpático”,„simpáticos”]]
+@t2
+S|De veinte a cien|Elszámol százig.|21 veintiuno, 30 treinta, 31 treinta y uno, 45 cuarenta y cinco, 100 cien. Harminc fölött „y” köti össze a két számot.|Hogy van spanyolul a 43?
+v|43 spanyolul:|cuarenta y tres;treinta y cuatro;tres y cuarenta
+p|21=veintiuno;30=treinta;35=treinta y cinco;100=cien
+S|El tres de mayo|Megmondja a dátumot.|„Hoy es el tres de mayo.” (Ma május 3. van.) Tőszámnév + de + hónap, kisbetűvel. Elseje: „el uno” vagy „el primero de mayo”.|Hogy mondod: július 10-én?
+v|„július 10-én” spanyolul:|el diez de julio;el julio diez;diez en julio
+e|Mi cumpleaños;es;el diez;de;julio.
+S|¿Cuándo es tu cumpleaños?|Megkérdezi és megmondja a születésnapot és a kort.|„¿Cuándo es tu cumpleaños?” – „El cinco de enero.” „Tengo once años.” A kort a tener igével mondjuk.|¿Cuándo es tu cumpleaños?
+b|A: ¿Cuándo es tu cumpleaños? – B: El diez de julio. (jó) / Tengo diez julio. / En Budapest.
+v|„Tizenegy éves vagyok.”|Tengo once años.;Soy once años.;Estoy once años.
+@t3
+S|Un, una, unos, unas|Kiválasztja a határozatlan névelőt.|un cuaderno, una pizarra; több: unos cuadernos, unas mesas (néhány asztal).|„___ sillas” (néhány szék)
+c|un, una, unos vagy unas?|un:cuaderno,horario;una:pizarra,nota;unos:libros,lápices;unas:mesas,sillas
+v|„Hay ___ libros en la mesa.”|unos;un;unas
+S|-ar, -er, -ir|Ragozza a szabályos igéket.|hablar: hablo, hablas, habla; comer: como, comes, come; vivir: vivo, vives, vive. nosotros: hablamos, comemos, vivimos.|„Nosotros ___ (vivir) en Pécs.”
+ragozas|ige: „hablar”, sorok: [[„yo”,„hablo”],[„tú”,„hablas”],[„él / ella”,„habla”],[„nosotros”,„hablamos”],[„vosotros”,„habláis”],[„ellos”,„hablan”]]
+v|„Nosotros ___ en Pécs.” (lakunk)|vivimos;viven;vivo
+S|Mi horario|Beszél az órarendjéről.|„El lunes hay mates y música. Mi asignatura favorita es el arte. La historia es difícil.” (nehéz)|¿Cuál es tu asignatura favorita?
+b|A: ¿Cuál es tu asignatura favorita? – B: Mi asignatura favorita es la música. (jó) / A las ocho. / El profesor es alto.
+p|la asignatura=tantárgy;el horario=órarend;el recreo=szünet;difícil=nehéz
+@t4
+S|Armario, sofá, ventana|Megnevezi a lakás részeit és a bútorokat.|la habitación szoba, el armario szekrény, el sofá kanapé, la ventana ablak, cómodo kényelmes.|Mit jelent: „el armario”?
+p|el armario=szekrény;el sofá=kanapé;la ventana=ablak;cómodo=kényelmes
+szokital|szó: armario, kérdés: Ebben tartod a ruháidat, ajtaja és fiókja is van.
+S|¿Hay o está?|Megkülönbözteti a hay és az está használatát.|Van valami: „Hay un gato en el jardín.” (Van egy macska a kertben.) Hol van az az ismert dolog: „El gato está en el jardín.” (A macska a kertben van.)|„¿Dónde ___ el libro?”
+c|hay vagy está?|hay:… una mesa aquí,… dos sillas;está:El libro … en la mesa,¿Dónde … el gato?
+v|„El sofá ___ al lado de la ventana.”|está;hay;es
+S|Encima de, debajo de, al lado de|Megmondja, mi hol van a szobájában.|encima de rajta, debajo de alatta, al lado de mellette. „La lámpara está encima de la mesa.” (A lámpa az asztalon van.)|¿Dónde está tu cama?
+p|encima de=rajta;debajo de=alatta;al lado de=mellette;en=benne
+szovegertes|mondatok: „Mi casa es pequeña, pero cómoda.” „En mi habitación hay un armario blanco.” „La cama está debajo de la ventana.”; kérdés: „¿Dónde está la cama?”
+@t5
+S|Me gusta – me gustan|Egy dolognál gusta, több dolognál gustan.|„Me gusta el queso.” (Szeretem a sajtot.) „Me gustan las manzanas.” (Szeretem az almát – több darab.)|„Me ___ las verduras.”
+c|gusta vagy gustan?|Me gusta …:el pan,la fruta,cocinar;Me gustan …:las manzanas,los huevos,las verduras
+v|„Me ___ los plátanos.”|gustan;gusta;gusto
+S|Mucho, poco, nada|Mennyiséget mond és tagad.|„Como mucha fruta.” (Sok gyümölcsöt eszem.) „un poco de queso” (egy kevés sajt) „No quiero nada.” (Nem kérek semmit.)|Hogy mondod: egy kevés kenyér?
+p|mucho=sok;poco=kevés;un poco de=egy kevés;nada=semmi
+v|„No quiero ___, gracias.” (semmit)|nada;mucho;pan
+S|En el restaurante|Rendel az étteremben.|„Quiero la sopa, por favor.” – „¿Y para beber?” (És inni?) – „Un zumo.” – „La cuenta, por favor.” (A számlát kérem!)|Rendelj egy levest spanyolul!
+o|¡Buenas tardes! ¿Qué quiere tomar?;Quiero la sopa, por favor.;¿Y para beber?;Un zumo de naranja. Y la cuenta, por favor.
+b|A: ¿Qué quiere para beber? – B: Un vaso de agua, por favor. (jó) / Tengo doce sopas. / Soy agua.
+@t6
+S|Salvaje, peligroso, granja|Megnevezi az állatokat, és egy szóval jellemzi őket.|la granja tanya, dar de comer etetni, peligroso veszélyes, salvaje vad, el pelo szőr.|Mit jelent: „peligroso”?
+p|la granja=tanya;peligroso=veszélyes;salvaje=vad;dar de comer=etetni
+i|El león es un animal salvaje.+;El caballo es un pájaro.-;El gato tiene pelo.+
+S|Dos perros blancos|Egyezteti a melléknevet, és képzi a többes számot.|un perro blanco – una gata blanca – dos perros blancos. Mássalhangzó után -es: el animal – los animales.|Mi az „el animal” többes száma?
+p|el perro=los perros;el animal=los animales;el pez=los peces;el ratón=los ratones
+v|„Tengo dos gatas ___.” (fehérek)|blancas;blancos;blanca
+S|Puede correr|A poder igével elmondja, mit tud egy állat.|puedo, puedes, puede. „Mi perro puede correr muy rápido.” (Nagyon gyorsan tud futni.)|¿Qué puede hacer un pájaro?
+e|Mi perro;puede;correr;muy rápido.
+v|„Un pez ___ nadar.”|puede;puedo;pueden
+@t7
+S|Abrigo, camiseta, rubio, alto|Megnevezi a ruhákat és a külsőt leíró szavakat.|el abrigo kabát, la camiseta póló, los pantalones nadrág, rubio szőke, alto magas, bajo alacsony.|Mit jelent: „el abrigo”?
+p|el abrigo=kabát;la camiseta=póló;los zapatos=cipő;rubio=szőke
+v|„Mi hermano no es bajo, es ___.”|alto;rubio;rojo
+S|Una camiseta roja, unos zapatos rojos|Egyezteti a színeket.|rojo – roja – rojos – rojas. A verde és az azul csak többes számban változik: verdes, azules.|„unos pantalones ___ (negro)”
+c|Melyik alak illik oda?|rojo:un abrigo …,un vestido …;roja:una camiseta …,una gorra …;rojos:unos zapatos …,unos pantalones …
+v|„Llevo unos zapatos ___.” (kék)|azules;azul;azulos
+S|Es alto y lleva…|Leír valakit a ser, tener és llevar igével.|„Mi hermana es rubia. Tiene los ojos verdes. Lleva un abrigo azul.” Pillanatnyi állapot: „Hoy está contenta.” (Ma jókedvű.)|¿Cómo es tu mejor amigo?
+v|„Mi hermana ___ rubia y alta.”|es;está;lleva
+szovegertes|mondatok: „Mi hermano es alto y rubio.” „Hoy lleva una camiseta azul.” „Sus zapatos son nuevos.”; kérdés: „¿De qué color es la camiseta?”
+@t8
+S|Es la una, son las tres y media|Megmondja az időt.|1:00 es la una, 3:00 son las tres, 3:15 son las tres y cuarto, 3:30 son las tres y media, 3:45 son las cuatro menos cuarto.|¿Qué hora es? 4:30
+p|3:00=Son las tres.;3:15=Son las tres y cuarto.;3:30=Son las tres y media.;3:45=Son las cuatro menos cuarto.
+v|4:30 =|Son las cuatro y media.;Son las cinco y media.;Son las cuatro y cuarto.
+S|Empiezo a las ocho|Ragozza a tőhangváltós empezar igét, és megmondja, mikor kezdődik valami.|„¿A qué hora empieza la clase?” – „A las ocho.” (Nyolckor.) empiezo, empiezas, empieza, de: empezamos.|„La película ___ a las seis.”
+ragozas|ige: „empezar”, sorok: [[„yo”,„empiezo”],[„tú”,„empiezas”],[„él / ella”,„empieza”],[„nosotros”,„empezamos”]]
+v|„La película ___ a las seis.”|empieza;empeza;empiezo
+S|Siempre, a veces, nunca|Megmondja, milyen gyakran csinál valamit.|siempre mindig, a veces néha, nunca soha. „Siempre me levanto a las siete.” „Nunca llego tarde.” (Soha nem kések el.)|¿Qué haces siempre por la mañana?
+o|nunca;a veces;siempre
+e|Siempre;desayuno;a las;siete y media.
+@t9
+S|Jugar al fútbol, hacer deporte|Megkülönbözteti a jugar a és a hacer igét a sportoknál.|jugar al fútbol, al tenis (labdajáték); hacer deporte (sportolni), hacer natación (úszni járni). juego, juegas, juega.|„Yo ___ al fútbol.”
+c|jugar vagy hacer?|jugar:al fútbol,al baloncesto;hacer:deporte,natación
+v|„Mi hermana ___ al tenis.”|juega;hace;juego
+S|Me gusta leer|Elmondja, mit szeret csinálni.|„Me gusta montar en bici.” „¿Te gusta nadar?” – „Sí, pero me gusta más leer.” (jobban szeretek olvasni)|¿Qué te gusta hacer?
+e|Me;gusta;coleccionar;sellos.
+v|„Szeretek úszni.”|Me gusta nadar.;Me gusta nado.;Yo gusto nadar.
+S|¿Quedamos?|Meghívást fogad el vagy utasít vissza.|„¿Quedamos el sábado?” (Találkozunk szombaton?) – „¡Vale! ¿A qué hora?” / „Lo siento, no puedo.” (Sajnálom, nem érek rá.)|Hívd a barátodat moziba!
+b|A: ¿Quieres ir al cine el sábado? – B: ¡Vale! ¿A qué hora quedamos? (jó) / El cine es sábado. / Tengo dos cines.
+c|Elfogadja vagy visszautasítja?|elfogadja:¡Vale!,¡Claro que sí!;visszautasítja:Lo siento, no puedo.,Hoy no tengo tiempo.
+#6
+@t0
+S|He hablado, has comido|Képzi a közelmúltat: haber + befejezett igenév.|he, has, ha, hemos, habéis, han + hablado, comido, vivido. „Hoy he comido pizza.” (Ma pizzát ettem.)|„Hoy ___ hablado con Ana.” (yo)
+ragozas|ige: „haber (segédige)”, sorok: [[„yo”,„he”],[„tú”,„has”],[„él / ella”,„ha”],[„nosotros”,„hemos”],[„vosotros”,„habéis”],[„ellos”,„han”]]
+v|„Hoy ___ comido pizza.” (yo)|he;ha;has
+S|Hecho, visto, escrito|Ismeri a rendhagyó igeneveket.|hacer → hecho, ver → visto, escribir → escrito, volver → vuelto.|Mi a „ver” befejezett igeneve?
+p|hacer=hecho;ver=visto;escribir=escrito;volver=vuelto
+hibavadasz|szöveg: „Hoy he escribido una carta y he hacido los deberes.”, hibák: [[„escribido”,„escrito”],[„hacido”,„hecho”]]
+S|Ya, todavía no|Megmondja, mi van kész és mi nincs.|„¿Ya has hecho los deberes?” (Megírtad már a leckét?) – „Sí, ya.” / „No, todavía no.” (Még nem.)|¿Qué has hecho hoy?
+b|A: ¿Ya has hecho los deberes? – B: No, todavía no. (jó) / Sí, mañana. / Los deberes son azules.
+e|Esta semana;he;visto;una película.
+@t1
+S|Me ducho, te duchas, se ducha|Ragozza a visszaható igéket.|me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan.|„Nosotros ___ levantamos a las siete.”
+ragozas|ige: „levantarse”, sorok: [[„yo”,„me levanto”],[„tú”,„te levantas”],[„él / ella”,„se levanta”],[„nosotros”,„nos levantamos”],[„ellos”,„se levantan”]]
+v|„Mi hermano ___ ducha por la noche.”|se;me;te
+S|Voy a ducharme|Jó helyre teszi a névmást a főnévi igenévnél.|„Voy a ducharme.” = „Me voy a duchar.” (Mindjárt zuhanyozom.) Mindkettő helyes.|„Voy a ___.” (yo, levantarse)
+v|„Voy a ___ temprano.” (yo, levantarse)|levantarme;levantarse;me levantar
+p|despertarse=felébredni;vestirse=felöltözni;peinarse=fésülködni;acostarse=lefeküdni
+S|Primero, luego, después|Részletesen leírja a reggelét.|„Primero me despierto, luego me ducho y después desayuno.” (Először…, aztán…, azután…)|¿Qué haces por la mañana?
+o|Primero me despierto.;Luego me levanto y me ducho.;Después me visto.;Por último voy al colegio.
+e|Después;me;acuesto;temprano.
+@t2
+S|e → ie: quiero, prefiero|Ragozza az e-ből ie-re váltó igéket.|querer: quiero, quieres, quiere, queremos, queréis, quieren. A nosotros és a vosotros alakban nincs váltás.|„Nosotros ___ (querer) jugar.”
+ragozas|ige: „querer”, sorok: [[„yo”,„quiero”],[„tú”,„quieres”],[„él / ella”,„quiere”],[„nosotros”,„queremos”],[„ellos”,„quieren”]]
+v|„Nosotros ___ jugar.”|queremos;quieremos;quieren
+S|o → ue: puedo, duermo|Ragozza az o-ból ue-re váltó igéket.|poder: puedo, puedes, puede, podemos; dormir: duermo, dormimos; volver: vuelvo, volvemos.|„Yo ___ (dormir) ocho horas.”
+p|poder=puedo;dormir=duermo;volver=vuelvo;empezar=empiezo
+c|Van tőhangváltás?|van:puedo,duermo,prefiero;nincs:podemos,dormimos,preferimos
+S|Tengo que, hay que|Megkülönbözteti a saját kötelességet és az általános szabályt.|Nekem kell: „Tengo que estudiar.” Mindenkinek kell: „Hay que escuchar.” (Figyelni kell.)|¿Qué hay que hacer en clase?
+c|Saját kötelesség vagy általános szabály?|saját:Tengo que estudiar hoy.,Tienes que llamar a Ana.;szabály:Hay que respetar las reglas.,Hay que levantar la mano.
+e|Hoy;tengo;que;estudiar;mates.
+@t3
+S|Cabeza, estómago, garganta, pierna|Megnevezi a testrészeket és a betegség szavait.|la cabeza fej, el estómago gyomor, la garganta torok, la pierna láb, el dolor fájdalom, sano egészséges, enfermo beteg.|Mit jelent: „la garganta”?
+p|el estómago=gyomor;la garganta=torok;la pierna=láb;sano=egészséges
+v|A „sano” ellentéte:|enfermo;alto;rápido
+S|Me duele la cabeza|A doler igével elmondja, mije fáj.|„Me duele la cabeza.” (Fáj a fejem.) „Me duelen las piernas.” (Fájnak a lábaim.) Úgy működik, mint a me gusta – me gustan.|„Me ___ los ojos.”
+v|„Me ___ los ojos.”|duelen;duele;duelo
+e|Me;duele;mucho;el estómago.
+S|No me siento bien|Párbeszédet folytat az orvosnál.|„¿Qué te pasa?” (Mi a baj?) – „No me siento bien. Me duele la garganta.” – „Debes descansar.” (Pihenned kell.)|¿Qué le dices al médico?
+o|¡Buenos días! ¿Qué te pasa?;Me duele la garganta.;¿Desde cuándo te duele?;Desde ayer.
+b|A: ¿Cómo te sientes? – B: No me siento bien. (jó) / Me llamo médico. / Siento ocho.
+@t4
+S|Un kilo, un paquete, una botella|Megnevezi a vásárlás szavait és a mennyiségeket.|un kilo de manzanas (egy kiló alma), un paquete de arroz (egy csomag rizs), una botella de agua (egy üveg víz), el cliente vevő.|Hogy mondod: egy kiló alma?
+v|„egy kiló alma”|un kilo de manzanas;un kilo manzanas;una manzana de kilo
+p|el paquete=csomag;el cliente=vevő;caro=drága;pagar=fizetni
+S|Lo, la, los, las|A főnév helyett tárgyas névmást tesz.|„¿Compras el pan?” – „Sí, lo compro.” (Igen, megveszem.) „¿Y las manzanas?” – „Las compro también.” (Azt is.)|„¿Compras la leche?” – „Sí, ___ compro.”
+p|el pan=lo compro;la leche=la compro;los huevos=los compro;las manzanas=las compro
+v|„¿Compras los tomates?” – „Sí, ___ compro.”|los;las;lo
+S|¿Cuánto es?|Árat kérdez és fizet.|„¿Cuánto cuesta el queso?” (egy dolog ára) „¿Cuánto es?” (mennyi az egész?) – „Son seis euros.”|Fizetnél. Mit kérdezel?
+b|A: Aquí tiene, un kilo de tomates. – B: Gracias. ¿Cuánto es? (jó) / Soy un tomate. / ¿Qué hora es?
+o|¡Buenos días! ¿Qué desea?;Un kilo de tomates, por favor.;Aquí tiene. Son dos euros.;Muchas gracias. ¡Adiós!
+@t5
+S|A la derecha, a la izquierda|Érti és használja az irányokat.|a la derecha jobbra, a la izquierda balra, todo recto egyenesen, el cruce kereszteződés, el semáforo jelzőlámpa, la plaza tér.|Mit jelent: „todo recto”?
+p|a la derecha=jobbra;a la izquierda=balra;todo recto=egyenesen;el cruce=kereszteződés
+varosom|szint: 2
+S|Siga, gire|Magázva útbaigazít.|„Siga todo recto y gire a la derecha.” (Menjen egyenesen, és forduljon jobbra.) Barátnak: „Sigue todo recto y gira a la derecha.”|Egy felnőttnek magyarázol. Mit mondasz?
+v|Felnőtt idegennek mondod:|Gire a la izquierda.;Gira a la izquierda.;Giras a la izquierda.
+b|A: Perdone, ¿dónde está la estación? – B: Siga todo recto hasta el semáforo. (jó) / La estación está cansada. / Me llamo estación.
+S|Hasta, hacia, por|Pontos irányt ad elöljáróval.|hasta la plaza (a térig), hacia el parque (a park felé), por esta calle (ezen az utcán).|Mit jelent: „hasta la plaza”?
+p|hasta la plaza=a térig;hacia la plaza=a tér felé;por la plaza=a téren át;enfrente de la plaza=a térrel szemben
+e|Siga;por;esta calle;hasta;la plaza.
+@t6
+S|Hace, llueve, nieva, está|Leírja az időjárást.|hace sol, hace frío, hace viento; llueve, nieva; está nublado. „Estamos a veinte grados.” (Húsz fok van.)|¿Qué tiempo hace hoy?
+c|hace vagy está?|hace:sol,frío,viento;está:nublado,lloviendo
+p|llueve=esik az eső;nieva=havazik;hace sol=süt a nap;hace viento=fúj a szél
+S|Más frío que|Összehasonlít: más … que.|„Enero es más frío que marzo.” (hidegebb, mint) „Mayo es menos caluroso que julio.” (kevésbé meleg) mejor = jobb.|„Julio es ___ caluroso que mayo.”
+e|Julio;es;más;caluroso;que;mayo.
+v|„El invierno es ___ frío que el otoño.”|más;muy;mucho
+S|Comparo las estaciones|Összehasonlítja az évszakokat.|„En otoño el tiempo cambia mucho. Hace más frío que en verano, pero los árboles están preciosos.” (gyönyörűek)|¿Qué estación te gusta más? ¿Por qué?
+szovegertes|mondatok: „En otoño el tiempo cambia mucho.” „Por la mañana estamos a cinco grados.” „Por la tarde a veces hace sol.”; kérdés: „¿Cuántos grados hay por la mañana?”
+i|En invierno hace más frío que en verano.+;En agosto nieva mucho en Sevilla.-;En otoño caen las hojas.+
+@t7
+S|Costumbre, desfile, celebrar|Megnevezi az ünnepek szavait.|la Semana Santa nagyhét, el desfile felvonulás, la costumbre szokás, regalar ajándékozni, celebrar ünnepelni.|Mit jelent: „celebrar”?
+p|la costumbre=szokás;celebrar=ünnepelni;regalar=ajándékozni;el desfile=felvonulás
+v|Hány szőlőszemet esznek meg a spanyolok szilveszterkor, az éjféli harangszóra?|doce;siete;cien
+S|Me, te, le, nos, les|Megmondja, kinek ajándékoz.|„Te regalo un libro.” (Neked ajándékozok egy könyvet.) „Le regalo flores a mi abuela.” (A nagymamámnak virágot ajándékozok.)|„___ regalo un libro a mi padre.”
+p|nekem=me;neked=te;neki=le;nekünk=nos
+v|„___ regalo flores a mi abuela.”|Le;Me;Lo
+S|Te invito a mi cumpleaños|Meghívót ír.|„Te invito a mi cumpleaños. Es el sábado a las cinco.” en mayo (hónap), el sábado (nap), por la tarde (délután).|Írj egy rövid meghívót!
+o|¡Hola, Lena!;El sábado celebro mi cumpleaños.;La fiesta es a las cinco en mi casa.;¿Puedes venir?;Un abrazo, Ben
+b|A: Te invito a mi fiesta el sábado. – B: ¡Muchas gracias! ¿A qué hora empieza? (jó) / Soy sábado. / Me duele el regalo.
+@t8
+S|Billete, maleta, retraso|Megnevezi az utazás szavait.|el tren vonat, el avión repülőgép, el billete jegy, la maleta bőrönd, el retraso késés, hacer transbordo átszállni.|Mit jelent: „el retraso”?
+p|el tren=vonat;el billete=jegy;la maleta=bőrönd;el retraso=késés
+szokital|szó: maleta, kérdés: Utazás előtt ebbe pakolod a ruháidat.
+S|Ir a, venir de, salir de|Jó elöljárót tesz a mozgást jelentő igéhez.|„Voy a Madrid.” (Madridba) „Vengo de Sevilla.” (Sevillából jövök) „El tren sale de Toledo a las ocho.” (indul)|„Este verano vamos ___ Barcelona.”
+v|„Este verano vamos ___ Barcelona.”|a;de;con
+v|„El tren sale ___ Sevilla a las ocho.” (Sevillából)|de;en;con
+S|Voy a viajar|A közeljövőről beszél: ir a + főnévi igenév.|„Voy a viajar en tren.” (Vonattal fogok utazni.) en tren, en avión, en autobús.|¿Adónde vas a viajar?
+e|Mañana;vamos;a;viajar;en tren.
+b|A: ¿A qué hora sale el tren para Madrid? – B: A las nueve, del andén tres. (jó) / Con la maleta. / Soy un tren.
+@t9
+S|Voy, vas, va + a|Ragozza az ir igét, és tervet mond.|voy, vas, va, vamos, vais, van + a + igenév. „El próximo mes voy a aprender a nadar.” (Jövő hónapban meg fogok tanulni úszni.)|„Nosotros ___ a organizar una fiesta.”
+ragozas|ige: „ir”, sorok: [[„yo”,„voy”],[„tú”,„vas”],[„él / ella”,„va”],[„nosotros”,„vamos”],[„ellos”,„van”]]
+v|„Nosotros ___ a organizar una fiesta.”|vamos;van;voy
+S|Pienso, espero, quizás|Tervet és reményt fejez ki.|„Pienso viajar a España.” (Azt tervezem, hogy…) „Espero aprobar.” (Remélem, átmegyek.) quizás = talán.|¿Qué piensas hacer este fin de semana?
+p|quizás=talán;seguramente=valószínűleg;el próximo mes=jövő hónapban;de acuerdo=rendben, egyetértek
+e|Este verano;pienso;aprender;a nadar.
+S|¿Por qué no…?|Javaslatot tesz.|„¿Por qué no vamos al parque?” (Miért ne mennénk a parkba?) – „¡Buena idea!” (Jó ötlet!)|Javasolj egy programot!
+b|A: ¿Por qué no hacemos un pícnic? – B: ¡Buena idea! ¿Cuándo? (jó) / El pícnic es azul. / Tengo doce pícnics.
+o|¿Qué vas a hacer el sábado?;Todavía no lo sé.;¿Por qué no vamos al parque?;¡Buena idea! Quedamos a las once.

@@ -1,0 +1,364 @@
+#5
+@t0
+S|Légzés és hang|Tudja, hogyan segíti a mély légzés a beszédet.|Tedd a kezed a hasadra, és szívj be levegőt: a hasad emelkedik, a vállad nem. Ebből a levegőből egy hosszú mondat is kijön!|Meddig tudod kitartani az „sz” hangot egy levegővel?
+o|Kényelmesen, egyenesen állok.;Lassan beszívom a levegőt a hasamba.;Rövid szünetet tartok.;Egyenletesen kiengedem egy „sz” hangon.
+c|Segíti vagy nehezíti a szép beszédet?|segíti:egyenes tartás,mély légzés,laza váll;nehezíti:felhúzott váll,összeszorított állkapocs,kapkodás
+S|Hangsúly és szünet|Egy mondatot többféle jelentéssel mond el.|„ÉN ettem meg a tortát.” – „Én ettem MEG a tortát?” Ugyanazok a szavak, és mégis bevallasz vagy csodálkozol.|Mondd el dühösen, majd boldogan: „Hazajöttél.”
+p|halk, lassú beszéd=titok vagy szomorúság;gyors, magas hang=izgalom;hosszú szünet a szó előtt=feszültség
+v|Titkot árulsz el a színpadon. Hogyan mondod?|halkan, de érthetően;üvöltve;hadarva
+S|Test és figyelem|Megnevezi a testbeszéd elemeit.|Tükörjáték: lassan mozgok, te a tükörképem vagy. Ha jól figyelünk, senki nem tudja megmondani, ki vezet.|Kivel játszanál tükörjátékot otthon?
+p|mimika=az arc játéka;gesztus=a kéz mozdulata;testtartás=ahogyan állunk;tekintet=ahová nézünk
+i|Szavak nélkül is lehet üzenni+;Az összefont kar mindig ugyanazt jelenti-;A népi játékokhoz ritmus és figyelem is kell+
+@t1
+S|Állókép|Egy témát mozdulatlan képpel fejez ki.|„Karácsony este” – három, kettő, egy, állj! Az egyik felnyúl a fához, a másik bekukucskál. Hang nincs, mégis látjuk a történetet.|Milyen állókép illene ahhoz: „Lekéstük a vonatot”?
+o|Megbeszéljük a témát.;Mindenki szerepet választ.;Beállunk a képbe.;Megdermedünk, a többiek kitalálják.
+v|Mitől jó egy állókép?|első látásra érthető a helyzet;mindenki egyformán áll;sokat beszélünk közben
+S|Báb és maszk|Megfigyeli, hogyan él meg egy tárgy a mozgástól.|Két gomb egy zoknin, és máris néz rád. Ha a báb előbb odafordul, csak aztán szól, elhisszük, hogy gondolkodik.|Milyen tárgyból készítenél bábot?
+p|kesztyűbáb=a kezemre húzom;marionett=zsinórral mozgatom;árnybáb=fény elé tartom, árnyékát nézzük
+i|A bábnál a fej mozgása is beszél+;A maszk mögött a testünknek kell többet mutatnia+;Bábot csak boltban lehet venni-
+S|Együtt játszani|Figyel a társára, és épít az ötletére.|„Itt a hajónk!” – „Igen, és lyukas!” Az „igen, és…” továbbviszi a játékot. A „nem, ez csak egy szék” megöli.|Mit felelnél: „Jaj, egy sárkány!”?
+c|Továbbviszi vagy megállítja a játékot?|továbbviszi:„Igen, és tüzet okád!”,„Bújjunk el gyorsan!”;megállítja:„Nem is sárkány.”,„Unom.”
+v|A társad azt mondja: „Süllyed a hajó!” Mit válaszolsz?|„Gyorsan, vödröt!”;„Ez csak a padló.”;„Mikor lesz szünet?”
+@t2
+S|Ki, hol, mit akar?|Megnevezi a szituáció alapelemeit.|Egy késő diák, a portásfülke előtt, be akar jutni észrevétlenül. Ennyi elég, és máris elindul a jelenet.|Találj ki egy ki–hol–mit akar hármast!
+p|ki?=egy késésben lévő diák;hol?=a portásfülke előtt;mit akar?=észrevétlenül bejutni;mi akadályozza?=a portás éppen kinéz
+o|Eldöntöm, ki vagyok.;Eldöntöm, hol vagyok.;Eldöntöm, mit akarok.;Elkezdek játszani.
+S|Szerepbe lépni|Belép egy szerepbe, és ki is lép belőle.|A szerep olyan, mint egy kabát: felveszed, játszol, leveszed. A színpadon veszekszünk, utána kezet fogunk.|Milyen szerepet próbálnál ki, ami nem hasonlít rád?
+i|A szerepben mondott mondat nem a játékos véleménye+;Játék után kilépünk a szerepből+;Aki gonoszt játszik, az gonosz ember-
+c|Mivel mutatod meg az öregembert?|jól mutatja:lassú mozdulat,megfontolt hang;nem mutatja:hogy kimondod: „Öreg vagyok.”,hogy nevetsz rajta
+S|A fordulat|Váratlan eseménnyel új irányt ad a jelenetnek.|Két barát békésen horgászik. Egyszer csak… egy üzenet a palackban! A fordulattól a néző előrehajol a székében.|Milyen fordulatot tennél egy unalmas buszútba?
+v|Melyik a legjobb fordulat egy csendes könyvtári jelenetben?|az egyik könyvből levél esik ki, neked címezve;mindenki tovább olvas;vége lesz
+o|Nyugodt helyzet.;Váratlan esemény.;A szereplők reagálnak.;Új helyzet alakul ki.
+@t3
+S|Élményből jelenet|Egy saját élményben megkeresi a feszült pillanatot.|„Elmentünk kirándulni.” – ez még nem jelenet. „Leszállt a köd, és nem láttuk a jelzést.” – ez már az!|Mi volt a legizgalmasabb pillanatod a nyáron?
+c|Jó jelenetnek való vagy csak tény?|jelenet:elveszett a kistesóm a strandon,rossz vonatra szálltunk;tény:esett az eső kedden,ettünk szendvicset
+o|Kiválasztok egy élményt.;Megkeresem a legfeszültebb pillanatot.;Kiosztom a szerepeket.;Eljátsszuk.
+S|Döntési helyzet|Megmutatja, hogy egy szereplő két út közt választ.|Megtaláltad a barátod naplóját. Kinyitod? A néző azért figyel, mert ő is dönt veled.|Te mit tennél a naplóval?
+v|Melyik igazi döntési helyzet?|elmondjam a barátom titkát, hogy segítsek neki?;egyek almát vagy körtét?;hány óra van?
+jelenet|—
+S|Forma és tartalom|A történethez formát választ, és megindokolja.|Az álmot lassú mozgással, a veszekedést ritmusos kopogással is el lehet mesélni. A forma is mond valamit.|Milyen formában mutatnál meg egy rémálmot?
+p|álom=lassított mozgás, halk zene;rohanás a városban=gyors ritmus, keresztező utak;magány=egy ember a nagy, üres térben
+i|Ugyanazt a történetet többféle formában el lehet mondani+;A bábjáték komoly dolgokról is szólhat+;A forma mindegy, csak hosszú legyen-
+@t4
+S|Balladából jelenet|Egy ballada fordulópontját megkeresi.|Kőmíves Kelemen balladájában a falak leomlanak. A kőművesek egyezséget kötnek: ez a döntés mindent elindít.|Te megkötötted volna ezt az egyezséget?
+o|Leomlanak a vár falai.;A kőművesek egyezséget kötnek.;Megérkezik Kelemen felesége.;Felépül a vár, de nagy áron.
+v|Miért alkalmas a ballada színpadra?|kevés szóval, feszült jelenetekben mesél;mert vidám és hosszú;mert nincsenek benne szereplők
+S|Mi lett volna, ha…?|Egy irodalmi döntést más irányba visz.|Mi lett volna, ha Nemecsek nem szökik ki lázasan a grundra? Játsszátok el: így derül ki, mennyit ért a döntése.|Melyik mesének adnál más befejezést?
+okozat|párok: [[„Nemecsek a hideg vízben bujkál”,„megbetegszik”],[„lázasan is kimegy a grundra”,„segít megnyerni a csatát”],[„árulónak hiszik”,„igazságtalanul szenved”]]
+i|Az alternatív befejezés segít megérteni az eredetit+;A Pál utcai fiúkat Molnár Ferenc írta+;Egy művet eljátszani tilos-
+S|Ritmus és ellentét|Felismeri a kontrasztot és a tempóváltást.|Harsány lakodalom, és hirtelen csend: belép a hírnök. Az ellentéttől ráz ki a hideg.|Hol láttál már jó ellentétet egy filmben?
+p|fény–árnyék=jó és rossz, titok és nyíltság;lassú–gyors=nyugalom és veszély;hangos–halk=tömeg és magány
+c|Harmónia vagy diszharmónia?|harmónia:összhangban mozgó tánckar,lágy hármashangzat;diszharmónia:egymásba kiabáló szereplők,hamis, éles hangok
+@t5
+S|Főszereplő, segítő, ellenfél|Megnevezi a szereplők funkcióját.|A legkisebb királyfi elindul, a hangya segít, a boszorkány gátol. Majdnem minden mese e hármasra épül. A film is!|Ki a segítő a kedvenc filmedben?
+p|főhős=el akar érni valamit;segítő=támogatja a hőst;ellenfél=akadályozza a hőst
+c|Funkció vagy jellemvonás?|funkció:segítő,ellenfél,főhős;jellemvonás:gyáva,nagylelkű,hirtelen haragú
+S|Történet és cselekmény|Megkülönbözteti, mi történt, attól, hogyan meséljük el.|A történet: ellopták a gyűrűt, kinyomozták. A cselekmény kezdheti a végén: „Tehát ön az!” Aztán visszaugrunk az elejére.|Hol kezdenéd el a tegnapi napod történetét?
+v|Mi a cselekmény?|az események elmesélt sorrendje;a díszlet;a színészek névsora
+i|Egy történetet a végén is el lehet kezdeni+;A mellékszálnak is köze van a főszálhoz+;A cselekményhez nem kell probléma-
+S|A dráma felépítése|Sorba rendezi a dráma szakaszait.|Bevezetés, bonyodalom, tetőpont, megoldás. Olyan, mint egy hegymászás: a csúcs a tetőpont.|Mi volt a tetőpont a legutóbbi filmben, amit láttál?
+o|bevezetés;bonyodalom;kibontakozás;tetőpont;megoldás
+p|bevezetés=megismerjük a szereplőket és a helyet;bonyodalom=megjelenik a probléma;tetőpont=a legfeszültebb pillanat;megoldás=eldől a szereplők sorsa
+@t6
+S|Dialógus és monológ|Megkülönbözteti a színpadi beszéd formáit.|Ketten beszélnek: dialógus. Egyvalaki hosszan, akár magának: monológ. „Lenni vagy nem lenni” – ez a leghíresebb.|Miről tartanál monológot?
+p|dialógus=két vagy több szereplő beszélget;monológ=egy szereplő hosszan beszél;félreszólás=csak a közönség „hallja”
+v|Hamlet egyedül töpreng a színpadon. Mi ez?|monológ;dialógus;jelmez
+S|Díszlet, jelmez, fény|Megmondja, mit ad hozzá a látvány.|Egyetlen szék és kék fény: éjszaka. Ugyanaz a szék piros fényben: veszély. Nem kell hozzá palota.|Milyen fénnyel mutatnád meg a reggelt?
+p|kék fény=éjszaka;meleg sárga fény=napsütés;szűk reflektor=egyetlen szereplő kiemelése
+c|Díszlet, jelmez vagy kellék?|díszlet:festett erdő,palotafal;jelmez:köpeny,korona;kellék:levél,kard
+S|Hang és zene|Hangeffektet készít egyszerű eszközökkel.|Eső: rizs a tálcán. Lódobogás: két kókuszdióhéj. Tűz: celofán. A hallgatód esküdni fog, hogy ég valami!|Mivel csinálnál mennydörgést?
+p|rizs a tálcán=eső;kókuszdióhéjak=lódobogás;gyűrögetett celofán=ropogó tűz;rázott fémlemez=mennydörgés
+i|A csend is hatásos eszköz+;A zene előre jelezheti a veszélyt+;Hangeffekthez csak drága gép jó-
+@t7
+S|Tragédia és komédia|Megkülönbözteti a két alapműfajt.|A tragédiában a hős elbukik valamiért, ami fontos. A komédiában a hibáinkon nevetünk. A görög színházban ezt két maszk jelezte.|Melyiket nézed szívesebben?
+c|Tragédia vagy komédia?|tragédia:a hős elbukik,Rómeó és Júlia;komédia:félreértésekből nevetés,vidám befejezés
+v|Ki írta a Rómeó és Júliát?|William Shakespeare;Molnár Ferenc;Petőfi Sándor
+S|Mitől nevetünk?|Megnevez három humorforrást.|Félreértés, túlzás, ismétlés. Egyszer elcsúszni a banánhéjon: vicces. Harmadszor, amikor már kikerüli, és mégis: nagyon vicces.|Melyik jelenetben nevettél a legnagyobbat?
+p|félreértés=másra gondolnak, mint amiről szó van;túlzás=óriási zsebkendő egy könnycsepphez;ismétlés=harmadszor is ugyanott esik el
+i|A bohózat gyors és tele van túlzással+;Mások megalázása a legjobb humor-;A komikus szereplő magát általában komolyan veszi+
+S|Zenés műfajok|Megkülönbözteti az operát, a musicalt és a táncjátékot.|Operában végig énekelnek, musicalben beszélnek, énekelnek és táncolnak, a balettben a test beszél. Mind történetet mesél.|Láttál már ilyet színpadon vagy filmen?
+p|opera=szinte végig énekelnek;musical=próza, ének és tánc váltakozik;balett=tánccal mesélnek
+v|Ki írta a Bánk bán című operát?|Erkel Ferenc;Bartók Béla;Mozart
+@t8
+S|Kik készítik az előadást?|Megnevez öt színházi mesterséget.|A színészt látod, a többit nem: rendező, díszlettervező, súgó, világosító, ügyelő. Ha jól dolgoznak, észre sem veszed őket.|Te melyik lennél?
+p|rendező=kitalálja, milyen legyen az előadás;súgó=segít, ha a színész elakad;világosító=kezeli a fényeket;ügyelő=szól, mikor ki jön
+c|Látja a közönség?|látja:színész,díszlet,jelmez;nem látja:súgó,ügyelő
+S|Nézőnek lenni|Ismeri a színházi viselkedés szabályait.|A moziban a film nem hall téged. A színházban igen! A nevetésed segít a színésznek, a telefonod zavarja.|Miben más színházban ülni, mint tévét nézni?
+o|Időben érkezem.;Kikapcsolom a telefonomat.;Figyelek és együtt nevetek.;Az előadás végén tapsolok.
+i|A színész érzi a közönség figyelmét+;Suttogva telefonálni szabad-;Minden előadás kicsit más+
+S|Az élmény megbeszélése|Érvekkel mond véleményt egy előadásról.|„Jó volt.” – és miért? „Amikor elsötétült, és csak a lélegzete hallatszott, megijedtem.” Ez már igazi kritika!|Mi maradt meg benned a legutóbbi előadásból?
+c|Megalapozott vélemény vagy sem?|megalapozott:A csend miatt féltem az erdőben.,A piros fény jelezte a veszélyt.;nem az:Uncsi volt.,Jó, mert jó.
+o|Felidézem, mit láttam.;Megfogalmazom, mit éreztem.;Megkeresem, mi okozta.;Meghallgatom mások véleményét.
+#6
+@t0
+S|Légzés és hang|Tudja, hogyan segíti a mély légzés a beszédet.|Tedd a kezed a hasadra, és szívj be levegőt: a hasad emelkedik, a vállad nem. Ebből a levegőből egy hosszú mondat is kijön!|Meddig tudod kitartani az „sz” hangot egy levegővel?
+o|Kényelmesen, egyenesen állok.;Lassan beszívom a levegőt a hasamba.;Rövid szünetet tartok.;Egyenletesen kiengedem egy „sz” hangon.
+c|Segíti vagy nehezíti a szép beszédet?|segíti:egyenes tartás,mély légzés,laza váll;nehezíti:felhúzott váll,összeszorított állkapocs,kapkodás
+S|Hangsúly és szünet|Egy mondatot többféle jelentéssel mond el.|„ÉN ettem meg a tortát.” – „Én ettem MEG a tortát?” Ugyanazok a szavak, és mégis bevallasz vagy csodálkozol.|Mondd el dühösen, majd boldogan: „Hazajöttél.”
+p|halk, lassú beszéd=titok vagy szomorúság;gyors, magas hang=izgalom;hosszú szünet a szó előtt=feszültség
+v|Titkot árulsz el a színpadon. Hogyan mondod?|halkan, de érthetően;üvöltve;hadarva
+S|Test és figyelem|Megnevezi a testbeszéd elemeit.|Tükörjáték: lassan mozgok, te a tükörképem vagy. Ha jól figyelünk, senki nem tudja megmondani, ki vezet.|Kivel játszanál tükörjátékot otthon?
+p|mimika=az arc játéka;gesztus=a kéz mozdulata;testtartás=ahogyan állunk;tekintet=ahová nézünk
+i|Szavak nélkül is lehet üzenni+;Az összefont kar mindig ugyanazt jelenti-;A népi játékokhoz ritmus és figyelem is kell+
+@t1
+S|Állókép|Egy témát mozdulatlan képpel fejez ki.|„Karácsony este” – három, kettő, egy, állj! Az egyik felnyúl a fához, a másik bekukucskál. Hang nincs, mégis látjuk a történetet.|Milyen állókép illene ahhoz: „Lekéstük a vonatot”?
+o|Megbeszéljük a témát.;Mindenki szerepet választ.;Beállunk a képbe.;Megdermedünk, a többiek kitalálják.
+v|Mitől jó egy állókép?|első látásra érthető a helyzet;mindenki egyformán áll;sokat beszélünk közben
+S|Báb és maszk|Megfigyeli, hogyan él meg egy tárgy a mozgástól.|Két gomb egy zoknin, és máris néz rád. Ha a báb előbb odafordul, csak aztán szól, elhisszük, hogy gondolkodik.|Milyen tárgyból készítenél bábot?
+p|kesztyűbáb=a kezemre húzom;marionett=zsinórral mozgatom;árnybáb=fény elé tartom, árnyékát nézzük
+i|A bábnál a fej mozgása is beszél+;A maszk mögött a testünknek kell többet mutatnia+;Bábot csak boltban lehet venni-
+S|Együtt játszani|Figyel a társára, és épít az ötletére.|„Itt a hajónk!” – „Igen, és lyukas!” Az „igen, és…” továbbviszi a játékot. A „nem, ez csak egy szék” megöli.|Mit felelnél: „Jaj, egy sárkány!”?
+c|Továbbviszi vagy megállítja a játékot?|továbbviszi:„Igen, és tüzet okád!”,„Bújjunk el gyorsan!”;megállítja:„Nem is sárkány.”,„Unom.”
+v|A társad azt mondja: „Süllyed a hajó!” Mit válaszolsz?|„Gyorsan, vödröt!”;„Ez csak a padló.”;„Mikor lesz szünet?”
+@t2
+S|Ki, hol, mit akar?|Megnevezi a szituáció alapelemeit.|Egy késő diák, a portásfülke előtt, be akar jutni észrevétlenül. Ennyi elég, és máris elindul a jelenet.|Találj ki egy ki–hol–mit akar hármast!
+p|ki?=egy késésben lévő diák;hol?=a portásfülke előtt;mit akar?=észrevétlenül bejutni;mi akadályozza?=a portás éppen kinéz
+o|Eldöntöm, ki vagyok.;Eldöntöm, hol vagyok.;Eldöntöm, mit akarok.;Elkezdek játszani.
+S|Szerepbe lépni|Belép egy szerepbe, és ki is lép belőle.|A szerep olyan, mint egy kabát: felveszed, játszol, leveszed. A színpadon veszekszünk, utána kezet fogunk.|Milyen szerepet próbálnál ki, ami nem hasonlít rád?
+i|A szerepben mondott mondat nem a játékos véleménye+;Játék után kilépünk a szerepből+;Aki gonoszt játszik, az gonosz ember-
+c|Mivel mutatod meg az öregembert?|jól mutatja:lassú mozdulat,megfontolt hang;nem mutatja:hogy kimondod: „Öreg vagyok.”,hogy nevetsz rajta
+S|A fordulat|Váratlan eseménnyel új irányt ad a jelenetnek.|Két barát békésen horgászik. Egyszer csak… egy üzenet a palackban! A fordulattól a néző előrehajol a székében.|Milyen fordulatot tennél egy unalmas buszútba?
+v|Melyik a legjobb fordulat egy csendes könyvtári jelenetben?|az egyik könyvből levél esik ki, neked címezve;mindenki tovább olvas;vége lesz
+o|Nyugodt helyzet.;Váratlan esemény.;A szereplők reagálnak.;Új helyzet alakul ki.
+@t3
+S|Élményből jelenet|Egy saját élményben megkeresi a feszült pillanatot.|„Elmentünk kirándulni.” – ez még nem jelenet. „Leszállt a köd, és nem láttuk a jelzést.” – ez már az!|Mi volt a legizgalmasabb pillanatod a nyáron?
+c|Jó jelenetnek való vagy csak tény?|jelenet:elveszett a kistesóm a strandon,rossz vonatra szálltunk;tény:esett az eső kedden,ettünk szendvicset
+o|Kiválasztok egy élményt.;Megkeresem a legfeszültebb pillanatot.;Kiosztom a szerepeket.;Eljátsszuk.
+S|Döntési helyzet|Megmutatja, hogy egy szereplő két út közt választ.|Megtaláltad a barátod naplóját. Kinyitod? A néző azért figyel, mert ő is dönt veled.|Te mit tennél a naplóval?
+v|Melyik igazi döntési helyzet?|elmondjam a barátom titkát, hogy segítsek neki?;egyek almát vagy körtét?;hány óra van?
+jelenet|—
+S|Forma és tartalom|A történethez formát választ, és megindokolja.|Az álmot lassú mozgással, a veszekedést ritmusos kopogással is el lehet mesélni. A forma is mond valamit.|Milyen formában mutatnál meg egy rémálmot?
+p|álom=lassított mozgás, halk zene;rohanás a városban=gyors ritmus, keresztező utak;magány=egy ember a nagy, üres térben
+i|Ugyanazt a történetet többféle formában el lehet mondani+;A bábjáték komoly dolgokról is szólhat+;A forma mindegy, csak hosszú legyen-
+@t4
+S|Balladából jelenet|Egy ballada fordulópontját megkeresi.|Kőmíves Kelemen balladájában a falak leomlanak. A kőművesek egyezséget kötnek: ez a döntés mindent elindít.|Te megkötötted volna ezt az egyezséget?
+o|Leomlanak a vár falai.;A kőművesek egyezséget kötnek.;Megérkezik Kelemen felesége.;Felépül a vár, de nagy áron.
+v|Miért alkalmas a ballada színpadra?|kevés szóval, feszült jelenetekben mesél;mert vidám és hosszú;mert nincsenek benne szereplők
+S|Mi lett volna, ha…?|Egy irodalmi döntést más irányba visz.|Mi lett volna, ha Nemecsek nem szökik ki lázasan a grundra? Játsszátok el: így derül ki, mennyit ért a döntése.|Melyik mesének adnál más befejezést?
+okozat|párok: [[„Nemecsek a hideg vízben bujkál”,„megbetegszik”],[„lázasan is kimegy a grundra”,„segít megnyerni a csatát”],[„árulónak hiszik”,„igazságtalanul szenved”]]
+i|Az alternatív befejezés segít megérteni az eredetit+;A Pál utcai fiúkat Molnár Ferenc írta+;Egy művet eljátszani tilos-
+S|Ritmus és ellentét|Felismeri a kontrasztot és a tempóváltást.|Harsány lakodalom, és hirtelen csend: belép a hírnök. Az ellentéttől ráz ki a hideg.|Hol láttál már jó ellentétet egy filmben?
+p|fény–árnyék=jó és rossz, titok és nyíltság;lassú–gyors=nyugalom és veszély;hangos–halk=tömeg és magány
+c|Harmónia vagy diszharmónia?|harmónia:összhangban mozgó tánckar,lágy hármashangzat;diszharmónia:egymásba kiabáló szereplők,hamis, éles hangok
+@t5
+S|Főszereplő, segítő, ellenfél|Megnevezi a szereplők funkcióját.|A legkisebb királyfi elindul, a hangya segít, a boszorkány gátol. Majdnem minden mese e hármasra épül. A film is!|Ki a segítő a kedvenc filmedben?
+p|főhős=el akar érni valamit;segítő=támogatja a hőst;ellenfél=akadályozza a hőst
+c|Funkció vagy jellemvonás?|funkció:segítő,ellenfél,főhős;jellemvonás:gyáva,nagylelkű,hirtelen haragú
+S|Történet és cselekmény|Megkülönbözteti, mi történt, attól, hogyan meséljük el.|A történet: ellopták a gyűrűt, kinyomozták. A cselekmény kezdheti a végén: „Tehát ön az!” Aztán visszaugrunk az elejére.|Hol kezdenéd el a tegnapi napod történetét?
+v|Mi a cselekmény?|az események elmesélt sorrendje;a díszlet;a színészek névsora
+i|Egy történetet a végén is el lehet kezdeni+;A mellékszálnak is köze van a főszálhoz+;A cselekményhez nem kell probléma-
+S|A dráma felépítése|Sorba rendezi a dráma szakaszait.|Bevezetés, bonyodalom, tetőpont, megoldás. Olyan, mint egy hegymászás: a csúcs a tetőpont.|Mi volt a tetőpont a legutóbbi filmben, amit láttál?
+o|bevezetés;bonyodalom;kibontakozás;tetőpont;megoldás
+p|bevezetés=megismerjük a szereplőket és a helyet;bonyodalom=megjelenik a probléma;tetőpont=a legfeszültebb pillanat;megoldás=eldől a szereplők sorsa
+@t6
+S|Dialógus és monológ|Megkülönbözteti a színpadi beszéd formáit.|Ketten beszélnek: dialógus. Egyvalaki hosszan, akár magának: monológ. „Lenni vagy nem lenni” – ez a leghíresebb.|Miről tartanál monológot?
+p|dialógus=két vagy több szereplő beszélget;monológ=egy szereplő hosszan beszél;félreszólás=csak a közönség „hallja”
+v|Hamlet egyedül töpreng a színpadon. Mi ez?|monológ;dialógus;jelmez
+S|Díszlet, jelmez, fény|Megmondja, mit ad hozzá a látvány.|Egyetlen szék és kék fény: éjszaka. Ugyanaz a szék piros fényben: veszély. Nem kell hozzá palota.|Milyen fénnyel mutatnád meg a reggelt?
+p|kék fény=éjszaka;meleg sárga fény=napsütés;szűk reflektor=egyetlen szereplő kiemelése
+c|Díszlet, jelmez vagy kellék?|díszlet:festett erdő,palotafal;jelmez:köpeny,korona;kellék:levél,kard
+S|Hang és zene|Hangeffektet készít egyszerű eszközökkel.|Eső: rizs a tálcán. Lódobogás: két kókuszdióhéj. Tűz: celofán. A hallgatód esküdni fog, hogy ég valami!|Mivel csinálnál mennydörgést?
+p|rizs a tálcán=eső;kókuszdióhéjak=lódobogás;gyűrögetett celofán=ropogó tűz;rázott fémlemez=mennydörgés
+i|A csend is hatásos eszköz+;A zene előre jelezheti a veszélyt+;Hangeffekthez csak drága gép jó-
+@t7
+S|Tragédia és komédia|Megkülönbözteti a két alapműfajt.|A tragédiában a hős elbukik valamiért, ami fontos. A komédiában a hibáinkon nevetünk. A görög színházban ezt két maszk jelezte.|Melyiket nézed szívesebben?
+c|Tragédia vagy komédia?|tragédia:a hős elbukik,Rómeó és Júlia;komédia:félreértésekből nevetés,vidám befejezés
+v|Ki írta a Rómeó és Júliát?|William Shakespeare;Molnár Ferenc;Petőfi Sándor
+S|Mitől nevetünk?|Megnevez három humorforrást.|Félreértés, túlzás, ismétlés. Egyszer elcsúszni a banánhéjon: vicces. Harmadszor, amikor már kikerüli, és mégis: nagyon vicces.|Melyik jelenetben nevettél a legnagyobbat?
+p|félreértés=másra gondolnak, mint amiről szó van;túlzás=óriási zsebkendő egy könnycsepphez;ismétlés=harmadszor is ugyanott esik el
+i|A bohózat gyors és tele van túlzással+;Mások megalázása a legjobb humor-;A komikus szereplő magát általában komolyan veszi+
+S|Zenés műfajok|Megkülönbözteti az operát, a musicalt és a táncjátékot.|Operában végig énekelnek, musicalben beszélnek, énekelnek és táncolnak, a balettben a test beszél. Mind történetet mesél.|Láttál már ilyet színpadon vagy filmen?
+p|opera=szinte végig énekelnek;musical=próza, ének és tánc váltakozik;balett=tánccal mesélnek
+v|Ki írta a Bánk bán című operát?|Erkel Ferenc;Bartók Béla;Mozart
+@t8
+S|Kik készítik az előadást?|Megnevez öt színházi mesterséget.|A színészt látod, a többit nem: rendező, díszlettervező, súgó, világosító, ügyelő. Ha jól dolgoznak, észre sem veszed őket.|Te melyik lennél?
+p|rendező=kitalálja, milyen legyen az előadás;súgó=segít, ha a színész elakad;világosító=kezeli a fényeket;ügyelő=szól, mikor ki jön
+c|Látja a közönség?|látja:színész,díszlet,jelmez;nem látja:súgó,ügyelő
+S|Nézőnek lenni|Ismeri a színházi viselkedés szabályait.|A moziban a film nem hall téged. A színházban igen! A nevetésed segít a színésznek, a telefonod zavarja.|Miben más színházban ülni, mint tévét nézni?
+o|Időben érkezem.;Kikapcsolom a telefonomat.;Figyelek és együtt nevetek.;Az előadás végén tapsolok.
+i|A színész érzi a közönség figyelmét+;Suttogva telefonálni szabad-;Minden előadás kicsit más+
+S|Az élmény megbeszélése|Érvekkel mond véleményt egy előadásról.|„Jó volt.” – és miért? „Amikor elsötétült, és csak a lélegzete hallatszott, megijedtem.” Ez már igazi kritika!|Mi maradt meg benned a legutóbbi előadásból?
+c|Megalapozott vélemény vagy sem?|megalapozott:A csend miatt féltem az erdőben.,A piros fény jelezte a veszélyt.;nem az:Uncsi volt.,Jó, mert jó.
+o|Felidézem, mit láttam.;Megfogalmazom, mit éreztem.;Megkeresem, mi okozta.;Meghallgatom mások véleményét.
+#7
+@t0
+S|Légzés és hang|Tudja, hogyan segíti a mély légzés a beszédet.|Tedd a kezed a hasadra, és szívj be levegőt: a hasad emelkedik, a vállad nem. Ebből a levegőből egy hosszú mondat is kijön!|Meddig tudod kitartani az „sz” hangot egy levegővel?
+o|Kényelmesen, egyenesen állok.;Lassan beszívom a levegőt a hasamba.;Rövid szünetet tartok.;Egyenletesen kiengedem egy „sz” hangon.
+c|Segíti vagy nehezíti a szép beszédet?|segíti:egyenes tartás,mély légzés,laza váll;nehezíti:felhúzott váll,összeszorított állkapocs,kapkodás
+S|Hangsúly és szünet|Egy mondatot többféle jelentéssel mond el.|„ÉN ettem meg a tortát.” – „Én ettem MEG a tortát?” Ugyanazok a szavak, és mégis bevallasz vagy csodálkozol.|Mondd el dühösen, majd boldogan: „Hazajöttél.”
+p|halk, lassú beszéd=titok vagy szomorúság;gyors, magas hang=izgalom;hosszú szünet a szó előtt=feszültség
+v|Titkot árulsz el a színpadon. Hogyan mondod?|halkan, de érthetően;üvöltve;hadarva
+S|Test és figyelem|Megnevezi a testbeszéd elemeit.|Tükörjáték: lassan mozgok, te a tükörképem vagy. Ha jól figyelünk, senki nem tudja megmondani, ki vezet.|Kivel játszanál tükörjátékot otthon?
+p|mimika=az arc játéka;gesztus=a kéz mozdulata;testtartás=ahogyan állunk;tekintet=ahová nézünk
+i|Szavak nélkül is lehet üzenni+;Az összefont kar mindig ugyanazt jelenti-;A népi játékokhoz ritmus és figyelem is kell+
+@t1
+S|Állókép|Egy témát mozdulatlan képpel fejez ki.|„Karácsony este” – három, kettő, egy, állj! Az egyik felnyúl a fához, a másik bekukucskál. Hang nincs, mégis látjuk a történetet.|Milyen állókép illene ahhoz: „Lekéstük a vonatot”?
+o|Megbeszéljük a témát.;Mindenki szerepet választ.;Beállunk a képbe.;Megdermedünk, a többiek kitalálják.
+v|Mitől jó egy állókép?|első látásra érthető a helyzet;mindenki egyformán áll;sokat beszélünk közben
+S|Báb és maszk|Megfigyeli, hogyan él meg egy tárgy a mozgástól.|Két gomb egy zoknin, és máris néz rád. Ha a báb előbb odafordul, csak aztán szól, elhisszük, hogy gondolkodik.|Milyen tárgyból készítenél bábot?
+p|kesztyűbáb=a kezemre húzom;marionett=zsinórral mozgatom;árnybáb=fény elé tartom, árnyékát nézzük
+i|A bábnál a fej mozgása is beszél+;A maszk mögött a testünknek kell többet mutatnia+;Bábot csak boltban lehet venni-
+S|Együtt játszani|Figyel a társára, és épít az ötletére.|„Itt a hajónk!” – „Igen, és lyukas!” Az „igen, és…” továbbviszi a játékot. A „nem, ez csak egy szék” megöli.|Mit felelnél: „Jaj, egy sárkány!”?
+c|Továbbviszi vagy megállítja a játékot?|továbbviszi:„Igen, és tüzet okád!”,„Bújjunk el gyorsan!”;megállítja:„Nem is sárkány.”,„Unom.”
+v|A társad azt mondja: „Süllyed a hajó!” Mit válaszolsz?|„Gyorsan, vödröt!”;„Ez csak a padló.”;„Mikor lesz szünet?”
+@t2
+S|Ki, hol, mit akar?|Megnevezi a szituáció alapelemeit.|Egy késő diák, a portásfülke előtt, be akar jutni észrevétlenül. Ennyi elég, és máris elindul a jelenet.|Találj ki egy ki–hol–mit akar hármast!
+p|ki?=egy késésben lévő diák;hol?=a portásfülke előtt;mit akar?=észrevétlenül bejutni;mi akadályozza?=a portás éppen kinéz
+o|Eldöntöm, ki vagyok.;Eldöntöm, hol vagyok.;Eldöntöm, mit akarok.;Elkezdek játszani.
+S|Szerepbe lépni|Belép egy szerepbe, és ki is lép belőle.|A szerep olyan, mint egy kabát: felveszed, játszol, leveszed. A színpadon veszekszünk, utána kezet fogunk.|Milyen szerepet próbálnál ki, ami nem hasonlít rád?
+i|A szerepben mondott mondat nem a játékos véleménye+;Játék után kilépünk a szerepből+;Aki gonoszt játszik, az gonosz ember-
+c|Mivel mutatod meg az öregembert?|jól mutatja:lassú mozdulat,megfontolt hang;nem mutatja:hogy kimondod: „Öreg vagyok.”,hogy nevetsz rajta
+S|A fordulat|Váratlan eseménnyel új irányt ad a jelenetnek.|Két barát békésen horgászik. Egyszer csak… egy üzenet a palackban! A fordulattól a néző előrehajol a székében.|Milyen fordulatot tennél egy unalmas buszútba?
+v|Melyik a legjobb fordulat egy csendes könyvtári jelenetben?|az egyik könyvből levél esik ki, neked címezve;mindenki tovább olvas;vége lesz
+o|Nyugodt helyzet.;Váratlan esemény.;A szereplők reagálnak.;Új helyzet alakul ki.
+@t3
+S|Élményből jelenet|Egy saját élményben megkeresi a feszült pillanatot.|„Elmentünk kirándulni.” – ez még nem jelenet. „Leszállt a köd, és nem láttuk a jelzést.” – ez már az!|Mi volt a legizgalmasabb pillanatod a nyáron?
+c|Jó jelenetnek való vagy csak tény?|jelenet:elveszett a kistesóm a strandon,rossz vonatra szálltunk;tény:esett az eső kedden,ettünk szendvicset
+o|Kiválasztok egy élményt.;Megkeresem a legfeszültebb pillanatot.;Kiosztom a szerepeket.;Eljátsszuk.
+S|Döntési helyzet|Megmutatja, hogy egy szereplő két út közt választ.|Megtaláltad a barátod naplóját. Kinyitod? A néző azért figyel, mert ő is dönt veled.|Te mit tennél a naplóval?
+v|Melyik igazi döntési helyzet?|elmondjam a barátom titkát, hogy segítsek neki?;egyek almát vagy körtét?;hány óra van?
+jelenet|—
+S|Forma és tartalom|A történethez formát választ, és megindokolja.|Az álmot lassú mozgással, a veszekedést ritmusos kopogással is el lehet mesélni. A forma is mond valamit.|Milyen formában mutatnál meg egy rémálmot?
+p|álom=lassított mozgás, halk zene;rohanás a városban=gyors ritmus, keresztező utak;magány=egy ember a nagy, üres térben
+i|Ugyanazt a történetet többféle formában el lehet mondani+;A bábjáték komoly dolgokról is szólhat+;A forma mindegy, csak hosszú legyen-
+@t4
+S|Balladából jelenet|Egy ballada fordulópontját megkeresi.|Kőmíves Kelemen balladájában a falak leomlanak. A kőművesek egyezséget kötnek: ez a döntés mindent elindít.|Te megkötötted volna ezt az egyezséget?
+o|Leomlanak a vár falai.;A kőművesek egyezséget kötnek.;Megérkezik Kelemen felesége.;Felépül a vár, de nagy áron.
+v|Miért alkalmas a ballada színpadra?|kevés szóval, feszült jelenetekben mesél;mert vidám és hosszú;mert nincsenek benne szereplők
+S|Mi lett volna, ha…?|Egy irodalmi döntést más irányba visz.|Mi lett volna, ha Nemecsek nem szökik ki lázasan a grundra? Játsszátok el: így derül ki, mennyit ért a döntése.|Melyik mesének adnál más befejezést?
+okozat|párok: [[„Nemecsek a hideg vízben bujkál”,„megbetegszik”],[„lázasan is kimegy a grundra”,„segít megnyerni a csatát”],[„árulónak hiszik”,„igazságtalanul szenved”]]
+i|Az alternatív befejezés segít megérteni az eredetit+;A Pál utcai fiúkat Molnár Ferenc írta+;Egy művet eljátszani tilos-
+S|Ritmus és ellentét|Felismeri a kontrasztot és a tempóváltást.|Harsány lakodalom, és hirtelen csend: belép a hírnök. Az ellentéttől ráz ki a hideg.|Hol láttál már jó ellentétet egy filmben?
+p|fény–árnyék=jó és rossz, titok és nyíltság;lassú–gyors=nyugalom és veszély;hangos–halk=tömeg és magány
+c|Harmónia vagy diszharmónia?|harmónia:összhangban mozgó tánckar,lágy hármashangzat;diszharmónia:egymásba kiabáló szereplők,hamis, éles hangok
+@t5
+S|Főszereplő, segítő, ellenfél|Megnevezi a szereplők funkcióját.|A legkisebb királyfi elindul, a hangya segít, a boszorkány gátol. Majdnem minden mese e hármasra épül. A film is!|Ki a segítő a kedvenc filmedben?
+p|főhős=el akar érni valamit;segítő=támogatja a hőst;ellenfél=akadályozza a hőst
+c|Funkció vagy jellemvonás?|funkció:segítő,ellenfél,főhős;jellemvonás:gyáva,nagylelkű,hirtelen haragú
+S|Történet és cselekmény|Megkülönbözteti, mi történt, attól, hogyan meséljük el.|A történet: ellopták a gyűrűt, kinyomozták. A cselekmény kezdheti a végén: „Tehát ön az!” Aztán visszaugrunk az elejére.|Hol kezdenéd el a tegnapi napod történetét?
+v|Mi a cselekmény?|az események elmesélt sorrendje;a díszlet;a színészek névsora
+i|Egy történetet a végén is el lehet kezdeni+;A mellékszálnak is köze van a főszálhoz+;A cselekményhez nem kell probléma-
+S|A dráma felépítése|Sorba rendezi a dráma szakaszait.|Bevezetés, bonyodalom, tetőpont, megoldás. Olyan, mint egy hegymászás: a csúcs a tetőpont.|Mi volt a tetőpont a legutóbbi filmben, amit láttál?
+o|bevezetés;bonyodalom;kibontakozás;tetőpont;megoldás
+p|bevezetés=megismerjük a szereplőket és a helyet;bonyodalom=megjelenik a probléma;tetőpont=a legfeszültebb pillanat;megoldás=eldől a szereplők sorsa
+@t6
+S|Dialógus és monológ|Megkülönbözteti a színpadi beszéd formáit.|Ketten beszélnek: dialógus. Egyvalaki hosszan, akár magának: monológ. „Lenni vagy nem lenni” – ez a leghíresebb.|Miről tartanál monológot?
+p|dialógus=két vagy több szereplő beszélget;monológ=egy szereplő hosszan beszél;félreszólás=csak a közönség „hallja”
+v|Hamlet egyedül töpreng a színpadon. Mi ez?|monológ;dialógus;jelmez
+S|Díszlet, jelmez, fény|Megmondja, mit ad hozzá a látvány.|Egyetlen szék és kék fény: éjszaka. Ugyanaz a szék piros fényben: veszély. Nem kell hozzá palota.|Milyen fénnyel mutatnád meg a reggelt?
+p|kék fény=éjszaka;meleg sárga fény=napsütés;szűk reflektor=egyetlen szereplő kiemelése
+c|Díszlet, jelmez vagy kellék?|díszlet:festett erdő,palotafal;jelmez:köpeny,korona;kellék:levél,kard
+S|Hang és zene|Hangeffektet készít egyszerű eszközökkel.|Eső: rizs a tálcán. Lódobogás: két kókuszdióhéj. Tűz: celofán. A hallgatód esküdni fog, hogy ég valami!|Mivel csinálnál mennydörgést?
+p|rizs a tálcán=eső;kókuszdióhéjak=lódobogás;gyűrögetett celofán=ropogó tűz;rázott fémlemez=mennydörgés
+i|A csend is hatásos eszköz+;A zene előre jelezheti a veszélyt+;Hangeffekthez csak drága gép jó-
+@t7
+S|Tragédia és komédia|Megkülönbözteti a két alapműfajt.|A tragédiában a hős elbukik valamiért, ami fontos. A komédiában a hibáinkon nevetünk. A görög színházban ezt két maszk jelezte.|Melyiket nézed szívesebben?
+c|Tragédia vagy komédia?|tragédia:a hős elbukik,Rómeó és Júlia;komédia:félreértésekből nevetés,vidám befejezés
+v|Ki írta a Rómeó és Júliát?|William Shakespeare;Molnár Ferenc;Petőfi Sándor
+S|Mitől nevetünk?|Megnevez három humorforrást.|Félreértés, túlzás, ismétlés. Egyszer elcsúszni a banánhéjon: vicces. Harmadszor, amikor már kikerüli, és mégis: nagyon vicces.|Melyik jelenetben nevettél a legnagyobbat?
+p|félreértés=másra gondolnak, mint amiről szó van;túlzás=óriási zsebkendő egy könnycsepphez;ismétlés=harmadszor is ugyanott esik el
+i|A bohózat gyors és tele van túlzással+;Mások megalázása a legjobb humor-;A komikus szereplő magát általában komolyan veszi+
+S|Zenés műfajok|Megkülönbözteti az operát, a musicalt és a táncjátékot.|Operában végig énekelnek, musicalben beszélnek, énekelnek és táncolnak, a balettben a test beszél. Mind történetet mesél.|Láttál már ilyet színpadon vagy filmen?
+p|opera=szinte végig énekelnek;musical=próza, ének és tánc váltakozik;balett=tánccal mesélnek
+v|Ki írta a Bánk bán című operát?|Erkel Ferenc;Bartók Béla;Mozart
+@t8
+S|Kik készítik az előadást?|Megnevez öt színházi mesterséget.|A színészt látod, a többit nem: rendező, díszlettervező, súgó, világosító, ügyelő. Ha jól dolgoznak, észre sem veszed őket.|Te melyik lennél?
+p|rendező=kitalálja, milyen legyen az előadás;súgó=segít, ha a színész elakad;világosító=kezeli a fényeket;ügyelő=szól, mikor ki jön
+c|Látja a közönség?|látja:színész,díszlet,jelmez;nem látja:súgó,ügyelő
+S|Nézőnek lenni|Ismeri a színházi viselkedés szabályait.|A moziban a film nem hall téged. A színházban igen! A nevetésed segít a színésznek, a telefonod zavarja.|Miben más színházban ülni, mint tévét nézni?
+o|Időben érkezem.;Kikapcsolom a telefonomat.;Figyelek és együtt nevetek.;Az előadás végén tapsolok.
+i|A színész érzi a közönség figyelmét+;Suttogva telefonálni szabad-;Minden előadás kicsit más+
+S|Az élmény megbeszélése|Érvekkel mond véleményt egy előadásról.|„Jó volt.” – és miért? „Amikor elsötétült, és csak a lélegzete hallatszott, megijedtem.” Ez már igazi kritika!|Mi maradt meg benned a legutóbbi előadásból?
+c|Megalapozott vélemény vagy sem?|megalapozott:A csend miatt féltem az erdőben.,A piros fény jelezte a veszélyt.;nem az:Uncsi volt.,Jó, mert jó.
+o|Felidézem, mit láttam.;Megfogalmazom, mit éreztem.;Megkeresem, mi okozta.;Meghallgatom mások véleményét.
+#8
+@t0
+S|Légzés és hang|Tudja, hogyan segíti a mély légzés a beszédet.|Tedd a kezed a hasadra, és szívj be levegőt: a hasad emelkedik, a vállad nem. Ebből a levegőből egy hosszú mondat is kijön!|Meddig tudod kitartani az „sz” hangot egy levegővel?
+o|Kényelmesen, egyenesen állok.;Lassan beszívom a levegőt a hasamba.;Rövid szünetet tartok.;Egyenletesen kiengedem egy „sz” hangon.
+c|Segíti vagy nehezíti a szép beszédet?|segíti:egyenes tartás,mély légzés,laza váll;nehezíti:felhúzott váll,összeszorított állkapocs,kapkodás
+S|Hangsúly és szünet|Egy mondatot többféle jelentéssel mond el.|„ÉN ettem meg a tortát.” – „Én ettem MEG a tortát?” Ugyanazok a szavak, és mégis bevallasz vagy csodálkozol.|Mondd el dühösen, majd boldogan: „Hazajöttél.”
+p|halk, lassú beszéd=titok vagy szomorúság;gyors, magas hang=izgalom;hosszú szünet a szó előtt=feszültség
+v|Titkot árulsz el a színpadon. Hogyan mondod?|halkan, de érthetően;üvöltve;hadarva
+S|Test és figyelem|Megnevezi a testbeszéd elemeit.|Tükörjáték: lassan mozgok, te a tükörképem vagy. Ha jól figyelünk, senki nem tudja megmondani, ki vezet.|Kivel játszanál tükörjátékot otthon?
+p|mimika=az arc játéka;gesztus=a kéz mozdulata;testtartás=ahogyan állunk;tekintet=ahová nézünk
+i|Szavak nélkül is lehet üzenni+;Az összefont kar mindig ugyanazt jelenti-;A népi játékokhoz ritmus és figyelem is kell+
+@t1
+S|Állókép|Egy témát mozdulatlan képpel fejez ki.|„Karácsony este” – három, kettő, egy, állj! Az egyik felnyúl a fához, a másik bekukucskál. Hang nincs, mégis látjuk a történetet.|Milyen állókép illene ahhoz: „Lekéstük a vonatot”?
+o|Megbeszéljük a témát.;Mindenki szerepet választ.;Beállunk a képbe.;Megdermedünk, a többiek kitalálják.
+v|Mitől jó egy állókép?|első látásra érthető a helyzet;mindenki egyformán áll;sokat beszélünk közben
+S|Báb és maszk|Megfigyeli, hogyan él meg egy tárgy a mozgástól.|Két gomb egy zoknin, és máris néz rád. Ha a báb előbb odafordul, csak aztán szól, elhisszük, hogy gondolkodik.|Milyen tárgyból készítenél bábot?
+p|kesztyűbáb=a kezemre húzom;marionett=zsinórral mozgatom;árnybáb=fény elé tartom, árnyékát nézzük
+i|A bábnál a fej mozgása is beszél+;A maszk mögött a testünknek kell többet mutatnia+;Bábot csak boltban lehet venni-
+S|Együtt játszani|Figyel a társára, és épít az ötletére.|„Itt a hajónk!” – „Igen, és lyukas!” Az „igen, és…” továbbviszi a játékot. A „nem, ez csak egy szék” megöli.|Mit felelnél: „Jaj, egy sárkány!”?
+c|Továbbviszi vagy megállítja a játékot?|továbbviszi:„Igen, és tüzet okád!”,„Bújjunk el gyorsan!”;megállítja:„Nem is sárkány.”,„Unom.”
+v|A társad azt mondja: „Süllyed a hajó!” Mit válaszolsz?|„Gyorsan, vödröt!”;„Ez csak a padló.”;„Mikor lesz szünet?”
+@t2
+S|Ki, hol, mit akar?|Megnevezi a szituáció alapelemeit.|Egy késő diák, a portásfülke előtt, be akar jutni észrevétlenül. Ennyi elég, és máris elindul a jelenet.|Találj ki egy ki–hol–mit akar hármast!
+p|ki?=egy késésben lévő diák;hol?=a portásfülke előtt;mit akar?=észrevétlenül bejutni;mi akadályozza?=a portás éppen kinéz
+o|Eldöntöm, ki vagyok.;Eldöntöm, hol vagyok.;Eldöntöm, mit akarok.;Elkezdek játszani.
+S|Szerepbe lépni|Belép egy szerepbe, és ki is lép belőle.|A szerep olyan, mint egy kabát: felveszed, játszol, leveszed. A színpadon veszekszünk, utána kezet fogunk.|Milyen szerepet próbálnál ki, ami nem hasonlít rád?
+i|A szerepben mondott mondat nem a játékos véleménye+;Játék után kilépünk a szerepből+;Aki gonoszt játszik, az gonosz ember-
+c|Mivel mutatod meg az öregembert?|jól mutatja:lassú mozdulat,megfontolt hang;nem mutatja:hogy kimondod: „Öreg vagyok.”,hogy nevetsz rajta
+S|A fordulat|Váratlan eseménnyel új irányt ad a jelenetnek.|Két barát békésen horgászik. Egyszer csak… egy üzenet a palackban! A fordulattól a néző előrehajol a székében.|Milyen fordulatot tennél egy unalmas buszútba?
+v|Melyik a legjobb fordulat egy csendes könyvtári jelenetben?|az egyik könyvből levél esik ki, neked címezve;mindenki tovább olvas;vége lesz
+o|Nyugodt helyzet.;Váratlan esemény.;A szereplők reagálnak.;Új helyzet alakul ki.
+@t3
+S|Élményből jelenet|Egy saját élményben megkeresi a feszült pillanatot.|„Elmentünk kirándulni.” – ez még nem jelenet. „Leszállt a köd, és nem láttuk a jelzést.” – ez már az!|Mi volt a legizgalmasabb pillanatod a nyáron?
+c|Jó jelenetnek való vagy csak tény?|jelenet:elveszett a kistesóm a strandon,rossz vonatra szálltunk;tény:esett az eső kedden,ettünk szendvicset
+o|Kiválasztok egy élményt.;Megkeresem a legfeszültebb pillanatot.;Kiosztom a szerepeket.;Eljátsszuk.
+S|Döntési helyzet|Megmutatja, hogy egy szereplő két út közt választ.|Megtaláltad a barátod naplóját. Kinyitod? A néző azért figyel, mert ő is dönt veled.|Te mit tennél a naplóval?
+v|Melyik igazi döntési helyzet?|elmondjam a barátom titkát, hogy segítsek neki?;egyek almát vagy körtét?;hány óra van?
+jelenet|—
+S|Forma és tartalom|A történethez formát választ, és megindokolja.|Az álmot lassú mozgással, a veszekedést ritmusos kopogással is el lehet mesélni. A forma is mond valamit.|Milyen formában mutatnál meg egy rémálmot?
+p|álom=lassított mozgás, halk zene;rohanás a városban=gyors ritmus, keresztező utak;magány=egy ember a nagy, üres térben
+i|Ugyanazt a történetet többféle formában el lehet mondani+;A bábjáték komoly dolgokról is szólhat+;A forma mindegy, csak hosszú legyen-
+@t4
+S|Balladából jelenet|Egy ballada fordulópontját megkeresi.|Kőmíves Kelemen balladájában a falak leomlanak. A kőművesek egyezséget kötnek: ez a döntés mindent elindít.|Te megkötötted volna ezt az egyezséget?
+o|Leomlanak a vár falai.;A kőművesek egyezséget kötnek.;Megérkezik Kelemen felesége.;Felépül a vár, de nagy áron.
+v|Miért alkalmas a ballada színpadra?|kevés szóval, feszült jelenetekben mesél;mert vidám és hosszú;mert nincsenek benne szereplők
+S|Mi lett volna, ha…?|Egy irodalmi döntést más irányba visz.|Mi lett volna, ha Nemecsek nem szökik ki lázasan a grundra? Játsszátok el: így derül ki, mennyit ért a döntése.|Melyik mesének adnál más befejezést?
+okozat|párok: [[„Nemecsek a hideg vízben bujkál”,„megbetegszik”],[„lázasan is kimegy a grundra”,„segít megnyerni a csatát”],[„árulónak hiszik”,„igazságtalanul szenved”]]
+i|Az alternatív befejezés segít megérteni az eredetit+;A Pál utcai fiúkat Molnár Ferenc írta+;Egy művet eljátszani tilos-
+S|Ritmus és ellentét|Felismeri a kontrasztot és a tempóváltást.|Harsány lakodalom, és hirtelen csend: belép a hírnök. Az ellentéttől ráz ki a hideg.|Hol láttál már jó ellentétet egy filmben?
+p|fény–árnyék=jó és rossz, titok és nyíltság;lassú–gyors=nyugalom és veszély;hangos–halk=tömeg és magány
+c|Harmónia vagy diszharmónia?|harmónia:összhangban mozgó tánckar,lágy hármashangzat;diszharmónia:egymásba kiabáló szereplők,hamis, éles hangok
+@t5
+S|Főszereplő, segítő, ellenfél|Megnevezi a szereplők funkcióját.|A legkisebb királyfi elindul, a hangya segít, a boszorkány gátol. Majdnem minden mese e hármasra épül. A film is!|Ki a segítő a kedvenc filmedben?
+p|főhős=el akar érni valamit;segítő=támogatja a hőst;ellenfél=akadályozza a hőst
+c|Funkció vagy jellemvonás?|funkció:segítő,ellenfél,főhős;jellemvonás:gyáva,nagylelkű,hirtelen haragú
+S|Történet és cselekmény|Megkülönbözteti, mi történt, attól, hogyan meséljük el.|A történet: ellopták a gyűrűt, kinyomozták. A cselekmény kezdheti a végén: „Tehát ön az!” Aztán visszaugrunk az elejére.|Hol kezdenéd el a tegnapi napod történetét?
+v|Mi a cselekmény?|az események elmesélt sorrendje;a díszlet;a színészek névsora
+i|Egy történetet a végén is el lehet kezdeni+;A mellékszálnak is köze van a főszálhoz+;A cselekményhez nem kell probléma-
+S|A dráma felépítése|Sorba rendezi a dráma szakaszait.|Bevezetés, bonyodalom, tetőpont, megoldás. Olyan, mint egy hegymászás: a csúcs a tetőpont.|Mi volt a tetőpont a legutóbbi filmben, amit láttál?
+o|bevezetés;bonyodalom;kibontakozás;tetőpont;megoldás
+p|bevezetés=megismerjük a szereplőket és a helyet;bonyodalom=megjelenik a probléma;tetőpont=a legfeszültebb pillanat;megoldás=eldől a szereplők sorsa
+@t6
+S|Dialógus és monológ|Megkülönbözteti a színpadi beszéd formáit.|Ketten beszélnek: dialógus. Egyvalaki hosszan, akár magának: monológ. „Lenni vagy nem lenni” – ez a leghíresebb.|Miről tartanál monológot?
+p|dialógus=két vagy több szereplő beszélget;monológ=egy szereplő hosszan beszél;félreszólás=csak a közönség „hallja”
+v|Hamlet egyedül töpreng a színpadon. Mi ez?|monológ;dialógus;jelmez
+S|Díszlet, jelmez, fény|Megmondja, mit ad hozzá a látvány.|Egyetlen szék és kék fény: éjszaka. Ugyanaz a szék piros fényben: veszély. Nem kell hozzá palota.|Milyen fénnyel mutatnád meg a reggelt?
+p|kék fény=éjszaka;meleg sárga fény=napsütés;szűk reflektor=egyetlen szereplő kiemelése
+c|Díszlet, jelmez vagy kellék?|díszlet:festett erdő,palotafal;jelmez:köpeny,korona;kellék:levél,kard
+S|Hang és zene|Hangeffektet készít egyszerű eszközökkel.|Eső: rizs a tálcán. Lódobogás: két kókuszdióhéj. Tűz: celofán. A hallgatód esküdni fog, hogy ég valami!|Mivel csinálnál mennydörgést?
+p|rizs a tálcán=eső;kókuszdióhéjak=lódobogás;gyűrögetett celofán=ropogó tűz;rázott fémlemez=mennydörgés
+i|A csend is hatásos eszköz+;A zene előre jelezheti a veszélyt+;Hangeffekthez csak drága gép jó-
+@t7
+S|Tragédia és komédia|Megkülönbözteti a két alapműfajt.|A tragédiában a hős elbukik valamiért, ami fontos. A komédiában a hibáinkon nevetünk. A görög színházban ezt két maszk jelezte.|Melyiket nézed szívesebben?
+c|Tragédia vagy komédia?|tragédia:a hős elbukik,Rómeó és Júlia;komédia:félreértésekből nevetés,vidám befejezés
+v|Ki írta a Rómeó és Júliát?|William Shakespeare;Molnár Ferenc;Petőfi Sándor
+S|Mitől nevetünk?|Megnevez három humorforrást.|Félreértés, túlzás, ismétlés. Egyszer elcsúszni a banánhéjon: vicces. Harmadszor, amikor már kikerüli, és mégis: nagyon vicces.|Melyik jelenetben nevettél a legnagyobbat?
+p|félreértés=másra gondolnak, mint amiről szó van;túlzás=óriási zsebkendő egy könnycsepphez;ismétlés=harmadszor is ugyanott esik el
+i|A bohózat gyors és tele van túlzással+;Mások megalázása a legjobb humor-;A komikus szereplő magát általában komolyan veszi+
+S|Zenés műfajok|Megkülönbözteti az operát, a musicalt és a táncjátékot.|Operában végig énekelnek, musicalben beszélnek, énekelnek és táncolnak, a balettben a test beszél. Mind történetet mesél.|Láttál már ilyet színpadon vagy filmen?
+p|opera=szinte végig énekelnek;musical=próza, ének és tánc váltakozik;balett=tánccal mesélnek
+v|Ki írta a Bánk bán című operát?|Erkel Ferenc;Bartók Béla;Mozart
+@t8
+S|Kik készítik az előadást?|Megnevez öt színházi mesterséget.|A színészt látod, a többit nem: rendező, díszlettervező, súgó, világosító, ügyelő. Ha jól dolgoznak, észre sem veszed őket.|Te melyik lennél?
+p|rendező=kitalálja, milyen legyen az előadás;súgó=segít, ha a színész elakad;világosító=kezeli a fényeket;ügyelő=szól, mikor ki jön
+c|Látja a közönség?|látja:színész,díszlet,jelmez;nem látja:súgó,ügyelő
+S|Nézőnek lenni|Ismeri a színházi viselkedés szabályait.|A moziban a film nem hall téged. A színházban igen! A nevetésed segít a színésznek, a telefonod zavarja.|Miben más színházban ülni, mint tévét nézni?
+o|Időben érkezem.;Kikapcsolom a telefonomat.;Figyelek és együtt nevetek.;Az előadás végén tapsolok.
+i|A színész érzi a közönség figyelmét+;Suttogva telefonálni szabad-;Minden előadás kicsit más+
+S|Az élmény megbeszélése|Érvekkel mond véleményt egy előadásról.|„Jó volt.” – és miért? „Amikor elsötétült, és csak a lélegzete hallatszott, megijedtem.” Ez már igazi kritika!|Mi maradt meg benned a legutóbbi előadásból?
+c|Megalapozott vélemény vagy sem?|megalapozott:A csend miatt féltem az erdőben.,A piros fény jelezte a veszélyt.;nem az:Uncsi volt.,Jó, mert jó.
+o|Felidézem, mit láttam.;Megfogalmazom, mit éreztem.;Megkeresem, mi okozta.;Meghallgatom mások véleményét.

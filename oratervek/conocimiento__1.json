@@ -184,9 +184,13 @@
      ],
      "pelda": "Vemos con los ojos, oímos con los oídos, olemos con la nariz, saboreamos con la lengua, tocamos con la piel.",
      "kerdes": "¿Con qué oímos?",
-     "feladat": "parosit",
-     "feladat_mit": "Pares: [[«ojos», «ver»], [«oídos», «oír»], [«nariz», «oler»], [«lengua», «saborear»], [«piel», «tocar»]].",
+     "feladat": "erzek",
+     "feladat_mit": "El programa pone las preguntas y la respuesta. Escribe exactamente este bloque: {\"tipus\": \"erzek\", \"kor\": 7}",
      "gyakorlo": [
+      {
+       "feladat": "parosit",
+       "feladat_mit": "Pares: [[«ojos», «ver»], [«oídos», «oír»], [«nariz», «oler»], [«lengua», «saborear»], [«piel», «tocar»]]."
+      },
       {
        "feladat": "valaszt",
        "feladat_mit": "Pregunta: «¿Con qué olemos una flor?» Opciones: [«la nariz», «los pies»]."

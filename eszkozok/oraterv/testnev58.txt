@@ -1,0 +1,304 @@
+#5
+@t0
+S|Mi történik bemelegítéskor?|Elmagyarázza, mit csinál a szív, az izom és az ízület bemelegítéskor.|Hidegben a gyurma kemény, melegben nyújtható. Az izmod is ilyen: bemelegítve rugalmasabb.|Hogyan veszed észre, hogy már bemelegedtél?
+p|szív=gyorsabban ver, több vért küld;izom=felmelegszik, rugalmasabb lesz;ízület=könnyebben mozog
+o|könnyű futás;ízületek átmozgatása;dinamikus nyújtás;a sportág mozdulatai
+S|Pulzusmérés|Megméri a pulzusát 15 másodperc alatt, és kiszámolja a percenkénti értéket.|15 másodperc alatt 30 ütést számoltál? Akkor 30 · 4 = 120 a pulzusod egy perc alatt.|Miért 4-gyel szorzunk?
+v|15 másodperc alatt 25 ütést számolsz. Mennyi a pulzusod percenként?|100;25;250
+i|Futás után magasabb a pulzus+;A pulzust a csuklón is lehet mérni+;Nyugalomban ver a leggyorsabban a szív-
+S|Levezetés|Megindokolja, miért kell edzés után levezetni.|Ha hirtelen megállsz egy nagy futás után, megszédülhetsz. Pár perc séta segít.|Mit csinálsz a futás utolsó métere után?
+v|Mi a legjobb egy nagy futás után?|pár perc séta, majd nyújtás;azonnal leülni a hideg kőre;még egy vágta
+c|Mikor melyik nyújtás való?|bemelegítéshez:karlendítés,láblendítés;levezetéshez:lassú lábnyújtás,hátnyújtás ülve
+@t1
+S|Futószámok|Megkülönbözteti a rövidtávot, a középtávot és a hosszútávot.|A 60 méter villámgyors, a 800 méterhez már be kell osztani az erőt.|Melyik távot szereted?
+c|Milyen táv?|rövidtáv:60 m,100 m;középtáv:800 m,1500 m;hosszútáv:5000 m,maraton
+v|Hány méter egy kör a szabványos futópályán?|400;100;1000
+S|A térdelőrajt|Sorba rakja a térdelőrajt vezényszavait és mozdulatait.|„Elfoglalni a helyeket!” – letérdelsz. „Vigyázz!” – megemeled a csípőd. A jelre elrugaszkodsz.|Melyik vezényszóra emeled meg a csípőd?
+o|Elfoglalni a helyeket!;Vigyázz!;rajtjel;kifutás a rajtból
+i|A rajtjel előtt elindulni hibás rajt+;Térdelőrajtot a vágtaszámokban használnak+;Térdelőrajtot a maratonon használnak-
+S|Ugrások és dobások|Felismeri az atlétika ugró- és dobószámait.|Távolugrásnál homokba érkezel, magasugrásnál szivacsra. A súlylökésnél nem dobsz, hanem löksz!|Melyiket próbálnád ki?
+c|Melyik csoport?|ugrószám:távolugrás,magasugrás,rúdugrás;dobószám:súlylökés,diszkoszvetés,gerelyhajítás
+v|Hány lábbal ugrunk el távolugrásnál?|egy lábbal;páros lábbal;mindegy
+@t2
+S|Talajtorna|Megnevezi a guruló átfordulást, a kézállást és a mérlegállást.|A kézállás olyan, mint egy gyertya, csak a kezeden állsz. A mérlegállásban a tested T betű.|Melyikhez kell a legtöbb egyensúly?
+p|guruló átfordulás=összehúzott testtel gördülök;kézállás=a kezemen állok, a lábam fent;mérlegállás=egy lábon, a törzs vízszintes
+o|guggolótámasz;az állam a mellkashoz;gördülés a háton;felállás
+S|Tornaszerek|Felismeri a tornaszereket, és tudja, mire valók.|A gerenda csak 10 centiméter széles, mégis szaltóznak rajta a bajnokok!|Melyik szer van a tornatermetekben?
+p|gerenda=egyensúlyozunk rajta;szekrény=átugrunk rajta;gyűrű=függünk és lendülünk rajta;bordásfal=mászunk és nyújtunk rajta
+i|A szekrényugráshoz ugródeszka vagy dobbantó kell+;A szer alá szőnyeget teszünk+;Segítségadás csak kezdőknek kell, haladóknak soha-
+S|Segítségadás|Tudja, hol áll és mit csinál az, aki segít.|Aki segít, oldalt áll, és a csípőnél vagy a combnál támasztja a társát. Végig figyel.|Kiben bízol meg annyira, hogy segítsen?
+v|Hol áll a segítő guruló átfordulásnál?|oldalt, a társa mellett;a társa háta mögött messze;a szőnyeg másik végén ülve
+i|A segítő végig a társát figyeli+;Segítségadás közben lehet telefonozni-;Előtte megbeszéljük, mit csinál a másik+
+@t3
+S|Sportjátékok alapszabályai|Összeveti a labdarúgás, a kosárlabda, a kézilabda és a röplabda létszámát.|Egy kosárcsapatban 5 játékos van a pályán, egy focicsapatban 11.|Melyiket játszod szívesen?
+p|kosárlabda=5 játékos;röplabda=6 játékos;kézilabda=7 játékos;labdarúgás=11 játékos
+v|Hány játékos van egy röplabdacsapatból a pályán?|6;5;11
+S|Szabálytalan vagy nem?|Felismeri a lépéshibát, a kezezést és a szabályos megoldást.|Kosárlabdában ha pattogtatás nélkül szaladsz a labdával, az lépéshiba.|Láttál már ilyet meccsen?
+c|Kosárlabda és foci. Szabályos?|szabályos:pattogtatok a kosárban,a kapus kézzel véd;szabálytalan:szaladok a labdával a kézben,kézzel ütök gólt fociban
+i|Röplabdában egy csapat legfeljebb háromszor érhet a labdához, mielőtt átküldi+;Kézilabdában lábbal szabad a kapura lőni-;Kosárlabdában a távoli kosár 3 pontot ér+
+S|Csapatmunka|Megmondja, mikor jobb passzolni, és mikor lőni.|Két védő áll előtted, a társad üresen. A jó játékos ilyenkor passzol.|Te melyiket választod gyakrabban?
+v|Két védő áll előtted, a társad teljesen szabadon. Mit teszel?|passzolok neki;mindenáron kapura lövök;megállok a labdával
+o|megszerzem a labdát;körülnézek;a szabad társamnak passzolok;új helyre futok
+@t4
+S|Népi és testnevelési játékok|Csoportosítja a játékokat fogó-, labda- és ügyességi játékokra.|A kidobós labdajáték és ügyességi próba is egyszerre. A méta pedig a baseball rokona.|Melyiket tanítanád meg a kisebbeknek?
+c|Milyen játék?|labdajáték:kidobós,méta;fogójáték:szoborfogó,láncfogó;ügyességi verseny:zsákban futás,tojásvivő verseny
+v|Melyik népi játék hasonlít a baseballhoz?|méta;ipi-apacs;láncfogó
+S|Játékvezető leszek|Elmagyaráz egy játékot: cél, szabály, győztes.|Ha egy játékot tanítasz, három dolog kell: mi a cél, mit nem szabad, és ki nyer.|Magyarázd el két mondatban a kidobóst!
+o|elmondom a célt;elmondom a szabályokat;csapatokat alakítunk;elindul a játék
+i|A jó szabály rövid és érthető+;Játék közben az én csapatom javára változtatom a szabályt-;Mindenkit bevonunk+
+@t5
+S|Önvédelem: az első lépés|Tudja, hogy az önvédelem első lépése az elkerülés és a segítségkérés.|A legjobb karatés is elsétál a bajtól, ha teheti. Hangosan segítséget kérni nem gyávaság.|Kihez fordulnál, ha bántanak?
+o|észreveszem a veszélyt;elmegyek onnan;hangosan segítséget kérek;elmondom egy felnőttnek
+i|Az önvédelem célja, hogy biztonságban legyek+;Segítséget kérni gyávaság-;Futva elmenni is jó megoldás+
+S|Küzdősportok|Megkülönbözteti a judót, a birkózást és a karatét.|Judóban ruhát fogva dobunk, birkózásban nincs ütés, karatéban ütés és rúgás van – szabályokkal.|Melyiket láttad már élőben?
+p|judo=a ruhát fogva dobunk;birkózás=fogás és leszorítás, ütés nélkül;karate=ütések és rúgások szabályokkal
+v|Melyik ország sportja eredetileg a judo?|Japán;Brazília;Kanada
+@t6
+S|Sport a szabadban|Összeköti a természeti körülményt és a hozzá való sportot.|Szél? Sárkány vagy vitorla. Hó? Síelés. Hegy? Túra. A természet maga a tornaterem.|Mit lehet sportolni ott, ahol laksz?
+p|hó=síelés;szél=vitorlázás;hegy=túrázás;sima út=kerékpározás
+c|Mi kell a kerékpártúrához?|kell:sisak,víz,defektjavító;nem kell:úszószemüveg,korcsolya
+S|Felkészülés és környezet|Felkészül az időjárásra, és vigyáz a természetre.|Hőségben kalap, víz, árnyék. Zivatarban le a hegyről, és nem állunk egyedül álló fa alá!|Mit teszel, ha túra közben villámlani kezd?
+v|Hol a legveszélyesebb állni villámláskor?|egyedül álló magas fa alatt;zárt autóban;házban
+i|Amit vittem, azt haza is viszem+;Hőségben gyakran iszom+;Villámláskor a hegytetőn a legbiztonságosabb-
+@t7
+S|Úszásnemek és szabályok|Megkülönbözteti a négy versenyúszásnemet.|Gyors, mell, hát, pillangó: a négy úszásnem. A vegyesúszásban mind a négy benne van!|Melyik a legnehezebb szerinted?
+p|gyorsúszás=a kar felváltva előre nyúl;mellúszás=a láb úgy rúg, mint a békáé;hátúszás=hanyatt fekve úszunk;pillangóúszás=a két kar egyszerre lendül előre
+v|Hány úszásnem van a vegyesúszásban?|4;2;6
+S|Vízbiztonság|Tudja, mit tegyen, ha valaki bajba kerül a vízben.|Ne ugorj be utána! Szólj a vízimentőnek, dobj be valami úszó tárgyat, és hívd a 112-t.|Mit dobnál be neki?
+o|hangosan segítséget kérek;bedobok valami úszó tárgyat;hívom a 112-t;ott maradok, amíg segítség jön
+i|Ismeretlen vízbe fejest ugrani veszélyes+;Ha valaki fuldoklik, gyerekként rögtön utánaugrom-;A segélyhívó szám a 112+
+@t8
+S|Testtartás és gerinc|Felismeri a jó testtartást, és tudja, mi rontja el.|A telefon fölé hajolva a nyakad sokkal nagyobb súlyt tart, mint egyenesen. Emeld szemmagasságba!|Hogyan tartod most a fejed?
+c|Jót tesz a gerincednek?|jót tesz:úszás,két vállon hordott táska,felállás óránként;árt neki:órákig görnyedés,félvállas nehéz táska
+v|Hogyan érdemes telefont nézni?|szemmagasságba emelve;mélyen lehajtott fejjel;hason fekve órákig
+S|Gyógytestnevelés|Tudja, hogy a gyógytestnevelés erősít és segít, nem büntetés.|Ha gyenge a hátizmod, a gyógytornász olyan gyakorlatot ad, ami pont azt erősíti. Mint egy személyi edző!|Ismersz valakit, aki jár rá?
+i|A gyógytestnevelés az izmokat erősíti+;Aki gyógytestnevelésre jár, annak tilos mozogni-;A gyakorlatokat szakember választja ki+
+v|Ki mondja meg, milyen gyógytorna kell?|orvos vagy gyógytornász;egy videó;a szomszéd
+#6
+@t0
+S|Mi történik bemelegítéskor?|Elmagyarázza, mit csinál a szív, az izom és az ízület bemelegítéskor.|Hidegben a gyurma kemény, melegben nyújtható. Az izmod is ilyen: bemelegítve rugalmasabb.|Hogyan veszed észre, hogy már bemelegedtél?
+p|szív=gyorsabban ver, több vért küld;izom=felmelegszik, rugalmasabb lesz;ízület=könnyebben mozog
+o|könnyű futás;ízületek átmozgatása;dinamikus nyújtás;a sportág mozdulatai
+S|Pulzusmérés|Megméri a pulzusát 15 másodperc alatt, és kiszámolja a percenkénti értéket.|15 másodperc alatt 30 ütést számoltál? Akkor 30 · 4 = 120 a pulzusod egy perc alatt.|Miért 4-gyel szorzunk?
+v|15 másodperc alatt 25 ütést számolsz. Mennyi a pulzusod percenként?|100;25;250
+i|Futás után magasabb a pulzus+;A pulzust a csuklón is lehet mérni+;Nyugalomban ver a leggyorsabban a szív-
+S|Levezetés|Megindokolja, miért kell edzés után levezetni.|Ha hirtelen megállsz egy nagy futás után, megszédülhetsz. Pár perc séta segít.|Mit csinálsz a futás utolsó métere után?
+v|Mi a legjobb egy nagy futás után?|pár perc séta, majd nyújtás;azonnal leülni a hideg kőre;még egy vágta
+c|Mikor melyik nyújtás való?|bemelegítéshez:karlendítés,láblendítés;levezetéshez:lassú lábnyújtás,hátnyújtás ülve
+@t1
+S|Futószámok|Megkülönbözteti a rövidtávot, a középtávot és a hosszútávot.|A 60 méter villámgyors, a 800 méterhez már be kell osztani az erőt.|Melyik távot szereted?
+c|Milyen táv?|rövidtáv:60 m,100 m;középtáv:800 m,1500 m;hosszútáv:5000 m,maraton
+v|Hány méter egy kör a szabványos futópályán?|400;100;1000
+S|A térdelőrajt|Sorba rakja a térdelőrajt vezényszavait és mozdulatait.|„Elfoglalni a helyeket!” – letérdelsz. „Vigyázz!” – megemeled a csípőd. A jelre elrugaszkodsz.|Melyik vezényszóra emeled meg a csípőd?
+o|Elfoglalni a helyeket!;Vigyázz!;rajtjel;kifutás a rajtból
+i|A rajtjel előtt elindulni hibás rajt+;Térdelőrajtot a vágtaszámokban használnak+;Térdelőrajtot a maratonon használnak-
+S|Ugrások és dobások|Felismeri az atlétika ugró- és dobószámait.|Távolugrásnál homokba érkezel, magasugrásnál szivacsra. A súlylökésnél nem dobsz, hanem löksz!|Melyiket próbálnád ki?
+c|Melyik csoport?|ugrószám:távolugrás,magasugrás,rúdugrás;dobószám:súlylökés,diszkoszvetés,gerelyhajítás
+v|Hány lábbal ugrunk el távolugrásnál?|egy lábbal;páros lábbal;mindegy
+@t2
+S|Talajtorna|Megnevezi a guruló átfordulást, a kézállást és a mérlegállást.|A kézállás olyan, mint egy gyertya, csak a kezeden állsz. A mérlegállásban a tested T betű.|Melyikhez kell a legtöbb egyensúly?
+p|guruló átfordulás=összehúzott testtel gördülök;kézállás=a kezemen állok, a lábam fent;mérlegállás=egy lábon, a törzs vízszintes
+o|guggolótámasz;az állam a mellkashoz;gördülés a háton;felállás
+S|Tornaszerek|Felismeri a tornaszereket, és tudja, mire valók.|A gerenda csak 10 centiméter széles, mégis szaltóznak rajta a bajnokok!|Melyik szer van a tornatermetekben?
+p|gerenda=egyensúlyozunk rajta;szekrény=átugrunk rajta;gyűrű=függünk és lendülünk rajta;bordásfal=mászunk és nyújtunk rajta
+i|A szekrényugráshoz ugródeszka vagy dobbantó kell+;A szer alá szőnyeget teszünk+;Segítségadás csak kezdőknek kell, haladóknak soha-
+S|Segítségadás|Tudja, hol áll és mit csinál az, aki segít.|Aki segít, oldalt áll, és a csípőnél vagy a combnál támasztja a társát. Végig figyel.|Kiben bízol meg annyira, hogy segítsen?
+v|Hol áll a segítő guruló átfordulásnál?|oldalt, a társa mellett;a társa háta mögött messze;a szőnyeg másik végén ülve
+i|A segítő végig a társát figyeli+;Segítségadás közben lehet telefonozni-;Előtte megbeszéljük, mit csinál a másik+
+@t3
+S|Sportjátékok alapszabályai|Összeveti a labdarúgás, a kosárlabda, a kézilabda és a röplabda létszámát.|Egy kosárcsapatban 5 játékos van a pályán, egy focicsapatban 11.|Melyiket játszod szívesen?
+p|kosárlabda=5 játékos;röplabda=6 játékos;kézilabda=7 játékos;labdarúgás=11 játékos
+v|Hány játékos van egy röplabdacsapatból a pályán?|6;5;11
+S|Szabálytalan vagy nem?|Felismeri a lépéshibát, a kezezést és a szabályos megoldást.|Kosárlabdában ha pattogtatás nélkül szaladsz a labdával, az lépéshiba.|Láttál már ilyet meccsen?
+c|Kosárlabda és foci. Szabályos?|szabályos:pattogtatok a kosárban,a kapus kézzel véd;szabálytalan:szaladok a labdával a kézben,kézzel ütök gólt fociban
+i|Röplabdában egy csapat legfeljebb háromszor érhet a labdához, mielőtt átküldi+;Kézilabdában lábbal szabad a kapura lőni-;Kosárlabdában a távoli kosár 3 pontot ér+
+S|Csapatmunka|Megmondja, mikor jobb passzolni, és mikor lőni.|Két védő áll előtted, a társad üresen. A jó játékos ilyenkor passzol.|Te melyiket választod gyakrabban?
+v|Két védő áll előtted, a társad teljesen szabadon. Mit teszel?|passzolok neki;mindenáron kapura lövök;megállok a labdával
+o|megszerzem a labdát;körülnézek;a szabad társamnak passzolok;új helyre futok
+@t4
+S|Népi és testnevelési játékok|Csoportosítja a játékokat fogó-, labda- és ügyességi játékokra.|A kidobós labdajáték és ügyességi próba is egyszerre. A méta pedig a baseball rokona.|Melyiket tanítanád meg a kisebbeknek?
+c|Milyen játék?|labdajáték:kidobós,méta;fogójáték:szoborfogó,láncfogó;ügyességi verseny:zsákban futás,tojásvivő verseny
+v|Melyik népi játék hasonlít a baseballhoz?|méta;ipi-apacs;láncfogó
+S|Játékvezető leszek|Elmagyaráz egy játékot: cél, szabály, győztes.|Ha egy játékot tanítasz, három dolog kell: mi a cél, mit nem szabad, és ki nyer.|Magyarázd el két mondatban a kidobóst!
+o|elmondom a célt;elmondom a szabályokat;csapatokat alakítunk;elindul a játék
+i|A jó szabály rövid és érthető+;Játék közben az én csapatom javára változtatom a szabályt-;Mindenkit bevonunk+
+@t5
+S|Önvédelem: az első lépés|Tudja, hogy az önvédelem első lépése az elkerülés és a segítségkérés.|A legjobb karatés is elsétál a bajtól, ha teheti. Hangosan segítséget kérni nem gyávaság.|Kihez fordulnál, ha bántanak?
+o|észreveszem a veszélyt;elmegyek onnan;hangosan segítséget kérek;elmondom egy felnőttnek
+i|Az önvédelem célja, hogy biztonságban legyek+;Segítséget kérni gyávaság-;Futva elmenni is jó megoldás+
+S|Küzdősportok|Megkülönbözteti a judót, a birkózást és a karatét.|Judóban ruhát fogva dobunk, birkózásban nincs ütés, karatéban ütés és rúgás van – szabályokkal.|Melyiket láttad már élőben?
+p|judo=a ruhát fogva dobunk;birkózás=fogás és leszorítás, ütés nélkül;karate=ütések és rúgások szabályokkal
+v|Melyik ország sportja eredetileg a judo?|Japán;Brazília;Kanada
+@t6
+S|Sport a szabadban|Összeköti a természeti körülményt és a hozzá való sportot.|Szél? Sárkány vagy vitorla. Hó? Síelés. Hegy? Túra. A természet maga a tornaterem.|Mit lehet sportolni ott, ahol laksz?
+p|hó=síelés;szél=vitorlázás;hegy=túrázás;sima út=kerékpározás
+c|Mi kell a kerékpártúrához?|kell:sisak,víz,defektjavító;nem kell:úszószemüveg,korcsolya
+S|Felkészülés és környezet|Felkészül az időjárásra, és vigyáz a természetre.|Hőségben kalap, víz, árnyék. Zivatarban le a hegyről, és nem állunk egyedül álló fa alá!|Mit teszel, ha túra közben villámlani kezd?
+v|Hol a legveszélyesebb állni villámláskor?|egyedül álló magas fa alatt;zárt autóban;házban
+i|Amit vittem, azt haza is viszem+;Hőségben gyakran iszom+;Villámláskor a hegytetőn a legbiztonságosabb-
+@t7
+S|Úszásnemek és szabályok|Megkülönbözteti a négy versenyúszásnemet.|Gyors, mell, hát, pillangó: a négy úszásnem. A vegyesúszásban mind a négy benne van!|Melyik a legnehezebb szerinted?
+p|gyorsúszás=a kar felváltva előre nyúl;mellúszás=a láb úgy rúg, mint a békáé;hátúszás=hanyatt fekve úszunk;pillangóúszás=a két kar egyszerre lendül előre
+v|Hány úszásnem van a vegyesúszásban?|4;2;6
+S|Vízbiztonság|Tudja, mit tegyen, ha valaki bajba kerül a vízben.|Ne ugorj be utána! Szólj a vízimentőnek, dobj be valami úszó tárgyat, és hívd a 112-t.|Mit dobnál be neki?
+o|hangosan segítséget kérek;bedobok valami úszó tárgyat;hívom a 112-t;ott maradok, amíg segítség jön
+i|Ismeretlen vízbe fejest ugrani veszélyes+;Ha valaki fuldoklik, gyerekként rögtön utánaugrom-;A segélyhívó szám a 112+
+@t8
+S|Testtartás és gerinc|Felismeri a jó testtartást, és tudja, mi rontja el.|A telefon fölé hajolva a nyakad sokkal nagyobb súlyt tart, mint egyenesen. Emeld szemmagasságba!|Hogyan tartod most a fejed?
+c|Jót tesz a gerincednek?|jót tesz:úszás,két vállon hordott táska,felállás óránként;árt neki:órákig görnyedés,félvállas nehéz táska
+v|Hogyan érdemes telefont nézni?|szemmagasságba emelve;mélyen lehajtott fejjel;hason fekve órákig
+S|Gyógytestnevelés|Tudja, hogy a gyógytestnevelés erősít és segít, nem büntetés.|Ha gyenge a hátizmod, a gyógytornász olyan gyakorlatot ad, ami pont azt erősíti. Mint egy személyi edző!|Ismersz valakit, aki jár rá?
+i|A gyógytestnevelés az izmokat erősíti+;Aki gyógytestnevelésre jár, annak tilos mozogni-;A gyakorlatokat szakember választja ki+
+v|Ki mondja meg, milyen gyógytorna kell?|orvos vagy gyógytornász;egy videó;a szomszéd
+#7
+@t0
+S|Edzéstervet készítek|Felépít egy edzést: bemelegítés, fő rész, levezetés.|Egy jó edzés olyan, mint egy film: bevezetés, izgalmas közép, lezárás. Mind a három kell!|Mennyi ideig tart nálad a bemelegítés?
+o|bemelegítés;technikai gyakorlat;erős fő rész;levezetés és nyújtás
+v|Egy 60 perces edzésből körülbelül mennyi legyen a bemelegítés?|10–15 perc;1 perc;45 perc
+S|Állóképesség, erő, gyorsaság|Megkülönbözteti a kondicionális képességeket, és gyakorlatot társít hozzájuk.|A maratonfutó állóképes, a súlyemelő erős, a sprinter gyors. Neked melyik a legerősebb oldalad?|Melyiket szeretnéd fejleszteni?
+p|állóképesség=30 perc kocogás;erő=fekvőtámasz;gyorsaság=30 méteres vágta;hajlékonyság=nyújtás
+c|Mit fejleszt?|állóképesség:kerékpártúra,kocogás;erő:húzódzkodás,guggolás
+S|Mennyit mozogjak?|Tudja a napi egy óra mozgás ajánlását, és reálisan tervez.|Az Egészségügyi Világszervezet szerint 5 és 17 éves kor között naponta átlagosan 60 perc mozgás kell. A gyaloglás is számít!|Miből rakod össze a mai 60 percet?
+v|Átlagosan mennyi mozgást ajánl naponta a WHO az 5–17 éveseknek?|60 percet;10 percet;5 órát
+i|A gyors séta is mozgás+;Pihenőnap is kell a nehéz edzések között+;Fájdalom esetén még erősebben kell edzeni-
+@t1
+S|Váltófutás|Tudja, hogyan adják át a váltóbotot, és miért van váltózóna.|A 4 × 100 méteres váltóban a bot a fontos: nem az nyer, akinek a leggyorsabb futói vannak, hanem aki jól vált.|Kinek adnád át a botot?
+o|az első futó rajtol;a váltózónában átadja a botot;a következő futó gyorsít;az utolsó befut a célba
+i|A botot a váltózónában kell átadni+;Ha leesik a bot, soha nem szabad felvenni-;A 4 × 100 méteren négy futó van+
+S|Erőbeosztás hosszútávon|Kiszámolja az átlagos tempót, és egyenletesen osztja be az erejét.|2000 métert futsz 10 perc alatt? Akkor 5 perc egy kilométer. Ez a tempód.|Mennyi a tempód, ha 3 km-t 18 perc alatt futsz?
+v|3 kilométert 18 perc alatt futsz. Mennyi idő jut egy kilométerre?|6 perc;3 perc;18 perc
+i|Az elején túl gyorsan indulni gyakori hiba+;Az egyenletes tempó gazdaságos+;Hosszútávon végig visszatartott lélegzettel futunk-
+S|Magasugrás és súlylökés|Elmagyarázza a flop technika és a súlylökés lényegét.|Dick Fosbury 1968-ban háttal ugrotta át a lécet, és olimpiát nyert. Azóta szinte mindenki így ugrik.|Te hogyan ugranád át?
+v|Hogyan megy át a léc fölött a flop technikával ugró?|háttal;hassal előre;ülve
+c|Melyik szabály hol érvényes?|magasugrás:egy lábról ugrunk el,nem verjük le a lécet;súlylökés:a golyó a nyaknál indul,a dobókörben maradunk
+@t2
+S|Összefüggő talajgyakorlat|Több elemet fűz össze, és figyel az átmenetekre.|A bíró nemcsak a kézállást nézi, hanem azt is, hogyan jutsz el odáig. A gyakorlat olyan, mint egy mondat.|Milyen elemmel kezdenéd?
+o|kiinduló helyzet, alapállás;guruló átfordulás;mérlegállás;kézenátfordulás oldalt;befejező állás
+v|Mit jelent, hogy a gyakorlat „összefüggő”?|az elemek megállás nélkül követik egymást;csak egy elemből áll;hangosan számolunk
+S|Törzserő|Megindokolja, miért kell a törzs ereje minden tornaelemhez.|Fogd meg a ceruzát középen: egyenes marad. A nedves spagetti összecsuklik. A törzsizom tart meg ceruzának.|Meddig bírod az alkartámaszt?
+v|Melyik gyakorlat erősíti legjobban a törzset?|alkartámasz (plank);csuklókörzés;gyors gépelés
+i|A törzsizmok védik a gerincet+;A tornászoknak csak a karjuk számít-;Az alkartámaszban a test egyenes+
+S|Félelem és bátorság|Felismeri a félelmet, és kis lépésekre bontja a nehéz elemet.|A kézállást először falnál próbáljuk, aztán segítővel, végül egyedül. Így a félelem is kisebb lesz.|Mitől félsz a tornán?
+o|gyakorlás a falnál;gyakorlás segítővel;rövid ideig egyedül;biztos kézállás
+i|Félni természetes+;Aki fél, az gyáva-;A lépésenkénti tanulás biztonságosabb+
+@t3
+S|Taktika|Megkülönbözteti az emberfogást és a zónavédekezést.|Emberfogásnál a te embered a tiéd, akárhova megy. Zónában a területedet véded.|Melyiket játssza a kedvenc csapatod?
+p|emberfogás=mindig ugyanazt az ellenfelet őrzöm;zónavédekezés=egy területet védek;kontra=labdaszerzés után gyors támadás
+v|Az ellenfél elveszti a labdát, és ti azonnal támadtok. Mi ez?|kontra;zónavédekezés;időkérés
+S|Szabályok pontosabban|Eligazodik a les, a harmadik érintés és a 3 pontos vonal szabályában.|Les: amikor a passz pillanatában közelebb vagy az ellenfél kapujához, mint a labda és az utolsó előtti védő.|El tudnád magyarázni a lest a testvérednek?
+c|Melyik sportág szabálya?|labdarúgás:les,szöglet;kosárlabda:lépéshiba,3 pontos dobás;röplabda:három érintés,nyitás
+i|A les szabálya a kosárlabdában is van-;Röplabdában egy játszma általában 25 pontig tart, legalább 2 pont különbséggel+;Kézilabdában a kapuelőtérben csak a kapus állhat+
+S|Csapatkapitány|Tudja, hogyan lehet biztatni és vitát lezárni.|Kihagyott büntető után a jó kapitány nem kiabál, hanem odamegy: „Semmi baj, a következő bemegy!”|Te mit mondanál?
+v|A társad kihagyta a büntetőt. Mit mond a jó kapitány?|Semmi baj, folytassuk!;Miattad veszítünk!;Többet nem játszhatsz!
+i|A bíró döntését elfogadjuk+;A vitát ütéssel kell lezárni-;A cserejátékos is a csapat része+
+@t4
+S|Játékot tervezek|Kitalál egy játékot megadott eszközökkel, és szabályt ír hozzá.|Van két labdád és négy bóját kaptál. Mi a cél? Hány csapat? Mikor van vége? Máris kész egy új játék!|Mi lesz a játékod neve?
+o|kitalálom a célt;megírom a szabályokat;kipróbáljuk;javítok a szabályon
+i|A jó játékban mindenki mozog+;A szabályt ki kell próbálni+;Minél több a szabály, annál jobb a játék-
+S|Hagyományőrző sportok|Ismeri a lovasíjászat, a métázás és a baranta szerepét.|A lovasíjász vágtázó lóról lő célba – Kassai Lajos keltette újra életre Magyarországon ezt a sportot.|Kipróbálnád?
+p|lovasíjászat=célba lövés vágtázó lóról;méta=ütős labdajáték futással;baranta=hagyományos magyar harcművészet
+v|Miben ügyes a lovasíjász?|lovaglásban és célzásban;úszásban;kötélmászásban
+@t5
+S|Önvédelem és a jog határa|Tudja, hogy a védekezés célja az elhárítás, nem a megtorlás.|Ha valaki megragad, kiszabadítod magad, és elfutsz. Ha már elszaladt, utánamenni és megütni nem önvédelem.|Hol a határ szerinted?
+c|Önvédelem?|igen:kiszabadulok és elfutok,segítségért kiáltok;nem:később bosszúból ütök,egy csúnya nézésért ütök
+i|A cél, hogy biztonságban legyek+;A bosszú is önvédelem-;Az esetet elmondom egy felnőttnek+
+S|Küzdősport és önuralom|Kapcsolatot talál a küzdősport és az önuralom között.|A fekete öves sem verekszik az utcán. Minél ügyesebb, annál jobban tud uralkodni magán.|Mi segít neked, ha mérges vagy?
+v|Mit tanít elsősorban a küzdősport?|önuralmat és tiszteletet;hogyan kezdjünk verekedést;hogyan féljenek tőlünk
+o|észreveszem, hogy dühös vagyok;lassan lélegzem;elszámolok tízig;nyugodtan megszólalok
+@t6
+S|Túratervezés|Kiszámolja a menetidőt, és összeállít egy tervet.|Síkon óránként kb. 4 km-t megyünk. Egy 12 km-es túra 3 óra – és a pihenő!|Mennyi idő kell egy 8 km-es sík túrához?
+v|Óránként 4 km-t gyalogoltok. Mennyi idő alatt teszitek meg a 12 km-t pihenő nélkül?|3 óra;4 óra;12 óra
+c|Mit nézek meg indulás előtt?|fontos:időjárás,térkép,töltött telefon,elég víz;nem fontos:mások ruhájának márkája
+S|Fenntartható sport|Megnevez környezetbarát megoldásokat a sportban.|Egyszer használatos palack helyett kulacs, autó helyett bicikli az edzésre: a bolygó is a csapatodban játszik.|Te hogyan jársz edzésre?
+c|Környezetbarát?|igen:újratölthető kulacs,biciklivel edzésre,használt felszerelés cseréje;nem:eldobott pillepalack,üres autóval 300 méter
+i|Az erdei úton maradok, hogy ne tapossam le a növényeket+;A szemetet a bokor alá rejtem-;A használt cipőt oda is lehet adni másnak+
+@t7
+S|Úszástechnika|Felismeri a gyorsúszás légzésének és lábtempójának hibáit.|Gyorsúszásnál oldalra veszünk levegőt, nem előre emeljük a fejet – különben a lábunk lesüllyed.|Melyik oldalra veszel levegőt?
+v|Hogyan veszünk levegőt gyorsúszásnál?|oldalra fordítjuk a fejünket;magasan előre emeljük a fejünket;a víz alatt az orrunkon be
+i|Kifújni a vízbe is lehet+;Ha magasra emelem a fejem, a lábam lesüllyed+;Gyorsúszásban a két kar egyszerre lendül előre-
+S|Vízimentés alapjai|Sorba rakja a segítségnyújtás biztonságos lépéseit.|„Kiálts, dobj, hívj!” – a partról segítesz. A beugrás a kiképzett mentő dolga.|Mit találnál a parton, ami úszik?
+o|segítségért kiáltok;úszó tárgyat dobok be;hívom a 112-t;irányítom a segítséget
+c|Mi való bedobni?|jó:mentőöv,üres, lezárt kanna,labda;rossz:kő,nehéz táska
+@t8
+S|Egyoldalú terhelés|Felismeri az egyoldalú terhelést, és javaslatot tesz a pótlására.|Aki mindig jobb kézzel teniszezik, annak a bal oldala gyengébb marad. Ezért kell kiegészítő edzés.|A te sportod melyik oldalad használja jobban?
+c|Milyen terhelés?|egyoldalú:tenisz,vívás;mindkét oldalt dolgoztatja:úszás,futás
+v|Mit tegyen a teniszező, hogy ne legyen féloldalas?|a másik oldalát is erősíti;abbahagyja a mozgást;csak többet teniszezik
+S|Regeneráció|Tudja, hogy az alvás, a folyadék és a pihenőnap is az edzés része.|Az izom nem edzés közben erősödik, hanem utána, pihenéskor. Az alvás is edzés!|Hány órát alszol egy átlagos éjszaka?
+i|Serdülőkorban 8–10 óra alvás ajánlott+;Pihenőnapon gyengül meg az izom-;Edzés közben és után is kell inni+
+v|Mikor épül az izom?|pihenés és alvás közben;csak edzés közben;soha
+#8
+@t0
+S|Edzéstervet készítek|Felépít egy edzést: bemelegítés, fő rész, levezetés.|Egy jó edzés olyan, mint egy film: bevezetés, izgalmas közép, lezárás. Mind a három kell!|Mennyi ideig tart nálad a bemelegítés?
+o|bemelegítés;technikai gyakorlat;erős fő rész;levezetés és nyújtás
+v|Egy 60 perces edzésből körülbelül mennyi legyen a bemelegítés?|10–15 perc;1 perc;45 perc
+S|Állóképesség, erő, gyorsaság|Megkülönbözteti a kondicionális képességeket, és gyakorlatot társít hozzájuk.|A maratonfutó állóképes, a súlyemelő erős, a sprinter gyors. Neked melyik a legerősebb oldalad?|Melyiket szeretnéd fejleszteni?
+p|állóképesség=30 perc kocogás;erő=fekvőtámasz;gyorsaság=30 méteres vágta;hajlékonyság=nyújtás
+c|Mit fejleszt?|állóképesség:kerékpártúra,kocogás;erő:húzódzkodás,guggolás
+S|Mennyit mozogjak?|Tudja a napi egy óra mozgás ajánlását, és reálisan tervez.|Az Egészségügyi Világszervezet szerint 5 és 17 éves kor között naponta átlagosan 60 perc mozgás kell. A gyaloglás is számít!|Miből rakod össze a mai 60 percet?
+v|Átlagosan mennyi mozgást ajánl naponta a WHO az 5–17 éveseknek?|60 percet;10 percet;5 órát
+i|A gyors séta is mozgás+;Pihenőnap is kell a nehéz edzések között+;Fájdalom esetén még erősebben kell edzeni-
+@t1
+S|Váltófutás|Tudja, hogyan adják át a váltóbotot, és miért van váltózóna.|A 4 × 100 méteres váltóban a bot a fontos: nem az nyer, akinek a leggyorsabb futói vannak, hanem aki jól vált.|Kinek adnád át a botot?
+o|az első futó rajtol;a váltózónában átadja a botot;a következő futó gyorsít;az utolsó befut a célba
+i|A botot a váltózónában kell átadni+;Ha leesik a bot, soha nem szabad felvenni-;A 4 × 100 méteren négy futó van+
+S|Erőbeosztás hosszútávon|Kiszámolja az átlagos tempót, és egyenletesen osztja be az erejét.|2000 métert futsz 10 perc alatt? Akkor 5 perc egy kilométer. Ez a tempód.|Mennyi a tempód, ha 3 km-t 18 perc alatt futsz?
+v|3 kilométert 18 perc alatt futsz. Mennyi idő jut egy kilométerre?|6 perc;3 perc;18 perc
+i|Az elején túl gyorsan indulni gyakori hiba+;Az egyenletes tempó gazdaságos+;Hosszútávon végig visszatartott lélegzettel futunk-
+S|Magasugrás és súlylökés|Elmagyarázza a flop technika és a súlylökés lényegét.|Dick Fosbury 1968-ban háttal ugrotta át a lécet, és olimpiát nyert. Azóta szinte mindenki így ugrik.|Te hogyan ugranád át?
+v|Hogyan megy át a léc fölött a flop technikával ugró?|háttal;hassal előre;ülve
+c|Melyik szabály hol érvényes?|magasugrás:egy lábról ugrunk el,nem verjük le a lécet;súlylökés:a golyó a nyaknál indul,a dobókörben maradunk
+@t2
+S|Összefüggő talajgyakorlat|Több elemet fűz össze, és figyel az átmenetekre.|A bíró nemcsak a kézállást nézi, hanem azt is, hogyan jutsz el odáig. A gyakorlat olyan, mint egy mondat.|Milyen elemmel kezdenéd?
+o|kiinduló helyzet, alapállás;guruló átfordulás;mérlegállás;kézenátfordulás oldalt;befejező állás
+v|Mit jelent, hogy a gyakorlat „összefüggő”?|az elemek megállás nélkül követik egymást;csak egy elemből áll;hangosan számolunk
+S|Törzserő|Megindokolja, miért kell a törzs ereje minden tornaelemhez.|Fogd meg a ceruzát középen: egyenes marad. A nedves spagetti összecsuklik. A törzsizom tart meg ceruzának.|Meddig bírod az alkartámaszt?
+v|Melyik gyakorlat erősíti legjobban a törzset?|alkartámasz (plank);csuklókörzés;gyors gépelés
+i|A törzsizmok védik a gerincet+;A tornászoknak csak a karjuk számít-;Az alkartámaszban a test egyenes+
+S|Félelem és bátorság|Felismeri a félelmet, és kis lépésekre bontja a nehéz elemet.|A kézállást először falnál próbáljuk, aztán segítővel, végül egyedül. Így a félelem is kisebb lesz.|Mitől félsz a tornán?
+o|gyakorlás a falnál;gyakorlás segítővel;rövid ideig egyedül;biztos kézállás
+i|Félni természetes+;Aki fél, az gyáva-;A lépésenkénti tanulás biztonságosabb+
+@t3
+S|Taktika|Megkülönbözteti az emberfogást és a zónavédekezést.|Emberfogásnál a te embered a tiéd, akárhova megy. Zónában a területedet véded.|Melyiket játssza a kedvenc csapatod?
+p|emberfogás=mindig ugyanazt az ellenfelet őrzöm;zónavédekezés=egy területet védek;kontra=labdaszerzés után gyors támadás
+v|Az ellenfél elveszti a labdát, és ti azonnal támadtok. Mi ez?|kontra;zónavédekezés;időkérés
+S|Szabályok pontosabban|Eligazodik a les, a harmadik érintés és a 3 pontos vonal szabályában.|Les: amikor a passz pillanatában közelebb vagy az ellenfél kapujához, mint a labda és az utolsó előtti védő.|El tudnád magyarázni a lest a testvérednek?
+c|Melyik sportág szabálya?|labdarúgás:les,szöglet;kosárlabda:lépéshiba,3 pontos dobás;röplabda:három érintés,nyitás
+i|A les szabálya a kosárlabdában is van-;Röplabdában egy játszma általában 25 pontig tart, legalább 2 pont különbséggel+;Kézilabdában a kapuelőtérben csak a kapus állhat+
+S|Csapatkapitány|Tudja, hogyan lehet biztatni és vitát lezárni.|Kihagyott büntető után a jó kapitány nem kiabál, hanem odamegy: „Semmi baj, a következő bemegy!”|Te mit mondanál?
+v|A társad kihagyta a büntetőt. Mit mond a jó kapitány?|Semmi baj, folytassuk!;Miattad veszítünk!;Többet nem játszhatsz!
+i|A bíró döntését elfogadjuk+;A vitát ütéssel kell lezárni-;A cserejátékos is a csapat része+
+@t4
+S|Játékot tervezek|Kitalál egy játékot megadott eszközökkel, és szabályt ír hozzá.|Van két labdád és négy bóját kaptál. Mi a cél? Hány csapat? Mikor van vége? Máris kész egy új játék!|Mi lesz a játékod neve?
+o|kitalálom a célt;megírom a szabályokat;kipróbáljuk;javítok a szabályon
+i|A jó játékban mindenki mozog+;A szabályt ki kell próbálni+;Minél több a szabály, annál jobb a játék-
+S|Hagyományőrző sportok|Ismeri a lovasíjászat, a métázás és a baranta szerepét.|A lovasíjász vágtázó lóról lő célba – Kassai Lajos keltette újra életre Magyarországon ezt a sportot.|Kipróbálnád?
+p|lovasíjászat=célba lövés vágtázó lóról;méta=ütős labdajáték futással;baranta=hagyományos magyar harcművészet
+v|Miben ügyes a lovasíjász?|lovaglásban és célzásban;úszásban;kötélmászásban
+@t5
+S|Önvédelem és a jog határa|Tudja, hogy a védekezés célja az elhárítás, nem a megtorlás.|Ha valaki megragad, kiszabadítod magad, és elfutsz. Ha már elszaladt, utánamenni és megütni nem önvédelem.|Hol a határ szerinted?
+c|Önvédelem?|igen:kiszabadulok és elfutok,segítségért kiáltok;nem:később bosszúból ütök,egy csúnya nézésért ütök
+i|A cél, hogy biztonságban legyek+;A bosszú is önvédelem-;Az esetet elmondom egy felnőttnek+
+S|Küzdősport és önuralom|Kapcsolatot talál a küzdősport és az önuralom között.|A fekete öves sem verekszik az utcán. Minél ügyesebb, annál jobban tud uralkodni magán.|Mi segít neked, ha mérges vagy?
+v|Mit tanít elsősorban a küzdősport?|önuralmat és tiszteletet;hogyan kezdjünk verekedést;hogyan féljenek tőlünk
+o|észreveszem, hogy dühös vagyok;lassan lélegzem;elszámolok tízig;nyugodtan megszólalok
+@t6
+S|Túratervezés|Kiszámolja a menetidőt, és összeállít egy tervet.|Síkon óránként kb. 4 km-t megyünk. Egy 12 km-es túra 3 óra – és a pihenő!|Mennyi idő kell egy 8 km-es sík túrához?
+v|Óránként 4 km-t gyalogoltok. Mennyi idő alatt teszitek meg a 12 km-t pihenő nélkül?|3 óra;4 óra;12 óra
+c|Mit nézek meg indulás előtt?|fontos:időjárás,térkép,töltött telefon,elég víz;nem fontos:mások ruhájának márkája
+S|Fenntartható sport|Megnevez környezetbarát megoldásokat a sportban.|Egyszer használatos palack helyett kulacs, autó helyett bicikli az edzésre: a bolygó is a csapatodban játszik.|Te hogyan jársz edzésre?
+c|Környezetbarát?|igen:újratölthető kulacs,biciklivel edzésre,használt felszerelés cseréje;nem:eldobott pillepalack,üres autóval 300 méter
+i|Az erdei úton maradok, hogy ne tapossam le a növényeket+;A szemetet a bokor alá rejtem-;A használt cipőt oda is lehet adni másnak+
+@t7
+S|Úszástechnika|Felismeri a gyorsúszás légzésének és lábtempójának hibáit.|Gyorsúszásnál oldalra veszünk levegőt, nem előre emeljük a fejet – különben a lábunk lesüllyed.|Melyik oldalra veszel levegőt?
+v|Hogyan veszünk levegőt gyorsúszásnál?|oldalra fordítjuk a fejünket;magasan előre emeljük a fejünket;a víz alatt az orrunkon be
+i|Kifújni a vízbe is lehet+;Ha magasra emelem a fejem, a lábam lesüllyed+;Gyorsúszásban a két kar egyszerre lendül előre-
+S|Vízimentés alapjai|Sorba rakja a segítségnyújtás biztonságos lépéseit.|„Kiálts, dobj, hívj!” – a partról segítesz. A beugrás a kiképzett mentő dolga.|Mit találnál a parton, ami úszik?
+o|segítségért kiáltok;úszó tárgyat dobok be;hívom a 112-t;irányítom a segítséget
+c|Mi való bedobni?|jó:mentőöv,üres, lezárt kanna,labda;rossz:kő,nehéz táska
+@t8
+S|Egyoldalú terhelés|Felismeri az egyoldalú terhelést, és javaslatot tesz a pótlására.|Aki mindig jobb kézzel teniszezik, annak a bal oldala gyengébb marad. Ezért kell kiegészítő edzés.|A te sportod melyik oldalad használja jobban?
+c|Milyen terhelés?|egyoldalú:tenisz,vívás;mindkét oldalt dolgoztatja:úszás,futás
+v|Mit tegyen a teniszező, hogy ne legyen féloldalas?|a másik oldalát is erősíti;abbahagyja a mozgást;csak többet teniszezik
+S|Regeneráció|Tudja, hogy az alvás, a folyadék és a pihenőnap is az edzés része.|Az izom nem edzés közben erősödik, hanem utána, pihenéskor. Az alvás is edzés!|Hány órát alszol egy átlagos éjszaka?
+i|Serdülőkorban 8–10 óra alvás ajánlott+;Pihenőnapon gyengül meg az izom-;Edzés közben és után is kell inni+
+v|Mikor épül az izom?|pihenés és alvás közben;csak edzés közben;soha

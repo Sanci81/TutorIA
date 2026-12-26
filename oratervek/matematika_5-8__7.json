@@ -151,9 +151,13 @@
      ],
      "pelda": "4 csúcs, mindenki mindenkivel összekötve: 6 él, minden fokszám 3, összeg 12 = 2 · 6.",
      "kerdes": "Egy gráfban a fokszámok: 2, 3, 3, 2. Hány éle van?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: „(2 + 3 + 3 + 2) : 2” (5)",
+     "feladat": "graf",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"graf\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „(2 + 3 + 3 + 2) : 2” (5)"
+      },
       {
        "feladat": "graf",
        "feladat_mit": "kor: 4."
@@ -185,6 +189,10 @@
      "feladat": "valaszt",
      "feladat_mit": "Kérdés: „36 = ?” Opciók: [„2² · 3²”, „4 · 9”, „2 · 3 · 6”].",
      "gyakorlo": [
+      {
+       "feladat": "szita",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"szita\"}"
+      },
       {
        "feladat": "szam",
        "feladat_mit": "muvelet: „2³ · 5” (40)"
@@ -247,6 +255,10 @@
      "feladat_mit": "Kérdés: „2³ · 2² = ?” Opciók: [„2⁵”, „2⁶”, „4⁵”].",
      "gyakorlo": [
       {
+       "feladat": "hatvany",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"hatvany\", \"kor\": 5}"
+      },
+      {
        "feladat": "valaszt",
        "feladat_mit": "Kérdés: „7⁸ : 7³ = ?” Opciók: [„7⁵”, „7¹¹”, „1⁵”]."
       },
@@ -264,9 +276,13 @@
      ],
      "pelda": "√49 = 7, mert 7² = 49; √0,25 = 0,5.",
      "kerdes": "Mennyi √144?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: „√144” (12)",
+     "feladat": "hatvany",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"hatvany\", \"kor\": 5}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „√144” (12)"
+      },
       {
        "feladat": "hatvany",
        "feladat_mit": "kor: 5."
@@ -338,6 +354,10 @@
      "feladat": "szam",
      "feladat_mit": "muvelet: „45 : 15 · 100” (300)",
      "gyakorlo": [
+      {
+       "feladat": "kordiagram",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"kordiagram\"}"
+      },
       {
        "feladat": "szam",
        "feladat_mit": "muvelet: „24 hány %-a a 80-nak” (30)"

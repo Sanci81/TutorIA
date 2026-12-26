@@ -67,9 +67,13 @@
      ],
      "pelda": "A (2; 5) pont: az origóból 2-t jobbra, aztán 5-öt fel. A (−1; 3): 1-et balra, 3-at fel.",
      "kerdes": "Merre és mennyit lépsz a (3; −2) ponthoz az origóból?",
-     "feladat": "valaszt",
-     "feladat_mit": "kerdes: (3; −2) pont helye: opciok: 3 jobbra, 2 le | 3 le, 2 jobbra | 3 balra, 2 fel",
+     "feladat": "koord",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"koord\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: (3; −2) pont helye: opciok: 3 jobbra, 2 le | 3 le, 2 jobbra | 3 balra, 2 fel"
+      },
       {
        "feladat": "parosit",
        "feladat_mit": "parok: (2; 3) – 2 jobbra, 3 fel; (−2; 3) – 2 balra, 3 fel; (2; −3) – 2 jobbra, 3 le; (0; 3) – az y tengelyen, 3 fel"
@@ -92,9 +96,13 @@
      ],
      "pelda": "1 kg alma 400 Ft, 2 kg 800 Ft, 3 kg 1200 Ft. Háromszor annyi alma → háromszor annyi pénz. 1200 : 3 = 400, mindig 400.",
      "kerdes": "Ha 3 füzet 540 Ft, mennyibe kerül 5 füzet?",
-     "feladat": "valaszt",
-     "feladat_mit": "kerdes: 3 füzet 540 Ft, 5 füzet = ? opciok: 900 Ft, 720 Ft, 1080 Ft (1 füzet 180 Ft)",
+     "feladat": "aranyos",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"aranyos\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: 3 füzet 540 Ft, 5 füzet = ? opciok: 900 Ft, 720 Ft, 1080 Ft (1 füzet 180 Ft)"
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "kerdes: Egyenesen arányos vagy nem? csoportok: egyenesen arányos, nem az; elemek: a vett kenyerek száma és az ár; az életkor és a magasság; a megtett út és az idő állandó sebességnél; a cipőméret és az életkor"
@@ -143,9 +151,13 @@
      ],
      "pelda": "Egy munkát 4 ember 6 nap alatt végez el (4 · 6 = 24). 8 ember 3 nap alatt (8 · 3 = 24), 2 ember 12 nap alatt.",
      "kerdes": "Egy út 12 km/h-val 2 óra. Mennyi idő 6 km/h-val?",
-     "feladat": "valaszt",
-     "feladat_mit": "kerdes: 12 km/h → 2 óra; 6 km/h → ? opciok: 4 óra, 1 óra, 3 óra (12 · 2 = 24 km, 24 : 6 = 4)",
+     "feladat": "aranyos",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"aranyos\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "kerdes: 12 km/h → 2 óra; 6 km/h → ? opciok: 4 óra, 1 óra, 3 óra (12 · 2 = 24 km, 24 : 6 = 4)"
+      },
       {
        "feladat": "csoport",
        "feladat_mit": "kerdes: Egyenes vagy fordított arányosság? csoportok: egyenes, fordított; elemek: a dolgozók száma és a munka ideje; a vásárolt kiflik száma és az ár; a sebesség és a menetidő ugyanazon az úton; a megtett út és az idő állandó sebességnél"
@@ -291,6 +303,10 @@
      "feladat_mit": "jel: „*”, a: 4, b: 2 (8)",
      "gyakorlo": [
       {
+       "feladat": "mozgat",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"mozgat\", \"kor\": 4}"
+      },
+      {
        "feladat": "valaszt",
        "feladat_mit": "Kérdés: „Melyik középpontosan szimmetrikus?” Opciók: [„paralelogramma”, „szabályos háromszög”, „deltoid”]."
       },
@@ -308,9 +324,13 @@
      ],
      "pelda": "Egy négyzetet 90°-kal elforgatva önmagába megy át.",
      "kerdes": "Hány fokos elforgatás viszi önmagába a szabályos háromszöget (0°-on kívül, legkisebb)?",
-     "feladat": "szam",
-     "feladat_mit": "muvelet: „360 : 3” (120)",
+     "feladat": "mozgat",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"mozgat\", \"kor\": 4}",
      "gyakorlo": [
+      {
+       "feladat": "szam",
+       "feladat_mit": "muvelet: „360 : 3” (120)"
+      },
       {
        "feladat": "igazhamis",
        "feladat_mit": "állítások: eltolásnál az alakzat nem változik meg (igaz); elforgatásnál a távolságok megváltoznak (hamis)."
@@ -475,6 +495,10 @@
      "feladat_mit": "muvelet: „rendezve: 2, 4, 5, 7, 9 – a középső” (5)",
      "gyakorlo": [
       {
+       "feladat": "kordiagram",
+       "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"kordiagram\"}"
+      },
+      {
        "feladat": "atlag",
        "feladat_mit": "tornyok: [2,4,6,8]."
       },
@@ -492,9 +516,13 @@
      ],
      "pelda": "Ha a függőleges tengely nem 0-ról indul, kicsi különbség is nagynak látszik.",
      "kerdes": "Melyik diagram jó az arányok (részek az egészből) mutatására?",
-     "feladat": "valaszt",
-     "feladat_mit": "Kérdés: „Mire jó a kördiagram?” Opciók: [„részek az egészhez viszonyítva”, „időbeli változás”].",
+     "feladat": "kordiagram",
+     "feladat_mit": "A kérdéseket és a jó választ a program adja. Pontosan ezt a blokkot írd: {\"tipus\": \"kordiagram\"}",
      "gyakorlo": [
+      {
+       "feladat": "valaszt",
+       "feladat_mit": "Kérdés: „Mire jó a kördiagram?” Opciók: [„részek az egészhez viszonyítva”, „időbeli változás”]."
+      },
       {
        "feladat": "tablazat",
        "feladat_mit": "fejlec: [„Hónap”,„Eladás”], ertekek: [[„Jan”,120],[„Feb”,150],[„Már”,90]]."

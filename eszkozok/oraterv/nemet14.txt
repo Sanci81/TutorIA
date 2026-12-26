@@ -1,0 +1,248 @@
+#1
+@t0
+S|Hallo! Tschüss!|Köszön németül, amikor találkozik és amikor elköszön.|„Hallo!” = Szia! (találkozáskor). „Tschüss!” = Szia, viszlát! (elköszönéskor).|Hogyan köszönsz el németül?
+v|Hazamész a barátodtól. Mit mondasz németül?|Tschüss!;Hallo!;Bitte!
+p|Hallo!=Szia! (jövök);Tschüss!=Viszlát! (megyek);Danke!=Köszönöm!
+S|Guten Morgen! Guten Tag!|A napszakhoz illő köszönést mondja.|Reggel: „Guten Morgen!” (Jó reggelt!) Napközben: „Guten Tag!” (Jó napot!)|Reggel belépsz az osztályba. Hogyan köszönsz a tanárodnak?
+v|🌅 Reggel van. Hogyan köszönsz?|Guten Morgen!;Gute Nacht!;Tschüss!
+p|Guten Morgen!=Jó reggelt!;Guten Tag!=Jó napot!;bitte=kérem;danke=köszönöm
+S|Wie heißt du? – Ich heiße…|Megkérdezi a másik nevét, és megmondja a sajátját.|„Wie heißt du?” (Hogy hívnak?) – „Ich heiße Bence.” (Bencének hívnak.) A ß betű hangja: sz.|Wie heißt du? Válaszolj németül!
+v|„Wie heißt du?” – mit válaszolsz?|Ich heiße Anna.;Tschüss!;Danke!
+e|Ich;heiße;Anna.
+p|ja=igen;nein=nem;ich bin=én vagyok;du bist=te vagy
+@t1
+S|Eins, zwei, drei, vier, fünf|Elszámol ötig, és rámutat a mennyiségre.|eins 1, zwei 2, drei 3, vier 4 (ejtsd: fír), fünf 5.|Hogy van németül a 3?
+szamangol|szám: 3
+p|eins=1;zwei=2;drei=3;vier=4;fünf=5
+S|Sechs, sieben, acht, neun, zehn|Elszámol tízig.|sechs 6 (ejtsd: zeksz), sieben 7, acht 8, neun 9 (ejtsd: nojn), zehn 10.|Mi jön a „sieben” után?
+o|sechs;sieben;acht;neun;zehn
+szamangol|szám: 8
+S|Wie viele? – Hány?|Érti a kérdést, és számmal felel.|🍎🍎🍎 „Wie viele Äpfel?” (Hány alma?) – „Drei.” (Három.)|🐶🐶 Wie viele Hunde?
+v|🐶🐶 „Wie viele Hunde?”|zwei;drei;fünf
+v|⭐⭐⭐⭐ „Wie viele Sterne?”|vier;sechs;neun
+@t2
+S|Rot, blau, gelb, grün|Megnevez négy színt.|rot piros, blau kék, gelb sárga, grün zöld.|Milyen színű a fű németül?
+h|🔴=rot;🔵=blau;🟡=gelb;🟢=grün
+p|rot=piros;blau=kék;gelb=sárga;grün=zöld
+S|Schwarz, weiß, orange, rosa, braun|Megnevez még öt színt.|schwarz fekete, weiß fehér, orange narancssárga, rosa rózsaszín, braun barna.|Milyen színű a hó németül?
+p|schwarz=fekete;weiß=fehér;orange=narancssárga;braun=barna
+v|Milyen színű a hó? ⛄|weiß;schwarz;braun
+S|Welche Farbe? – Es ist rot.|Megkérdezi és megmondja a színt mondatban.|„Welche Farbe ist das?” (Milyen színű ez?) – „Es ist rot.” (Piros.)|🍌 Welche Farbe ist das?
+v|🍌 „Welche Farbe ist das?”|Es ist gelb.;Es ist blau.;Es ist zwei.
+e|Es;ist;rot;und;blau.
+@t3
+S|Der Kopf, das Auge, die Nase|Megnevezi az arc részeit.|der Kopf fej, das Auge szem, das Ohr fül, die Nase orr, der Mund száj, die Haare haj.|Mivel szagolsz németül?
+arcresz|rész: nose
+p|das Auge=szem;das Ohr=fül;die Nase=orr;der Mund=száj
+S|Die Hand, der Arm, der Fuß|Megnevezi a többi testrészt.|der Arm kar, die Hand kéz, der Fuß lábfej. Németül a főnévvel együtt a névelőjét is megtanuljuk: der, die vagy das.|✋ Hogy van németül?
+p|die Hand=kéz;der Arm=kar;der Fuß=lábfej;der Kopf=fej
+memoria|parok: [[„👁️”,„das Auge”],[„👂”,„das Ohr”],[„👃”,„die Nase”],[„✋”,„die Hand”]]
+S|Zeig mir…!|Követi a német utasítást.|„Zeig mir die Nase!” (Mutasd az orrod!) – rámutat az orrára.|„Zeig mir die Hand!” Mit mutatsz?
+v|„Zeig mir die Hand!” Mit mutatsz?|a kezemet;a lábamat;a fülemet
+arcresz|rész: ears
+@t4
+S|Mama, Papa, Bruder, Schwester|Megnevezi a szűk családot.|die Mama anya, der Papa apa, der Bruder fiútestvér, die Schwester lánytestvér.|Hogy van németül: lánytestvér?
+p|die Mama=anya;der Papa=apa;der Bruder=fiútestvér;die Schwester=lánytestvér
+v|A fiútestvéred németül:|der Bruder;die Schwester;die Oma
+S|Oma, Opa, Baby|Megnevezi a nagyszülőket és a kisbabát.|die Oma nagymama, der Opa nagypapa, das Baby kisbaba.|Ki az „Opa”?
+h|👵=Oma;👴=Opa;👶=Baby;👩=Mama
+v|Ki az „Opa”?|nagypapa;nagymama;kisbaba
+S|Das ist mein Papa.|Bemutatja a családját mondatban.|„Das ist mein Papa.” (Ő az apukám.) „Das ist meine Mama.” (Ő az anyukám.) Fiúnál mein, lánynál meine.|Mutasd be a nagymamádat németül!
+e|Das;ist;meine;Mama.
+c|mein vagy meine?|mein:Papa,Bruder,Opa;meine:Mama,Schwester,Oma
+@t5
+S|Hund, Katze, Vogel, Fisch|Felismeri és megnevezi az állatokat.|der Hund kutya, die Katze macska, der Vogel madár (ejtsd: fógl), der Fisch hal.|🐶 Hogy van németül?
+h|🐶=Hund;🐱=Katze;🐦=Vogel;🐟=Fisch;🐰=Hase
+memoria|parok: [[„🐶”,„Hund”],[„🐱”,„Katze”],[„🐦”,„Vogel”],[„🐟”,„Fisch”]]
+S|Pferd, Kuh, Hase, Maus|Megnevez még négy állatot, és tudja, hogy a főnév nagybetűs.|das Pferd ló, die Kuh tehén, der Hase nyúl, die Maus egér. Németül minden főnév nagy kezdőbetűs: Hund, Maus.|Melyik nagy (groß): „Maus” vagy „Pferd”?
+p|das Pferd=ló;die Kuh=tehén;der Hase=nyúl;die Maus=egér
+v|🐶 Melyik van jól leírva németül?|Hund;hund;huNd
+S|Ich mag Hunde.|Megmondja, melyik állatot szereti.|„Ich mag Hunde.” (Szeretem a kutyákat.) „Ich mag Katzen.” (Szeretem a macskákat.)|Melyik állatot szereted? Fejezd be: „Ich mag …”
+e|Ich;mag;Hunde.
+v|„Szeretem a macskákat.” németül:|Ich mag Katzen.;Ich heiße Katze.;Das ist eine Katze.
+#2
+@t0
+S|Ball, Puppe, Auto, Teddy|Megnevezi a játékait.|der Ball labda, die Puppe baba, das Auto autó, der Teddy mackó, das Spiel társasjáték.|🚗 Hogy van németül?
+h|⚽=Ball;🚗=Auto;🧸=Teddy;🎲=Spiel
+p|der Ball=labda;die Puppe=baba;das Auto=autó;das Spiel=társasjáték
+S|Ich habe ein Auto.|Megmondja, mije van.|„Ich habe ein Auto.” (Van egy autóm.) „Ich habe eine Puppe.” (Van egy babám.)|Hogyan mondod: Van egy autóm?
+e|Ich;habe;ein;Auto.
+v|„Van egy babám.” németül:|Ich habe eine Puppe.;Ich bin eine Puppe.;Ich heiße Puppe.
+S|Ein Auto, zwei Autos|Meghallja, ha többről van szó.|ein Auto – zwei Autos; ein Ball – zwei Bälle; eine Puppe – drei Puppen. A többes számot a szóval együtt tanuljuk meg.|„zwei Auto” vagy „zwei Autos”?
+c|Egy vagy több?|egy:ein Ball,eine Puppe;több:zwei Bälle,drei Puppen
+v|🚗🚗 Melyik a helyes?|zwei Autos;zwei Auto;Autos ein
+S|Mein Lieblingsspielzeug|Megmondja, mi a kedvenc játéka.|„Mein Lieblingsspielzeug ist der Teddy.” (A kedvenc játékom a mackó.) „Er ist neu.” (Új.)|Mit jelent: „Lieblings-”?
+v|Mit jelent: „Lieblings-”?|kedvenc;új;nagy
+b|A: Was ist dein Lieblingsspielzeug? – B: Mein Lieblingsspielzeug ist das Auto. (jó) / Ich bin acht. / Es ist kalt.
+@t1
+S|Brot, Milch, Wasser, Apfel|Megnevez ételeket, italokat.|das Brot kenyér, die Milch tej, das Wasser víz, der Apfel alma, die Banane banán, der Käse sajt, das Ei tojás, der Saft gyümölcslé.|🥛 Hogy van németül?
+h|🍞=Brot;🥛=Milch;🍎=Apfel;🍌=Banane;🥚=Ei;🧀=Käse
+szokereso|kérdés: „Keresd meg az ételeket és italokat!”, szavak: [Brot, Milch, Apfel, Saft, Banane]
+S|Ich mag / Ich mag … nicht|Megmondja, mit szeret és mit nem.|„Ich mag Käse.” (Szeretem a sajtot.) „Ich mag Milch nicht.” (Nem szeretem a tejet.) A nicht a mondat végén áll.|Hogyan mondod: Nem szeretem a sajtot?
+e|Ich;mag;Milch;nicht.
+v|„Nem szeretem a sajtot.” németül:|Ich mag Käse nicht.;Ich mag Käse.;Ich bin Käse.
+S|Magst du…?|Megkérdezi a másikat, és röviden válaszol.|„Magst du Bananen?” (Szereted a banánt?) – „Ja, sehr!” (Igen, nagyon!) / „Nein.”|Magst du Äpfel?
+b|A: Magst du Bananen? – B: Ja, ich mag Bananen. (jó) / Ja, ich bin Bananen. / Sie ist gelb.
+v|„Magst du Milch?” – Mit válaszolsz, ha nem szereted?|Nein, ich mag Milch nicht.;Ja, ich mag Milch.;Danke schön.
+@t2
+S|T-Shirt, Hose, Schuhe, Mütze|Megnevezi a ruháit.|das T-Shirt póló, die Hose nadrág, die Schuhe cipő, das Kleid ruha, die Mütze sapka, die Jacke dzseki, die Socken zokni.|👖 Hogy van németül?
+h|👕=T-Shirt;👖=Hose;👗=Kleid;🧦=Socken;👟=Schuhe
+p|die Mütze=sapka;die Jacke=dzseki;die Socken=zokni;das Kleid=ruha
+S|Ich trage…|Elmondja, mi van rajta.|„Ich trage eine Jacke.” (Dzseki van rajtam.) „Ich trage Schuhe.” (Cipő van rajtam.)|Mondj egy ruhát, ami most rajtad van!
+oltoz|ruhák: [[red, hat], [blue, T-shirt]]
+e|Ich;trage;eine;Jacke.
+S|Schuhe, Socken|Tudja, hogy a páros ruhadarab németül többes számban áll.|ein Schuh = egy darab cipő, zwei Schuhe = egy pár. eine Socke – zwei Socken. A nadrág viszont egyes szám: die Hose.|👟👟 Hogy mondod németül?
+v|👟👟 Melyik a helyes?|zwei Schuhe;zwei Schuh;ein Schuhe
+c|Egy vagy több?|egy:ein Schuh,die Hose;több:zwei Schuhe,die Socken
+@t3
+S|Buch, Stift, Tasche, Tisch|Megnevezi a tanterem tárgyait.|das Buch könyv, der Stift ceruza, die Tasche táska, der Tisch asztal, der Stuhl szék, die Tür ajtó, das Fenster ablak, die Tafel tábla.|✏️ Hogy van németül?
+h|📖=Buch;✏️=Stift;🎒=Tasche;🪑=Stuhl;🚪=Tür
+p|die Tafel=tábla;das Fenster=ablak;der Tisch=asztal;die Tür=ajtó
+S|ein vagy eine?|Kiválasztja a határozatlan névelőt.|der és das szónál ein: ein Stift, ein Buch. die szónál eine: eine Tasche, eine Tür.|„ein Tasche” vagy „eine Tasche”?
+c|ein vagy eine?|ein:Buch,Stift,Stuhl;eine:Tasche,Tür,Tafel
+v|🎒 „Das ist ___ Tasche.”|eine;ein;der
+S|Öffne! Schließe! Schau! Hör zu!|Követi az utasításokat.|„Öffne das Buch!” (Nyisd ki a könyvet!) „Schließe die Tür!” (Csukd be az ajtót!)|„Schließe das Buch!” Mit csinálsz?
+v|„Schließe das Buch!” Mit csinálsz?|becsukom a könyvet;kinyitom a könyvet;leülök
+p|öffne=nyisd ki;schließe=csukd be;schau=nézd;hör zu=figyelj ide
+@t4
+S|Elf bis zwanzig|Elszámol 11-től 20-ig.|elf 11, zwölf 12, dreizehn 13, fünfzehn 15, zwanzig 20. A -zehn olyan, mint a tizen-: drei + zehn = dreizehn.|Hogy van németül a 12?
+p|elf=11;zwölf=12;dreizehn=13;fünfzehn=15;zwanzig=20
+szamangol|szám: 15
+S|Wie alt bist du?|Megkérdezi és megmondja a kort.|„Wie alt bist du?” (Hány éves vagy?) – „Ich bin acht Jahre alt.” (Nyolcéves vagyok.)|Wie alt bist du? Válaszolj!
+b|A: Wie alt bist du? – B: Ich bin acht Jahre alt. (jó) / Ich heiße Leo. / Ja, danke.
+e|Ich;bin;acht;Jahre;alt.
+S|Mehr oder weniger?|Összehasonlít két mennyiséget.|„Zwölf ist mehr als zehn.” (A 12 több, mint a 10.) weniger = kevesebb.|Melyik több: „fünfzehn” vagy „zwölf”?
+v|Melyik a több (mehr)?|fünfzehn;zwölf;elf
+o|zehn;elf;zwölf;dreizehn;fünfzehn;zwanzig
+@t5
+S|Sonnig, regnerisch, wolkig, windig|Megnevezi az időjárást.|sonnig napos, regnerisch esős, wolkig felhős, windig szeles.|☀️ Wie ist das Wetter? (Milyen az idő?)
+idojaras|idő: sunny
+p|sonnig=napos;regnerisch=esős;wolkig=felhős;windig=szeles
+S|Es ist heiß. Es ist kalt.|Mondatban beszél az időről.|„Es ist kalt.” (Hideg van.) „Es ist heiß.” (Nagyon meleg van.) Az időjárásnál a mondat „es ist”-tel kezdődik.|Télen hideg van. Hogy mondod németül?
+v|⛄ Melyik mondat igaz?|Es ist kalt.;Es ist heiß.;Es ist sonnig und heiß.
+e|Es;ist;heute;kalt.
+S|Frühling, Sommer, Herbst, Winter|Megnevezi a négy évszakot, nagybetűvel.|der Frühling tavasz, der Sommer nyár, der Herbst ősz, der Winter tél.|Melyik évszakban esik a hó (der Schnee)?
+o|Frühling;Sommer;Herbst;Winter
+v|Mikor építünk hóembert?|im Winter;im Sommer;im Frühling
+#3
+@t0
+S|Schule, Lehrer, Pause, Mathe|Megnevezi az iskola szavait és néhány tantárgyat.|die Schule iskola, der Lehrer tanár, die Stunde tanóra, die Pause szünet, Mathe matek, Deutsch német, Musik ének.|Hogy van németül: szünet?
+p|der Lehrer=tanár;die Stunde=tanóra;die Pause=szünet;die Hausaufgabe=házi feladat
+szokital|szó: Pause, kérdés: Az órák között van, ilyenkor játszunk és eszünk.
+S|Ich habe, du hast|Elmondja, milyen órája van.|„Ich habe heute Mathe.” (Ma matekom van.) „Hast du heute Deutsch?” (Van ma németed?) – „Ja.”|Milyen órád van ma? „Ich habe heute …”
+e|Ich;habe;heute;Mathe.
+ragozas|ige: „haben”, sorok: [[„ich”,„habe”],[„du”,„hast”],[„er / sie”,„hat”]]
+S|Ich lerne, du lernst|Az ich után -e, a du után -st végződést tesz az igére.|lernen (tanulni) → ich lerne, du lernst. spielen (játszani) → ich spiele, du spielst.|„Du ___ (lernen) Deutsch.”
+v|„Du ___ Deutsch.” (tanulsz)|lernst;lerne;lernen
+c|ich vagy du?|ich:lerne,spiele,male;du:lernst,spielst,malst
+@t1
+S|Haus, Zimmer, Küche, Bad|Megnevezi a ház részeit.|das Haus ház, das Zimmer szoba, die Küche konyha, das Bad fürdőszoba, das Bett ágy, der Garten kert.|Hol főzünk németül?
+szoba|szoba: kitchen
+p|die Küche=konyha;das Bad=fürdőszoba;das Bett=ágy;der Garten=kert
+S|In, auf, unter|Megmondja, hol van valami.|„Die Katze ist unter dem Tisch.” (A macska az asztal alatt van.) in = benne, auf = rajta, unter = alatta.|A könyv az asztalon van. Hogy mondod?
+elolj|hol: under
+v|📖 az asztalon van:|Das Buch ist auf dem Tisch.;Das Buch ist unter dem Tisch.;Das Buch ist im Garten.
+S|Wo ist…?|Megkérdezi, hol van valami.|„Wo ist die Katze?” – „Sie ist im Garten.” (A kertben van.) im = in dem.|Wo ist dein Bett?
+b|A: Wo ist die Katze? – B: Sie ist im Garten. (jó) / Sie ist acht. / Sie heißt Bett.
+e|Wo;ist;die;Katze?
+@t2
+S|Frühstück, Mittagessen, Abendessen|Megnevezi a napi étkezéseket.|das Frühstück reggeli, das Mittagessen ebéd, das Abendessen vacsora.|Mikor van a „Frühstück”?
+o|das Frühstück;das Mittagessen;das Abendessen
+p|am Morgen=reggel;am Mittag=délben;am Abend=este
+S|Ich bin hungrig. Ich bin durstig.|Megmondja, ha éhes vagy szomjas.|„Ich bin hungrig.” (Éhes vagyok.) „Ich bin durstig.” (Szomjas vagyok.) „Lecker!” (Finom!)|Szomjas vagy. Mit mondasz?
+v|Vizet szeretnél inni. Mit mondasz?|Ich bin durstig.;Ich bin hungrig.;Ich bin acht.
+p|essen=enni;trinken=inni;der Teller=tányér;die Tasse=csésze
+S|Er trinkt Milch.|Az er és a sie (ő) után -t végződést tesz az igére.|ich trinke – er trinkt; ich spiele – sie spielt. Kivétel: ich esse – er isst.|„Tom ___ (trinken) Wasser.”
+v|„Tom ___ Wasser.”|trinkt;trinke;trinkst
+ragozas|ige: „trinken”, sorok: [[„ich”,„trinke”],[„du”,„trinkst”],[„er”,„trinkt”]]
+@t3
+S|Aufstehen → ich stehe auf|Tudja, hogy az elváló igekötő a mondat végére megy.|aufstehen (felkelni) → „Ich stehe auf.” (Felkelek.) „Ich stehe um sieben auf.” Az auf a mondat végére ugrik.|„Ich stehe um sieben ___.” Mi hiányzik?
+e|Ich;stehe;um sieben;auf.
+v|„Felkelek.” németül:|Ich stehe auf.;Ich aufstehe.;Ich auf stehe.
+S|Mein Morgen|Elmondja a reggelét sorrendben.|„Ich stehe auf. Ich wasche mich. Ich gehe zur Schule.” (Felkelek. Megmosakszom. Iskolába megyek.)|Mi az első dolgod reggel németül?
+o|Ich stehe auf.;Ich wasche mich.;Ich frühstücke.;Ich gehe zur Schule.
+p|aufstehen=felkelni;spielen=játszani;lesen=olvasni;schlafen=aludni
+S|Und, dann, jeden Tag|Összeköti a mondatokat.|„Ich spiele und lese. Dann schlafe ich.” (Játszom és olvasok. Aztán alszom.) A dann után az ige jön, csak utána az ich.|Mit jelent: „dann”?
+v|Mit jelent: „dann”?|aztán;mert;de
+e|Dann;gehe;ich;zur Schule.
+@t4
+S|Schwimmen, malen, singen, tanzen|Megnevezi a kedvelt időtöltéseket.|schwimmen úszni, malen festeni, singen énekelni, tanzen táncolni, Rad fahren biciklizni.|🚲 Hogy van németül?
+h|🏊=schwimmen;🎨=malen;🎤=singen;💃=tanzen;🚲=Rad fahren
+szokereso|kérdés: „Keresd meg a hobbikat!”, szavak: [malen, singen, tanzen, lesen]
+S|Ich spiele gern Fußball.|A gern szóval mondja meg, mit csinál szívesen.|„Ich spiele gern Fußball.” (Szívesen focizom.) „Ich singe gern.” (Szívesen énekelek.) A gern az ige után áll.|Mit csinálsz szívesen? „Ich … gern …”
+e|Ich;spiele;gern;Fußball.
+v|„Szívesen táncolok.” németül:|Ich tanze gern.;Ich gern tanze.;Ich bin gern.
+S|Komm! Lass uns spielen!|Játszani hívja a barátját.|„Komm!” (Gyere!) „Lass uns schwimmen!” (Ússzunk!) – „Ja, gern!” (Igen, szívesen!)|Hívd a barátodat focizni!
+b|A: Lass uns Fußball spielen! – B: Ja, gern! (jó) / Ich bin neun. / Das ist ein Ball.
+p|zusammen=együtt;der Spaß=móka, öröm;Komm!=Gyere!;gern=szívesen
+@t5
+S|Montag bis Sonntag|Sorba mondja a napokat.|Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag. Németül nagybetűvel!|Mi jön a „Montag” után?
+o|Montag;Dienstag;Mittwoch;Donnerstag;Freitag;Samstag
+v|Melyik van jól írva?|Freitag;freitag;freiTag
+S|Januar bis Dezember|Megnevezi a hónapokat.|Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember.|Melyik hónapban van karácsony?
+p|Januar=január;Mai=május;Juli=július;Dezember=december
+v|Melyik hónapban van karácsony?|Dezember;Mai;Juli
+S|Am Montag, im Mai|Tudja: napnál am, hónapnál im.|„Am Montag habe ich Musik.” (Hétfőn énekem van.) „Im Mai ist es warm.” (Májusban meleg van.)|„___ Juni ist es warm.” am vagy im?
+c|am vagy im?|am:Montag,Freitag,Sonntag;im:Mai,Januar,Dezember
+v|„___ Freitag habe ich Deutsch.”|Am;Im;Um
+#4
+@t0
+S|Straße, Geschäft, Park, Krankenhaus|Megnevezi a város helyeit.|die Straße utca, das Geschäft bolt, der Park park, das Krankenhaus kórház, der Bus busz. „Ich wohne in Szeged.” (Szegeden lakom.)|Hol gyógyítanak németül?
+varosom|szint: 1
+p|das Krankenhaus=kórház;die Straße=utca;das Geschäft=bolt;nah=közel;weit=messze
+S|Es gibt… Gibt es…?|Állít, kérdez és tagad az es gibt szerkezettel.|„Es gibt einen Park.” (Van egy park.) „Gibt es ein Krankenhaus?” (Van kórház?) „Es gibt kein Kino.” (Nincs mozi.)|Kérdezd meg, van-e itt iskola!
+b|A: Gibt es hier einen Park? – B: Ja, es gibt einen Park. (jó) / Ja, ich bin ein Park. / Nein, danke schön.
+v|„Nincs mozi.” németül:|Es gibt kein Kino.;Es gibt ein Kino.;Gibt es ein Kino?
+S|Neben, gegenüber|Megmondja, mi hol van.|„Das Geschäft ist neben der Schule.” (A bolt az iskola mellett van.) gegenüber = szemben.|Mit jelent: „gegenüber”?
+varosom|szint: 2
+v|A park az iskola mellett van:|Der Park ist neben der Schule.;Der Park ist in der Schule.;Der Park ist weit von der Schule.
+@t1
+S|Geld, Preis, billig, teuer|Megnevezi a vásárlás szavait.|das Geld pénz, der Preis ár, billig olcsó, teuer drága, kaufen venni, bezahlen fizetni, die Tüte szatyor.|Mi a „teuer” ellentéte?
+p|billig=olcsó;teuer=drága;kaufen=venni;bezahlen=fizetni
+v|A „teuer” ellentéte:|billig;groß;kalt
+S|Wie viel kostet das?|Megkérdezi az árat.|„Wie viel kostet das?” (Mennyibe kerül ez?) – „Das kostet fünf Euro.”|Hogyan kérdezed meg az árat?
+e|Wie viel;kostet;das;Buch?
+v|Hogyan kérdezed meg egy labda árát?|Wie viel kostet der Ball?;Wie alt ist der Ball?;Wie heißt der Ball?
+S|Ich möchte…, bitte.|Udvariasan kér a boltban.|„Ich möchte ein Brot, bitte.” (Egy kenyeret szeretnék.) – „Bitte schön.” (Tessék.) – „Danke schön!”|Kérj egy szatyrot németül!
+b|A: Guten Tag! Was möchtest du? – B: Ich möchte ein Brot, bitte. (jó) / Ich bin ein Brot. / Tschüss!
+o|Guten Tag! Ich möchte eine Tüte, bitte.;Bitte schön. Das kostet zwei Euro.;Hier sind zwei Euro. Danke schön!;Auf Wiedersehen!
+@t2
+S|Mein Lieblingstier ist…|Elmondja a kedvenceit.|„Mein Lieblingstier ist der Hund.” „Meine Lieblingsfarbe ist Grün.” „Mein Lieblingsessen ist Pizza.”|Was ist dein Lieblingsessen?
+e|Meine;Lieblingsfarbe;ist;Blau.
+b|A: Was ist dein Lieblingstier? – B: Mein Lieblingstier ist die Katze. (jó) / Ich habe Mathe. / Es ist Montag.
+S|Warum? – Weil…|Megindokolja a választását. A weil (mert) után az ige a mondat végére kerül.|„Warum magst du Hunde?” (Miért szereted a kutyákat?) – „Weil sie lieb sind.” (Mert kedvesek.)|Hol áll az ige a „weil” után?
+e|Ich mag Hunde,;weil;sie;lieb;sind.
+v|Melyik mondat szórendje jó?|Ich mag den Sommer, weil es warm ist.;Ich mag den Sommer, weil es ist warm.;Ich mag den Sommer, weil ist es warm.
+S|Mein kurzer Text|Három mondatot kapcsol össze.|„Mein Lieblingslied ist lustig. Ich singe es gern, weil es Spaß macht. Meine Schwester singt auch.”|Írj egy mondatot a kedvenc ételedről, és indokold meg!
+szovegertes|mondatok: „Ich heiße Lili.” „Mein Lieblingsessen ist Pizza.” „Ich mag Pizza, weil sie lecker ist.”; kérdés: „Warum mag Lili Pizza?”
+p|warum=miért;weil=mert;das Lied=dal;am besten=a legjobban
+@t3
+S|Baum, Blume, Blatt, Fluss|Megnevezi a természet elemeit.|der Baum fa, die Blume virág, das Blatt levél, der Fluss folyó, der Berg hegy, der Wald erdő.|🌳 Hogy van németül?
+h|🌳=Baum;🌸=Blume;🍃=Blatt;⛰️=Berg;🏞️=Fluss
+p|der Wald=erdő;der Fluss=folyó;der Berg=hegy;wachsen=nőni
+S|Im Herbst fallen die Blätter.|Jelen időben beszél az évszakok változásáról.|„Im Frühling wachsen die Blumen.” (Tavasszal nőnek a virágok.) „Im Herbst fallen die Blätter.” (Ősszel hullanak a levelek.)|Mi történik ősszel?
+p|im Frühling=Die Blumen wachsen.;im Sommer=Es ist heiß.;im Herbst=Die Blätter fallen.;im Winter=Es gibt Schnee.
+v|🍂 „Im Herbst ___ die Blätter.”|fallen;fällt;falle
+S|Der große Baum|A melléknevet a főnév elé teszi, -e végződéssel.|„Der Baum ist groß.” → „der große Baum” (a nagy fa); „die kleine Blume” (a kis virág).|„der ___ Baum” (öreg = alt)?
+v|„der ___ Baum” (nagy)|große;groß;größer
+e|Die;kleine;Blume;ist;rot.
+@t4
+S|Weihnachten, Ostern, Geburtstag|Megnevezi az ünnepeket és kellékeiket.|Weihnachten karácsony, Ostern húsvét, der Geburtstag születésnap, das Geschenk ajándék, die Karte képeslap.|Mi az a „Geschenk”?
+p|Weihnachten=karácsony;Ostern=húsvét;der Geburtstag=születésnap;das Geschenk=ajándék
+szokital|szó: Geschenk, kérdés: Születésnapra és karácsonyra kapod, papírba csomagolva.
+S|Zu Weihnachten, an meinem Geburtstag|Megmondja, melyik ünnepen mit csinálnak.|„Zu Weihnachten feiern wir mit der Familie.” (Karácsonykor a családdal ünneplünk.) „An meinem Geburtstag gibt es eine Party.”|Was machst du an deinem Geburtstag?
+v|„___ Weihnachten feiern wir zu Hause.”|Zu;Um;Im
+c|Melyik ünnephez tartozik?|Ostern:bunte Eier,der Osterhase;Weihnachten:der Tannenbaum,der Adventskranz
+S|Komm zu meiner Party!|Meghív valakit.|„Ich lade dich ein.” (Meghívlak.) „Komm am Samstag zu meiner Party!” (Gyere el szombaton a bulimra!)|Hívd meg a barátodat a szülinapodra!
+o|Liebe Anna,;am Samstag ist mein Geburtstag.;Komm zu meiner Party!;Dein Max
+b|A: Ich lade dich zu meiner Party ein. – B: Danke, ich komme gern! (jó) / Ich bin eine Party. / Es ist kalt.
+@t5
+S|Ich bin – ich war, ich habe – ich hatte|Múlt időben mondja, hol volt és mije volt.|heute (ma): „Ich bin zu Hause.” gestern (tegnap): „Ich war im Park.” heute: „Ich habe Mathe.” gestern: „Ich hatte Musik.”|„Gestern ___ ich im Park.” bin vagy war?
+v|„Gestern ___ ich im Park.”|war;bin;ist
+p|ich bin=ich war;ich habe=ich hatte;er ist=er war;er hat=er hatte
+S|Ging, spielte|Felismeri a gyakori igék múlt idejét.|gehen → ging: „Ich ging in den Park.” (A parkba mentem.) spielen → spielte: „Ich spielte Fußball.” (Fociztam.)|Mi a „gehen” múlt ideje?
+c|Heute vagy gestern?|heute:ich gehe,ich spiele,ich bin;gestern:ich ging,ich spielte,ich war
+igeido|mondat: „Gestern ___ ich mit meinem Ball.”, opciók: [spielte, spiele, spielst], jó: spielte
+S|Mein Ausflug|Elmesél egy tegnapi eseményt négy mondatban.|„Gestern war ich im Wald. Es war sonnig. Ich spielte mit meinem Bruder. Ich war froh.” (Vidám voltam.)|Mesélj egy mondatban a hétvégédről!
+o|Gestern war ich im Wald.;Es war sonnig.;Ich spielte mit meinem Bruder.;Am Abend war ich müde und froh.
+szovegertes|mondatok: „Letzte Woche war ein Ausflug.” „Wir gingen in den Wald.” „Es war kalt, aber ich hatte Spaß.”; kérdés: „Wohin ging die Klasse?”

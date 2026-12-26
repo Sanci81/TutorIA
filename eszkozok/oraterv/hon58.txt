@@ -1,0 +1,420 @@
+#5
+@t0
+S|Családfát rajzolok|Három nemzedéket helyez el a családfán.|Alul én, fölöttem a szüleim, fölöttük a négy nagyszülőm. Két lépés, és már a múltban járok!|Hány nagyszülőd nevét tudod?
+v|Hány dédszülője van egy embernek?|8;4;6
+o|én;a szüleim;a nagyszüleim;a dédszüleim
+S|Rokoni elnevezések|Megnevezi a vérségi és a házasság révén lett rokonokat.|Nővér: idősebb lánytestvér. Húg: fiatalabb. Az angolban mindkettő „sister” – a magyar külön szót használ!|Ki a sógorod vagy a komád?
+p|nővér=idősebb lánytestvér;öcs=fiatalabb fiútestvér;sógor=a testvérem férje;keresztanya=a keresztelőn mellettem álló nő
+c|Vér szerinti vagy házassággal lett rokon?|vér szerinti:nagybátyám, anya öccse,unokatestvérem;házassággal:sógornőm,anyósom
+S|Közösségek és normák|Felsorolja közösségeit, és megnevez egy-egy íratlan szabályt.|A faluban illett mindenkinek köszönni. Senki nem írta le, mégis mindenki tudta. Ez a norma. Ma a liftben ugyanígy köszönünk.|Milyen íratlan szabály él a te osztályodban?
+c|Írott szabály vagy íratlan szokás?|írott:KRESZ,házirend;íratlan:köszönünk a liftben,átadjuk a helyünket
+i|Egy ember több közösséghez is tartozik+;A norma mindig büntetéssel jár-;A régi faluban a szomszédok segítették egymást+
+S|Kaláka: közös munka|Érti, hogyan működött a kölcsönös segítség.|Házat építettek: jött a fél falu. Nem pénzért, hanem mert legközelebb ők kérnek. Ez a kaláka. A gazda étellel kínálta őket.|Mit lehetne ma kalákában megcsinálni?
+v|Mi volt a fizetség a kalákában?|vendéglátás és viszontsegítség;aranypénz;semmi, mert kényszer volt
+o|Házat kell építeni.;Szólnak a rokonoknak és szomszédoknak.;Közösen dolgoznak.;A gazda megvendégeli őket.
+@t1
+S|Helyi értékek|Megkülönbözteti a természeti, épített és szellemi értéket.|A forrás természeti, a harangláb épített, a helyi legenda szellemi érték. Az utolsó tűnik el a leggyorsabban, ha senki nem meséli.|Tudsz helyi legendát?
+c|Milyen érték?|természeti:forrás,öreg hársfa;épített:harangláb,malom;szellemi:legenda,népdal,tájszó
+i|A helynevek is mesélnek a múltról+;Értéktárba csak aranytárgy kerülhet-;Egy recept is lehet helyi érték+
+S|Régi mesterségek|Összeköti a mesterséget a termékével.|A kovács patkót, a bognár kereket, a kádár hordót készített. Sok mai vezetéknév innen ered: Kovács, Bognár, Kádár!|Van a családodban mesterségből lett név?
+p|kovács=patkó;kádár=hordó;bognár=szekérkerék;fazekas=agyagedény;takács=vászon
+v|Mit csinált a molnár?|gabonát őrölt;hordót készített;lovat patkolt
+S|Interjú egy idősebb rokonnal|Nyitott kérdésekkel gyűjt emlékeket.|„Jó volt az iskola?” – „Jó.” Vége. „Mesélj egy napról, amikor kikaptál!” – és máris sztori. A nyitott kérdés aranybánya.|Mit kérdeznél meg elsőként a nagymamádtól?
+c|Nyitott vagy zárt kérdés?|nyitott:Mesélj a gyerekkorodról!,Milyen volt egy karácsony nálatok?;zárt:Volt testvéred?,Jártál óvodába?
+o|Kérdéseket írok.;Engedélyt kérek a felvételhez.;Meghallgatom, nem vágok közbe.;Leírom, és megmutatom neki.
+S|Fenntartható régi szokások|Példát mond a régi, takarékos életmódra.|A faluban szinte nem volt szemét: a maradékot az állat ette, a rongyból szőnyeg lett, a hamuból lúg a mosáshoz.|Mit tanulhatnánk el tőlük?
+p|ételmaradék=az állatok kapták;elnyűtt ruha=rongyszőnyeg lett belőle;fahamu=lúg a mosáshoz
+c|Régi megoldás ma is jó?|ma is jó:komposztálás,foltozás,vászonzsák;ma már másként jobb:mosás a folyóban,gyertya a szénapadláson
+@t2
+S|Jurtától a házig|Sorrendbe teszi a lakóhelyek változását.|A vándorló ember hajlékát el kell vinni: jurta. A letelepülőét nem: veremház, félig a földben. Később a föld fölé emelkedik.|Miért nem viszünk ma jurtát magunkkal?
+o|jurta;veremház;egysejtű ház;többosztatú ház
+p|jurta=szétszedhető, nemezzel fedett sátorház;veremház=félig földbe mélyített hajlék;egysejtű ház=egyetlen helyiségből áll
+S|A háromosztatú parasztház|Megnevezi a ház három részét és szerepüket.|Szoba, konyha, kamra: egymás mögött, egy sorban. Az utcai tisztaszobát ünnepre, vendégnek tartották.|Melyikben szerettél volna aludni?
+p|konyha=itt főztek, itt volt a bejárat;tisztaszoba=ünnepre és vendégnek;kamra=itt tárolták az élelmet
+v|Melyik helyiségbe nyílt a parasztház bejárata a legtöbb helyen?|a konyhába;a kamrába;a tisztaszobába
+S|A szoba rendje|Megkülönbözteti a szentsarkot és a munkasarkot.|Az asztalnál, az átlós sarokban szentképek: a szentsarok. Vele átlósan a kemence: a munkasarok. Mindennek megvolt a helye.|Nálatok hol van a család „fő helye”?
+c|Szentsarok vagy munkasarok?|szentsarok:szentképek,asztal, padok;munkasarok:kemence,sütőlapát
+i|A gazda helye az asztalfőn volt+;A sarokpad az asztalt vette körül+;A kemence a tetőn állt-
+S|Miből épült a ház?|A tájhoz köti az építőanyagot.|Az Alföldön agyag és nád volt: vályogfal, nádtető. Hegyvidéken fa és kő. Azt használták, ami a lábuk előtt hevert.|Miből épülne ház ott, ahol élsz?
+p|Alföld=vályogfal és nádtető;erdős hegyvidék=fagerendás fal;köves vidék=kőfal
+v|Miből készült a vályog?|agyagból, szalmából és vízből;cementből;üvegből
+@t3
+S|Egy nap a régi faluban|Felidézi a paraszti nap rendjét.|Hajnalban etetés, fejés. Aztán ki a határba. Délben harangszó. Este megint az állatok. Áram nincs: sötétedéskor vége a napnak.|Mi hiányozna neked a legjobban?
+o|Hajnalban megetetik az állatokat.;Kimennek a földre dolgozni.;Déli harangszókor esznek.;Este újra ellátják az állatokat.;Mécses mellett mesélnek.
+i|A gyerekek is dolgoztak, például libát őriztek+;Este villanyfénynél olvastak-;A munka rendjét az évszak is meghatározta+
+S|Ki mit csinált?|Bemutatja a férfi–női és nemzedéki munkamegosztást.|A férfi szántott, az asszony font és főzött, a gyerek libát őrzött, a nagyszülő mesélt és vigyázott a kicsikre. Ma ezt szabadabban osztjuk el.|Mi az, amit ma másképp osztunk el?
+c|Ki végezte hagyományosan?|férfiak:szántás,kaszálás;asszonyok:fonás,kenyérsütés;gyerekek:libaőrzés,rőzsegyűjtés
+v|Mit jelent a munkamegosztás?|a feladatokat elosztják egymás közt;mindenki ugyanazt csinálja;senki nem dolgozik
+S|A búzától a kenyérig|Sorrendbe teszi a kenyérkészítés lépéseit.|Szántás, vetés, aratás, cséplés, őrlés, dagasztás, sütés. Egy szelet kenyérben majdnem egy év munkája van!|Te dagasztottál már?
+o|vetés;aratás;cséplés;őrlés;dagasztás;sütés
+p|cséplés=kiverik a szemet a kalászból;őrlés=lisztté törik a magot;dagasztás=összegyúrják a tésztát
+S|Eszközök a konyhában|Felismer régi konyhai eszközöket.|Sparhelt: vaslapos tűzhely, egyszerre fűtött és főzött. Cserépedény: lassan melegszik, de sokáig meleg marad.|Láttál már sparheltet?
+p|sparhelt=vaslapos tűzhely, fával fűtik;köpülő=vajat készítenek benne;teknő=ebben dagasztják a tésztát
+v|Miért volt jó a cserépedény?|sokáig melegen tartotta az ételt;mert nem törik;mert könnyű volt eladni
+@t4
+S|Az év jeles napjai|Időrendbe teszi a legfontosabb jeles napokat.|Farsang, húsvét, pünkösd, aratás, Mihály-nap, Luca, karácsony: a paraszti naptár a természettel és az egyházi évvel együtt járt.|Melyik jeles nap esik a születésnapodhoz közel?
+o|farsang;húsvét;pünkösd;Mihály-nap;Luca napja;karácsony
+p|Mihály-nap=szeptember 29.;Luca napja=december 13.;Szent Iván éje=június 24. előestéje;Márton-nap=november 11.
+S|Téli szokások|Összeköti a szokást a napjával.|Luca napján lassan készült a szék: minden nap egy művelet. Innen a mondás: „lassan készül, mint a Luca széke”.|Mikor készültél valamivel nagyon lassan?
+p|lucázás=december 13.;betlehemezés=karácsony előtti napok;regölés=karácsony és újév között;aprószentek-napi vesszőzés=december 28.
+v|Mit jelent: „lassan készül, mint a Luca széke”?|nagyon sokáig tart;szép lesz;elromlott
+S|Advent és böjt|Érti, hogy a böjt lemondással járó felkészülés.|Advent: négy hét várakozás. Nagyböjt: negyven nap húsvét előtt, farsang után. Előbb a lemondás, aztán az ünnep – úgy ízlik igazán.|Miről tudnál lemondani egy hétig?
+i|Adventben négy vasárnapon gyújtunk gyertyát+;A nagyböjt húsvét előtt van+;A farsang a böjt közepén van-
+c|Ünnep vagy felkészülés?|felkészülés:advent,nagyböjt;ünnep:karácsony,húsvét
+S|Tavaszi és nyári szokások|Bemutat három szokást.|Húsvéthétfőn locsolás, májusban májusfa, Szent Iván éjjelén tűzugrás. Víz, zöld ág, tűz: mind az életet, a megújulást kívánta.|Melyikben vennél részt?
+p|locsolás=húsvéthétfő;májusfa-állítás=május 1. előestéje;tűzugrás=Szent Iván éje;busójárás=farsang Mohácson
+v|Hol űzik el a telet a busók?|Mohácson;Sopronban;Egerben
+@t5
+S|Születés és keresztelő|Bemutat néhány születéshez kötődő szokást.|A komatálat a szomszédasszonyok vitték az anyának: friss leves, kalács. Nem babona volt, hanem segítség: ő pihenhetett.|Ma mit viszünk egy kisbabás családhoz?
+p|komatál=étel a kismamának;keresztszülő=segíti a gyerek nevelését;bölcső=ebben ringatták a kisbabát
+c|Segítség vagy hiedelem?|segítség:komatál,a rokonok mosnak helyette;hiedelem:piros szalag szemverés ellen,nem mutatják meg idegennek
+S|Gyermekkor játékai|Megnevez régi játékokat és anyagukat.|Csutkababa kukoricából, bőrlabda, fakarika. Boltba nem mentek érte: megcsinálták. A játék készítése maga is játék volt.|Milyen játékot készítenél termésekből?
+p|csutkababa=kukoricacsutkából;fűzfasíp=fűzfavesszőből;rongylabda=ruhamaradékból
+i|A népi játékok közt sok énekes körjáték van+;Régen minden gyereknek volt bolti babája-;A gyerekek sokszor munka közben játszottak+
+S|Lakodalom|Sorrendbe teszi a lakodalom főbb részeit.|Leánykérés, eljegyzés, esküvő, lakodalom. A vőfély versben hívta a vendégeket: ő volt a ceremóniamester.|Mi volt a legemlékezetesebb esküvő, ahol jártál?
+o|leánykérés;eljegyzés;esküvő;lakodalmi vacsora;menyecsketánc
+v|Mi volt a vőfély dolga?|vezette a lakodalmat, verseket mondott;ő sütötte a kenyeret;ő volt a pap
+S|Búcsú a halottól, emlékezés|Tisztelettel beszél a gyász szokásairól.|A halottas háznál megállították az órát, letakarták a tükröt, és együtt virrasztottak. Senki nem maradt egyedül a bánatával.|Hogyan emlékezünk ma azokra, akik meghaltak?
+p|virrasztás=együtt maradnak a gyászolóval;mindenszentek=gyertyát gyújtunk a síroknál;fekete ruha=a gyász jele
+i|A közösség segítette a gyászolót+;A gyászról tilos beszélni-;A halottak napja november 2.+
+@t6
+S|Mi az a néprajzi táj?|Megmagyarázza a fogalmat példával.|Ahol az emberek hasonlóan építkeznek, öltöznek, énekelnek és beszélnek, ott néprajzi táj van. Például az Őrség, ahol egykor házcsoportok, szerek épültek a dombokra.|Miről ismernek fel egy vidéket?
+c|Mi jellemez egy néprajzi tájat?|jellemző:viselet,tájszólás,építkezés,népdalok;nem ettől függ:a buszok színe,a telefonok márkája
+v|Mi az Őrség jellegzetessége?|a dombokra épült szerek;a tengerpart;a hatalmas gyárak
+S|Magyar néprajzi csoportok|Négy csoportot helyez el tájhoz kötve.|Palócok északon, matyók Mezőkövesd körül, jászok a Jászságban, székelyek Erdélyben. Mind magyar, mindnek saját íze van.|Hallottál már palóc beszédet?
+p|palócok=Észak-Magyarország;matyók=Mezőkövesd környéke;székelyek=Erdély keleti része;csángók=Moldva és Gyimes
+c|Hol élnek?|a mai Magyarországon:matyók,jászok;Románia mai területén:székelyek,csángók
+S|Nemzetiségek Magyarországon|Megnevez legalább négy hazai nemzetiséget.|Roma, német, szlovák, horvát, román, szerb, szlovén és mások: 13 elismert nemzetiség él velünk. A busójárás például a mohácsi sokácok, vagyis horvátok hagyománya.|Melyik nemzetiség ételét kóstoltad már?
+i|Magyarországon 13 elismert nemzetiség él+;A nemzetiségek ápolhatják saját nyelvüket+;A nemzetiségi ünnepeken magyarok nem vehetnek részt-
+v|Kiknek a hagyománya a mohácsi busójárás?|a sokácoké (horvátoké);a szlovéneké;az örményeké
+S|Viseletek, dallamok, ízek|Tájhoz köt egy viseletet, ételt vagy dalt.|A palóc kendő, a kalocsai hímzés, a székely kürtőskalács: egy tárgy, egy íz, és tudod, merre jársz.|Melyik tájat laknád be szívesen a konyháján keresztül?
+p|kürtőskalács=Székelyföld;kalocsai hímzés=Kalocsa vidéke;halászlé=Baja és Szeged;matyó rózsa=Mezőkövesd
+o|Kiválasztok egy tájat.;Képet keresek a viseletéről.;Meghallgatom egy népdalát.;Megkóstolom egy ételét.
+@t7
+S|Magyarok a határokon túl|Megnevez négy szomszédos országot, ahol magyarok élnek.|Az első világháborút lezáró trianoni béke (1920) után sok magyar az új határokon kívülre került. Ma is élnek magyarok Erdélyben, a Felvidéken, a Vajdaságban, Kárpátalján.|Jártál már ezek közül valamelyikben?
+p|Erdély=Románia;Felvidék=Szlovákia;Vajdaság=Szerbia;Kárpátalja=Ukrajna
+v|Melyik évben írták alá a trianoni békeszerződést?|1920;1848;1956
+S|Szórvány és diaszpóra|Érti, mit jelent szórványban élni.|Ahol kevés magyar él szétszórva, ott nehezebb megőrizni a nyelvet. Egy vasárnapi magyar iskola Madridban vagy Londonban ilyenkor kincset ér.|Mit tennél, hogy ne felejtsd el az anyanyelvedet külföldön?
+c|Segít megőrizni a nyelvet?|segít:otthon magyarul beszélünk,magyar mesét olvasunk,vasárnapi iskola;nehezíti:sosem használjuk,szégyelljük mások előtt
+i|Június 4. a nemzeti összetartozás napja+;Magyarok más földrészen is élnek+;A szórvány azt jelenti, hogy egy helyen sokan élnek-
+S|Hungarikumok|Megnevez öt hungarikumot, és megindokol egyet.|A hungarikum olyasmi, amiről a világ minket ismer: a halasi csipke, a karcagi birkapörkölt, a solymászat, a busójárás. Lehet étel, tárgy és szokás is!|Te mit mutatnál meg egy külföldi barátodnak?
+c|Milyen hungarikum?|étel vagy ital:tokaji aszú,szegedi fűszerpaprika,téliszalámi;kézművesség:halasi csipke,herendi porcelán;hagyomány:solymászat,busójárás
+v|Honnan származik a világhírű édes aszúbor?|Tokajból;Egerszalókról;Debrecenből
+S|Világörökségeink|Felsorol hazai világörökségi helyszíneket.|Budapest Duna-partja, Hollókő, az Aggteleki-karszt barlangjai, a Hortobágy, Pannonhalma, a Fertő-táj, Pécs ókeresztény temetője, Tokaj. Az egész emberiség kincsei.|Melyikbe utaznál el holnap?
+p|Hollókő=élő palóc falu;Aggtelek=cseppkőbarlang;Hortobágy=puszta;Pannonhalma=ezeréves apátság
+c|Természeti vagy épített?|természeti:Aggteleki-karszt barlangjai;épített:Hollókő faluja,Pannonhalmi Főapátság,Budapest Duna-partja
+#6
+@t0
+S|Családfát rajzolok|Három nemzedéket helyez el a családfán.|Alul én, fölöttem a szüleim, fölöttük a négy nagyszülőm. Két lépés, és már a múltban járok!|Hány nagyszülőd nevét tudod?
+v|Hány dédszülője van egy embernek?|8;4;6
+o|én;a szüleim;a nagyszüleim;a dédszüleim
+S|Rokoni elnevezések|Megnevezi a vérségi és a házasság révén lett rokonokat.|Nővér: idősebb lánytestvér. Húg: fiatalabb. Az angolban mindkettő „sister” – a magyar külön szót használ!|Ki a sógorod vagy a komád?
+p|nővér=idősebb lánytestvér;öcs=fiatalabb fiútestvér;sógor=a testvérem férje;keresztanya=a keresztelőn mellettem álló nő
+c|Vér szerinti vagy házassággal lett rokon?|vér szerinti:nagybátyám, anya öccse,unokatestvérem;házassággal:sógornőm,anyósom
+S|Közösségek és normák|Felsorolja közösségeit, és megnevez egy-egy íratlan szabályt.|A faluban illett mindenkinek köszönni. Senki nem írta le, mégis mindenki tudta. Ez a norma. Ma a liftben ugyanígy köszönünk.|Milyen íratlan szabály él a te osztályodban?
+c|Írott szabály vagy íratlan szokás?|írott:KRESZ,házirend;íratlan:köszönünk a liftben,átadjuk a helyünket
+i|Egy ember több közösséghez is tartozik+;A norma mindig büntetéssel jár-;A régi faluban a szomszédok segítették egymást+
+S|Kaláka: közös munka|Érti, hogyan működött a kölcsönös segítség.|Házat építettek: jött a fél falu. Nem pénzért, hanem mert legközelebb ők kérnek. Ez a kaláka. A gazda étellel kínálta őket.|Mit lehetne ma kalákában megcsinálni?
+v|Mi volt a fizetség a kalákában?|vendéglátás és viszontsegítség;aranypénz;semmi, mert kényszer volt
+o|Házat kell építeni.;Szólnak a rokonoknak és szomszédoknak.;Közösen dolgoznak.;A gazda megvendégeli őket.
+@t1
+S|Helyi értékek|Megkülönbözteti a természeti, épített és szellemi értéket.|A forrás természeti, a harangláb épített, a helyi legenda szellemi érték. Az utolsó tűnik el a leggyorsabban, ha senki nem meséli.|Tudsz helyi legendát?
+c|Milyen érték?|természeti:forrás,öreg hársfa;épített:harangláb,malom;szellemi:legenda,népdal,tájszó
+i|A helynevek is mesélnek a múltról+;Értéktárba csak aranytárgy kerülhet-;Egy recept is lehet helyi érték+
+S|Régi mesterségek|Összeköti a mesterséget a termékével.|A kovács patkót, a bognár kereket, a kádár hordót készített. Sok mai vezetéknév innen ered: Kovács, Bognár, Kádár!|Van a családodban mesterségből lett név?
+p|kovács=patkó;kádár=hordó;bognár=szekérkerék;fazekas=agyagedény;takács=vászon
+v|Mit csinált a molnár?|gabonát őrölt;hordót készített;lovat patkolt
+S|Interjú egy idősebb rokonnal|Nyitott kérdésekkel gyűjt emlékeket.|„Jó volt az iskola?” – „Jó.” Vége. „Mesélj egy napról, amikor kikaptál!” – és máris sztori. A nyitott kérdés aranybánya.|Mit kérdeznél meg elsőként a nagymamádtól?
+c|Nyitott vagy zárt kérdés?|nyitott:Mesélj a gyerekkorodról!,Milyen volt egy karácsony nálatok?;zárt:Volt testvéred?,Jártál óvodába?
+o|Kérdéseket írok.;Engedélyt kérek a felvételhez.;Meghallgatom, nem vágok közbe.;Leírom, és megmutatom neki.
+S|Fenntartható régi szokások|Példát mond a régi, takarékos életmódra.|A faluban szinte nem volt szemét: a maradékot az állat ette, a rongyból szőnyeg lett, a hamuból lúg a mosáshoz.|Mit tanulhatnánk el tőlük?
+p|ételmaradék=az állatok kapták;elnyűtt ruha=rongyszőnyeg lett belőle;fahamu=lúg a mosáshoz
+c|Régi megoldás ma is jó?|ma is jó:komposztálás,foltozás,vászonzsák;ma már másként jobb:mosás a folyóban,gyertya a szénapadláson
+@t2
+S|Jurtától a házig|Sorrendbe teszi a lakóhelyek változását.|A vándorló ember hajlékát el kell vinni: jurta. A letelepülőét nem: veremház, félig a földben. Később a föld fölé emelkedik.|Miért nem viszünk ma jurtát magunkkal?
+o|jurta;veremház;egysejtű ház;többosztatú ház
+p|jurta=szétszedhető, nemezzel fedett sátorház;veremház=félig földbe mélyített hajlék;egysejtű ház=egyetlen helyiségből áll
+S|A háromosztatú parasztház|Megnevezi a ház három részét és szerepüket.|Szoba, konyha, kamra: egymás mögött, egy sorban. Az utcai tisztaszobát ünnepre, vendégnek tartották.|Melyikben szerettél volna aludni?
+p|konyha=itt főztek, itt volt a bejárat;tisztaszoba=ünnepre és vendégnek;kamra=itt tárolták az élelmet
+v|Melyik helyiségbe nyílt a parasztház bejárata a legtöbb helyen?|a konyhába;a kamrába;a tisztaszobába
+S|A szoba rendje|Megkülönbözteti a szentsarkot és a munkasarkot.|Az asztalnál, az átlós sarokban szentképek: a szentsarok. Vele átlósan a kemence: a munkasarok. Mindennek megvolt a helye.|Nálatok hol van a család „fő helye”?
+c|Szentsarok vagy munkasarok?|szentsarok:szentképek,asztal, padok;munkasarok:kemence,sütőlapát
+i|A gazda helye az asztalfőn volt+;A sarokpad az asztalt vette körül+;A kemence a tetőn állt-
+S|Miből épült a ház?|A tájhoz köti az építőanyagot.|Az Alföldön agyag és nád volt: vályogfal, nádtető. Hegyvidéken fa és kő. Azt használták, ami a lábuk előtt hevert.|Miből épülne ház ott, ahol élsz?
+p|Alföld=vályogfal és nádtető;erdős hegyvidék=fagerendás fal;köves vidék=kőfal
+v|Miből készült a vályog?|agyagból, szalmából és vízből;cementből;üvegből
+@t3
+S|Egy nap a régi faluban|Felidézi a paraszti nap rendjét.|Hajnalban etetés, fejés. Aztán ki a határba. Délben harangszó. Este megint az állatok. Áram nincs: sötétedéskor vége a napnak.|Mi hiányozna neked a legjobban?
+o|Hajnalban megetetik az állatokat.;Kimennek a földre dolgozni.;Déli harangszókor esznek.;Este újra ellátják az állatokat.;Mécses mellett mesélnek.
+i|A gyerekek is dolgoztak, például libát őriztek+;Este villanyfénynél olvastak-;A munka rendjét az évszak is meghatározta+
+S|Ki mit csinált?|Bemutatja a férfi–női és nemzedéki munkamegosztást.|A férfi szántott, az asszony font és főzött, a gyerek libát őrzött, a nagyszülő mesélt és vigyázott a kicsikre. Ma ezt szabadabban osztjuk el.|Mi az, amit ma másképp osztunk el?
+c|Ki végezte hagyományosan?|férfiak:szántás,kaszálás;asszonyok:fonás,kenyérsütés;gyerekek:libaőrzés,rőzsegyűjtés
+v|Mit jelent a munkamegosztás?|a feladatokat elosztják egymás közt;mindenki ugyanazt csinálja;senki nem dolgozik
+S|A búzától a kenyérig|Sorrendbe teszi a kenyérkészítés lépéseit.|Szántás, vetés, aratás, cséplés, őrlés, dagasztás, sütés. Egy szelet kenyérben majdnem egy év munkája van!|Te dagasztottál már?
+o|vetés;aratás;cséplés;őrlés;dagasztás;sütés
+p|cséplés=kiverik a szemet a kalászból;őrlés=lisztté törik a magot;dagasztás=összegyúrják a tésztát
+S|Eszközök a konyhában|Felismer régi konyhai eszközöket.|Sparhelt: vaslapos tűzhely, egyszerre fűtött és főzött. Cserépedény: lassan melegszik, de sokáig meleg marad.|Láttál már sparheltet?
+p|sparhelt=vaslapos tűzhely, fával fűtik;köpülő=vajat készítenek benne;teknő=ebben dagasztják a tésztát
+v|Miért volt jó a cserépedény?|sokáig melegen tartotta az ételt;mert nem törik;mert könnyű volt eladni
+@t4
+S|Az év jeles napjai|Időrendbe teszi a legfontosabb jeles napokat.|Farsang, húsvét, pünkösd, aratás, Mihály-nap, Luca, karácsony: a paraszti naptár a természettel és az egyházi évvel együtt járt.|Melyik jeles nap esik a születésnapodhoz közel?
+o|farsang;húsvét;pünkösd;Mihály-nap;Luca napja;karácsony
+p|Mihály-nap=szeptember 29.;Luca napja=december 13.;Szent Iván éje=június 24. előestéje;Márton-nap=november 11.
+S|Téli szokások|Összeköti a szokást a napjával.|Luca napján lassan készült a szék: minden nap egy művelet. Innen a mondás: „lassan készül, mint a Luca széke”.|Mikor készültél valamivel nagyon lassan?
+p|lucázás=december 13.;betlehemezés=karácsony előtti napok;regölés=karácsony és újév között;aprószentek-napi vesszőzés=december 28.
+v|Mit jelent: „lassan készül, mint a Luca széke”?|nagyon sokáig tart;szép lesz;elromlott
+S|Advent és böjt|Érti, hogy a böjt lemondással járó felkészülés.|Advent: négy hét várakozás. Nagyböjt: negyven nap húsvét előtt, farsang után. Előbb a lemondás, aztán az ünnep – úgy ízlik igazán.|Miről tudnál lemondani egy hétig?
+i|Adventben négy vasárnapon gyújtunk gyertyát+;A nagyböjt húsvét előtt van+;A farsang a böjt közepén van-
+c|Ünnep vagy felkészülés?|felkészülés:advent,nagyböjt;ünnep:karácsony,húsvét
+S|Tavaszi és nyári szokások|Bemutat három szokást.|Húsvéthétfőn locsolás, májusban májusfa, Szent Iván éjjelén tűzugrás. Víz, zöld ág, tűz: mind az életet, a megújulást kívánta.|Melyikben vennél részt?
+p|locsolás=húsvéthétfő;májusfa-állítás=május 1. előestéje;tűzugrás=Szent Iván éje;busójárás=farsang Mohácson
+v|Hol űzik el a telet a busók?|Mohácson;Sopronban;Egerben
+@t5
+S|Születés és keresztelő|Bemutat néhány születéshez kötődő szokást.|A komatálat a szomszédasszonyok vitték az anyának: friss leves, kalács. Nem babona volt, hanem segítség: ő pihenhetett.|Ma mit viszünk egy kisbabás családhoz?
+p|komatál=étel a kismamának;keresztszülő=segíti a gyerek nevelését;bölcső=ebben ringatták a kisbabát
+c|Segítség vagy hiedelem?|segítség:komatál,a rokonok mosnak helyette;hiedelem:piros szalag szemverés ellen,nem mutatják meg idegennek
+S|Gyermekkor játékai|Megnevez régi játékokat és anyagukat.|Csutkababa kukoricából, bőrlabda, fakarika. Boltba nem mentek érte: megcsinálták. A játék készítése maga is játék volt.|Milyen játékot készítenél termésekből?
+p|csutkababa=kukoricacsutkából;fűzfasíp=fűzfavesszőből;rongylabda=ruhamaradékból
+i|A népi játékok közt sok énekes körjáték van+;Régen minden gyereknek volt bolti babája-;A gyerekek sokszor munka közben játszottak+
+S|Lakodalom|Sorrendbe teszi a lakodalom főbb részeit.|Leánykérés, eljegyzés, esküvő, lakodalom. A vőfély versben hívta a vendégeket: ő volt a ceremóniamester.|Mi volt a legemlékezetesebb esküvő, ahol jártál?
+o|leánykérés;eljegyzés;esküvő;lakodalmi vacsora;menyecsketánc
+v|Mi volt a vőfély dolga?|vezette a lakodalmat, verseket mondott;ő sütötte a kenyeret;ő volt a pap
+S|Búcsú a halottól, emlékezés|Tisztelettel beszél a gyász szokásairól.|A halottas háznál megállították az órát, letakarták a tükröt, és együtt virrasztottak. Senki nem maradt egyedül a bánatával.|Hogyan emlékezünk ma azokra, akik meghaltak?
+p|virrasztás=együtt maradnak a gyászolóval;mindenszentek=gyertyát gyújtunk a síroknál;fekete ruha=a gyász jele
+i|A közösség segítette a gyászolót+;A gyászról tilos beszélni-;A halottak napja november 2.+
+@t6
+S|Mi az a néprajzi táj?|Megmagyarázza a fogalmat példával.|Ahol az emberek hasonlóan építkeznek, öltöznek, énekelnek és beszélnek, ott néprajzi táj van. Például az Őrség, ahol egykor házcsoportok, szerek épültek a dombokra.|Miről ismernek fel egy vidéket?
+c|Mi jellemez egy néprajzi tájat?|jellemző:viselet,tájszólás,építkezés,népdalok;nem ettől függ:a buszok színe,a telefonok márkája
+v|Mi az Őrség jellegzetessége?|a dombokra épült szerek;a tengerpart;a hatalmas gyárak
+S|Magyar néprajzi csoportok|Négy csoportot helyez el tájhoz kötve.|Palócok északon, matyók Mezőkövesd körül, jászok a Jászságban, székelyek Erdélyben. Mind magyar, mindnek saját íze van.|Hallottál már palóc beszédet?
+p|palócok=Észak-Magyarország;matyók=Mezőkövesd környéke;székelyek=Erdély keleti része;csángók=Moldva és Gyimes
+c|Hol élnek?|a mai Magyarországon:matyók,jászok;Románia mai területén:székelyek,csángók
+S|Nemzetiségek Magyarországon|Megnevez legalább négy hazai nemzetiséget.|Roma, német, szlovák, horvát, román, szerb, szlovén és mások: 13 elismert nemzetiség él velünk. A busójárás például a mohácsi sokácok, vagyis horvátok hagyománya.|Melyik nemzetiség ételét kóstoltad már?
+i|Magyarországon 13 elismert nemzetiség él+;A nemzetiségek ápolhatják saját nyelvüket+;A nemzetiségi ünnepeken magyarok nem vehetnek részt-
+v|Kiknek a hagyománya a mohácsi busójárás?|a sokácoké (horvátoké);a szlovéneké;az örményeké
+S|Viseletek, dallamok, ízek|Tájhoz köt egy viseletet, ételt vagy dalt.|A palóc kendő, a kalocsai hímzés, a székely kürtőskalács: egy tárgy, egy íz, és tudod, merre jársz.|Melyik tájat laknád be szívesen a konyháján keresztül?
+p|kürtőskalács=Székelyföld;kalocsai hímzés=Kalocsa vidéke;halászlé=Baja és Szeged;matyó rózsa=Mezőkövesd
+o|Kiválasztok egy tájat.;Képet keresek a viseletéről.;Meghallgatom egy népdalát.;Megkóstolom egy ételét.
+@t7
+S|Magyarok a határokon túl|Megnevez négy szomszédos országot, ahol magyarok élnek.|Az első világháborút lezáró trianoni béke (1920) után sok magyar az új határokon kívülre került. Ma is élnek magyarok Erdélyben, a Felvidéken, a Vajdaságban, Kárpátalján.|Jártál már ezek közül valamelyikben?
+p|Erdély=Románia;Felvidék=Szlovákia;Vajdaság=Szerbia;Kárpátalja=Ukrajna
+v|Melyik évben írták alá a trianoni békeszerződést?|1920;1848;1956
+S|Szórvány és diaszpóra|Érti, mit jelent szórványban élni.|Ahol kevés magyar él szétszórva, ott nehezebb megőrizni a nyelvet. Egy vasárnapi magyar iskola Madridban vagy Londonban ilyenkor kincset ér.|Mit tennél, hogy ne felejtsd el az anyanyelvedet külföldön?
+c|Segít megőrizni a nyelvet?|segít:otthon magyarul beszélünk,magyar mesét olvasunk,vasárnapi iskola;nehezíti:sosem használjuk,szégyelljük mások előtt
+i|Június 4. a nemzeti összetartozás napja+;Magyarok más földrészen is élnek+;A szórvány azt jelenti, hogy egy helyen sokan élnek-
+S|Hungarikumok|Megnevez öt hungarikumot, és megindokol egyet.|A hungarikum olyasmi, amiről a világ minket ismer: a halasi csipke, a karcagi birkapörkölt, a solymászat, a busójárás. Lehet étel, tárgy és szokás is!|Te mit mutatnál meg egy külföldi barátodnak?
+c|Milyen hungarikum?|étel vagy ital:tokaji aszú,szegedi fűszerpaprika,téliszalámi;kézművesség:halasi csipke,herendi porcelán;hagyomány:solymászat,busójárás
+v|Honnan származik a világhírű édes aszúbor?|Tokajból;Egerszalókról;Debrecenből
+S|Világörökségeink|Felsorol hazai világörökségi helyszíneket.|Budapest Duna-partja, Hollókő, az Aggteleki-karszt barlangjai, a Hortobágy, Pannonhalma, a Fertő-táj, Pécs ókeresztény temetője, Tokaj. Az egész emberiség kincsei.|Melyikbe utaznál el holnap?
+p|Hollókő=élő palóc falu;Aggtelek=cseppkőbarlang;Hortobágy=puszta;Pannonhalma=ezeréves apátság
+c|Természeti vagy épített?|természeti:Aggteleki-karszt barlangjai;épített:Hollókő faluja,Pannonhalmi Főapátság,Budapest Duna-partja
+#7
+@t0
+S|Családfát rajzolok|Három nemzedéket helyez el a családfán.|Alul én, fölöttem a szüleim, fölöttük a négy nagyszülőm. Két lépés, és már a múltban járok!|Hány nagyszülőd nevét tudod?
+v|Hány dédszülője van egy embernek?|8;4;6
+o|én;a szüleim;a nagyszüleim;a dédszüleim
+S|Rokoni elnevezések|Megnevezi a vérségi és a házasság révén lett rokonokat.|Nővér: idősebb lánytestvér. Húg: fiatalabb. Az angolban mindkettő „sister” – a magyar külön szót használ!|Ki a sógorod vagy a komád?
+p|nővér=idősebb lánytestvér;öcs=fiatalabb fiútestvér;sógor=a testvérem férje;keresztanya=a keresztelőn mellettem álló nő
+c|Vér szerinti vagy házassággal lett rokon?|vér szerinti:nagybátyám, anya öccse,unokatestvérem;házassággal:sógornőm,anyósom
+S|Közösségek és normák|Felsorolja közösségeit, és megnevez egy-egy íratlan szabályt.|A faluban illett mindenkinek köszönni. Senki nem írta le, mégis mindenki tudta. Ez a norma. Ma a liftben ugyanígy köszönünk.|Milyen íratlan szabály él a te osztályodban?
+c|Írott szabály vagy íratlan szokás?|írott:KRESZ,házirend;íratlan:köszönünk a liftben,átadjuk a helyünket
+i|Egy ember több közösséghez is tartozik+;A norma mindig büntetéssel jár-;A régi faluban a szomszédok segítették egymást+
+S|Kaláka: közös munka|Érti, hogyan működött a kölcsönös segítség.|Házat építettek: jött a fél falu. Nem pénzért, hanem mert legközelebb ők kérnek. Ez a kaláka. A gazda étellel kínálta őket.|Mit lehetne ma kalákában megcsinálni?
+v|Mi volt a fizetség a kalákában?|vendéglátás és viszontsegítség;aranypénz;semmi, mert kényszer volt
+o|Házat kell építeni.;Szólnak a rokonoknak és szomszédoknak.;Közösen dolgoznak.;A gazda megvendégeli őket.
+@t1
+S|Helyi értékek|Megkülönbözteti a természeti, épített és szellemi értéket.|A forrás természeti, a harangláb épített, a helyi legenda szellemi érték. Az utolsó tűnik el a leggyorsabban, ha senki nem meséli.|Tudsz helyi legendát?
+c|Milyen érték?|természeti:forrás,öreg hársfa;épített:harangláb,malom;szellemi:legenda,népdal,tájszó
+i|A helynevek is mesélnek a múltról+;Értéktárba csak aranytárgy kerülhet-;Egy recept is lehet helyi érték+
+S|Régi mesterségek|Összeköti a mesterséget a termékével.|A kovács patkót, a bognár kereket, a kádár hordót készített. Sok mai vezetéknév innen ered: Kovács, Bognár, Kádár!|Van a családodban mesterségből lett név?
+p|kovács=patkó;kádár=hordó;bognár=szekérkerék;fazekas=agyagedény;takács=vászon
+v|Mit csinált a molnár?|gabonát őrölt;hordót készített;lovat patkolt
+S|Interjú egy idősebb rokonnal|Nyitott kérdésekkel gyűjt emlékeket.|„Jó volt az iskola?” – „Jó.” Vége. „Mesélj egy napról, amikor kikaptál!” – és máris sztori. A nyitott kérdés aranybánya.|Mit kérdeznél meg elsőként a nagymamádtól?
+c|Nyitott vagy zárt kérdés?|nyitott:Mesélj a gyerekkorodról!,Milyen volt egy karácsony nálatok?;zárt:Volt testvéred?,Jártál óvodába?
+o|Kérdéseket írok.;Engedélyt kérek a felvételhez.;Meghallgatom, nem vágok közbe.;Leírom, és megmutatom neki.
+S|Fenntartható régi szokások|Példát mond a régi, takarékos életmódra.|A faluban szinte nem volt szemét: a maradékot az állat ette, a rongyból szőnyeg lett, a hamuból lúg a mosáshoz.|Mit tanulhatnánk el tőlük?
+p|ételmaradék=az állatok kapták;elnyűtt ruha=rongyszőnyeg lett belőle;fahamu=lúg a mosáshoz
+c|Régi megoldás ma is jó?|ma is jó:komposztálás,foltozás,vászonzsák;ma már másként jobb:mosás a folyóban,gyertya a szénapadláson
+@t2
+S|Jurtától a házig|Sorrendbe teszi a lakóhelyek változását.|A vándorló ember hajlékát el kell vinni: jurta. A letelepülőét nem: veremház, félig a földben. Később a föld fölé emelkedik.|Miért nem viszünk ma jurtát magunkkal?
+o|jurta;veremház;egysejtű ház;többosztatú ház
+p|jurta=szétszedhető, nemezzel fedett sátorház;veremház=félig földbe mélyített hajlék;egysejtű ház=egyetlen helyiségből áll
+S|A háromosztatú parasztház|Megnevezi a ház három részét és szerepüket.|Szoba, konyha, kamra: egymás mögött, egy sorban. Az utcai tisztaszobát ünnepre, vendégnek tartották.|Melyikben szerettél volna aludni?
+p|konyha=itt főztek, itt volt a bejárat;tisztaszoba=ünnepre és vendégnek;kamra=itt tárolták az élelmet
+v|Melyik helyiségbe nyílt a parasztház bejárata a legtöbb helyen?|a konyhába;a kamrába;a tisztaszobába
+S|A szoba rendje|Megkülönbözteti a szentsarkot és a munkasarkot.|Az asztalnál, az átlós sarokban szentképek: a szentsarok. Vele átlósan a kemence: a munkasarok. Mindennek megvolt a helye.|Nálatok hol van a család „fő helye”?
+c|Szentsarok vagy munkasarok?|szentsarok:szentképek,asztal, padok;munkasarok:kemence,sütőlapát
+i|A gazda helye az asztalfőn volt+;A sarokpad az asztalt vette körül+;A kemence a tetőn állt-
+S|Miből épült a ház?|A tájhoz köti az építőanyagot.|Az Alföldön agyag és nád volt: vályogfal, nádtető. Hegyvidéken fa és kő. Azt használták, ami a lábuk előtt hevert.|Miből épülne ház ott, ahol élsz?
+p|Alföld=vályogfal és nádtető;erdős hegyvidék=fagerendás fal;köves vidék=kőfal
+v|Miből készült a vályog?|agyagból, szalmából és vízből;cementből;üvegből
+@t3
+S|Egy nap a régi faluban|Felidézi a paraszti nap rendjét.|Hajnalban etetés, fejés. Aztán ki a határba. Délben harangszó. Este megint az állatok. Áram nincs: sötétedéskor vége a napnak.|Mi hiányozna neked a legjobban?
+o|Hajnalban megetetik az állatokat.;Kimennek a földre dolgozni.;Déli harangszókor esznek.;Este újra ellátják az állatokat.;Mécses mellett mesélnek.
+i|A gyerekek is dolgoztak, például libát őriztek+;Este villanyfénynél olvastak-;A munka rendjét az évszak is meghatározta+
+S|Ki mit csinált?|Bemutatja a férfi–női és nemzedéki munkamegosztást.|A férfi szántott, az asszony font és főzött, a gyerek libát őrzött, a nagyszülő mesélt és vigyázott a kicsikre. Ma ezt szabadabban osztjuk el.|Mi az, amit ma másképp osztunk el?
+c|Ki végezte hagyományosan?|férfiak:szántás,kaszálás;asszonyok:fonás,kenyérsütés;gyerekek:libaőrzés,rőzsegyűjtés
+v|Mit jelent a munkamegosztás?|a feladatokat elosztják egymás közt;mindenki ugyanazt csinálja;senki nem dolgozik
+S|A búzától a kenyérig|Sorrendbe teszi a kenyérkészítés lépéseit.|Szántás, vetés, aratás, cséplés, őrlés, dagasztás, sütés. Egy szelet kenyérben majdnem egy év munkája van!|Te dagasztottál már?
+o|vetés;aratás;cséplés;őrlés;dagasztás;sütés
+p|cséplés=kiverik a szemet a kalászból;őrlés=lisztté törik a magot;dagasztás=összegyúrják a tésztát
+S|Eszközök a konyhában|Felismer régi konyhai eszközöket.|Sparhelt: vaslapos tűzhely, egyszerre fűtött és főzött. Cserépedény: lassan melegszik, de sokáig meleg marad.|Láttál már sparheltet?
+p|sparhelt=vaslapos tűzhely, fával fűtik;köpülő=vajat készítenek benne;teknő=ebben dagasztják a tésztát
+v|Miért volt jó a cserépedény?|sokáig melegen tartotta az ételt;mert nem törik;mert könnyű volt eladni
+@t4
+S|Az év jeles napjai|Időrendbe teszi a legfontosabb jeles napokat.|Farsang, húsvét, pünkösd, aratás, Mihály-nap, Luca, karácsony: a paraszti naptár a természettel és az egyházi évvel együtt járt.|Melyik jeles nap esik a születésnapodhoz közel?
+o|farsang;húsvét;pünkösd;Mihály-nap;Luca napja;karácsony
+p|Mihály-nap=szeptember 29.;Luca napja=december 13.;Szent Iván éje=június 24. előestéje;Márton-nap=november 11.
+S|Téli szokások|Összeköti a szokást a napjával.|Luca napján lassan készült a szék: minden nap egy művelet. Innen a mondás: „lassan készül, mint a Luca széke”.|Mikor készültél valamivel nagyon lassan?
+p|lucázás=december 13.;betlehemezés=karácsony előtti napok;regölés=karácsony és újév között;aprószentek-napi vesszőzés=december 28.
+v|Mit jelent: „lassan készül, mint a Luca széke”?|nagyon sokáig tart;szép lesz;elromlott
+S|Advent és böjt|Érti, hogy a böjt lemondással járó felkészülés.|Advent: négy hét várakozás. Nagyböjt: negyven nap húsvét előtt, farsang után. Előbb a lemondás, aztán az ünnep – úgy ízlik igazán.|Miről tudnál lemondani egy hétig?
+i|Adventben négy vasárnapon gyújtunk gyertyát+;A nagyböjt húsvét előtt van+;A farsang a böjt közepén van-
+c|Ünnep vagy felkészülés?|felkészülés:advent,nagyböjt;ünnep:karácsony,húsvét
+S|Tavaszi és nyári szokások|Bemutat három szokást.|Húsvéthétfőn locsolás, májusban májusfa, Szent Iván éjjelén tűzugrás. Víz, zöld ág, tűz: mind az életet, a megújulást kívánta.|Melyikben vennél részt?
+p|locsolás=húsvéthétfő;májusfa-állítás=május 1. előestéje;tűzugrás=Szent Iván éje;busójárás=farsang Mohácson
+v|Hol űzik el a telet a busók?|Mohácson;Sopronban;Egerben
+@t5
+S|Születés és keresztelő|Bemutat néhány születéshez kötődő szokást.|A komatálat a szomszédasszonyok vitték az anyának: friss leves, kalács. Nem babona volt, hanem segítség: ő pihenhetett.|Ma mit viszünk egy kisbabás családhoz?
+p|komatál=étel a kismamának;keresztszülő=segíti a gyerek nevelését;bölcső=ebben ringatták a kisbabát
+c|Segítség vagy hiedelem?|segítség:komatál,a rokonok mosnak helyette;hiedelem:piros szalag szemverés ellen,nem mutatják meg idegennek
+S|Gyermekkor játékai|Megnevez régi játékokat és anyagukat.|Csutkababa kukoricából, bőrlabda, fakarika. Boltba nem mentek érte: megcsinálták. A játék készítése maga is játék volt.|Milyen játékot készítenél termésekből?
+p|csutkababa=kukoricacsutkából;fűzfasíp=fűzfavesszőből;rongylabda=ruhamaradékból
+i|A népi játékok közt sok énekes körjáték van+;Régen minden gyereknek volt bolti babája-;A gyerekek sokszor munka közben játszottak+
+S|Lakodalom|Sorrendbe teszi a lakodalom főbb részeit.|Leánykérés, eljegyzés, esküvő, lakodalom. A vőfély versben hívta a vendégeket: ő volt a ceremóniamester.|Mi volt a legemlékezetesebb esküvő, ahol jártál?
+o|leánykérés;eljegyzés;esküvő;lakodalmi vacsora;menyecsketánc
+v|Mi volt a vőfély dolga?|vezette a lakodalmat, verseket mondott;ő sütötte a kenyeret;ő volt a pap
+S|Búcsú a halottól, emlékezés|Tisztelettel beszél a gyász szokásairól.|A halottas háznál megállították az órát, letakarták a tükröt, és együtt virrasztottak. Senki nem maradt egyedül a bánatával.|Hogyan emlékezünk ma azokra, akik meghaltak?
+p|virrasztás=együtt maradnak a gyászolóval;mindenszentek=gyertyát gyújtunk a síroknál;fekete ruha=a gyász jele
+i|A közösség segítette a gyászolót+;A gyászról tilos beszélni-;A halottak napja november 2.+
+@t6
+S|Mi az a néprajzi táj?|Megmagyarázza a fogalmat példával.|Ahol az emberek hasonlóan építkeznek, öltöznek, énekelnek és beszélnek, ott néprajzi táj van. Például az Őrség, ahol egykor házcsoportok, szerek épültek a dombokra.|Miről ismernek fel egy vidéket?
+c|Mi jellemez egy néprajzi tájat?|jellemző:viselet,tájszólás,építkezés,népdalok;nem ettől függ:a buszok színe,a telefonok márkája
+v|Mi az Őrség jellegzetessége?|a dombokra épült szerek;a tengerpart;a hatalmas gyárak
+S|Magyar néprajzi csoportok|Négy csoportot helyez el tájhoz kötve.|Palócok északon, matyók Mezőkövesd körül, jászok a Jászságban, székelyek Erdélyben. Mind magyar, mindnek saját íze van.|Hallottál már palóc beszédet?
+p|palócok=Észak-Magyarország;matyók=Mezőkövesd környéke;székelyek=Erdély keleti része;csángók=Moldva és Gyimes
+c|Hol élnek?|a mai Magyarországon:matyók,jászok;Románia mai területén:székelyek,csángók
+S|Nemzetiségek Magyarországon|Megnevez legalább négy hazai nemzetiséget.|Roma, német, szlovák, horvát, román, szerb, szlovén és mások: 13 elismert nemzetiség él velünk. A busójárás például a mohácsi sokácok, vagyis horvátok hagyománya.|Melyik nemzetiség ételét kóstoltad már?
+i|Magyarországon 13 elismert nemzetiség él+;A nemzetiségek ápolhatják saját nyelvüket+;A nemzetiségi ünnepeken magyarok nem vehetnek részt-
+v|Kiknek a hagyománya a mohácsi busójárás?|a sokácoké (horvátoké);a szlovéneké;az örményeké
+S|Viseletek, dallamok, ízek|Tájhoz köt egy viseletet, ételt vagy dalt.|A palóc kendő, a kalocsai hímzés, a székely kürtőskalács: egy tárgy, egy íz, és tudod, merre jársz.|Melyik tájat laknád be szívesen a konyháján keresztül?
+p|kürtőskalács=Székelyföld;kalocsai hímzés=Kalocsa vidéke;halászlé=Baja és Szeged;matyó rózsa=Mezőkövesd
+o|Kiválasztok egy tájat.;Képet keresek a viseletéről.;Meghallgatom egy népdalát.;Megkóstolom egy ételét.
+@t7
+S|Magyarok a határokon túl|Megnevez négy szomszédos országot, ahol magyarok élnek.|Az első világháborút lezáró trianoni béke (1920) után sok magyar az új határokon kívülre került. Ma is élnek magyarok Erdélyben, a Felvidéken, a Vajdaságban, Kárpátalján.|Jártál már ezek közül valamelyikben?
+p|Erdély=Románia;Felvidék=Szlovákia;Vajdaság=Szerbia;Kárpátalja=Ukrajna
+v|Melyik évben írták alá a trianoni békeszerződést?|1920;1848;1956
+S|Szórvány és diaszpóra|Érti, mit jelent szórványban élni.|Ahol kevés magyar él szétszórva, ott nehezebb megőrizni a nyelvet. Egy vasárnapi magyar iskola Madridban vagy Londonban ilyenkor kincset ér.|Mit tennél, hogy ne felejtsd el az anyanyelvedet külföldön?
+c|Segít megőrizni a nyelvet?|segít:otthon magyarul beszélünk,magyar mesét olvasunk,vasárnapi iskola;nehezíti:sosem használjuk,szégyelljük mások előtt
+i|Június 4. a nemzeti összetartozás napja+;Magyarok más földrészen is élnek+;A szórvány azt jelenti, hogy egy helyen sokan élnek-
+S|Hungarikumok|Megnevez öt hungarikumot, és megindokol egyet.|A hungarikum olyasmi, amiről a világ minket ismer: a halasi csipke, a karcagi birkapörkölt, a solymászat, a busójárás. Lehet étel, tárgy és szokás is!|Te mit mutatnál meg egy külföldi barátodnak?
+c|Milyen hungarikum?|étel vagy ital:tokaji aszú,szegedi fűszerpaprika,téliszalámi;kézművesség:halasi csipke,herendi porcelán;hagyomány:solymászat,busójárás
+v|Honnan származik a világhírű édes aszúbor?|Tokajból;Egerszalókról;Debrecenből
+S|Világörökségeink|Felsorol hazai világörökségi helyszíneket.|Budapest Duna-partja, Hollókő, az Aggteleki-karszt barlangjai, a Hortobágy, Pannonhalma, a Fertő-táj, Pécs ókeresztény temetője, Tokaj. Az egész emberiség kincsei.|Melyikbe utaznál el holnap?
+p|Hollókő=élő palóc falu;Aggtelek=cseppkőbarlang;Hortobágy=puszta;Pannonhalma=ezeréves apátság
+c|Természeti vagy épített?|természeti:Aggteleki-karszt barlangjai;épített:Hollókő faluja,Pannonhalmi Főapátság,Budapest Duna-partja
+#8
+@t0
+S|Családfát rajzolok|Három nemzedéket helyez el a családfán.|Alul én, fölöttem a szüleim, fölöttük a négy nagyszülőm. Két lépés, és már a múltban járok!|Hány nagyszülőd nevét tudod?
+v|Hány dédszülője van egy embernek?|8;4;6
+o|én;a szüleim;a nagyszüleim;a dédszüleim
+S|Rokoni elnevezések|Megnevezi a vérségi és a házasság révén lett rokonokat.|Nővér: idősebb lánytestvér. Húg: fiatalabb. Az angolban mindkettő „sister” – a magyar külön szót használ!|Ki a sógorod vagy a komád?
+p|nővér=idősebb lánytestvér;öcs=fiatalabb fiútestvér;sógor=a testvérem férje;keresztanya=a keresztelőn mellettem álló nő
+c|Vér szerinti vagy házassággal lett rokon?|vér szerinti:nagybátyám, anya öccse,unokatestvérem;házassággal:sógornőm,anyósom
+S|Közösségek és normák|Felsorolja közösségeit, és megnevez egy-egy íratlan szabályt.|A faluban illett mindenkinek köszönni. Senki nem írta le, mégis mindenki tudta. Ez a norma. Ma a liftben ugyanígy köszönünk.|Milyen íratlan szabály él a te osztályodban?
+c|Írott szabály vagy íratlan szokás?|írott:KRESZ,házirend;íratlan:köszönünk a liftben,átadjuk a helyünket
+i|Egy ember több közösséghez is tartozik+;A norma mindig büntetéssel jár-;A régi faluban a szomszédok segítették egymást+
+S|Kaláka: közös munka|Érti, hogyan működött a kölcsönös segítség.|Házat építettek: jött a fél falu. Nem pénzért, hanem mert legközelebb ők kérnek. Ez a kaláka. A gazda étellel kínálta őket.|Mit lehetne ma kalákában megcsinálni?
+v|Mi volt a fizetség a kalákában?|vendéglátás és viszontsegítség;aranypénz;semmi, mert kényszer volt
+o|Házat kell építeni.;Szólnak a rokonoknak és szomszédoknak.;Közösen dolgoznak.;A gazda megvendégeli őket.
+@t1
+S|Helyi értékek|Megkülönbözteti a természeti, épített és szellemi értéket.|A forrás természeti, a harangláb épített, a helyi legenda szellemi érték. Az utolsó tűnik el a leggyorsabban, ha senki nem meséli.|Tudsz helyi legendát?
+c|Milyen érték?|természeti:forrás,öreg hársfa;épített:harangláb,malom;szellemi:legenda,népdal,tájszó
+i|A helynevek is mesélnek a múltról+;Értéktárba csak aranytárgy kerülhet-;Egy recept is lehet helyi érték+
+S|Régi mesterségek|Összeköti a mesterséget a termékével.|A kovács patkót, a bognár kereket, a kádár hordót készített. Sok mai vezetéknév innen ered: Kovács, Bognár, Kádár!|Van a családodban mesterségből lett név?
+p|kovács=patkó;kádár=hordó;bognár=szekérkerék;fazekas=agyagedény;takács=vászon
+v|Mit csinált a molnár?|gabonát őrölt;hordót készített;lovat patkolt
+S|Interjú egy idősebb rokonnal|Nyitott kérdésekkel gyűjt emlékeket.|„Jó volt az iskola?” – „Jó.” Vége. „Mesélj egy napról, amikor kikaptál!” – és máris sztori. A nyitott kérdés aranybánya.|Mit kérdeznél meg elsőként a nagymamádtól?
+c|Nyitott vagy zárt kérdés?|nyitott:Mesélj a gyerekkorodról!,Milyen volt egy karácsony nálatok?;zárt:Volt testvéred?,Jártál óvodába?
+o|Kérdéseket írok.;Engedélyt kérek a felvételhez.;Meghallgatom, nem vágok közbe.;Leírom, és megmutatom neki.
+S|Fenntartható régi szokások|Példát mond a régi, takarékos életmódra.|A faluban szinte nem volt szemét: a maradékot az állat ette, a rongyból szőnyeg lett, a hamuból lúg a mosáshoz.|Mit tanulhatnánk el tőlük?
+p|ételmaradék=az állatok kapták;elnyűtt ruha=rongyszőnyeg lett belőle;fahamu=lúg a mosáshoz
+c|Régi megoldás ma is jó?|ma is jó:komposztálás,foltozás,vászonzsák;ma már másként jobb:mosás a folyóban,gyertya a szénapadláson
+@t2
+S|Jurtától a házig|Sorrendbe teszi a lakóhelyek változását.|A vándorló ember hajlékát el kell vinni: jurta. A letelepülőét nem: veremház, félig a földben. Később a föld fölé emelkedik.|Miért nem viszünk ma jurtát magunkkal?
+o|jurta;veremház;egysejtű ház;többosztatú ház
+p|jurta=szétszedhető, nemezzel fedett sátorház;veremház=félig földbe mélyített hajlék;egysejtű ház=egyetlen helyiségből áll
+S|A háromosztatú parasztház|Megnevezi a ház három részét és szerepüket.|Szoba, konyha, kamra: egymás mögött, egy sorban. Az utcai tisztaszobát ünnepre, vendégnek tartották.|Melyikben szerettél volna aludni?
+p|konyha=itt főztek, itt volt a bejárat;tisztaszoba=ünnepre és vendégnek;kamra=itt tárolták az élelmet
+v|Melyik helyiségbe nyílt a parasztház bejárata a legtöbb helyen?|a konyhába;a kamrába;a tisztaszobába
+S|A szoba rendje|Megkülönbözteti a szentsarkot és a munkasarkot.|Az asztalnál, az átlós sarokban szentképek: a szentsarok. Vele átlósan a kemence: a munkasarok. Mindennek megvolt a helye.|Nálatok hol van a család „fő helye”?
+c|Szentsarok vagy munkasarok?|szentsarok:szentképek,asztal, padok;munkasarok:kemence,sütőlapát
+i|A gazda helye az asztalfőn volt+;A sarokpad az asztalt vette körül+;A kemence a tetőn állt-
+S|Miből épült a ház?|A tájhoz köti az építőanyagot.|Az Alföldön agyag és nád volt: vályogfal, nádtető. Hegyvidéken fa és kő. Azt használták, ami a lábuk előtt hevert.|Miből épülne ház ott, ahol élsz?
+p|Alföld=vályogfal és nádtető;erdős hegyvidék=fagerendás fal;köves vidék=kőfal
+v|Miből készült a vályog?|agyagból, szalmából és vízből;cementből;üvegből
+@t3
+S|Egy nap a régi faluban|Felidézi a paraszti nap rendjét.|Hajnalban etetés, fejés. Aztán ki a határba. Délben harangszó. Este megint az állatok. Áram nincs: sötétedéskor vége a napnak.|Mi hiányozna neked a legjobban?
+o|Hajnalban megetetik az állatokat.;Kimennek a földre dolgozni.;Déli harangszókor esznek.;Este újra ellátják az állatokat.;Mécses mellett mesélnek.
+i|A gyerekek is dolgoztak, például libát őriztek+;Este villanyfénynél olvastak-;A munka rendjét az évszak is meghatározta+
+S|Ki mit csinált?|Bemutatja a férfi–női és nemzedéki munkamegosztást.|A férfi szántott, az asszony font és főzött, a gyerek libát őrzött, a nagyszülő mesélt és vigyázott a kicsikre. Ma ezt szabadabban osztjuk el.|Mi az, amit ma másképp osztunk el?
+c|Ki végezte hagyományosan?|férfiak:szántás,kaszálás;asszonyok:fonás,kenyérsütés;gyerekek:libaőrzés,rőzsegyűjtés
+v|Mit jelent a munkamegosztás?|a feladatokat elosztják egymás közt;mindenki ugyanazt csinálja;senki nem dolgozik
+S|A búzától a kenyérig|Sorrendbe teszi a kenyérkészítés lépéseit.|Szántás, vetés, aratás, cséplés, őrlés, dagasztás, sütés. Egy szelet kenyérben majdnem egy év munkája van!|Te dagasztottál már?
+o|vetés;aratás;cséplés;őrlés;dagasztás;sütés
+p|cséplés=kiverik a szemet a kalászból;őrlés=lisztté törik a magot;dagasztás=összegyúrják a tésztát
+S|Eszközök a konyhában|Felismer régi konyhai eszközöket.|Sparhelt: vaslapos tűzhely, egyszerre fűtött és főzött. Cserépedény: lassan melegszik, de sokáig meleg marad.|Láttál már sparheltet?
+p|sparhelt=vaslapos tűzhely, fával fűtik;köpülő=vajat készítenek benne;teknő=ebben dagasztják a tésztát
+v|Miért volt jó a cserépedény?|sokáig melegen tartotta az ételt;mert nem törik;mert könnyű volt eladni
+@t4
+S|Az év jeles napjai|Időrendbe teszi a legfontosabb jeles napokat.|Farsang, húsvét, pünkösd, aratás, Mihály-nap, Luca, karácsony: a paraszti naptár a természettel és az egyházi évvel együtt járt.|Melyik jeles nap esik a születésnapodhoz közel?
+o|farsang;húsvét;pünkösd;Mihály-nap;Luca napja;karácsony
+p|Mihály-nap=szeptember 29.;Luca napja=december 13.;Szent Iván éje=június 24. előestéje;Márton-nap=november 11.
+S|Téli szokások|Összeköti a szokást a napjával.|Luca napján lassan készült a szék: minden nap egy művelet. Innen a mondás: „lassan készül, mint a Luca széke”.|Mikor készültél valamivel nagyon lassan?
+p|lucázás=december 13.;betlehemezés=karácsony előtti napok;regölés=karácsony és újév között;aprószentek-napi vesszőzés=december 28.
+v|Mit jelent: „lassan készül, mint a Luca széke”?|nagyon sokáig tart;szép lesz;elromlott
+S|Advent és böjt|Érti, hogy a böjt lemondással járó felkészülés.|Advent: négy hét várakozás. Nagyböjt: negyven nap húsvét előtt, farsang után. Előbb a lemondás, aztán az ünnep – úgy ízlik igazán.|Miről tudnál lemondani egy hétig?
+i|Adventben négy vasárnapon gyújtunk gyertyát+;A nagyböjt húsvét előtt van+;A farsang a böjt közepén van-
+c|Ünnep vagy felkészülés?|felkészülés:advent,nagyböjt;ünnep:karácsony,húsvét
+S|Tavaszi és nyári szokások|Bemutat három szokást.|Húsvéthétfőn locsolás, májusban májusfa, Szent Iván éjjelén tűzugrás. Víz, zöld ág, tűz: mind az életet, a megújulást kívánta.|Melyikben vennél részt?
+p|locsolás=húsvéthétfő;májusfa-állítás=május 1. előestéje;tűzugrás=Szent Iván éje;busójárás=farsang Mohácson
+v|Hol űzik el a telet a busók?|Mohácson;Sopronban;Egerben
+@t5
+S|Születés és keresztelő|Bemutat néhány születéshez kötődő szokást.|A komatálat a szomszédasszonyok vitték az anyának: friss leves, kalács. Nem babona volt, hanem segítség: ő pihenhetett.|Ma mit viszünk egy kisbabás családhoz?
+p|komatál=étel a kismamának;keresztszülő=segíti a gyerek nevelését;bölcső=ebben ringatták a kisbabát
+c|Segítség vagy hiedelem?|segítség:komatál,a rokonok mosnak helyette;hiedelem:piros szalag szemverés ellen,nem mutatják meg idegennek
+S|Gyermekkor játékai|Megnevez régi játékokat és anyagukat.|Csutkababa kukoricából, bőrlabda, fakarika. Boltba nem mentek érte: megcsinálták. A játék készítése maga is játék volt.|Milyen játékot készítenél termésekből?
+p|csutkababa=kukoricacsutkából;fűzfasíp=fűzfavesszőből;rongylabda=ruhamaradékból
+i|A népi játékok közt sok énekes körjáték van+;Régen minden gyereknek volt bolti babája-;A gyerekek sokszor munka közben játszottak+
+S|Lakodalom|Sorrendbe teszi a lakodalom főbb részeit.|Leánykérés, eljegyzés, esküvő, lakodalom. A vőfély versben hívta a vendégeket: ő volt a ceremóniamester.|Mi volt a legemlékezetesebb esküvő, ahol jártál?
+o|leánykérés;eljegyzés;esküvő;lakodalmi vacsora;menyecsketánc
+v|Mi volt a vőfély dolga?|vezette a lakodalmat, verseket mondott;ő sütötte a kenyeret;ő volt a pap
+S|Búcsú a halottól, emlékezés|Tisztelettel beszél a gyász szokásairól.|A halottas háznál megállították az órát, letakarták a tükröt, és együtt virrasztottak. Senki nem maradt egyedül a bánatával.|Hogyan emlékezünk ma azokra, akik meghaltak?
+p|virrasztás=együtt maradnak a gyászolóval;mindenszentek=gyertyát gyújtunk a síroknál;fekete ruha=a gyász jele
+i|A közösség segítette a gyászolót+;A gyászról tilos beszélni-;A halottak napja november 2.+
+@t6
+S|Mi az a néprajzi táj?|Megmagyarázza a fogalmat példával.|Ahol az emberek hasonlóan építkeznek, öltöznek, énekelnek és beszélnek, ott néprajzi táj van. Például az Őrség, ahol egykor házcsoportok, szerek épültek a dombokra.|Miről ismernek fel egy vidéket?
+c|Mi jellemez egy néprajzi tájat?|jellemző:viselet,tájszólás,építkezés,népdalok;nem ettől függ:a buszok színe,a telefonok márkája
+v|Mi az Őrség jellegzetessége?|a dombokra épült szerek;a tengerpart;a hatalmas gyárak
+S|Magyar néprajzi csoportok|Négy csoportot helyez el tájhoz kötve.|Palócok északon, matyók Mezőkövesd körül, jászok a Jászságban, székelyek Erdélyben. Mind magyar, mindnek saját íze van.|Hallottál már palóc beszédet?
+p|palócok=Észak-Magyarország;matyók=Mezőkövesd környéke;székelyek=Erdély keleti része;csángók=Moldva és Gyimes
+c|Hol élnek?|a mai Magyarországon:matyók,jászok;Románia mai területén:székelyek,csángók
+S|Nemzetiségek Magyarországon|Megnevez legalább négy hazai nemzetiséget.|Roma, német, szlovák, horvát, román, szerb, szlovén és mások: 13 elismert nemzetiség él velünk. A busójárás például a mohácsi sokácok, vagyis horvátok hagyománya.|Melyik nemzetiség ételét kóstoltad már?
+i|Magyarországon 13 elismert nemzetiség él+;A nemzetiségek ápolhatják saját nyelvüket+;A nemzetiségi ünnepeken magyarok nem vehetnek részt-
+v|Kiknek a hagyománya a mohácsi busójárás?|a sokácoké (horvátoké);a szlovéneké;az örményeké
+S|Viseletek, dallamok, ízek|Tájhoz köt egy viseletet, ételt vagy dalt.|A palóc kendő, a kalocsai hímzés, a székely kürtőskalács: egy tárgy, egy íz, és tudod, merre jársz.|Melyik tájat laknád be szívesen a konyháján keresztül?
+p|kürtőskalács=Székelyföld;kalocsai hímzés=Kalocsa vidéke;halászlé=Baja és Szeged;matyó rózsa=Mezőkövesd
+o|Kiválasztok egy tájat.;Képet keresek a viseletéről.;Meghallgatom egy népdalát.;Megkóstolom egy ételét.
+@t7
+S|Magyarok a határokon túl|Megnevez négy szomszédos országot, ahol magyarok élnek.|Az első világháborút lezáró trianoni béke (1920) után sok magyar az új határokon kívülre került. Ma is élnek magyarok Erdélyben, a Felvidéken, a Vajdaságban, Kárpátalján.|Jártál már ezek közül valamelyikben?
+p|Erdély=Románia;Felvidék=Szlovákia;Vajdaság=Szerbia;Kárpátalja=Ukrajna
+v|Melyik évben írták alá a trianoni békeszerződést?|1920;1848;1956
+S|Szórvány és diaszpóra|Érti, mit jelent szórványban élni.|Ahol kevés magyar él szétszórva, ott nehezebb megőrizni a nyelvet. Egy vasárnapi magyar iskola Madridban vagy Londonban ilyenkor kincset ér.|Mit tennél, hogy ne felejtsd el az anyanyelvedet külföldön?
+c|Segít megőrizni a nyelvet?|segít:otthon magyarul beszélünk,magyar mesét olvasunk,vasárnapi iskola;nehezíti:sosem használjuk,szégyelljük mások előtt
+i|Június 4. a nemzeti összetartozás napja+;Magyarok más földrészen is élnek+;A szórvány azt jelenti, hogy egy helyen sokan élnek-
+S|Hungarikumok|Megnevez öt hungarikumot, és megindokol egyet.|A hungarikum olyasmi, amiről a világ minket ismer: a halasi csipke, a karcagi birkapörkölt, a solymászat, a busójárás. Lehet étel, tárgy és szokás is!|Te mit mutatnál meg egy külföldi barátodnak?
+c|Milyen hungarikum?|étel vagy ital:tokaji aszú,szegedi fűszerpaprika,téliszalámi;kézművesség:halasi csipke,herendi porcelán;hagyomány:solymászat,busójárás
+v|Honnan származik a világhírű édes aszúbor?|Tokajból;Egerszalókról;Debrecenből
+S|Világörökségeink|Felsorol hazai világörökségi helyszíneket.|Budapest Duna-partja, Hollókő, az Aggteleki-karszt barlangjai, a Hortobágy, Pannonhalma, a Fertő-táj, Pécs ókeresztény temetője, Tokaj. Az egész emberiség kincsei.|Melyikbe utaznál el holnap?
+p|Hollókő=élő palóc falu;Aggtelek=cseppkőbarlang;Hortobágy=puszta;Pannonhalma=ezeréves apátság
+c|Természeti vagy épített?|természeti:Aggteleki-karszt barlangjai;épített:Hollókő faluja,Pannonhalmi Főapátság,Budapest Duna-partja

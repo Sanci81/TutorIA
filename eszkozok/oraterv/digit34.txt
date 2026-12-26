@@ -1,0 +1,102 @@
+#3
+@t0
+S|Mi digitális körülöttünk?|Felismeri a digitális eszközöket.|A telefon, az okosóra és a pénztárgép is számítógépet rejt. A fakanál nem. Nézz körül: hány ilyen van nálatok?|Mondj három digitális eszközt otthonról!
+c|Digitális vagy nem?|digitális:okostelefon,laptop,okosóra;nem digitális:fakanál,ceruza,papírkönyv
+i|A telefon is számítógép+;A digitális eszköz magától, program nélkül is mindent tud-;Az okosóra lépést is számolhat+
+S|Mire jó az internet?|Megmondja, mire használjuk az internetet.|Az interneten üzenetet küldünk, térképet nézünk, tanulunk. Az internet összeköti a világ gépeit, mint az utak a városokat.|Te mire használod?
+p|térkép alkalmazás=megmutatja az utat;e-mail=levél a gépen;videóhívás=látom és hallom a nagymamát
+v|Mi az internet?|összekapcsolt gépek hálózata;egy nagy számítógép a Holdon;egy játék neve
+S|Adat és információ|Különbséget tesz az adat és az információ között.|„18” – ez adat. „Ma 18 fok lesz délután” – ez már információ, mert tudod, hogy kell-e kabát.|Milyen adat van a buszmegálló tábláján?
+c|Adat vagy információ?|adat önmagában:18,2026,Kati;információ:Délután 18 fok lesz.,Kati nyerte a futást.
+v|Melyikből tudod meg, hogy viszel-e esernyőt?|„Délután esni fog.”;„70”;„kék”
+@t1
+S|A gép részei|Megnevezi a gép fő részeit és feladatukat.|A billentyűzeten írok, az egérrel mutatok, a monitoron látom. Bemenet, bemenet, kimenet!|Melyik részével írsz?
+p|monitor=ezen látom a képet;billentyűzet=ezzel írok;egér=ezzel mutatok és kattintok;hangszóró=ebből szól a hang
+c|Bevisz vagy megmutat?|bevisz adatot:billentyűzet,egér,mikrofon;megmutatja:monitor,hangszóró,nyomtató
+S|Bekapcsolás és kikapcsolás|Helyes sorrendben kapcsolja ki a gépet.|Kikapcsolás előtt mentek, bezárom a programokat, és a menüből állítom le. Ha csak kihúzom, elveszhet a munkám!|Miért nem húzzuk ki egyszerűen a dugót?
+o|Elmentem a munkámat.;Bezárom a programokat.;A menüben a leállítást választom.;Megvárom, míg elsötétül.
+v|Lefagyott a program. Mi az első jó lépés?|várok egy kicsit, aztán újraindítom;ráütök a gépre;kihúzom a dugót
+S|Egészségesen a gép előtt|Helyesen ül, és szünetet tart.|Egyenes hát, talp a földön, karnyújtásnyira a képernyő. Húsz perc után nézz ki az ablakon a messzeségbe: pihen a szemed.|Hogyan ülsz most?
+c|Jó vagy rossz szokás?|jó:egyenes hát,szünet húsz percenként,jó világítás;rossz:hason fekve órákig,sötétben,orr a képernyőn
+i|A szemnek is kell pihenő+;Lefekvés előtt a legjobb a tablet-;A képernyő legyen karnyújtásnyira+
+@t2
+S|Mentsd el!|Tudja, miért és hogyan mentjük a munkát.|Két órát rajzoltál, és áramszünet lett. Ha mentettél, megvan. Ha nem, oda. Ments gyakran!|Mikor érdemes menteni?
+o|Megnyitom a mentést.;Választok egy mappát.;Beszédes nevet adok.;Megnyomom a mentés gombot.
+v|Melyik a legjobb fájlnév?|oszi_rajz_Anna;asdfgh;új új 2
+S|Fájlok és mappák|Rendszerezi a fájljait mappákba.|A mappa olyan, mint a fiók: a rajzok egyikben, a mesék a másikban. Így egy perc alatt megtalálod.|Milyen mappáid lennének?
+c|Melyik mappába való?|Rajzok:kutya képe,évszakkép;Írások:mese a sárkányról,meghívó szövege;Zene:kedvenc dalom
+i|Egy mappában lehet másik mappa+;Két fájl neve segíthet eldönteni, melyik kell+;Minden fájlnak ugyanazt a nevet kell adni-
+S|Hol lakik az adat?|Megnevez néhány adattárolót.|A pendrive zsebben elfér, a háttértár a gépben van, a felhő pedig egy távoli gép, amit interneten érek el.|Hol tárolnád a családi fotókat, hogy ne vesszenek el?
+p|pendrive=zsebben hordható tároló;háttértár=a gépben lévő tároló;felhő=távoli gép, interneten érem el
+v|Miért jó két helyre menteni?|ha az egyik elromlik, megvan a másik;mert szebb lesz a kép;hogy lassabb legyen a gép
+@t3
+S|Rajzeszközök|Megnevezi a rajzolóprogram eszközeit.|Az ecset fest, a vödör kitölt, a radír töröl. Ha a vödörrel kattintok, és a vonal nem zárt, mindent elönt a festék!|Melyik eszközzel színeznél ki egy nagy eget?
+p|ecset=szabadon festek vele;vödör=egész felületet tölt ki;radír=töröl;alakzat=szabályos kört, téglalapot rajzol
+v|A vödör az egész képet beszínezte. Miért?|a vonal nem volt zárt;elromlott a gép;túl kicsi az egér
+S|Visszavonás|Használja a visszavonást, és bátran kísérletezik.|Elrontottam! Egy visszavonás, és eltűnt a hiba. A papíron ez nem megy, a gépen igen: próbálj ki bátran bármit!|Mit próbálnál ki, ha tudnád, hogy visszavonható?
+i|A visszavonás az utolsó lépést törli+;Többször is vissza lehet vonni+;Visszavonás után a gép kikapcsol-
+o|Rajzolok egy vonalat.;Nem tetszik.;Visszavonom.;Újra megpróbálom.
+S|Évszakkép készítése|Megtervez, elkészít és elment egy képet.|Őszi kép: előbb háttér, aztán fa, végül a levelek. Hátulról előre haladunk, mint a színházban a díszlet.|Mi lenne a te képed hátterében?
+o|Kitalálom, mit rajzolok.;Megfestem a hátteret.;Megrajzolom a fát.;Ráteszem a leveleket.;Elmentem a képet.
+c|Háttér vagy előtér?|háttér:ég,távoli hegyek;előtér:nagy virág,macska a kerítésen
+@t4
+S|Jó fotót készítek|Három szabályt alkalmaz a fotózásnál.|Nézd meg a fényt: a nap legyen mögötted. Tartsd mozdulatlanul. És menj közelebb!|Mit fényképeznél le szívesen?
+i|Ha a fény a hátam mögül jön, jól látszik a téma+;Ha mozog a kezem, elmosódhat a kép+;Mindig messziről kell fotózni-
+c|Miért rossz a kép?|bemozdult:remegett a kezem,futás közben kattintottam;sötét:éjjel fotóztam,a fény felé fordultam
+S|Vágás és méret|Tudja, mit csinál a kivágás és a méretezés.|A képen a kutya kicsi, a kert nagy. Kivágom a kutyát: máris ő a főszereplő!|Mit vágnál le egy régi fotódról?
+p|kivágás=levágom a felesleges széleket;méretezés=kisebb vagy nagyobb lesz a kép;forgatás=elfordítom a ferde képet
+v|Le akarod vágni a felesleges szélét. Mit használsz?|a kivágást;a hangerőt;a nyomtatót
+S|Kit szabad lefotózni?|Engedélyt kér, mielőtt valakit fotóz vagy képet oszt meg.|Az arcod a tiéd. Mások arca az övék. Ezért megkérdezem: „Lefotózhatlak? Elküldhetem?”|Mit tennél, ha valaki megkér, hogy töröld a képet róla?
+v|A barátod kéri, hogy töröld a róla készült képet. Mit teszel?|törlöm;megtartom titokban;elküldöm másnak
+i|Megosztás előtt engedélyt kérek+;Egy vicces képet kérdezés nélkül is szabad megosztani-;Másnak is joga van nemet mondani+
+#4
+@t0
+S|Kulcsszavakkal keresek|Kérdésből kulcsszavakat választ.|„Szeretném tudni, hogy mit eszik télen a sün” helyett ennyi elég: sün téli táplálék. Csak a fontos szavak!|Milyen kulcsszavakat írnál, ha a Holdról keresnél?
+v|Azt keresed, milyen gyors a gepárd. Mit írsz be?|gepárd sebessége;szia, légyszi mondd meg;állat
+c|Kulcsszó vagy felesleges szó?|kulcsszó:gepárd,sebesség,táplálék;felesleges:légyszi,szeretném,hogy
+S|Találatok között válogatok|Több találatot is megnéz, mielőtt dönt.|Az első találat gyakran hirdetés. Nézd meg a címét: állatkert.hu a gepárdról valószínűleg többet tud, mint egy cipőbolt.|Melyik oldalnak hinnél az állatokról?
+p|böngésző=ezzel nyitom meg a weboldalt;URL=a weboldal címe;találat=amit a kereső ajánl;hivatkozás=rákattintva új oldalra visz
+i|Az első találat mindig a legjobb-;Érdemes két oldalt is megnézni+;A hirdetés mellett sokszor ott áll, hogy hirdetés+
+S|Adatgyűjtés kiselőadáshoz|Saját szavaival jegyzetel, és leírja a forrást.|Nem másolok ki mindent. Elolvasom, becsukom, és leírom a saját szavaimmal. Mellé: honnan tudom.|Miről tartanál kiselőadást?
+o|Kitalálom a kérdéseimet.;Keresek két megbízható oldalt.;Saját szavaimmal jegyzetelek.;Leírom, honnan tudom.
+v|Miért írjuk le a forrást?|hogy mások is ellenőrizhessék;hogy hosszabb legyen;mert szép
+@t1
+S|Igaz vagy álhír?|Három kérdéssel ellenőriz egy hírt.|„Óriáscápa a Balatonban!” Ki írta? Mikor? Írja más is? Ha csak egy furcsa oldalon van fent, gyanús.|Láttál már olyan hírt, ami nem volt igaz?
+c|Gyanús vagy megbízható jel?|gyanús:csupa nagybetűs cím,nincs szerzője,azonnal küldd tovább;megbízható:több helyen is olvasható,van szerzője és dátuma
+o|Megnézem, ki írta.;Megnézem a dátumot.;Megkeresem máshol is.;Eldöntöm, elhiszem-e.
+S|A kép is hazudhat|Tudja, hogy a képet és a videót is lehet hamisítani.|Láttál már repülő kutyáról képet? A gép ma pillanatok alatt készít ilyet. A kép nem bizonyíték, csak egy nyom.|Hogyan derítenéd ki, hogy igazi-e egy kép?
+i|A számítógép valódinak tűnő, hamis képet is készíthet+;Ha videó van róla, biztosan igaz-;A képet is érdemes máshol megkeresni+
+v|Egy képen ház nagyságú macska áll. Mi a legvalószínűbb?|összeállított vagy gépi kép;tényleg ekkora;a macska felfújta magát
+S|Infografika és grafikon|Leolvas egy egyszerű adatot egy ábráról.|Három oszlop: kutya 12, macska 9, hal 3. A legmagasabb oszlop a kutya: ebből van a legtöbb az osztályban.|Mennyivel több a kutya, mint a hal?
+v|Az ábrán: kutya 12, macska 9, hal 3. Mennyivel több a kutya, mint a hal?|9-cel;3-mal;15-tel
+i|Az oszlopdiagramon a magasabb oszlop többet jelent+;Az infografika képpel és számmal mesél+;A grafikon sosem lehet félrevezető-
+@t2
+S|Erős jelszó|Megkülönbözteti az erős jelszót a gyengétől.|A „123456” egy pillanat alatt kitalálható. Négy vicces szó egymás után – létra szivárvány pogácsa busz – hosszú, mégis megjegyzed. Ezt a példát már ne használd!|Miért nem jó jelszó a kutyád neve?
+c|Erős vagy gyenge jelszó?|gyenge:123456,jelszo,a saját neved;erős:négy véletlen szó egymás után,hosszú, kitalálhatatlan mondat
+i|A jelszavamat a szüleimen kívül senkinek nem adom meg+;Mindenhová ugyanaz a jelszó való-;A hosszabb jelszó általában erősebb+
+S|Személyes adatok|Tudja, mit nem árul el az interneten.|A kedvenc színed mehet. A lakcímed, a telefonszámod, az iskolád neve nem! Ezekből megtalálhatnak.|Mit válaszolsz, ha egy játékban megkérdezik, hol laksz?
+c|Elárulhatom egy ismeretlennek?|nem:lakcím,telefonszám,iskola neve,jelszó;nem baj:kedvenc szín,kedvenc állat
+gyanus|—
+S|Zaklatás és túl sok képernyő|Tudja, mit tegyen, ha zaklatják, és figyeli a képernyőidejét.|Ha bántanak a neten: ne válaszolj, mentsd el, tiltsd le, szólj! Nem a te hibád. És ha a játék miatt elmarad az alvás, az is jelzés.|Kinek szólnál először?
+o|Nem válaszolok.;Lementem a bizonyítékot.;Letiltom az illetőt.;Szólok egy felnőttnek.
+v|Miből látszik, hogy túl sokat játszom?|elmarad miatta az alvás és a lecke;hétvégén egy órát játszom;szeretem a játékot
+@t3
+S|Mi az algoritmus?|Hétköznapi feladatot lépésekre bont.|A teafőzés is algoritmus: víz, forralás, filter, várakozás. Ha felcserélem, nem lesz tea.|Mondd el a fogmosás lépéseit!
+o|Vizet öntök a kannába.;Felforralom.;Ráöntöm a filterre.;Várok három percet.;Kiveszem a filtert.
+v|Mi az algoritmus?|lépések sorrendje, amely megold egy feladatot;egy robot neve;egy számítógépes játék
+S|Pontos utasítás|Egyértelmű utasítást ad.|„Menj arra!” – a robot nem érti. „Lépj hármat előre, fordulj jobbra!” – ezt igen. A gép szó szerint veszi.|Irányíts el valakit az ajtóhoz pontos lépésekkel!
+c|Érti a robot?|pontos:lépj 3-at előre,fordulj jobbra,állj meg;nem pontos:menj arra,siess egy kicsit,csináld szépen
+robot|nehezseg: 1
+S|Ha… akkor…|Feltételt használ a hétköznapi algoritmusban.|HA esik az eső, AKKOR viszek esernyőt, KÜLÖNBEN napszemüveget. A programok is így döntenek.|Mondj egy saját „ha… akkor…” mondatot!
+p|ha piros a lámpa=megállok;ha lemerült a telefon=töltőre teszem;ha elfogyott a tej=felírom a listára
+v|„HA hideg van, AKKOR kabátot veszek.” Kint meleg van. Mi történik?|nem veszek kabátot;kabátot veszek;két kabátot veszek
+@t4
+S|A robot és a program|Tudja, hogy a robot programot hajt végre.|A robotporszívó nem gondolkodik: érzékel egy falat, és a programja szerint elfordul.|Milyen robotot láttál már?
+i|A robot a programját követi+;A robot mindig tudja, mit szeretnék-;Az érzékelő olyan, mint a robot szeme+
+p|érzékelő=észreveszi a falat;motor=mozgatja a kerekeket;program=megmondja, mit tegyen
+S|Útvonalat tervezek|Utasításokkal célba vezeti a robotot.|A robot a sarokban áll. Két lépés előre, balra fordul, egy lépés előre: ott a csillag! Előbb az ujjammal járom végig.|Hogyan ellenőrzöd, hogy jó-e az út?
+robot|nehezseg: 2
+o|Megnézem, hol a cél.;Végigjárom az ujjammal.;Leírom az utasításokat.;Kipróbálom.
+S|Hibakeresés|Megkeresi és kijavítja a hibás lépést.|A robot falnak ment. Melyik lépésnél? A harmadiknál: jobbra kellett volna, nem balra. Egy lépést javítok, és megy!|Mit teszel először, ha nem működik a programod?
+o|Megfigyelem, mi történt.;Megkeresem a hibás lépést.;Kijavítom.;Újra kipróbálom.
+v|A robot a 3. lépésnél falnak ment. Hol keresed a hibát?|a 3. lépésnél és előtte;az 5. lépésnél;a robot színében

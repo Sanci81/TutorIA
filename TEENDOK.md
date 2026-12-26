@@ -2551,8 +2551,8 @@ Tervezett elemek:
 ## 2026-12-19 este – Sándor próba-tesztje
 - [x] KÉSZ 12-19 (fix369): HU/ES váltás – a kézi választás most a munkamenet végéig MINDEN gyerekre érvényes (eddig csak az első megnyitott gyerekre; a második gyerek régi mentése visszaváltott spanyolra).
 - [x] KÉSZ 12-19 (fix370): aranyos – a jó „Egyenes / Fordított” gomb most kizöldül, kiírja „Igen, egyenes/fordított arányosság!”, és 1,6 mp múlva jön a szám. HU+ES.
-- [ ] sebesseg: a repülő autóúton megy – égbolt, felhők, fel- és leszállás kell (a többi jármű maradhat úton).
-- [ ] suruseg: a képek nem jók; az „úszik/elmerül” résznél a kocka oldalról, félig lóg be az üvegbe – felülről kell beleesnie, és teljesen a vízbe/víz tetejére kerülnie.
+- [x] sebesseg: a repülő autóúton megy – égbolt, felhők, fel- és leszállás kell (a többi jármű maradhat úton). – KÉSZ 2026-12-26
+- [x] suruseg: a képek nem jók; az „úszik/elmerül” résznél a kocka oldalról, félig lóg be az üvegbe – felülről kell beleesnie, és teljesen a vízbe/víz tetejére kerülnie. – KÉSZ 2026-12-26
 - [x] KÉSZ 12-19: koord (ES) ellenőrizve – a piros pöttyök Sándor rossz koppintásai voltak (x=6 oszlop), a feladat jól működik.
 - [ ] VÁROS: Sándor szerint kaotikus, nem életszerű; a körforgalom sablonos; a busz néha az út közepén megfordul. Döntés kell, hogyan tovább (lásd beszélgetés 12-19).
 
@@ -2561,7 +2561,7 @@ Tervezett elemek:
 - [x] KÉSZ 12-20 (fix372): szintfelmérő/leckezáró csak a témakör nevében szereplő anyagot kérdezheti (az „Írásbeli összeadás és kivonás” tesztben szorzás volt). HU+ES.
 - [ ] 3D-generátor: Sándornak a MESHY tetszik (és a Rodin), nem a Tripo. Előfizetés csak az ő OK-jával.
 - [x] VÁROS ÁTÉPÍTÉS (Sándor 12-20): körforgalom maradjon, de valódi: NAGYOBB, közepén virágok/pálmafa; az autóknak CÉLJUK van (bolt, munka), odamennek, leparkolnak (út menti parkolás a boltoknál), aztán továbbmennek; NAPPAL/ESTE a valódi idő szerint, napkelte/napnyugta a hely szerint, este égnek a lámpák és az autók lámpái. GDPR: a helyet NEM GPS-ből, hanem a böngésző időzónájából számoljuk, semmit nem mentünk. Sándor küld fotót egy körforgalomról. – KÉSZ 2026-12-22 (új motor: static/varos/uj)
-- [ ] sebesseg: repülő égen, felhők, fel- és leszállás. suruseg: a kocka felülről essen a vízbe.
+- [x] sebesseg: repülő égen, felhők, fel- és leszállás. suruseg: a kocka felülről essen a vízbe. – KÉSZ 2026-12-26
 - [x] KÉSZ 12-20: fix372 ellenőrizve gépen (fizetős hívás nélkül): az „irasbeli” feladat mindig oszlopos számolóként jön (456+378, 325−148, véletlen is).
 - 3D (pontosítás): a Meshy KÖZÖS döntés volt; a kérdés, hogy mobilra is jó legyen → alacsony lapszám (Topology/Poly Count ~5000).
 - [x] VÁROS – Sándor 12-20: „kaotikus halmaz”, mobilon és gépen is. Hibák: a figura nehezen irányítható, falnak megy, fán és falon átmegy, ilyenkor semmi nem látszik; a busz egyenesen átmegy a körforgalmon; a busz a szűk utcán (óceán előtt) megfordul, pedig kétszer olyan hosszú; leszállás után a figura rossz oldalon van. ÚJ TERV (Sándor OK-ja kell): foltozás helyett újraépítés lépésenként, és minden lépésről Claude előbb saját videót/képet küld, csak utána tesztel Sándor. Sorrend: 1) irányítás (koppints oda, ahová menni akarsz; nem megy át falon/fán; a kamera nem lóg falba), 2) busz fix körjáraton, csak kereszteződésben fordul, megálló a jobb oldalon, 3) nagy körforgalom pálmákkal/virágokkal (Sándor fotói), autók céllal + parkolás, 4) nappal/este. – KÉSZ 2026-12-22 (új motor, a régi város tartalékban megmaradt)
@@ -2642,7 +2642,7 @@ Tervezett elemek:
 
 ### Város 3D – megjegyzések (12-21 éjjel)
 - Az utak/járdák/zebrák/bejáratok a static/varos/uj/felulet_adat.js-ben vannak; NEM kézzel kell szerkeszteni, hanem eszkozok/varos_teszt/felulet.py készíti a terv.json-ból.
-- [ ] Biciklisávon még nincsenek biciklisek; a gyereknek is lehetne biciklije (a hosszú utakhoz), és buszra szállás
+- [ ] Biciklisávon még nincsenek biciklisek; a gyereknek is lehetne biciklije (a hosszú utakhoz), és buszra szállás (biciklisek a sávon: KÉSZ 2026-12-26; a többi nyitott)
 - [ ] Nagy forgalomnál (100 autó) a keleti körforgalomnál egy busz ritkán 2-2,5 percig vár, aztán magától továbbmegy
 - [~] Buszpályaudvar közepe és a parkok üresek (pad, virág, játszótér) – a Meshy-házakkal együtt – ↳ 12-22: játszótér, teraszok, bódék készen; a pályaudvar közepe még üres
 - [x] KÖVETKEZŐ (Sándor sorrendje): belépés az épületekbe → nappal/éjszaka → Meshy-lista → repülős bevezető – KÉSZ 2026-12-22
@@ -2694,7 +2694,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] ADATVÉDELEM: az új város a saját szerverről tölti a Nunito betűt (nem a Google-től) – KÉSZ 2026-12-22
 - [x] ADATVÉDELEM: a RÉGI város oldala (templates/varos.html) is a saját szerverről tölti a betűt, és a chat oldal konfettije is saját fájl (static/js/confetti.js): a gyerek böngészője nem kapcsolódik idegen céghez – KÉSZ 2026-12-22
 - [x] 1–2. osztály: a városban a feliratok felolvasása (Sándor OK-ja: 12-22) – KÉSZ 2026-12-22, a készülék saját hangjával, ingyen
-- [ ] Biciklisek a biciklisávon, bicikli a gyereknek; a buszpályaudvar közepe; helyközi busz; a 2–3. város.
+- [ ] Biciklisek a biciklisávon, bicikli a gyereknek; a buszpályaudvar közepe; helyközi busz; a 2–3. város. (biciklisek a sávon: KÉSZ 2026-12-26; a többi nyitott)
 
 ### TutorIA Island – figurák, repülés, reptér, busz (Sándor kérése 12-22 09:38), csak PRÓBÁN, HU + ES
 - [x] FIGURÁK teljesen újra: szép arc, fül, ujjas kéz, varrott póló (felemelt karnál is rendben), hátizsák pántokkal, 5 frizura (hátulról is), új séta, integetés, bőröndhúzás, emelés – a gyerek ÉS a város minden lakója – KÉSZ 2026-12-22. (Alaptest és csontváz: MakeHuman, CC0 közkincs; ruha, haj, mozgás saját. Készítő: eszkozok/varos_teszt/modell/ember2/mind.sh)
@@ -2745,7 +2745,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 **NYITOTT – Claude, későbbre:**
 - [ ] Törvények figyelése félévente: EU KIDS ACT (COM(2026) 681), Digital Fairness Act (tervezet, 2026-11-11), a spanyol gyermekvédelmi törvény új változata. SZABÁLY addig is: érmét, tasakot, tárgyat SOHA nem lehet pénzért venni.
 - [ ] Leülni a csónakpadra, fagyizni a padon (Sándor ötlete)
-- [ ] Bicikli a gyereknek, biciklisek a biciklisávon; a buszpályaudvar közepe; helyközi busz; a 2–3. város
+- [ ] Bicikli a gyereknek, biciklisek a biciklisávon; a buszpályaudvar közepe; helyközi busz; a 2–3. város (biciklisek a sávon: KÉSZ 2026-12-26; a többi nyitott)
 - [ ] A pecsétek és a megválaszolt kérdések adatbázisba (most böngészőnként külön); a bőrszín NEM kerülhet oda
 
 **SZABÁLYOK annak, aki a várost módosítja:**
@@ -2957,8 +2957,107 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - Ellenőrizve: 31 hely mindent megnyomva (HU 2. és 4., ES 3. osztály) 0 hiba; 30 ajtó jó; repülős bevezető végig HU + ES; telefonos sebesség a városban ugyanannyi, mint az 1228a-n (lassított gépen mérve, valódi telefonon NEM próbáltam).
 **Reklámfilm (új, 43 mp, HU + ES):** elöl a csetes óra (törtek, pizza), aztán a tanterv osztályról osztályra, utána a sziget, a végén a szülői oldal. Fájlok: `reklamfilm/varos_reklam2_hu.mp4`, `_es.mp4`. 0 €. NYITOTT: hirdetés csak akkor, ha a város a főoldalon van.
 
+### 2026-12-25 este – 1230a/1230b: hibák, mediterrán tél, 22 új feladat, okosabb tanár, új film (KÉSZ, Sándor még nem nézte meg)
+**Sándor hibái (12-25 19:09, három kép):**
+- KÉSZ 2026-12-25: a gyalogosok kikerülik a napórát és a park többi tárgyát; a busz nem hajt át a szembejövő sávba; semmi nem vág bele a kerekébe; a gyerek arccal jön ki az állatkertből; a pálma nem tűnik el, ha mögé megy valaki; a gyalogoslámpa a zebrával szemben, a túloldalon áll.
+- KÉSZ 2026-12-25: gépi keresés további apró hibákra, amit Sándor nem is jelzett: 2 fa nőtt ki házfalból, 5 fa egymásból, 15 fa állt tóban, játszótéren vagy focipályán – mind kivéve. Ha a gyerek pont egy pálmatörzs mögé áll, a törzs áttetsző lesz, így mindig látszik. A parti ösvény kavicsos homok, a kerékpárút festett aszfalt (eddig sima, egyszínű volt mindkettő).
+- KÉSZ 2026-12-25: NINCS HÓ. Mediterrán tél (15–18 fok): nappal pulóver, este kabát. (A 1229a-nál leírt „karácsony körül hó” ezzel megszűnt.)
+- KÉSZ 2026-12-25: karácsonyi fények a főtéren és az óvárosi utcákban, a karácsonyfa maradt.
+- KÉSZ 2026-12-25: ÁLLATOK: új oroszlánfej sörénnyel, bajusszal; a többi állat feje is élethűbb.
+- KÉSZ 2026-12-25: SZIGET MESSZIRŐL: arany homok, kb. 50 méteres szántóföld-parcellák (szőlő, olajfa, gabona, repce), naplemente és napfelkelte új éggel.
+- KÉSZ 2026-12-25: fák és bokrok levele erősebben mozog a szélben, széllökésekkel.
+- KÉSZ 2026-12-25: PÉKSÉG, CUKRÁSZDA, SZUPERMARKET, PIAC, KISBOLT: valódi formájú kenyerek, sütemények, gyümölcsök, 40 féle kitalált nevű, feliratos áru (HU és ES). Nincs bennük valódi márka.
+- KÉSZ 2026-12-25: KISTEHERAUTÓ a pékségnél, egy ember ládát hord az ajtóhoz; furgonok a boltoknál is; az autók tetején szörfdeszka, bicikli, csomag.
+- KÉSZ 2026-12-25: a kirakatok és nagy ablakok mögött berendezett szoba látszik, este világít. 13 üresebb belső térbe új bútor került.
+**Tanítás (HU + ES):**
+- KÉSZ 2026-12-25: 14 ÚJ INTERAKTÍV FELADAT. Feladat-próba nevük: `vakterkep`, `sejt`, `verkor`, `szita`, `foldszerk`, `rimkeplet`, `idoszalag`, `erok`, `ohm`, `halozat`, `mozgat`, `kordiagram`, `hanghullam`, `rendezes`. A spanyol oldalon is mind megy, KIVÉVE az `ohm` (nincs benne a spanyol 1–6. tananyagban).
+- KÉSZ 2026-12-25: az új feladatok 101 helyen bekerültek az óratervekbe, a saját évfolyamuk leckéihez.
+- KÉSZ 2026-12-25: OKOSABB TANÁR (tanitas_uj.py): a program kitalálja, MIÉRT rontotta el a gyerek a számolást (elfelejtett átvitel, felcserélt kivonás, műveleti sorrend, törtek), és ezt megmondja a tanárnak. 22 gyakori félreértés tárgyanként. Két jó válasz után nehezebb feladat; az óra végén a gyerek foglalja össze, mit tanult.
+- KÉSZ 2026-12-25: 130 új témakör-terv, 422 lépés, 844 feladat: Etika 1–4., Digitális kultúra 3–4., Vizuális kultúra 5–8., Hon- és népismeret 5–8., Dráma és színház 5–8. (A két utóbbinál a tananyag évről évre szinte azonos, ezért a négy évfolyamon ugyanaz a terv.) Csak magyar oldal, mert ezek a tárgyak a spanyol tantervben nincsenek meg így. A tényeket én írtam, független ellenőrzés NEM volt.
+- KÉSZ 2026-12-25 (éjjel, 1230b): MÉG 8 ÚJ INTERAKTÍV FELADAT az alsó évfolyamoknak. Feladat-próba nevük: `betuir` (betűírás ujjal, 1–2.), `olvasdtedd` (olvasd el és tedd meg, 1–4.), `hovatedd` (hol van? angol elöljárók, 2–5.), `szaztabla` (százas tábla, 1–3.), `szorzohalo` (szorzás csempékkel, 2–4.), `viragresz` (a növény részei, 2–4.), `erzek` (öt érzékszerv, 1–2.), `nappal` (nappal és éjszaka, a Föld forgatásával, 3–5.; spanyol 2–5.). Mind megy a spanyol oldalon is. 51 helyen bekerültek a leckékbe.
+- KÉSZ 2026-12-25 (éjjel): MIND A 188 RÉGI ÉS ÚJ FELADAT ÁTNÉZÉSE, telefonon és gépen, HU + ES, kisiskolás (nagyobb betűs) nézetben is:
+  - kilógó, egymásra csúszó, túl keskeny feladatok javítva; telefonon minden feladat a tábla teljes szélességét használja;
+  - kb. 50 hibás magyar rag és névelő („a 5”, „3-t”, „1000-zal”) és kb. 50 spanyol nyelvtani hiba („1 filas”, „Todos son azul”, „2 globos azul”) javítva;
+  - rossz képek cserélve: a xilofon zongora volt, a triangulum csengő, a báb befőttesüveg, az ebihal buborék, a „bar” bagett, a „masa” leveses tál; új hangya, növény, xilofon, triangulum, báb, ebihal, peték rajza; a „sebesség” feladatban hét saját rajzú jármű/futó/úszó;
+  - dupla koppintásra két kérdést ugrott vagy hibát dobott 13 feladat (pl. `hallas`, `testresz`, `tablazat`, `nehezebb`, `esely`) – javítva. Véletlen-koppintásos gépi próba mind a 188 feladaton, mindkét oldalon.
+- KÉSZ 2026-12-25 (éjjel): A 2020 UTÁNI EMOJIK (pl. az ÉRME, kő, fóka, harmonika) régebbi gépen – Windows 10, régi Android – üres négyzetként látszottak. Most a saját szerverünkről jön a jelük (static/fonts/emoji-*.woff2, szabad licenc; nem küld adatot senkinek). iPhone/iPad: marad a saját emojija.
+- KÉSZ 2026-12-25 (éjjel): a „⭐ Teszt” gomb és a Fiókom oldal gombjai is a honlap betűtípusát használják (Arial volt).
+- Géppel ellenőrizve: minden új feladat átmegy a program ellenőrzőjén (0 hibás); a tervekben található, géppel kiolvasható 159 számolás között nincs hibás.
+- KÉSZ 2026-12-26 (éjjel): NYELVI ÓRATERVEK: Német 1–8. (64 témakör) és Spanyol mint idegen nyelv 1–8. (64 témakör) a magyar oldalon; Alemán 1–6. (36) és Francés 1–6. (36) a spanyol oldalon. Összesen 200 témakör, 602 lépés, mind átmegy a program ellenőrzőjén (0 hibás). A nyelvi példákat én írtam, független (anyanyelvi) ellenőrzés NEM volt.
+- KÉSZ 2026-12-26: a maradék tárgyak tervei is megvannak (Testnevelés HU, Educación Física ES; a Közösségi nevelés nem választható tárgy az oldalon).
+- NYITOTT: 2. tanításmérés (kb. 2,7 $, Sándor OK-jával) – ez mutatná meg, mennyit ér az okosabb tanár.
+**Adatvédelem – szabad-e a gyerek gépének óráját nézni?** Igen, így, ahogy most van: a böngészőben marad, nem küldjük el és nem mentjük. Forrás: EDPB 2/2023. iránymutatás, 44. pont. SZABÁLY: az időt és az időzónát SOHA nem küldjük a szerverre. KÉSZ 2026-12-26: az adatkezelési tájékoztatóban benne van, HU + ES (a készülék órája szerint mutatja a napszakot, helymeghatározást nem kér, az időt nem küldi el a szerverünknek). (Nem vagyok jogász.)
+**Reklámfilm 3. („Kérdezz bátran”, HU + ES):** végig csak kérdések, egy villogó kurzorral: naplemente az óceánnál, óváros, oroszlán, pékség, aztán egy valódi óra a csetben, az új feladatok, végül az éjszakai város. Lassabb feliratok. Fájlok: `reklamfilm/varos_reklam3_hu.mp4`, `_es.mp4`. 0 €, saját hang.
+**KÉSŐBB (Sándor: „nem most, hanem majd valamikor”):** elmagyarázni neki, mit jelent az alábbi lista minden pontja.
+
+### 2026-12-26 hajnal – 1231a: a 12 kép hibái, ülőhelyek, páholyok, igazi boltok, földek, három város, új film, minden tantárgyhoz terv (KÉSZ, Sándor még nem nézte meg)
+**A város (HU + ES egyszerre):**
+- KÉSZ 2026-12-26: OROSZLÁN harmadszorra, teljesen új modell: arc, sörény, mancs, karom, bajusz; lépked, nem csúszik oldalra; a sziklák is igaziak.
+- KÉSZ 2026-12-26: PINGVIN (császárpingvin narancssárga fülfolttal, szárnnyal, szemmel), PÁVA (igazi legyező, minden toll végén „szem”), TEKNŐS (pikkelyes láb, karom), TEVE (természetes púpok) is új modellt kapott. A pingvin és a teknős a természettudományi múzeumban is az új.
+- KÉSZ 2026-12-26: LEÜLÉS. Azért nem lehetett, mert nem volt megírva (nem szándékos volt). Most minden széken, fotelban, kanapén, padon ülni lehet: színház, mozi, otthon, főtér, part, park. Koppints az ülésre vagy a 🪑 gombra. A padon ülve a „📚 Tanulok itt a padon” gombbal ott helyben indul az óra, nem küld épületbe.
+- KÉSZ 2026-12-26: SZÍNHÁZ: hátul 5 páholy (középen díszpáholy koronával), két lépcső vezet fel („Páholyok ↑ / Palcos ↑”).
+- KÉSZ 2026-12-26: SZÖKŐKÚT igazi vízsugárral; VULKÁN igazi lávával (nem pöttyök); a DINOSZAURUSZ szebb múzeumi tartót kapott.
+- KÉSZ 2026-12-26: ZÖLDSÉGES RÉSZLEG: kétszintes pult, ládák, mérleg, csempés padló, minden árunál név és ár (érmében). Pékség: szabályos sorok, minden péksütinél név és ár. Márkanév, logó sehol.
+- KÉSZ 2026-12-26: SZÁNTÓFÖLDEK: az út nem megy át rajtuk; narancs- és olajfák, szőlősorok, nyáron szalmabálák, napraforgó.
+- KÉSZ 2026-12-26: PART: kőszegély a homok szélén, lábnyomok, kagylók, kavicsok, részletes napernyők; az emberek fürdőruhában ülnek a nyugágyon.
+- KÉSZ 2026-12-26: NAPLEMENTE Sándor háttérképe alapján: egyes estéken mély narancs-bronz felhők, aranyút a sötét vízen; máskor halványabb vagy tiszta. Naponta és évszakonként más.
+- KÉSZ 2026-12-26: HŐMÉRSÉKLET: egy valódi dél-spanyol tengerparti város havi átlagaiból (AEMET, 1981–2010), nappal-éjszaka görbével (december 9–18 °C, július 21–31 °C). A város nevét nem írjuk ki.
+- KÉSZ 2026-12-26: HÁROM VÁROS: Primavera (ahol a gyerek él), Luminaria, és Academia, az egyetemi főváros (a legnagyobb). A reptéri tábla: Primavera 12, Luminaria 10, Academia 13 km. A két új város messziről látszik (utcák, házak, este fények, egyetem kupolával és óratoronnyal), de BEMENNI MÉG NEM LEHET, a térképen „hamarosan” szerepel.
+  - KÉSZ 2026-12-26: Sándor: a nevek egyelőre maradnak (később még gondolkodunk rajta). Egy helyen cserélhető: static/varos/uj/varos3d.js, `V.VAROSNEV`.
+  - NYITOTT: Luminaria és Academia bejárhatóvá tétele (épületek, tanórák, buszjárat). Nagy munka, külön kör.
+- KÉSZ 2026-12-26: LECKE UTÁN új ablak: dicséret, mai csillagok, egy gombbal jön a következő lecke; három lecke után pihenőt ajánl. Nincs benne sorozat-kényszer vagy fenyegetés. Az 1–2. osztályosok egyszerű módjában három nagy képpel jön, és fel is olvassa.
+**Tanítás:**
+- KÉSZ 2026-12-26: MINDEN VÁLASZTHATÓ TANTÁRGY MINDEN TÉMAKÖRÉHEZ VAN ÓRATERV, mindkét oldalon: géppel ellenőrizve 1108 témakör (a nyelvek külön számolva), terv nélkül 0. Most készült el: Testnevelés 1–8. (HU) és Educación Física 1–6. (ES). Ellenőrző: `python eszkozok/oraterv/terv_lefed.py`. A tényeket én írtam, független ellenőrzés NEM volt.
+- KÉSZ 2026-12-26: FELADATKÉPEK PROFIN: emberalak (guggolás), igazi paradicsomnövény (virág–termés nem keveredik), Föld és vulkán metszete, sejt, szív és erek, szoba a labdás-dobozos feladathoz. Nevük: `testresz`, `elolj`, `foldszerk`, `sejt`, `verkor`, `viragresz`, `olvasdtedd`, `hovatedd`. HU és ES.
+- VÁLASZ Sándor kérdésére: a képeken látott feladatok a meglévő 188 feladat voltak (a „210” rossz szám volt), azokat néztem át egyenként; nem újak.
+**Ellenőrizve géppel (1231a):** 31 hely mindent megnyomva HU 1., 4. és ES 3., 6. osztállyal: 0 hiba; 30 ajtó jó; repülős bevezető végig taxival (HU) és busszal (ES): 0 hiba; állatkert 15 perc gyorsítva: nem mennek át egymáson; a tömörített csomag betölt gépen és telefonnézetben. VALÓDI telefonon nem próbáltam. A csomag 3,42 MB (eddig 3,30), az állatkert külön letöltése 2,3 MB (eddig 1,6).
+**Cloudflare e-mail (SSL):** most semmi baj. NYITOTT, Sándor teendője (2 perc): dash.cloudflare.com → tutoriacademia.com → SSL/TLS → Configure → **Full** (sima, nem „Strict”) → Save. Utána megnézni, hogy a tutoriacademia.com betölt.
+**Reklámfilm 4. („Kérdezz bátran”, javított változat, HU + ES, kb. 63 mp):** új oroszlán, új naplemente, igazi szökőkút, szabályos pékség, teljesen látszó feladatképek. ÚJ RÉSZ: „Egy város, ahol közlekedni, vásárolni, felfedezni és tanulni lehet.” A végén: TutorIAcademia, AI-tanár gyerekeknek, tutoriacademia.com. Fájlok: `reklamfilm/varos_reklam4_hu.mp4`, `_es.mp4`. 0 €, saját hang.
+
+### 2026-12-26 késő este – 1231e (Sándor 18:09-es kérése: teendőlista átnézése + városhibák; KÉSZ, Sándor még nem nézte meg; HU + ES)
+- [x] Repülő belseje: a csomagtartók mögött zárt a fal, nem látszik ki a táj
+- [x] 236 lámpa a parkok és ösvények sétányain (eddig éjjel sötét volt, a régi gömblámpák nem adtak fényt a földre)
+- [x] 208 facsésze (kőkeretes, földes négyzet) a járdán álló pálmák alatt
+- [x] a sétányra, járdára belógó pálmák eltávolítva
+- [x] Szupermarket: a vásárló kikerüli a mérleget
+- [x] Feladat-próba „suruseg” (csak HU): új kép – mérleg, üvegpohár, a kocka felülről esik a vízbe, úszik vagy elmerül
+- [x] Feladat-próba „sebesseg” (csak HU): a repülő kifutóról felszáll, repül, leszáll
+- [ ] DÖNTÉSRE VÁR: „Tanítsd meg te!” (a gyerek magyaráz a boltosnak) és az ingyenes szintfelmérő – amíg Sándor nem dönt, nem készül. A 4. ötlet elvetve; a heti szülői jelentés már megvan (napi/heti/havi beállítás).
+
+### 2026-12-26 este – 1231d (Sándor 16:03-as kérései telefonról; KÉSZ, Sándor még nem nézte meg; HU + ES)
+- KÉSZ 2026-12-26: ARCOK AZ ALAPOKTÓL: valódi emberi arányok (a régi, felnagyított szem és torz orr kikerült), valódi bőrkép (MakeHuman, CC0 = szabadon használható), szálanként rajzolt szemöldök, borosta, idős bőr. Fájlok: arc_adat.js, ember_adat.js, ember.js; készítő: eszkozok/varos_teszt/modell/ember2.
+- KÉSZ 2026-12-26: REPTÉRI RAKODÓ újra: poggyászvonat (vontató sofőrrel, öt nyitott kocsi) áll a szalag mellett; a rakodó két kézzel leveszi a bőröndöt a KOCSIRÓL, átfordul, a szalagra teszi; a vonat egy hellyel előrébb gurul. A görgősasztal és a doboz kikerült.
+- KÉSZ 2026-12-26: EMBEREK REAKCIÓI a grillezőknél: a szakács hátraszól, ha kész a hús; a többiek nevetnek, esznek, isznak; ha a gyerek odamegy, köszönnek neki.
+- KÉSZ 2026-12-26: UTCÁK: repedés, foltozás, aknafedél, víznyelő, kukák, szelektív sziget, kerékpártároló biciklikkel, postaláda, virágos dézsák (utcakep.js).
+- KÉSZ 2026-12-26: MANDULAFENYŐ: valódi tűbojtok, ernyő alakú korona; a távoli fák képe is frissült.
+- KÉSZ 2026-12-26: TANÁR SAJÁT SZÁMÍTÁSAI: a program minden válaszban utánaszámol annak, amit a tanár leír (művelet, tört, mértékváltás, százalék, HU + ES); hibánál a tanár újraírja, mielőtt a gyerek látná. Eddig a „7 · 8 = 54” és a „3 m = 30 cm” átcsúszott. 78 próba + 3921 valódi szöveg: 0 téves riasztás. Valódi beszélgetésben még NINCS kipróbálva (fizetős).
+- KÉSZ 2026-12-26: két hiba a saját anyagban: Matematika 4. óraterv („76 - 38 = 76 - 30 = 46” helytelen egyenlőséglánc), Ohm-feladat (a kiírt U és R nem változhat kérdés közben).
+- [x] Megnézni: a bevezetőben a repülő belsejében a plafon szélénél, bal felül kilátszik a táj (900 × 560-as ablakban látszott). – KÉSZ 2026-12-26
+- [ ] A reklámfilm (5.) még a régi arcokkal készült: az új arcokkal újra kell venni.
+- [ ] ÖTLETEK Sándornak (12-26, dönteni kell): 1. heti szülői üzenet: mit tanult, mi megy, mi nem, egy 5 perces közös feladat; 2. „tanítsd meg te” – a gyerek magyarázza el egy városlakónak; 3. dolgozat előtti gyakorló a megadott témából; 4. ismétlés okosan: a régi hibák pár nap múlva visszajönnek egy városi feladatban; 5. ingyenes szintfelmérő a kezdőlapon, regisztráció előtt (adatmentés nélkül).
+
+### 2026-12-26 délután – 1231c (Sándor kérései telefonról; KÉSZ, Sándor még nem nézte meg; HU + ES)
+- KÉSZ 2026-12-26: KARÁCSONYI DÍSZEK maguktól: december 1-jén megjelennek, január 6-án még látszanak, január 7-én eltűnnek, minden évben. Hat dátummal kipróbálva. Az óvárosban egész évben marad sima, meleg fehér hangulatfény.
+- KÉSZ 2026-12-26: GRILLEZŐK: teraszok a házak közelében (12–16 és 18–22:30 óra között): pergola, hosszú asztal, ülő emberek, téglagrill, füst, esti fény.
+- KÉSZ 2026-12-26: PÉKSÉG FURGONJA: a szállító teli ládával megy be, üres ládával jön vissza.
+- KÉSZ 2026-12-26: REPTÉRI RAKODÓ: a következő bőrönd görgősasztalon érkezik, nem repül.
+- KÉSZ 2026-12-26: BICIKLISEK (új; eddig nem járt senki a kerékpárúton): részletes kerékpár, sisakos, pedálozó emberek; a saját irányukban mennek, a gyalogosnak megállnak, álláskor letámaszkodnak.
+- KÉSZ 2026-12-26: ARCOK: lágyabb orr, szempillavonal, nyugodtabb gyerekszem, teltebb gyerekarc, a kislány haja keretezi az arcát.
+- KÉSZ 2026-12-26: TANÁR: egyértelmű számolási feladatnál a program előre kiszámolja, jó-e a gyerek válasza, és ezt megmondja a tanárnak; ha a tanár mégis jó választ javítana ki, a program ezt észreveszi. 47 próba, 0 hiba. Valódi beszélgetéssel még NINCS kipróbálva (fizetős, csak Sándor engedélyével).
+- [ ] Csak ott segít a tanárnak, ahol a feladat egyértelműen kiszámolható (matek). Szöveges feladatnál és más tantárgynál továbbra is a tanár dönt.
+- [ ] Autók további részletei (Sándor említette 12-26; ebben a körben nem készült).
+
+### 2026-12-26 délelőtt (Sándor telefonról írt)
+- KÉSZ 2026-12-26 délben: NAPLEMENTE SÁNDOR MINTAKÉPE SZERINT (változat: 1231b; HU + ES városban és az 5. filmben): türkizkék ég, narancs látóhatár, szétszórt felhők, aranyló nap, kék tenger, a homokra kifutó fehér hab, vörösesbarna homok. Naponta más. Az alábbi „szelídebb” változatot ez váltja le.
+- Égtájak (Sándor kérdése, 12-26): a szigeten észak van felül a térképen, a nap keleten (jobbra) kel, nyugaton (balra, az óceán felett) nyugszik; mindegyik városban ugyanígy. Ellenőrizve, nem kell változtatni.
+- KÉSZ 2026-12-26: NAPLEMENTE SZELÍDEBB a városban és a filmben: a tenger kékesszürke marad, csak a nap alatti sáv csillog aranyban.
+- KÉSZ 2026-12-26: 5. REKLÁMFILM: új rész „Évfolyamonként, leckéről leckére.” / „Curso a curso, lección a lección.”, valódi 4. osztályos matek témakörökkel, sorban kipipálva.
+- ELLENŐRIZVE 2026-12-26: a letöltött kerettantervek (hu_kerettanterv_*, es_kerettanterv) fájljai 2026 augusztusa óta VÁLTOZATLANOK, nincs mit visszaállítani. Az óraterv (oratervek/) KÜLÖN mappa: a tanár jegyzete egy-egy meglévő témakörhöz, a témakörök neve és sorrendje a tantervből jön. A chat-ablakban is ez a jegyzet segíti a tanárt. A főoldalra utoljára 12-23-án ment feltöltés, az azóta készült tervek ott még nincsenek fent.
+- INTERAKTÍV FELADATOK PONTOS SZÁMA: 188 féle (12-26-án megszámolva).
+- ÚJ: `feltolt_proba.bat`: dupla kattintás = feltöltés a próbára (parancsok beírása nélkül).
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1229a
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1231e
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -2976,16 +3075,47 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 16. [ ] Hang: „620”, „10 000” – HU és ES
 17. [ ] Emlékeztető e-mail a zsiráffal
 18. [ ] Zene a főtéren; kísérő választása és érkezés
-19. [ ] ÚJ, 43 mp-es reklámfilm HU és ES: varos_reklam2_hu.mp4, varos_reklam2_es.mp4 (reklamfilm mappa)
+19. [ ] Az 5. reklámfilm HU és ES: varos_reklam5_hu.mp4, varos_reklam5_es.mp4 (reklamfilm mappa). A 4.-et megnézte (12-26): „sokat javult”, de a naplemente túl színes volt. A 3. filmet Sándor megnézte: „nagyon tetszik”, a hibáit a 4.-ben javítottam.
 20. [ ] OpenAI ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt)
 21. [ ] Szülői oldal: „Hogy megy?” és a heti doboz a gyerekkártyán (HU és ES)
 22. [ ] Magyaróra vagy angolóra: a tanár lépésről lépésre halad, nem ugrál (HU), Lengua vagy Inglés (ES)
 23. [ ] Állatkert 2–3 percig nézve: nem mennek át egymáson
 24. [ ] Boltok kirakata nappal és este; piac a főtér közelében
 25. [ ] Felhők, csillagok este, több ember a főtéren – és hogy a telefonon nem lassabb-e
-26. [ ] Időjárás és téli ruha: a felső sávban az időjel (gépen), karácsonyfa a főtéren – és döntés: maradjon az időjárás, vagy mindig napos legyen?
+26. [ ] Mediterrán tél: nincs hó, nappal pulóver, este kabát; karácsonyi fények a főtéren és az óvárosban (este nézd)
 27. [ ] Belső terek: színház, mozi, templom, könyvtár (nézz fel a mennyezetre is)
 28. [ ] Stadion: beállni a focizó gyerekek közé, és egy tizenegyes
-29. [ ] Állatok közelről az állatkertben, fák levelei a parkban
+29. [ ] Állatok közelről az állatkertben: oroszlán (12-26-án teljesen új), pingvin, páva, teknős, teve; fák levelei a szélben
 30. [ ] Egy óra az új tervekkel: pl. Digitális kultúra 5. vagy Ének 3. (HU), Educación Artística (ES)
 31. [ ] 2. tanításmérés (kb. 2,7 $, csak Sándor OK-jával)
+32. [ ] Feladat-próba, 14 új név (HU és ES is): vakterkep, sejt, verkor, szita, foldszerk, rimkeplet, idoszalag, erok, halozat, mozgat, kordiagram, hanghullam, rendezes; csak HU: ohm; alsósoknak (HU és ES is): betuir, olvasdtedd, hovatedd, szaztabla, szorzohalo, viragresz, erzek, nappal
+33. [ ] Matekóra: szándékosan ronts el egy összeadást (hagyd ki az átvitelt) → a tanár a hiba okát magyarázza-e?
+34. [ ] Pékség, cukrászda, szupermarket, piac belülről: szabályos sorok, minden árunál név és ár, új zöldséges részleg
+35. [ ] A pékség előtt a kisteherautó és a ládát hordó ember
+36. [ ] Naplemente a parton – ÚJ, a mintakép szerint (1231b) (a gép órája szerint kb. 17:30–18:00), a sziget a térképnézetből: homok, szántóföldek, a két távoli város
+37. [ ] A kép szerinti hibák: napóra, busz a kanyarban, kijövés az állatkertből, pálma, gyalogoslámpa a túloldalon
+38. [ ] Etika 1–4., Vizuális kultúra 5–8. vagy Hon- és népismeret óra az új tervekkel (HU)
+39. [ ] Leülés: főtéri vagy parti padon (🪑 gomb), színházban, moziban, otthon a kanapén – és utána „🧍 Felállok”
+40. [ ] Színház hátul: 5 páholy, a két lépcső
+41. [ ] Part közelről: kőszegély, lábnyomok, kagylók, napernyők
+42. [ ] Szökőkút az óvárosban; vulkán és dinoszaurusz a múzeumban
+43. [ ] Hőmérséklet nappal és este más; tábla a reptérnél: „Primavera 12, Luminaria 10, Academia 13 km”
+44. [x] Városnevek: egyelőre maradnak (Sándor, 12-26)
+45. [ ] Lecke után az új ablak: csillagok, „Jöhet a következő”, „Pihenek egy kicsit” (HU és ES)
+46. [ ] Feladat-próba, új képek: testresz, elolj, foldszerk, sejt, verkor, viragresz, olvasdtedd, hovatedd (HU és ES)
+47. [ ] Testnevelés (HU) vagy Educación Física (ES) óra az új tervekkel
+48. [ ] Német, spanyol (HU) vagy francia, német (ES) óra az új tervekkel
+49. [ ] Cloudflare: SSL/TLS → Full (2 perc, Sándor teendője)
+50. [ ] Biciklisek a zöld kerékpárúton (7 és 21 óra között)
+51. [ ] Grillezők: „🕐 Idő” gombbal 13 vagy 20 óra, az otthon közelében és a főtér mellett
+52. [ ] Karácsony utáni óváros: 🧪 menü, évszak: tavasz, este 20 óra → nincs karácsonyfa, de ég a fehér fényfüzér
+53. [ ] Pékség furgonja reggel 9 óra körül: ládával be és ki
+54. [ ] Reptér a bevezetőben: a rakodó a kocsiról veszi le a bőröndöt, és a szalagra teszi
+55. [ ] Arcok közelről: fiú, lány, felnőttek
+56. [ ] Tanár: egyszerű számolásnál adj jó és rossz választ is; a jót ne javítsa ki (HU + ES)
+57. [ ] Utcák: kukák, kerékpártárolók, szelektív sziget, postaláda, repedések az aszfalton
+58. [ ] Grillezők: menj oda hozzájuk – köszönnek-e, esznek-e
+59. [ ] Park este: „🕐 Idő” gombbal 21 óra → égnek a lámpák a sétányok mellett
+60. [ ] Pálmák a járdán: facsésze a tövüknél
+61. [ ] Repülő belseje a bevezetőben: a plafonnál nem látszik ki a táj
+62. [ ] Feladat-próba (HU): suruseg, sebesseg

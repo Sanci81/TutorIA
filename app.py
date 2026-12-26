@@ -6737,12 +6737,12 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
         RIM_HU = [
             [["🏠", "ház"], ["🏺", "váz"]], [["✋", "kéz"], ["🍯", "méz"]],
             [["🐟", "hal"], ["🎵", "dal"]], [["🏞️", "tó"], ["🐴", "ló"]],
-            [["🌙", "hold"], ["🏪", "bolt"]], [["🐭", "egér"], ["🍞", "kenyér"]],
+            [["🍬", "cukor"], ["💐", "csokor"]], [["🐭", "egér"], ["🍞", "kenyér"]],
         ]
         RIM_ES = [
             [["☀️", "sol"], ["⚽", "gol"]], [["🍞", "pan"], ["🍮", "flan"]],
-            [["🐱", "gato"], ["🍽️", "plato"]], [["🏠", "casa"], ["🥣", "masa"]],
-            [["🌸", "flor"], ["❤️", "amor"]], [["🌊", "mar"], ["🥖", "bar"]],
+            [["🐱", "gato"], ["🍽️", "plato"]], [["🐝", "abeja"], ["🐑", "oveja"]],
+            [["🌸", "flor"], ["❤️", "amor"]], [["🐭", "ratón"], ["🦁", "león"]],
         ]
         nyers = adat.get("parok")
         if nyers:
@@ -8240,6 +8240,55 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
                 "aranyos": ("Egyenes vagy fordított arányosság?", "¿Proporcionalidad directa o inversa?"),
                 "sebesseg": ("Út, idő, sebesség", ""), "suruseg": ("Sűrűség", "")}[tipus][1 if es_tanterv else 0]
         return {"tipus": tipus, "kor": max(3, min(6, kor)), "kerdes": _rov(adat.get("kerdes"), 120) or kerd}
+
+    # ══ 2026-12-25 este: 8 új alsós felület (static/feladat/uj13.js) – a jó választ a program tudja. ══
+    if tipus in _UJ13:
+        ki = {"tipus": tipus, "kerdes": _rov(adat.get("kerdes"), 120) or _UJ13[tipus][1 if es_tanterv else 0],
+              "evf": max(1, min(6, grade or 2))}
+        try:
+            kor = int(adat.get("kor") or 0)
+        except (TypeError, ValueError):
+            kor = 0
+        if kor:
+            ki["kor"] = max(3, min(8, kor))
+        if tipus == "betuir":
+            jel = re.sub(r"[^0-9A-Za-zÁÉÍÓÖŐÚÜŰÑáéíóöőúüűñ]", "", str(adat.get("jel") or adat.get("betu") or adat.get("szam") or ""))[:5]
+            if jel:
+                ki["jel"] = jel
+            if adat.get("targy") == "matek" or jel.isdigit():
+                ki["targy"] = "matek"
+        if tipus == "szaztabla" and not es_tanterv and (grade or 2) <= 1:
+            ki["max"] = 20
+        return ki
+    # ══ 2026-12-25: 14 új felső tagozatos felület (static/feladat/uj12.js) – a jó választ a program tudja. ══
+    if tipus in _UJ12:
+        if tipus == "ohm" and es_tanterv:
+            return None
+        ki = {"tipus": tipus, "kerdes": _rov(adat.get("kerdes"), 120) or _UJ12[tipus][1 if es_tanterv else 0]}
+        try:
+            kor = int(adat.get("kor") or 0)
+        except (TypeError, ValueError):
+            kor = 0
+        if kor:
+            ki["kor"] = max(3, min(8, kor))
+        if tipus == "vakterkep":
+            t = unicodedata.normalize("NFD", str(adat.get("terkep") or "").lower())
+            t = "".join(ch for ch in t if unicodedata.category(ch) != "Mn").strip()
+            t = {"mundo": "vilag", "continentes": "vilag", "magyarorszag": "magyar", "espana": "spanyol", "spanyolorszag": "spanyol"}.get(t, t)
+            if t not in ("vilag", "europa", "magyar", "spanyol"):
+                t = "spanyol" if es_tanterv else "magyar"
+            if es_tanterv and t == "magyar":
+                t = "spanyol"
+            if not es_tanterv and t == "spanyol":
+                t = "europa"
+            ki["terkep"] = t
+            if t == "magyar" and adat.get("csak") in ("szomszed", "viz", "varos"):
+                ki["csak"] = adat["csak"]
+        if tipus == "idoszalag":
+            ki["evf"] = max(4, min(8, grade or (5 if es_tanterv else 6)))
+        if tipus == "szita" and (grade or 5) >= 6:
+            ki["max"] = 50
+        return ki
 
     # ══ fix369 (2026-12-23): alaprajz, terkepjel (HU + ES), varosom (nyelvórán, mindkét oldalon).
     #    A helyes választ a felület számolja ki a rajzból – a tanár csak a típust adja. ══
@@ -12225,6 +12274,35 @@ _TORTENET_VIDEOK = {
                "cim": "A mohácsi csata, 1526"},
 }
 
+# 2026-12-25: static/feladat/uj13.js (1–4. osztály) felületei – alapkérdés (HU, ES)
+_UJ13 = {
+    "betuir": ("Írd le a betűt!", "¡Escribe la letra!"),
+    "olvasdtedd": ("Olvasd el, és tedd meg!", "¡Lee y hazlo!"),
+    "hovatedd": ("Where is it?", "Where is it?"),
+    "szaztabla": ("Számtábla", "La tabla de números"),
+    "szorzohalo": ("Szorzás csempékkel", "Multiplicar con baldosas"),
+    "viragresz": ("A növény részei", "Las partes de la planta"),
+    "erzek": ("Az öt érzékszerv", "Los cinco sentidos"),
+    "nappal": ("Nappal és éjszaka", "El día y la noche"),
+}
+# 2026-12-25: static/feladat/uj12.js felületei – alapkérdés (HU, ES)
+_UJ12 = {
+    "vakterkep": ("Vaktérkép: mi hol van?", "Mapa mudo: ¿dónde está?"),
+    "sejt": ("A sejt részei", "Las partes de la célula"),
+    "verkor": ("Vezesd végig a vércseppet!", "Guía la gota de sangre por el cuerpo."),
+    "szita": ("Keressük meg a prímszámokat!", "¡Busquemos los números primos!"),
+    "foldszerk": ("A Föld belseje és a vulkán", "El interior de la Tierra y el volcán"),
+    "rimkeplet": ("Melyik sorok rímelnek?", "¿Qué versos riman?"),
+    "idoszalag": ("Hol van az időszalagon?", "¿Dónde va en la línea del tiempo?"),
+    "erok": ("Mekkora az eredő erő?", "¿Cuál es la fuerza resultante?"),
+    "ohm": ("Ohm törvénye", ""),
+    "halozat": ("Ki kit eszik meg?", "¿Quién se come a quién?"),
+    "mozgat": ("Eltolás, tükrözés, forgatás", "Traslación, simetría y giro"),
+    "kordiagram": ("Készíts kördiagramot!", "¡Haz un gráfico de sectores!"),
+    "hanghullam": ("Milyen a hang hulláma?", "¿Cómo es la onda del sonido?"),
+    "rendezes": ("Rendezd a számokat cserékkel!", "Ordena los números con intercambios."),
+}
+
 _DM_FELULETEK = [
     ("csoport", {"*"}, 1, 8,
      'CSOPORTOSÍTÁS – kártyák kosarakba (bármely tárgy). 2–4 csoport, 4–10 kártya; az elem második száma a csoport sorszáma 0-tól, a harmadik egy ILLŐ EMOJI (kép a kártyára – mindig add meg):\n'
@@ -13313,6 +13391,96 @@ _DM_FELULETEK = [
      'ANTES enseña las palabras. En lecciones de la ciudad, edificios o indicaciones, úsalo EN LUGAR de preguntas normales de opción:\n'
      '   <FELADAT>{"tipus":"varosom","szint":2,"kor":6}</FELADAT>',
      'város, épületek, útbaigazítás (my town) → varosom', 'la ciudad, edificios, indicaciones (my town) → varosom'),
+    # ══ 2026-12-25 este: 8 új alsós felület, HU 1–5. osztály és ES 1.º–5.º (static/feladat/uj13.js). ══
+    ("betuir", {"magyar", "matek"}, 1, 2,
+     'BETŰ- ÉS SZÁMÍRÁS – ujjal, a vonások helyes sorrendjében és irányában. "jel": 1–5 betű vagy számjegy, amit épp tanultok (kis- és nagybetű is lehet):\n   <FELADAT>{"tipus":"betuir","jel":"aA"}</FELADAT>\n   <FELADAT>{"tipus":"betuir","jel":"58"}</FELADAT>',
+     'ESCRIBIR LETRAS Y NÚMEROS – con el dedo, siguiendo el orden y la dirección de los trazos. "jel": de 1 a 5 letras o cifras (mayúsculas o minúsculas):\n   <FELADAT>{"tipus":"betuir","jel":"mM"}</FELADAT>\n   <FELADAT>{"tipus":"betuir","jel":"58"}</FELADAT>',
+     'betű tanulása, betűírás, számjegy írása → betuir', 'trazo, letras, escritura de números → betuir'),
+    ("olvasdtedd", {"magyar"}, 1, 4,
+     'OLVASD ÉS TEDD MEG – a gyerek elolvas egy mondatot („Tedd a piros labdát az asztal alá!”), és a képen meg is csinálja. A mondatokat a program adja az évfolyamhoz; te NE olvasd fel és ne írd le előre:\n   <FELADAT>{"tipus":"olvasdtedd","kor":5}</FELADAT>',
+     'LEE Y HAZLO – el niño lee una frase («Pon la pelota roja debajo de la mesa») y la cumple en el dibujo. Las frases las pone el programa según el curso; NO las leas ni las escribas tú antes:\n   <FELADAT>{"tipus":"olvasdtedd","kor":5}</FELADAT>',
+     'olvasás, szövegértés, utasítás, névutók → olvasdtedd', 'lectura, comprensión lectora, instrucciones → olvasdtedd'),
+    ("hovatedd", {"angol"}, 2, 5,
+     'WHERE IS IT? – angol elöljárók (in, on, under, next to, behind, between) képen, húzással és kérdéssel:\n   <FELADAT>{"tipus":"hovatedd","kor":6}</FELADAT>',
+     'WHERE IS IT? – preposiciones de lugar en inglés (in, on, under, next to, behind, between) con un dibujo:\n   <FELADAT>{"tipus":"hovatedd","kor":6}</FELADAT>',
+     'in, on, under, hol van → hovatedd', 'in, on, under, prepositions, where is → hovatedd'),
+    ("szaztabla", {"matek"}, 1, 3,
+     'SZÁMTÁBLA (1. osztályban 20-ig, utána 100-ig) – rejtett szám, lépegetés tízesével és egyesével, számsorok:\n   <FELADAT>{"tipus":"szaztabla","kor":6}</FELADAT>',
+     'TABLA DEL 100 – número escondido, saltos de 10 y de 1, series de números:\n   <FELADAT>{"tipus":"szaztabla","kor":6}</FELADAT>',
+     'számok sorrendje, szomszéd, tízes lépés, számsor → szaztabla', 'orden de los números, anterior y posterior, series → szaztabla'),
+    ("szorzohalo", {"matek"}, 2, 4,
+     'SZORZÁS CSEMPÉKKEL – a gyerek téglalapot rak ki (3 sor, soronként 4), és megszámolja; később másik téglalapot keres ugyanannyi csempéből:\n   <FELADAT>{"tipus":"szorzohalo","kor":4}</FELADAT>',
+     'MULTIPLICAR CON BALDOSAS – el niño forma un rectángulo (3 filas de 4) y cuenta; luego busca otro con las mismas baldosas:\n   <FELADAT>{"tipus":"szorzohalo","kor":4}</FELADAT>',
+     'szorzás értelmezése, szorzótábla, tényezők felcserélése → szorzohalo', 'sentido de la multiplicación, tablas, propiedad conmutativa → szorzohalo'),
+    ("viragresz", {"kornyezet"}, 2, 4,
+     'A NÖVÉNY RÉSZEI – gyökér, szár, levél, virág, termés: megkeresés, feladatuk, a végén kísérlet (napfény, víz):\n   <FELADAT>{"tipus":"viragresz","kor":6}</FELADAT>',
+     'PARTES DE LA PLANTA – raíz, tallo, hoja, flor, fruto: encontrarlas, su función y un experimento final (luz, agua):\n   <FELADAT>{"tipus":"viragresz","kor":6}</FELADAT>',
+     'növény részei, mi kell a növénynek → viragresz', 'partes de la planta, qué necesita una planta → viragresz'),
+    ("erzek", {"kornyezet"}, 1, 2,
+     'AZ ÖT ÉRZÉKSZERV – rajzolt arcon koppint: mivel látunk, hallunk, szagolunk, ízlelünk, tapintunk:\n   <FELADAT>{"tipus":"erzek","kor":7}</FELADAT>',
+     'LOS CINCO SENTIDOS – tocar en un dibujo con qué vemos, oímos, olemos, saboreamos y tocamos:\n   <FELADAT>{"tipus":"erzek","kor":7}</FELADAT>',
+     'érzékszervek, látás, hallás, szaglás → erzek', 'los sentidos, vista, oído, olfato, gusto, tacto → erzek'),
+    ("nappal", {"kornyezet"}, 3, 5,
+     'NAPPAL ÉS ÉJSZAKA – a gyerek forgatja a Földet a Nap előtt, és látja, mikor van nálunk reggel, dél, este, éjfél:\n   <FELADAT>{"tipus":"nappal","kor":5}</FELADAT>',
+     'EL DÍA Y LA NOCHE – el niño hace girar la Tierra delante del Sol y ve cuándo aquí es de día, mediodía o de noche:\n   <FELADAT>{"tipus":"nappal","kor":5}</FELADAT>',
+     'nappal és éjszaka, a Föld forgása, napszakok → nappal', 'día y noche, rotación de la Tierra → nappal'),
+    # ══ 2026-12-25: 14 új felső tagozatos / 3–6. curso felület (static/feladat/uj12.js). ══
+    ("vakterkep", {"foldrajz", "tortenelem"}, 4, 8,
+     'VAKTÉRKÉP – valódi térképen koppint: mi hol van, és felismeri a megjelölt helyet. "terkep": vilag (kontinensek, óceánok), europa (országok) vagy magyar (szomszédos országok, Duna, Tisza, Balaton, városok; "csak": szomszed / viz / varos szűkít). SOHA ne rajzolj te térképet, ezt használd:\n   <FELADAT>{"tipus":"vakterkep","terkep":"europa","kor":6}</FELADAT>',
+     'MAPA MUDO – sobre un mapa real: tocar dónde está cada lugar y reconocer el que se señala. "terkep": vilag (continentes y océanos), europa (países) o spanyol (comunidades autónomas). NUNCA dibujes tú un mapa, usa este:\n   <FELADAT>{"tipus":"vakterkep","terkep":"spanyol","kor":6}</FELADAT>',
+     'kontinens, óceán, ország, szomszédos országok, folyók, városok helye → vakterkep', 'continentes, océanos, países, comunidades autónomas → vakterkep'),
+    ("sejt", {"biologia"}, 5, 8,
+     'A SEJT – állati és növényi sejt egymás mellett: részek megkeresése, feladatuk, különbségek:\n   <FELADAT>{"tipus":"sejt","kor":6}</FELADAT>',
+     'LA CÉLULA – animal y vegetal: encontrar las partes, su función y las diferencias:\n   <FELADAT>{"tipus":"sejt","kor":6}</FELADAT>',
+     'sejt, sejtmag, zöld színtest, sejthártya → sejt', 'célula, núcleo, cloroplasto, membrana → sejt'),
+    ("verkor", {"biologia"}, 6, 8,
+     'VÉRKÖR – a gyerek végigvezeti a vércseppet a szíven, a tüdőn és a testen (kis és nagy vérkör):\n   <FELADAT>{"tipus":"verkor"}</FELADAT>',
+     'CIRCULACIÓN – el niño guía una gota de sangre por el corazón, los pulmones y el cuerpo:\n   <FELADAT>{"tipus":"verkor"}</FELADAT>',
+     'szív, vérkeringés, kis és nagy vérkör → verkor', 'corazón, circulación de la sangre → verkor'),
+    ("szita", {"matek"}, 5, 6,
+     'PRÍMSZÁMOK SZITÁJA – a többszörösök kihúzása, ami marad, az prím:\n   <FELADAT>{"tipus":"szita"}</FELADAT>',
+     'CRIBA DE ERATÓSTENES – tachar múltiplos; los que quedan son primos:\n   <FELADAT>{"tipus":"szita"}</FELADAT>',
+     'többszörös, osztó, oszthatóság, prímszám → szita', 'múltiplos, divisores, números primos → szita'),
+    ("foldszerk", {"foldrajz"}, 5, 8,
+     'A FÖLD BELSEJE ÉS A VULKÁN – rétegek és a vulkán részei, koppintással:\n   <FELADAT>{"tipus":"foldszerk","kor":6}</FELADAT>',
+     'INTERIOR DE LA TIERRA Y VOLCÁN – capas y partes, tocando el dibujo:\n   <FELADAT>{"tipus":"foldszerk","kor":6}</FELADAT>',
+     'földkéreg, földköpeny, földmag, vulkán → foldszerk', 'corteza, manto, núcleo, volcán → foldszerk'),
+    ("rimkeplet", {"magyar"}, 5, 8,
+     'RÍMKÉPLET – négysoros versikék (a program adja): melyik sor rímel, és hogy hívják (páros, kereszt-, ölelkező rím):\n   <FELADAT>{"tipus":"rimkeplet"}</FELADAT>',
+     'ESQUEMA DE LA RIMA – estrofas de cuatro versos (las pone el programa): qué versos riman y cómo se llama la rima:\n   <FELADAT>{"tipus":"rimkeplet"}</FELADAT>',
+     'rím, rímképlet, verselemzés → rimkeplet', 'rima, estrofa, análisis de poemas → rimkeplet'),
+    ("idoszalag", {"tortenelem"}, 5, 8,
+     'IDŐSZALAG ÉVSZÁMOKKAL – a gyerek a helyére húzza az eseményt (Kr. e. is), kiszámolja az eltelt éveket:\n   <FELADAT>{"tipus":"idoszalag","kor":5}</FELADAT>',
+     'LÍNEA DEL TIEMPO – colocar hechos (también a. C.) y calcular los años que pasaron:\n   <FELADAT>{"tipus":"idoszalag","kor":5}</FELADAT>',
+     'Kr. e. és Kr. u., korszakok, évszám helye az időszalagon → idoszalag', 'a. C. / d. C., edades de la historia, línea del tiempo → idoszalag'),
+    ("erok", {"fizika"}, 6, 8,
+     'EREDŐ ERŐ – láda a jégen, két irányból húzzák: eredő erő, egyensúly:\n   <FELADAT>{"tipus":"erok","kor":4}</FELADAT>',
+     'FUERZAS – una caja sobre hielo de la que tiran por dos lados: resultante y equilibrio:\n   <FELADAT>{"tipus":"erok","kor":4}</FELADAT>',
+     'erő, eredő erő, egyensúly → erok', 'fuerzas, equilibrio, fuerza resultante → erok'),
+    ("ohm", {"fizika"}, 8, 8,
+     'OHM TÖRVÉNYE – áramkör csúszkákkal: feszültség, ellenállás, áramerősség:\n   <FELADAT>{"tipus":"ohm","kor":4}</FELADAT>',
+     '',
+     'feszültség, ellenállás, áramerősség → ohm', ''),
+    ("halozat", {"biologia"}, 5, 8,
+     'TÁPLÁLÉKHÁLÓZAT – mezei élőlények nyilakkal: ki kit eszik, termelők, mi történik, ha egy faj eltűnik:\n   <FELADAT>{"tipus":"halozat","kor":5}</FELADAT>',
+     'RED ALIMENTARIA – seres del campo con flechas: quién come a quién, productores, qué pasa si desaparece una especie:\n   <FELADAT>{"tipus":"halozat","kor":5}</FELADAT>',
+     'tápláléklánc, táplálékhálózat, ökoszisztéma → halozat', 'cadena y red alimentaria, ecosistema → halozat'),
+    ("mozgat", {"matek"}, 6, 8,
+     'ELTOLÁS, TÜKRÖZÉS, FORGATÁS – négyzetrácson a gyerek a helyére viszi az alakzatot, és felismeri a mozgatást:\n   <FELADAT>{"tipus":"mozgat","kor":4}</FELADAT>',
+     'TRASLACIÓN, SIMETRÍA, GIRO – llevar una figura a su hueco en la cuadrícula y reconocer el movimiento:\n   <FELADAT>{"tipus":"mozgat","kor":4}</FELADAT>',
+     'eltolás, tengelyes tükrözés, elforgatás → mozgat', 'traslación, giro, simetría de figuras → mozgat'),
+    ("kordiagram", {"matek"}, 6, 8,
+     'KÖRDIAGRAM – a gyerek húzással készíti el, aztán számol belőle (százalék, fok). Az adatokat a program adja:\n   <FELADAT>{"tipus":"kordiagram"}</FELADAT>',
+     'GRÁFICO DE SECTORES – el niño lo construye arrastrando y luego calcula (porcentajes, grados). Los datos los pone el programa:\n   <FELADAT>{"tipus":"kordiagram"}</FELADAT>',
+     'kördiagram, százalék, adatok → kordiagram', 'gráfico de sectores, porcentajes, datos → kordiagram'),
+    ("hanghullam", {"fizika", "enek"}, 6, 8,
+     'HANGHULLÁM – csúszkával állítja a magasságot és a hangerőt, látja a hullámot és hallja a hangot:\n   <FELADAT>{"tipus":"hanghullam","kor":4}</FELADAT>',
+     'ONDA DEL SONIDO – con deslizadores cambia el tono y el volumen, ve la onda y oye el sonido:\n   <FELADAT>{"tipus":"hanghullam","kor":4}</FELADAT>',
+     'hang, magas és mély, hangerő, frekvencia → hanghullam', 'sonido, agudo y grave, volumen, tono → hanghullam'),
+    ("rendezes", {"digit"}, 5, 8,
+     'RENDEZÉS (algoritmus) – szomszédos számokat hasonlít össze: csere vagy marad (buborékrendezés):\n   <FELADAT>{"tipus":"rendezes","db":5}</FELADAT>',
+     'ORDENAR (algoritmo) – comparar números vecinos: cambiar o dejar (método de la burbuja):\n   <FELADAT>{"tipus":"rendezes","db":5}</FELADAT>',
+     'algoritmus, rendezés, összehasonlítás → rendezes', 'algoritmo, ordenar, comparar → rendezes'),
 ]
 
 
@@ -13332,6 +13500,14 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
         c.add("kornyezet")
     if "kemia" in s or "quimica" in s:
         c.add("kemia")
+    # 2026-12-25: biológia és földrajz külön – hogy a 7–8. kémiaórán ne sejt, a biológián ne vaktérkép jöjjön.
+    term = any(k in s for k in ("kornyezet", "termeszet", "conocimiento", "ciencia")) and not testnev
+    if term or "biolog" in s:
+        c.add("biologia")
+    if term or "foldrajz" in s or "geograf" in s:
+        c.add("foldrajz")
+    if "conocimiento" in s:   # ES: fuerzas, sonido – a Conocimiento del Medio része (a sebesseg/suruseg ES-szövege üres, azt nem kapja)
+        c.add("fizika")
     # fix368: saját fizika-címke (sebesség, sűrűség) – a 6. osztályos természettudományban is van sűrűség.
     if ("fizika" in s or "termeszettudomany" in s) and not testnev:
         c.add("fizika")
@@ -13364,6 +13540,13 @@ def _dm_cimkek(subject_label: str, idegen: bool) -> set:
 # MÁS évfolyamon tanítja ugyanazt, itt a spanyol évfolyam – PONTOSAN (a szokásos ±1 tűrés nélkül).
 _DM_ES_EVF = {"pitagorasz": (6, 6), "osszetett": (5, 6), "mufaj": (5, 6),
               "alaprajz": (1, 4), "terkepjel": (2, 6), "varosom": (1, 6),   # fix369: LOMLOE „mapas y planos”, „my town”
+              # 2026-12-25 este: az új 1.º–5.º felületek
+              "betuir": (1, 2), "olvasdtedd": (1, 4), "hovatedd": (2, 5), "szaztabla": (1, 3), "szorzohalo": (2, 4),
+              "viragresz": (2, 4), "erzek": (1, 2), "nappal": (2, 5),
+              # 2026-12-25: az új 3–6. cursós felületek (Conocimiento, Matemáticas, Lengua, Artística)
+              "vakterkep": (3, 6), "sejt": (5, 6), "verkor": (5, 6), "szita": (5, 6), "foldszerk": (5, 6),
+              "rimkeplet": (4, 6), "idoszalag": (4, 6), "erok": (5, 6), "halozat": (4, 6), "mozgat": (5, 6),
+              "kordiagram": (5, 6), "hanghullam": (4, 6), "rendezes": (5, 6),
               "koord": (5, 6), "aranyos": (5, 6)}   # fix368: LOMLOE 5.º–6.º coordenadas / proporcionalidad
 
 
@@ -14388,12 +14571,49 @@ TANITAS_UJ = (_TUJ in ("1", "igen", "true", "be")
               or (PROBA_OLDAL and _TUJ not in ("0", "nem", "false", "ki")))
 
 
+def _matek_itelet_blokk(history: list, uzenet: str, es: bool) -> str:
+    """A program kiszámolja, jó-e a gyerek száma, és ha felismeri, a hiba okát is."""
+    ok = tanitas_uj.hibafejto(history, uzenet, es)
+    try:
+        it = tanitas_uj.itelet(history, uzenet, es)
+    except Exception:
+        logger.exception("Itelet hiba")
+        it = None
+    if it:
+        print(f"[ITELET] {'jo' if it['jo'] else 'rossz'}: {it['feladat']}", flush=True)
+    return ("" if it and it["jo"] else ok) + tanitas_uj.itelet_blokk(it, es, bool(ok))
+
+
+def _hibas_allitas(valasz: str) -> str:
+    """Utánaszámol a tanár által leírt műveleteknek, mértékváltásoknak, százalékoknak – minden tárgyból."""
+    if not TANITAS_UJ:
+        return ""
+    try:
+        h = tanitas_uj.hibas_allitas(valasz)
+        return f"a leírt számítás: {h}" if h else ""
+    except Exception:
+        logger.exception("Hibas allitas ellenorzes hiba")
+        return ""
+
+
+def _itelettel_szemben(valasz: str, targy: str, uzenet: str, history: list, es: bool) -> str:
+    if not TANITAS_UJ or not _matek_targy(targy):
+        return ""
+    try:
+        return tanitas_uj.itelettel_szemben(valasz, tanitas_uj.itelet(history, uzenet, es))
+    except Exception:
+        logger.exception("Itelet hiba")
+        return ""
+
+
 def _tanitas_uj_blokk(evfolyam, targy: str, uzenet: str, history: list, es: bool) -> str:
     """A tanár promptjának vége: szabályok, trükkök matekórán, és ha a gyerek gombbal segítséget kért."""
     if not TANITAS_UJ:
         return ""
     return (tanitas_uj.fej_blokk(es)
             + (tanitas_uj.trukk_blokk(evfolyam, es) if _matek_targy(targy) else "")
+            + tanitas_uj.tevhit_blokk(targy, evfolyam, es)
+            + (_matek_itelet_blokk(history, uzenet, es) if _matek_targy(targy) else "")
             + tanitas_uj.segitseg_blokk(uzenet, history, es))
 
 
@@ -18703,7 +18923,8 @@ def child_chat_send(child_id: int):
     # saját levezetése mást adott ki ("Pontosan 18 cm. Mert 6+6+6+6 = 24").
     # Egy gyerek ilyenkor a dicséretet hiszi el. Ha a válasz ellentmond
     # önmagának, egyszer visszakérdezünk – ez ritka, tehát olcsó.
-    _baj = ellenoriz.ellentmondas(raw_reply)
+    _baj = ellenoriz.ellentmondas(raw_reply) or _hibas_allitas(raw_reply) or _itelettel_szemben(
+        raw_reply, subject_label, user_text, history, (_active_curriculum() or "HU").upper() == "ES")
     if _baj and _maradek() < 20:
         # Nincs idő újrakérdezni. Az első választ adjuk ki – az ellentmondás
         # benne marad, de ez még mindig sokkal jobb, mint a néma lefagyás.
@@ -18720,7 +18941,7 @@ def child_chat_send(child_id: int):
                 "eredményeddel; ha nem egyezik, kedvesen javítsd ki.",
                 history, user_text, child_id=child_id,
                 idokorlat=min(35.0, _maradek() - 6), ujra=0)
-            if ellenoriz.ellentmondas(_ujra) is None:
+            if ellenoriz.ellentmondas(_ujra) is None and not _hibas_allitas(_ujra):
                 raw_reply = _ujra
                 print("[ELLENORZES] a masodik valasz rendben", flush=True)
             else:
@@ -18943,6 +19164,15 @@ def child_chat_send(child_id: int):
     if _eredmeny and _nem_valasz:
         print(f"[EREDMENY] kérés/panasz, nem válasz – {_eredmeny} figyelmen kívül", flush=True)
         _eredmeny = ""
+    # Ahol a program biztosan kiszámolta, ott az ő ítélete számít, nem a modellé (csak TANITAS_UJ mellett).
+    if TANITAS_UJ and _eredmeny and _matek_targy(subject_label):
+        try:
+            _it = tanitas_uj.itelet(history, user_text, (_active_curriculum() or "HU").upper() == "ES")
+            if _it and _eredmeny != ("jo" if _it["jo"] else "rossz"):
+                print(f"[ITELET] a tanar jelzese ({_eredmeny}) javitva: {_it['feladat']}", flush=True)
+                _eredmeny = "jo" if _it["jo"] else "rossz"
+        except Exception:
+            logger.exception("Itelet hiba")
     print(f"[EREDMENY] tanari jelzes: {_eredmeny or 'nincs'}", flush=True)
     _kitero = bool(_CHAT_MARKER_KITERO.search(raw_reply or ""))
     if not _kitero:
@@ -21961,7 +22191,7 @@ def _proba_feladat_keszit(tipus, grade, es, language):
     for f in _DM_FELULETEK:
         if f[0] != tipus:
             continue
-        m = re.search(r"<FELADAT>.*?</FELADAT>", f[5] if es else f[4], re.DOTALL)
+        m = re.search(r"<FELADAT>.*?</FELADAT>", (f[5] if es else f[4]) or "", re.DOTALL)   # a csak magyar feladatnak nincs ES-szövege
         if not m:
             return None
         fel = _feladat_parse(m.group(0), grade=grade, es_tanterv=es, temakor=None)

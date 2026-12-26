@@ -1,0 +1,366 @@
+#1
+@t0
+S|Hallo! Tschüss!|Saluda al llegar y se despide al irse.|«Hallo!» = ¡Hola! «Tschüss!» = ¡Adiós!|¿Qué dices en alemán cuando te vas?
+v|Te vas a casa. ¿Qué dices?|Tschüss!;Hallo!;Bitte!
+p|Hallo!=¡Hola!;Tschüss!=¡Adiós!;Danke!=¡Gracias!;Bitte!=¡Por favor!
+S|Guten Morgen, guten Tag, gute Nacht|Usa el saludo según la hora.|«Guten Morgen» por la mañana, «Guten Tag» durante el día, «Guten Abend» por la noche al llegar, «Gute Nacht» al ir a dormir.|Te vas a dormir. ¿Qué dices?
+p|🌅 por la mañana=Guten Morgen!;☀️ durante el día=Guten Tag!;🌙 a dormir=Gute Nacht!
+v|Te vas a dormir. ¿Qué dices?|Gute Nacht!;Guten Morgen!;Hallo!
+S|Wie geht es dir?|Pregunta cómo está alguien y contesta.|«Wie geht es dir?» (¿Cómo estás?) – «Gut, danke!» (¡Bien, gracias!)|Wie geht es dir? Contesta en alemán.
+v|«Wie geht es dir?»|Gut, danke!;Tschüss!;Ich heiße Ana.
+e|Mir;geht;es;gut.
+@t1
+S|Die ersten Buchstaben|Relaciona la letra inicial con la palabra.|B como Ball ⚽, H como Hund 🐶, A como Apfel 🍎, F como Fisch 🐟. La h alemana sí suena, como un soplo.|¿Con qué letra empieza «Hund»?
+p|⚽=Ball;🐶=Hund;🍎=Apfel;🐟=Fisch
+v|¿Con qué letra empieza «Hund»? 🐶|H;B;F
+S|ä, ö, ü, ß|Reconoce las letras especiales del alemán.|ü: pon la boca de «u» y di «i»: Tür 🚪. ö: pon la boca de «o» y di «e»: Löwe 🦁. La ß suena como una s: weiß ⚪ (blanco).|¿Qué letra especial tiene «Tür»?
+v|¿Qué letra especial tiene «Tür»? 🚪|ü;ö;ß
+h|🚪=Tür;🦁=Löwe;🐻=Bär;🌳=Baum
+S|Kannst du das buchstabieren?|Deletrea una palabra corta.|«Kannst du das buchstabieren?» (¿Puedes deletrearlo?) – «B-A-L-L.»|¿Cómo deletreas «Ball»?
+betukev|szo: «Ball», kep: ⚽
+betukev|szo: «Hund», kep: 🐶
+@t2
+S|Ich heiße…|Dice su nombre y pregunta el de otro.|«Wie heißt du?» – «Ich heiße Marta.»|Wie heißt du?
+e|Ich;heiße;Marta.
+v|«Wie heißt du?»|Ich heiße Leo.;Gut, danke!;Das ist rot.
+S|Ich bin sieben Jahre alt|Dice su edad con «ich bin».|«Wie alt bist du?» – «Ich bin sieben Jahre alt.» En alemán no se dice «tengo»: se dice «soy».|Wie alt bist du?
+v|Tienes siete años. ¿Qué dices?|Ich bin sieben.;Ich habe sieben.;Ich heiße sieben.
+e|Ich;bin;sieben;Jahre;alt.
+S|Woher kommst du?|Dice de dónde es y dónde vive.|«Woher kommst du?» – «Ich komme aus Spanien.» «Ich wohne in Madrid.» (Vivo en Madrid.)|Woher kommst du?
+p|Ich heiße Ana.=Me llamo Ana.;Ich komme aus Spanien.=Soy de España.;Ich wohne in Madrid.=Vivo en Madrid.
+v|«Woher kommst du?»|Ich komme aus Spanien.;Ich bin sieben.;Gute Nacht!
+@t3
+S|Mutter, Vater, Bruder, Schwester|Nombra a su familia.|die Mutter la madre, der Vater el padre, der Bruder el hermano, die Schwester la hermana, die Oma la abuela, der Opa el abuelo.|¿Cómo se dice «hermana»?
+p|die Mutter=la madre;der Vater=el padre;der Bruder=el hermano;die Schwester=la hermana
+h|👵=Oma;👴=Opa;👶=Baby;👩=Mama
+S|Das ist mein Vater|Presenta a alguien: mein para un chico, meine para una chica.|«Das ist mein Vater.» (Este es mi padre.) «Das ist meine Mutter.» (Esta es mi madre.)|Presenta a tu abuela en alemán.
+e|Das;ist;meine;Oma.
+c|¿mein o meine?|mein:Vater,Bruder,Opa;meine:Mutter,Schwester,Oma
+S|Ich habe einen Bruder|Dice cuántos hermanos tiene.|«Ich habe einen Bruder.» (Tengo un hermano.) «Ich habe zwei Schwestern.» (Tengo dos hermanas.)|¿Tienes hermanos? Contesta: «Ich habe …»
+v|«Tengo un hermano.»|Ich habe einen Bruder.;Ich bin ein Bruder.;Ich heiße Bruder.
+e|Ich;habe;zwei;Schwestern.
+@t4
+S|Rot, blau, gelb, grün|Nombra los colores.|rot rojo, blau azul, gelb amarillo, grün verde, schwarz negro, weiß blanco, braun marrón.|¿De qué color es el cielo, en alemán?
+h|🔴=rot;🔵=blau;🟡=gelb;🟢=grün;⚫=schwarz
+p|rot=rojo;blau=azul;grün=verde;weiß=blanco
+S|Welche Farbe ist das?|Contesta con una frase entera.|«Welche Farbe ist das?» (¿Qué color es?) – «Das ist gelb.»|🍌 Welche Farbe ist das?
+v|🍌 «Welche Farbe ist das?»|Das ist gelb.;Das ist grün.;Das ist zwei.
+e|Das;ist;rot;und;blau.
+S|Eins, zwei, drei… zwanzig|Cuenta hasta veinte.|eins 1, zwei 2, drei 3, vier 4, fünf 5, sechs 6, sieben 7, acht 8, neun 9, zehn 10, elf 11, zwölf 12, zwanzig 20.|¿Cómo se dice 7 en alemán?
+szamangol|szam: 7
+p|eins=1;drei=3;fünf=5;zehn=10;zwanzig=20
+@t5
+S|Tasche, Buch, Stift, Schere|Nombra sus cosas.|die Tasche la mochila, das Buch el libro, der Stift el lápiz, die Schere las tijeras, der Stuhl la silla, die Tür la puerta.|✏️ ¿Cómo se dice?
+h|📖=Buch;✏️=Stift;🎒=Tasche;🪑=Stuhl;🚪=Tür
+p|das Fenster=la ventana;der Tisch=la mesa;die Schere=las tijeras;die Tafel=la pizarra
+S|Ein o eine|Elige el artículo: ein con der y das, eine con die.|der Stift → ein Stift; das Buch → ein Buch; die Tasche → eine Tasche.|¿«ein Tasche» o «eine Tasche»?
+c|¿ein o eine?|ein:Stift,Buch,Stuhl;eine:Tasche,Tür,Schere
+v|🎒 «Das ist ___ Tasche.»|eine;ein;der
+S|Was ist das? Wo ist…?|Pregunta por los objetos.|«Was ist das?» (¿Qué es esto?) – «Das ist ein Buch.» «Wo ist meine Tasche?» (¿Dónde está mi mochila?)|📖 Was ist das?
+v|📖 «Was ist das?»|Das ist ein Buch.;Das ist eine Tür.;Ich bin acht.
+p|Was?=¿Qué?;Wo?=¿Dónde?;Wie?=¿Cómo?
+#2
+@t0
+S|Hund, Katze, Vogel, Fisch|Nombra animales.|der Hund el perro, die Katze el gato, der Vogel el pájaro (la V suena «f»), der Fisch el pez, das Pferd el caballo, die Kuh la vaca, die Maus el ratón.|🐶 ¿Cómo se dice?
+h|🐶=Hund;🐱=Katze;🐦=Vogel;🐟=Fisch;🐰=Hase
+memoria|parok: [[«🐴»,«Pferd»],[«🐄»,«Kuh»],[«🐭»,«Maus»],[«🐶»,«Hund»]].
+S|Groß oder klein?|Describe un animal con «ist».|«Der Elefant ist groß.» (El elefante es grande.) «Die Maus ist klein.» (El ratón es pequeño.)|¿Cómo es el caballo: groß o klein?
+v|«Die Maus ist ___.»|klein;groß;vier
+e|Der Hund;ist;sehr;groß.
+S|Ich mag Katzen|Dice qué animales le gustan y si tiene mascota.|«Ich mag Katzen.» (Me gustan los gatos.) «Hast du ein Haustier?» (¿Tienes mascota?) – «Ja, ich habe einen Hund.»|Hast du ein Haustier?
+b|A: Hast du ein Haustier? – B: Ja, ich habe einen Hund. (correcta) / Ja, ich bin ein Hund. / Ich bin sieben.
+v|«Me gustan los perros.»|Ich mag Hunde.;Ich bin Hunde.;Ich heiße Hund.
+@t1
+S|Wie, wo, was|Elige la palabra para preguntar.|Wie? ¿Cómo? Wo? ¿Dónde? Was? ¿Qué? Después va el verbo: «Wo ist Luis?»|¿Con qué palabra preguntas por un lugar?
+p|Wie?=¿Cómo?;Wo?=¿Dónde?;Was?=¿Qué?
+v|«___ ist die Katze?» – «Im Haus.»|Wo;Was;Wie
+S|Ein kleines Gespräch|Une saludo, nombre y edad en una conversación.|«Hallo! Wie heißt du?» – «Ich heiße Luis. Und du?» – «Ich bin Marta. Wie alt bist du?» – «Ich bin sieben.»|Wie heißt du und wie alt bist du?
+o|Hallo! Wie heißt du?;Ich heiße Marta. Und du?;Ich bin Luis. Wie alt bist du?;Ich bin sieben. Tschüss!
+b|A: Wie alt bist du? – B: Ich bin sieben Jahre alt. (correcta) / Ich heiße sieben. / Das ist rot.
+S|Ich bin, ich habe|Distingue «soy» y «tengo».|«Ich bin Luis.» (Soy Luis.) «Ich habe eine Schwester.» (Tengo una hermana.) du bist = eres, du hast = tienes.|«Ich ___ einen Hund.» ¿bin o habe?
+c|¿bin o habe?|Ich bin …:sieben Jahre alt,Luis;Ich habe …:einen Hund,eine Schwester
+v|«Ich ___ zwei Brüder.»|habe;bin;heiße
+@t2
+S|Augen, Ohren, Nase, Mund|Señala las partes de la cara.|die Augen los ojos, die Ohren las orejas, die Nase la nariz, der Mund la boca, die Haare el pelo, der Kopf la cabeza.|«Zeig mir deine Nase!» ¿Qué señalas?
+arcresz|resz: ears
+p|die Augen=los ojos;die Nase=la nariz;der Mund=la boca;die Haare=el pelo
+S|Hand, Arm, Bein, Fuß|Nombra brazo, mano, pierna y pie.|der Arm el brazo, die Hand la mano, das Bein la pierna, der Fuß el pie.|✋ ¿Cómo se dice?
+p|der Arm=el brazo;die Hand=la mano;das Bein=la pierna;der Fuß=el pie
+memoria|parok: [[«👁️»,«das Auge»],[«👂»,«das Ohr»],[«👃»,«die Nase»],[«✋»,«die Hand»]].
+S|Zeig mir…!|Sigue instrucciones.|«Zeig mir deine Hand!» (¡Enséñame tu mano!) – «Das ist meine Hand.»|«Zeig mir deinen Mund!» ¿Qué enseñas?
+v|«Zeig mir deinen Mund!» ¿Qué enseñas?|la boca;la nariz;la mano
+e|Zeig;mir;deine;Nase!
+@t3
+S|Küche, Bad, Schlafzimmer|Nombra las habitaciones.|das Haus la casa, die Küche la cocina, das Bad el baño, das Schlafzimmer el dormitorio, das Bett la cama.|¿Dónde duermes, en alemán?
+szoba|szoba: bedroom
+p|die Küche=la cocina;das Bad=el baño;das Schlafzimmer=el dormitorio;das Fenster=la ventana
+S|In, auf, unter|Dice dónde está algo.|«Die Katze ist unter dem Tisch.» (El gato está debajo de la mesa.) in = dentro, auf = encima, unter = debajo.|El libro está encima de la mesa. ¿Cómo lo dices?
+elolj|hol: under
+v|📖 está encima de la mesa:|Das Buch ist auf dem Tisch.;Das Buch ist unter dem Tisch.;Das Buch ist im Bad.
+S|Es gibt ein Bett|Cuenta lo que hay en su cuarto.|«In meinem Zimmer gibt es ein Bett.» (En mi cuarto hay una cama.) es gibt = hay.|¿Qué hay en tu cuarto?
+e|Es;gibt;ein;Bett.
+v|«es gibt» significa…|hay;soy;tengo
+@t4
+S|Brot, Milch, Apfel, Käse|Nombra alimentos.|das Brot el pan, die Milch la leche, das Wasser el agua, der Apfel la manzana, der Käse el queso, das Ei el huevo, der Saft el zumo.|🧀 ¿Cómo se dice?
+h|🍞=Brot;🥛=Milch;🍎=Apfel;🧀=Käse;🥚=Ei;🍌=Banane
+szokereso|pregunta: «Busca la comida y la bebida.», palabras: [Brot, Milch, Apfel, Saft, Banane]
+S|Ich mag… – Ich mag keine…|Expresa gustos.|«Ich mag Äpfel.» (Me gustan las manzanas.) «Ich mag keine Milch.» (No me gusta la leche.)|Di una comida que no te gusta.
+v|«No me gusta la leche.»|Ich mag keine Milch.;Ich mag Milch.;Ich bin keine Milch.
+e|Ich;mag;keine;Bananen.
+S|Magst du…?|Pregunta poniendo el verbo primero.|«Magst du Bananen?» (¿Te gustan los plátanos?) – «Ja, gern!» / «Nein.» «Lecker!» = ¡Qué rico!|Magst du Käse?
+b|A: Magst du Bananen? – B: Ja, sie sind lecker! (correcta) / Ja, ich bin eine Banane. / Ich bin acht.
+v|«Lecker!» significa…|¡Qué rico!;¡Qué frío!;¡Adiós!
+@t5
+S|Montag, Dienstag, Mittwoch…|Nombra los días y los escribe con mayúscula.|Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag. En alemán: siempre con mayúscula.|¿Qué día viene después de Montag?
+o|Montag;Dienstag;Mittwoch;Donnerstag;Freitag;Samstag
+v|¿Cuál está bien escrito?|Freitag;freitag;freiTag
+S|Wie ist das Wetter?|Dice qué tiempo hace.|sonnig soleado, regnerisch lluvioso, wolkig nublado, windig con viento, heiß con mucho calor, kalt con frío.|☀️ Wie ist das Wetter?
+idojaras|ido: rainy
+p|☀️=sonnig;🌧️=regnerisch;☁️=wolkig;💨=windig
+S|Heute ist Montag. Es ist kalt.|Une el día y el tiempo.|«Heute ist Montag. Es ist sonnig.» (Hoy es lunes. Hace sol.) heute = hoy, morgen = mañana.|¿Cómo dices: Hoy hace frío?
+e|Heute;ist;es;kalt.
+v|«Hoy es viernes.»|Heute ist Freitag.;Morgen ist Freitag.;Heute ist es kalt.
+#3
+@t0
+S|ei, ie, eu|Lee bien tres parejas de letras.|ei suena «ai»: eins, mein. ie suena como una i larga: vier, sieben. eu suena «oi»: neun, heute.|¿Cómo suena «ei»: «ai» o «i»?
+c|¿Cómo suena?|«ai» (ei):eins,mein,Eis;i larga (ie):vier,sieben,spielen;«oi» (eu):neun,heute,Freund
+v|«neun» (9) suena como…|noin;neún;nain
+S|Los sustantivos, con mayúscula|Escribe todos los sustantivos con mayúscula.|der Hund, das Haus, die Schule: siempre con mayúscula, también dentro de la frase: «Mein Hund ist groß.»|¿Qué palabra lleva mayúscula: haus o klein?
+c|¿Con mayúscula o con minúscula?|mayúscula (sustantivo):Hund,Schule,Tisch;minúscula:klein,spielen,rot
+v|¿Qué frase está bien escrita?|Mein Hund ist groß.;Mein hund ist groß.;mein Hund ist Groß.
+S|ß o ss|Distingue ß y ss.|ß después de vocal larga o de ei: Straße, groß, heißen. ss después de vocal corta: Wasser, essen.|¿«Wasser» lleva ss o ß?
+c|¿ß o ss?|ß:Straße,groß,heißen;ss:Wasser,essen,Klasse
+v|«Ich ___ Anna.» (Me llamo…)|heiße;heise;heisse
+@t1
+S|Ich stehe auf|Usa los verbos separables: el trocito va al final.|aufstehen (levantarse) → «Ich stehe auf.» «Ich stehe um sieben Uhr auf.»|«Ich stehe um sieben Uhr ___.» ¿Qué falta?
+e|Ich;stehe;um sieben Uhr;auf.
+v|«Me levanto.»|Ich stehe auf.;Ich aufstehe.;Ich auf stehe.
+S|Um sieben Uhr, um halb neun|Dice la hora. ¡Ojo! «halb neun» son las ocho y media.|7:00 um sieben Uhr. 8:30 um halb neun: media hora ANTES de las nueve.|«halb acht», ¿son las 7:30 o las 8:30?
+p|7:00=sieben Uhr;7:30=halb acht;8:00=acht Uhr;8:30=halb neun
+v|«halb acht» =|7:30;8:30;8:15
+S|Um acht Uhr gehe ich…|Cuenta su día: después de la hora va el verbo.|«Ich stehe um sieben Uhr auf. Dann frühstücke ich. Um halb neun gehe ich zur Schule.»|¿Qué haces por la tarde?
+o|Ich stehe auf.;Ich frühstücke.;Ich gehe zur Schule.;Ich spiele mit meinen Freunden.;Ich schlafe.
+e|Um acht Uhr;gehe;ich;zur Schule.
+@t2
+S|Ich bin hungrig|Dice si tiene hambre o sed con «ich bin».|«Ich bin hungrig.» (Tengo hambre.) «Ich bin durstig.» (Tengo sed.)|Quieres agua. ¿Qué dices?
+v|«Tengo sed.»|Ich bin durstig.;Ich habe durstig.;Ich bin hungrig.
+p|hungrig=con hambre;durstig=con sed;lecker=rico;die Rechnung=la cuenta
+S|nicht o kein|Niega bien: kein con sustantivos, nicht con verbos y adjetivos.|«Ich habe kein Brot.» (sustantivo) «Das ist nicht gut.» (adjetivo)|«Das ist ___ lecker.»
+c|¿nicht o kein?|kein:Ich habe … Brot.,Das ist … Apfel.;nicht:Das ist … gut.,Die Suppe ist … kalt.
+v|«Die Suppe ist ___ heiß.»|nicht;kein;keine
+S|Ich möchte einen Apfel, bitte|Pide en un restaurante.|«Was möchtest du?» – «Ich möchte einen Apfel, bitte.» der → einen, das → ein, die → eine. «Die Rechnung, bitte!»|Pide un zumo (der Saft) en alemán.
+b|A: Was möchtest du trinken? – B: Ich möchte einen Saft, bitte. (correcta) / Ich bin ein Saft. / Um acht Uhr.
+o|Guten Tag! Was möchtest du?;Ich möchte eine Suppe, bitte.;Und zum Trinken?;Ein Wasser. Und die Rechnung, bitte!
+@t3
+S|Bahnhof, Park, Geschäft|Nombra los sitios de la ciudad.|die Stadt la ciudad, die Straße la calle, das Geschäft la tienda, der Bahnhof la estación, die Ampel el semáforo.|¿Dónde coges el tren, en alemán?
+varosom|szint: 1
+p|der Bahnhof=la estación;das Geschäft=la tienda;die Straße=la calle;die Ampel=el semáforo
+S|Links, rechts, geradeaus|Pide y da indicaciones.|«Wo ist der Bahnhof?» – «Geh geradeaus und dann links.» (Ve todo recto y luego a la izquierda.)|¿Qué significa «geradeaus»?
+p|links=a la izquierda;rechts=a la derecha;geradeaus=todo recto
+b|A: Wo ist der Park? – B: Geh geradeaus und dann rechts. (correcta) / Der Park ist acht. / Ich heiße Park.
+S|Es gibt, neben, gegenüber|Describe su ciudad.|«In meiner Stadt gibt es einen Park.» (En mi ciudad hay un parque.) neben = al lado de, gegenüber = enfrente.|¿Qué hay en tu ciudad?
+varosom|szint: 2
+e|In meiner Stadt;gibt;es;einen Park.
+@t4
+S|Hose, Jacke, Schuhe, Mütze|Nombra la ropa.|die Hose el pantalón, das T-Shirt la camiseta, die Jacke la chaqueta, die Schuhe los zapatos, die Mütze el gorro.|👖 ¿Cómo se dice?
+h|👕=T-Shirt;👖=Hose;👟=Schuhe;🧦=Socken;👗=Kleid
+p|die Jacke=la chaqueta;die Mütze=el gorro;die Hose=el pantalón;die Schuhe=los zapatos
+S|Ich trage, du trägst|Conjuga tragen (llevar puesto): la a cambia a ä.|ich trage, du trägst, er/sie trägt. «Ich trage eine Jacke.»|«Du ___ eine Mütze.»
+ragozas|ige: «tragen (presente)», filas: [[«ich»,«trage»],[«du»,«trägst»],[«er / sie»,«trägt»],[«wir»,«tragen»]]
+oltoz|ruhak: [[red, hat], [blue, T-shirt]]
+S|Es ist kalt, ich trage…|Une el tiempo y la ropa.|«Es regnet.» (Llueve.) «Es ist kalt. Ich trage eine Jacke und eine Mütze.»|Es ist kalt. ¿Qué llevas?
+v|❄️ «Es ist kalt. Ich trage ___.»|eine Jacke;ein T-Shirt;eine Sonnenbrille
+p|Es regnet.=Llueve.;Es ist kalt.=Hace frío.;Es ist heiß.=Hace mucho calor.;der Schnee=la nieve
+@t5
+S|Schwimmen, lesen, malen, tanzen|Nombra aficiones.|schwimmen nadar, lesen leer, malen pintar, tanzen bailar, Fußball spielen jugar al fútbol, Rad fahren montar en bici.|🚲 ¿Cómo se dice?
+h|🏊=schwimmen;📚=lesen;🎨=malen;💃=tanzen;🚲=Rad fahren
+p|schwimmen=nadar;lesen=leer;malen=pintar;tanzen=bailar
+S|Ich spiele gern Fußball|Dice lo que le gusta hacer con «gern».|«Ich spiele gern Fußball.» (Me gusta jugar al fútbol.) «Ich lese lieber.» (Prefiero leer.)|¿Qué te gusta hacer? «Ich … gern …»
+e|Ich;spiele;gern;Fußball.
+v|«Me gusta bailar.»|Ich tanze gern.;Ich gern tanze.;Ich bin tanzen.
+S|Hast du Lust? Lass uns…!|Propone un plan y contesta.|«Lass uns schwimmen!» (¡Vamos a nadar!) «Hast du Lust?» (¿Te apetece?) – «Ja, gern!» / «Nein, lieber nicht.»|Invita a un amigo a jugar.
+b|A: Lass uns Fußball spielen! – B: Ja, gern! (correcta) / Ich bin neun. / Das ist ein Ball.
+v|«Hast du Lust?» significa…|¿Te apetece?;¿Tienes frío?;¿Cuántos años tienes?
+#4
+@t0
+S|Groß, blond, nett|Nombra el aspecto y el carácter.|groß alto, klein bajo, blond rubio, nett simpático, lustig divertido, ruhig tranquilo.|¿Cómo se dice «divertido»?
+p|groß=alto;nett=simpático;lustig=divertido;ruhig=tranquilo
+c|¿Aspecto o carácter?|aspecto:groß,blond,klein;carácter:nett,lustig,ruhig
+S|Sie hat blonde Haare|Describe con haben; delante del sustantivo el adjetivo lleva -e.|«Sie hat blonde Haare.» (Tiene el pelo rubio.) «Er hat blaue Augen.» (Tiene los ojos azules.)|«Er hat ___ Augen.» (grün)
+e|Meine Schwester;hat;blonde;Haare.
+v|«Er hat ___ Augen.» (blau)|blaue;blau;blauer
+S|Er ist groß, aber ruhig|Une ideas con und y aber.|«Mein Freund ist groß und lustig.» «Er ist nett, aber ein bisschen laut.» (pero un poco ruidoso)|Wie ist dein bester Freund?
+szovegertes|frases: «Meine Freundin heißt Lena.» «Sie ist klein und hat braune Haare.» «Sie ist sehr lustig.»; pregunta: «Welche Haare hat Lena?»
+v|«Er ist klein, ___ sehr stark.» (pero)|aber;und;oder
+@t1
+S|Fragen und Antworten|Hace y contesta preguntas de los temas del curso.|«Was machst du gern?» «Wie ist das Wetter?» «Wo wohnst du?» «Wie alt bist du?»|Hazme una pregunta en alemán.
+p|Was machst du gern?=Ich spiele gern Tennis.;Wie ist das Wetter?=Es ist sonnig.;Wo wohnst du?=In Sevilla.;Wie alt bist du?=Ich bin neun.
+v|«Wie ist das Wetter?»|Es regnet.;Ich bin neun.;Im Park.
+S|Erzähl mir von deiner Familie!|Cuenta algo con dos o tres frases seguidas.|«Erzähl mir von deiner Familie!» – «Ich habe eine Schwester. Sie heißt Eva und tanzt gern.»|Erzähl mir von deiner Familie!
+e|Meine Schwester;heißt;Eva;und;tanzt;gern.
+o|Hallo! Was machst du am Samstag?;Ich spiele Fußball. Und du?;Ich fahre gern Rad.;Super! Lass uns zusammen Rad fahren!
+S|Und du?|Mantiene la conversación.|Truco: contesta, añade un detalle y devuelve la pregunta: «Ich mag Pizza mit Käse. Und du?»|Magst du Pizza? Contesta y pregunta tú.
+b|A: Ich fahre gern Rad. Und du? – B: Ich schwimme lieber. Schwimmst du auch gern? (correcta) / Du bist ein Rad. / Es ist Montag.
+hibavadasz|texto: «Meine Bruder spielt gern Fußball und ich fahren gern Rad.», errores: [[«Meine»,«Mein»],[«fahren»,«fahre»]]
+@t2
+S|Fach, Stundenplan, Pause|Nombra asignaturas y lugares.|das Fach la asignatura, der Stundenplan el horario, die Pause el recreo, der Schulhof el patio, die Hausaufgabe los deberes.|¿Cómo se dice «recreo»?
+p|das Fach=la asignatura;die Pause=el recreo;der Stundenplan=el horario;der Schulhof=el patio
+szokital|szo: Pause, pregunta: Es el rato entre clases en que jugamos y comemos.
+S|Am Montag habe ich Mathe|Usa am con los días; el verbo va en segundo lugar.|«Ich habe am Montag Mathe.» = «Am Montag habe ich Mathe.»|Empieza así: «Am Freitag …»
+e|Am Montag;habe;ich;Mathe.
+v|¿Qué frase está bien?|Am Freitag habe ich Kunst.;Am Freitag ich habe Kunst.;Ich am Freitag habe Kunst.
+S|Mein Lieblingsfach|Habla de su asignatura favorita.|«Mein Lieblingsfach ist Kunst. Ich male gern.» (Me gusta pintar.)|Was ist dein Lieblingsfach?
+b|A: Wann hast du Deutsch? – B: Am Dienstag und am Donnerstag. (correcta) / Mein Lehrer ist nett. / Ich bin Deutsch.
+e|Mein;Lieblingsfach;ist;Kunst.
+@t3
+S|Geld, Preis, billig, teuer|Nombra lo necesario para comprar.|das Geld el dinero, der Preis el precio, billig barato, teuer caro, bezahlen pagar, die Tüte la bolsa.|¿Cuál es el contrario de «billig»?
+p|billig=barato;teuer=caro;kaufen=comprar;bezahlen=pagar
+v|El contrario de «billig»:|teuer;groß;froh
+S|Wie viel kostet das?|Pregunta el precio.|«Wie viel kostet das?» (¿Cuánto cuesta?) – «Fünf Euro.»|¿Cómo preguntas cuánto cuesta el libro?
+e|Wie viel;kostet;das;Buch?
+v|«¿Cuánto cuesta?»|Wie viel kostet das?;Wie alt ist das?;Wie heißt das?
+S|Ich möchte eine Tüte, bitte|Compra con educación.|«Ich möchte eine Tüte, bitte.» – «Bitte schön.» (Aquí tiene.) – «Danke schön!»|Pide un pan (das Brot).
+o|Guten Tag! Was möchten Sie?;Ich möchte ein Brot, bitte.;Bitte schön. Das kostet zwei Euro.;Danke schön. Auf Wiedersehen!
+b|A: Guten Tag! Was möchten Sie? – B: Ich möchte eine Tüte, bitte. (correcta) / Ich bin eine Tüte. / Es ist sonnig.
+@t4
+S|Froh, traurig, wütend, müde|Nombra emociones y sensaciones.|froh contento, traurig triste, wütend enfadado, müde cansado, ängstlich asustado, aufgeregt nervioso.|😡 ¿Cómo se dice?
+h|😀=froh;😢=traurig;😡=wütend;😴=müde;😨=ängstlich
+p|froh=contento;traurig=triste;wütend=enfadado;müde=cansado
+S|Ich bin heute froh|Dice cómo se siente con «ich bin».|«Wie fühlst du dich?» (¿Cómo te sientes?) – «Ich bin müde.» (Estoy cansado.)|Wie fühlst du dich heute?
+e|Ich;bin;heute;sehr;froh.
+b|A: Wie fühlst du dich? – B: Ich bin ein bisschen müde. (correcta) / Ich heiße müde. / Das kostet zwei Euro.
+S|Warum? Weil…|Explica por qué: con weil el verbo va al final.|«Warum bist du traurig?» – «Weil mein Hund krank ist.» (Porque mi perro está enfermo.)|Warum bist du heute froh?
+e|Ich bin froh,;weil;heute;Samstag;ist.
+v|¿Qué frase está bien?|Ich bin müde, weil es spät ist.;Ich bin müde, weil es ist spät.;Ich bin müde, weil ist es spät.
+@t5
+S|Wald, Fluss, Berg, Baum|Nombra la naturaleza.|der Wald el bosque, der Fluss el río, der Berg la montaña, der Baum el árbol, die Blume la flor.|⛰️ ¿Cómo se dice?
+h|🌳=Baum;🌸=Blume;⛰️=Berg;🏞️=Fluss
+p|der Wald=el bosque;der Fluss=el río;das Wildtier=el animal salvaje;das Haustier=la mascota
+S|Der Löwe lebt in Afrika|Habla de un animal en tercera persona.|«Der Löwe lebt in Afrika.» «Löwen leben in Afrika.» Los animales «fressen», las personas «essen» (comer).|«Der Löwe ___ in Afrika.»
+v|«Der Löwe ___ in Afrika.»|lebt;leben;lebst
+c|¿essen o fressen?|essen (personas):das Kind,der Lehrer;fressen (animales):der Hund,der Löwe
+S|Wir müssen die Natur schützen|Usa müssen para la obligación.|«Wir müssen die Natur schützen.» (Debemos proteger la naturaleza.) El segundo verbo va al final.|¿Qué debemos hacer con la basura en el bosque?
+e|Wir;müssen;die Natur;schützen.
+v|«Debemos proteger el bosque.»|Wir müssen den Wald schützen.;Wir schützen müssen den Wald.;Wir müssen schützen den Wald.
+#5
+@t0
+S|Und, aber, denn, oder|Une frases con conectores.|und = y, aber = pero, denn = porque, oder = o. «Ich lese gern, denn die Geschichte ist spannend.»|¿Qué significa «denn»?
+p|und=y;aber=pero;denn=porque;oder=o
+v|«Ich bleibe zu Hause, ___ es regnet.»|denn;aber;oder
+S|Eine Geschichte lesen|Lee un texto corto y contesta.|«Tom hat einen kleinen Hund. Er heißt Bello.» Wer ist Bello? – Toms Hund. (El perro de Tom.)|Wer ist Bello?
+szovegertes|frases: «Tom hat einen kleinen Hund.» «Der Hund heißt Bello.» «Bello spielt gern am Strand.»; pregunta: «Wo spielt Bello gern?»
+v|«Was bedeutet dieses Wort?» significa…|¿Qué significa esta palabra?;¿Quién dice esta palabra?;¿Dónde está la palabra?
+S|Eine Postkarte|Escribe una postal.|«Liebe Oma, ich bin in Berlin. Das Wetter ist schön. Viele Grüße, dein Luis.» (Muchos saludos)|¿Cómo empieza una postal en alemán?
+o|Liebe Oma,;ich bin in Berlin.;Das Wetter ist schön.;Viele Grüße, dein Luis
+v|Así se despide una postal:|Viele Grüße;Liebe Oma;Guten Morgen
+@t1
+S|Ich habe gespielt|Forma el pasado con haben + ge-…-t.|spielen → gespielt, machen → gemacht, kochen → gekocht; besuchen → besucht (sin ge-). «Ich habe Fußball gespielt.»|«Ich habe meine Oma ___ (besuchen).»
+p|spielen=gespielt;machen=gemacht;besuchen=besucht;kochen=gekocht
+v|«Am Samstag habe ich Fußball ___.»|gespielt;spielen;spiele
+S|Ich bin gegangen|Usa sein con los verbos de movimiento y con bleiben (quedarse).|gehen → ich bin gegangen, fahren → ich bin gefahren, bleiben → ich bin geblieben. Con haben: gesehen (visto), gegessen (comido).|«Ich ___ ins Kino gegangen.»
+c|¿haben o sein?|haben:gespielt,gesehen,gegessen;sein:gegangen,gefahren,geblieben
+v|«Ich ___ ins Kino gegangen.»|bin;habe;hatte
+S|Ich war, ich hatte|Cuenta su fin de semana con conectores.|«Wo warst du?» – «Ich war zu Hause.» «Ich hatte keine Zeit.» dann = luego, danach = después.|Was hast du am Wochenende gemacht?
+o|Am Samstag bin ich in die Stadt gefahren.;Dann habe ich einen Film gesehen.;Danach habe ich Pizza gegessen.;Am Sonntag bin ich zu Hause geblieben.
+b|A: Wo warst du gestern? – B: Ich war bei meinen Großeltern. (correcta) / Ich fahre morgen weg. / Um acht Uhr.
+@t2
+S|Ich werde lernen|Forma el futuro: werden + infinitivo al final.|ich werde, du wirst, er/sie wird. «Nächstes Jahr werde ich Deutsch lernen.»|«Er ___ nach Wien fahren.»
+ragozas|ige: «werden», filas: [[«ich»,«werde»],[«du»,«wirst»],[«er / sie»,«wird»],[«wir»,«werden»]]
+e|Nächstes Jahr;werde;ich;Deutsch;lernen.
+S|Ich möchte Ärztin werden|Dice qué quiere ser de mayor, sin artículo.|«Ich möchte Ärztin werden.» (Quiero ser médica.) der Lehrer – die Lehrerin, der Koch – die Köchin.|Was möchtest du werden?
+p|der Arzt=die Ärztin;der Lehrer=die Lehrerin;der Koch=die Köchin;der Sänger=die Sängerin
+b|A: Was möchtest du werden? – B: Ich möchte Köchin werden. (correcta) / Es ist zwölf Uhr. / Ich war gestern krank.
+S|Vielleicht, später, der Traum|Habla de sus planes y sueños.|vielleicht = quizás, später = más tarde, hoffen = esperar que algo pase. «Später will ich viel reisen.» (viajar mucho)|Was willst du später machen?
+p|vielleicht=quizás;später=más tarde;der Traum=el sueño;reisen=viajar
+e|Später;will;ich;viel;reisen.
+@t3
+S|Deutschland, Österreich, die Schweiz|Nombra los países de habla alemana y sus capitales.|Deutschland – Berlin; Österreich – Wien (Viena); die Schweiz – Bern (Berna).|Was ist die Hauptstadt von Österreich?
+p|Deutschland=Berlin;Österreich=Wien;die Schweiz=Bern
+i|Wien ist die Hauptstadt von Österreich.+;München ist die Hauptstadt von Deutschland.-;In der Schweiz spricht man auch Deutsch.+
+S|Nach Berlin, mit dem Zug|Dice adónde va, dónde vive, de dónde es y cómo viaja.|«Ich fahre nach Wien.» «Ich wohne in Madrid.» «Ich komme aus Spanien.» mit dem Zug = en tren.|«Ich fahre ___ Berlin.»
+c|¿nach, in o aus?|nach (adónde):Ich fahre … Wien.,Wir fliegen … Berlin.;in (dónde):Ich wohne … Madrid.,Sie lebt … Bern.;aus (de dónde):Ich komme … Spanien.,Er kommt … Wien.
+v|«Wir fahren ___ dem Zug.»|mit;nach;aus
+S|Größer als|Compara dos ciudades.|groß → größer, klein → kleiner, alt → älter. «Berlin ist größer als Wien.»|«Madrid ist ___ (groß) als Sevilla.»
+e|Berlin;ist;größer;als;Wien.
+v|«Madrid ist größer ___ Toledo.»|als;wie;dass
+@t4
+S|Kopf, Bauch, Hals, Bein|Nombra las partes del cuerpo y la salud.|der Kopf la cabeza, der Bauch la barriga, der Hals la garganta o el cuello, das Bein la pierna, krank enfermo, gesund sano.|¿Cómo se dice «barriga»?
+p|der Kopf=la cabeza;der Bauch=la barriga;das Bein=la pierna;der Arzt=el médico
+v|El contrario de «krank»:|gesund;müde;groß
+S|Mir tut der Kopf weh|Dice qué le duele.|«Mir tut der Kopf weh.» (Me duele la cabeza.) En plural: «Mir tun die Beine weh.» (Me duelen las piernas.)|«Mir ___ die Augen weh.»
+e|Mir;tut;der Bauch;weh.
+v|«Mir ___ die Beine weh.»|tun;tut;tust
+S|Du solltest schlafen|Da un consejo con sollte.|«Ich fühle mich nicht gut.» (No me encuentro bien.) – «Du solltest schlafen.» (Deberías dormir.)|Tu amigo está cansado. ¿Qué le aconsejas?
+b|A: Ich fühle mich nicht gut. – B: Du solltest nach Hause gehen. (correcta) / Du bist ein Kopf. / Das kostet drei Euro.
+c|¿Bueno o malo para la salud?|gesund:viel Wasser trinken,Obst essen;ungesund:zu wenig schlafen,nur Chips essen
+@t5
+S|Ich freue mich!|Nombra emociones en una historia.|sich freuen = alegrarse: «Ich freue mich!» sich ärgern = enfadarse: «Ich ärgere mich.» aufgeregt = nervioso.|¿Qué significa «Ich freue mich»?
+p|froh=contento;traurig=triste;wütend=enfadado;aufgeregt=nervioso
+v|«Ich freue mich!» significa…|¡Me alegro!;¡Me aburro!;¡Me voy!
+S|Plötzlich, endlich, zum Schluss|Ordena una historia con conectores.|zuerst = primero, plötzlich = de repente, endlich = por fin, zum Schluss = al final.|¿Qué palabra anuncia una sorpresa?
+p|zuerst=primero;plötzlich=de repente;endlich=por fin;zum Schluss=al final
+o|Zuerst waren wir im Wald.;Plötzlich hörten wir ein Geräusch.;Endlich sahen wir: Es war nur eine Katze!;Zum Schluss haben alle gelacht.
+S|Ich war froh, weil…|Explica cómo se sintió; con weil el verbo va al final.|«Ich war froh, weil wir gewonnen haben.» (porque ganamos)|Cuenta un momento en que estuviste muy contento.
+e|Ich war froh,;weil;wir;gewonnen;haben.
+szovegertes|frases: «Am Sonntag war ich mit meiner Familie im Park.» «Plötzlich war mein Hund weg.» «Ich war traurig, aber endlich haben wir ihn gefunden.»; pregunta: «Warum war das Kind traurig?»
+#6
+@t0
+S|Handy, Passwort, Nachricht|Nombra la tecnología.|das Handy el móvil, das Passwort la contraseña, die Nachricht el mensaje, hochladen subir (a internet), die Werbung la publicidad.|¿Qué significa «hochladen»?
+p|das Handy=el móvil;das Passwort=la contraseña;die Nachricht=el mensaje;hochladen=subir a internet
+c|¿Seguro o peligroso?|sicher (seguro):ein langes Passwort,Fremde blockieren;gefährlich (peligroso):die Adresse posten,das Passwort teilen
+S|Man sollte…|Da consejos generales con man.|«Man sollte kein Passwort weitergeben.» (No se debería dar la contraseña.) man = uno, la gente.|Di un consejo: «Man sollte …»
+e|Man;sollte;oft;Pausen;machen.
+v|«Man ___ kein Passwort weitergeben.»|sollte;sollten;solltest
+S|um … zu|Dice para qué usa algo.|«Ich benutze das Handy, um Musik zu hören.» (para escuchar música) El zu va justo delante del verbo.|Wozu benutzt du das Internet?
+e|Ich benutze die App,;um;Deutsch;zu;lernen.
+v|«Ich brauche Geld, um ein Buch ___.»|zu kaufen;kaufen zu;kaufe
+@t1
+S|Meiner Meinung nach…|Da su opinión.|«Meiner Meinung nach ist das gut.» (En mi opinión…) «Ich bin einverstanden.» (Estoy de acuerdo.)|Was denkst du über Hausaufgaben?
+p|meiner Meinung nach=en mi opinión;einverstanden=de acuerdo;der Vorteil=la ventaja;der Nachteil=la desventaja
+e|Meiner Meinung nach;ist;das;eine gute Idee.
+S|weil, dass|Da razones: el verbo va al final.|«Das ist gut, weil es Zeit spart.» (porque ahorra tiempo) «Ich glaube, dass du recht hast.» (que tienes razón)|«Ich finde es gut, weil es Spaß ___.» (machen)
+v|¿Qué frase está bien?|Ich denke, dass das wichtig ist.;Ich denke, dass das ist wichtig.;Ich denke, dass ist das wichtig.
+c|El móvil en clase: ¿ventaja o desventaja?|Vorteil:Man kann Wörter suchen.,Man kann die Eltern anrufen.;Nachteil:Es stört den Unterricht.,Man passt nicht auf.
+S|deshalb, trotzdem|Une ideas; después va directamente el verbo.|«Ich bin müde, deshalb gehe ich ins Bett.» (por eso) «Es regnet, trotzdem spiele ich draußen.» (sin embargo)|«Es ist kalt, ___ trage ich eine Jacke.»
+v|«Es ist kalt, ___ trage ich eine Jacke.»|deshalb;trotzdem;obwohl
+b|A: Ich finde Hausaufgaben unnötig. – B: Da bin ich nicht einverstanden, weil man viel lernt. (correcta) / Hausaufgaben sind am Montag blau. / Ich heiße Meinung.
+@t2
+S|Mannschaft, Tor, gewinnen|Nombra el deporte.|die Mannschaft el equipo, das Tor el gol, gewinnen ganar, verlieren perder, der Verein el club, üben practicar.|¿Cuál es el contrario de «gewinnen»?
+p|die Mannschaft=el equipo;gewinnen=ganar;verlieren=perder;der Verein=el club
+v|El contrario de «gewinnen»:|verlieren;üben;anfangen
+S|Zweimal pro Woche|Dice con qué frecuencia hace algo.|einmal = una vez, zweimal = dos veces, pro Woche = por semana, jeden Tag = cada día.|Wie oft machst du Sport?
+o|nie;einmal im Monat;zweimal pro Woche;jeden Tag
+e|Ich;trainiere;zweimal;pro Woche.
+S|Wir haben gewonnen!|Cuenta un partido e invita a alguien.|gewinnen → gewonnen, verlieren → verloren. «Meine Mannschaft hat gewonnen.» «Willst du mitmachen?» (¿Quieres participar?)|Cuenta un partido en dos frases.
+v|«Unsere Mannschaft hat 3:1 ___.»|gewonnen;gewinnen;gewinnt
+b|A: Wir spielen am Samstag Basketball. Willst du mitmachen? – B: Ja, gern! Um wie viel Uhr? (correcta) / Der Ball ist Samstag. / Ich bin ein Tor.
+@t3
+S|Fest, Umzug, Kostüm|Nombra una fiesta.|das Fest la fiesta, der Umzug el desfile, das Kostüm el disfraz, schmücken decorar, der Brauch la costumbre, das Geschenk el regalo.|En una fiesta, ¿qué es «der Umzug»?
+p|der Umzug=el desfile;das Kostüm=el disfraz;schmücken=decorar;das Geschenk=el regalo
+v|En Alemania, la corona de Adviento (Adventskranz) tiene…|cuatro velas;dos velas;siete velas
+S|In Köln feiert man Karneval|Habla de costumbres con man.|«In Köln feiert man Karneval.» (En Colonia se celebra el carnaval.) «Zu Weihnachten schmückt man den Baum.»|Was macht man zu Weihnachten in Spanien?
+e|In Köln;feiert;man;Karneval.
+c|¿Qué fiesta es?|Karneval:Kostüme,ein Umzug;Weihnachten:der Adventskranz,ein Tannenbaum
+S|Ähnlich wie, anders als|Compara dos fiestas.|«Das ist ähnlich wie bei uns.» (parecido a lo nuestro) «Das ist anders als in Spanien.» (diferente de España)|¿En qué se parece el carnaval de Colonia al de Cádiz?
+v|«Das Fest ist anders ___ in Spanien.»|als;wie;dass
+szovegertes|frases: «In Köln feiert man Karneval.» «Die Leute tragen bunte Kostüme.» «Beim Umzug wirft man Süßigkeiten.»; pregunta: «Was wirft man beim Umzug?»
+@t4
+S|Fahrkarte, Gleis, Abfahrt|Nombra lo necesario para viajar.|die Fahrkarte el billete, das Gleis la vía, die Abfahrt la salida, die Ankunft la llegada, das Gepäck el equipaje.|¿Qué significa «die Ankunft»?
+p|die Fahrkarte=el billete;das Gleis=la vía;die Abfahrt=la salida;die Ankunft=la llegada
+o|Guten Tag! Wohin möchten Sie?;Zwei Fahrkarten nach Berlin, bitte.;Das macht vierzig Euro.;Bitte schön. Von welchem Gleis fährt der Zug?
+S|Wann fährt der Zug ab?|Pregunta por el horario con verbos separables.|abfahren = salir, ankommen = llegar. «Wann fährt der Zug ab?» – «Um neun Uhr.» «Wann kommt er an?»|«Wann kommt der Zug in Wien ___?»
+e|Wann;fährt;der Zug;ab?
+v|«Wann kommt der Zug in Wien ___?»|an;auf;um
+S|Könnten Sie mir helfen?|Pide con cortesía.|«Könnten Sie mir bitte helfen?» (¿Podría ayudarme?) «Ich möchte ein Zimmer buchen.» (reservar una habitación) «Die Rechnung, bitte!»|Pide la cuenta en alemán.
+b|A: Was möchten Sie essen? – B: Ich möchte die Suppe, bitte. (correcta) / Ich bin eine Suppe. / Von Gleis drei.
+c|¿Dónde lo dices?|im Hotel:Ich möchte ein Zimmer.,Hier ist mein Pass.;am Bahnhof:Zwei Fahrkarten, bitte!,Von welchem Gleis?;im Restaurant:Die Speisekarte, bitte!,Die Rechnung, bitte!
+@t5
+S|Gut in Mathe|Dice en qué es bueno.|«Ich bin gut in Mathe, aber schlecht in Kunst.» schwierig = difícil, nützlich = útil, die Note = la nota, die Prüfung = el examen.|In welchem Fach bist du gut?
+e|Ich;bin;gut;in;Mathe.
+p|die Prüfung=el examen;die Note=la nota;schwierig=difícil;nützlich=útil
+S|Ich muss lernen|Habla de obligaciones con müssen.|ich muss, du musst, er/sie muss, wir müssen. «Ich muss für die Prüfung lernen.» El segundo verbo va al final.|«Du ___ mehr üben.»
+ragozas|ige: «müssen», filas: [[«ich»,«muss»],[«du»,«musst»],[«er / sie»,«muss»],[«wir»,«müssen»],[«ihr»,«müsst»]]
+v|«Wir ___ das Projekt bis Freitag machen.»|müssen;muss;musst
+S|Mein Lernplan|Hace un plan de estudio con werden.|«Am Montag werde ich die Wörter wiederholen. Am Donnerstag werde ich üben.» die Frist = la fecha límite.|Was wirst du diese Woche lernen?
+o|Zuerst lese ich meine Notizen.;Dann wiederhole ich die Wörter.;Danach mache ich Übungen.;Am Ende mache ich eine Pause.
+e|Morgen;werde;ich;die Wörter;wiederholen.
