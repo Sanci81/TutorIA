@@ -12287,64 +12287,58 @@
         kor();
     };
 
+    function dm1232Lepes(betuk, l, mutat) {
+        var h = '<div style="font-weight:900;margin-bottom:6px">Mit jelentenek a betűk?</div>';
+        betuk.forEach(function (b) { h += '<div style="display:flex;gap:9px;align-items:center;margin:5px 0"><span style="flex:none;width:30px;height:30px;border-radius:9px;background:' + b[3] + ';color:#fff;font-weight:900;font-size:1.1em;display:flex;align-items:center;justify-content:center">' + b[0] + '</span><span><b>' + b[1] + '</b> – ' + b[2] + '</span></div>'; });
+        return h + '<div style="font-weight:900;margin:10px 0 4px">Így számoljuk ki:</div><div><b>1.</b> Mit keresünk? ' + l[0].charAt(0).toUpperCase() + l[0].slice(1) + '.</div><div><b>2.</b> ' + l[1] + '</div><div><b>3.</b> ' + l[2] + '</div>' +
+            (l[3] ? '<div><b>4.</b> ' + l[3] + '<b>' + (mutat ? l[4] : '?') + '</b></div>' : '');
+    }
+
     /* ── MOZGÁS: ÚT, IDŐ, SEBESSÉG – Feladat-próba: „sebesseg” · csak HU (fizika/matek 7–8) ── */
     DM.sebesseg = function (f, D) {
-        var KOR = Math.max(3, Math.min(6, f.kor || 4)), i = 0, elsore = 0, hiba = 0, lep = '';
+        var KOR = Math.max(3, Math.min(6, f.kor || 4)), i = 0, elsore = 0, hiba = 0, lep = '', seg = [];
         /* 1230a: az úszó eddig aszfaltúton úszott, és az emojik háttal haladtak. Most a saját rajzaink mennek,
            arccal előre, mindegyik a maga pályáján (út, salak, medence, fű, ég). */
         var J = [['auto', 'Az autó', 'km', 'h', 'km/h', 180, 2], ['kerekparos', 'A kerékpáros', 'km', 'h', 'km/h', 45, 3], ['busz', 'A busz', 'km', 'h', 'km/h', 160, 2], ['futo', 'A futó', 'm', 's', 'm/s', 400, 80],
                  ['teknos', 'A teknős', 'm', 'perc', 'm/perc', 30, 6], ['repulo', 'A repülő', 'km', 'h', 'km/h', 1800, 2], ['uszo', 'Az úszóbajnok', 'm', 's', 'm/s', 100, 50]];
-        /* szélesség, magasság, a talpa hol áll, milyen pálya */
-        var KP = {auto: [63, 45, 86, 'ut'], busz: [78, 47, 87, 'ut'], kerekparos: [42, 57, 88, 'ut'], futo: [37, 56, 88, 'salak'], uszo: [82, 38, 92, 'viz'], teknos: [56, 35, 88, 'fu'], repulo: [84, 38, 77, 'eg']};
-        var RAJZOLT = {
-            teknos: '<path d="M4 27q-6 1 -7 5q5 1 9 -1Z" fill="#9CC76B" stroke="#3E5B2A" stroke-width="1.6"/><path d="M10 27l-2 8h9l1 -6M35 28l1 7h9l-1 -8" fill="#9CC76B" stroke="#3E5B2A" stroke-width="1.8" stroke-linejoin="round"/>' +
-                '<path d="M40 24c5 0 5 -6 6 -11c1 -6 12 -7 13 0c1 6 -4 8 -7 9c-2 4 -6 7 -11 7Z" fill="#A9D677" stroke="#3E5B2A" stroke-width="1.8"/><circle cx="53.500" cy="12" r="2.300" fill="#1E2A16"/><circle cx="54.300" cy="11.200" r=".8" fill="#fff"/><path d="M54 18q3 0 4 -2" stroke="#3E5B2A" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
-                '<path d="M2 28C2 10 14 1 25 1S46 10 46 28Q24 33 2 28Z" fill="#8A6A3C" stroke="#4A3418" stroke-width="2"/><path d="M17 11h15l5 9l-6 8H17l-6 -8ZM17 11l-5 -4M32 11l5 -4M11 20l-8 1M37 20l8 1M17 28l-1 3M31 28l1 3" fill="#B08A50" stroke="#4A3418" stroke-width="1.5" stroke-linejoin="round"/>',
-            repulo: '<path d="M10 16L2 1h11l12 13Z" fill="#E4572E" stroke="#7E2814" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15q-3 1 -2 4q8 11 30 11h32q18 -1 19 -7q0 -7 -20 -9H24Z" fill="#FDFEFF" stroke="#44566B" stroke-width="1.8" stroke-linejoin="round"/>' +
-                '<path d="M4 20q22 5 78 3q-2 6 -18 7H32Q12 29 4 20Z" fill="#2F7FD0"/><path d="M66 15.500q9 1 14 5h-13Z" fill="#8FD0F2" stroke="#44566B" stroke-width="1.2"/>' + [26, 33, 40, 47, 54].map(function (x) { return '<rect x="' + x + '" y="15.500" width="4" height="4.600" rx="1.600" fill="#6FB7E4" stroke="#44566B" stroke-width=".7"/>'; }).join('') +
-                '<path d="M48 23L28 37h9l25 -13Z" fill="#DDE6EE" stroke="#44566B" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 19L4 25h6l10 -5Z" fill="#DDE6EE" stroke="#44566B" stroke-width="1.3" stroke-linejoin="round"/>'};
+        /* 1232a: a képek a város 3D-s modelljeiből készültek (eszkozok/varos_teszt/matrica.py, osszerak.py).
+           háttér, kép, egy kocka szélessége és magassága, kockák száma, szélesség a rajzon, a talpa hol áll, hány méter egy teljes mozgás */
+        var KP = {auto: ['ut', 'auto', 420, 152, 1, 60, 90], busz: ['ut', 'busz', 640, 192, 1, 118, 92], kerekparos: ['ut2', 'bic', 234, 230, 7, 44, 91, 3], futo: ['stad', 'futo', 144, 230, 8, 31, 92, 5], uszo: ['usz', 'uszo', 489, 200, 8, 92, 95, 5], teknos: ['fu', 'teknos', 380, 173, 1, 66, 94], repulo: ['eg', 'repulo', 620, 198, 1, 112, 66]};
         var pp = D.kever(J).slice(0, KOR);
         D.html('<div class="allas" data-id="sor"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.1em;margin:4px 0 6px;line-height:1.45"></div>' +
             '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 320 128" style="width:min(420px,90vw);height:auto"></svg></div>' +
             '<div data-id="v" class="gombok" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px"></div>' +
             '<div style="text-align:center;margin-top:8px"><button type="button" data-id="seg" style="border:none;background:#EEF5FF;color:#2F5F9A;font-weight:800;border-radius:999px;padding:8px 16px;cursor:pointer">💡 Hogyan számoljam?</button></div>' +
             '<div data-id="lep" style="display:none;max-width:460px;margin:8px auto 0;padding:12px 14px;border-radius:14px;background:#F6F9FF;border:1px solid #D6E4F5;line-height:1.6"></div>');
-        D.$('seg').addEventListener('click', function () { var l = D.$('lep'); l.innerHTML = lep; l.style.display = 'block'; });
+        D.$('seg').addEventListener('click', function () { var l = D.$('lep'); l.innerHTML = dm1232Lepes([['s', 'út', 'milyen messzire jut', '#2F6FD1'], ['t', 'idő', 'mennyi ideig megy', '#8A5A00'], ['v', 'sebesség', 'mennyi utat tesz meg egységnyi idő alatt', '#1F7A4D']], seg, hiba > 1); l.style.display = 'block'; });
         var sv = D.$('sv');
         function palya(faj, s, t, us, ut, k) { sv.innerHTML = '';
-            var q, p = KP[faj], tip = p[3], id = 'dmsb' + D.rnd(1000, 999999);
-            D.defs(sv, '<clipPath id="' + id + 'c"><rect width="320" height="98" rx="14"/></clipPath><linearGradient id="' + id + 'e" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="' + (tip === 'eg' ? '#58A9E8' : '#A9DBF7') + '"/><stop offset="1" stop-color="#EAF7FD"/></linearGradient>' +
-                '<linearGradient id="' + id + 'v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8FDCF5"/><stop offset="1" stop-color="#2F9AD2"/></linearGradient><linearGradient id="' + id + 'f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9AD67B"/><stop offset="1" stop-color="#58A044"/></linearGradient>');
-            var g = D.el('g', {'clip-path': 'url(#' + id + 'c)'}, sv), r = '<rect width="320" height="98" fill="url(#' + id + 'e)"/>';
-            [[52, 24, 1], [262, 32, .8]].concat(tip === 'eg' ? [[150, 66, 1.1], [40, 76, .7], [292, 74, .9]] : []).forEach(function (f) { r += '<g transform="translate(' + f[0] + ' ' + f[1] + ') scale(' + f[2] + ')" fill="#fff" opacity=".92"><ellipse rx="22" ry="7"/><circle cx="-8" cy="-5" r="8"/><circle cx="5" cy="-8" r="10"/></g>'; });
-            if (tip === 'eg') { r += '<path d="M0 84Q80 72 160 82T320 78V98H0Z" fill="#A9D79A"/><rect y="86" width="320" height="12" fill="#8CC57A"/><rect y="89" width="104" height="7" fill="#59636E"/><rect x="216" y="89" width="104" height="7" fill="#59636E"/><path d="M6 92.500H98M222 92.500H314" stroke="#fff" stroke-width="1.300" stroke-dasharray="9 7"/>'; }
-            else if (tip === 'viz') { r += '<rect y="34" width="320" height="12" fill="#EADFC8"/><path d="M0 40H320" stroke="#CDBB98" stroke-width="1"/><rect y="46" width="320" height="52" fill="url(#' + id + 'v)"/>';
-                for (q = 0; q < 27; q++) { r += '<ellipse cx="' + (6 + q * 12) + '" cy="51" rx="5" ry="2.600" fill="' + (q % 3 ? '#fff' : '#E4433A') + '"/>'; }
-                r += '<path d="M10 66q10 -5 20 0t20 0M90 74q10 -5 20 0t20 0M190 64q10 -5 20 0t20 0M250 78q10 -5 20 0t20 0" stroke="#fff" stroke-width="2" opacity=".55" fill="none" stroke-linecap="round"/>'; }
-            else { r += '<path d="M0 62Q50 42 118 56T240 48T320 54V98H0Z" fill="#BFE5B2"/><path d="M0 68Q80 54 170 64T320 60V98H0Z" fill="#9BD18C"/>';
-                if (tip === 'ut') { r += '<rect y="68" width="320" height="30" fill="#59636E"/><path d="M0 70H320M0 96H320" stroke="#E8ECEF" stroke-width="1.6"/>'; for (q = 0; q < 11; q++) { r += '<rect x="' + (4 + q * 30) + '" y="82" width="16" height="2.600" rx="1.300" fill="#fff"/>'; } }
-                if (tip === 'salak') { r += '<rect y="66" width="320" height="32" fill="#C9583B"/><path d="M0 68H320M0 82H320M0 96H320" stroke="#fff" stroke-width="1.800" opacity=".9"/>'; }
-                if (tip === 'fu') { r += '<rect y="66" width="320" height="32" fill="url(#' + id + 'f)"/>'; for (q = 0; q < 16; q++) { r += '<path d="M' + (8 + q * 20) + ' ' + (92 + q % 3 * 2) + 'l-3 -7M' + (8 + q * 20) + ' ' + (92 + q % 3 * 2) + 'v-9M' + (8 + q * 20) + ' ' + (92 + q % 3 * 2) + 'l3 -7" stroke="#3F8636" stroke-width="1.400" stroke-linecap="round"/>'; } } }
-            g.innerHTML = r;
+            var q, p = KP[faj], id = 'dmsb' + D.rnd(1000, 999999), ut0 = '/static/feladat/kep/', w = p[5], h = w * p[3] / p[2];
+            D.defs(sv, '<clipPath id="' + id + 'c"><rect width="320" height="98" rx="14"/></clipPath><radialGradient id="' + id + 'a"><stop offset="0" stop-color="#101820" stop-opacity=".55"/><stop offset="1" stop-color="#101820" stop-opacity="0"/></radialGradient>');
+            var g = D.el('g', {'clip-path': 'url(#' + id + 'c)'}, sv); D.el('image', {width: 320, height: 98.2, preserveAspectRatio: 'none'}, g).setAttribute('href', ut0 + 's_' + p[0] + '.webp?v=1232');
             D.el('path', {d: 'M20 103H300', stroke: '#7A8794', 'stroke-width': 2, 'stroke-linecap': 'round'}, sv);
             for (q = 0; q <= 4; q++) { D.el('path', {d: 'M' + (20 + q * 70) + ' 99v8', stroke: '#7A8794', 'stroke-width': 2}, sv); }
-            D.txt(20, 122, '0', {'font-size': 13, fill: '#4A5560'}, sv); D.txt(312, 122, k === 's' ? '? ' + us : s + ' ' + us, {'font-size': 14, fill: '#2F6FD1', 'text-anchor': 'end'}, sv);
-            D.el('rect', {x: 112, y: 5, width: 96, height: 23, rx: 11.5, fill: '#fff', opacity: .93}, sv); D.txt(160, 22, k === 't' ? '⏱ ? ' + ut : '⏱ ' + t + ' ' + ut, {'font-size': 14.5, fill: '#33404C'}, sv);
-            var jm = D.el('g', {}, g), y0 = p[2] - p[1];
-            if (RAJZOLT[faj]) { jm.innerHTML = RAJZOLT[faj]; } else { var kp = D.el('image', {width: p[0], height: p[1]}, jm); kp.setAttribute('href', '/static/feladat/kep/' + faj + '.webp?v=1230'); }
-            /* a repülő: nekifut, felszáll, vízszintesen repül, leszáll; az orra közben fel-le billen */
-            function fel(e) { var a = Math.max(0, Math.min(1, (e - .10) / .30)), b = Math.max(0, Math.min(1, (.92 - e) / .30)); a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); return Math.min(a, b); }
-            function tesz(e) { var ug = faj === 'futo' ? -Math.abs(Math.sin(e * 24)) * 3.5 : faj === 'uszo' ? Math.sin(e * 18) * 1.2 : faj === 'repulo' ? 14 - 27 * fel(e) : faj === 'teknos' ? -Math.abs(Math.sin(e * 16)) * .9 : 0;
-                jm.setAttribute('transform', 'translate(' + (6 + e * (308 - p[0])).toFixed(1) + ',' + (y0 + ug).toFixed(1) + ')' + (faj === 'repulo' ? ' rotate(' + (-(fel(Math.min(1, e + .02)) - fel(Math.max(0, e - .02))) * 62).toFixed(1) + ' ' + p[0] / 2 + ' ' + p[1] / 2 + ')' : '')); }
-            tesz(0); D.tween(faj === 'teknos' ? 2600 : faj === 'repulo' ? 3200 : 1700, tesz); }
+            D.txt(20, 122, '0', {'font-size': 13, fill: '#4A5560'}, sv); D.txt(312, 122, 's = ' + (k === 's' ? '?' : s) + ' ' + us, {'font-size': 14, fill: '#2F6FD1', 'text-anchor': 'end'}, sv);
+            D.el('rect', {x: 104, y: 5, width: 112, height: 23, rx: 11.5, fill: '#fff', opacity: .93}, sv); D.txt(160, 22, '⏱ t = ' + (k === 't' ? '?' : t) + ' ' + ut, {'font-size': 14.5, fill: '#33404C'}, sv);
+            var jm = D.el('g', {}, g); if (faj !== 'repulo' && faj !== 'uszo') { D.el('ellipse', {cx: w / 2, cy: h - 1.2, rx: w * .50, ry: faj === 'futo' ? 2.2 : 3, fill: 'url(#' + id + 'a)'}, jm); }
+            if (faj === 'uszo') { D.el('path', {d: 'M-34 ' + (h * .60) + 'q17 -4 34 0M-26 ' + (h * .74) + 'q14 -3 30 0M4 ' + (h * .84) + 'q30 -4 62 0', stroke: '#fff', 'stroke-width': 1.5, opacity: .6, fill: 'none', 'stroke-linecap': 'round'}, jm); }
+            /* a mozgás képkockái egy lapon vannak egymás mellett: mindig csak egy látszik */
+            var ab = D.el('svg', {width: w, height: h, viewBox: '0 0 ' + p[2] + ' ' + p[3]}, jm); ab.style.overflow = 'hidden'; var kp = D.el('image', {width: p[2] * p[4], height: p[3]}, ab); kp.setAttribute('href', ut0 + 'sm_' + p[1] + '.webp?v=1232');
+            function tesz(e) { var y = p[6] - h, dol = 0; if (p[4] > 1) { kp.setAttribute('x', -p[2] * (Math.floor(e * p[7] * p[4]) % p[4])); }
+                if (faj === 'repulo') { y += 10 - 14 * e + 1.5 * Math.sin(e * 9); dol = -3; } if (faj === 'uszo') { y += Math.sin(e * 18) * .8; } if (faj === 'teknos') { y -= Math.abs(Math.sin(e * 16)) * .7; dol = Math.sin(e * 16) * .8; } if (faj === 'auto' || faj === 'busz') { y += Math.sin(e * 40) * .18; }
+                jm.setAttribute('transform', 'translate(' + (4 + e * (312 - w)).toFixed(1) + ',' + y.toFixed(1) + ')' + (dol ? ' rotate(' + dol.toFixed(2) + ' ' + (w / 2).toFixed(1) + ' ' + (h / 2).toFixed(1) + ')' : '')); }
+            tesz(0); D.tween({teknos: 4200, uszo: 3600, futo: 3000, kerekparos: 2600, busz: 2600, repulo: 3200}[faj] || 2200, tesz); }
         function kor() { hiba = 0; D.$('lep').style.display = 'none'; var x = pp[i], s = x[5], t = x[6], v = s / t, k = ['v', 's', 't'][i % 3], jo, op, mit;
             D.$('sor').textContent = (i + 1) + '/' + KOR + ' · Út, idő, sebesség'; palya(x[0], s, t, x[2], x[3], k);
             if (k === 'v') { jo = v; mit = x[1] + ' ' + t + ' ' + x[3] + ' alatt ' + s + ' ' + x[2] + ' utat tesz meg. Mekkora az (átlag)sebessége?'; op = [v, s * t, v * 2, v + (v >= 20 ? 10 : 2)];
-                lep = 'Sebesség = út ÷ idő: <b>v = s ÷ t</b>.<br>' + s + ' ' + x[2] + ' ÷ ' + t + ' ' + x[3] + ' = <b>' + v + ' ' + x[4] + '</b>.'; }
-            else if (k === 's') { jo = s; mit = x[1] + ' ' + v + ' ' + x[4] + ' sebességgel halad, ' + t + ' ' + x[3] + ' hosszan. Mekkora utat tesz meg?'; op = [s, v + t, v, s * 2];
-                lep = 'Út = sebesség · idő: <b>s = v · t</b>.<br>' + v + ' · ' + t + ' = <b>' + s + ' ' + x[2] + '</b>.'; }
+                lep = 'Sebesség = út ÷ idő: <b>v = s ÷ t</b>.<br>' + s + ' ' + x[2] + ' ÷ ' + t + ' ' + x[3] + ' = <b>' + v + ' ' + x[4] + '</b>.';
+                seg = ['a <b>sebességet</b> (v)', 'Tudjuk: út: <b>s = ' + s + ' ' + x[2] + '</b>, idő: <b>t = ' + t + ' ' + x[3] + '</b>.', 'A sebesség megmutatja, mennyi utat tesz meg <b>1 ' + x[3] + '</b> alatt, ezért az utat elosztjuk az idővel: <b>v = s ÷ t</b>.', s + ' ÷ ' + t + ' = ', v + ' ' + x[4]]; }
+            else if (k === 's') { jo = s; mit = x[1] + ' ' + v + ' ' + x[4] + ' sebességgel halad. Mekkora utat tesz meg ' + t + ' ' + x[3] + ' alatt?'; op = [s, v + t, v, s * 2];
+                lep = 'Út = sebesség · idő: <b>s = v · t</b>.<br>' + v + ' · ' + t + ' = <b>' + s + ' ' + x[2] + '</b>.';
+                seg = ['az <b>utat</b> (s)', 'Tudjuk: sebesség: <b>v = ' + v + ' ' + x[4] + '</b>, idő: <b>t = ' + t + ' ' + x[3] + '</b>.', '1 ' + x[3] + ' alatt ' + v + ' ' + x[2] + ' utat tesz meg, ' + t + ' ' + x[3] + ' alatt ennek a ' + t + '-szorosát: <b>s = v · t</b>.'.replace('2-szorosát', '2-szeresét').replace('50-szorosát', '50-szeresét'), v + ' · ' + t + ' = ', s + ' ' + x[2]]; }
             else { jo = t; mit = x[1] + ' ' + v + ' ' + x[4] + ' sebességgel halad. Mennyi idő alatt tesz meg ' + s + ' ' + x[2] + ' utat?'; op = [t, s * v, t + 1, Math.max(1, t - 1)];
-                lep = 'Idő = út ÷ sebesség: <b>t = s ÷ v</b>.<br>' + s + ' ÷ ' + v + ' = <b>' + t + ' ' + x[3] + '</b>.'; }
+                lep = 'Idő = út ÷ sebesség: <b>t = s ÷ v</b>.<br>' + s + ' ÷ ' + v + ' = <b>' + t + ' ' + x[3] + '</b>.';
+                seg = ['az <b>időt</b> (t)', 'Tudjuk: út: <b>s = ' + s + ' ' + x[2] + '</b>, sebesség: <b>v = ' + v + ' ' + x[4] + '</b>.', 'Azt keressük, hányszor van meg a teljes útban az az út, amit 1 ' + x[3] + ' alatt tesz meg: <b>t = s ÷ v</b>.', s + ' ÷ ' + v + ' = ', t + ' ' + x[3]]; }
             var egys = k === 'v' ? ' ' + x[4] : k === 's' ? ' ' + x[2] : ' ' + x[3];
             D.$('kerd').innerHTML = mit;
             dm359Gombok(D, 'v', op.map(function (o) { return o + egys; }), jo + egys, function () { if (!hiba) { elsore++; } D.jelez(true, 'Igen! ' + lep.replace(/<br>/g, ' ')); i++;
@@ -12355,37 +12349,32 @@
 
     /* ── SŰRŰSÉG – Feladat-próba: „suruseg” · csak HU (fizika 7–8, természettudomány 6) ── */
     DM.suruseg = function (f, D) {
-        var KOR = Math.max(3, Math.min(6, f.kor || 4)), i = 0, elsore = 0, hiba = 0, lep = '';
-        var A = [['fa (fenyő)', '#C8A06A', 0.5], ['jég', '#CFEFFF', 0.9], ['parafa', '#B9875A', 0.25], ['alumínium', '#C9CED6', 2.7], ['vas', '#7D858F', 7.8], ['réz', '#C8794A', 8.9], ['ólom', '#6E7480', 11.3], ['viasz', '#F3E3A8', 0.9], ['kő (gránit)', '#9C9A96', 2.7]];
+        var KOR = Math.max(3, Math.min(6, f.kor || 4)), i = 0, elsore = 0, hiba = 0, lep = '', seg = [];
+        /* anyag, a kocka neve, sűrűség, hányadik kép a d_kocka.webp lapon (a képek 3D-s anyagmodellek, eszkozok/varos_teszt/suru.py) */
+        var A = [['fenyőfa', 'fenyőfa kocka', 0.5, 0], ['jég', 'jégkocka', 0.9, 1], ['parafa', 'parafa kocka', 0.25, 2], ['alumínium', 'alumíniumkocka', 2.7, 3], ['vas', 'vaskocka', 7.8, 4], ['réz', 'rézkocka', 8.9, 5], ['ólom', 'ólomkocka', 11.3, 6], ['viasz', 'viaszkocka', 0.9, 7], ['gránit', 'gránitkocka', 2.7, 8]];
         var pp = D.kever(A).slice(0, KOR);
         D.html('<div class="allas" data-id="sor"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.1em;margin:4px 0 6px;line-height:1.45"></div>' +
             '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 -36 320 224" style="width:min(380px,92vw);height:auto"></svg></div>' +
             '<div data-id="v" class="gombok" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px"></div>' +
             '<div style="text-align:center;margin-top:8px"><button type="button" data-id="seg" style="border:none;background:#EEF5FF;color:#2F5F9A;font-weight:800;border-radius:999px;padding:8px 16px;cursor:pointer">💡 Hogyan számoljam?</button></div>' +
             '<div data-id="lep" style="display:none;max-width:460px;margin:8px auto 0;padding:12px 14px;border-radius:14px;background:#F6F9FF;border:1px solid #D6E4F5;line-height:1.6"></div>');
-        D.$('seg').addEventListener('click', function () { var l = D.$('lep'); l.innerHTML = lep; l.style.display = 'block'; });
+        D.$('seg').addEventListener('click', function () { var l = D.$('lep'); l.innerHTML = dm1232Lepes([['m', 'tömeg', 'hány gramm (g); ezt mutatja a mérleg', '#1F5E2E'], ['V', 'térfogat', 'mekkora helyet foglal el (cm³)', '#2F6FD1'], ['ρ', 'sűrűség', 'hány gramm 1 cm³ belőle (g/cm³). Ez a görög „ró” betű, nem p!', '#A04A12']], seg, hiba > 1); l.style.display = 'block'; });
         var sv = D.$('sv'), kocka = null, vizG = null, felirat = null, id = 'dmsu' + D.rnd(1000, 999999), VF = 82;   /* VF: a víz felszíne */
-        /* az anyag felülete: faerezet, parafaszemcse, jégrepedés, fémfény, gránitpetty */
-        function felulet(nev) { var r = '', q, x, y, mag = 7, vel = function () { mag = (mag * 16807) % 2147483647; return mag / 2147483647; };
-            if (/^fa/.test(nev)) { for (q = 0; q < 6; q++) { r += '<path d="M46 ' + (77 + q * 8) + 'q12 ' + (q % 2 ? -5 : 5) + ' 25 0t25 0" stroke="#8E6A3A" stroke-width="1.500" fill="none" opacity=".65"/>'; } r += '<ellipse cx="78" cy="97" rx="7" ry="3.500" fill="none" stroke="#7A5830" stroke-width="1.500"/><ellipse cx="78" cy="97" rx="3" ry="1.400" fill="#7A5830"/>'; }
-            else if (nev === 'jég') { r += '<path d="M52 78l14 12l-4 13l16 9M66 90l14 -7l10 8" stroke="#fff" stroke-width="1.800" fill="none" opacity=".95"/><path d="M50 76v34" stroke="#fff" stroke-width="3.500" opacity=".7" stroke-linecap="round"/>'; for (q = 0; q < 8; q++) { r += '<circle cx="' + (52 + vel() * 40).toFixed(1) + '" cy="' + (78 + vel() * 38).toFixed(1) + '" r="' + (.8 + vel() * 1.4).toFixed(1) + '" fill="#fff" opacity=".8"/>'; } }
-            else if (nev === 'parafa' || /^kő/.test(nev)) { for (q = 0; q < 46; q++) { x = 48 + vel() * 46; y = 74 + vel() * 44; r += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (.7 + vel() * 1.5).toFixed(1) + '" fill="' + (nev === 'parafa' ? (q % 3 ? '#8A5F38' : '#D7AE82') : (q % 3 ? '#5F5E5C' : '#D9D6D0')) + '" opacity=".75"/>'; } }
-            else if (nev === 'viasz') { r += '<path d="M50 77h30" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/>'; }
-            else { r += '<path d="M52 116L84 74h9L61 116Z" fill="#fff" opacity=".30"/><path d="M70 116L95 83v7L76 116Z" fill="#fff" opacity=".18"/>'; }
-            return r; }
-        function rajz(a, m, V, mutM) { while (sv.firstChild) { sv.removeChild(sv.firstChild); }
-            D.defs(sv, '<linearGradient id="' + id + 'v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9BDCF8" stop-opacity=".40"/><stop offset="1" stop-color="#3E9FDB" stop-opacity=".52"/></linearGradient><linearGradient id="' + id + 'm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E3E9EE"/><stop offset="1" stop-color="#A3AFBA"/></linearGradient><linearGradient id="' + id + 'u" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><clipPath id="' + id + 'c"><path d="M203 40V157q0 9 9 9h77q9 0 9 -9V40Z"/></clipPath>');
-            D.el('ellipse', {cx: 71, cy: 168, rx: 60, ry: 6, fill: '#22313F', opacity: .12}, sv); D.el('ellipse', {cx: 250, cy: 171, rx: 60, ry: 6, fill: '#22313F', opacity: .12}, sv);
-            D.el('rect', {x: 28, y: 128, width: 88, height: 38, rx: 9, fill: 'url(#' + id + 'm)', stroke: '#74818D', 'stroke-width': 1.5}, sv); D.el('rect', {x: 60, y: 122, width: 24, height: 8, fill: '#8D99A6'}, sv); D.el('rect', {x: 14, y: 119, width: 116, height: 7, rx: 3.5, fill: '#F2F5F7', stroke: '#74818D', 'stroke-width': 1.5}, sv);
-            D.el('rect', {x: 42, y: 137, width: 60, height: 20, rx: 4, fill: '#DDF1DD', stroke: '#7FA889', 'stroke-width': 1.2}, sv); D.txt(72, 152, mutM ? m + ' g' : '? g', {'font-size': 13, fill: '#1F5E2E'}, sv);
-            felirat = D.txt(76, 50, 'V = ' + V + ' cm³', {'font-size': 13, fill: '#2F6FD1'}, sv);
-            /* pohár: hátsó perem, benne a kocka, előtte a víz, legelöl az üveg */
-            D.el('ellipse', {cx: 250.5, cy: 40, rx: 48, ry: 6, fill: '#F3FAFE', stroke: '#9DB9CF', 'stroke-width': 2}, sv); D.el('ellipse', {cx: 250.5, cy: VF, rx: 47.500, ry: 5.500, fill: '#BDE8FA', opacity: .95}, sv);
-            kocka = D.el('g', {}, sv); D.el('path', {d: 'M46 72l10 -10h50l-10 10Z', fill: a[1], stroke: '#4A535E', 'stroke-width': 1.4, 'stroke-linejoin': 'round'}, kocka); D.el('path', {d: 'M46 72l10 -10h50l-10 10Z', fill: '#fff', opacity: .32}, kocka); D.el('path', {d: 'M96 72l10 -10v46l-10 11Z', fill: a[1], stroke: '#4A535E', 'stroke-width': 1.4, 'stroke-linejoin': 'round'}, kocka); D.el('path', {d: 'M96 72l10 -10v46l-10 11Z', fill: '#1B2630', opacity: .22}, kocka); D.el('rect', {x: 46, y: 72, width: 50, height: 47, fill: a[1], stroke: '#4A535E', 'stroke-width': 1.4}, kocka); var fg = D.el('g', {}, kocka); fg.innerHTML = felulet(a[0]);
+        function rajz(a, m, V, mutM) { while (sv.firstChild) { sv.removeChild(sv.firstChild); } var ut0 = '/static/feladat/kep/';
+            function kep(n, x, y, w, h, hova) { var k = D.el('image', {x: x, y: y, width: w, height: h, preserveAspectRatio: 'none'}, hova || sv); k.setAttribute('href', ut0 + n + '.webp?v=1232'); return k; }
+            D.defs(sv, '<linearGradient id="' + id + 'v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8FD8F6" stop-opacity=".16"/><stop offset="1" stop-color="#2F93D2" stop-opacity=".26"/></linearGradient><linearGradient id="' + id + 'h" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E4EEF6"/><stop offset="1" stop-color="#F6FAFD"/></linearGradient><linearGradient id="' + id + 'p" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D9C7AC"/><stop offset="1" stop-color="#EFE3CF"/></linearGradient><radialGradient id="' + id + 'a"><stop offset="0" stop-color="#2A1F10" stop-opacity=".45"/><stop offset="1" stop-color="#2A1F10" stop-opacity="0"/></radialGradient><clipPath id="' + id + 'k"><rect x="0" y="-36" width="320" height="224" rx="14"/></clipPath><clipPath id="' + id + 'c"><path d="M205.500 40V156q0 7 45 7.500q45 -.5 45 -7.500V40Z"/></clipPath>');
+            var hg = D.el('g', {'clip-path': 'url(#' + id + 'k)'}, sv); D.el('rect', {x: 0, y: -36, width: 320, height: 180, fill: 'url(#' + id + 'h)'}, hg); D.el('rect', {x: 0, y: 140, width: 320, height: 48, fill: 'url(#' + id + 'p)'}, hg);
+            D.el('ellipse', {cx: 72, cy: 158, rx: 66, ry: 8, fill: 'url(#' + id + 'a)'}, sv); D.el('ellipse', {cx: 251, cy: 166, rx: 60, ry: 8, fill: 'url(#' + id + 'a)'}, sv);
+            kep('d_merleg', 13, 100, 118, 59.5); D.txt(67.3, 147.4, mutM ? 'm = ' + m + ' g' : 'm = ? g', {'font-size': 11, fill: '#173D1F'}, sv);
+            felirat = D.txt(76, 44, 'V = ' + V + ' cm³', {'font-size': 13, fill: '#2F6FD1'}, sv);
+            /* pohár: hátul a víz teteje, benne a kocka, előtte a víz, legelöl az üveg */
+            D.el('ellipse', {cx: 250.5, cy: VF, rx: 45, ry: 6, fill: '#BDE8FA', opacity: .95}, sv);
+            D.el('path', {d: 'M205.500 ' + VF + 'V156q0 7 45 7.500q45 -.5 45 -7.500V' + VF + 'q0 6 -45 6t-45 -6Z', fill: '#79C3EA', opacity: .62}, sv);
+            kocka = D.el('g', {}, sv); var ks = D.el('svg', {x: 41.3, y: 55.8, width: 69.4, height: 69.4, viewBox: (a[3] * 180) + ' 0 180 180'}, kocka); ks.style.overflow = 'hidden'; kep('d_kocka', 0, 0, 1620, 180, ks);
             vizG = D.el('g', {'clip-path': 'url(#' + id + 'c)'}, sv); D.el('path', {d: '', fill: 'url(#' + id + 'v)'}, vizG); viz(0, 0);
-            D.el('path', {d: 'M202 40V157q0 10 10 10h77q10 0 10 -10V40', fill: 'none', stroke: '#8FB0C8', 'stroke-width': 3, 'stroke-linecap': 'round'}, sv); D.el('path', {d: 'M205 46V154q0 9 8 9h75q8 0 8 -9V46Z', fill: 'url(#' + id + 'u)', opacity: .55, 'pointer-events': 'none'}, sv);
-            for (var q = 0; q < 4; q++) { D.el('path', {d: 'M299 ' + (62 + q * 26) + 'h-9', stroke: '#6E93AD', 'stroke-width': 1.6}, sv); }
-            D.txt(250, 184, '💧 víz: 1 g/cm³', {'font-size': 12.5, fill: '#1F7FC4'}, sv); }
+            kep('d_pohar', 202, 30, 97, 140).setAttribute('pointer-events', 'none');
+            for (var q = 0; q < 4; q++) { D.el('path', {d: 'M294 ' + (62 + q * 26) + 'h-9', stroke: '#4F7C9B', 'stroke-width': 1.4}, sv); }
+            D.txt(250, 183, '💧 víz: ρ = 1 g/cm³', {'font-size': 12, fill: '#155F98'}, sv); }
         function viz(h, em) { var p = 'M200 ' + (VF - em), x; for (x = 200; x <= 302; x += 6) { p += 'L' + x + ' ' + (VF - em + h * Math.sin((x - 200) * .185 + h * 1.7) * Math.exp(-Math.abs(x - 251) / 60)).toFixed(1); } vizG.firstChild.setAttribute('d', p + 'V170H200Z'); }
         /* felemelkedik a mérlegről, a pohár fölé megy, beleesik; úszásnál annyira merül el, amennyit a sűrűsége mond */
         function bedob(uszik, rho) { var g = kocka, SK = .82, csepp = [], bub = []; if (!g) { return; } felirat.style.display = 'none';
@@ -12403,12 +12392,13 @@
         function kor() { hiba = 0; D.$('lep').style.display = 'none'; var a = pp[i], V = [10, 20, 40, 50, 100][D.rnd(0, 4)], m = Math.round(a[2] * V * 10) / 10, k = i % 3, jo, op, mit, rho = a[2];
             D.$('sor').textContent = (i + 1) + '/' + KOR + ' · Sűrűség';
             function fmt(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
-            if (k === 0) { rajz(a, fmt(m), V, true); jo = fmt(rho) + ' g/cm³'; mit = 'Egy ' + a[0] + ' test tömege ' + fmt(m) + ' g, térfogata ' + V + ' cm³. Mekkora a sűrűsége?';
-                op = [jo, fmt(V / m) + ' g/cm³', fmt(m * V) + ' g/cm³', fmt(rho * 10) + ' g/cm³']; lep = 'Sűrűség = tömeg ÷ térfogat: <b>ρ = m ÷ V</b>.<br>' + fmt(m) + ' g ÷ ' + V + ' cm³ = <b>' + jo + '</b>.'; }
-            else if (k === 1) { rajz(a, fmt(m), V, false); jo = fmt(m) + ' g'; mit = D.Az(a[0]) + ' ' + a[0] + ' sűrűsége ' + fmt(rho) + ' g/cm³. Mekkora a tömege, ha a térfogata ' + V + ' cm³?';
-                op = [jo, fmt(V / rho) + ' g', fmt(rho + V) + ' g', fmt(m * 10) + ' g']; lep = 'Tömeg = sűrűség · térfogat: <b>m = ρ · V</b>.<br>' + fmt(rho) + ' · ' + V + ' = <b>' + jo + '</b>.'; }
+            if (k === 0) { rajz(a, fmt(m), V, true); jo = fmt(rho) + ' g/cm³'; mit = 'Egy ' + a[1] + ' tömege ' + fmt(m) + ' g, térfogata ' + V + ' cm³. Mekkora a sűrűsége?';
+                op = [jo, fmt(V / m) + ' g/cm³', fmt(m * V) + ' g/cm³', fmt(rho * 10) + ' g/cm³']; lep = 'Sűrűség = tömeg ÷ térfogat: <b>ρ = m ÷ V</b>.<br>' + fmt(m) + ' g ÷ ' + V + ' cm³ = <b>' + jo + '</b>. Vagyis 1 cm³ ' + a[0] + ' tömege ' + fmt(rho) + ' g.'; seg = ['a <b>sűrűséget</b> (ρ)', 'Tudjuk: tömeg: <b>m = ' + fmt(m) + ' g</b>, térfogat: <b>V = ' + V + ' cm³</b>.', V + ' cm³ tömege összesen ' + fmt(m) + ' g. Hogy 1 cm³ tömegét megkapjuk, a tömeget elosztjuk a térfogattal: <b>ρ = m ÷ V</b>.', fmt(m) + ' ÷ ' + V + ' = ', jo]; }
+            else if (k === 1) { rajz(a, fmt(m), V, false); jo = fmt(m) + ' g'; mit = D.Az(a[0]) + ' ' + a[0] + ' sűrűsége ' + fmt(rho) + ' g/cm³. Mekkora a tömege ennek a kockának, ha a térfogata ' + V + ' cm³?';
+                op = [jo, fmt(V / rho) + ' g', fmt(rho + V) + ' g', fmt(m * 10) + ' g']; lep = 'Tömeg = sűrűség · térfogat: <b>m = ρ · V</b>.<br>' + fmt(rho) + ' · ' + V + ' = <b>' + jo + '</b>.'; seg = ['a <b>tömeget</b> (m)', 'Tudjuk: sűrűség: <b>ρ = ' + fmt(rho) + ' g/cm³</b>, térfogat: <b>V = ' + V + ' cm³</b>.', '1 cm³ tömege ' + fmt(rho) + ' g, és ' + V + ' ilyen cm³ van benne, ezért szorzunk: <b>m = ρ · V</b>.', fmt(rho) + ' · ' + V + ' = ', jo]; }
             else { rajz(a, fmt(m), V, true); var uszik = rho < 1; mit = D.Az(a[0]) + ' ' + a[0] + ' sűrűsége ' + fmt(rho) + ' g/cm³. Ha vízbe tesszük, úszik vagy elmerül?';
                 lep = 'Ami <b>kisebb sűrűségű</b> a víznél (1 g/cm³), az úszik; ami nagyobb, az elmerül. A súlya nem számít – egy nagy fatörzs is úszik, egy kis vasszög elmerül.';
+                seg = ['azt, hogy <b>úszik-e</b>', 'Tudjuk: a kocka sűrűsége: <b>ρ = ' + fmt(rho) + ' g/cm³</b>, a víz sűrűsége: <b>1 g/cm³</b>.', 'Összehasonlítjuk a kettőt: ha a test sűrűsége <b>kisebb</b>, mint a vízé, úszik; ha <b>nagyobb</b>, elmerül. Nem az számít, hogy nehéz-e: egy nagy fatörzs is úszik, egy kis vasszög elmerül.'];
                 D.$('kerd').innerHTML = mit; var v = D.$('v'); v.innerHTML = '';
                 [['🛟 Úszik', true], ['⚓ Elmerül', false]].forEach(function (o) { var b = D.gomb(o[0], '', function () {
                     if (o[1] === uszik) { Array.prototype.forEach.call(v.children, function (c) { c.disabled = true; }); b.style.background = '#DDF3E6'; bedob(uszik, rho); if (!hiba) { elsore++; }
@@ -12417,7 +12407,7 @@
                     b.style.cssText += ';padding:10px 16px;border-radius:12px;border:2px solid #d8dee6;background:#fff;font-size:1.1em;font-weight:800;cursor:pointer'; v.appendChild(b); }); return; }
             D.$('kerd').innerHTML = mit;
             dm359Gombok(D, 'v', op, jo, function () { if (!hiba) { elsore++; } D.jelez(true, 'Igen! ' + lep.replace(/<br>/g, ' ')); i++;
-                setTimeout(function () { if (i < KOR) { D.torol(); kor(); return; } dm359Vege(D, elsore, KOR, 'A sűrűséges feladatokból'); }, 3000); },
+                setTimeout(function () { if (i < KOR) { D.torol(); kor(); return; } dm359Vege(D, elsore, KOR, 'A sűrűséges feladatokból'); }, 4800); },
                 function () { hiba++; D.jelez(false, 'Még nem. Nézd meg a „💡 Hogyan számoljam?” gombot!'); }); }
         kor();
     };

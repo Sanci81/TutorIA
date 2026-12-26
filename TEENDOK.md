@@ -3056,8 +3056,25 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - INTERAKTÍV FELADATOK PONTOS SZÁMA: 188 féle (12-26-án megszámolva).
 - ÚJ: `feltolt_proba.bat`: dupla kattintás = feltöltés a próbára (parancsok beírása nélkül).
 
+### 2026-12-26 éjjel – 1232a (Sándor 20:27-es, 20:34-es és 21:21-es kérése; KÉSZ 2026-12-26, Sándor még nem nézte meg; HU + ES, ahol nincs más írva)
+- [x] KÉSZ Buszmegálló neve: nem „Otthon”, hanem igazi utcanév (Virág / Olajfa / Nap utca; ES: Calle de las Flores / del Olivo / del Sol)
+- [x] KÉSZ Teraszok, éttermek, kávézó, reptéri büfé, grillezők: megemelik a poharat, isznak, villával esznek, beszélgetnek, lazán ülnek
+- [x] KÉSZ Pálmák valódi, repedezett kéreggel; virágok levelenként, szirmonként
+- [x] KÉSZ Homokra lépés: a víztől 2 méterre megáll, lábnyomok maradnak; „🌴 Vissza a sétányra” gomb
+- [x] KÉSZ Vásárlás minden boltban: pénz kézből kézbe, zacskó, hátizsák le–nyit–berak–vissza; helyben evésnél tálca, asztal, evés
+- [x] KÉSZ Ruhabolt: a kép színe = a név színe
+- [x] KÉSZ Csúszda: létra, leülés, valódi csúszás; az üres hinta áll
+- [x] KÉSZ Elsőbbségadás: tábla + az aszfalton EGY nagy háromszög (12 helyen)
+- [x] KÉSZ Érkezés: talp a lépcsőfokon, bőrönd emelése a szalagról, fogantyú kihúzása, taxinál a szülő adja oda, előre járó emberek; este érkezve este marad végig
+- [x] KÉSZ Napozóágyon ülők lábfeje a homokon van (eddig belesüllyedt); a homokozóban ülő gyerekek félig el voltak süllyedve
+- [x] KÉSZ Uszoda: igazi, gyorsúszó emberek (eddig hasáb volt egy karral)
+- [x] KÉSZ Evésnél egy tányér a gyerek széke alatt, a padlón jelent meg
+- [x] KÉSZ „suruseg” (csak HU): fotószerű mérleg, pohár, 9 anyag; betűk magyarázata (m, V, ρ), lépések; a végeredményt a súgó csak két hiba után mutatja
+- [x] KÉSZ „sebesseg” (csak HU): a város 3D-s járművei, futó, úszó, teknős, repülő igazi háttérrel, mozgó lábbal-karral; betűk magyarázata (s, t, v), lépések
+- Eszközök: eszkozok/varos_teszt/ → suru.py (Blender, ingyen), matrica.py, matrica2.py, hatter.py, hatter2.py, osszerak.py (feladatképek), kereg.py, novenykep.py (kéreg, virág), vas.py, bevkep.py, szalag.py, ev.py (fotós ellenőrzők)
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1231e
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232a
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3119,3 +3136,12 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 60. [ ] Pálmák a járdán: facsésze a tövüknél
 61. [ ] Repülő belseje a bevezetőben: a plafonnál nem látszik ki a táj
 62. [ ] Feladat-próba (HU): suruseg, sebesseg
+63. [ ] Bármelyik bolt: vegyél valamit → pénz, zacskó, hátizsák (HU és ES)
+64. [ ] Cukrászda vagy étterem: fagyi, pizza → leül és eszik; nézd a többi vendéget is
+65. [ ] Strand: koppints a homokra → lábnyomok; napozóágyon ülők lába; pálmák kérge
+66. [ ] Játszótér: csúszda, üres hinta, homokozó
+67. [ ] Uszoda: az úszók
+68. [ ] Ruhabolt: színek a képeken
+69. [ ] Kereszteződés: egy nagy háromszög + tábla; buszmegálló neve az otthon közelében
+70. [ ] Bevezető este, taxival: lépcső, bőrönd, taxis, végig este marad
+71. [ ] Feladat-próba (HU): suruseg, sebesseg → „💡 Hogyan számoljam?” is
