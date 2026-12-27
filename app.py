@@ -4178,6 +4178,8 @@ VAROS_ARAK: dict[str, int] = {
     "noveny": 12, "kep": 18, "szonyeg": 25, "akvarium": 40, "labda": 15,
     # közlekedés (Sándor, 12-22: a busz se legyen ingyen, de olcsóbb a taxinál)
     "busz": 2, "taxi": 8,
+    # várjegy: a trónterem ingyenes, a további három terem egész napra (Sándor, 12-27)
+    "varjegy": 2,
 }
 
 

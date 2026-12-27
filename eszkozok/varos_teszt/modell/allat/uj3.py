@@ -11,19 +11,23 @@ def talp(m, x, z, c, d, k=1.0, karom=True):  # mancs négy ujjal, karommal
     for i, dx in enumerate((-.024, -.009, .009, .024)):
         zz = z + (.058 if abs(dx) > .01 else .070) * k; m.e((x + dx * k, .022 * k, zz), (.0105 * k, .018 * k, .020 * k), c, .005 * k, True)
         if karom: m.lanc([(x + dx * k, .022 * k, zz + .014 * k), (x + dx * k, .008 * k, zz + .028 * k)], [.0040 * k, .0014 * k], d, .002 * k, True)
-def kutyafele(nev, c, w, d, sotet, labc, farokveg, farok=1.0, orr=1.0, ful=1.0, bunda=1.0, db=9500):
+def kutyafele(nev, c, w, d, sotet, labc, farokveg, farok=1.0, orr=1.0, ful=1.0, bunda=1.0, db=9500, lelogo=False):
     m = M((-.24, .24), (-.02, 1.14), (-1.02, 1.02), .0076); e, r, la = m.e, m.r, m.lanc
     e((0, .635, .14), (.128 * bunda, .170, .29), c); e((0, .625, -.18), (.112 * bunda, .138, .28), c, .10); e((0, .640, -.42), (.116, .142, .16), c, .08); e((0, .590, .37), (.105, .165, .11), c, .08); e((0, .732, -.06), (.098, .072, .44), sotet, .05); e((0, .800, .440), (.080, .090, .120), sotet, .05); e((0, .530, -.05), (.070, .050, .30), w, .05)
     la([(0, .680, .38), (0, .800, .50), (0, .880, .60)], [.128 * bunda, .108 * bunda, .080], c, .08); e((0, .740, .505), (.070, .110, .060), w, .05)
     e((0, .915, .635), (.074, .068, .088), c, .04); e((.044, .880, .655), (.044, .050, .058), c, .03, True); e((.046, .850, .665), (.036, .036, .048), w, .02, True); e((0, .957, .690), (.040, .022, .045), c, .025)
     L = .130 * orr; r((0, .893, .710), (0, .866, .715 + L), .0460, .0300, c, .028); e((.018, .852, .735 + L * .45), (.025, .024, .055 * orr), w, .014, True); e((0, .830, .755 + L * .15), (.029, .017, .062 * orr), w, .014); e((0, .874, .722 + L), (.0190, .0155, .0150), d, .005)
     szem(m, (.0420, .9180, .7130), .0118, c, (.55, .08, .83), .006)
-    fm = .055 + .060 * ful; la([(.050, .950, .600), (.062, .960 + fm * .55, .594), (.074, .960 + fm, .592)], [.036 * ful, .024 * ful, .004], c, .008, True); m.r((.058, .972, .622 + .004 * ful), (.071, .960 + fm * .84, .608), .021 * ful, .005, '#4a3a34' if nev == 'farkas' else '#2a1f1a', .004, True, True); e((.057, .985, .606), (.020 * ful, .026 * ful, .010), '#6a5548', .004, True)
+    if lelogo:  # lelógó, puha fül (kutya)
+        la([(.040, .958, .600), (.080, .955, .598), (.103, .915, .606), (.106, .862, .620), (.096, .818, .630)], [.026, .030, .033, .031, .014], sotet, .010, True)
+    else:
+        fm = .055 + .060 * ful; la([(.050, .950, .600), (.062, .960 + fm * .55, .594), (.074, .960 + fm, .592)], [.036 * ful, .024 * ful, .004], c, .008, True); m.r((.058, .972, .622 + .004 * ful), (.071, .960 + fm * .84, .608), .021 * ful, .005, '#4a3a34' if nev == 'farkas' else '#2a1f1a', .004, True, True); e((.057, .985, .606), (.020 * ful, .026 * ful, .010), '#6a5548', .004, True)
     la([(.078, .600, .335), (.088, .405, .300), (.087, .205, .335), (.087, .065, .335)], [.072, .043, .0275, .0260], c, .04, True); la([(.087, .230, .333), (.087, .065, .335)], [.0290, .0275], labc, .012, True); talp(m, .087, .335, labc, d)
     la([(.078, .580, -.425), (.092, .400, -.330), (.088, .225, -.500), (.088, .065, -.455)], [.092, .053, .0270, .0255], c, .04, True); la([(.088, .220, -.498), (.088, .065, -.455)], [.0282, .0270], labc, .012, True); talp(m, .088, -.455, labc, d)
     f = farok; la([(0, .690, -.540), (0, .600, -.660), (0, .450, -.750), (0, .300, -.800)], [.036, .052 * f, .062 * f, .040 * f], c, .04); e((0, .262, -.812), (.034 * f, .062 * f, .034 * f), farokveg, .02)
     zz = .722 + L; ARC[nev] = dict(szem=[.0420, .9180, .7130, .0118], gaze=[.55, .08, .83], ir='#a86a1c' if nev == 'farkas' else '#8a4a14', pu=0, szaj=[[zz - .004, .850], [zz - .060, .842], [.735, .858]], sv=.0028, lyuk=[[.0085, .8725, zz + .0190, .0042]], orr=[0, .8760, zz + .0100, .0235, .0190, .0230], orrsz='#120e0c'); KI[nev] = m.kesz(db, nev)
 def farkas(): kutyafele('farkas', '#8d8a84', '#e4ded2', '#1a1614', '#4e4c4b', '#b5aea2', '#3a3837', 1.0, 1.05, 1.0, 1.06)
+def eb(): kutyafele('eb', '#dcab66', '#f2dfb8', '#1a1412', '#cf9850', '#e8c48a', '#f3dcae', 1.05, 1.02, 1.0, 1.04, 6500, True)  # a családi kutya
 def roka(): kutyafele('roka', '#cf6a28', '#f6efe2', '#17120f', '#c05f22', '#2a1f1a', '#f8f3ea', 1.55, 1.08, 1.40, .90)
 def szarvas(nev='szarvas', agancs=True):
     m = M((-.40, .40), (-.02, 2.24 if agancs else 1.62), (-.74, 1.06), .0098); e, r, la = m.e, m.r, m.lanc; c, w, d, a = '#a8683a', '#ecd9b8', '#231a15', '#9a7a52'
@@ -133,7 +137,7 @@ def gorilla():
         Q = P.copy(); y = P[:, 1]; v = np.exp(-((y - .56) / .15) ** 2); Q[:, 0] *= 1 + .34 * v; Q[:, 2] *= 1 + .16 * v; t = np.clip((y - .84) / .12, 0, 1) * np.clip((.10 - P[:, 2]) / .12, 0, 1); Q[:, 1] += t * .045; h = np.clip((.36 - y) / .3, 0, 1); Q[:, 0] *= 1 + .12 * h; return Q
     atir('csimpanz', 'gorilla', {'#2f2723': '#232226', '#b98d6e': '#4e4344', '#8d6650': '#2f2a2c', '#8a6248': '#2c2729'}, al, [('#8f9194', lambda x, y, z, s: (z < -.045) & (y > .34) & (y < .62) & (x < .17))], dict(ir='#4a2a14'))
 if __name__ == '__main__':
-    t0 = time.time(); F = dict(farkas=farkas, roka=roka, szarvas=szarvas, szarvastehen=szarvastehen, lama=lama, lamabarna=lamabarna, boleny=boleny, kapibara=kapibara, koala=koala, ara=ara, arakek=arakek, tukan=tukan, foka=foka, jegesmedve=jegesmedve, panda=panda, leopard=leopard, parduc=parduc, gorilla=gorilla)
+    t0 = time.time(); F = dict(eb=eb, farkas=farkas, roka=roka, szarvas=szarvas, szarvastehen=szarvastehen, lama=lama, lamabarna=lamabarna, boleny=boleny, kapibara=kapibara, koala=koala, ara=ara, arakek=arakek, tukan=tukan, foka=foka, jegesmedve=jegesmedve, panda=panda, leopard=leopard, parduc=parduc, gorilla=gorilla)
     for n in (sys.argv[1:] or list(F)):
         F[n]()
         if n in ARC: KI[n]['arc'] = ARC[n]

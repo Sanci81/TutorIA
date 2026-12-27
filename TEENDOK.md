@@ -3121,8 +3121,33 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] KÉSŐBB: a kirakatos kis boltokba be lehessen menni (ha Sándor kéri)
 - [ ] KÉSŐBB: további állatfajok (cél 60–80, most 32)
 
+### 2026-12-27 éjjel – 1232f (Sándor 22:10-es hibalistája, 15 képpel; KÉSZ 2026-12-27, Sándor még nem nézte meg; HU + ES)
+- [x] KÉSZ (12-27) Az utcai robot új hibát talált: aki ajtón lépett ki, a földből „emelkedett ki” (Vár, Múzeum) vagy 40 cm-t lebegett (Kisbolt), a Vár lépcsőjén pedig 20 cm-rel a kő fölött járt. Javítva.
+- [ ] Ellenőrizendő (később): az Állatkert belsejében a robot 69 kis helyen (kb. 25 cm-es kocka) jelez tárgyon átmenést; nincs még megnézve, hogy valódi-e.
+- [ ] Indulás előtt (12-27, Sándor kérdése az AI-ellenességről): a reklám elején ne az „AI” legyen, hanem hogy a gyerek érti az anyagot és a szülő látja; azt, hogy AI tanít, mindig nyíltan írjuk ki; az első 5–10 család mondja meg, fizetnének-e.
+- [x] Repülő: leszálláskor sötét a kabin, csak a lépcsőnél kapcsolják fel; piros/zöld szárnyfény, fehér villanók, piros forgófény, leszállófények
+- [x] Taxi és kocsi be-/kiszállás: a küszöb fölött emeli át a lábát, a kocsi a szegélytől rendes távolságra áll meg, a járdára fellép; a szülő a bőröndöt megemeli a szegélynél
+- [x] Járókelők az ajtón mennek be és jönnek ki (eddig a fal előtt eltűntek); a gyerek otthonába idegen nem megy
+- [x] Kutya: új, mozgó családi kutya (odafut, csóválja a farkát, szaglászik, lefekszik); az utcai kutyák pórázon, igazi lábbal járnak, a zebrán sem tűnnek el
+- [x] Hazaérkezés: kabát a fogasra (ha hideg van), táska le, leül a padra, cipő le, papucs; a „Tovább” gombbal átugorható
+- [x] „Az egész sziget”: azonnal ott van a kép, este is látszik, névvel jelölve a repülőtér és a városok
+- [x] Sofőr: arc, haj, fül, nyak, biztonsági öv, férfi és nő; este is látszik
+- [x] Emberek este: az arcok és ruhák nem feketék; simább fordulás
+- [x] Fa, pálma, lámpaoszlop: a gyerek és a járókelők kikerülik, a kamera nem áll mögéjük (mérés: 0 átmenés)
+- [x] Szupermarket és Óriáskosár: az üveg mögött valódi bolt; villogó pöttyök javítva; hátul raktár, rámpa, teherautó, raktáros; este világító táblák
+- [x] Kisfurgon csak a pékségnél pakol, zárás után csukott ajtóval; a Kisbolt furgonja csukva áll
+- [x] Kirakatok (12 bolt) újrarajzolva, este megvilágítva; Játékbolt új játékokkal
+- [x] Állatkert kapuja: kétszárnyú vaskapu, nyitáskor kitárva, záráskor becsukva
+- [x] Strandbódék: nádtető, csempés pult, árus, valódi kínálat, füzérfény; záráskor redőny (10–22 óra)
+- [x] Kerítés minden családi háznál, a sarokházaknál oldalt és hátul is
+- [x] Piros lámpánál nem rángatózik; a padot megkerüli; fagyi után a padnál marad
+- [x] Vár: 9–21 óráig van nyitva; három új terem (lovagterem, várkonyha, toronyszoba), 9 tudnivalóval; várjegy 2 érme, egész napra (app.py: varjegy)
+- [x] Ellenőrző robot bővítve: robot_fak.py, robot_zebra_pad.py, robot_ajto.py (az eddigi robot ezeket a hibákat nem kereste)
+- [x] Kérdés: az admin oldalon csak a saját családja látszik → a kód minden családot listáz; valószínűleg a próba külön adatbázisa miatt; Sándor a tutoriacademia.com/admin oldalon ellenőrzi – [ ] VÁLASZRA VÁR
+- [ ] KÉSŐBB: a járókelők lábán, kezén további finomítás; a kirakatos kis boltokba be lehessen menni
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232e
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232f
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3130,7 +3155,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 6. [ ] Óriáskosár és szupermarket kívül-belül, a nagy parkoló
 7. [ ] Erőmű belül
 8. [ ] Lábak a földön: állatkert, óváros, járdaszélek
-9. [ ] Állatkert este 8 után: csukott kapu, ZÁRVA tábla
+9. [ ] Állatkert este 8 után: becsukott vaskapu, ZÁRVA tábla (1232f: új kapu)
 10. [ ] Csónakpad a mólón, ladik nélkül
 11. [ ] Esti lefekvés: paplan
 12. [ ] „Itt vagyok” jelre koppintás
@@ -3209,8 +3234,15 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 85. [ ] Új reklámfilm: varos_reklam7 (magyar és spanyol)
 86. [ ] Játszótér → hintázom; terasz: rendes leülés
 87. [ ] Gyerek hozzáadása / szerkesztése: a mező neve „Becenév” (spanyolul „Apodo”), alatta a magyarázat
-88. [ ] Autók az utcán közelről: ablakon át ülések, sofőr; kisautó és szedán is
-89. [ ] Belvárosi házak földszintje: boltok névvel és áruval; este is („🕐 Idő” gomb, 21 óra)
+88. [x] 12-27 megnézte (a sofőr gyenge volt → 1232f) Autók az utcán közelről: ablakon át ülések, sofőr; kisautó és szedán is
+89. [x] 12-27 megnézte (kevés részlet → 1232f) Belvárosi házak földszintje: boltok névvel és áruval; este is („🕐 Idő” gomb, 21 óra)
 90. [ ] Óváros: kis cégérek a házak sarkán; belváros: kávézóasztalok a járdán, erkélyek
 91. [ ] Állatkert: egyenesen végig a középső úton, az „Erdők és hegyek” kapun át → 14 új faj
-92. [ ] Strandbódék vagy Cukrászda: vegyél fagyit → leül egy padra és megeszi
+92. [x] 12-27 megnézte (felállás után a bódénál termett → 1232f) Strandbódék vagy Cukrászda: vegyél fagyit → leül egy padra és megeszi
+93. [ ] 1232f: Repülős bevezető újra, este: sötét kabin, villogó szárnyfények, a lépcsőnél gyullad fel; taxi be- és kiszállás, bőrönd a szegélynél
+94. [ ] 1232f: Otthon: kabát, táska, cipő le a padon; a kutya mozog
+95. [ ] 1232f: próbamenü → „Az egész sziget” (nappal és este): felirat a repülőtérnél
+96. [ ] 1232f: Szupermarket elölről este is, hátul jobb oldalt a teherautó (8–21:30 között)
+97. [ ] 1232f: Játékbolt kirakata közelről; strandbódék 22 óra előtt és után
+98. [ ] 1232f: Vár (9–21): két oldalajtó jobbra, egy balra; várjegy 2 érme, három terem
+99. [ ] 1232f: pálmák mellett séta, piros lámpa, pad hátulról, fagyi utáni felállás, kerítések
