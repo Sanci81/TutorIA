@@ -31,7 +31,7 @@ def rep(im):
     d=d.resize(im.size,Image.LANCZOS); o=Image.alpha_composite(im,d); o.putalpha(al); return o
 def viz(im):
     a=np.asarray(im).astype(np.float32).copy(); y=np.arange(im.height)[:,None]+3*np.sin(np.arange(im.width)[None]*.045); k=np.clip((y-118)/8,0,1)[...,None]; a[...,:3]=a[...,:3]*(1-.6*k)+np.array([72,176,206])*.6*k; a[...,3:]*=1-.72*k*np.clip(.6+(y[...,None]-118)/90,0,1.35); return Image.fromarray(np.clip(a,0,255).astype(np.uint8),'RGBA')
-egy('m_auto_3.png','sm_auto.webp',420); egy('m_busz_0.png','sm_busz.webp',640); egy('m_teknos.png','sm_teknos.webp',380); egy('m_repulo.png','sm_repulo.webp',620,rep)
+egy('m_auto_3.png','sm_auto.webp',420); egy('m_busz_0.png','sm_busz.webp',640); lap([f'm_teknos_{i}.png' for i in range(8)],'sm_teknos.webp',160); egy('m_repulo.png','sm_repulo.webp',620,rep)
 lap([f'm_bic_{i}.png' for i in range(7)],'sm_bic.webp',230); lap([f'm_futo_{i}.png' for i in range(8)],'sm_futo.webp',230); lap([f'm_uszo_{i}.png' for i in range(8)],'sm_uszo.webp',200,viz)
 B='/tmp/w/bl/'
 L=Image.new('RGBA',(9*180,180))
@@ -41,3 +41,4 @@ for n in('merleg','pohar'):
     im=Image.open(B+n+'.png'); b=vag(im,2); im=im.crop(b); im=im.resize((im.width*2//3,im.height*2//3),Image.LANCZOS); im.save(O+f'd_{n}.webp',quality=86,method=6); print(n,im.size,b)
 os.system(f'ls -la {O}s_* {O}sm_* {O}d_* | awk "{{print \\$5,\\$9}}" | sed "s#{O}##" | tr "\\n" " "')
 o=Image.open(O+'sm_repulo.webp'); w=Image.new('RGB',(1300,520),(120,180,230)); w.paste(o,(0,0),o); o=Image.open(O+'sm_uszo.webp').convert('RGBA'); w.paste(Image.new('RGB',(1300,200),(79,180,208)),(0,240)); w.paste(o,(0,240),o); w.save('z.jpg')
+# 1232b: a teknős lép (tek.py képei)

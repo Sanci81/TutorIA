@@ -3073,8 +3073,29 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] KÉSZ „sebesseg” (csak HU): a város 3D-s járművei, futó, úszó, teknős, repülő igazi háttérrel, mozgó lábbal-karral; betűk magyarázata (s, t, v), lépések
 - Eszközök: eszkozok/varos_teszt/ → suru.py (Blender, ingyen), matrica.py, matrica2.py, hatter.py, hatter2.py, osszerak.py (feladatképek), kereg.py, novenykep.py (kéreg, virág), vas.py, bevkep.py, szalag.py, ev.py (fotós ellenőrzők)
 
+### 2026-12-27 hajnalban – 1232b (Sándor 12-26 23:05-ös kérése, 10 képpel; KÉSZ 2026-12-27, Sándor még nem nézte meg; HU + ES)
+- [x] KÉSZ Kamera minden belső térben: nem megy falba és bútorba, a gyerek mindig látszik; 31 terem körbeforgatva, gépen és telefonon
+- [x] KÉSZ Boltajtó: mindenhol a saját belső látszik a nyitott ajtóban (ajto_kep.js); pékség: igazi téglakemence
+- [x] KÉSZ Vásárlás: zöld „🧺 Vásárlás / Comprar” tábla az eladó fölött és „Vásárolok” gomb lent; a gyerek nem mehet a pult mögé; a pénzt a pultra teszi, az eladó felveszi; egyetlen füles papírzacskó, a kezében viszi haza; nem integet a semminek
+- [x] KÉSZ Bevezető: „Kivel utazol” keret nélkül; kijárat a nyitott ajtó közepén; taxiba ülés és kiszállás megmutatva; oszlop a taxi ablakai között; hazaérkezéskor mindketten bemennek, és csak bent jön a „lefekszel?” kérdés
+- [x] KÉSZ Zebra: a várók helyet választanak és állnak, átkeléskor jobbra tartanak
+- [x] KÉSZ „sebesseg” (csak HU): a teknős lép, nem csúszik; az állatkerti teknős is lép
+- [x] KÉSZ A nap rejtélye: minden nap más tantárgy, évfolyam szerint (HU 1–8.: 13 terület, ES 1–6.: 9 terület), 21 eset. Összesen 7500 különböző feladat a HU, 6100 az ES oldalon; ebből kb. 1600 (HU) és 1200 (ES) nem számolós. Nem a leckékből másolt; a két oldal külön készült. Szerveren semmit nem tárol, a böngészőben jegyzi meg, mi volt már
+- [x] KÉSZ Automata hibakereső (eszkozok/varos_teszt/hibakereso.py): amit talált és javítva: az állatkertben be lehetett sétálni a hátsó kifutókba (tigris, medve); a gyerek belesüllyedt a zeneiskola, a templom, a mozi és az erőmű emelvényébe; erőműben két ember 16 cm-t süllyedt; állatkerti sétálók a virágágyásból indultak; bokor nőtt át egy padon
+- [x] KÉSZ Reklámfilm (reklamfilm/varos_reklam5_hu.mp4, _es.mp4) átnézve: a felsorolt hibák egyike sincs benne (nincs benne fizetés, taxi, forgó kamera); új felvétel nem kell. A gyerekarcok benne még a korábbiak
+- [ ] A hibakeresőket (hibakereso.py, utcakereso.py) minden kiadás előtt futtatni (Claude)
+- [x] KÉSZ 2026-12-27: a rejtély kis tábláinak bővítése (rajz, ének, angol)
+
+### 2026-12-27 éjjel – 1232c (Sándor 01:10-es kérése: mind a négy fejlesztés; KÉSZ 2026-12-27, Sándor még nem nézte meg; HU + ES)
+- [x] KÉSZ Automata hibakereső az utcára (eszkozok/varos_teszt/utcakereso.py: emberek, járművek; lebeg.py: kihelyezett tárgyak). Javítva: csoportban, zebránál és ajtóknál egymásba lógó emberek (egy mérésben 254 mp átfedésből 17 mp lett); ajtón egyszerre egy ember lép ki; az autójához sétáló ember nem lebeg az úttest fölött; három ösvény házon, illetve bódén ment át, ezek kikerültek
+- [x] KÉSZ Padra üléskor a gyerek leveszi a hátizsákját, és maga mellé teszi (eddig átlógott a támlán)
+- [x] KÉSZ A nap rejtélye: minden táblázat soronként átnézve; kétértelmű vagy pontatlan elemek javítva (kb. 25), a számolósak újraszámolva: 56 000 próba, 0 hiba (rejt3.js)
+- [x] KÉSZ Több rejtélykérdés: rajz, ének, felsős angol (HU 7–8., ES 5–6.). Nem számolós kérdésből most 1325 (HU) és 968 (ES) külön kérdés van a táblákban
+- [x] KÉSZ Új reklámfilm: reklamfilm/varos_reklam6_hu.mp4 és _es.mp4 (71 mp, 1080×1350): új gyerekarcok, új „nyomozni” rész a rejtély valódi ablakával; saját hang, költség nélkül
+- [ ] Marad: néhány ember egy pillanatra még összeérhet nagy tömegben
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232a
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232c
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3144,4 +3165,11 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 68. [ ] Ruhabolt: színek a képeken
 69. [ ] Kereszteződés: egy nagy háromszög + tábla; buszmegálló neve az otthon közelében
 70. [ ] Bevezető este, taxival: lépcső, bőrönd, taxis, végig este marad
-71. [ ] Feladat-próba (HU): suruseg, sebesseg → „💡 Hogyan számoljam?” is
+71. [ ] Feladat-próba (HU): sebesseg → lép-e a teknős (suruseg: Sándor szerint rendben, KÉSZ 2026-12-26)
+72. [ ] Pékség: belépés, kamera forgatása, zöld „Vásárlás” tábla, fizetés, zacskó a kézben hazáig
+73. [ ] „✈️ Repülős bevezető újra” → taxival: kijárat, beülés, kiszállás, hazaérkezés
+74. [ ] Feladataim → 🔎 A nap rejtélye: magyar és spanyol gyerekkel is
+75. [ ] Zebra: a várók nem topognak
+76. [ ] Állatkert: a kifutókba nem lehet besétálni
+77. [ ] Új reklámfilm megnézése (magyar és spanyol): varos_reklam6
+78. [ ] Leülés padra: a hátizsák mellé kerül

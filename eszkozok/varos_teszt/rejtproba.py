@@ -5,7 +5,7 @@ from PIL import Image
 import io, stub
 srv = stub.indit(8931); im = []
 SZAM = """()=>{const P=VAROS.rejtely.proba,ki=[],baj=[];for(let n=0;n<400;n++){const f=P.szamos();const o=[f.jo,...f.rossz];if(new Set(o.map(String)).size!==3||o.some(x=>x===undefined||Number.isNaN(x)))baj.push(['opciok',f.szov,o]);
- const m=f.szov.match(/white-space:nowrap">(.*?)<\\/b>/)[1].replace(' = ?','').replace(' → ?','');let e=m.replace(/−/g,'-').replace(/[·×]/g,'*').replace('²','**2').replace('³','**3'),v;
+ if(!f.szov.includes('white-space:nowrap')){if(n<30)ki.push(f.szov.replace(/<[^>]*>/g,'')+' → '+o.join(' / '));continue;} const m=f.szov.match(/white-space:nowrap">(.*?)<\\/b>/)[1].replace(' = ?','').replace(' → ?','');let e=m.replace(/−/g,'-').replace(/[·×]/g,'*').replace('²','**2').replace('³','**3'),v;
  let q;if(q=e.match(/^(\\d+)\\/(\\d+) (?:része ennek:|de) (\\d+)/))v=q[3]*q[1]/q[2];else if(q=e.match(/(\\d+)% ebből: (\\d+)/))v=q[1]*q[2]/100;else if(q=e.match(/el (\\d+) % de (\\d+)/))v=q[1]*q[2]/100;else if(q=e.match(/^(\\d)x \\+ (\\d+) = (\\d+)/))v=(q[3]-q[2])/q[1];else if(q=e.match(/(\\d+) (?:és|y) (\\d+)\\. /))v=Math.sqrt(q[1]**2+q[2]**2);else v=eval(e.replace(/^-(\\d+)/,'(-$1)'));
  if(v!==f.jo)baj.push([m,v,f.jo]);if(n<6)ki.push(m+' → '+o.join(' / ')+'  || '+f.s)}
  for(let n=0;n<200;n++){const f=P.ido(),q=f.szov.match(/(\\d+):(\\d+).*?(\\d+) (?:perc|minutos)/),m=+q[1]*60+ +q[2]+ +q[3];if(`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`!==f.jo||new Set([f.jo,...f.rossz]).size!==3)baj.push([f.szov,f.jo]);if(n<2)ki.push(f.szov+' → '+f.jo+' || '+f.s)}

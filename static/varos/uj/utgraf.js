@@ -197,6 +197,8 @@
       if (hu) { hu.forEach((a, i) => el(a, hu[(i + 1) % hu.length])); p.ku.forEach(k => { const c = gyuru(sz(p.h[k])); vonal(c, hu[k], N[c], p.h[k]); }); }
       p.be.forEach(b => { let e = b.n; for (let i = 1; i < b.P.length - 1; i++) { const m = uj(b.P[i]); el(e, m); e = m; } const v = hu ? hu[b.h] : gyuru(sz(b.P[b.P.length - 2])); el(e, v); });
       for (let i = 0; i < 12; i++) gyuru(-Math.PI + (i + .5) / 12 * Math.PI * 2); gy.sort((a, b) => a.a - b.a); gy.forEach((q, i) => el(q.n, gy[(i + 1) % gy.length].n)); }); } }
+    // 1232c: a hibakereső szerint ez a három ösvényszakasz házon vagy bódén menne át: arra ne vezessen út
+    { const N = walk.nodes, ROSSZ = [[594.5, 568.71], [411.41, 557.71], [293.05, 206.28]]; walk.links = walk.links.filter(l => { if (l.type !== 'park' && l.type !== 'sikator') return true; const a = N[l.a], b = N[l.b], L = dist(a, b) || .01; return !ROSSZ.some(q => { const t = Math.max(0, Math.min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L / L)); return Math.hypot(a[0] + (b[0] - a[0]) * t - q[0], a[1] + (b[1] - a[1]) * t - q[1]) < .15; }); }); }
     const zebras = walk.links.filter(k => k.type === 'zebra').map(k => [walk.nodes[k.a], walk.nodes[k.b]]);
     const buildings = FEL.epuletek.map(b => ({emo: b.emo, nev: b.nev, p: b.p.slice(), targy: b.targy, node: b.pont, rot: b.rot})); buildings.forEach(b => { if (b.nev === 'Templom') { b.p[0] -= .5; b.p[1] -= 2.6; } }); // a tornya ne lógjon a mellette vezető sikátorba
     // gyalogos összefüggőség

@@ -12303,7 +12303,7 @@
                  ['teknos', 'A teknős', 'm', 'perc', 'm/perc', 30, 6], ['repulo', 'A repülő', 'km', 'h', 'km/h', 1800, 2], ['uszo', 'Az úszóbajnok', 'm', 's', 'm/s', 100, 50]];
         /* 1232a: a képek a város 3D-s modelljeiből készültek (eszkozok/varos_teszt/matrica.py, osszerak.py).
            háttér, kép, egy kocka szélessége és magassága, kockák száma, szélesség a rajzon, a talpa hol áll, hány méter egy teljes mozgás */
-        var KP = {auto: ['ut', 'auto', 420, 152, 1, 60, 90], busz: ['ut', 'busz', 640, 192, 1, 118, 92], kerekparos: ['ut2', 'bic', 234, 230, 7, 44, 91, 3], futo: ['stad', 'futo', 144, 230, 8, 31, 92, 5], uszo: ['usz', 'uszo', 489, 200, 8, 92, 95, 5], teknos: ['fu', 'teknos', 380, 173, 1, 66, 94], repulo: ['eg', 'repulo', 620, 198, 1, 112, 66]};
+        var KP = {auto: ['ut', 'auto', 420, 152, 1, 60, 90], busz: ['ut', 'busz', 640, 192, 1, 118, 92], kerekparos: ['ut2', 'bic', 234, 230, 7, 44, 91, 3], futo: ['stad', 'futo', 144, 230, 8, 31, 92, 5], uszo: ['usz', 'uszo', 489, 200, 8, 92, 95, 5], teknos: ['fu', 'teknos', 366, 160, 8, 66, 94, 12], repulo: ['eg', 'repulo', 620, 198, 1, 112, 66]};
         var pp = D.kever(J).slice(0, KOR);
         D.html('<div class="allas" data-id="sor"></div><div data-id="kerd" style="text-align:center;font-weight:900;font-size:1.1em;margin:4px 0 6px;line-height:1.45"></div>' +
             '<div style="display:flex;justify-content:center"><svg data-id="sv" viewBox="0 0 320 128" style="width:min(420px,90vw);height:auto"></svg></div>' +
@@ -12323,11 +12323,11 @@
             var jm = D.el('g', {}, g); if (faj !== 'repulo' && faj !== 'uszo') { D.el('ellipse', {cx: w / 2, cy: h - 1.2, rx: w * .50, ry: faj === 'futo' ? 2.2 : 3, fill: 'url(#' + id + 'a)'}, jm); }
             if (faj === 'uszo') { D.el('path', {d: 'M-34 ' + (h * .60) + 'q17 -4 34 0M-26 ' + (h * .74) + 'q14 -3 30 0M4 ' + (h * .84) + 'q30 -4 62 0', stroke: '#fff', 'stroke-width': 1.5, opacity: .6, fill: 'none', 'stroke-linecap': 'round'}, jm); }
             /* a mozgás képkockái egy lapon vannak egymás mellett: mindig csak egy látszik */
-            var ab = D.el('svg', {width: w, height: h, viewBox: '0 0 ' + p[2] + ' ' + p[3]}, jm); ab.style.overflow = 'hidden'; var kp = D.el('image', {width: p[2] * p[4], height: p[3]}, ab); kp.setAttribute('href', ut0 + 'sm_' + p[1] + '.webp?v=1232');
+            var ab = D.el('svg', {width: w, height: h, viewBox: '0 0 ' + p[2] + ' ' + p[3]}, jm); ab.style.overflow = 'hidden'; var kp = D.el('image', {width: p[2] * p[4], height: p[3]}, ab); kp.setAttribute('href', ut0 + 'sm_' + p[1] + '.webp?v=1232b');
             function tesz(e) { var y = p[6] - h, dol = 0; if (p[4] > 1) { kp.setAttribute('x', -p[2] * (Math.floor(e * p[7] * p[4]) % p[4])); }
-                if (faj === 'repulo') { y += 10 - 14 * e + 1.5 * Math.sin(e * 9); dol = -3; } if (faj === 'uszo') { y += Math.sin(e * 18) * .8; } if (faj === 'teknos') { y -= Math.abs(Math.sin(e * 16)) * .7; dol = Math.sin(e * 16) * .8; } if (faj === 'auto' || faj === 'busz') { y += Math.sin(e * 40) * .18; }
+                if (faj === 'repulo') { y += 10 - 14 * e + 1.5 * Math.sin(e * 9); dol = -3; } if (faj === 'uszo') { y += Math.sin(e * 18) * .8; } if (faj === 'teknos') { dol = Math.sin(e * 12 * 6.283) * .35; } if (faj === 'auto' || faj === 'busz') { y += Math.sin(e * 40) * .18; }
                 jm.setAttribute('transform', 'translate(' + (4 + e * (312 - w)).toFixed(1) + ',' + y.toFixed(1) + ')' + (dol ? ' rotate(' + dol.toFixed(2) + ' ' + (w / 2).toFixed(1) + ' ' + (h / 2).toFixed(1) + ')' : '')); }
-            tesz(0); D.tween({teknos: 4200, uszo: 3600, futo: 3000, kerekparos: 2600, busz: 2600, repulo: 3200}[faj] || 2200, tesz); }
+            tesz(0); D.tween({teknos: 7000, uszo: 3600, futo: 3000, kerekparos: 2600, busz: 2600, repulo: 3200}[faj] || 2200, tesz); }
         function kor() { hiba = 0; D.$('lep').style.display = 'none'; var x = pp[i], s = x[5], t = x[6], v = s / t, k = ['v', 's', 't'][i % 3], jo, op, mit;
             D.$('sor').textContent = (i + 1) + '/' + KOR + ' · Út, idő, sebesség'; palya(x[0], s, t, x[2], x[3], k);
             if (k === 'v') { jo = v; mit = x[1] + ' ' + t + ' ' + x[3] + ' alatt ' + s + ' ' + x[2] + ' utat tesz meg. Mekkora az (átlag)sebessége?'; op = [v, s * t, v * 2, v + (v >= 20 ? 10 : 2)];

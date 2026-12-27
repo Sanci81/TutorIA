@@ -1,0 +1,5 @@
+# kepsor.py ki.jpg "x,z[,táv,mag];…" [óra] : utcai közeli képek alacsony kamerával
+import sys,json,subprocess
+P=[list(map(float,a.split(','))) for a in sys.argv[2].split(';')]; P=[p+[5,1.6][len(p)-2:] if len(p)<4 else p for p in P]
+J=[{"n":"k","ora":float(sys.argv[3]) if len(sys.argv)>3 else 11,"js":"","kam":"u=>{const V=VAROS,P=%s[Math.round(u)];const N=V.G.walk.nodes;let bi=0,bd=1e9;N.forEach((n,i)=>{const d=Math.hypot(n[0]-P[0],n[1]-P[1]);if(d<bd&&d>P[2]){bd=d;bi=i}});V.jatek.tedd(bi);V.updatePlayer(.1);V.updatePlayer(.1);V.fig.visible=false;const y=V.alapY(P[0],P[1]);let a=0;const K=[P[0]+P[2]*.8,y+P[3],P[1]+P[2]*.6];V.camera.position.set(...K);V.camera.lookAt(P[0],y+.4,P[1]);V.camera.updateMatrixWorld(true);V.lodFriss&&V.lodFriss(1);V.nagyFriss&&V.nagyFriss();return [...K,P[0],y+.4,P[1]]}"%json.dumps(P),"u":list(range(len(P)))}]
+json.dump(J,open('/tmp/w/ks.json','w')); print(subprocess.run(['python3','/tmp/w/fot.py',sys.argv[1],'/tmp/w/ks.json'],capture_output=True,text=True).stdout[-300:])

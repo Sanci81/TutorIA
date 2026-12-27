@@ -1,0 +1,6 @@
+try{global.PARKOK=require('vm').runInNewContext(require('fs').readFileSync('/tmp/sz/web/uj/park_adat.js','utf8')+';PARKOK');}catch(e){}
+const T=require('/tmp/sz/terv.json'); T.FELULET=require('/tmp/sz/felulet_adat.js'); const G=require('/tmp/sz/web/uj/utgraf.js').build(T), F=require('/tmp/sz/web/uj/forgalom.js');
+const f=F(G,T,{cars:140,peds:140,seed:3}); const pl=f.addPlayer(G.buildings[0].node);
+let var_=0,rossz=0,ut=0,maxN=0,ford=0,helyb=0,megyT=0; const DT=1/30;
+for(let i=0;i<200/DT;i++){f.step(DT); if(i<40/DT)continue; const c=new Map(); f.peds.forEach(p=>{if(!p.vis||p.player||!p.pos){p._l=null;return;} const l=p._l,d=l?Math.hypot(p.pos[0]-l[0],p.pos[1]-l[1]):0; p._l=p.pos.slice(); p._w=p.var?(p._w||0)+DT:0; if(p.var&&p._w>+(process.env.W||0)){var_++; ut+=d; if(d>.002*2)rossz++; const k=Math.round(p.p[0])+','+Math.round(p.p[1]); c.set(k,(c.get(k)||0)+1);} else if(p.megy&&!p.var){megyT++; if(d<.2*p.v*DT)helyb++;} const a=p.h?Math.atan2(p.h[0],p.h[1]):0; if(p._a!==undefined){let e=Math.abs(Math.atan2(Math.sin(a-p._a),Math.cos(a-p._a))); if(e>.6)ford++;} p._a=a; }); c.forEach(n=>maxN=Math.max(maxN,n)); }
+console.log('varakozo kepkocka',var_,'mozog kozben %',(100*rossz/var_).toFixed(1),'atlag m/s',(ut/var_/DT).toFixed(2),'legnagyobb csoport',maxN,'megy de all %',(100*helyb/megyT).toFixed(1),'hirtelen fordulas/perc',(ford/160*60).toFixed(0));
