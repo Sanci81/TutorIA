@@ -26,7 +26,8 @@
         <form method="post" action="{{ url_for('edit_child', child_id=child['id']) }}" novalidate>
             <div class="field">
                 <label for="name">{{ t('label_child_name') }}</label>
-                <input type="text" id="name" name="name" value="{{ form.get('name', '') }}" required>
+                <input type="text" id="name" name="name" value="{{ form.get('name', '') }}" required maxlength="30" autocomplete="off" aria-describedby="name_segit">
+                <p id="name_segit" style="margin:6px 0 0;font-size:0.9em;opacity:0.75;">{{ t('help_child_name') }}</p>
             </div>
 
             {# Csak az AKTUÁLIS tanterv tanárát kínáljuk fel; a másik oldal

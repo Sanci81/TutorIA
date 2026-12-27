@@ -108,9 +108,13 @@ TRANSLATIONS = {
         "hu": "Add meg gyermeked adatait.",
         "es": "Introduce los datos de tu hijo/a.",
     },
-    # ADATTAKARÉKOSSÁG (GDPR 5. cikk): csak keresztnév vagy becenév kell –
+    # ADATTAKARÉKOSSÁG (GDPR 5. cikk): csak becenév kell (2026-12-27) –
     # az adatvédelmi tájékoztató is ezt írja. Vezetéknév nem kell.
-    "label_child_name": {"hu": "Keresztnév vagy becenév", "es": "Nombre de pila o apodo"},
+    "label_child_name": {"hu": "Becenév", "es": "Apodo"},
+    "help_child_name": {
+        "hu": "Ne a gyerek teljes nevét írd be, elég egy becenév. A tanár így szólítja majd.",
+        "es": "No escribas el nombre completo; basta con un apodo. Así le llamará el profesor.",
+    },
     "label_child_birth_date": {
         "hu": "Születési dátum",
         "es": "Fecha de nacimiento",

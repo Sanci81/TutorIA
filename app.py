@@ -2467,7 +2467,7 @@ def _jogi_adatok() -> dict[str, str]:
 # A jogi oldalak frissítési dátuma. EGY helyen kell átírni (ISO alakban),
 # a magyar és a spanyol szöveg innen kapja a saját nyelvének megfelelő
 # formát – így nem fordulhat elő, hogy a spanyol oldalon magyar dátum áll.
-JOGI_FRISSITVE_ISO = "2026-12-22"
+JOGI_FRISSITVE_ISO = "2026-12-27"
 
 _HO_HU = ("január", "február", "március", "április", "május", "június",
           "július", "augusztus", "szeptember", "október", "november",

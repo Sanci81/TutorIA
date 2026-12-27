@@ -2744,7 +2744,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 
 **NYITOTT – Claude, későbbre:**
 - [ ] Törvények figyelése félévente: EU KIDS ACT (COM(2026) 681), Digital Fairness Act (tervezet, 2026-11-11), a spanyol gyermekvédelmi törvény új változata. SZABÁLY addig is: érmét, tasakot, tárgyat SOHA nem lehet pénzért venni.
-- [ ] Leülni a csónakpadra, fagyizni a padon (Sándor ötlete)
+- [x] KÉSZ 2026-12-27 Leülni a csónakpadra, fagyizni a padon (Sándor ötlete)
 - [ ] Bicikli a gyereknek, biciklisek a biciklisávon; a buszpályaudvar közepe; helyközi busz; a 2–3. város (biciklisek a sávon: KÉSZ 2026-12-26; a többi nyitott)
 - [ ] A pecsétek és a megválaszolt kérdések adatbázisba (most böngészőnként külön); a bőrszín NEM kerülhet oda
 
@@ -2798,7 +2798,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] FIGURÁK (mind): egyenes tartás, hátrahúzott váll, testsúly áthelyezése és légzés álláskor, barátságosabb szemöldök és mosoly – KÉSZ 2026-12-23
 - [x] BÁBU: `eszkozok/varos_teszt/babu.py` végigjárja mind a 24,4 km gyalogutat és mind a 32 belső teret, és kiírja, hol megy át valamin, hol lebeg vagy süllyed, hová nem jut el. Futtatás: `python3 babu.py mind`; ha a bútorozás változik: `python3 babu.py ir`, utána `bash kitesz.sh`. Első kör: városban 64 → 1 valódi átmenés; termekben több száz rossz hely → 0 (az állatkertnél 15 mozgó tárgy maradt). Kijavítva: 19 cm-es süllyedés kb. 170 helyen, zebra végén álló táblák, ösvényen álló fák, lámpák, kerítés, a móló oldalából a vízbe vezető ösvény, a templom tornya a sikátorban – KÉSZ 2026-12-23. Amit NEM tud: megítélni, hogy szép-e, természetes-e, érthető-e.
 - [x] OpenAI-kérések `store=False` beállítással mennek (nem kerülnek a naplóba) – KÉSZ 2026-12-23
-- [ ] SÁNDOR az OpenAI-nál: ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt); az ingyen token ajánlat maradjon kikapcsolva. (API call logging → Disabled: KÉSZ 2026-12-24)
+- [x] KÉSZ 2026-12-27 (elküldve) SÁNDOR az OpenAI-nál: ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt); az ingyen token ajánlat maradjon kikapcsolva. (API call logging → Disabled: KÉSZ 2026-12-24)
 - [x] MODELL_TANAR: a próbán gpt-5.4-mini van beállítva; a fő projektben nincs ilyen változó, ott a program alapértéke ugyanez (gpt-5.4-mini). Sándor nézte meg – KÉSZ 2026-12-23
 - [ ] PIROS NYOLCSZÖG a próba címénél a telefonon: a Google jelentése szerint a tutoriacademia.com tiszta; a próba címéről nincs adata. A Railway szerint a közös .up.railway.app címeket több védelmi program tévesen jelöli. Ha zavar: hibás figyelmeztetés bejelentése a Google-nek, vagy saját aldomain a próbának.
 - [ ] ÖSSZEFOGLALÓ FILM a városról (1 perc körül, magából a városból felvéve, HU + ES), ha a város kész. Fizetős hang csak előre kiírt árral és OK-val.
@@ -2806,7 +2806,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 ### Ajtók, boltok, állatkert, érkezés, hang, térkép, érmék – Sándor átnézése (12-23 22:34, 9 kép), csak PRÓBÁN, HU + ES (V = 1224a)
 
 **‼️ ÁLLANDÓ EMLÉKEZTETŐ (Sándor kérése: „mindig emlékeztess”) – amíg nincs kész, Claude minden beszélgetés végén szóljon:**
-- [ ] OpenAI ZDR-KÉRELEM elküldése (jogi/openai_zdr_kerelem.txt). Az ingyen token ajánlat maradjon kikapcsolva.
+- [x] KÉSZ 2026-12-27 (elküldve) OpenAI ZDR-KÉRELEM elküldése (jogi/openai_zdr_kerelem.txt). Az ingyen token ajánlat maradjon kikapcsolva.
 - [x] „API call logging” = Disabled – Sándor beállította, képpel igazolta – KÉSZ 2026-12-24
 
 **Város:**
@@ -2822,7 +2822,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] TESZTMENÜ (🧪) és telefon-adatok (📱): csak a próbaoldalon látszik, a fő oldalon nem; semmit nem ment és nem küld el – KÉSZ 2026-12-24
 - [x] OKOS BÁBU: `okosbabu.py` (szabad-e az ajtó előtt, lebeg-e valami, átmegy-e valaki álló tárgyon, van-e ajtó, parkoló, nyitvatartás). Első találatai: HOTEL-tábla, kasszák monitorja, tábla az Óriáskosárban – mind javítva – KÉSZ 2026-12-24
 - [ ] VÁROS ESZKÖZ-SORREND változás után: `ajtoproba.py mind`, `babu.py ir` + `mind`, `okosbabu.py mind`, `mindenbe.py HU 4`, `mindenbe.py ES 5`, `telefon.py`, utána `kitesz.sh`.
-- [ ] ÁLLATKERT: később még több faj (Sándor 60–80-at írt; most 18 van).
+- [ ] ÁLLATKERT: később még több faj (Sándor 60–80-at írt; most 32 van).
 
 **Tanulás, hang, e-mail:**
 - [x] HANG (HU): az emoji előtt álló mondatvégi pont már nem hangzik el („620. 😊”); „10 000”, „8 200”, „1 250 000” rendesen; törtek, hatvány, gyök, km/h, óra és perc is. HANG (ES): ugyanezek, ahol kellett. `hang_teszt.py`: 100 / 100 – KÉSZ 2026-12-24. Szabály (Sándor, 12-23): kiejtési hibát a próbán azonnal lehet javítani, és a spanyol oldalt mindig ugyanúgy nézni kell.
@@ -2852,7 +2852,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] TÉRKÉPES RAJZOK a Feladat-próbában: `terkepjel`, `varosom`
 - [ ] HANG füllel: „620”, „10 000” (HU + ES)
 - [ ] EMLÉKEZTETŐ E-MAIL a zsiráfos képpel
-- [ ] OpenAI ZDR-kérelem (lásd feljebb)
+- [x] KÉSZ 2026-12-27 (elküldve) OpenAI ZDR-kérelem (lásd feljebb)
 
 **Város:**
 - [x] ELAVULT LAP: a próbán a lap percenként megnézi, van-e új változat, és sárga sávot mutat „Frissítés” gombbal; a 🧪 menüben látszik a változat száma. (12-24-én a régi lap maradt nyitva, ezért látszott még a régi kísérő és a kék csík.) – KÉSZ 2026-12-24
@@ -2871,7 +2871,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] KÉSŐ ESTE (21 óra után 1–4., 22 óra után 5. osztálytól, 5:30-ig): tanulás helyett hazahívás, otthon leteszi a táskát, pizsama, lefekvés; semmi nincs letiltva, semmit nem ment, csak a böngésző óráját nézi – KÉSZ 2026-12-24 (`este.js`)
 - [x] ÚJ PRÓBA: `csempe.py` (az egész város felülről, csempékben), `elo.py` (élő mód) – KÉSZ 2026-12-24
 - [ ] SPANYOL ÉNEK a főtéri zenébe: Claude nem tud jó éneket készíteni. Lehetőség: fizetős zenei AI (Suno Pro, 10 $ egy hónapra, üzleti joggal csak a letöltött dalokra) vagy énekes. Csak Sándor OK-jával.
-- [ ] ÁLLATKERT: 60–80 faj a cél (most 18).
+- [ ] ÁLLATKERT: 60–80 faj a cél (most 32).
 
 **Tanulás, érmék:**
 - [ ] ÉVENTE MÁS ALBUM (Sándor, 12-24): most oldalanként EGY album van minden évfolyamnak. Kell: évfolyamonként saját kártyasor és album (26 kártyával számolva HU 8 × 26, ES 6 × 26 lap), a régi album megmarad. Előtte: téma évfolyamonként, a képek ára, OK. Előbb a hiányzó 12 spanyol kártya.
@@ -3094,8 +3094,35 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] KÉSZ Új reklámfilm: reklamfilm/varos_reklam6_hu.mp4 és _es.mp4 (71 mp, 1080×1350): új gyerekarcok, új „nyomozni” rész a rejtély valódi ablakával; saját hang, költség nélkül
 - [ ] Marad: néhány ember egy pillanatra még összeérhet nagy tömegben
 
+### 2026-12-27 délután – 1232d (Sándor 15:29-es és 15:56-os kérése; KÉSZ 2026-12-27, Sándor még nem nézte meg; HU + ES)
+- [x] KÉSZ Leülés és felállás mindenhol új mozdulattal: odalép, megfordul, a talpa a földön marad, úgy ül le; felálláskor előbb talpra áll, aztán lép el (szék, kanapé, mozi, színház, könyvtár, padok, terasz, busz, hinta, evés otthon). Mérve: a talp 0 cm-t csúszik
+- [x] KÉSZ Taxi: a kocsinak mindkét hátsó ajtaja nyílik; a gyerek a járda felől, a szülő a túloldalon száll be és ki, senki sem csúszik végig az ülésen
+- [x] KÉSZ Reptéri rakodó: a kocsi és a szalag között áll, a lába nem lóg a szalagba, két oldalról fogja a bőröndöt; a letett bőrönd ott marad, ahol elengedte
+- [x] KÉSZ Bőrönd húzókája: a két rúd a bőrönd hátlapjának szélénél, foglalatból jön ki, és mindig a kézig ér
+- [x] KÉSZ A járókelők kikerülik a szülőt és a húzott bőröndöt (mérés: 2400 elhaladásból 1762 helyett 44-szer érnek hozzá)
+- [x] KÉSZ Hazaérkezés: a kapu zárva van, és csak akkor nyílik, amikor odaérnek; a nyitva felejtett ajtó magától becsukódik; kiszállás után rögtön hazafelé néznek
+- [x] KÉSZ Színház fekete csíkja: a falburkolat átfutott az ajtónyíláson; minden épületben javítva (32 terem lefényképezve nyitott ajtóval)
+- [x] KÉSZ Épületek előtt hol fű, hol kő: a kövezet eltűnt, ha a 150 méteres darabjának a közepe a kamera mögé került; javítva az egész városban
+- [x] KÉSZ Zebra: a várók állnak, nem topognak (várás közben 112 cm helyett 40 cm mozgás)
+- [x] KÉSZ Tenger: valódi hullámsorok a part felé, szebb naplementés víz; a lófarkas kislány tarkóján is van haj; a könyvet tartó ujjak nem lógnak át a lapon
+- [x] KÉSZ Új reklámfilm a szebb hullámokkal: reklamfilm/varos_reklam7_hu.mp4 és _es.mp4
+- [x] KÉSZ Cloudflare SSL „Full” beállítva (Sándor, 2026-12-27), a fő oldal betölt
+- [ ] OpenAI ZDR: az űrlapot Sándor ELKÜLDTE 2026-12-27 (openai.com, Business kapcsolat űrlap); VÁLASZRA VÁRUNK (info@tutoriacademia.com, a spam mappát is nézni). Ha elutasítják: jogi/openai_zdr_kerelem.txt eleje (tartalékterv). Amíg nincs meg, új család ne jöjjön
+- [x] KÉSZ 2026-12-27 (Becenév lett): DÖNTÉS (Sándor): a mezőnél most „Keresztnév vagy becenév” / „Nombre de pila o apodo” áll, tehát a szülő igazi keresztnevet is beírhat, és a tanár ezt az életkorral és az osztállyal együtt elküldi az OpenAI-nak. Legyen csak „Becenév” / „Apodo” (HU + ES, az adatvédelmi tájékoztatóban is), és/vagy a nevet ne küldjük el, csak a mi oldalunk tegye be a válaszba? (a tanár kódját érinti, csak OK után)
+
+### 2026-12-27 este – 1232e (Sándor 19:34-es kérése: „csináld a várost”; KÉSZ 2026-12-27, Sándor még nem nézte meg; HU + ES)
+- [x] ⏸️ TANÍTÁS: szünet az OpenAI válaszáig (Sándor döntése 12-27, mert lehet, hogy más szolgáltató lesz a tanár). A tanár kódjához addig nem nyúlunk.
+- [x] Gyerek neve: a mező „Becenév” / „Apodo”, alatta: ne a teljes nevet írják be; adatvédelmi oldal, DPIA, nyilvántartás frissítve – KÉSZ 2026-12-27
+- [x] Autók: öt fajta (új: városi kisautó, szedán), átlátszó ablak mögött ülések, kormány, menet közben sofőr; új lámpák, hűtőrács, rendszám, ablaktörlő, tükör, kerekek – KÉSZ 2026-12-27
+- [x] Utcák: 12-féle bolt a belvárosi házak földszintjén, névvel, igazi áruval a kirakatban, este világítanak; 8 kávézó asztalokkal; 42 óvárosi cégér; bútor és növény az erkélyeken – KÉSZ 2026-12-27. Ezekbe a boltokba még nem lehet bemenni.
+- [x] Állatkert: új hátsó rész 14 új fajjal (18 → 32): jegesmedve, óriáspanda, leopárd (fekete párduc is), farkas, gímszarvas, bölény, gorilla, láma, kapibara, fóka, vörös róka, koala, ara, tukán; táblák, tudnivaló és kérdés magyarul és spanyolul – KÉSZ 2026-12-27
+- [x] Fagyi: a megvett fagyit a legközelebbi szabad padon eszi meg, tölcsérrel a kezében, a gombócok fogynak (csónakpadon is) – KÉSZ 2026-12-27
+- Tesztek: minden épület bejárva HU és ES oldalon hiba nélkül, 30 ajtó, taxis és buszos érkezés, telefonnézet; az állatkertben sehol nem lép be tárgyba.
+- [ ] KÉSŐBB: a kirakatos kis boltokba be lehessen menni (ha Sándor kéri)
+- [ ] KÉSŐBB: további állatfajok (cél 60–80, most 32)
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232c
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232e
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3114,7 +3141,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 17. [ ] Emlékeztető e-mail a zsiráffal
 18. [ ] Zene a főtéren; kísérő választása és érkezés
 19. [ ] Az 5. reklámfilm HU és ES: varos_reklam5_hu.mp4, varos_reklam5_es.mp4 (reklamfilm mappa). A 4.-et megnézte (12-26): „sokat javult”, de a naplemente túl színes volt. A 3. filmet Sándor megnézte: „nagyon tetszik”, a hibáit a 4.-ben javítottam.
-20. [ ] OpenAI ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt)
+20. [x] KÉSZ 2026-12-27 (elküldve) OpenAI ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt)
 21. [ ] Szülői oldal: „Hogy megy?” és a heti doboz a gyerekkártyán (HU és ES)
 22. [ ] Magyaróra vagy angolóra: a tanár lépésről lépésre halad, nem ugrál (HU), Lengua vagy Inglés (ES)
 23. [ ] Állatkert 2–3 percig nézve: nem mennek át egymáson
@@ -3143,7 +3170,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 46. [ ] Feladat-próba, új képek: testresz, elolj, foldszerk, sejt, verkor, viragresz, olvasdtedd, hovatedd (HU és ES)
 47. [ ] Testnevelés (HU) vagy Educación Física (ES) óra az új tervekkel
 48. [ ] Német, spanyol (HU) vagy francia, német (ES) óra az új tervekkel
-49. [ ] Cloudflare: SSL/TLS → Full (2 perc, Sándor teendője)
+49. [x] KÉSZ 2026-12-27 Cloudflare: SSL/TLS → Full
 50. [ ] Biciklisek a zöld kerékpárúton (7 és 21 óra között)
 51. [ ] Grillezők: „🕐 Idő” gombbal 13 vagy 20 óra, az otthon közelében és a főtér mellett
 52. [ ] Karácsony utáni óváros: 🧪 menü, évszak: tavasz, este 20 óra → nincs karácsonyfa, de ég a fehér fényfüzér
@@ -3171,5 +3198,19 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 74. [ ] Feladataim → 🔎 A nap rejtélye: magyar és spanyol gyerekkel is
 75. [ ] Zebra: a várók nem topognak
 76. [ ] Állatkert: a kifutókba nem lehet besétálni
-77. [ ] Új reklámfilm megnézése (magyar és spanyol): varos_reklam6
+77. [x] Megnézve 2026-12-27 (varos_reklam6): a hullámok nem tetszettek → új: varos_reklam7 (lásd 85.)
 78. [ ] Leülés padra: a hátizsák mellé kerül
+79. [ ] Leülés, felállás: otthon szék és kanapé, mozi, színház → nem csúszik
+80. [ ] „✈️ Repülős bevezető újra” → rakodó, bőrönd húzókája, taxi be- és kiszállás, kapu zárva érkezéskor
+81. [ ] Színház: kilépés, az ajtóban nincs csík
+82. [ ] Boltok ajtaja előtt minden irányból kövezet (pl. Ruhabolt, Pékség, Kártyabolt)
+83. [ ] Séta hazafelé a bőrönddel: a járókelők kikerülik
+84. [ ] Tengerpart nappal és naplementekor: hullámok
+85. [ ] Új reklámfilm: varos_reklam7 (magyar és spanyol)
+86. [ ] Játszótér → hintázom; terasz: rendes leülés
+87. [ ] Gyerek hozzáadása / szerkesztése: a mező neve „Becenév” (spanyolul „Apodo”), alatta a magyarázat
+88. [ ] Autók az utcán közelről: ablakon át ülések, sofőr; kisautó és szedán is
+89. [ ] Belvárosi házak földszintje: boltok névvel és áruval; este is („🕐 Idő” gomb, 21 óra)
+90. [ ] Óváros: kis cégérek a házak sarkán; belváros: kávézóasztalok a járdán, erkélyek
+91. [ ] Állatkert: egyenesen végig a középső úton, az „Erdők és hegyek” kapun át → 14 új faj
+92. [ ] Strandbódék vagy Cukrászda: vegyél fagyit → leül egy padra és megeszi

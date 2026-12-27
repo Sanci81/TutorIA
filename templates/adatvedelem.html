@@ -87,7 +87,7 @@
     <tr><th>Dato</th><th>Finalidad</th></tr>
     <tr><td>Correo electrónico del progenitor</td><td>Inicio de sesión, recuperación de contraseña, avisos (informe semanal; si no hay clases en 7 días, un recordatorio, y otro a los 21 días, ninguno más). Base jurídica: interés legítimo. Puede darse de baja de los recordatorios con un clic desde el enlace del correo o en Mi cuenta (el informe semanal no cambia); el informe semanal se ajusta en Mi cuenta</td></tr>
     <tr><td>Contraseña (solo su huella cifrada, nunca el texto)</td><td>Inicio de sesión</td></tr>
-    <tr><td>Nombre de pila del menor, edad o fecha de nacimiento, curso, país (en España, también la comunidad autónoma)</td><td>Adaptar el nivel y el currículo</td></tr>
+    <tr><td>Apodo del menor (el que escriben los padres), edad o fecha de nacimiento, curso, país (en España, también la comunidad autónoma)</td><td>Adaptar el nivel y el currículo</td></tr>
     <tr><td>Figura acompañante elegida (niño, niña, robot o ninguna) – opcional</td><td>Qué dibujo aparece junto al chat y con qué figura empieza en TutorIA Island. No influye en lo que se enseña</td></tr>
     <tr><td>Mensajes del chat con el profesor de IA</td><td>Continuidad de la clase y seguimiento del progreso</td></tr>
     <tr><td>Voz grabada durante el modo hablado</td><td>Convertirla en texto. <strong>No se almacena</strong>: se transcribe y se descarta</td></tr>
@@ -139,11 +139,11 @@
   <table>
     <tr><th>Proveedor</th><th>Para qué</th><th>Dónde</th></tr>
     <tr><td>Railway</td><td>Alojamiento y base de datos</td><td>{{ railway_regio }}</td></tr>
-    <tr><td>OpenAI</td><td>Respuestas del profesor de IA y transcripción de voz. Recibe el nombre de pila, la edad y el curso del niño y lo que escribe o dice en la clase; no recibe el correo ni los apellidos. Los teléfonos, direcciones y correos que el niño escriba los tapamos antes de enviarlos</td><td>Estados Unidos</td></tr>
+    <tr><td>OpenAI</td><td>Respuestas del profesor de IA y transcripción de voz; lectura en voz alta solo como reserva, si falla Azure. Recibe el apodo, la edad y el curso del niño y lo que escribe o dice en la clase; no recibe el correo ni los apellidos. Los teléfonos, direcciones y correos que el niño escriba los tapamos antes de enviarlos</td><td>Estados Unidos</td></tr>
     <tr><td>Microsoft Azure Speech</td><td>Lectura en voz alta</td><td>Unión Europea (Norte de Europa)</td></tr>
     <tr><td>Resend</td><td>Envío de correos: recuperación de contraseña e
         informe de progreso para los padres. Ve el correo del padre o madre
-        y el nombre de pila del niño.</td><td>{{ resend_regio }}</td></tr>
+        y el apodo del niño.</td><td>{{ resend_regio }}</td></tr>
     <tr><td>Cloudflare</td><td>Resolución de nombres (DNS) y reenvío de los
         correos entrantes a nuestra dirección de contacto. Ve la dirección
         del remitente y el contenido del mensaje.</td>
@@ -190,7 +190,7 @@
   ni fotografía, y le pedimos que tampoco los escriba en el chat.</p>
   <div class="gyerekeknek"><b class="cim">🙂 Si eres un niño o una niña, esto es para ti</b><ul>
     <li>El profesor es un programa de ordenador (una inteligencia artificial), no una persona.</li>
-    <li>Solo sabemos de ti lo que han escrito tus padres (tu nombre de pila y en qué curso estás) y lo que escribes o dices mientras aprendes.</li>
+    <li>Solo sabemos de ti lo que han escrito tus padres (tu apodo y en qué curso estás) y lo que escribes o dices mientras aprendes.</li>
     <li>No escribas tu nombre completo, tu dirección, tu teléfono ni el nombre de tu colegio. Si escribes un teléfono, una dirección o un correo, el programa los tapa.</li>
     <li>Las respuestas del profesor las prepara el ordenador de otra empresa (OpenAI). No usan lo que escribes para entrenar su programa.</li>
     <li>Tus conversaciones las pueden ver tus padres, nadie más. Se borran solas al cabo de un año.</li>
@@ -226,7 +226,7 @@
     <tr><th>Adat</th><th>Miért</th></tr>
     <tr><td>A szülő e-mail-címe</td><td>Belépés, jelszó-helyreállítás, értesítések (heti jelentés; ha 7 napig nem volt tanulás, egy emlékeztető, 21 nap után még egy – több nem). Jogalap: jogos érdek. Az emlékeztetőről a levélben lévő linkkel vagy a Fiókom oldalon egy kattintással leiratkozhatsz (a heti jelentés ettől nem változik), a heti jelentést a Fiókom oldalon állíthatod</td></tr>
     <tr><td>Jelszó (csak titkosított lenyomata, a jelszó maga soha)</td><td>Belépés</td></tr>
-    <tr><td>A gyerek keresztneve, életkora vagy születési dátuma, osztálya, országa (Spanyolországban a tartomány is)</td><td>A szint és a tanterv beállítása</td></tr>
+    <tr><td>A gyerek beceneve (amit a szülő beír), életkora vagy születési dátuma, osztálya, országa (Spanyolországban a tartomány is)</td><td>A szint és a tanterv beállítása</td></tr>
     <tr><td>A választott kísérő figura (fiú, lány, robot vagy egyik sem) – nem kötelező</td><td>Melyik rajz áll a chat mellett, és milyen figurával indul a TutorIA Island városban. A tananyagot nem befolyásolja</td></tr>
     <tr><td>A chat üzenetei az AI-tanárral</td><td>Az óra folytonossága és a haladás követése</td></tr>
     <tr><td>Hangos módban felvett hang</td><td>Szöveggé alakítás. <strong>Nem tároljuk</strong>: leírás után eldobjuk</td></tr>
@@ -276,11 +276,11 @@
   <table>
     <tr><th>Szolgáltató</th><th>Mihez</th><th>Hol</th></tr>
     <tr><td>Railway</td><td>Üzemeltetés és adatbázis</td><td>{{ railway_regio }}</td></tr>
-    <tr><td>OpenAI</td><td>Az AI-tanár válaszai és a hang leírása. A gyerek keresztnevét, korát, osztályát kapja meg, és amit az órán ír vagy mond; az e-mail-címet és a vezetéknevet nem. A beírt telefonszámot, címet, e-mailt küldés előtt eltakarjuk</td><td>Egyesült Államok</td></tr>
+    <tr><td>OpenAI</td><td>Az AI-tanár válaszai és a hang leírása; felolvasás csak tartalékként, ha az Azure nem működik. A gyerek becenevét, korát, osztályát kapja meg, és amit az órán ír vagy mond; az e-mail-címet és a vezetéknevet nem. A beírt telefonszámot, címet, e-mailt küldés előtt eltakarjuk</td><td>Egyesült Államok</td></tr>
     <tr><td>Microsoft Azure Speech</td><td>Felolvasás</td><td>Európai Unió (Észak-Európa)</td></tr>
     <tr><td>Resend</td><td>E-mail küldés: jelszó-helyreállítás és a szülőnek
         szóló haladás-jelentés. A szülő e-mail címét és a gyerek
-        keresztnevét látja.</td><td>{{ resend_regio }}</td></tr>
+        becenevét látja.</td><td>{{ resend_regio }}</td></tr>
     <tr><td>Cloudflare</td><td>Névfeloldás (DNS) és a nekünk írt levelek
         továbbítása a kapcsolati címünkre. A feladó címét és a levél
         tartalmát látja.</td>
@@ -325,7 +325,7 @@
   vagy fényképét, és arra kérjük, hogy a chatbe se írja be ezeket.</p>
   <div class="gyerekeknek"><b class="cim">🙂 Ha gyerek vagy, ez neked szól</b><ul>
     <li>A tanító egy számítógépes program (mesterséges intelligencia), nem ember.</li>
-    <li>Csak azt tudjuk rólad, amit a szüleid beírtak (a keresztneved és hányadikos vagy), és amit tanulás közben írsz vagy mondasz.</li>
+    <li>Csak azt tudjuk rólad, amit a szüleid beírtak (a beceneved és hányadikos vagy), és amit tanulás közben írsz vagy mondasz.</li>
     <li>Ne írd be a teljes neved, a címed, a telefonszámod vagy az iskolád nevét. Ha telefonszámot, címet vagy e-mailt mégis beírsz, a program eltakarja.</li>
     <li>A tanító válaszait egy másik cég (OpenAI) számítógépe készíti. Amit írsz, azzal nem tanítják a programjukat.</li>
     <li>A beszélgetéseidet a szüleid láthatják, más nem. Egy év után maguktól törlődnek.</li>
