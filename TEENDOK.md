@@ -3168,6 +3168,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] 2. KÉSZ 2026-12-28: a „mire használod” űrlap beküldve (gyerekek használják, EU régió, szülői fiók)
 - [ ] 3. Régió: Europe (Frankfurt) megvan; a kódban csak az EU-s (nem Global) változat használható; adatmegőrzés „none” még ellenőrizendő
 - [ ] 4. Egyetlen apró próbahívás (Playground): 12-28 14:26 „account is currently being verified”, legfeljebb kb. 2 óra; 16:30 körül újra. Ha akkor sem megy: levél az aws-verification@amazon.com címre. Utána megnézni, az ingyen keretből vonta-e le
+      12-28 16:27 (Sándor): még mindig ugyanaz az üzenet. Új fióknál ez 1–2 nap vagy több is lehet. Holnap (12-29) délelőtt újra Run; ha délután sem megy, ingyenes ügyfélszolgálati megkeresés (Support → Account and billing), Claude megírja angolul
 - [ ] 4b. TANÁRTESZT (Sándor 12-28 kérte): python tanar_teszt.py mindkét tanárral, magyar és spanyol, ugyanazok az órák, hibák száma egymás mellett. Harmadik versenyző is: egy olcsó másik a Bedrockról, pl. Mistral (előtte ár és EU-s futás ellenőrzése). A magyar a döntő: a Haiku oldala a magyart nem sorolja fel név szerint
 - [ ] 5. Átkötő az app.py-ban, kapcsolóval, CSAK a próba ágon; ugyanazok a kérdések mindkét tanárnak (tanar_teszt.py); futás előtt ár és Sándor OK-ja
 - [ ] 6. A beszédfelismerés most OpenAI-n fut: ehhez külön megoldás kell
@@ -3180,8 +3181,27 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Új modul: static/varos/uj/nagybolt.js (közel részletes polc, távol lefényképezett polc; ezért nem lassabb)
 - [ ] KÉSŐBB: bevásárlókocsit tolni, több vevő
 
+### 2026-12-28 délután – 1232i (KÉSZ 2026-12-28, Sándor még nem nézte meg; HU + ES)
+- [x] Sziget nézet: kicsinyítéskor a sziget mindig látszik (nem kék kép); messziről az egész sziget középre kerül
+- [x] Villogó színek: a két áruház teteje (két lap egy síkban volt), sok kis doboz, egy lakóház terasza (77 ház); a kis boltok belseje új módszerrel rajzolódik, ezért nem villog. Új kereső: eszkozok/varos_teszt/villog.py (3 mm-rel odébb ugyanaz a kép)
+- [x] Reptér: bőrönd levétele a szalagról: odanyúl, magához húzza, leveszi, leteszi, egyenesen húzza ki a fogantyút
+- [x] Taxi: látszanak az utasok; a nagyi egyből a járdára teszi a bőröndöt, ott húzza ki a fogót, a gyereket megkerüli; a bőrönd nem ér a lábba (busz is)
+- [x] Kutya: új arányok, erősebb láb és mellkas, nagyobb fej, hosszú fül, fehér szügy és mancs
+- [x] Tetőcsomagok az autókon: minden kocsitípuson a valódi tetőn állnak. Más lebegő dolgok is javítva: 42 ház teraszán a napágy (nem volt lába), házi lámpák, függő táblák rúdjai, kerékpárbolt gumijai
+- [x] Szupermarket és Óriáskosár új elrendezése: virág, zöldség, női / férfi / gyerek / baba ruha, cipő, próbafülke, játék, könyv, otthon, elektronika (tévé, laptop, telefon, hűtő, mosógép, kisgép), pékség, fagyasztott szigetek, fagylalt, sajt-, hús- és halpult, tele tejes fal. Távolról is térbeli minden áru
+- [x] Vevők: 16 különböző külsejű ember, bevásárlókocsival járnak, megállnak, levesznek valamit; kikerülik egymást és a gyereket. A gyerek sem megy át senkin (minden belső térben)
+- [x] Mind a 12 kis bolt belseje részletesebb; eladó a pultnál, időnként 1–2 vevő
+- [x] Új modulok: static/varos/uj/reszlegek.js, static/varos/uj/boltelet.js
+- [ ] KÉSŐBB: a gyerek is tolhasson bevásárlókocsit; a kis boltokba be is lehessen menni
+
+#### ⏰ LEÁLLÓ OpenAI-MODELLEK (Claude 2026-12-28 nézte át az app.py-t és az OpenAI listáját)
+- [x] A 2027-01-14-i leállás (régi mini és képes modellek) nem érinti a kódot: már gpt-5.4-mini és gpt-image-2 van benne
+- [ ] Sándor: Railway → Variables: van-e MODELL_ kezdetű sor? Ami ott áll, az felülírja a kódot
+- [ ] 2027-01-06 előtt: a tartalék hang (gpt-4o-mini-tts, tts-1) megszűnik; csak akkor szólna, ha az Azure nem működik. Hangkód, ezért csak Sándor OK-jával cserélni
+- [ ] 2027-02-26 előtt: a beszédfelismerés tartaléka (gpt-4o-mini-transcribe) megszűnik; ez is csak OK-val
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232h
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232i
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3286,3 +3306,9 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 103. [ ] 1232g: próbamenü → „Az egész sziget”: húzás, nagyítás, forgatás, koppintás egy névre
 104. [ ] 1232g: séta táblák és lámpák mellett: kikerüli őket
 105. [ ] 1232h: Szupermarket és Óriáskosár: kívülről az üvegen át, belül végig a folyosókon, vásárlás a pénztárnál
+106. [ ] 1232i: próbamenü → „Az egész sziget”: kicsinyíteni teljesen; az áruházak teteje ne villogjon
+107. [ ] 1232i: „✈️ Repülős bevezető újra”: bőrönd levétele, taxi indulása (látszanak-e az utasok), érkezés haza a nagyival
+108. [ ] 1232i: Otthon: a kutya új alakja
+109. [ ] 1232i: Óriáskosár belül: ruha, játék, elektronika, fagyasztott, tejes fal; az emberek mozgása, kikerülés
+110. [ ] 1232i: Belváros: Kerékpárok, Zöldséges, Játékbolt és a többi kis bolt kirakata közelről: eladó, vevő
+111. [ ] 1232i: autók tetején a csomag és a bicikli
