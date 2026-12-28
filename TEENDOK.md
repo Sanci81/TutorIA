@@ -3158,14 +3158,17 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Szabály: „fordított világklasszis” (Gábor – RGX): előbb a legjobb szakértők módszere, utána a munka – MINDIG
 - [ ] KÉSŐBB: a 12 kis boltba be is lehessen menni; eladó és vevő a boltban; nyitvatartás szerint csukott ajtó
 
+- [ ] ÖTLET (Sándor, 12-28, Facebook-videó): történelmi videóknál előbb felülnézeti terv (ki merre megy, hol áll meg a kamera), utána AI-videó (pl. Seedance a Higgsfielden). A terv ingyen, a videó fizetős → előtte ár és Sándor OK-ja
+
 #### 🧠 ÚJ TANÁR PRÓBÁJA – Claude Haiku 5.5 az Amazon Bedrockon (Sándor 12-28 00:28: „próbáljuk ki holnap”)
-- [ ] 1. AWS-fiók ingyenes csomaggal – Sándor hozza létre (új ügyfél: 100 $ keret, a legtöbbször bankkártya nélkül; ha kártyát kér, megállni). Kulcsot, jelszót soha nem a chatbe
+- [x] 1. KÉSZ 2026-12-28: AWS-fiók, Free plan, 100 $ keret látszik, 2027-06-28-ig (további max. 100 $ szolgáltatások kipróbálásával)
       12-28: info@tutoriacademia.com, „advanced” regisztráció (itt választható az EU; bankkártya kell, kb. 1 $ zárolás), Free plan. ‼️ A Free fiók 6 hónap után (kb. 2027-06-28), vagy ha elfogy a keret, magától bezár → 2027. június elején Sándort figyelmeztetni
-- [ ] 1b. Fiók után: kétlépcsős belépés (MFA) bekapcsolása
-- [ ] 2. A Claude egyszeri „mire használod” űrlapja (a szöveget Claude írja meg)
-- [ ] 3. EU-s régió, adatmegőrzés: „none”
-- [ ] 4. Egyetlen apró próbahívás: levonja-e az ingyen keretből? (egy forrás szerint a külső modell külön díj lehet); új fióknál a keret 0 lehet, amíg az AWS nem ellenőrzi (kb. 2 óra, néha több)
-- [ ] 4b. TANÁRTESZT (Sándor 12-28 kérte): python tanar_teszt.py mindkét tanárral, magyar és spanyol, ugyanazok az órák, hibák száma egymás mellett
+- [x] 1b. KÉSZ 2026-12-28: kétlépcsős belépés (Google Hitelesítő, „sandor-telefon”)
+- [x] 1c. KÉSZ 2026-12-28: bankkártya ellenőrizve, alapértelmezett
+- [x] 2. KÉSZ 2026-12-28: a „mire használod” űrlap beküldve (gyerekek használják, EU régió, szülői fiók)
+- [ ] 3. Régió: Europe (Frankfurt) megvan; a kódban csak az EU-s (nem Global) változat használható; adatmegőrzés „none” még ellenőrizendő
+- [ ] 4. Egyetlen apró próbahívás (Playground): 12-28 14:26 „account is currently being verified”, legfeljebb kb. 2 óra; 16:30 körül újra. Ha akkor sem megy: levél az aws-verification@amazon.com címre. Utána megnézni, az ingyen keretből vonta-e le
+- [ ] 4b. TANÁRTESZT (Sándor 12-28 kérte): python tanar_teszt.py mindkét tanárral, magyar és spanyol, ugyanazok az órák, hibák száma egymás mellett. Harmadik versenyző is: egy olcsó másik a Bedrockról, pl. Mistral (előtte ár és EU-s futás ellenőrzése). A magyar a döntő: a Haiku oldala a magyart nem sorolja fel név szerint
 - [ ] 5. Átkötő az app.py-ban, kapcsolóval, CSAK a próba ágon; ugyanazok a kérdések mindkét tanárnak (tanar_teszt.py); futás előtt ár és Sándor OK-ja
 - [ ] 6. A beszédfelismerés most OpenAI-n fut: ehhez külön megoldás kell
 - [ ] Amíg nincs megoldva az adatmegőrzés (OpenAI ZDR vagy ez), új külső család nem jöhet
