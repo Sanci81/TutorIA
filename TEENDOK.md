@@ -3146,8 +3146,29 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Kérdés: az admin oldalon csak a saját családja látszik → a kód minden családot listáz; valószínűleg a próba külön adatbázisa miatt; Sándor a tutoriacademia.com/admin oldalon ellenőrzi – [ ] VÁLASZRA VÁR
 - [ ] KÉSŐBB: a járókelők lábán, kezén további finomítás; a kirakatos kis boltokba be lehessen menni
 
+### 2026-12-28 éjjel – 1232g (Sándor 12-27 23:57-es listája; KÉSZ 2026-12-28, Sándor még nem nézte meg; HU + ES)
+- [x] Kutya: perro de agua español (barna, göndör, gyapjas bunda), új test, ülés és fekvés; fekvéskor nem süllyed a lába a padlóba
+- [x] 12 kis bolt (virág, könyv, játék, zöldség, cipő, optika, papír, lakásdísz, kávézó, fodrász, kerékpár, hangszer): 5 méter mély, berendezett belső tér, nyitott bejárat; oldalról és este is helyes (boltbelso.js)
+- [x] Poggyászszalag: egybefüggő, a kanyarban sincs lyuk; a gumilapok a bőröndökkel együtt haladnak
+- [x] Bőrönd levétele: a szülő akkor nyúl érte, amikor odaért hozzá, két kézzel leemeli, leteszi; nem áll más utas helyére
+- [x] „Ha kijön a szalagon, KATTINTS RÁ!” + ugráló „👆 Kattints rá!” jel a saját bőrönd fölött (ES: „¡Haz clic aquí!”)
+- [x] Taxi: a gyerek kinyitja az ajtót, fellép, beül, behúzza; a hátsó taxi messzebb áll, a szülő a sofőr után megy, nem megy át semmin
+- [x] „Az egész sziget”: húzható (egér, ujj), görgő / két ujj nagyít, jobb egérgomb vagy gomb forgat; egy névre koppintva odavisz
+- [x] Táblák, jelzőlámpák oszlopa, kukák és más kis tárgyak: a gyerek és a járókelők kikerülik (robot: gyerek 0 átmenés)
+- [x] Szabály: „fordított világklasszis” (Gábor – RGX): előbb a legjobb szakértők módszere, utána a munka – MINDIG
+- [ ] KÉSŐBB: a 12 kis boltba be is lehessen menni; eladó és vevő a boltban; nyitvatartás szerint csukott ajtó
+
+#### 🧠 ÚJ TANÁR PRÓBÁJA – Claude Haiku 5.5 az Amazon Bedrockon (Sándor 12-28 00:28: „próbáljuk ki holnap”)
+- [ ] 1. AWS-fiók ingyenes csomaggal – Sándor hozza létre (új ügyfél: 100 $ keret, a legtöbbször bankkártya nélkül; ha kártyát kér, megállni). Kulcsot, jelszót soha nem a chatbe
+- [ ] 2. A Claude egyszeri „mire használod” űrlapja (a szöveget Claude írja meg)
+- [ ] 3. EU-s régió, adatmegőrzés: „none”
+- [ ] 4. Egyetlen apró próbahívás: levonja-e az ingyen keretből? (egy forrás szerint a külső modell külön díj lehet); új fióknál a keret 0 lehet, amíg az AWS nem ellenőrzi (kb. 2 óra, néha több)
+- [ ] 5. Átkötő az app.py-ban, kapcsolóval, CSAK a próba ágon; ugyanazok a kérdések mindkét tanárnak (tanar_teszt.py); futás előtt ár és Sándor OK-ja
+- [ ] 6. A beszédfelismerés most OpenAI-n fut: ehhez külön megoldás kell
+- [ ] Amíg nincs megoldva az adatmegőrzés (OpenAI ZDR vagy ez), új külső család nem jöhet
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232f
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232g
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3246,3 +3267,8 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 97. [ ] 1232f: Játékbolt kirakata közelről; strandbódék 22 óra előtt és után
 98. [ ] 1232f: Vár (9–21): két oldalajtó jobbra, egy balra; várjegy 2 érme, három terem
 99. [ ] 1232f: pálmák mellett séta, piros lámpa, pad hátulról, fagyi utáni felállás, kerítések
+100. [ ] 1232g: Otthon: az új barna, göndör kutya; ül, lefekszik
+101. [ ] 1232g: „✈️ Repülős bevezető újra”: szalag kanyarja, „Kattints rá!” jel, a szülő leveszi a bőröndöt, taxiba beszállás
+102. [ ] 1232g: Belváros: Kávézó, Fodrász és a többi kis bolt elölről, oldalról és este
+103. [ ] 1232g: próbamenü → „Az egész sziget”: húzás, nagyítás, forgatás, koppintás egy névre
+104. [ ] 1232g: séta táblák és lámpák mellett: kikerüli őket
