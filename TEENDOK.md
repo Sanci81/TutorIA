@@ -3160,15 +3160,25 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 
 #### 🧠 ÚJ TANÁR PRÓBÁJA – Claude Haiku 5.5 az Amazon Bedrockon (Sándor 12-28 00:28: „próbáljuk ki holnap”)
 - [ ] 1. AWS-fiók ingyenes csomaggal – Sándor hozza létre (új ügyfél: 100 $ keret, a legtöbbször bankkártya nélkül; ha kártyát kér, megállni). Kulcsot, jelszót soha nem a chatbe
+      12-28: info@tutoriacademia.com, „advanced” regisztráció (itt választható az EU; bankkártya kell, kb. 1 $ zárolás), Free plan. ‼️ A Free fiók 6 hónap után (kb. 2027-06-28), vagy ha elfogy a keret, magától bezár → 2027. június elején Sándort figyelmeztetni
+- [ ] 1b. Fiók után: kétlépcsős belépés (MFA) bekapcsolása
 - [ ] 2. A Claude egyszeri „mire használod” űrlapja (a szöveget Claude írja meg)
 - [ ] 3. EU-s régió, adatmegőrzés: „none”
 - [ ] 4. Egyetlen apró próbahívás: levonja-e az ingyen keretből? (egy forrás szerint a külső modell külön díj lehet); új fióknál a keret 0 lehet, amíg az AWS nem ellenőrzi (kb. 2 óra, néha több)
+- [ ] 4b. TANÁRTESZT (Sándor 12-28 kérte): python tanar_teszt.py mindkét tanárral, magyar és spanyol, ugyanazok az órák, hibák száma egymás mellett
 - [ ] 5. Átkötő az app.py-ban, kapcsolóval, CSAK a próba ágon; ugyanazok a kérdések mindkét tanárnak (tanar_teszt.py); futás előtt ár és Sándor OK-ja
 - [ ] 6. A beszédfelismerés most OpenAI-n fut: ehhez külön megoldás kell
 - [ ] Amíg nincs megoldva az adatmegőrzés (OpenAI ZDR vagy ez), új külső család nem jöhet
 
+### 2026-12-28 délelőtt – 1232h (KÉSZ 2026-12-28, Sándor még nem nézte meg; HU + ES)
+- [x] Szupermarket belül: 26×20 m helyett 58×48 m (kb. ötszörös terület); 9 polcsor két tömbben, 16 számozott folyosó, 9 pénztár, 4 önkiszolgáló, 12 zöldséges sziget, pékség, húspult, halpult, hosszú tejes és fagyasztós fal, ruha, játék
+- [x] Óriáskosár belül: 42×30 m helyett 76×58 m, 12 polcsor, elektronika, ruha, játék
+- [x] Kívülről az üveg mögött a polcok végig látszanak a hátfalig (eddig csak egy sor volt)
+- [x] Új modul: static/varos/uj/nagybolt.js (közel részletes polc, távol lefényképezett polc; ezért nem lassabb)
+- [ ] KÉSŐBB: bevásárlókocsit tolni, több vevő
+
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232g
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232h
 2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3272,3 +3282,4 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 102. [ ] 1232g: Belváros: Kávézó, Fodrász és a többi kis bolt elölről, oldalról és este
 103. [ ] 1232g: próbamenü → „Az egész sziget”: húzás, nagyítás, forgatás, koppintás egy névre
 104. [ ] 1232g: séta táblák és lámpák mellett: kikerüli őket
+105. [ ] 1232h: Szupermarket és Óriáskosár: kívülről az üvegen át, belül végig a folyosókon, vásárlás a pénztárnál

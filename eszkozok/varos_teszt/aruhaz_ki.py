@@ -1,0 +1,12 @@
+# aruhaz_ki.py ki.jpg óra : a két áruház kívülről, több szögből
+import sys,os,base64,io; sys.path.insert(0,'/tmp/sz')
+from playwright.sync_api import sync_playwright
+from PIL import Image
+import stub
+PORT=9700+os.getpid()%90; stub.indit(PORT)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); pg=b.new_page(viewport={'width':1000,'height':560}); e=[]; pg.on('pageerror',lambda x:e.append(str(x)[:500])); pg.on('console',lambda m:e.append(m.text[:900]) if m.type=='error' and 'ERR_' not in m.text and '404' not in m.text else None); pg.add_init_script('window.FIX=1;'); pg.goto(f'http://127.0.0.1:{PORT}/varos-uj?c=HU&g=4'); pg.wait_for_function('window.READY===true',timeout=300000)
+    r=pg.evaluate("""([ora,nevek])=>{const V=VAROS,R=V.renderer,c=V.camera,K=[];V.jatek.zar();window.setIdo(ora);R.setPixelRatio(1);for(const q of ['polc0','polc1','polc2','polc3','polc4','polc5','zold0','zold1','tej','fagy'])V.NB.keszit(q);for(const n of nevek){const g=V.landmarkGroups.find(g=>g.userData.b.nev===n),st=V.STYLE[n];g.updateMatrixWorld(true);for(const [x,y,z,tx,ty,tz] of [[2,1.7,9,0,1.8,-6],[-8,1.7,5,2,1.6,-6],[6,1.7,1.2,3,1.5,-12]]){const P=new THREE.Vector3(x,y,st.d/2+z-2.7).applyMatrix4(g.matrixWorld),Q=new THREE.Vector3(tx,ty,st.d/2+tz-2.7).applyMatrix4(g.matrixWorld);V.figP[0]=P.x;V.figP[1]=P.z;V.marad=[P.x,P.z];c.position.copy(P);LEPKOCKA(.05,900);LEPKOCKA(.05,950);const rr=R.render;R.render=()=>{};for(let i=0;i<6;i++){V.marad=[P.x,P.z];window.LEPKOCKA(.05,1000+i*50)}c.position.copy(P);for(let i=0;i<16;i++){V.marad=[P.x,P.z];window.LEPKOCKA(.05,2000+i*50)}R.render=rr;c.position.copy(P);c.fov=55;c.near=.1;c.aspect=1000/560;c.updateProjectionMatrix();c.lookAt(Q);c.updateMatrixWorld();R.shadowMap.needsUpdate=true;R.render(V.scene,c);K.push([R.domElement.toDataURL('image/jpeg',.88),R.info.render.triangles,R.info.render.calls])}}return K}""",[float(sys.argv[2]) if len(sys.argv)>2 else 11,['Szupermarket','Hipermarket']]) if pg.evaluate("()=>{window.THREE=window.THREE||VAROS.THREE;return 1}") else 0; print([k[1:] for k in r],e[:3]); b.close()
+im=[Image.open(io.BytesIO(base64.b64decode(x[0].split(',')[1]))) for x in r]; c=Image.new('RGB',(1950,364*2))
+for i,x in enumerate(im): c.paste(x.resize((650,364)),(i%3*650,i//3*364))
+c.save(sys.argv[1],quality=88)
