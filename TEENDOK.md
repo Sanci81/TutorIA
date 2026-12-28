@@ -3169,6 +3169,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] 3. Régió: Europe (Frankfurt) megvan; a kódban csak az EU-s (nem Global) változat használható; adatmegőrzés „none” még ellenőrizendő
 - [ ] 4. Egyetlen apró próbahívás (Playground): 12-28 14:26 „account is currently being verified”, legfeljebb kb. 2 óra; 16:30 körül újra. Ha akkor sem megy: levél az aws-verification@amazon.com címre. Utána megnézni, az ingyen keretből vonta-e le
       12-28 16:27 (Sándor): még mindig ugyanaz az üzenet. Új fióknál ez 1–2 nap vagy több is lehet. Holnap (12-29) délelőtt újra Run; ha délután sem megy, ingyenes ügyfélszolgálati megkeresés (Support → Account and billing), Claude megírja angolul
+      12-28 21:13 (Sándor): még mindig nem megy, a spamben sincs levél
 - [ ] 4b. TANÁRTESZT (Sándor 12-28 kérte): python tanar_teszt.py mindkét tanárral, magyar és spanyol, ugyanazok az órák, hibák száma egymás mellett. Harmadik versenyző is: egy olcsó másik a Bedrockról, pl. Mistral (előtte ár és EU-s futás ellenőrzése). A magyar a döntő: a Haiku oldala a magyart nem sorolja fel név szerint
 - [ ] 5. Átkötő az app.py-ban, kapcsolóval, CSAK a próba ágon; ugyanazok a kérdések mindkét tanárnak (tanar_teszt.py); futás előtt ár és Sándor OK-ja
 - [ ] 6. A beszédfelismerés most OpenAI-n fut: ehhez külön megoldás kell
@@ -3194,18 +3195,46 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Új modulok: static/varos/uj/reszlegek.js, static/varos/uj/boltelet.js
 - [ ] KÉSŐBB: a gyerek is tolhasson bevásárlókocsit; a kis boltokba be is lehessen menni
 
+### 2026-12-28 este – 1232j (KÉSZ 2026-12-28, Sándor még nem nézte meg; HU + ES)
+- [x] OKOS VÁROS (új modul: napirend.js): a járókelőknek neve, otthona, napirendje van (otthon → pékség → munka, munka → bolt → haza, délután mozi, sport, könyvtár…). 180 családi ház ajtaja is nyílik. Bolt után szatyor a kézben; az autós beteszi a csomagtartóba. Ismerősök megállnak beszélgetni, kirakatot néznek. Rákoppintva megmondják, hová mennek
+- [x] „Holdjárás”: az emberek oldalazva, hátrafelé csúsztak → mindenki arra néz, amerre megy
+- [x] Biciklis: nem áll meg a sáv végén, átteker a másik sávra; a haj nem lóg ki a sisakból
+- [x] Otthon: a kutya nem áll bele a padba, a gyerek mellé megy; a kabátok nem lógnak a függönybe
+- [x] Reptér: a szülő nem tűnik el (a kamera ment át rajta, és a közel állókat elrejtettük); a gyerek megkerüli a szülőt és a bőröndöt; a jelenetek végén nem fagy meg a kép
+- [x] Nagy boltok (új: bolteleje.js, elouveg.js): elöl kávézó, piactér, olajfák, padok, újságos, csomagpont, bankautomata; a színes dobozok helyén igazi áru; az üvegen át az ÉLŐ utca látszik
+- [x] Vásárlók: bejönnek az utcáról, kosár, 3–5 polc, sor, fizetés, szatyor, kimennek, és kint tovább mennek haza
+- [x] Mediterrán hangulat, nem mindenhol: festett csempe, terrakotta cserép, csíkos ponyva, nádlámpa
+- [x] Reptér kint (új: repterki.js): autókölcsönző telep, felhajtó az indulási szintre és lehajtó, gyaloghíd, 3 szintes parkolóház csigafeljáróval, irányító táblák, napelemes parkoló, ötféle autó sokféle színben, mozgó autók
+- [x] „Itt vagyok!” buborék: épületben ott ragadt a képernyőn → eltűnik (a DeepSeek is észrevette)
+- [x] fix333 Tartalék hang és beszédfelismerés: főhang Azure → 2. Azure-régió; leírás: OpenAI → Azure. Próba: /admin/hang-tartalek
+- [ ] SÁNDOR: 2. Azure Speech erőforrás másik EU-s régióban (pl. West Europe), Railway: AZURE_SPEECH_KEY2 és AZURE_SPEECH_REGION2 (a kulcs soha nem a chatbe) – 2027-01-06 ELŐTT
+- [x] fix334 Szülői lap: a szigeten töltött percek külön (naponta egy szám, PIN mögött, 60 nap után törlődik), adatvédelmi szöveg HU + ES
+- [ ] KÉSŐBB: az egyik nagy bolt átköltöztetése a lakónegyedbe (Sándor: „nem muszáj”)
+- [ ] ÖTLET (DeepSeek, 12-28): a következő reklámfilm első 5 másodperce a tanár és a gyerek legyen, a sziget utána; 30–60 mp-es „így néz ki egy 10 perces tanulás” videó
+- [ ] ÖTLET: 10 tipikus AI-tanár hiba ellenőrző kérdéssel (Sándor kérdezi a DeepSeektől) → beépíteni a tanártesztbe
+- [ ] ÖTLET (Sándor 12-28): videós módszer: felülnézeti terv, abból AI-videó (Higgsfield / Seedance); előtte ár és OK
+
+#### 🔒 ADATVÉDELMI ÁTVILÁGÍTÁS (Sándor 12-28 22:19: „nagyon félek, hogy nem vettünk észre valamit”)
+- [x] KÉSZ 2026-12-28 DPIA és adatkezelési nyilvántartás kiegészítve a szigetidővel (K14, 2/a pont)
+- [ ] 1. CLAUDE: teljes kódátvilágítás: mit kér, hol tárol, kinek küld, mikor töröl; összevetés az adatvédelmi oldallal, HU + ES, hibalistával
+- [ ] 2. SÁNDOR: az EDPB ingyenes weboldal-ellenőrzője (sütik, külső kérések) a tutoriacademia.com-on
+- [ ] 3. SÁNDOR + CLAUDE: az AEPD ingyenes Gestiona RGPD kérdőíve (a Facilita kis kockázatú adatokhoz való, nálunk gyerekek és MI van)
+- [ ] 4. A Railway-adatbázis US West régióban van (DPA + SCC megvan, a tájékoztató leírja) → átköltöztetés az EU-ba, ez a legnagyobb egyszerűsítés
+- [ ] 5. Indulás előtt adatvédelmi szakember nézze át a kész DPIA-t (ár előre!)
+- [ ] TANÁRTESZT, DeepSeek 10 pontja: kiadja-e a választ; dicsér-e rossz válaszért; kér-e indoklást; megkeresi-e a hibás lépést; vált-e rajzra; ellenőriz-e új példán; egy jó válasz után „megtanultad”-e; mit tesz „nem tudom”-ra; túl sokat beszél-e; igazítja-e az ismétlést. ‼️ A DeepSeek 42 − 7 példája HIBÁS (37-et írt, a helyes 35): az ilyen hibát a teszt is fogja meg
+
 #### ⏰ LEÁLLÓ OpenAI-MODELLEK (Claude 2026-12-28 nézte át az app.py-t és az OpenAI listáját)
 - [x] A 2027-01-14-i leállás (régi mini és képes modellek) nem érinti a kódot: már gpt-5.4-mini és gpt-image-2 van benne
-- [ ] Sándor: Railway → Variables: van-e MODELL_ kezdetű sor? Ami ott áll, az felülírja a kódot
-- [ ] 2027-01-06 előtt: a tartalék hang (gpt-4o-mini-tts, tts-1) megszűnik; csak akkor szólna, ha az Azure nem működik. Hangkód, ezért csak Sándor OK-jával cserélni
-- [ ] 2027-02-26 előtt: a beszédfelismerés tartaléka (gpt-4o-mini-transcribe) megszűnik; ez is csak OK-val
+- [x] KÉSZ 2026-12-28 (nincs ilyen sor, jó) Sándor: Railway → Variables: van-e MODELL_ kezdetű sor? Ami ott áll, az felülírja a kódot
+- [x] KÓD KÉSZ 2026-12-28 (fix333), még fel kell venni a 2. Azure-régiót (lásd 1232j) – 2027-01-06 előtt: a tartalék hang (gpt-4o-mini-tts, tts-1) megszűnik; csak akkor szólna, ha az Azure nem működik. Hangkód, ezért csak Sándor OK-jával cserélni
+- [x] KÓD KÉSZ 2026-12-28 (fix333) – 2027-02-26 előtt: a beszédfelismerés tartaléka (gpt-4o-mini-transcribe) megszűnik; ez is csak OK-val
 
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232i
-2. [ ] Óra: a négy segítő gomb a tábla alatt (írásban, hangban, telefonon)
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232j
+2. [x] LÁTTA 2026-12-28 (nem minden óránál) Óra: a négy segítő gomb a tábla alatt
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
-5. [ ] A nap rejtélye (Feladataim → 🔎), mindkét oldalon
+5. [x] KIPRÓBÁLTA 2026-12-28, jó. A nap rejtélye (Feladataim → 🔎), mindkét oldalon
 6. [ ] Óriáskosár és szupermarket kívül-belül, a nagy parkoló
 7. [ ] Erőmű belül
 8. [ ] Lábak a földön: állatkert, óváros, járdaszélek
@@ -3219,7 +3248,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 16. [ ] Hang: „620”, „10 000” – HU és ES
 17. [ ] Emlékeztető e-mail a zsiráffal
 18. [ ] Zene a főtéren; kísérő választása és érkezés
-19. [ ] Az 5. reklámfilm HU és ES: varos_reklam5_hu.mp4, varos_reklam5_es.mp4 (reklamfilm mappa). A 4.-et megnézte (12-26): „sokat javult”, de a naplemente túl színes volt. A 3. filmet Sándor megnézte: „nagyon tetszik”, a hibáit a 4.-ben javítottam.
+19. [x] ELAVULT, helyette a 85. pont (7. film). Az 5. reklámfilm HU és ES: varos_reklam5_hu.mp4, varos_reklam5_es.mp4 (reklamfilm mappa). A 4.-et megnézte (12-26): „sokat javult”, de a naplemente túl színes volt. A 3. filmet Sándor megnézte: „nagyon tetszik”, a hibáit a 4.-ben javítottam.
 20. [x] KÉSZ 2026-12-27 (elküldve) OpenAI ZDR-kérelem elküldése (jogi/openai_zdr_kerelem.txt)
 21. [ ] Szülői oldal: „Hogy megy?” és a heti doboz a gyerekkártyán (HU és ES)
 22. [ ] Magyaróra vagy angolóra: a tanár lépésről lépésre halad, nem ugrál (HU), Lengua vagy Inglés (ES)
@@ -3306,9 +3335,18 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 103. [ ] 1232g: próbamenü → „Az egész sziget”: húzás, nagyítás, forgatás, koppintás egy névre
 104. [ ] 1232g: séta táblák és lámpák mellett: kikerüli őket
 105. [ ] 1232h: Szupermarket és Óriáskosár: kívülről az üvegen át, belül végig a folyosókon, vásárlás a pénztárnál
-106. [ ] 1232i: próbamenü → „Az egész sziget”: kicsinyíteni teljesen; az áruházak teteje ne villogjon
+106. [x] JÓ 2026-12-28 1232i: próbamenü → „Az egész sziget”: kicsinyíteni teljesen; az áruházak teteje ne villogjon
 107. [ ] 1232i: „✈️ Repülős bevezető újra”: bőrönd levétele, taxi indulása (látszanak-e az utasok), érkezés haza a nagyival
 108. [ ] 1232i: Otthon: a kutya új alakja
 109. [ ] 1232i: Óriáskosár belül: ruha, játék, elektronika, fagyasztott, tejes fal; az emberek mozgása, kikerülés
 110. [ ] 1232i: Belváros: Kerékpárok, Zöldséges, Játékbolt és a többi kis bolt kirakata közelről: eladó, vevő
 111. [ ] 1232i: autók tetején a csomag és a bicikli
+112. [ ] 1232j: Főtér vagy belváros 2–3 percig: szatyros emberek, beszélgetők, nyíló házajtók; koppints egy emberre
+113. [ ] 1232j: Szupermarket belül: kávézó, piactér, az üvegen át az élő utca; egy vásárló útja az ajtótól a kasszáig
+114. [ ] 1232j: „✈️ Repülős bevezető újra”: bőrönd levétele, beszállás a taxiba, a szülő végig látszik-e
+115. [ ] 1232j: Repülőtér felülről: felhajtó, parkolóház, autókölcsönző
+116. [ ] 1232j: Biciklis a sáv végén; otthon a kutya és a kabátok
+117. [ ] 1232j: Belváros: Zöldséges, Lakásdísz csempés kirakata, Virágbolt, Kávézó
+118. [ ] 1232j: Szülői lap → „Hogy megy?”: „🏝️ A szigeten: … perc”
+119. [ ] Vár belül (próbamenü → 🕐 Idő → nappal): lovagterem, várkonyha, toronyszoba
+120. [ ] /admin/hang-tartalek: „Próba magyarul” és „Próba spanyolul”

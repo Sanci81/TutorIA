@@ -243,7 +243,7 @@ MODELL_TTS_TARTALEK = os.environ.get("MODELL_TTS_TARTALEK", "tts-1")
 MODELL_KEP = os.environ.get("MODELL_KEP", "gpt-image-2")   # fix326: a gpt-image-1 2026-10-23-án leállt (AI-figyelő); a kártyakép-készítő már a gpt-image-2-t használja
 
 STT_MODEL = os.environ.get("STT_MODEL", "gpt-transcribe")
-STT_MODEL_TARTALEK = os.environ.get("STT_MODEL_TARTALEK", "gpt-4o-mini-transcribe")
+STT_MODEL_TARTALEK = os.environ.get("STT_MODEL_TARTALEK", "azure")   # fix333: a gpt-4o-mini-transcribe 2027-02-26-án leáll
 
 
 # ── Megy-e már a fizetés? ───────────────────────────────────────────────────
@@ -2467,7 +2467,7 @@ def _jogi_adatok() -> dict[str, str]:
 # A jogi oldalak frissítési dátuma. EGY helyen kell átírni (ISO alakban),
 # a magyar és a spanyol szöveg innen kapja a saját nyelvének megfelelő
 # formát – így nem fordulhat elő, hogy a spanyol oldalon magyar dátum áll.
-JOGI_FRISSITVE_ISO = "2026-12-27"
+JOGI_FRISSITVE_ISO = "2026-12-28"
 
 _HO_HU = ("január", "február", "március", "április", "május", "június",
           "július", "augusztus", "szeptember", "október", "november",
@@ -2788,6 +2788,12 @@ def hogy_megy():
     )
     _reszletek_hozza(jelentes, session["parent_id"], _valaszthato[idoszak])
     jelentes = _jelentes_nevek(jelentes)
+    try:  # fix334: a tanulás mellett külön a szigeten töltött idő
+        _sziget = database.varos_ido_osszeg(session["parent_id"], _valaszthato[idoszak])
+        for _gy in (jelentes or {}).get("gyerekek") or []:
+            _gy["sziget"] = int(round(_sziget.get(_gy.get("id"), 0.0)))
+    except Exception:
+        logger.exception("Szuloi lap szigetido hiba")
     try:
         _nyelvnevek(jelentes, g.lang == "es")
     except Exception:
@@ -3323,6 +3329,7 @@ def feladat_ertesites():
     # hozzá külön időzítő. Próbában NEM töröl semmit.
     if not proba:
         try:
+            database.varos_ido_torlese()
             _takaritas = database.regi_beszelgetesek_torlese()
             if _takaritas.get("torolt"):
                 logger.warning("MEGORZES: %s regi beszelgetes torolve (%s elott)",
@@ -4217,6 +4224,7 @@ def _varos_uj_adat(child: dict) -> dict:
         "allapot": url_for("child_varos_uj_allapot", child_id=child_id),
         "vasarlas": url_for("child_varos_uj_vasarlas", child_id=child_id),
         "napi": url_for("child_varos_uj_napi", child_id=child_id),
+        "ido": url_for("child_varos_uj_ido", child_id=child_id),
         # Előbb tanulás, aztán játék: naponta egy játék vagy film szabad, a többi
         # NAPI_ERME_PERC perc tanulás után nyílik meg. Kikapcsolás: VAROS_TANULAS_ELOL=0
         "tanulasElol": os.environ.get("VAROS_TANULAS_ELOL", "1").strip() != "0",
@@ -4296,6 +4304,19 @@ def child_varos_uj_napi(child_id: int):
     if kapott is None:
         return jsonify({"ok": False, "hiba": "tanulas", **_varos_uj_szamok(child_id)})
     return jsonify({"ok": True, "kapott": kapott, **_varos_uj_szamok(child_id)})
+
+
+@app.route("/children/<int:child_id>/varos-uj/ido", methods=["POST"])
+@login_required
+def child_varos_uj_ido(child_id: int):
+    """A szigeten töltött idő (másodperc): csak a napi összeg marad meg, a szülői lapra."""
+    if not database.get_child_by_id(child_id, session["parent_id"]):
+        abort(404)
+    mp = (request.get_json(silent=True) or {}).get("mp")
+    if isinstance(mp, bool) or not isinstance(mp, (int, float)) or not 0 < mp <= 90:
+        return jsonify({"ok": False}), 400
+    database.varos_ido_ad(child_id, mp)
+    return jsonify({"ok": True})
 
 
 @app.route("/children/<int:child_id>/varos-uj/vasarlas", methods=["POST"])
@@ -10896,6 +10917,17 @@ def _whisper_transcribe(
         valasz = client.audio.transcriptions.create(**kwargs)
         return (valasz.text or "").strip()
 
+    def _tartalek_atiras() -> str:
+        """fix333: 1. Azure (EU, nem áll le) → 2. a régi OpenAI-tartalék, amíg él."""
+        if STT_MODEL_TARTALEK == "azure":
+            nyelvek = force_language or (whisper_lang if language in lang_map else None)
+            try:
+                return _azure_leirat(audio_bytes, filename, nyelvek, kulcsszavak)
+            except Exception as exc:
+                logger.warning("STT Azure-tartalek nem sikerult: %s", exc)
+            return _atiras("gpt-4o-mini-transcribe", uj_stilus=False)
+        return _atiras(STT_MODEL_TARTALEK, uj_stilus=False)
+
     try:
         result = _atiras(STT_MODEL, uj_stilus=True)
     except Exception as exc:
@@ -10904,13 +10936,13 @@ def _whisper_transcribe(
             STT_MODEL, str(exc).splitlines()[0] if str(exc) else exc,
             STT_MODEL_TARTALEK,
         )
-        result = _atiras(STT_MODEL_TARTALEK, uj_stilus=False)
+        result = _tartalek_atiras()
     # 2026-10-26: a fő felismerő hiba NÉLKÜL üres szöveget adott vissza, és a
     # gyerek csak azt látta: „Nem értettem”. Ha üres, megkérdezzük a tartalék
     # modellt is – ha az is üres, akkor tényleg csend volt a felvételen.
     if not result and STT_MODEL_TARTALEK and STT_MODEL_TARTALEK != STT_MODEL:
         try:
-            result = _atiras(STT_MODEL_TARTALEK, uj_stilus=False)
+            result = _tartalek_atiras()
             logger.warning("[VOICE-DEBUG] %s ures volt, tartalek (%s): %r",
                            STT_MODEL, STT_MODEL_TARTALEK, result[:80])
         except Exception as exc:
@@ -11487,7 +11519,106 @@ def _tts_split_foreign(text: str) -> list[tuple[str, str | None]]:
     return merged or [(text, None)]
 
 
-def _azure_post(region: str, key: str, ssml: str) -> bytes | None:
+def _azure_helyek() -> list[tuple[str, str, str]]:
+    """Az Azure beszéd-erőforrások sorrendben: (név, kulcs, régió).
+
+    fix333 (2026-12-28, Sándor: „a tartalék hangnak is működnie kell”): az OpenAI
+    2027-01-06-án leállítja a felolvasó modelljeit, és nem ad helyettük olyat,
+    amelyik ugyanígy hívható. A tartalék ezért egy MÁSIK EU-régióban lévő saját
+    Azure-erőforrás: ugyanaz a Noémi / Elvira hang, ugyanaz az adatfeldolgozói
+    szerződés. Beállítás: AZURE_SPEECH_KEY2 + AZURE_SPEECH_REGION2."""
+    helyek = []
+    for nev, k, r in (("azure1", "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"),
+                      ("azure2", "AZURE_SPEECH_KEY2", "AZURE_SPEECH_REGION2")):
+        kulcs = (os.environ.get(k) or "").strip()
+        regio = (os.environ.get(r) or "").strip().replace(" ", "").lower()
+        if kulcs and regio:
+            helyek.append((nev, kulcs, regio))
+    return helyek
+
+
+def _azure_post_biztos(ssml: str) -> bytes | None:
+    """Fő régió → még egyszer a fő régió (pillanatnyi zavar) → tartalék régió."""
+    helyek = _azure_helyek()
+    sor = (helyek[:1] * 2 + helyek[1:]) if helyek else []
+    kihagy = set()
+    for i, (nev, kulcs, regio) in enumerate(sor):
+        if nev in kihagy:
+            continue
+        try:
+            data = _azure_post(regio, kulcs, ssml, timeout=12 if len(sor) > i + 1 else 30)
+            if data:
+                if i:
+                    print(f"[TTS] tartalek ut: {nev} ({i + 1}. probalkozas)", flush=True)
+                return data
+        except urllib.error.HTTPError as exc:
+            print(f"[TTS-DEBUG] {nev} hiba: HTTP {exc.code}", flush=True)
+            # 400/401/403: ugyanott másodszor sem menne; 400-nál (hibás szöveg) sehol
+            if exc.code == 400:
+                return None
+            if exc.code in (401, 403, 429):
+                kihagy.add(nev)
+        except Exception as exc:
+            print(f"[TTS-DEBUG] {nev} hiba: {exc!r}", flush=True)
+            if i == 0 and isinstance(exc, TimeoutError):
+                kihagy.add(nev)
+    return None
+
+
+def _azure_leirat(audio_bytes: bytes, filename: str, nyelv: str | None,
+                  szavak: list[str] | None = None, csak: str | None = None) -> str:
+    """Beszédfelismerés az Azure gyors átírójával (Fast Transcription).
+
+    fix333: ez a TARTALÉK, ha a gpt-transcribe nem válaszol vagy üreset ad. A régi
+    tartalék (gpt-4o-mini-transcribe) 2027-02-26-án leáll. Ugyanaz az EU-s Azure-
+    fiók, mint a felolvasásé, új cég nem kapja meg a gyerek hangját."""
+    import uuid
+    teljes = {"hu": "hu-HU", "es": "es-ES", "en": "en-GB", "de": "de-DE", "fr": "fr-FR"}
+    locales = [teljes[nyelv]] if nyelv in teljes else ["hu-HU", "es-ES", "en-GB"]
+    meghat: dict = {"locales": locales, "profanityFilterMode": "None"}
+    if szavak:
+        meghat["phraseList"] = {"phrases": szavak[:100]}
+    utolso: Exception | None = None
+    for nev, kulcs, regio in _azure_helyek():
+        if csak and nev != csak:
+            continue
+        for kiserlet in (0, 1):
+            hatar = "tutoria" + uuid.uuid4().hex
+            fnev = filename if "." in filename else filename + ".webm"
+            fnev = "".join(c for c in fnev if c.isalnum() or c in "._-") or "hang.webm"
+            test = (
+                f'--{hatar}\r\nContent-Disposition: form-data; name="definition"\r\n'
+                f'Content-Type: application/json\r\n\r\n{json.dumps(meghat, ensure_ascii=False)}\r\n'
+                f'--{hatar}\r\nContent-Disposition: form-data; name="audio"; filename="{fnev}"\r\n'
+                f'Content-Type: application/octet-stream\r\n\r\n'
+            ).encode("utf-8") + audio_bytes + f"\r\n--{hatar}--\r\n".encode("ascii")
+            req = urllib.request.Request(
+                f"https://{regio}.api.cognitive.microsoft.com/speechtotext/"
+                "transcriptions:transcribe?api-version=2025-10-15",
+                data=test, method="POST",
+                headers={"Ocp-Apim-Subscription-Key": kulcs,
+                         "Content-Type": f"multipart/form-data; boundary={hatar}"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    ki = json.loads(resp.read().decode("utf-8"))
+                return " ".join((x.get("text") or "").strip()
+                                for x in ki.get("combinedPhrases") or []).strip()
+            except urllib.error.HTTPError as exc:
+                utolso = exc
+                # Ha a nyelvhez nincs szólista, szólista nélkül még egyszer.
+                if exc.code == 400 and "phraseList" in meghat and kiserlet == 0:
+                    meghat.pop("phraseList")
+                    continue
+                break
+            except Exception as exc:
+                utolso = exc
+                break
+    if utolso is not None:
+        raise utolso
+    raise NotImplementedError("Azure beszéd nincs beállítva")
+
+
+def _azure_post(region: str, key: str, ssml: str, timeout: int = 30) -> bytes | None:
     """SSML → mp3 bytes az Azure REST végponton."""
     url = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
     req = urllib.request.Request(
@@ -11501,7 +11632,7 @@ def _azure_post(region: str, key: str, ssml: str) -> bytes | None:
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = resp.read()
     return data or None
 
@@ -11566,9 +11697,7 @@ def _azure_tts_speak(text: str) -> bytes | None:
     """Azure Speech TTS → mp3 bytes, vagy None hiba/hiányzó config esetén."""
     text = _felolvasasra(text)
     try:
-        key = (os.environ.get("AZURE_SPEECH_KEY") or "").strip()
-        region = (os.environ.get("AZURE_SPEECH_REGION") or "").strip()
-        if not key or not region:
+        if not _azure_helyek():
             return None
         active_curr = (_active_curriculum() or "HU").upper()
         if active_curr == "ES":
@@ -11604,7 +11733,7 @@ def _azure_tts_speak(text: str) -> bytes | None:
                 ssml = (f'<speak version="1.0" xml:lang="{lang}">'
                         + "".join(_parts) + "</speak>")
                 print(f"[TTS-DEBUG] jelolt ssml: {len(_segs)} szegmens", flush=True)
-                return _azure_post(region, key, ssml)
+                return _azure_post_biztos(ssml)
         # Az idegen nyelvi szavakat SAJÁT anyanyelvi hanggal mondatjuk ki.
         # Az Azure <lang xml:lang> eleme csak többnyelvű hangoknál működik, a
         # Noémi/Tamás/Elvira nem ilyen — ezért egy SSML-en belül több <voice>
@@ -11632,23 +11761,7 @@ def _azure_tts_speak(text: str) -> bytes | None:
                 f'<prosody rate="{TTS_TEMPO_SSML}">{escaped}</prosody>'
                 f'</voice></speak>'
             )
-        url = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
-        req = urllib.request.Request(
-            url,
-            data=ssml.encode("utf-8"),
-            headers={
-                "Ocp-Apim-Subscription-Key": key,
-                "Content-Type": "application/ssml+xml",
-                "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3",
-                "User-Agent": "TutorIA",
-            },
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = resp.read()
-        if not data:
-            return None
-        return data
+        return _azure_post_biztos(ssml)
     except Exception as exc:
         print(f"[TTS-DEBUG] azure hiba: {exc!r}", flush=True)
         return None
@@ -22463,6 +22576,80 @@ def admin_naplo():
     except ValueError:
         db_n = 3
     return Response(database.naplo_szoveg(db_n), mimetype="text/plain; charset=utf-8")
+
+
+@app.route("/admin/hang-tartalek")
+@login_required
+def admin_hang_tartalek():
+    """fix333: a hang és a beszédfelismerés MINDEN útja egyenként kipróbálva.
+
+    Gyerek hangja nem kell hozzá: a felolvasott próbamondatot adjuk vissza a
+    felismerőnek. Pár tizedcent egy futás."""
+    tiltas = _admin_kapu()
+    if tiltas is not None:
+        return tiltas
+    from markupsafe import escape as e
+    es = (request.args.get("ny") or "hu").lower() == "es"
+    mondat = ("Hoy aprendemos las tablas de multiplicar." if es
+              else "Ma a szorzótáblát gyakoroljuk együtt.")
+    sorok, minta = [], None
+
+    def sor(nev, ok, mi):
+        sorok.append(f"<tr><td>{'✅' if ok else '❌'}</td><td><b>{e(nev)}</b></td><td>{mi}</td></tr>")
+
+    lang, voice = ("es-ES", AZURE_VOICE_ES) if es else ("hu-HU", AZURE_VOICE_HU)
+    ssml = (f'<speak version="1.0" xml:lang="{lang}"><voice name="{voice}">'
+            f'{_ssml_escape(mondat)}</voice></speak>')
+    helyek = _azure_helyek()
+
+    def lejatszo(adat):
+        import base64
+        return ("<audio controls src='data:audio/mpeg;base64,"
+                + base64.b64encode(adat).decode("ascii") + "'></audio>")
+
+    def hibaszoveg(exc):
+        return e(f"HTTP {exc.code}" if hasattr(exc, "code") else type(exc).__name__)
+
+    if request.args.get("fut") == "1":
+        for nev, cim in (("azure1", "Felolvasás – fő út (Azure)"),
+                         ("azure2", "Felolvasás – tartalék (Azure, másik régió)")):
+            hely = next((h for h in helyek if h[0] == nev), None)
+            if not hely:
+                sor(cim, False, "nincs beállítva a Railway-en")
+                continue
+            try:
+                adat = _azure_post(hely[2], hely[1], ssml, timeout=15)
+                minta = minta or adat
+                sor(cim, bool(adat), e(hely[2]) + " " + lejatszo(adat or b""))
+            except Exception as exc:
+                sor(cim, False, hibaszoveg(exc))
+        if minta:
+            try:
+                import io
+                buf = io.BytesIO(minta)
+                buf.name = "proba.mp3"
+                v = _openai_client(_openai_api_key(), request_timeout=60.0).audio.transcriptions.create(
+                    model=STT_MODEL, file=buf, extra_body={"languages": ["es" if es else "hu"]})
+                sor("Beszédfelismerés – fő út (" + STT_MODEL + ")", bool(v.text), e(v.text or "üres"))
+            except Exception as exc:
+                sor("Beszédfelismerés – fő út", False, hibaszoveg(exc))
+            for nev, _k, regio in helyek:
+                try:
+                    t = _azure_leirat(minta, "proba.mp3", "es" if es else "hu", None, csak=nev)
+                    sor("Beszédfelismerés – tartalék (Azure, " + regio + ")", bool(t), e(t or "üres"))
+                except Exception as exc:
+                    sor("Beszédfelismerés – tartalék (Azure, " + regio + ")", False, hibaszoveg(exc))
+    return Response(
+        "<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<title>Hang-tartalék próba</title><div style='font:16px/1.6 system-ui,sans-serif;max-width:860px;"
+        "margin:30px auto;padding:0 18px'><h1 style='font-size:1.3rem'>Hang és beszédfelismerés: minden út próbája</h1>"
+        f"<p>Próbamondat: <b>{e(mondat)}</b></p><p>"
+        "<a href='?ny=hu&fut=1' style='padding:10px 18px;background:#17604A;color:#fff;border-radius:10px;"
+        "text-decoration:none;font-weight:800'>Próba magyarul</a> "
+        "<a href='?ny=es&fut=1' style='padding:10px 18px;background:#2f5d8a;color:#fff;border-radius:10px;"
+        "text-decoration:none;font-weight:800'>Próba spanyolul</a></p>"
+        f"<table cellpadding='8' style='border-collapse:collapse'>{''.join(sorok)}</table></div>",
+        mimetype="text/html; charset=utf-8")
 
 
 @app.route("/admin/latogatottsag")

@@ -108,6 +108,9 @@
   {% set rz = gy.reszlet if gy.reszlet is defined else none %}
   <div class="hm-gyerek" id="gy-{{ gy.id }}">
     <h2 class="hm-nev">{{ gy.nev }}</h2>
+    {% if gy.sziget is defined and gy.sziget > 0 %}
+    <p class="hm-sor hm-sziget">🏝️ {% if lang == 'es' %}En la isla: <b>{{ gy.sziget }} min</b> <small>(paseo y juego, no cuenta como estudio)</small>{% else %}A szigeten: <b>{{ gy.sziget }} perc</b> <small>(séta és játék, nem számít tanulásnak)</small>{% endif %}</p>
+    {% endif %}
 
     {% if gy.perc and gy.perc > 0 %}
       <div>

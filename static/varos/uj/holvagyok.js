@@ -17,6 +17,8 @@
   const jel = document.createElement('div'), be = document.createElement('b'), ik = document.createElement('i'), sz = document.createElement('span'), g = document.createElement('button');
   jel.className = 'hv-jel'; ik.textContent = '🧒'; sz.textContent = t('Itt vagyok!', '¡Estoy aquí!'); be.appendChild(ik); jel.append(be, sz);
   g.className = 'hv-g'; g.type = 'button'; g.textContent = '🧒 ' + t('Hol vagyok?', '¿Dónde estoy?'); document.body.append(jel, g);
+  // 1232j: épületbe lépéskor vagy a bevezetőben is eltűnik (eddig a képernyőn ragadt, ezért látszott a boltban „elcsúszva”)
+  setInterval(() => { if (jel.style.display === 'block' && (V.helyette || V.bevezetoMegy)) V.holJel(); }, 250);
   // vissza a figurához: a szokásos követő nézet, közelről
   V.holVagyok = () => { V.wc.want = 10; V.wc.base = .42; V.wc.hold = 0; window.setEye(false); };
   g.onclick = jel.onclick = V.holVagyok; jel.title = t('Ide nagyítok', 'Acercar aquí');

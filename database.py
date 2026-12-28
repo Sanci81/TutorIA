@@ -36,6 +36,7 @@ from sqlalchemy import (
     delete,
     func,
     select,
+    update,
 )
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship
@@ -364,6 +365,22 @@ class VarosNapiErme(Base):
     nap: Mapped[date] = mapped_column(Date, nullable=False)
     feladat: Mapped[str] = mapped_column(String(20), nullable=False)
     erme: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class VarosNapiIdo(Base):
+    """A szigeten töltött idő: gyerekenként naponta EGY szám (perc), semmi más.
+
+    fix334 (2026-12-28, Sándor): a szülő külön lássa a tanulást és a szigetet.
+    Csak a PIN mögötti szülői lapon látszik, 60 nap után törlődik."""
+    __tablename__ = "varos_napi_ido"
+    __table_args__ = (UniqueConstraint("child_id", "nap"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    child_id: Mapped[int] = mapped_column(
+        ForeignKey("children.id", ondelete="CASCADE"), nullable=False
+    )
+    nap: Mapped[date] = mapped_column(Date, nullable=False)
+    perc: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
 
 
 class ChildTopicScore(Base):
@@ -2029,6 +2046,7 @@ def get_parent_by_id(parent_id: int) -> dict[str, Any] | None:
 _GYEREK_TABLAK = (
     Vocabulary, ChildLearningTime, ChildTopicScore,
     ChildUsage, ChildProgress, ChildWallet, ChildCard,
+    VarosNapiErme, VarosNapiIdo,
 )
 
 
@@ -2059,6 +2077,10 @@ def export_parent_data(parent_id: int) -> dict[str, Any]:
                 "letrehozva": gy.created_at.isoformat() if gy.created_at else None,
                 "beszelgetesek": [],
                 "tanulasi_ido": [],
+                "sziget_ido": [
+                    {"datum": v.nap.isoformat(), "perc": round(v.perc, 1)}
+                    for v in db.scalars(select(VarosNapiIdo).where(
+                        VarosNapiIdo.child_id == gy.id).order_by(VarosNapiIdo.nap)).all()],
                 "eredmenyek": [],
             }
             munkamenetek = db.scalars(
@@ -3163,6 +3185,60 @@ def varos_napi_erme_ad(child_id: int, feladat: str, erme: int, perc_hatar: float
         db.close()
     add_coins_wallet(child_id, int(erme))
     return int(erme)
+
+
+VAROS_IDO_NAP = 60  # ennyi nap után törlődik
+
+
+def varos_ido_ad(child_id: int, mp: float) -> None:
+    """Hozzáad legfeljebb 75 másodpercet a mai szigetidőhöz (a böngésző percenként küldi)."""
+    perc = max(0.0, min(75.0, float(mp))) / 60.0
+    if perc <= 0:
+        return
+    for _ in range(2):
+        db = _session()
+        try:
+            r = db.execute(update(VarosNapiIdo).where(
+                VarosNapiIdo.child_id == child_id, VarosNapiIdo.nap == date.today(),
+                VarosNapiIdo.perc < 1440).values(perc=VarosNapiIdo.perc + perc))
+            if not r.rowcount:
+                db.add(VarosNapiIdo(child_id=child_id, nap=date.today(), perc=perc))
+            db.commit()
+            return
+        except IntegrityError:
+            db.rollback()  # egyszerre két kérés hozta létre a sort: újra, most már növeljük
+        finally:
+            db.close()
+
+
+def varos_ido_osszeg(parent_id: int, napok: int) -> dict[int, float]:
+    """Gyerekenként a szigeten töltött percek az elmúlt `napok` napban (a mai is)."""
+    db = _session()
+    try:
+        tol = date.today() - timedelta(days=max(1, int(napok)) - 1)
+        sorok = db.execute(
+            select(VarosNapiIdo.child_id, func.sum(VarosNapiIdo.perc))
+            .join(Child, Child.id == VarosNapiIdo.child_id)
+            .where(Child.parent_id == parent_id, VarosNapiIdo.nap >= tol)
+            .group_by(VarosNapiIdo.child_id)).all()
+        return {int(k): float(p or 0) for k, p in sorok}
+    finally:
+        db.close()
+
+
+def varos_ido_torlese() -> int:
+    """A 60 napnál régebbi szigetidők törlése (a napi takarítás hívja)."""
+    db = _session()
+    try:
+        r = db.execute(delete(VarosNapiIdo).where(
+            VarosNapiIdo.nap < date.today() - timedelta(days=VAROS_IDO_NAP)))
+        db.commit()
+        return int(r.rowcount or 0)
+    except Exception:
+        db.rollback()
+        return 0
+    finally:
+        db.close()
 
 
 def get_learning_time_today(
