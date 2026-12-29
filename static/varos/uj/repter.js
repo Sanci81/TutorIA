@@ -110,6 +110,6 @@
       for (let i = 0; i < N; i++) { const c = kocsiB[(((-(n0 + i)) % N) + N) % N]; c.g.visible = i > sl || (i === sl && !(fe > 0)); fek(c, ex + (elt - i) * LEPK, ez, .60, aa); }
       if (kov && fe > 0) { const e = V.EM.EMELUT(Math.max(PT, fe)), tr = Math.atan2(e.p[0], e.p[2] + .22); vil1(e.p); kov.g.visible = true; fek(kov, vh.x, vh.z, Math.max(fe > .5 ? .66 : .60, e.p[1]), tr + RY + PI); } else if (kov) kov.g.visible = false; void dt; });
     // a kiválasztott bőrönd felrakása kezdődjön most; és hol lesz a szalagon s másodperc múlva
-    T.indit = (b, q) => { T.eltol = (Uf - b.o) / SEB - E0 * LE - .35 - q; n0 = null; }; T.holLesz = (b, q) => szalag(b.o + (q + T.eltol) * SEB);
+    T.indit = (b, q) => { T.eltol = (Uf - b.o) / SEB - E0 * LE - .35 - q; n0 = null; }; T.hozd = (b, u, q) => { T.eltol = (u - b.o) / SEB - q; T.hozdQ = q; n0 = null; }; /* 1232k: a bőrönd a q időpontban legyen a szalag u pontján */ T.holLesz = (b, q) => szalag(b.o + (q + T.eltol) * SEB);
     }, zar(T) { (T.kepek || []).forEach(x => x.dispose()); }};
 })();

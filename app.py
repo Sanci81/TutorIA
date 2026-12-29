@@ -88,6 +88,12 @@ from database import RESET_TOKEN_HOURS
 
 logger = logging.getLogger(__name__)
 
+
+def _cim_takart(cim: str | None) -> str:
+    """fix335 (1232k, adatvédelmi átvizsgálás): a szerver naplójába soha ne kerüljön teljes e-mail-cím."""
+    nev, _, dom = str(cim or "").partition("@")
+    return f"{nev[:2]}***@{dom}"
+
 # Azure Speech TTS hangok (könnyen cserélhetők)
 AZURE_VOICE_HU = "hu-HU-NoemiNeural"
 AZURE_VOICE_ES = "es-ES-ElviraNeural"
@@ -2406,7 +2412,7 @@ def register():
             _latogatas_esemeny("regisztralt")
             database.szulo_nyelv_beallit(parent_id, g.lang)   # fix164: levelek nyelve gyerek nélkül is
             if not _megerosito_level(parent_id, email.strip().lower(), g.lang):
-                logger.error("Megerősítő levél NEM ment ki: %s", email)
+                logger.error("Megerősítő levél NEM ment ki: %s", _cim_takart(email))
             return render_template("megerosites.html", email=email.strip().lower())
 
         parent_id = database.create_parent(
@@ -4337,7 +4343,7 @@ def child_varos_uj_vasarlas(child_id: int):
     if not database.spend_coins_wallet(child_id, osszeg):
         szamok = _varos_uj_szamok(child_id)
         return jsonify({"ok": False, "hiba": "keves", "hiany": osszeg - szamok["erme"], **szamok})
-    print(f"[VAROS] child={child_id} kosar={dict(kosar)} ar={osszeg}", flush=True)
+    # fix335: a naplóba nem írjuk ki, melyik gyerek mit vett (nincs rá szükség)
     return jsonify({"ok": True, "ar": osszeg, **_varos_uj_szamok(child_id)})
 
 
@@ -23575,7 +23581,7 @@ def _emlekezteto_kor() -> None:
             if _emlekezteto_level(sz["email"], nyelv, szam + 1, leir, fizetos, maradek,
                                   nevek, (ma - utolso).days, gyerek_db=gyerek_db):
                 database.emlekezteto_allit(sz["id"], szam + 1, ma)
-                app.logger.warning("Emlekezteto (%s.) kiment: %s", szam + 1, sz["email"])
+                app.logger.warning("Emlekezteto (%s.) kiment: %s", szam + 1, _cim_takart(sz["email"]))
         except Exception:                                  # pragma: no cover
             app.logger.exception("Emlékeztető hiba (szülő %s)", sz.get("id"))
 
@@ -23654,12 +23660,12 @@ def _megujitas_kor() -> None:
             if (fordulo - ma).days > MEGUJITAS_ELORE_NAP or sz.get("megujitas_ertesitve") == fordulo:
                 continue
             if (fordulo - ma).days < 15:
-                app.logger.warning("Megujitasi ertesito KESVE (%s nap): %s", (fordulo - ma).days, sz["email"])
+                app.logger.warning("Megujitasi ertesito KESVE (%s nap): %s", (fordulo - ma).days, _cim_takart(sz["email"]))
             nyelv = sz.get("nyelv") or "hu"
             if _megujitas_level(sz["email"], nyelv, csomagok.nev(kulcs, nyelv),
                                 csomagok.ar(kulcs), fordulo, _oldal_url(nyelv_utvonal.nyelvi_cim("/fiok", nyelv))):
                 database.megujitas_ertesitve_jelol(sz["id"], fordulo)
-                app.logger.warning("Megujitasi ertesito kiment: %s (%s)", sz["email"], fordulo)
+                app.logger.warning("Megujitasi ertesito kiment: %s (%s)", _cim_takart(sz["email"]), fordulo)
         except Exception:                                  # pragma: no cover
             app.logger.exception("Megújítási értesítő hiba (szülő %s)", sz.get("id"))
 
@@ -23706,7 +23712,7 @@ def _keret_ertesito_kor() -> None:
         if _keret_level(sz["email"], sz.get("nyelv") or "hu", egyszeri,
                         perc=keret if egyszeri else 0, nevek=_kn):
             database.keret_ertesitve_jelol(sz["id"])
-            app.logger.warning("Keret-elfogyott levél kiment: %s", sz["email"])
+            app.logger.warning("Keret-elfogyott levél kiment: %s", _cim_takart(sz["email"]))
 
 
 def _mentes_szal_indit() -> None:

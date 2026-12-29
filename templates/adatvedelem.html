@@ -94,6 +94,10 @@
     <tr><td>Minutos estudiados, resultados de los tests, temas completados</td><td>Progreso e informe a los progenitores</td></tr>
     <tr><td>Monedas, cartas, aspecto elegido</td><td>Funcionamiento del juego</td></tr>
     <tr><td>Consumo diario (caracteres leídos, segundos de voz, peticiones)</td><td>Control de costes del servicio</td></tr>
+    <tr><td>Palabras aprendidas en las clases de idiomas</td><td>Repaso y juego de vocabulario</td></tr>
+    <tr><td>Tipo de dispositivo durante la clase (solo «ordenador» o «teléfono»)</td><td>Calcular bien los minutos estudiados y corregir fallos</td></tr>
+    <tr><td>Estado de la cuenta: PIN para padres (solo su huella cifrada), fecha del último acceso, plan elegido y su vencimiento, avisos enviados y bajas</td><td>Funcionamiento y protección de la cuenta</td></tr>
+    <tr><td>Dirección IP</td><td>Protección frente a robots y contra la prueba masiva de contraseñas. No la guardamos en la base de datos; puede aparecer en el registro técnico del servidor, que el alojamiento borra a los 90 días como máximo. Base jurídica: interés legítimo (seguridad)</td></tr>
   </table>
   <p>Ninguna ley le obliga a facilitar estos datos: la decisión es suya. Pero son
   necesarios para prestar el servicio — sin ellos no podemos crear la cuenta ni
@@ -141,7 +145,7 @@
     <tr><th>Proveedor</th><th>Para qué</th><th>Dónde</th></tr>
     <tr><td>Railway</td><td>Alojamiento y base de datos</td><td>{{ railway_regio }}</td></tr>
     <tr><td>OpenAI</td><td>Respuestas del profesor de IA y transcripción de voz; lectura en voz alta solo como reserva, si falla Azure. Recibe el apodo, la edad y el curso del niño y lo que escribe o dice en la clase; no recibe el correo ni los apellidos. Los teléfonos, direcciones y correos que el niño escriba los tapamos antes de enviarlos</td><td>Estados Unidos</td></tr>
-    <tr><td>Microsoft Azure Speech</td><td>Lectura en voz alta</td><td>Unión Europea (Norte de Europa)</td></tr>
+    <tr><td>Microsoft Azure Speech</td><td>Lectura en voz alta, evaluación de la pronunciación en las clases de idiomas y, solo como reserva si falla OpenAI, transcripción de la voz a texto</td><td>Unión Europea</td></tr>
     <tr><td>Resend</td><td>Envío de correos: recuperación de contraseña e
         informe de progreso para los padres. Ve el correo del padre o madre
         y el apodo del niño.</td><td>{{ resend_regio }}</td></tr>
@@ -234,6 +238,10 @@
     <tr><td>Tanulási percek, tesztek eredményei, teljesített témakörök</td><td>Haladás és szülői jelentés</td></tr>
     <tr><td>Érmék, kártyák, választott kinézet</td><td>A játék működése</td></tr>
     <tr><td>Napi fogyasztás (felolvasott karakterek, hang másodpercei, kérések)</td><td>A szolgáltatás költségének követése</td></tr>
+    <tr><td>A nyelvórán megtanult szavak</td><td>Ismétlés és szójáték</td></tr>
+    <tr><td>A tanuláskor használt készülék fajtája (csak „gép” vagy „telefon”)</td><td>A tanult percek pontos számolása, hibák javítása</td></tr>
+    <tr><td>A fiók állapota: szülői PIN (csak titkosított lenyomata), az utolsó belépés ideje, a választott csomag és a lejárata, a kiküldött értesítések és a leiratkozás</td><td>A fiók működése és védelme</td></tr>
+    <tr><td>IP-cím</td><td>Védelem a robotok és a tömeges jelszópróbálgatás ellen. Az adatbázisban nem tároljuk; a szerver műszaki naplójában megjelenhet, amit a tárhely legfeljebb 90 nap után töröl. Jogalap: jogos érdek (biztonság)</td></tr>
   </table>
   <p>Ezek megadására jogszabály nem kötelez, a döntés a tiéd. A szolgáltatás
   nyújtásához viszont szükségesek — nélkülük nem tudunk fiókot létrehozni, és
@@ -279,7 +287,7 @@
     <tr><th>Szolgáltató</th><th>Mihez</th><th>Hol</th></tr>
     <tr><td>Railway</td><td>Üzemeltetés és adatbázis</td><td>{{ railway_regio }}</td></tr>
     <tr><td>OpenAI</td><td>Az AI-tanár válaszai és a hang leírása; felolvasás csak tartalékként, ha az Azure nem működik. A gyerek becenevét, korát, osztályát kapja meg, és amit az órán ír vagy mond; az e-mail-címet és a vezetéknevet nem. A beírt telefonszámot, címet, e-mailt küldés előtt eltakarjuk</td><td>Egyesült Államok</td></tr>
-    <tr><td>Microsoft Azure Speech</td><td>Felolvasás</td><td>Európai Unió (Észak-Európa)</td></tr>
+    <tr><td>Microsoft Azure Speech</td><td>Felolvasás, a kiejtés értékelése a nyelvórán, és csak tartalékként, ha az OpenAI nem működik, a hang leírása szöveggé</td><td>Európai Unió</td></tr>
     <tr><td>Resend</td><td>E-mail küldés: jelszó-helyreállítás és a szülőnek
         szóló haladás-jelentés. A szülő e-mail címét és a gyerek
         becenevét látja.</td><td>{{ resend_regio }}</td></tr>

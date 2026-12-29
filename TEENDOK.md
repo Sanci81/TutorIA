@@ -1,3 +1,9 @@
+## 🔴 FONTOS HATÁRIDŐK (Sándor kérte, 2026-12-28) – minden kör elején ezt nézni
+1. [ ] **2027-01-06 előtt: 2. Azure-kulcs a tartalék hanghoz.** Azure → új Speech erőforrás másik EU-régióban (pl. West Europe) → Railway, próba: AZURE_SPEECH_KEY2 és AZURE_SPEECH_REGION2 → /admin/hang-tartalek próba. A kulcs soha nem kerül a chatbe. Claude lépésenként végigvezeti.
+2. [ ] **2027-01-14 előtt: a főoldal (main) modellcseréje.** A gpt-4o és gpt-4o-mini leáll. A próbán már jó (fix328 + fix334), a főoldalra még fel kell tenni – csak Sándor OK-jával. (Railway → Variables: MODELL_ kezdetű sor nincs, ez rendben, Sándor megnézte 12-28.)
+3. [ ] OpenAI ZDR-válasz; addig új külső család nem jöhet.
+4. [ ] Adatbázis átköltöztetése az EU-ba (Railway EU West, Amszterdam): előbb mentés letöltve, aztán próba, aztán éles; az app és az adatbázis együtt. Néhány perc leállás.
+
 ## ⭐ MOST AKTUÁLIS (frissítve: 12-01) – ezt nézzük először, a többi lent az előzmény
 **Sándornak:**
 1. ~12-08: töltsd le a látogatottsági JSON-t (1 hét hirdetés után, HU + ES 3 €/nap) → Claude elemzi: demó-kattintás, mintalecke vége, regisztráció.
@@ -3195,6 +3201,18 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Új modulok: static/varos/uj/reszlegek.js, static/varos/uj/boltelet.js
 - [ ] KÉSŐBB: a gyerek is tolhasson bevásárlókocsit; a kis boltokba be is lehessen menni
 
+### 2026-12-29 – 1232k (KÉSZ 2026-12-29, Sándor még nem nézte meg; HU + ES)
+- [x] ÚJ ELLENŐRZÉS: `eszkozok/varos_teszt/valodi.py` – a bevezetőt ugyanúgy játssza le, ahogy a gyerek látja (nem a gyorsított tesztmódban), és képsort készít. A régi robot tesztmódban futott: ott a boltok mindig nyitva voltak, és a bevezetőben kimaradtak a valódi várakozások, ezért nem látta Sándor hibáit.
+- [x] Érkezés: a bőrönd levétele és a kijárathoz vezető út fix beállítás (vágásokkal); a járókelő, aki a család útjába kerülne, nem jelenik meg; taxi és busz is
+- [x] Videokártya-kapu: amíg az előző kép nincs kint, az óra áll (a felirat nem fut el a kép előtt)
+- [x] Ugyanaz a ruha és arc az egész bevezetőben; a szülő a járdán marad
+- [x] Zárt boltból senki nem jön ki; ZÁRVA tábla a bejáratnál; a „Hova menjek?” listában „most zárva · nyit”
+- [x] Koppintás: szövegbuborék az ember feje fölött, a teraszon ülőkre és árusokra is
+- [x] Az emberek száma a gyerek körül napszakhoz illő (este kb. 4, délben 10–13)
+- [x] Arcok: 12 arcforma fajtánként, két forma keveréke (arcmezo.py); hajformák: rövid, göndör, felfésült, hosszabb, kopasz, bubi, lófarok, hullámos, konty, két copf
+- [x] Adatátvizsgálás (jogi/adatkezelesi_nyilvantartas.md vége): tájékoztató kiegészítve HU + ES, e-mail-cím és bolti kosár nem kerül a naplóba (fix335)
+- [ ] KÖVETKEZŐ KÖR JAVASLAT: egyszerre EGY helyszín (Főtér), amíg Sándor azt nem mondja: JÓ; új funkció addig nincs
+
 ### 2026-12-28 este – 1232j (KÉSZ 2026-12-28, Sándor még nem nézte meg; HU + ES)
 - [x] OKOS VÁROS (új modul: napirend.js): a járókelőknek neve, otthona, napirendje van (otthon → pékség → munka, munka → bolt → haza, délután mozi, sport, könyvtár…). 180 családi ház ajtaja is nyílik. Bolt után szatyor a kézben; az autós beteszi a csomagtartóba. Ismerősök megállnak beszélgetni, kirakatot néznek. Rákoppintva megmondják, hová mennek
 - [x] „Holdjárás”: az emberek oldalazva, hátrafelé csúsztak → mindenki arra néz, amerre megy
@@ -3230,7 +3248,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] KÓD KÉSZ 2026-12-28 (fix333) – 2027-02-26 előtt: a beszédfelismerés tartaléka (gpt-4o-mini-transcribe) megszűnik; ez is csak OK-val
 
 #### 👀 AMIT SÁNDOR MÉG NEM NÉZETT MEG (minden válaszban emlékeztetni; ha megvan, KÉSZ + dátum)
-1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232j
+1. [ ] Változat: „Hol vagyok?” / próba-sáv → 1232k
 2. [x] LÁTTA 2026-12-28 (nem minden óránál) Óra: a négy segítő gomb a tábla alatt
 3. [ ] Matekóra: kilépés, vissza, „mondanád még egyszer a feladatot?” → tudnia kell
 4. [ ] Angolóra: korábbi szót kérdez vissza, nem az épp mondottat
@@ -3350,3 +3368,8 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 118. [ ] 1232j: Szülői lap → „Hogy megy?”: „🏝️ A szigeten: … perc”
 119. [ ] Vár belül (próbamenü → 🕐 Idő → nappal): lovagterem, várkonyha, toronyszoba
 120. [ ] /admin/hang-tartalek: „Próba magyarul” és „Próba spanyolul”
+121. [ ] 1232k: 🧪 → „Repülős bevezető újra”: bőrönd, kijárat, taxi, hazaérkezés
+122. [ ] 1232k: Főtér és óváros: koppints emberekre → buborék a fejük fölött
+123. [ ] 1232k: arcok és hajak közelről
+124. [ ] 1232k: este egy zárt boltnál: ZÁRVA tábla, és a „Hova menjek?” listában a nyitás ideje
+125. [ ] Adatkezelési tájékoztató új sorai (HU és ES): PIN, IP-cím, készülék fajtája, Azure
