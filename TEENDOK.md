@@ -3203,6 +3203,15 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Új modulok: static/varos/uj/reszlegek.js, static/varos/uj/boltelet.js
 - [ ] KÉSŐBB: a gyerek is tolhasson bevásárlókocsit; a kis boltokba be is lehessen menni
 
+### 2026-12-29 – 1232m (KÉSZ 2026-12-29, Sándor még nem nézte meg; HU + ES)
+- [x] Az ✕ után bármire koppintva a gyerek kiment a várból – KÉSZ: a kijárat pontja a kamera mellett volt, ezért minden koppintás azt „találta el”. Mérve: 35 épületben 20-20 koppintás, 0 hibás kimenés. Új teszt: eszkozok/varos_teszt/kopp.js.
+- [x] Tűz: valódi gázáramlás-szimulációból számolt láng (kandalló, kemence, fáklyák), izzó parázs, szikrák, lobogó fény – KÉSZ. Forrás: eszkozok/varos_teszt/tuz; képek: static/varos/uj/tuz.jpg, faklya.jpg.
+- [x] Falak és padló: minden kő külön, kiálló, letört élű test, mély fugával (nem ráfestett kép); az oszlopok felülete nem pöttyös – KÉSZ.
+- [x] Pince: új terem a konyhából nyíló ajtóval (hordók, sajtok, sonkák, só); a konyhában nincs hordó – KÉSZ.
+- [x] A kemence fénye nem égeti ki a gyerek haját; a kamera nem áll közvetlenül a kemence vagy oszlop mellé – KÉSZ.
+- [x] A várból kilépés utáni elakadás (padló nélküli kép) javítva, mielőtt kiment volna.
+- [ ] AZURE: a complaint_handler_ai fiók üres (nincs előfizetés). A Speech valószínűleg a gmailes vagy a hotmailes fiókban van; Sándor nézi. A KEY1/KEY2 ugyanaz a régió, tartaléknak nem jó.
+
 ### 2026-12-29 – 1232l (KÉSZ 2026-12-29, Sándor még nem nézte meg; HU + ES)
 - [x] Vár, mind a 4 terem az alapoktól újra – KÉSZ 2026-12-29: faragott kőfal és kőpadló domborzattal, bordás boltozat (torony: gerendás), csúcsíves ólomüveg ablakok, vaspántos deszkaajtó, igazi láng (fáklya, gyertya, tűz).
   - Lovagterem: lemezpáncélok, kerek asztal terítve, címeres székek, kardok, alabárdok, szalmabábu.
@@ -3393,3 +3402,6 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 127. [ ] 1232l: egy várszobából gyere vissza a trónterembe, és koppints több helyre: ne menjen át semmin
 128. [ ] 1232l: a vár előtt sétálj a pálmák mögött: a törzs maradjon tömör
 129. [ ] fix336: /admin/latogatottsag: a felső „valódi látogató” és a „Megnyitotta az oldalt” ugyanaz a szám (a próbán; a főoldalon csak a feltöltés után)
+130. [ ] 1232m: vár → ✕ → koppints egy ajtóra: oda menjen, ne ki
+131. [ ] 1232m: konyha: a tűz; aztán a jobb oldali ajtón a Pince (érmébe nem kerül újra)
+132. [ ] 1232m: falak és padló közelről; ha akadozik vagy pixeles, szólni

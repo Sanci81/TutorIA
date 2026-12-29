@@ -22,7 +22,7 @@ git push origin HEAD:proba
 ```
 - Nem megy gitbe: `jogi`, `reklamfilm`, `varos_vazlat`, `mentes`. A static/kartyak mappába soha nem írni.
 
-## Város (TutorIA Island), változat: 1232l
+## Város (TutorIA Island), változat: 1232m
 - Kód: static/varos/uj/*.js + templates/varos_uj.html; `csomag.bin` = a modulok egyben (csomagol.py készíti). Régi város tartaléknak marad (static/varos/varos.js).
 - Claude munkaasztala (tesztek, képkészítők, kiadó szkript): mentes/munkaasztal_varos_2026-12-29.zip és munkaasztal_ember_2026-12-29.zip. Kibontás a felhőben /tmp alá; kiadás: `cd /tmp/sz; bash kitesz.sh` (a csomag.bin-t újra elkészíti); tesztek: /tmp/w/tesztek.sh; termek képe: `python3 termek.py var,var_konyha`; napló: /tmp/w/NAPLO.md.
 - A FIX tesztmód elrejt hibákat: a valódi lejátszást valodi.py nézi.
@@ -30,9 +30,9 @@ git push origin HEAD:proba
 
 ## Hol tartunk
 1. AWS/Bedrock: új fiók, a modellek nem futnak (Pixtral: 429 napi keret; Haiku 5.5: nincs hozzáférés). Bejelentés elküldve, Case ID 179853933800349; 12-29 11:18: „currently under review”. Ha megjön az engedély: Playground/Workbench próba, aztán kapcsoló mögötti átállás a próbán, tanárteszt (ár előre).
-2. Második Azure Speech erőforrás, másik EU-régió, 2027-01-06 előtt: Railway (próba) → AZURE_SPEECH_KEY2, AZURE_SPEECH_REGION2 → /admin/hang-tartalek „Próba magyarul / spanyolul”. 12-29: a portálon „Nincs előfizetése?” jött, valószínűleg nem az a fiók/könyvtár van nyitva, ahol a mostani Speech erőforrás van.
+2. Második Azure Speech erőforrás, másik EU-régió, 2027-01-06 előtt: Railway (próba) → AZURE_SPEECH_KEY2, AZURE_SPEECH_REGION2 → /admin/hang-tartalek „Próba magyarul / spanyolul”. 12-29: a portálon „Nincs előfizetése?” jött, a complaint_handler_ai fiók üres; a Speech a gmailes vagy a hotmailes fiókban lehet. A KEY1 és KEY2 egy régió, tartaléknak új erőforrás kell másik régióban.
 3. Főoldal modellcseréje 2027-01-14 előtt (gpt-4o és gpt-4o-mini leáll), csak Sándor OK-jával.
 4. OpenAI ZDR-válasz (info@tutoriacademia.com, spam is). Addig új külső család nem jön, a tanítás kódja áll.
 5. Adatbázis EU-ba (Railway EU West): előbb mentés, próba, aztán éles.
-6. Emlékeztetni: amit Sándor még nem nézett meg (TEENDOK.md vége, 121–129.).
+6. Emlékeztetni: amit Sándor még nem nézett meg (TEENDOK.md vége, 121–132.).
 7. Következő ötlet: a vár KÍVÜLRŐL is részletesen (Sándor még nem döntött).
