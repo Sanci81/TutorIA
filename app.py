@@ -4235,6 +4235,8 @@ def _varos_uj_adat(child: dict) -> dict:
         # Előbb tanulás, aztán játék: naponta egy játék vagy film szabad, a többi
         # NAPI_ERME_PERC perc tanulás után nyílik meg. Kikapcsolás: VAROS_TANULAS_ELOL=0
         "tanulasElol": os.environ.get("VAROS_TANULAS_ELOL", "1").strip() != "0",
+        # fix338: teszt-érme gomb – CSAK a próba oldalon van címe, az élesen üres
+        "probaErme": url_for("child_varos_uj_proba_erme", child_id=child_id) if PROBA_OLDAL else "",
         "kartyabolt": url_for("child_shop", child_id=child_id),
         "album": url_for("child_album", child_id=child_id),
         "arak": VAROS_ARAK,
@@ -4311,6 +4313,19 @@ def child_varos_uj_napi(child_id: int):
     if kapott is None:
         return jsonify({"ok": False, "hiba": "tanulas", **_varos_uj_szamok(child_id)})
     return jsonify({"ok": True, "kapott": kapott, **_varos_uj_szamok(child_id)})
+
+
+@app.route("/children/<int:child_id>/varos-uj/proba-erme", methods=["POST"])
+@login_required
+def child_varos_uj_proba_erme(child_id: int):
+    """fix338 (Sándor, 12-29): 1000 érme a város teszteléséhez, tanulás nélkül.
+    CSAK a próba oldalon működik; az élesen 404."""
+    if not PROBA_OLDAL:
+        abort(404)
+    if not database.get_child_by_id(child_id, session["parent_id"]):
+        abort(404)
+    database.add_coins_wallet(child_id, 1000)
+    return jsonify({"ok": True, **_varos_uj_szamok(child_id)})
 
 
 @app.route("/children/<int:child_id>/varos-uj/ido", methods=["POST"])

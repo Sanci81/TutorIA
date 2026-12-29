@@ -4,6 +4,10 @@
 1c. [ ] **2027-01-06 után: a megszűnt OpenAI-hang kivétele** a programból (_openai_tts_speak, MODELL_TTS, MODELL_TTS_TARTALEK), és ha a Railway Variables között van MODELL_TTS / MODELL_TTS_TARTALEK sor, azt törölni. Az OPENAI_API_KEY MARAD (azzal megy a tanár és a beszédfelismerés). Csak Sándor OK-jával (hangkód).
 2. [ ] **2027-01-14 előtt: a főoldal (main) modellcseréje.** A gpt-4o és gpt-4o-mini leáll. A próbán már jó (fix328 + fix334), a főoldalra még fel kell tenni – csak Sándor OK-jával. (Railway → Variables: MODELL_ kezdetű sor nincs, ez rendben, Sándor megnézte 12-28.)
 3. [ ] OpenAI ZDR-válasz; addig új külső család nem jöhet.
+3b. [ ] HIRDETÉS A ZDR ELŐTT (Claude javaslata 2026-12-29, Sándor dönt): szülőknek lehet hirdetni, ha új gyerek nem kezd órát. Kell hozzá nyilvános „Szólj, ha indul” rész (csak a szülő e-mailje, megerősítő levéllel, leiratkozással, HU + ES), és kapcsoló, hogy a regisztráció helyett ez jelenjen meg. A mintalecke mehet: előre megírt, nem hív MI-t. (Most a „Szólj, ha indul” csak belépett szülőnek működik.)
+3c. [ ] ZDR ellenőrzése (Sándor): platform.openai.com → Settings → Organization → Data controls → van-e „Data Retention” fül.
+3d. [ ] A kb. 11 régi regisztrált család: szüneteljenek-e az óráik a ZDR-ig – Sándor dönt.
+   Emlékeztető beállítva 2027-01-07 10:00-ra az 1c ponthoz (OpenAI-hang kivétele).
 4. [ ] Adatbázis átköltöztetése az EU-ba (Railway EU West, Amszterdam): előbb mentés letöltve, aztán próba, aztán éles; az app és az adatbázis együtt. Néhány perc leállás.
 
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
@@ -3408,3 +3412,19 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 131. [ ] 1232m: konyha: a tűz; aztán a jobb oldali ajtón a Pince (érmébe nem kerül újra)
 132. [ ] 1232m: falak és padló közelről; ha akadozik vagy pixeles, szólni
 133. [ ] fix337: /admin/hang-tartalek: a két felolvasás sorában lejátszó látszik, hallgasd meg a francia hangot (HU, ES)
+
+### 1232n (2026-12-29 este) – mit nézz meg (próba)
+134. [ ] Belépés és kijövés bármelyik épületnél: nincs fekete „Egy pillanat” kép, a kép folyamatos
+135. [ ] 🧪 → „Repülős bevezető újra”: rakodó két lépése, bőrönd levétele, húzóka, kerekek, taxi utáni séta (apa és nagyi is)
+136. [ ] Fejek és hajak közelről (a gyereké is)
+137. [ ] Otthon: sarokban a növény, a kutya nem köröz a falnál, a gyerek nem csúszik
+138. [ ] Vár: konyha, lovagterem, pince: az emberek dolgoznak; koppints rájuk → tényt mondanak
+139. [ ] Állatkert: nagyobb kifutók, a gyerek nem megy át falon, a zebra nem megy át a kövön
+140. [ ] Kikötő belülről (új csarnok): halasládák, mérleg, háló, hajó a kapu előtt
+141. [ ] 🧪 → „🪙 +1000 érme” (csak a próbán látszik, fix338)
+142. [ ] Séta 2–3 percig az utcán: éles marad-e a kép; ha nem, a „📱 Telefon-adatok” sor elküldése
+
+### KÖVETKEZŐ KÖR (nincs kész, 2026-12-29)
+- [ ] Állatok egyenként újra, valódi képek alapján, saját mozgással (elöl: farkas, szarvas, láma, róka; aztán a többi). Sas és több madár. Az állatkert most 152 állat.
+- [ ] Belső terek berendezése sorban, a kikötő mintájára (kórház, rendőrség, bank, posta, szálloda …). Most csak az emberek lettek élők bennük.
+- [ ] Sándor dönt: 3b hirdetés/kipróbálás regisztráció nélkül; érme az épületekbe (javaslat: tanulós épület mindig ingyen); régi bolti dolgok (háttér, figura, animáció, könyv) beépítése a városba; városvideó helye a nyitóoldalon (HU + ES); tanár emlékezete (kísérleti rész).
