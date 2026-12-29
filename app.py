@@ -15148,6 +15148,15 @@ def _tanito_allapot_frissit(allapot: dict | None, raw_reply: str, eredmeny: str,
 _TKP = os.environ.get("TUDASTERKEP", "").strip().lower()
 TUDASTERKEP = (_TKP in ("1", "igen", "true", "be")
                or (PROBA_OLDAL and _TKP not in ("0", "nem", "false", "ki")))
+# fix340e (12-30, Sándor: „a memória ne vigye el a pénzt, de a tanítás ne romoljon”):
+# EMLEKEZET_OLCSO  0 = a régi (alap) · 1 = UGYANAZ a szöveg, csak az állandó rész előre kerül,
+# hogy az OpenAI gyorsítótárából tizedáron menjen · 2 = ugyanez + a tanár 12 régi üzenetet lát 20 helyett.
+# Alapból MINDENHOL 0, amíg a tanar_teszt nem igazolja, hogy a tanítás nem romlik.
+try:
+    EMLEKEZET_OLCSO = max(0, min(2, int(os.environ.get("EMLEKEZET_OLCSO", "0").strip() or 0)))
+except ValueError:
+    EMLEKEZET_OLCSO = 0
+TANAR_ELOZMENY = 12 if (TUDASTERKEP and EMLEKEZET_OLCSO >= 2) else 20
 _TK_ESEDEKES = 2      # ennyi körrel a hiba után kérdezzen rá újra (nem rögtön)
 _TK_UJ_TEMPO = 4      # ha ennyi köre nem tanított újat, és nincs esedékes hiba → újat tanítson
 _TK_MAX_ELEM = 80
@@ -15253,8 +15262,10 @@ def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str 
 
 
 def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
-                       lecke_elemek: list[str] | None, es: bool) -> str:
-    """A tanár promptjába: mit tanított már, mit tud biztosan, mit kell most újrakérdezni."""
+                       lecke_elemek: list[str] | None, es: bool, resz: str = "") -> str:
+    """A tanár promptjába: mit tanított már, mit tud biztosan, mit kell most újrakérdezni.
+    resz: "" = egyben (régi) · "szabaly" = csak a minden körben azonos két szabály ·
+    "valtozo" = minden más (EMLEKEZET_OLCSO)."""
     tk = tk or {}
     kor = int(tk.get("kor", 0) or 0) + 1          # a most következő kör
     elemek = tk.get("e") or {}
@@ -15317,6 +15328,7 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
                    "<TUD:elemento=uj>; si la respuesta del niño de ahora se refería a un elemento: <TUD:elemento=jo> "
                    "o <TUD:elemento=rossz>. «elemento» = la palabra o expresión (en lengua extranjera, en esa lengua) "
                    "o el concepto en 1-3 palabras. Escribe siempre el mismo elemento de la misma forma.")
+        cim = "\n\n=== REGLAS DEL MAPA DE CONOCIMIENTOS (el mapa está al final) ==="
     else:
         sor = ["\n\n=== TUDÁSTÉRKÉP ENNÉL A LECKÉNÉL (csak neked, a gyerek nem látja) ===",
                f"Most a {kor}. körben jársz."]
@@ -15350,6 +15362,11 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
                    "<TUD:elem=uj>; ha a gyerek mostani válasza egy elemre vonatkozott: <TUD:elem=jo> vagy "
                    "<TUD:elem=rossz>. Az „elem” a szó vagy kifejezés (idegen nyelvnél az idegen alakja), vagy a "
                    "fogalom 1-3 szóban. Ugyanazt az elemet mindig ugyanúgy írd.")
+        cim = "\n\n=== A TUDÁSTÉRKÉP SZABÁLYAI (a térkép a végén van) ==="
+    if resz == "szabaly":
+        sor = [cim] + sor[-2:]
+    elif resz == "valtozo":
+        sor = sor[:-2]
     return "\n".join(sor) + "\n"
 
 
@@ -18910,6 +18927,16 @@ def child_chat_send(child_id: int):
             "el másképp, mi a helyes és miért), majd adj egy ÚJ, hasonló kérdést.\n"
             "MODO ESCRITO: el niño escribe o toca un botón; NUNCA digas «no te he oído bien». "
             "Si la respuesta es incorrecta, díselo con cariño, explica la correcta y por qué.\n")
+    # EMLEKEZET_OLCSO: ami a lecke alatt minden körben betűre azonos, IDE kerül (gyorsítótár).
+    if TUDASTERKEP and EMLEKEZET_OLCSO:
+        try:
+            _es_e = (_active_curriculum() or "HU").upper() == "ES"
+            system_prompt += _korabbi_tananyag_blokk(
+                subject, grade_num, language, current_topic_id, catalog, _es_e)
+            system_prompt += _tudasterkep_blokk({}, [], [], _es_e, resz="szabaly")
+        except Exception:
+            logger.exception("Olcso emlekezet allando resz hiba")
+    if chat_mode != "voice":
         # Ha az előző választ nehezen lehetett érteni, a tanár most kedvesen
         # visszakérdez rá. Kártya nélkül, szám nélkül — ahogy egy ember tenné.
         system_prompt += _kiejtes_visszakerdezes(
@@ -18956,13 +18983,15 @@ def child_chat_send(child_id: int):
                 if is_foreign and language else [])
             system_prompt += _tudasterkep_blokk(
                 _tk_adat, _tk_tanitott, _topic_foreign_words(current_topic_item),
-                (_active_curriculum() or "HU").upper() == "ES")
+                (_active_curriculum() or "HU").upper() == "ES",
+                resz=("valtozo" if EMLEKEZET_OLCSO else ""))
         except Exception:
             logger.exception("Tudasterkep blokk hiba")
         try:
-            system_prompt += _korabbi_tananyag_blokk(
-                subject, grade_num, language, current_topic_id, catalog,
-                (_active_curriculum() or "HU").upper() == "ES")
+            if not EMLEKEZET_OLCSO:      # különben már fent, az állandó részben van
+                system_prompt += _korabbi_tananyag_blokk(
+                    subject, grade_num, language, current_topic_id, catalog,
+                    (_active_curriculum() or "HU").upper() == "ES")
         except Exception:
             logger.exception("Korabbi tananyag blokk hiba")
         # fix340 (Sándor, 12-04: „unalmas, 20 percig csak »Mit jelent magyarul…?«”):
@@ -18986,7 +19015,7 @@ def child_chat_send(child_id: int):
     if GYORSITOTAR and _teszt_szoveg:
         system_prompt += _teszt_szoveg
 
-    history = database.get_chat_messages(session_id, limit=20)
+    history = database.get_chat_messages(session_id, limit=TANAR_ELOZMENY)
 
     # ── MÁSIK tantervű session + idegen nyelv + régi magyar history → üres history ──
     # CSAK akkor szűrjük a history-t, ha a session TÉNYLEG a másik tantervhez

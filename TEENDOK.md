@@ -12,6 +12,16 @@
 
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
 
+## 👀 HOLNAP MEGNÉZNI (Sándor kérte 12-29 23 órakor; a kód már fent van a próbán, 1232p)
+Részletek a fájl végén, a 148–152. pontnál. Emlékeztetni, amíg nincs kész:
+- [ ] 1. Állatkert: állatok közelről, flamingó egy lábon, papagájok a rúdon
+- [ ] 2. Emberi arcok közelről
+- [ ] 3. Vár: konyha, lovagterem, toronyszoba érme nélkül nyílik
+- [ ] 4. Bolt (Kinézet oldal): háttér felpróbálása, egy vásárlás (fogy-e az érme, megmarad-e a háttér)
+- [ ] 5. Nyitóoldal: jó-e a harmadik javaslat (két videó egymás alatt)
+- [ ] 6. Olcsóbb emlékezet: a két tanár-teszt futtatása (lent, „OLCSÓBB EMLÉKEZET”)
+- Utána: KÓRHÁZ, majd a regisztráció nélküli tanulós város (Sándor 12-29).
+
 ## ⭐ MOST AKTUÁLIS (frissítve: 12-01) – ezt nézzük először, a többi lent az előzmény
 **Sándornak:**
 1. ~12-08: töltsd le a látogatottsági JSON-t (1 hét hirdetés után, HU + ES 3 €/nap) → Claude elemzi: demó-kattintás, mintalecke vége, regisztráció.
@@ -3454,4 +3464,9 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] Hirdetés: Sándor 12-29: most NEM hirdet (ZDR-ig). OpenAI-beállítás rendben: API call logging Disabled; Audit loggingot NEM bekapcsolni (nem vonható vissza egyedül).
 - [ ] VÁROS REGISZTRÁCIÓ NÉLKÜL, TANULÁSSAL (Sándor 12-29): az állatoknál/épületeknél előre megírt minileckék (3–5 lépés, kész képek, gombok), MI-hívás és gyerekadat nélkül, így használatonként nem kerül pénzbe. Első kör: 5 hely (oroszlán, pingvin, vár, pékség, főtér), HU + ES. Sándor dönt.
 - [ ] KÖVETKEZŐ ÉPÜLET: KÓRHÁZ (Sándor 12-29: OK), a kikötő stílusában, HU + ES; egészség, emberi test.
-- [ ] TUDÁSTÉRKÉP KÖLTSÉGE (számítás, nem mérés; 0,75 / 4,50 $ egységár): kb. 0,0018 $ tanári válaszonként; Alap 400 perc: kb. 0,65–1 €/család/hó, Pro 900 perc: 1,5–2,2 €, Max 1800 perc: 3–4,5 €. Éles bekapcsolás előtt mérni.
+- [ ] TUDÁSTÉRKÉP KÖLTSÉGE – JAVÍTVA 12-29 23 óra (az előző számítás a régi 400/900/1800 perces csomagokkal ment; a koltsegek_pontos.html szerinti bérletekkel): 6 órás (270 perc) 0,28–0,54 €/hó, 10 órás (450) 0,47–0,90 €, 18 órás (810) 0,85–1,61 €. Alsó érték: mért 16 000 be-token/perc, felső: óvatos 30 000. Tokenszám becsülve a szöveghosszból.
+- [~] OLCSÓBB EMLÉKEZET (Sándor 12-29 23:38: „mondd meg az árát, aztán próbáljuk ki”). MEGÍRVA, mindenhol KIKAPCSOLVA: EMLEKEZET_OLCSO = 0 régi · 1 = ugyanaz a szöveg, az állandó rész előre (ellenőrizve HU + ES, nyelv és matek: betűre ugyanaz, csak egy új címsor) · 2 = ugyanez + 12 régi üzenet 20 helyett. A gyorsítótárból kieső szöveg 37–69%-kal rövidebb.
+  - Mérés (Sándor futtatja): tanar_teszt.py kétszer, EMLEKEZET_OLCSO=0 és =2, --oldal hu --ora 4 --fordulo 12 --hibazo --plafon 1.4. Várható ár futásonként kb. 0,5 $, legfeljebb 1,4 $. A jelentés most kiírja a gyorsítótár %-át és a valódi árat. Ha jó, ugyanez --oldal es. Csak akkor kapcsoljuk be, ha a tanítás nem romlik; 4 óra csak a nagy romlást mutatja meg.
+- [ ] MEGÉRI-E, 12-29 (koltsegek_pontos.html számaival + emlékezet mai ára). Egy családból havonta marad, a havi kb. 502 € állandó költség ELŐTT: legrosszabb eset (100% kihasználás, végig hang): 6 órás 4,09 €, 10 órás 5,79 €, 18 órás 6,92 €. Nullszaldó: 128 / 89 / 74 család. 60% kihasználás, fele hang (FELTEVÉS): 8,23 / 12,67 / 19,32 €, nullszaldó 63 / 40 / 26. NINCS benne: hirdetés, jövedelemadó (IRPF), az ingyenes próbák (max. 1,94 € / regisztráló), visszatérítés. Vállalkozói díj 2027: a gestoríával egyeztetni.
+- [ ] VÁROS REGISZTRÁCIÓ NÉLKÜL: Sándor aggálya (12-29) jogos: a szülő játéknak nézné. Claude javaslata: ne nyissuk meg külön; a bizonyíték a meglévő mintalecke legyen, a sziget csak videóban látszódjon. Sándor dönt.
+- [ ] NYITÓOLDAL: a megkérdezettek sem tudtak dönteni A és B között → új javaslat (nyitooldal_javaslat.jpg): az A, közvetlenül alatta a régi 18 mp-es videó; a szöveg a tantárggyal kezd, nem a szigettel. Egyik videó sem indul magától.

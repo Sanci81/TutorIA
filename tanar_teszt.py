@@ -99,7 +99,7 @@ ARAK = {"gpt-6-luna": (0.10, 0.50), "gpt-5.4-mini": (0.75, 4.50), "gpt-5.4": (2.
         "claude-haiku-5-5": (0.10, 0.50), "claude-haiku-5.5": (0.10, 0.50),
         "mistral-large-latest": (0.50, 1.50),
         "gemini-3-flash-preview": (0.50, 3.00)}
-STAT = {"hivas": 0, "hiba": 0, "ido": 0.0, "be": 0, "ki": 0}
+STAT = {"hivas": 0, "hiba": 0, "ido": 0.0, "be": 0, "ki": 0, "cache": 0}
 _TANAR_KLIENS = None
 # A TELJES költség (tanár + teszt-gyerek + ellenőrző + lektor), hogy ne érjen meglepetés.
 KOLTSEG = {"usd": 0.0}
@@ -347,6 +347,8 @@ def _tanar_valaszol(kliens, uzenetek: list[dict]) -> str:
     if u:
         STAT["be"] += int(getattr(u, "prompt_tokens", 0) or 0)
         STAT["ki"] += int(getattr(u, "completion_tokens", 0) or 0)
+        _d = getattr(u, "prompt_tokens_details", None)
+        STAT["cache"] += int(getattr(_d, "cached_tokens", 0) or 0) if _d else 0
     tartalom = valasz.choices[0].message.content
     if isinstance(tartalom, list):           # néhány szolgáltató részekben adja
         tartalom = "".join(
@@ -812,10 +814,28 @@ def _ora(kliens, gyerek_adat, tantargy_fajl, cimke, evfolyam, nyelv,
     korabbi_nyt = _korabbi_nyelvtan(tantargy_fajl, evfolyam, nyelv, temakor)
     uj_parok: list = []
     lecke_elemek = app._topic_foreign_words(temakor) if tk_be else []
+    # 12-30: a korábbi tananyag blokkja élesben is megy – a teszt eddig kihagyta.
+    olcso = int(getattr(app, "EMLEKEZET_OLCSO", 0) or 0) if tk_be else 0
+    korabbi_blokk = ""
+    if tk_be:
+        try:
+            from flask import g as _g
+            with app.app.test_request_context():
+                _g.lang = OLDAL
+                korabbi_blokk = app._korabbi_tananyag_blokk(
+                    tantargy_fajl, evfolyam, nyelv,
+                    str(temakor.get("id") or temakor.get("topic_id") or temakor.get("name") or ""),
+                    adat.get("topic_catalog") or [], OLDAL == "es")
+        except Exception as hiba:
+            print(f"      ! korábbi tananyag nélkül: {type(hiba).__name__}", flush=True)
+    if olcso:
+        rendszer += korabbi_blokk + app._tudasterkep_blokk({}, [], [], OLDAL == "es", resz="szabaly")
     for kor_i in range(fordulok):
         rendszer_most = rendszer
         if tk_be:
-            rendszer_most += app._tudasterkep_blokk(tk, tk_szavak, lecke_elemek, OLDAL == "es")
+            rendszer_most += (app._tudasterkep_blokk(tk, tk_szavak, lecke_elemek, OLDAL == "es", resz="valtozo")
+                              if olcso else
+                              app._tudasterkep_blokk(tk, tk_szavak, lecke_elemek, OLDAL == "es") + korabbi_blokk)
         latszo = tortenet[-EMLEKEZET:] if EMLEKEZET > 0 else tortenet
         # Élesben a TISZTÍTOTT szöveg van az előzményben, a TUD-jelölő nélkül
         # (a naplóban viszont látszik, hogy ellenőrizni lehessen).
@@ -1199,8 +1219,8 @@ def main() -> int:
                    help="csak négy apró hívás: hol akad el? (majdnem ingyen)")
     p.add_argument("--oldal", choices=["hu", "es", "mindketto"], default="hu",
                    help="melyik tantervet: hu (magyar) vagy es (spanyol LOMLOE)")
-    p.add_argument("--emlekezet", type=int, default=20,
-                   help="a tanár ennyi korábbi üzenetet lát (élesben 20; 0 = mind)")
+    p.add_argument("--emlekezet", type=int, default=int(getattr(app, "TANAR_ELOZMENY", 20)),
+                   help="a tanár ennyi korábbi üzenetet lát (élesben 20, EMLEKEZET_OLCSO=2-nél 12; 0 = mind)")
     p.add_argument("--hibazo", action="store_true",
                    help="a teszt-gyerek minden 3. körben szándékosan hibázik; a jelentés megmutatja, visszatér-e rá a tanár 2-4 kör múlva")
     p.add_argument("--mind", action="store_true",
@@ -1221,7 +1241,7 @@ def main() -> int:
         for o in ("hu", "es"):
             print(f"\n════ {'MAGYAR' if o == 'hu' else 'SPANYOL'} OLDAL ════")
             KOLTSEG["usd"] = 0.0
-            STAT.update({"hivas": 0, "hiba": 0, "ido": 0.0, "be": 0, "ki": 0, "lektor": 0, "pelda": 0, "vissza": 0, "zar_potolva": 0})
+            STAT.update({"hivas": 0, "hiba": 0, "ido": 0.0, "be": 0, "ki": 0, "cache": 0, "lektor": 0, "pelda": 0, "vissza": 0, "zar_potolva": 0})
             sys.argv = [eredeti[0], "--oldal", o] + maradek
             ki = main() or ki
         sys.argv = eredeti
@@ -1343,6 +1363,12 @@ def _jelentes(eredmenyek: list[dict], ido: str) -> None:
             f" (óránként {(STAT['be'] * ARAK[TANAR_MODELL][0] + STAT['ki'] * ARAK[TANAR_MODELL][1]) / 1e6 / max(1, len(eredmenyek)):.4f} $,"
             " gyorsítótár nélkül számolva)" if TANAR_MODELL in ARAK else "")
          + "  ",
+         f"Gyorsítótárból (tizedáron): **{100 * STAT['cache'] / max(1, STAT['be']):.0f}%**"
+         + (f" → a tanár VALÓDI ára: **{((STAT['be'] - 0.9 * STAT['cache']) * ARAK[TANAR_MODELL][0] + STAT['ki'] * ARAK[TANAR_MODELL][1]) / 1e6:.3f} $**, "
+            f"válaszonként **{((STAT['be'] - 0.9 * STAT['cache']) * ARAK[TANAR_MODELL][0] + STAT['ki'] * ARAK[TANAR_MODELL][1]) / 1e4 / max(1, STAT['hivas'] - STAT['hiba']):.3f} cent**"
+            if TANAR_MODELL in ARAK else "") + "  ",
+         f"Emlékezet: tudástérkép **{'BE' if getattr(app, 'TUDASTERKEP', False) else 'KI'}**, "
+         f"EMLEKEZET_OLCSO **{getattr(app, 'EMLEKEZET_OLCSO', 0)}**, előzmény **{EMLEKEZET or 'teljes'}** üzenet  ",
          f"TELJES becsült költség (tanár + teszt-gyerek + ellenőrző + lektor): **{KOLTSEG['usd']:.2f} $**  ",
          f"A lektor javított feladatai: **{STAT.get('lektor', 0)}**  ",
          f"Javított példamondat: **{STAT.get('pelda', 0)}** · korábbi szó visszakérdezve: **{STAT.get('vissza', 0)}**  ",
