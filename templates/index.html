@@ -413,6 +413,29 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
   .fo .fo-video{width:min(320px,84vw);margin:0 auto}
   .fo .fo-este h2{font-size:28px}
 }
+/* SZIGET-SZAKASZ (2026-12-30, Sándor): a városvideó, alatta a régi 18 mp-es videó. */
+@media(min-width:1181px) and (max-width:1499px){.fo section.fo-hero h1{font-size:45px}.fo.fo-es section.fo-hero h1{font-size:42px}}
+.fo .fo-sziget{background:#22806A;color:#fff;padding:22px 22px 64px}
+.fo .fo-sziget-belso{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,472px) minmax(0,1fr);gap:40px;align-items:stretch}
+.fo .fo-sziget-v{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#0b1d33;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fo .fo-sziget-v video{display:block;width:100%;height:100%;object-fit:cover}
+.fo .fo-sziget-v button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.fo .fo-sziget-v button span{width:86px;height:86px;border-radius:50%;background:#F5A01E;color:#fff;font-size:32px;display:grid;place-items:center;padding-left:7px;box-sizing:border-box;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .15s}
+.fo .fo-sziget-v button:hover span{transform:scale(1.07)}
+.fo .fo-sziget-v button:focus-visible{outline:4px solid #FFC940;outline-offset:-6px}
+.fo .fo-sziget-v figcaption{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;padding:5px 11px;border-radius:10px;font-weight:800;font-size:15px;pointer-events:none}
+.fo .fo-sziget-v.megy button,.fo .fo-sziget-v.megy figcaption{display:none}
+.fo .fo-sziget-j{display:flex;flex-direction:column}
+.fo .fo-sziget h2{color:#fff;font-size:40px;line-height:1.12;margin:0 0 10px;text-align:left;font-weight:900}
+.fo .fo-sziget-al{font-size:19px;line-height:1.5;margin:0 0 22px;color:#fff;text-align:left}
+.fo .fo-sziget-kepek{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fo .fo-sziget-kepek div{position:relative;border-radius:18px;overflow:hidden;min-height:150px;background:#134}
+.fo .fo-sziget-kepek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fo .fo-sziget-kepek p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 14px 11px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:16px;line-height:1.3;text-align:left;color:#fff}
+.fo .fo-sziget-kepek b{display:block;font-size:18px;color:#fff}
+@media(max-width:860px){.fo .fo-sziget{padding:8px 16px 40px}.fo .fo-sziget h2{font-size:29px}.fo .fo-sziget-al{font-size:17px}
+  .fo .fo-sziget-belso{grid-template-columns:minmax(0,1fr);gap:22px}.fo .fo-sziget-kepek{gap:10px}
+  .fo .fo-sziget-kepek p{font-size:14px;padding:26px 10px 8px}.fo .fo-sziget-kepek b{font-size:16px}}
 {% if mintalecke_be %}
 /* ÉVFOLYAM-CSEMPÉK (2026-11-11, Sándor) – csak MINTALECKE kapcsolóval: a hős-részben, a kisfiú mellett → mintalecke. */
 @media (min-width:761px){
@@ -586,30 +609,39 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
 })();
 </script>
 {% endif %}
-<section class="fo-sav">
-  <div class="fo-sav-belso">
-    <h2>{{ '¿Qué es TutorIA?' if es else 'Mi a TutorIA?' }}</h2>
-    <p class="fo-al">{{ 'Un profesor paciente en el móvil, la tableta o el ordenador. Enseña lo mismo que en el colegio: pregunta, espera la respuesta y se queda en cada paso hasta que tu hijo lo entiende.' if es else 'Egy türelmes tanár a telefonon, a tableten vagy a gépen. Ugyanazt tanítja, amit a suliban vesznek — kérdez, megvárja a választ, és addig marad egy lépésnél, amíg a gyerek meg nem érti.' }}</p>
-    {# fix151 (2026-11-12): a spanyol oldalon spanyol képernyőképek (app_*_es.jpg). #}
-    <div class="fo-telefonok">
-      <div class="fo-telefon"><div class="fo-keret"><img loading="lazy" src="{{ url_for('static', filename='bemutato/' ~ ('app_matek_es.jpg' if es else 'app_matek.jpg')) }}" alt="{{ 'Clase de matemáticas' if es else 'Matekóra a programban' }}"></div>{% if es %}<b>Enseña paso a paso</b><span>Una idea, una pregunta.</span>{% else %}<b>Lépésenként tanít</b><span>Egy gondolat, egy kérdés.</span>{% endif %}</div>
-      <div class="fo-telefon"><div class="fo-keret"><img loading="lazy" src="{{ url_for('static', filename='bemutato/' ~ ('app_nyelv_es.jpg' if es else 'app_nyelv.jpg')) }}" alt="{{ 'Clase de idiomas' if es else 'Nyelvóra a programban' }}"></div>{% if es %}<b>También idiomas</b><span>Cada clase tiene su propio vocabulario.</span>{% else %}<b>Nyelvet is</b><span>Saját szójegyzéke van minden órának.</span>{% endif %}</div>
-      <div class="fo-telefon"><div class="fo-keret"><img loading="lazy" src="{{ url_for('static', filename='bemutato/' ~ ('app_hang_es.jpg' if es else 'app_hang.jpg')) }}" alt="{{ 'Hablando con el profesor' if es else 'Beszélgetés hanggal' }}"></div>{% if es %}<b>También se le puede hablar</b><span>Dice la respuesta en vez de escribirla.</span>{% else %}<b>Beszélni is lehet vele</b><span>Gépelés helyett mondja a választ.</span>{% endif %}</div>
+{# SZIGET-SZAKASZ (2026-12-30): a szöveg a TANULÁSSAL kezd, nem a játékkal. A videó csak kattintásra töltődik. #}
+<section class="fo-sziget">
+  <div class="fo-sziget-belso">
+    <figure class="fo-sziget-v" id="foSzigetV">
+      <video playsinline preload="none" poster="{{ url_for('static', filename='video/varos_' ~ ('es' if es else 'hu') ~ '_poster.jpg') }}">
+        <source src="{{ url_for('static', filename='video/varos_' ~ ('es' if es else 'hu') ~ '.mp4') }}" type="video/mp4">
+      </video>
+      <button type="button" aria-label="{{ 'Ver el vídeo de la isla' if es else 'A sziget videójának lejátszása' }}"><span>▶</span></button>
+      <figcaption>1:11</figcaption>
+    </figure>
+    <div class="fo-sziget-j">
+      <h2>{{ 'Estudia lo del cole. Solo que en una isla.' if es else 'Az iskolai anyagot tanulja. Csak éppen egy szigeten.' }}</h2>
+      <p class="fo-sziget-al">{{ 'El profesor le enseña según los temas de su curso: explica, pregunta y espera la respuesta. La isla está para que tenga ganas.' if es else 'A tanár az évfolyama témakörei szerint tanítja: magyaráz, kérdez, és megvárja a választ. A sziget azért van, hogy kedve legyen hozzá.' }}</p>
+      <div class="fo-sziget-kepek">
+        {% for kep, targy, hol in ([('zoo','Ciencias naturales','en el zoo'),('foter','Historia','en la plaza y el castillo'),('pek','Matemáticas','en la panadería'),('sziget','Geografía','en el mapa de la isla')] if es else [('zoo','Természetismeret','az állatkertben'),('foter','Történelem','a főtéren és a várban'),('pek','Matematika','a pékségben'),('sziget','Földrajz','a sziget térképén')]) %}<div><img loading="lazy" src="{{ url_for('static', filename='bemutato/sziget_' ~ kep ~ '.jpg') }}" alt=""><p><b>{{ targy }}</b>{{ hol }}</p></div>
+        {% endfor %}
+      </div>
     </div>
-    <ul class="fo-tel-lista">
-      {% if es %}
-      <li><b>Enseña paso a paso</b> – una idea, una pregunta.</li>
-      <li><b>También idiomas</b> – cada clase tiene su propio vocabulario.</li>
-      <li><b>También se le puede hablar</b> – dice la respuesta en vez de escribirla.</li>
-      {% else %}
-      <li><b>Lépésenként tanít</b> – egy gondolat, egy kérdés.</li>
-      <li><b>Nyelvet is</b> – saját szójegyzéke van minden órának.</li>
-      <li><b>Beszélni is lehet vele</b> – gépelés helyett mondja a választ.</li>
-      {% endif %}
-    </ul>
   </div>
-  <div class="fo-sav-lent"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#E9DFCB" d="M0,90 L0,39.3 L8,43.7 L21,46.1 L32,48.7 L39,51.3 L51,53.1 L58,54.0 L69,49.9 L76,38.8 L76,50.4 L81,51.0 L93,54.0 L101,55.3 L109,54.3 L124,53.5 L124,60.4 L138,62.2 L143,62.8 L154,62.0 L167,64.3 L172,58.8 L184,62.4 L191,55.1 L191,66.4 L198,66.8 L205,67.2 L213,64.8 L225,60.0 L234,65.1 L243,61.2 L250,62.5 L259,50.9 L259,58.7 L268,41.3 L268,54.1 L273,45.0 L273,57.0 L283,61.0 L293,64.4 L298,64.2 L304,66.4 L314,60.7 L319,54.5 L334,54.0 L347,54.3 L354,57.1 L366,47.7 L366,55.1 L373,59.0 L378,58.0 L391,59.0 L400,54.1 L413,49.2 L424,38.7 L424,50.5 L429,46.7 L436,42.6 L448,40.3 L458,43.9 L464,42.7 L475,38.5 L485,39.3 L497,32.8 L497,44.4 L507,42.0 L515,37.6 L524,28.1 L524,36.2 L536,39.7 L543,41.5 L554,40.3 L561,37.3 L572,38.9 L579,36.5 L589,37.0 L599,26.9 L599,33.3 L606,24.0 L606,36.9 L615,33.1 L629,43.5 L627,33.0 L635,33.0 L647,33.0 L656,33.0 L667,35.6 L681,34.1 L692,39.0 L704,40.0 L718,36.9 L730,37.9 L737,33.7 L746,39.5 L759,34.2 L773,38.5 L782,34.4 L796,37.7 L806,36.5 L816,40.6 L828,38.2 L842,40.3 L856,37.6 L868,36.9 L881,39.4 L891,34.6 L898,37.1 L904,34.3 L913,33.3 L924,37.8 L930,42.1 L944,36.0 L959,22.1 L959,29.3 L967,29.5 L975,17.4 L975,30.3 L980,27.7 L994,29.3 L1001,30.9 L1007,34.4 L1018,28.5 L1028,28.8 L1037,29.5 L1051,18.7 L1051,30.4 L1059,17.3 L1059,25.6 L1065,19.7 L1079,18.9 L1088,21.3 L1104,32.8 L1102,26.4 L1110,23.7 L1110,29.3 L1119,23.5 L1130,27.3 L1143,29.2 L1152,26.0 L1165,20.4 L1174,18.8 L1182,13.1 L1188,2.0 L1188,9.7 L1195,6.7 L1195,15.5 L1210,15.2 L1223,18.1 L1232,13.7 L1243,10.6 L1255,11.1 L1266,12.0 L1276,12.2 L1281,16.7 L1292,32.5 L1290,21.8 L1304,21.9 L1314,18.3 L1320,21.1 L1328,10.8 L1328,23.4 L1343,24.8 L1350,23.1 L1361,29.6 L1368,33.8 L1377,36.1 L1386,36.7 L1394,33.3 L1401,39.3 L1411,42.1 L1425,41.3 L1435,40.7 L1435,46.0 L1442,52.0 L1440,41.9 L1440,41.9 L1440,90 Z"/><path fill="#FBF5EA" d="M0,90 L2,51.6 L0,41.5 L15,42.5 L21,29.1 L21,40.3 L30,35.3 L41,33.3 L47,24.0 L47,34.3 L62,39.3 L73,36.2 L73,41.6 L87,46.7 L94,45.3 L108,46.8 L118,51.7 L116,43.8 L127,41.1 L135,46.9 L144,47.3 L150,46.1 L156,43.8 L156,51.3 L163,46.0 L163,53.9 L176,48.1 L181,46.8 L189,47.4 L196,51.2 L205,45.4 L216,37.4 L216,44.9 L227,47.4 L237,45.9 L250,49.8 L262,49.7 L270,47.5 L282,47.7 L297,49.0 L302,43.7 L308,39.5 L316,29.4 L316,42.4 L328,44.8 L344,49.1 L342,42.7 L352,47.3 L364,44.2 L371,44.7 L385,43.8 L394,49.4 L406,49.9 L422,61.1 L420,50.7 L431,41.3 L431,51.4 L438,40.1 L440,59.2 L438,50.7 L448,47.7 L455,44.1 L455,49.7 L462,48.7 L473,51.8 L481,52.7 L492,52.6 L502,48.2 L514,48.1 L524,43.8 L530,48.5 L544,45.4 L552,43.6 L558,44.3 L568,48.0 L576,46.4 L587,52.5 L598,43.3 L598,50.0 L611,55.6 L620,53.0 L632,50.7 L632,59.2 L645,56.4 L657,61.4 L664,60.7 L676,57.9 L685,61.6 L696,62.7 L704,49.8 L704,61.5 L711,63.5 L717,68.6 L731,58.1 L731,69.2 L743,72.0 L758,83.7 L756,76.3 L764,76.7 L770,76.6 L784,73.8 L799,75.8 L808,75.4 L824,80.6 L822,72.3 L829,66.7 L840,70.1 L855,66.8 L863,65.1 L869,65.3 L883,70.3 L893,71.2 L908,71.1 L923,70.6 L937,70.2 L950,67.6 L958,68.3 L964,69.8 L977,66.8 L990,68.2 L1003,68.0 L1015,60.4 L1015,67.2 L1022,65.2 L1028,61.4 L1037,60.7 L1050,64.8 L1063,63.0 L1063,69.3 L1071,65.6 L1071,71.8 L1078,72.1 L1089,60.2 L1089,71.7 L1098,66.9 L1111,64.5 L1121,68.8 L1134,64.4 L1147,60.0 L1160,56.6 L1172,49.0 L1172,56.0 L1183,49.8 L1183,56.3 L1189,56.4 L1201,56.6 L1211,62.6 L1227,66.3 L1225,58.8 L1239,56.6 L1246,56.5 L1258,56.2 L1272,55.7 L1278,55.4 L1285,55.0 L1299,54.2 L1305,53.8 L1310,53.4 L1323,52.4 L1330,44.0 L1330,51.9 L1341,55.9 L1349,54.9 L1357,51.8 L1365,55.3 L1377,54.3 L1383,44.9 L1383,55.2 L1397,58.8 L1408,56.2 L1421,59.2 L1431,60.9 L1436,60.3 L1440,60.3 L1440,90 Z"/></svg></div>
 </section>
+<script>
+(function () {
+  var fig = document.getElementById('foSzigetV'); if (!fig) { return; }
+  var v = fig.querySelector('video'), gomb = fig.querySelector('button');
+  gomb.addEventListener('click', function () {
+    fig.classList.add('megy'); v.setAttribute('controls', '');
+    var p = v.play(); if (p && p.catch) { p.catch(function () { v.muted = true; v.play(); }); }
+  });
+  // egyszerre csak egy videó szóljon
+  document.querySelectorAll('.fo video').forEach(function (m) { m.addEventListener('play', function () {
+    document.querySelectorAll('.fo video').forEach(function (n) { if (n !== m) { n.pause(); } }); }); });
+})();
+</script>
 
 {# VIDEÓ-SZAKASZ (2026-11-10, Sándor): a kisfiú marad fent, a 18 mp-es videó ide kerül.
    A videó magyar feliratú, ezért a spanyol oldalon addig nem jelenik meg, amíg nincs spanyol változat. #}
@@ -645,6 +677,31 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
 })();
 </script>
 {% endif %}
+
+<section class="fo-sav">
+  <div class="fo-sav-belso">
+    <h2>{{ '¿Qué es TutorIA?' if es else 'Mi a TutorIA?' }}</h2>
+    <p class="fo-al">{{ 'Un profesor paciente en el móvil, la tableta o el ordenador. Enseña lo mismo que en el colegio: pregunta, espera la respuesta y se queda en cada paso hasta que tu hijo lo entiende.' if es else 'Egy türelmes tanár a telefonon, a tableten vagy a gépen. Ugyanazt tanítja, amit a suliban vesznek — kérdez, megvárja a választ, és addig marad egy lépésnél, amíg a gyerek meg nem érti.' }}</p>
+    {# fix151 (2026-11-12): a spanyol oldalon spanyol képernyőképek (app_*_es.jpg). #}
+    <div class="fo-telefonok">
+      <div class="fo-telefon"><div class="fo-keret"><img loading="lazy" src="{{ url_for('static', filename='bemutato/' ~ ('app_matek_es.jpg' if es else 'app_matek.jpg')) }}" alt="{{ 'Clase de matemáticas' if es else 'Matekóra a programban' }}"></div>{% if es %}<b>Enseña paso a paso</b><span>Una idea, una pregunta.</span>{% else %}<b>Lépésenként tanít</b><span>Egy gondolat, egy kérdés.</span>{% endif %}</div>
+      <div class="fo-telefon"><div class="fo-keret"><img loading="lazy" src="{{ url_for('static', filename='bemutato/' ~ ('app_nyelv_es.jpg' if es else 'app_nyelv.jpg')) }}" alt="{{ 'Clase de idiomas' if es else 'Nyelvóra a programban' }}"></div>{% if es %}<b>También idiomas</b><span>Cada clase tiene su propio vocabulario.</span>{% else %}<b>Nyelvet is</b><span>Saját szójegyzéke van minden órának.</span>{% endif %}</div>
+      <div class="fo-telefon"><div class="fo-keret"><img loading="lazy" src="{{ url_for('static', filename='bemutato/' ~ ('app_hang_es.jpg' if es else 'app_hang.jpg')) }}" alt="{{ 'Hablando con el profesor' if es else 'Beszélgetés hanggal' }}"></div>{% if es %}<b>También se le puede hablar</b><span>Dice la respuesta en vez de escribirla.</span>{% else %}<b>Beszélni is lehet vele</b><span>Gépelés helyett mondja a választ.</span>{% endif %}</div>
+    </div>
+    <ul class="fo-tel-lista">
+      {% if es %}
+      <li><b>Enseña paso a paso</b> – una idea, una pregunta.</li>
+      <li><b>También idiomas</b> – cada clase tiene su propio vocabulario.</li>
+      <li><b>También se le puede hablar</b> – dice la respuesta en vez de escribirla.</li>
+      {% else %}
+      <li><b>Lépésenként tanít</b> – egy gondolat, egy kérdés.</li>
+      <li><b>Nyelvet is</b> – saját szójegyzéke van minden órának.</li>
+      <li><b>Beszélni is lehet vele</b> – gépelés helyett mondja a választ.</li>
+      {% endif %}
+    </ul>
+  </div>
+  <div class="fo-sav-lent"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#E9DFCB" d="M0,90 L0,39.3 L8,43.7 L21,46.1 L32,48.7 L39,51.3 L51,53.1 L58,54.0 L69,49.9 L76,38.8 L76,50.4 L81,51.0 L93,54.0 L101,55.3 L109,54.3 L124,53.5 L124,60.4 L138,62.2 L143,62.8 L154,62.0 L167,64.3 L172,58.8 L184,62.4 L191,55.1 L191,66.4 L198,66.8 L205,67.2 L213,64.8 L225,60.0 L234,65.1 L243,61.2 L250,62.5 L259,50.9 L259,58.7 L268,41.3 L268,54.1 L273,45.0 L273,57.0 L283,61.0 L293,64.4 L298,64.2 L304,66.4 L314,60.7 L319,54.5 L334,54.0 L347,54.3 L354,57.1 L366,47.7 L366,55.1 L373,59.0 L378,58.0 L391,59.0 L400,54.1 L413,49.2 L424,38.7 L424,50.5 L429,46.7 L436,42.6 L448,40.3 L458,43.9 L464,42.7 L475,38.5 L485,39.3 L497,32.8 L497,44.4 L507,42.0 L515,37.6 L524,28.1 L524,36.2 L536,39.7 L543,41.5 L554,40.3 L561,37.3 L572,38.9 L579,36.5 L589,37.0 L599,26.9 L599,33.3 L606,24.0 L606,36.9 L615,33.1 L629,43.5 L627,33.0 L635,33.0 L647,33.0 L656,33.0 L667,35.6 L681,34.1 L692,39.0 L704,40.0 L718,36.9 L730,37.9 L737,33.7 L746,39.5 L759,34.2 L773,38.5 L782,34.4 L796,37.7 L806,36.5 L816,40.6 L828,38.2 L842,40.3 L856,37.6 L868,36.9 L881,39.4 L891,34.6 L898,37.1 L904,34.3 L913,33.3 L924,37.8 L930,42.1 L944,36.0 L959,22.1 L959,29.3 L967,29.5 L975,17.4 L975,30.3 L980,27.7 L994,29.3 L1001,30.9 L1007,34.4 L1018,28.5 L1028,28.8 L1037,29.5 L1051,18.7 L1051,30.4 L1059,17.3 L1059,25.6 L1065,19.7 L1079,18.9 L1088,21.3 L1104,32.8 L1102,26.4 L1110,23.7 L1110,29.3 L1119,23.5 L1130,27.3 L1143,29.2 L1152,26.0 L1165,20.4 L1174,18.8 L1182,13.1 L1188,2.0 L1188,9.7 L1195,6.7 L1195,15.5 L1210,15.2 L1223,18.1 L1232,13.7 L1243,10.6 L1255,11.1 L1266,12.0 L1276,12.2 L1281,16.7 L1292,32.5 L1290,21.8 L1304,21.9 L1314,18.3 L1320,21.1 L1328,10.8 L1328,23.4 L1343,24.8 L1350,23.1 L1361,29.6 L1368,33.8 L1377,36.1 L1386,36.7 L1394,33.3 L1401,39.3 L1411,42.1 L1425,41.3 L1435,40.7 L1435,46.0 L1442,52.0 L1440,41.9 L1440,41.9 L1440,90 Z"/><path fill="#FBF5EA" d="M0,90 L2,51.6 L0,41.5 L15,42.5 L21,29.1 L21,40.3 L30,35.3 L41,33.3 L47,24.0 L47,34.3 L62,39.3 L73,36.2 L73,41.6 L87,46.7 L94,45.3 L108,46.8 L118,51.7 L116,43.8 L127,41.1 L135,46.9 L144,47.3 L150,46.1 L156,43.8 L156,51.3 L163,46.0 L163,53.9 L176,48.1 L181,46.8 L189,47.4 L196,51.2 L205,45.4 L216,37.4 L216,44.9 L227,47.4 L237,45.9 L250,49.8 L262,49.7 L270,47.5 L282,47.7 L297,49.0 L302,43.7 L308,39.5 L316,29.4 L316,42.4 L328,44.8 L344,49.1 L342,42.7 L352,47.3 L364,44.2 L371,44.7 L385,43.8 L394,49.4 L406,49.9 L422,61.1 L420,50.7 L431,41.3 L431,51.4 L438,40.1 L440,59.2 L438,50.7 L448,47.7 L455,44.1 L455,49.7 L462,48.7 L473,51.8 L481,52.7 L492,52.6 L502,48.2 L514,48.1 L524,43.8 L530,48.5 L544,45.4 L552,43.6 L558,44.3 L568,48.0 L576,46.4 L587,52.5 L598,43.3 L598,50.0 L611,55.6 L620,53.0 L632,50.7 L632,59.2 L645,56.4 L657,61.4 L664,60.7 L676,57.9 L685,61.6 L696,62.7 L704,49.8 L704,61.5 L711,63.5 L717,68.6 L731,58.1 L731,69.2 L743,72.0 L758,83.7 L756,76.3 L764,76.7 L770,76.6 L784,73.8 L799,75.8 L808,75.4 L824,80.6 L822,72.3 L829,66.7 L840,70.1 L855,66.8 L863,65.1 L869,65.3 L883,70.3 L893,71.2 L908,71.1 L923,70.6 L937,70.2 L950,67.6 L958,68.3 L964,69.8 L977,66.8 L990,68.2 L1003,68.0 L1015,60.4 L1015,67.2 L1022,65.2 L1028,61.4 L1037,60.7 L1050,64.8 L1063,63.0 L1063,69.3 L1071,65.6 L1071,71.8 L1078,72.1 L1089,60.2 L1089,71.7 L1098,66.9 L1111,64.5 L1121,68.8 L1134,64.4 L1147,60.0 L1160,56.6 L1172,49.0 L1172,56.0 L1183,49.8 L1183,56.3 L1189,56.4 L1201,56.6 L1211,62.6 L1227,66.3 L1225,58.8 L1239,56.6 L1246,56.5 L1258,56.2 L1272,55.7 L1278,55.4 L1285,55.0 L1299,54.2 L1305,53.8 L1310,53.4 L1323,52.4 L1330,44.0 L1330,51.9 L1341,55.9 L1349,54.9 L1357,51.8 L1365,55.3 L1377,54.3 L1383,44.9 L1383,55.2 L1397,58.8 L1408,56.2 L1421,59.2 L1431,60.9 L1436,60.3 L1440,60.3 L1440,90 Z"/></svg></div>
+</section>
 
 <section class="fo-boxok">
   <h2>{{ '¿Por qué les gusta a los niños?' if es else 'Miért szeretik a gyerekek?' }}</h2>

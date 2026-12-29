@@ -9810,6 +9810,8 @@ def _parse_chat_markers(text: str) -> tuple[str, bool, int | None, list[tuple[st
     # elé tett ilyeneket: <|im_end|>, <|fim_suffix|>. Soha nem tartalom.
     clean = _MODELL_TOKEN.sub("", text)
     clean = _MODELL_SZEREP.sub("", clean)
+    # 12-30 (tanár-teszt): a modell kitalált egy <RENDER>…</RENDER> jelet, és a gyerek látta.
+    clean = re.sub(r"<\s*/?\s*RENDER\s*/?\s*>", "", clean, flags=re.IGNORECASE)
     # Az <FL:xx>szó</FL> jelölőből csak a jelölés tűnik el, a SZÓ marad.
     clean = _fl_zaro_ismetles_nelkul(clean)
     clean = _fl_lathatatlan(clean)
@@ -15184,6 +15186,41 @@ def _tk_valaszt_eredmeny(history: list, gyerek_szoveg: str) -> str:
     return ""
 
 
+def _tk_utolso_kerdes(elozo_tanar: str, elozo_feladat) -> str:
+    """Az előző tanári üzenet kérdése (feladatnál a feladat szövege), rövidítve."""
+    if isinstance(elozo_feladat, dict) and str(elozo_feladat.get("kerdes") or "").strip():
+        q = str(elozo_feladat["kerdes"])
+    else:
+        t = re.sub(r"<FELADAT>.*?</FELADAT>", " ", elozo_tanar or "", flags=re.S | re.I)
+        k = re.findall(r"[^.!?\n]*\?", re.sub(r"<[^<>]{0,200}>", " ", t))
+        q = k[-1] if k else ""
+        if not q:
+            m = re.search(r'"kerdes"\s*:\s*"([^"]{4,200})"', elozo_tanar or "")
+            q = m.group(1) if m else ""
+    return " ".join(q.split()).strip(" ,;:–-")[:140]
+
+
+def _tk_kerdes_emlek(tk: dict, elemek: dict, kor: int, ert: str, elozo_tanar: str, elozo_feladat) -> None:
+    """12-30 (tanár-teszt): nem nyelvi órán a térkép ÜRES maradt (nincs szópár, és a modell nem ír
+    jelet), ezért a tanár sosem tért vissza a hibára. Itt az ELRONTOTT KÉRDÉS maga lesz az elem
+    („q”): 2 kör múlva visszakérdezzük; jó válasz után – vagy két sikertelen kör után – törlődik."""
+    # Két lépés: „kiadva” = a tanár ebben a körben kérdezett rá; „varom” = most jön rá a válasz.
+    kiadva = tk.pop("varom", "")
+    if tk.get("kiadva"):
+        tk["varom"] = tk.pop("kiadva")
+    if kiadva in elemek and elemek[kiadva].get("q"):
+        if ert == "jo" or (ert == "rossz" and elemek[kiadva].get("r", 0) >= 2):
+            elemek.pop(kiadva, None)
+        elif ert == "rossz":
+            elemek[kiadva].update({"r": elemek[kiadva].get("r", 0) + 1, "h": kor, "k": kor})
+            ert = ""
+    if ert == "rossz":
+        q = _tk_utolso_kerdes(elozo_tanar, elozo_feladat)
+        k = _tk_norm(q)
+        if len(k) >= 6 and k not in elemek and sum(1 for e in elemek.values() if e.get("q")) < 6:
+            elemek[k] = {"n": q, "a": "hibazott", "j": 0, "r": 1, "s": 0, "h": kor, "k": kor, "q": 1}
+
+
 def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str = "",
                          eredmeny: str = "", elozo_tanar: str = "", elozo_feladat=None) -> dict:
     """A tanár válasza után: a <TUD:elem=…> jelölők alapján frissíti a térképet.
@@ -15217,6 +15254,8 @@ def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str 
             keres = _tk_norm(celpont + " " + kerdo)
             talalt = ""
             for k, e in elemek.items():
+                if e.get("q"):          # az elrontott kérdést a _tk_kerdes_emlek követi
+                    continue
                 for nev in (k, _tk_norm(e.get("m") or "")):
                     if nev and len(nev) >= 2 and (" " + nev + " ") in (" " + keres + " "):
                         if not talalt or len(nev) > len(talalt[1]):
@@ -15224,6 +15263,11 @@ def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str 
             if talalt:
                 jelolok.append((elemek[talalt[0]].get("n") or talalt[0], ert0))
         jelolok = [(n, v) for n, v in jelolok if not (v == "uj")]  # az újakat fent már felvettük
+    if EMLEKEZET_OLCSO:
+        _ert = program_eredmeny or eredmeny
+        _talalt = any(v.lower() in ("jo", "jó", "rossz") for _, v in jelolok)
+        _tk_kerdes_emlek(tk, elemek, kor, ("" if (_ert == "rossz" and _talalt) else _ert),
+                         elozo_tanar, elozo_feladat)
     for nyers, ert in jelolok:
         k = _tk_norm(nyers)
         if not k:
@@ -15257,6 +15301,12 @@ def _tudasterkep_frissit(tk: dict | None, raw_reply: str, program_eredmeny: str 
         sorrend = sorted(elemek, key=lambda x: (elemek[x].get("a") != "biztos", elemek[x].get("k", 0)))
         for x in sorrend[:len(elemek) - _TK_MAX_ELEM]:
             elemek.pop(x, None)
+    if EMLEKEZET_OLCSO:      # melyik elemre kéri a térkép a KÖVETKEZŐ körben az újrakérdezést
+        _es = sorted((k for k, e in elemek.items() if e.get("a") == "hibazott"
+                      and kor + 1 - int(e.get("h", 0)) >= _TK_ESEDEKES),
+                     key=lambda k: elemek[k].get("h", 0))
+        if _es:
+            tk["kiadva"] = _es[0]
     tk["e"] = elemek
     return tk
 
@@ -15281,7 +15331,7 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
     var_kor = [(nev(k), int(elemek[k].get("h", 0)) + _TK_ESEDEKES) for k in hibas if k not in esedekes]
     tanul = [nev(k) for k in elemek if elemek[k].get("a") in ("uj", "tanult")]
     ismert = set(elemek)
-    tanitott_osszes = [nev(k) for k in elemek]
+    tanitott_osszes = [nev(k) for k in elemek if not elemek[k].get("q")]
     for w in tanitott or []:
         if w and _tk_norm(w) not in ismert:
             ismert.add(_tk_norm(w))
@@ -15289,7 +15339,7 @@ def _tudasterkep_blokk(tk: dict | None, tanitott: list[str] | None,
     hatra = [w for w in (lecke_elemek or []) if _tk_norm(w) not in ismert][:10]
     # fix337 (DeepSeek ötlete): ha a gyerek küszködik (2+ elrontott elem), ne jöjjön új –
     # előbb a meglévők erősödjenek meg.
-    lassit = len(hibas) >= 2
+    lassit = sum(1 for k in hibas if not elemek[k].get("q")) >= 2
     uj_kell = not esedekes and not lassit and kor - int(tk.get("uj", 0) or 0) >= _TK_UJ_TEMPO
     lst = lambda xs: ", ".join(xs[-40:]) if xs else ("—")
     if es:
