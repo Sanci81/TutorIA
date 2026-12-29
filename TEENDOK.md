@@ -4,6 +4,8 @@
 3. [ ] OpenAI ZDR-válasz; addig új külső család nem jöhet.
 4. [ ] Adatbázis átköltöztetése az EU-ba (Railway EU West, Amszterdam): előbb mentés letöltve, aztán próba, aztán éles; az app és az adatbázis együtt. Néhány perc leállás.
 
+**SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
+
 ## ⭐ MOST AKTUÁLIS (frissítve: 12-01) – ezt nézzük először, a többi lent az előzmény
 **Sándornak:**
 1. ~12-08: töltsd le a látogatottsági JSON-t (1 hét hirdetés után, HU + ES 3 €/nap) → Claude elemzi: demó-kattintás, mintalecke vége, regisztráció.
@@ -3210,6 +3212,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Szobából kijövet a gyerek nem megy át a tárgyakon – KÉSZ 2026-12-29 (a program a főajtótól induló régi utat követte). Mérve: 3 szoba oda-vissza, 24 séta, 0 átmenés.
 - [x] „Szitás” fa – KÉSZ 2026-12-29: a pálmatörzs mindig tömör, a kamera kerüli ki; a levelek nem pöttyösen ritkulnak.
 - [x] A tárgyak csillaga közelről nem lesz óriási – KÉSZ 2026-12-29.
+- [x] fix336: látogatottság – a felső „valódi látogató” kihagyta azt, aki egyből egy mintaleckére (/minta/2) érkezett, a „Hol akadnak el?” viszont számolta (4 és 10). Most ugyanazt számolja mindkettő – KÉSZ 2026-12-29 a próbán; a főoldalra (main) még fel kell tenni, Sándor OK-jával.
 - [ ] Vár KÍVÜLRŐL: a fal és a lépcső sima, ugyanígy részletesen kidolgozni (Claude ötlete, Sándor dönt).
 - [ ] DeepSeek öt ötletéből: robot (részben megvan), jelenetenkénti ellenőrzés; hiányzik a központi hibanapló és a véletlen utakat járó robot (hibanaplónál adatvédelem: név, szöveg, IP nélkül).
 - [ ] AWS: a Pixtral „429 Too many tokens per day” hibát adott az ELSŐ kérdésre → az új fiók kerete nulla/alacsony; bejelentés ELKÜLDVE 2026-12-29, Case ID: 179853933800349 (Account and billing → Other Account Issues). A válaszra várunk (e-mail + Support Center).
@@ -3389,3 +3392,4 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 126. [ ] 1232l: vár, trónterem → lovagterem, konyha, toronyszoba (várjegy 2 érme)
 127. [ ] 1232l: egy várszobából gyere vissza a trónterembe, és koppints több helyre: ne menjen át semmin
 128. [ ] 1232l: a vár előtt sétálj a pálmák mögött: a törzs maradjon tömör
+129. [ ] fix336: /admin/latogatottsag: a felső „valódi látogató” és a „Megnyitotta az oldalt” ugyanaz a szám (a próbán; a főoldalon csak a feltöltés után)

@@ -4354,16 +4354,22 @@ def latogatas_osszesites(napok: int = 30, veg: date | None = None) -> list[dict[
     for i in range(max(1, napok)):
         d = kezdo + timedelta(days=i)
         napi[d] = {"nap": d, "latogatok": set(), "megnyitas": 0, "mobil": set(), "forras": {}, "reg": 0,
-                   "es": set()}
+                   "es": set(), "lapos": set()}
     for nap, ki, eszkoz, forras, ut in sorok:
         n = napi.get(nap)
-        if n is None or forras == "esemeny":
+        if n is None:
+            continue
+        if forras == "esemeny":                   # fix336: akiről csak esemény van (pl. egyből a mintaleckére érkezett),
+            n["latogatok"].add(ki)                # az is látogató – így a felső szám és a „Hol akadnak el?” ugyanazt számolja
+            if eszkoz in ("mobil", "tablet"):
+                n["mobil"].add(ki)
             continue
         if (ut or "").startswith("/es"):          # fix186: spanyol oldalt nézett
             n["es"].add(ki)
         n["megnyitas"] += 1
-        if ki not in n["latogatok"]:
+        if ki not in n["lapos"]:
             n["forras"][forras] = n["forras"].get(forras, 0) + 1
+        n["lapos"].add(ki)
         n["latogatok"].add(ki)
         if eszkoz in ("mobil", "tablet"):
             n["mobil"].add(ki)
