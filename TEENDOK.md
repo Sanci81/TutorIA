@@ -1,5 +1,7 @@
 ## 🔴 FONTOS HATÁRIDŐK (Sándor kérte, 2026-12-28) – minden kör elején ezt nézni
-1. [ ] **2027-01-06 előtt: 2. Azure-kulcs a tartalék hanghoz.** Azure → új Speech erőforrás másik EU-régióban (pl. West Europe) → Railway, próba: AZURE_SPEECH_KEY2 és AZURE_SPEECH_REGION2 → /admin/hang-tartalek próba. A kulcs soha nem kerül a chatbe. Claude lépésenként végigvezeti.
+1. [x] **2. Azure-hang a tartaléknak – KÉSZ a PRÓBÁN 2026-12-29** (erőforrás: tutoria-speech-tartalek, francecentral, S0; Railway próba: AZURE_SPEECH_KEY2, AZURE_SPEECH_REGION2). Próba magyarul és spanyolul: mind az 5 sor zöld.
+1b. [ ] **2027-01-06 előtt: ugyanez a FŐOLDALON (main):** fix333 programrész + a két változó a főoldal Railway-részében – csak Sándor OK-jával.
+1c. [ ] **2027-01-06 után: a megszűnt OpenAI-hang kivétele** a programból (_openai_tts_speak, MODELL_TTS, MODELL_TTS_TARTALEK), és ha a Railway Variables között van MODELL_TTS / MODELL_TTS_TARTALEK sor, azt törölni. Az OPENAI_API_KEY MARAD (azzal megy a tanár és a beszédfelismerés). Csak Sándor OK-jával (hangkód).
 2. [ ] **2027-01-14 előtt: a főoldal (main) modellcseréje.** A gpt-4o és gpt-4o-mini leáll. A próbán már jó (fix328 + fix334), a főoldalra még fel kell tenni – csak Sándor OK-jával. (Railway → Variables: MODELL_ kezdetű sor nincs, ez rendben, Sándor megnézte 12-28.)
 3. [ ] OpenAI ZDR-válasz; addig új külső család nem jöhet.
 4. [ ] Adatbázis átköltöztetése az EU-ba (Railway EU West, Amszterdam): előbb mentés letöltve, aztán próba, aztán éles; az app és az adatbázis együtt. Néhány perc leállás.
@@ -3210,7 +3212,7 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Pince: új terem a konyhából nyíló ajtóval (hordók, sajtok, sonkák, só); a konyhában nincs hordó – KÉSZ.
 - [x] A kemence fénye nem égeti ki a gyerek haját; a kamera nem áll közvetlenül a kemence vagy oszlop mellé – KÉSZ.
 - [x] A várból kilépés utáni elakadás (padló nélküli kép) javítva, mielőtt kiment volna.
-- [ ] AZURE: a complaint_handler_ai fiók üres (nincs előfizetés). A Speech valószínűleg a gmailes vagy a hotmailes fiókban van; Sándor nézi. A KEY1/KEY2 ugyanaz a régió, tartaléknak nem jó.
+- [ ] AZURE: a complaint_handler_ai fiók üres (nincs előfizetés). MEGVAN 2026-12-29: a Speech Sándor GMAILES Microsoft-fiókjában van, az erőforrás neve: tutoria-speech-ai (típusa: Foundry). A KEY1/KEY2 ugyanaz a régió, tartaléknak nem jó.
 
 ### 2026-12-29 – 1232l (KÉSZ 2026-12-29, Sándor még nem nézte meg; HU + ES)
 - [x] Vár, mind a 4 terem az alapoktól újra – KÉSZ 2026-12-29: faragott kőfal és kőpadló domborzattal, bordás boltozat (torony: gerendás), csúcsíves ólomüveg ablakok, vaspántos deszkaajtó, igazi láng (fáklya, gyertya, tűz).
@@ -3405,3 +3407,4 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 130. [ ] 1232m: vár → ✕ → koppints egy ajtóra: oda menjen, ne ki
 131. [ ] 1232m: konyha: a tűz; aztán a jobb oldali ajtón a Pince (érmébe nem kerül újra)
 132. [ ] 1232m: falak és padló közelről; ha akadozik vagy pixeles, szólni
+133. [ ] fix337: /admin/hang-tartalek: a két felolvasás sorában lejátszó látszik, hallgasd meg a francia hangot (HU, ES)

@@ -30,7 +30,7 @@ git push origin HEAD:proba
 
 ## Hol tartunk
 1. AWS/Bedrock: új fiók, a modellek nem futnak (Pixtral: 429 napi keret; Haiku 5.5: nincs hozzáférés). Bejelentés elküldve, Case ID 179853933800349; 12-29 11:18: „currently under review”. Ha megjön az engedély: Playground/Workbench próba, aztán kapcsoló mögötti átállás a próbán, tanárteszt (ár előre).
-2. Második Azure Speech erőforrás, másik EU-régió, 2027-01-06 előtt: Railway (próba) → AZURE_SPEECH_KEY2, AZURE_SPEECH_REGION2 → /admin/hang-tartalek „Próba magyarul / spanyolul”. 12-29: a portálon „Nincs előfizetése?” jött, a complaint_handler_ai fiók üres; a Speech a gmailes vagy a hotmailes fiókban lehet. A KEY1 és KEY2 egy régió, tartaléknak új erőforrás kell másik régióban.
+2. Második Azure-hang KÉSZ a próbán (2026-12-29: gmailes Azure-fiók, tutoria-speech-tartalek, francecentral). A főoldalra 2027-01-06 előtt kell (fix333 + két változó), Sándor OK-jával. Január 6. után az OpenAI-hang kivétele (TEENDOK 1c).
 3. Főoldal modellcseréje 2027-01-14 előtt (gpt-4o és gpt-4o-mini leáll), csak Sándor OK-jával.
 4. OpenAI ZDR-válasz (info@tutoriacademia.com, spam is). Addig új külső család nem jön, a tanítás kódja áll.
 5. Adatbázis EU-ba (Railway EU West): előbb mentés, próba, aztán éles.

@@ -22627,7 +22627,7 @@ def admin_hang_tartalek():
             try:
                 adat = _azure_post(hely[2], hely[1], ssml, timeout=15)
                 minta = minta or adat
-                sor(cim, bool(adat), e(hely[2]) + " " + lejatszo(adat or b""))
+                sor(cim, bool(adat), str(e(hely[2])) + " " + lejatszo(adat or b""))   # fix337: Markup + str a lejatszot is szovegge tette
             except Exception as exc:
                 sor(cim, False, hibaszoveg(exc))
         if minta:
