@@ -17,7 +17,14 @@ def zaj(P, f, e=(0, 0, 0)):
             for c in (0, 1): r = r + _h(i[:, 0] + a, i[:, 1] + b, i[:, 2] + c) * (t[:, 0] if a else 1 - t[:, 0]) * (t[:, 1] if b else 1 - t[:, 1]) * (t[:, 2] if c else 1 - t[:, 2])
     return r
 class A(M):
+    tr = None; hr = ('fej', 'orr', 'szemher', 'szem', 'fulh', 'fulb', 'ful', 'pofa', 'all', 'bajusz', 'ajak', 'agancs', 'szarv', 'csor', 'csora', 'viasz', 'szkor', 'arc', 'szakall')
+    def T_(s, c): return tuple(c) if s.tr is None else tuple(np.array(s.tr[1]) + s.tr[2] * (np.array(c, float) - np.array(s.tr[0])))
+    def Ti(s, P): return P if s.tr is None else np.array(s.tr[0]) + (P - np.array(s.tr[1])) / s.tr[2]
+    def e(s, c, r, sz, k=.05, t=False, forg=None, ki=False):
+        q = 1 if s.tr is None else s.tr[2]; M.e(s, s.T_(c), tuple(np.array(r, float) * q), sz, k * q, t, forg, ki)
+    def r(s, a, b, r1, r2, sz, k=.05, t=False, ki=False): q = 1 if s.tr is None else s.tr[2]; M.r(s, s.T_(a), s.T_(b), r1 * q, r2 * q, sz, k * q, t, ki)
     def cso(s, pts, W, H, c, k=.03, t=False, H2=None, n=10, veg=(1, 1)):   # pts: középvonal; W: fél szélesség (x), H: sugár a görbe „felső” oldalán, H2: az alsón
+        if s.tr is not None: q_ = s.tr[2]; pts = [s.T_(p) for p in pts]; W = np.asarray(W, float) * q_; H = np.asarray(H, float) * q_; H2 = None if H2 is None else np.asarray(H2, float) * q_; k *= q_
         P = np.array(pts, float); m = len(P); u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; N = (m - 1) * n + 1; q = np.linspace(0, u[-1], N); I = lambda v: PC(u, np.asarray(v, float))(q); C = np.stack([I(P[:, i]) for i in range(3)], -1); w = I(np.broadcast_to(W, m)); h = I(np.broadcast_to(H, m)); h2 = h if H2 is None else I(np.broadcast_to(H2, m)); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); L = np.gradient(q); dw, dh, dh2 = np.gradient(w, q), np.gradient(h, q), np.gradient(h2, q)
         X = np.array([1., 0, 0]) - T * T[:, :1]; X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-9; U = np.cross(T, X); R = np.maximum(w, np.maximum(h, h2)).max(); lo, hi = C.min(0) - R, C.max(0) + R
         def f(G):
@@ -34,6 +41,15 @@ class A(M):
         s.rak(f, lo, hi, c, k, t)
     def vegez(s, db, nev, fest, arc=None, ao=1.0, ki=True, fejr=None, telit=.84, szalak=(), toll=None):   # fejr: (középpont, sugár, szorzó) – a fej sűrűbb hálót kap
           # fest(P, N, reg, z) → (szín n×3, szőrhossz m)
+        if s.tr is not None:
+            q_ = s.tr[2]; T2 = lambda z, y: [float(s.T_((0, y, z))[2]), float(s.T_((0, y, z))[1])]
+            if arc:
+                arc = dict(arc); arc['szem'] = [*map(float, s.T_(arc['szem'][:3])), arc['szem'][3] * q_]; arc['szaj'] = [T2(z, y) for z, y in arc.get('szaj') or []]; arc['lyuk'] = [[*map(float, s.T_(l[:3])), l[3] * q_] for l in arc.get('lyuk') or []]; arc['sv'] *= q_
+                if arc.get('szajx'): arc['szajx'] = [[x * q_, float(s.T_((0, y, 0))[1])] for x, y in arc['szajx']]; arc['sz_z'] = float(s.T_((0, 0, arc['sz_z']))[2])
+                if arc.get('orr'): arc['orr'] = [*map(float, s.T_(arc['orr'][:3])), *[v * q_ for v in arc['orr'][3:]]]
+            if fejr: fejr = (s.T_(fejr[0]), fejr[1] * q_, fejr[2])
+            szalak = [([s.T_(p) for p in S_], v * q_) for S_, v in szalak]; f0_ = fest
+            def fest(P, N, reg): P2 = P.copy(); j = np.isin(reg, s.hr); P2[j] = s.Ti(P[j]); return f0_(P2, N, reg)
         v, f, _, _ = marching_cubes(s.D, 0, spacing=(s.h,) * 3); f = f[:, ::-1]
         import scipy.sparse as sp, scipy.sparse.csgraph as cg
         g = sp.coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), shape=(len(v),) * 2); _, lab = cg.connected_components(g, False); db0 = np.bincount(lab); jo = db0[lab[f[:, 0]]] > 40; f = f[jo]
@@ -45,7 +61,7 @@ class A(M):
         q = (v2 / s.h).T; mc = lambda d: map_coordinates(s.D, q + d, order=1, mode='nearest')
         n = np.stack([mc(np.eye(3)[i][:, None] * 1.2) - mc(-np.eye(3)[i][:, None] * 1.2) for i in range(3)], -1); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; v2 = v2 - n * np.clip(mc(np.zeros((3, 1))), -s.h, s.h)[:, None]; q = (v2 / s.h).T; qi = np.clip(np.round(q).astype(int), 0, np.array(s.D.shape)[:, None] - 1); reg = np.array(s.pal, object)[s.R[qi[0], qi[1], qi[2]]]; P = v2 + s.o
         arny = np.ones(len(P))
-        for r in (.03, .07, .14): arny *= 1 - .22 * ao * (1 - np.clip(mc(n.T * r / s.h) / r, 0, 1))
+        for r, e_ in ((.012, .20), (.03, .24), (.07, .26), (.15, .26)): arny *= 1 - e_ * ao * (1 - np.clip(mc(n.T * r / s.h) / r, 0, 1))
         if arc and arc.get('szem'):   # valódi szemgolyó, hogy a festett szivárvány éles legyen
             r = arc['szem'][3] * 1.015; a_, b_ = 14, 10; th = np.linspace(0, np.pi, b_ + 1); ph = np.linspace(0, 2 * np.pi, a_, endpoint=False); g = np.array([(0, 1, 0)] + [(np.sin(t) * np.cos(o), np.cos(t), np.sin(t) * np.sin(o)) for t in th[1:-1] for o in ph] + [(0, -1, 0)]); e = len(g) - 1; fc = [(0, 1 + (i + 1) % a_, 1 + i) for i in range(a_)] + [(e, 1 + (b_ - 2) * a_ + i, 1 + (b_ - 2) * a_ + (i + 1) % a_) for i in range(a_)]
             for j in range(b_ - 2):
@@ -78,7 +94,7 @@ class A(M):
         c, l = fest(P, n, reg)
         if TV: l = np.array(np.broadcast_to(l, len(P))); [(c.__setitem__(slice(i, i + 15), cv), l.__setitem__(slice(i, i + 15), 0)) for i, cv in TV]
         sz_ = c @ np.array([.30, .59, .11]); c = np.clip((sz_[:, None] + (c - sz_[:, None]) * telit) * arny[:, None], 0, 1); l = np.broadcast_to(l, len(P)); lm = max(float(np.max(l)), 1e-4); mx = float(np.abs(P).max()); fn = np.cross(P[f2[:, 1]] - P[f2[:, 0]], P[f2[:, 2]] - P[f2[:, 0]]); rossz = ((fn * n[f2].mean(1)).sum(1) < 0) & (~np.isin(reg[f2[:, 0]], ('bajusz', 'toll'))); f2[rossz] = f2[rossz][:, ::-1]
-        D = dict(k=round(mx, 4), p=b6(np.round(P / mx * 32000), '<i2'), i=b6(f2, '<u2'), c=b6(np.round(c * 255), '<u1'), l=b6(np.round(l / lm * 255), '<u1'), lm=round(lm, 4)); assert len(P) < 65500, len(P)
+        fm_ = np.isin(reg, s.hr); D = dict(k=round(mx, 4), f=b6(fm_, '<u1'), tr=[list(map(float, q)) if hasattr(q, '__len__') else float(q) for q in (s.tr or ((0, 0, 0), (0, 0, 0), 1.))], p=b6(np.round(P / mx * 32000), '<i2'), i=b6(f2, '<u2'), c=b6(np.round(c * 255), '<u1'), l=b6(np.round(l / lm * 255), '<u1'), lm=round(lm, 4)); assert len(P) < 65500, len(P)
         if lm < .0012: D.pop('l'); D.pop('lm')
         if arc: D['arc'] = arc
         if ki: json.dump({nev: D}, open(MAPPA + 'a_%s.json' % nev, 'w'))
@@ -92,8 +108,8 @@ class Fest:
     def ho(s, h, m=1.): m = np.clip(np.asarray(m, float), 0, 1); s.l = s.l * (1 - m) + h * m; return s
     def tarka(s, e=.10, f=9): s.c *= (1 + (s.zaj(f) - .5) * e * 1.6 + (s.zaj((f * 5, f * 2.2, f * 1.4)) - .5) * e)[:, None]; return s
     def ki(s): return s.c, s.l
-def szem(m, c, r, bor, lat=(.8, .1, .55), k=.010, v=1., melyen=.62, ki=None):   # a szemet a fej felszínéhez igazítja; visszaadja a helyét
-    c = np.array(c, float); g = np.array(ki if ki is not None else lat, float); g /= np.linalg.norm(g); T = np.arange(-.10, .10, .0005) * max(1, r / .012); Q = c + T[:, None] * g; d = map_coordinates(m.D, ((Q - m.o) / m.h).T, order=1, mode='nearest'); jo = np.nonzero(d < -melyen * r)[0]; c = c + g * T[jo[-1]] if len(jo) else c
+def szem(m, c, r, bor, lat=(.8, .1, .55), k=.010, v=1., melyen=.62, ki=None):   # a szemet a fej felszínéhez igazítja; visszaadja a helyét (a fej saját terében)
+    c = np.array(c, float); g = np.array(ki if ki is not None else lat, float); g /= np.linalg.norm(g); T = np.arange(-.10, .10, .0005) * max(1, r / .012); Q = np.array([m.T_(q) for q in (c + T[:, None] * g)]); q_ = 1 if m.tr is None else m.tr[2]; d = map_coordinates(m.D, ((Q - m.o) / m.h).T, order=1, mode='nearest') / q_; jo = np.nonzero(d < -melyen * r)[0]; c = c + g * T[jo[-1]] if len(jo) else c
     m.e(tuple(c + g * r * .55), (r * 1.25, r * .95, r * 1.25), 'szemher', r * .5, True, None, True)
     g = np.array(lat, float); g /= np.linalg.norm(g); f = np.cross((0, 1, 0), g); f /= np.linalg.norm(f); u = np.cross(g, f); m.e(tuple(c), (r * .95,) * 3, 'szem', .001, True)
     for s, w in ((1, .80), (-1, .78)): p = [c + f * t * r * 1.20 + u * s * r * w * (1 - .62 * t * t) + g * r * (.62 - .34 * abs(t)) for t in (-1, -.5, 0, .5, 1)]; m.lanc([tuple(q) for q in p], [r * .12 * v, r * .20 * v, r * .24 * v, r * .20 * v, r * .12 * v], bor, k, True)

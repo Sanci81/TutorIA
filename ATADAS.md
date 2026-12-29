@@ -22,10 +22,11 @@ git push origin HEAD:proba
 ```
 - Nem megy gitbe: `jogi`, `reklamfilm`, `varos_vazlat`, `mentes`. A static/kartyak mappába soha nem írni.
 
-## Város (TutorIA Island), változat: 1232o
+## Város (TutorIA Island), változat: 1232p
 - Kód: static/varos/uj/*.js + templates/varos_uj.html; `csomag.bin` = a modulok egyben (csomagol.py készíti). Régi város tartaléknak marad (static/varos/varos.js).
 - Claude munkaasztala (tesztek, képkészítők, kiadó szkript): mentes/munkaasztal_varos_2026-12-29.zip és munkaasztal_ember_2026-12-29.zip. Kibontás a felhőben /tmp alá; kiadás: `cd /tmp/sz; bash kitesz.sh` (a csomag.bin-t újra elkészíti); tesztek: /tmp/w/tesztek.sh; termek képe: `python3 termek.py var,var_konyha`; napló: /tmp/w/NAPLO.md.
 - A FIX tesztmód elrejt hibákat: a valódi lejátszást valodi.py nézi.
+- Új ellenőrzők: allat_kozel.js (állatok közelről), allat_atmegy.js (átmegy-e egy állat valamin). Arcok bőrképe: modell/ember2/arcbor2.py.
 - Ötlet a munkamódra: egyszerre egy hely, addig, amíg Sándor azt nem mondja: „JÓ”.
 
 ## Hol tartunk

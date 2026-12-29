@@ -3436,12 +3436,22 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 146. [ ] Ha a telefon vagy a gép akadozik az állatkertben: „📱 Telefon-adatok” sor elküldése
 147. [ ] fix339: érme 100 alatt magától 1000-re töltődik (csak a próbán)
 
+### 1232p (2026-12-29 este)
+148. [ ] Állatkert: farkas, medvék, zebra, szirti sas, gorilla (négykézláb jár), leopárd, papagájok: valódi fotók alapján újra; a flamingó egy lábon áll
+149. [ ] Állatkert: az állatok kikerülik a bokrot, sziklát, fatörzset; a papagájok és tukánok a rúdon ülnek; a csimpánzok üvegfala a saját kifutójuk előtt van
+150. [ ] Emberi arcok közelről (szemöldök, szempilla, száj, bőr), felnőtt, kisfiú, kislány, nagyi
+151. [ ] Vár: a konyha, a lovagterem és a toronyszoba is ingyen nyílik (HU + ES)
+152. [ ] Bolt (Kinézet oldal) új külsővel: három fül, bal oldalt „Így fog kinézni” felpróbálás; vásárlás és mentés ugyanúgy megy-e (HU + ES)
+
 ### Döntésre vár / későbbre (2026-12-29)
-- [ ] VÁROSVIDEÓ A NYITÓOLDALON: két látványterv készült (A: külön sáv a mostani első képernyő alatt, B: a fiú helyén). Claude javaslata: A. Sándor választ, utána beépítés HU + ES (a film 71 mp, HU és ES kész: reklamfilm/varos_reklam7_*.mp4; webre kisebbre kell tömöríteni).
+- [ ] VÁROSVIDEÓ A NYITÓOLDALON: 12-29 este ÚJ látványtervek (a kisfiú és az osztályválasztó mindkettőben a helyén marad). A: városvideó + 4 kép a szigetről, a régi 18 mp-es videó marad lejjebb; B: a két videó egymás mellett. Spanyolul csak A (ott nincs régi videó). Claude javaslata: A. Terv kódja: eszkozok/nyitooldal/latvanyterv.py. Sándor választ, utána beépítés HU + ES (a film 71 mp, HU és ES kész: reklamfilm/varos_reklam7_*.mp4; webre kisebbre kell tömöríteni).
 - [ ] Nyitóoldal 1360 képpont széles gépen: a főcím végét („a”) takarja az osztályválasztó doboz – a videó beépítésekor javítani.
 - [ ] Mobil „kicsi betűk”: az élő oldalon 360–412 képponton ellenőrizve jó (cím 38 px, nem lóg ki); valószínűleg a telefon Chrome-jában be van kapcsolva a „Számítógépes webhely”. Sándor ellenőrzi.
 - [ ] TANÁR EMLÉKEZETE (tudástérkép, próbán BE): Sándor később kipróbálja (nyelvóra, egy szót elrontani) – EMLÉKEZTETNI; gépi próba is lehet, ár előre.
-- [ ] ÉRME: javaslat: belépés és tanulás mindig ingyen, minden épületben; érmébe csak az extra kerül (vetítés, etetés, fotó, játék). Sándor dönt.
-- [ ] RÉGI BOLT (avatar, háttér, animáció, könyv): egyelőre marad, ahogy van; később dönteni.
+- [x] ÉRME (Sándor 12-29): belépés, nézelődés, minden terem és a tanulás ingyen. KÉSZ 12-29 (a vár napijegye megszűnt).
+- [ ] ÉRME-EXTRÁK (Sándor dönt): állatetetés és „fotó az állattal” érméért. A fotó a játékfigura képe, kamera nélkül, semmi nem töltődik fel. A mozifilm maradjon ingyen, mert oktató.
+- [x] RÉGI BOLT modernizálása: KÉSZ a próbán 12-29 (templates/kinezet.html). A könyvek és a kártyák oldala nem változott.
 - [ ] Hirdetés: Sándor 12-29: most NEM hirdet (ZDR-ig). OpenAI-beállítás rendben: API call logging Disabled; Audit loggingot NEM bekapcsolni (nem vonható vissza egyedül).
-- [ ] A kipróbálható város regisztráció nélkül: a ZDR/hirdetés idejére elhalasztva.
+- [ ] VÁROS REGISZTRÁCIÓ NÉLKÜL, TANULÁSSAL (Sándor 12-29): az állatoknál/épületeknél előre megírt minileckék (3–5 lépés, kész képek, gombok), MI-hívás és gyerekadat nélkül, így használatonként nem kerül pénzbe. Első kör: 5 hely (oroszlán, pingvin, vár, pékség, főtér), HU + ES. Sándor dönt.
+- [ ] KÖVETKEZŐ ÉPÜLET: KÓRHÁZ (Sándor 12-29: OK), a kikötő stílusában, HU + ES; egészség, emberi test.
+- [ ] TUDÁSTÉRKÉP KÖLTSÉGE (számítás, nem mérés; 0,75 / 4,50 $ egységár): kb. 0,0018 $ tanári válaszonként; Alap 400 perc: kb. 0,65–1 €/család/hó, Pro 900 perc: 1,5–2,2 €, Max 1800 perc: 3–4,5 €. Éles bekapcsolás előtt mérni.

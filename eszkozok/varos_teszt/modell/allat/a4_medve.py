@@ -1,16 +1,18 @@
 from anat import *
 def medve(nev='medve'):
-    J, D = nev == 'jegesmedve', nev == 'panda'; m = A((-.50, .50), (-.03, 1.46), (-1.00, 1.30), .0108); pu = 0 if J or D else 1; W = 1.10 if D else 1.0
-    torzs(m, [(-.80, .80, .60, .10), (-.72, .90, .52, .19), (-.54, .965, .47, .245), (-.26, .950, .42, .275), (.02, .955 + .02 * pu, .42, .275), (.24, 1.010 + .065 * pu, .46, .255), (.40, 1.000 + .045 * pu, .52, .215), (.52, .955, .60, .14)], .03, b=W)
+    J, D = nev == 'jegesmedve', nev == 'panda'; m = A((-.50, .50), (-.03, 1.46), (-1.00, 1.36), .0106); pu = 0 if J or D else 1; W = 1.10 if D else 1.0
+    torzs(m, [(-.80, .80, .60, .10), (-.72, .90, .52, .19), (-.54, .965, .43, .250), (-.26, .950, .375, .290), (.02, .955 + .02 * pu, .375, .290), (.24, 1.010 + .065 * pu, .46, .255), (.40, 1.000 + .045 * pu, .52, .215), (.52, .955, .60, .14)], .03, b=W)
     ny = .06 if J else 0
     m.cso([(0, .825, .36), (0, .905, .54), (0, .965 + ny * .2, .66 + ny), (0, 1.005, .735 + ny)], [.185, .165 if not J else .135, .150 if not J else .115, .120], [.20, .165 if not J else .14, .140 if not J else .115, .10], 'test', .06, H2=[.24, .185, .150 if not J else .12, .11])
+    m.tr = ((0, 1.02, .80), (0, 1.00, .775), 1.08) if pu else ((0, 1.02, .80), (0, .955, .765), 1.12) if D else ((0, 1.02, .86), (0, .985, .835), 1.06)
     s = 1.24 if D else .90 if J else 1.0; zf = .02 if D else ny   # fej
     m.cso([(0, 1.030, .665 + zf), (0, 1.050, .755 + zf), (0, 1.045, .845 + zf), (0, 1.015, .905 + zf)], [.100 * s, .152 * s, .118 * s, .074 * s], [.080 * s, .108 * s, .083 * s, .052 * s], 'fej', .03, H2=[.09 * s, .125 * s, .100 * s, .070 * s]); m.e((.085 * s, .985, .775 + zf), (.075 * s, .085 * s, .085), 'fej', .04, True)
-    o = (.100 if D else .165 if J else .140); a, b_ = (.066, .050) if not J else (.060, .045)
+    o = (.084 if D else .146 if J else .112); a, b_ = (.066, .050) if not J else (.060, .045)
     m.cso([(0, 1.005, .880 + zf), (0, .990, .900 + zf + o * .5), (0, .985, .905 + zf + o)], [a, a * .86, b_ * .92], [.044, .036, .028], 'fej', .025, H2=[.052, .044, .032]); m.cso([(0, .945, .860 + zf), (0, .940, .895 + zf + o * .5), (0, .952, .900 + zf + o)], [.052, .040, .024], [.02, .016, .012], 'fej', .012, H2=[.028, .022, .014])
-    zo = .905 + zf + o; m.e((0, 1.000, zo + .034), (.0330, .0225, .0190), 'orr', .010); m.e((0, .982, zo + .030), (.012, .016, .013), 'orr', .006)
+    zo = .905 + zf + o; m.e((0, .999, zo + .024), (.0275, .0185, .0150), 'orr', .010); m.e((0, .984, zo + .022), (.010, .014, .011), 'orr', .006)
     SZ = szem(m, (.056 * s, 1.066, .888 + zf - (.012 if J else 0)), .0145 if not D else .0140, 'szemher', (.50, .08, .86), .006); fx = .128 * s
-    m.cso([(fx * .88, 1.110 + (.02 if D else 0), .715 + zf), (fx * 1.02, 1.165 + (.02 if D else 0) if not J else 1.145, .712 + zf), (fx * 1.08, 1.205 + (.02 if D else 0) if not J else 1.172, .716 + zf)], [.044, .050 if not J else .036, .030 if not J else .022], [.024, .020, .013], 'ful', .022, True); m.e((fx * 1.02, 1.162 + (.02 if D else 0) if not J else 1.143, .736 + zf), (.030 if not J else .020, .032 if not J else .021, .010), 'fulb', .006, True)
+    m.cso([(fx * .88, 1.110 + (.02 if D else 0), .715 + zf), (fx * 1.02, 1.165 + (.02 if D else 0) if not J else 1.145, .712 + zf), (fx * 1.08, 1.205 + (.02 if D else 0) if not J else 1.172, .716 + zf)], [.040, .041 if not J else .034, .024 if not J else .020], [.024, .019, .012], 'ful', .022, True); m.e((fx * 1.02, 1.162 + (.02 if D else 0) if not J else 1.143, .736 + zf), (.030 if not J else .020, .032 if not J else .021, .010), 'fulb', .006, True)
+    TR = m.tr; m.tr = None
     lab(m, [(.150, .840, .330), (.185, .650, .400), (.200, .440, .400), (.202, .270, .440), (.201, .140, .452), (.200, .070, .468)], [.10, .118, .102, .084, .078, .082], [.16, .165, .118, .092, .084, .092], .05)
     lab(m, [(.140, .800, -.500), (.180, .600, -.480), (.203, .430, -.430), (.202, .270, -.490), (.200, .140, -.520), (.200, .065, -.500)], [.12, .142, .118, .088, .078, .082], [.20, .205, .150, .104, .090, .092], .05)
     for z, h in ((.455, 0), (-.500, 1)):
@@ -18,17 +20,17 @@ def medve(nev='medve'):
         for i, dx in enumerate((-.062, -.031, 0, .031, .062)): q = z + .165 - abs(dx) * .45; m.e((.200 + dx, .040, q), (.0185, .031, .030), 'talp', .007, True); m.lanc([(.200 + dx, .050, q + .020), (.200 + dx, .040, q + .048), (.200 + dx, .010, q + .068)], [.0088, .0074, .0026], 'karom', .003, True)
     m.e((0, .800, -.830), (.045, .060, .055), 'test', .04)
     def fest(P, N, reg):
-        q = Fest(P, N, reg, {'medve': '#6d452a', 'jegesmedve': '#ece5d3', 'panda': '#efece4'}[nev]); x, y, z, n = q.x, q.y, q.z, q.N; nz = q.zaj(6) * .6 + q.zaj(15) * .4; fj = sima(.62, .70, z - zf) * sima(.84, .90, y); szor = q.zaj((50, 24, 12))
+        q = Fest(P, N, reg, {'medve': '#5d3d27', 'jegesmedve': '#ece5d3', 'panda': '#efece4'}[nev]); x, y, z, n = q.x, q.y, q.z, q.N; nz = q.zaj(6) * .6 + q.zaj(15) * .4; fj = np.isin(reg, m.hr) * 1.; szor = q.zaj((50, 24, 12))
         if D:
             f = '#17130f'; t_ = sima(.45, .95, y); v = sima(.02, -.02, np.abs(z - .33 + (nz - .5) * .04) - (.17 - .065 * t_)) * (z < .60) * (1 - fj); q.on(f, v); q.on(f, sima(.64, .56, y + (nz - .5) * .05) * (z > .1) * sima(.05, .09, x)); q.on(f, sima(.62, .55, y + (nz - .5) * .06 - (z + .5) * .35) * (z < -.22) * sima(.05, .09, x)); q.on(f, np.isin(reg, ('ful', 'fulb', 'talp')))
             q.on(f, sima(1.06, .86, np.sqrt((((x - .074) + (y - 1.045) * .55) / .030) ** 2 + ((y - 1.045) / .044) ** 2 + ((z - SZ[2]) / .06) ** 2) + (nz - .5) * .15)); q.on('#d8cdb8', (1 - fj) * sima(.1, -.7, n[:, 1]) * .5 * (1 - v))
         elif J:
             q.on('#d9c9a2', sima(.1, -.7, n[:, 1]) * .55); q.on('#dfd0ab', sima(.35, .10, y) * .45); q.on('#f7f3e8', sima(.1, .8, n[:, 1]) * .6); q.on('#d5c49c', sima(.45, .60, nz) * .22)
         else:
-            q.on('#4c2e1b', sima(.55, .25, y + (nz - .5) * .1) * .85); q.on('#8f6239', sima(.70, .95, y + (nz - .5) * .15) * sima(-.1, .6, n[:, 1]) * (.45 + .55 * szor) * .8); q.on('#7b5231', fj * .6); q.on('#a87c50', fj * sima(.90, .97, z - zf) * .85); q.on('#8c6038', (reg == 'ful') * .5); q.on('#4a2d1a', sima(0, -.7, n[:, 1]) * (1 - fj) * .5)
-        q.tarka(.16 if not J else .06, 6); a = .034 if not J else .030; q.ho(a); q.ho(.050 if not D else .038, sima(.66, .82, y) * sima(.10, .35, z) * (1 - fj)); q.ho(.050, sima(.0, -.7, n[:, 1]) * (1 - fj) * sima(.36, .5, y)); q.ho(.020, sima(.34, .16, y)); q.ho(.010, reg == 'talp'); q.ho(.013, fj); q.ho(.034, fj * sima(.86, .74, z - zf) * sima(1.06, .98, y)); q.ho(.0035, sima(.885, .94, z - zf) * (y > .86)); q.ho(.024, reg == 'ful'); q.ho(.010, reg == 'fulb')
+            q.on('#3c2618', sima(.55, .25, y + (nz - .5) * .1) * .85); q.on('#8a633f', sima(.70, .95, y + (nz - .5) * .15) * sima(-.1, .6, n[:, 1]) * (.45 + .55 * szor) * .8); q.on('#6c4a30', fj * .6); q.on('#94704c', fj * sima(.90, .97, z - zf) * .85); q.on('#8c6038', (reg == 'ful') * .5); q.on('#4a2d1a', sima(0, -.7, n[:, 1]) * (1 - fj) * .5)
+        q.tarka(.16 if not J else .06, 6); a = .040 if not J else .030; q.ho(a); q.ho(.050 if not D else .038, sima(.66, .82, y) * sima(.10, .35, z) * (1 - fj)); q.ho(.050, sima(.0, -.7, n[:, 1]) * (1 - fj) * sima(.36, .5, y)); q.ho(.020, sima(.34, .16, y)); q.ho(.010, reg == 'talp'); q.ho(.013, fj); q.ho(.034, fj * sima(.86, .74, z - zf) * sima(1.06, .98, y)); q.ho(.0035, sima(.885, .94, z - zf) * (y > .86)); q.ho(.024, reg == 'ful'); q.ho(.010, reg == 'fulb')
         q.l *= sima(1.05, 1.9, np.sqrt((x - SZ[0]) ** 2 + (y - SZ[1]) ** 2 + (z - SZ[2]) ** 2) / SZ[3]); q.reg('orr', '#14100e').reg('karom', '#2b221b' if not J else '#38322c').reg('szem', '#1a110c').reg('szemher', '#241914' if not J else '#2a2420'); (not D) and q.on('#3a2616' if not J else '#6f665a', (reg == 'fulb') * .8); return q.ki()
-    arc = dict(szem=SZ, gaze=[.50, .08, .86], ir='#2e1a0c', pu=0, szaj=[[zo + .030, .9665], [zo + .006, .9560], [zo - .05, .9500], [zo - .115, .9560]], sv=.0036, lyuk=[[.0150, 1.000, zo + .0505, .0062]], orr=[0, .996, zo + .036, .036, .028, .021], orrsz='#120e0c'); m.vegez(17000, nev, fest, arc, fejr=((0, 1.02, .90 + zf), .24, 1.9))
+    m.tr = TR; arc = dict(szem=SZ, gaze=[.50, .08, .86], ir='#2e1a0c', pu=0, szaj=[[zo + .022, .9665], [zo + .006, .9560], [zo - .05, .9510], [zo - .080, .9545]], sv=.0036, lyuk=[[.0125, .998, zo + .0375, .0052]], orr=[0, .996, zo + .026, .029, .0235, .0165], orrsz='#120e0c'); m.vegez(17000, nev, fest, arc, fejr=((0, 1.02, .90 + zf), .24, 1.9))
 def jegesmedve(): medve('jegesmedve')
 def panda(): medve('panda')
 if __name__ == '__main__': [globals()[n]() for n in (sys.argv[1:] or ['medve', 'jegesmedve', 'panda'])]
