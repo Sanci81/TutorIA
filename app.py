@@ -4248,6 +4248,11 @@ def _varos_uj_szamok(child_id: int) -> dict:
     """Érme és a MA tényleg tanult percek (a chat oldal mérte)."""
     try:
         erme = int((database.get_wallet(child_id) or {}).get("erme", 0))
+        # fix339 (Sándor, 12-29): a PRÓBA oldalon 100 alatt magától 1000-re töltődik,
+        # hogy tesztelni lehessen. Az éles oldalon PROBA_OLDAL hamis: ott nem fut.
+        if PROBA_OLDAL and erme < 100:
+            database.add_coins_wallet(child_id, 1000 - erme)
+            erme = int((database.get_wallet(child_id) or {}).get("erme", 0))
     except Exception:
         erme = 0
     try:

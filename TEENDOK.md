@@ -5,7 +5,7 @@
 2. [ ] **2027-01-14 előtt: a főoldal (main) modellcseréje.** A gpt-4o és gpt-4o-mini leáll. A próbán már jó (fix328 + fix334), a főoldalra még fel kell tenni – csak Sándor OK-jával. (Railway → Variables: MODELL_ kezdetű sor nincs, ez rendben, Sándor megnézte 12-28.)
 3. [ ] OpenAI ZDR-válasz; addig új külső család nem jöhet.
 3b. [ ] HIRDETÉS A ZDR ELŐTT (Claude javaslata 2026-12-29, Sándor dönt): szülőknek lehet hirdetni, ha új gyerek nem kezd órát. Kell hozzá nyilvános „Szólj, ha indul” rész (csak a szülő e-mailje, megerősítő levéllel, leiratkozással, HU + ES), és kapcsoló, hogy a regisztráció helyett ez jelenjen meg. A mintalecke mehet: előre megírt, nem hív MI-t. (Most a „Szólj, ha indul” csak belépett szülőnek működik.)
-3c. [ ] ZDR ellenőrzése (Sándor): platform.openai.com → Settings → Organization → Data controls → van-e „Data Retention” fül.
+3c. [x] (12-29: Sándor képe szerint a „Data retention” fülön nincs nulla-tárolási kapcsoló → a ZDR még NINCS jóváhagyva; API call logging = Disabled, ez jó) ZDR ellenőrzése (Sándor): platform.openai.com → Settings → Organization → Data controls → van-e „Data Retention” fül.
 3d. [ ] A kb. 11 régi regisztrált család: szüneteljenek-e az óráik a ZDR-ig – Sándor dönt.
    Emlékeztető beállítva 2027-01-07 10:00-ra az 1c ponthoz (OpenAI-hang kivétele).
 4. [ ] Adatbázis átköltöztetése az EU-ba (Railway EU West, Amszterdam): előbb mentés letöltve, aztán próba, aztán éles; az app és az adatbázis együtt. Néhány perc leállás.
@@ -3428,3 +3428,20 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [ ] Állatok egyenként újra, valódi képek alapján, saját mozgással (elöl: farkas, szarvas, láma, róka; aztán a többi). Sas és több madár. Az állatkert most 152 állat.
 - [ ] Belső terek berendezése sorban, a kikötő mintájára (kórház, rendőrség, bank, posta, szálloda …). Most csak az emberek lettek élők bennük.
 - [ ] Sándor dönt: 3b hirdetés/kipróbálás regisztráció nélkül; érme az épületekbe (javaslat: tanulós épület mindig ingyen); régi bolti dolgok (háttér, figura, animáció, könyv) beépítése a városba; városvideó helye a nyitóoldalon (HU + ES); tanár emlékezete (kísérleti rész).
+
+### 1232o (2026-12-29 este) – mit nézz meg (próba)
+143. [ ] Állatkert: minden állat új testtel, szálas bundával/tollal (farkas, róka, medvék, panda, tigris, leopárd, párduc, szarvasok, lámák, bölény, teve, kenguruk, zebra, kapibara, koala, fóka, csimpánz, gorilla, víziló, krokodil, szurikáta, strucc, flamingó, papagájok, tukán, páva, szirti sas). Nem nyúltam hozzá: oroszlán, zsiráf, elefánt, orrszarvú, teknős, pingvin
+144. [ ] Állatkert: nagyobb terület (114×173 m), a zsiráf/zebra/strucc, az elefánt és az oroszlán kifutója kiér a széléig; természetes csapások, cserjék, kövek
+145. [ ] Új: szirti sas az út végén (zsiráfoktól balra), üvegablak mögött
+146. [ ] Ha a telefon vagy a gép akadozik az állatkertben: „📱 Telefon-adatok” sor elküldése
+147. [ ] fix339: érme 100 alatt magától 1000-re töltődik (csak a próbán)
+
+### Döntésre vár / későbbre (2026-12-29)
+- [ ] VÁROSVIDEÓ A NYITÓOLDALON: két látványterv készült (A: külön sáv a mostani első képernyő alatt, B: a fiú helyén). Claude javaslata: A. Sándor választ, utána beépítés HU + ES (a film 71 mp, HU és ES kész: reklamfilm/varos_reklam7_*.mp4; webre kisebbre kell tömöríteni).
+- [ ] Nyitóoldal 1360 képpont széles gépen: a főcím végét („a”) takarja az osztályválasztó doboz – a videó beépítésekor javítani.
+- [ ] Mobil „kicsi betűk”: az élő oldalon 360–412 képponton ellenőrizve jó (cím 38 px, nem lóg ki); valószínűleg a telefon Chrome-jában be van kapcsolva a „Számítógépes webhely”. Sándor ellenőrzi.
+- [ ] TANÁR EMLÉKEZETE (tudástérkép, próbán BE): Sándor később kipróbálja (nyelvóra, egy szót elrontani) – EMLÉKEZTETNI; gépi próba is lehet, ár előre.
+- [ ] ÉRME: javaslat: belépés és tanulás mindig ingyen, minden épületben; érmébe csak az extra kerül (vetítés, etetés, fotó, játék). Sándor dönt.
+- [ ] RÉGI BOLT (avatar, háttér, animáció, könyv): egyelőre marad, ahogy van; később dönteni.
+- [ ] Hirdetés: Sándor 12-29: most NEM hirdet (ZDR-ig). OpenAI-beállítás rendben: API call logging Disabled; Audit loggingot NEM bekapcsolni (nem vonható vissza egyedül).
+- [ ] A kipróbálható város regisztráció nélkül: a ZDR/hirdetés idejére elhalasztva.
