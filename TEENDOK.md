@@ -3201,6 +3201,19 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 - [x] Új modulok: static/varos/uj/reszlegek.js, static/varos/uj/boltelet.js
 - [ ] KÉSŐBB: a gyerek is tolhasson bevásárlókocsit; a kis boltokba be is lehessen menni
 
+### 2026-12-29 – 1232l (KÉSZ 2026-12-29, Sándor még nem nézte meg; HU + ES)
+- [x] Vár, mind a 4 terem az alapoktól újra – KÉSZ 2026-12-29: faragott kőfal és kőpadló domborzattal, bordás boltozat (torony: gerendás), csúcsíves ólomüveg ablakok, vaspántos deszkaajtó, igazi láng (fáklya, gyertya, tűz).
+  - Lovagterem: lemezpáncélok, kerek asztal terítve, címeres székek, kardok, alabárdok, szalmabábu.
+  - Konyha: a KÚT KIKERÜLT; helyette kőmosogató vödrökkel. Nyílt kandalló üsttel és nyárssal, téglakemence, dongás hordók, zsákok, polcok, lógó rézedények.
+  - Toronyszoba: három tengerre néző ablak, baldachinos ágy, könyvszekrény. Trónterem: oszlopok, trón, zászlók, lakomaasztal, csillárok.
+  - A páncél melletti lebegő kék korong megszűnt (a múzeumban is, ha ott páncél áll).
+- [x] Szobából kijövet a gyerek nem megy át a tárgyakon – KÉSZ 2026-12-29 (a program a főajtótól induló régi utat követte). Mérve: 3 szoba oda-vissza, 24 séta, 0 átmenés.
+- [x] „Szitás” fa – KÉSZ 2026-12-29: a pálmatörzs mindig tömör, a kamera kerüli ki; a levelek nem pöttyösen ritkulnak.
+- [x] A tárgyak csillaga közelről nem lesz óriási – KÉSZ 2026-12-29.
+- [ ] Vár KÍVÜLRŐL: a fal és a lépcső sima, ugyanígy részletesen kidolgozni (Claude ötlete, Sándor dönt).
+- [ ] DeepSeek öt ötletéből: robot (részben megvan), jelenetenkénti ellenőrzés; hiányzik a központi hibanapló és a véletlen utakat járó robot (hibanaplónál adatvédelem: név, szöveg, IP nélkül).
+- [ ] AWS: a Pixtral „429 Too many tokens per day” hibát adott az ELSŐ kérdésre → az új fiók kerete nulla/alacsony; bejelentés ELKÜLDVE 2026-12-29, Case ID: 179853933800349 (Account and billing → Other Account Issues). A válaszra várunk (e-mail + Support Center).
+
 ### 2026-12-29 – 1232k (KÉSZ 2026-12-29, Sándor még nem nézte meg; HU + ES)
 - [x] ÚJ ELLENŐRZÉS: `eszkozok/varos_teszt/valodi.py` – a bevezetőt ugyanúgy játssza le, ahogy a gyerek látja (nem a gyorsított tesztmódban), és képsort készít. A régi robot tesztmódban futott: ott a boltok mindig nyitva voltak, és a bevezetőben kimaradtak a valódi várakozások, ezért nem látta Sándor hibáit.
 - [x] Érkezés: a bőrönd levétele és a kijárathoz vezető út fix beállítás (vágásokkal); a járókelő, aki a család útjába kerülne, nem jelenik meg; taxi és busz is
@@ -3373,3 +3386,6 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
 123. [ ] 1232k: arcok és hajak közelről
 124. [ ] 1232k: este egy zárt boltnál: ZÁRVA tábla, és a „Hova menjek?” listában a nyitás ideje
 125. [ ] Adatkezelési tájékoztató új sorai (HU és ES): PIN, IP-cím, készülék fajtája, Azure
+126. [ ] 1232l: vár, trónterem → lovagterem, konyha, toronyszoba (várjegy 2 érme)
+127. [ ] 1232l: egy várszobából gyere vissza a trónterembe, és koppints több helyre: ne menjen át semmin
+128. [ ] 1232l: a vár előtt sétálj a pálmák mögött: a törzs maradjon tömör
