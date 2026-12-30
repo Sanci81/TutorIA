@@ -12,6 +12,25 @@
 
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
 
+## 📅 BEOSZTÁS A MARADÉK KERETRE (Sándor kérte 12-30: a 15% csütörtökre és péntekre)
+- [ ] **Csütörtök (12-31): olcsóbb anyagok.** Sándor gépén mérve (12-30): a mostani anyagokkal 40 ms egy kép, egyszerű (Lambert) anyagokkal 22–29 ms. Csak a matt, sima felületekre (falak, járda, bútor), a fényesség kiegyenlítésével, hogy a város ne sötétedjen be. Előtte-utána kép. Egyszerűbb árnyék és fény külön csak 2–3 ms-ot hoz.
+- [ ] **Péntek (01-01): a múzeumban eltűnő ember oka**, és egy kis javítás a mozgáson, ha marad keret.
+- [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
+- DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
+
+## 🌊 1232t – MÓLÓ, KIKÖTŐ, GYENGE GÉPEK (2026-12-30 este) – a próbára
+**KÉSZ (2026-12-30):**
+- **Móló:** a kattintást a móló alatti homoknak vette, ezért süllyedt le a gyerek; most a deszkán marad. A „Vissza a sétányra” gomb a víz szélén elakadt; most 6 mp után mindenképp visszavisz, és eltűnik, ha közben belép valahová. A móló végéről a kilógó lépcsőfokok kikerültek.
+- **Mólóétterem** részletesen: bárpult polcokkal, üvegajtó, ponyva, zsúptető, étlaptábla, virágládák, lámpások, mentőöv (HU + ES).
+- A homokról kikerültek a lombos fák, csak pálma maradt. Az evezős csónakok fehérek, egyszerű formájúak.
+- **Kikötő:** bentről ugyanaz látszik, mint kívülről (móló, zöld halászhajó, vitorlások, evezősök).
+- **Képminőség:** a program lassúnál tényleg lejjebb veszi a felbontást (eddig visszaállt az élesre: ez adta a 10–12 kép/mp-et a Múzeumnál). Két új könnyű fokozat gyenge gépre, tabletre.
+- Múzeum: senki nem tartja üresen maga elé a kezét.
+
+**AMIT SÁNDOR MÉG NEM NÉZETT MEG:** 12-31-én SZÓLNI NEKI: állatkert (megáll-e belépéskor, zebra- és strucckifutó, táblára kattintás) + mobil. Emellett: taxi a Múzeumhoz (kép/mp), móló, kikötő.
+
+**NYITVA:** a Múzeumban egy nő eltűnt, majd újra elősétált (az ok még nincs meg); emberek természetesebb mozgása; Óváros Olhão mintájára; Múzeum több teremmel; hajós halászat (ötlet). Main oldalra a város még NEM megy; a SEGÉD- és KVÍZ-modell cseréje (gpt-4o-mini, gpt-4o → gpt-5.4-mini; határidő 2027-01-14) külön, a város nélkül megy ki, Sándor OK-jával. A TANÁR modellje már gpt-5.4-mini, azt nem érinti.
+
 ## ⚡ 1232s – AKADOZÁS, ÚTHIBÁK, KÜLÖN KIFUTÓK (2026-12-30 délután) – a próbára
 **KÉSZ (2026-12-30):**
 - **Akadozás oka megmérve Sándor gépén:** egy utcakép 79 ezredmásodperc volt, ebből 57 az emberekre ment el. A messze vagy a képen kívül álló emberek is teljes részletességgel rajzolódtak, mind a 4 hajformával. Most csak az rajzolódik, aki látszik, és csak a saját hajával (ember.js, three patch: `latF`). Emberek nélkül ugyanaz a kép 22 ms.
