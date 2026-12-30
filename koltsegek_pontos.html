@@ -108,22 +108,27 @@
 
     <div class="sor"><label><span class="jel becsles"></span>Felolvasott karakter / hangos perc
       <small>A tanár beszéde. Egy párbeszédben a tanár az idő negyedében beszél,
-      ezért kevesebb, mint a folyamatos beszéd.</small></label>
-      <input type="number" id="tts_kar" value="266"></div>
-    <div class="sor"><label><span class="jel ok"></span>Felolvasás ára ($ / 1M karakter)</label>
+      ezért kevesebb, mint a folyamatos beszéd. 2026-11-23: ÓVATOSAN 600
+      (a perc ~70%-ában beszél); a korábbi becslés 266 volt.</small></label>
+      <input type="number" id="tts_kar" value="600"></div>
+    <div class="sor"><label><span class="jel ok"></span>Felolvasás ára ($ / 1M karakter)
+      <small>Azure Neural hang (Noémi, Elvira). 11-23-án az Azure árlapja nem mutatta
+      az összeget; az ismert listaár 16 $.</small></label>
       <input type="number" id="tts_ar" value="16" step="0.5"></div>
-    <div class="sor"><label><span class="jel ok"></span>Beszédfelismerés ($ / perc)</label>
+    <div class="sor"><label><span class="jel ok"></span>Beszédfelismerés ($ / perc)
+      <small>gpt-transcribe: 0,0045 $ / perc (OpenAI, 2026-11-23).</small></label>
       <input type="number" id="stt_ar" value="0.0045" step="0.0001"></div>
     <div class="sor"><label><span class="jel becsles"></span>Bemenő token / perc
       <small>A rendszerprompt, a tananyag és az eddigi beszélgetés.
       2026-11-05: az /admin MÉRT költségéből (186 perc = 3,33 €, helyes
       0,75 / 4,50 $ áron) visszaszámolva, 10:1 be-ki aránnyal ≈ 16 000.
       Okt. 5-én két gyereknél 30 000 és 60 000 jött ki: hosszú beszélgetésnél
-      több, mert az addigi beszélgetés is minden kérésnél elmegy. Óvatos tervhez: 30 000.</small></label>
-      <input type="number" id="be_tok" value="16000"></div>
+      több, mert az addigi beszélgetés is minden kérésnél elmegy. Óvatos tervhez: 30 000.
+      <br>2026-12-30: a tanárteszt mérése szerint 24 150 (előtte óvatosan 30 000 állt itt).</small></label>
+      <input type="number" id="be_tok" value="24150"></div>
     <div class="sor"><label><span class="jel becsles"></span>Kimenő token / perc
-      <small>A tanár válasza. Az ábrák (SVG) is ebben vannak, nem külön tétel.</small></label>
-      <input type="number" id="ki_tok" value="1600"></div>
+      <small>A tanár válasza. Az ábrák (SVG) is ebben vannak, nem külön tétel. 2026-12-30: a mérés szerint kb. 300 (a korábbi 1600 túl magas becslés volt).</small></label>
+      <input type="number" id="ki_tok" value="300"></div>
     <div class="sor"><label><span class="jel ok"></span>Bemenő token ára ($ / 1M)
       <small>A gpt-5.4-mini listaára. A program app.py-ában 0,10 állt –
       az egy régebbi, olcsóbb modell ára volt.</small></label>
@@ -136,10 +141,15 @@
     <div class="sor"><label><span class="jel becsles"></span>Bemenő tokenből gyorsítótárazott (%)
       <small>EZ DÖNTI EL, hogy nyereséges-e. A tananyag minden kérésnél
       újra elmegy; ha a szolgáltató felismeri, tized árat fizetsz érte.
-      Nullán a legrosszabb eset látszik.</small></label>
-      <input type="number" id="cache_szaz" value="0" step="5"></div>
-    <div class="sor"><label>Árfolyam (€ egy dollárért)</label>
-      <input type="number" id="eur_usd" value="0.92" step="0.01"></div>
+      Nullán a legrosszabb eset látszik. 2026-11-23: a Railway naplóban a nagy
+      hívások 83–95%-a gyorsítótárból ment (az óra első hívása 0%) – ezért itt
+      80 áll, a mért legkisebb érték ALATT. Ha 0-ra írod, látod, mi lenne, ha
+      a gyorsítótár elromlana: akkor minden csomag nullán vagy veszteségben van.
+      Ezt a számot kell figyelni: Railway → Logs → „[CACHE]”.</small></label>
+      <input type="number" id="cache_szaz" value="80" step="5"></div>
+    <div class="sor"><label>Árfolyam (€ egy dollárért)
+      <small>Óvatosan 0,95 (ha a dollár erősödik, drágább).</small></label>
+      <input type="number" id="eur_usd" value="0.95" step="0.01"></div>
 
     <table id="t_perc"></table>
   </div>
@@ -154,11 +164,13 @@
       <small>Ez dönti el a költséget. Elsőben gyakorlatilag 100%, feljebb kevesebb.</small></label>
       <input type="number" id="hangos" value="100" step="5"></div>
     <div class="sor"><label><span class="jel ok"></span>Áfa (%)
-      <small>Spanyol magánszemély vásárlónál 21%, magyarnál 27%.</small></label>
-      <input type="number" id="afa" value="21" step="0.5"></div>
+      <small>Spanyol magánszemély vásárlónál 21%, magyarnál 27%. A legrosszabb: 27.</small></label>
+      <input type="number" id="afa" value="27" step="0.5"></div>
     <div class="sor"><label><span class="jel ok"></span>Fizetési jutalék (%)
-      <small>Stripe európai kártyánál jellemzően 1,5%, nem európainál több.</small></label>
-      <input type="number" id="jutalek" value="1.5" step="0.1"></div>
+      <small>Stripe (2026-11-23): sima EU kártya 1,5%, prémium EU kártya 2,8%,
+      angol 2,5%, nem európai 3,15% (+2% átváltás), és az előfizetés-kezelés
+      (Stripe Billing) +0,7%. Óvatosan: 2,8 + 0,7 = 3,5%.</small></label>
+      <input type="number" id="jutalek" value="3.5" step="0.1"></div>
     <div class="sor"><label><span class="jel ok"></span>Fix díj tranzakciónként (€)
       <small>Stripe-nál kártyánként egy fix tétel. Az éves fizetőnél ez évente
       egyszer van, nem havonta — a program így is számolja.</small></label>
@@ -172,17 +184,23 @@
       Ezek <b>nem</b> gyerekenkéntiek: akkor is kifizeted őket, ha egy előfizetőd van,
       és akkor is, ha száz. Ezért csökken a gyerekenkénti költség, ahogy nő a létszám.
     </div>
-    <div class="sor"><label>Autónomo járulék (€ / hó)</label>
-      <input type="number" id="autonomo" value="300"></div>
+    <div class="sor"><label>Autónomo járulék (€ / hó)
+      <small>2026: a tarifa plana (80 €) neked nem jár, mert már voltál autónomo.
+      A járulék a havi nettó jövedelemtől függ: 1 167–1 300 € között ~300 €,
+      1 700–1 850 € között ~360 € (Billin, Vivid, 2026). Óvatosan: 360.</small></label>
+      <input type="number" id="autonomo" value="360"></div>
     <div class="sor"><label>Könyvelő (€ / hó)
-      <small>Bizonytalan tétel: két főre 60 volt. Írd át, ha megtudod.</small></label>
-      <input type="number" id="konyvelo" value="50"></div>
+      <small>Bizonytalan tétel: két főre 60 volt. Óvatosan 80. Írd át, ha megtudod.</small></label>
+      <input type="number" id="konyvelo" value="80"></div>
     <div class="sor"><label><span class="jel becsles"></span>Railway alap (€ / hó)
-      <small>Flask + Postgres folyamatosan futva.</small></label>
+      <small>Flask + Postgres folyamatosan futva. 2026 decemberében a valós fogyasztás 5,01 $ volt; a 40 € szándékosan óvatos.</small></label>
       <input type="number" id="railway" value="40"></div>
     <div class="sor"><label>GitHub (€ / hó)
       <small>Privát repóhoz az ingyenes csomag is elég.</small></label>
       <input type="number" id="github" value="0"></div>
+    <div class="sor"><label>Egyéb havi (€ / hó)
+      <small>Resend levélküldés kb. 100 család fölött (~20 €), apróságok.</small></label>
+      <input type="number" id="egyeb" value="21"></div>
     <div class="sor"><label>Domain + e-mail (€ / év)</label>
       <input type="number" id="domain_ev" value="8"></div>
     <div class="sor"><label>Railway pótlék (€)
@@ -255,7 +273,7 @@ const MEZOK = [
   "tts_kar","tts_ar","stt_ar","be_tok","ki_tok","be_ar","ki_ar","cache_ar",
   "cache_szaz","eur_usd",
   "kihasznalt","hangos","afa","jutalek","fix_dij",
-  "autonomo","konyvelo","railway","github","domain_ev","rw_potlek","rw_lepcso"];
+  "autonomo","konyvelo","railway","github","egyeb","domain_ev","rw_potlek","rw_lepcso"];
 const CSOMAGOK = [
   {k:"alap", nev:"6 órás"}, {k:"pro", nev:"10 órás"}, {k:"max", nev:"18 órás"}];
 const eur = n => (Math.round(n*100)/100).toLocaleString('hu-HU',
@@ -305,7 +323,7 @@ function szamol(){
 
   /* ── ÁLLANDÓ KÖLTSÉG ─────────────────────────────────────────────── */
   function allando(gyerek){
-    const alap = v.autonomo + v.konyvelo + v.railway + v.github + v.domain_ev/12;
+    const alap = v.autonomo + v.konyvelo + v.railway + v.github + v.egyeb + v.domain_ev/12;
     const lepcso = v.rw_lepcso > 0
       ? Math.floor(gyerek / v.rw_lepcso) * v.rw_potlek : 0;
     return alap + lepcso;

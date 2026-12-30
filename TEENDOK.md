@@ -12,6 +12,20 @@
 
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
 
+## 🚀 1232r (2026-12-30 délután) – A FAGYÁS OKA MEGVAN, ÚJ KIKÖTŐ, ÁLLATKERTI TÁBLÁK
+MÉRVE Sándor gépén (AMD Radeon, beépített böngésző): a betöltés után egyben 22 mp állás, a Múzeumhoz ugorva 24 mp. Ok: a videokártya rajzprogramjait egyesével, a játékot megállítva fordította, és az ég tükröződése miatt majdnem mindet kétszer. A javítással ugyanott: a 22 mp eltűnt, a Múzeum 0,3 mp.
+KÉSZ (Sándornak meg kell néznie):
+- [ ] Város indulása, ugrás a Múzeumhoz, állatkertbe belépés: nincs hosszú megállás. (Az első indulás egy új változatnál lassabb, a második gyorsabb.)
+- [ ] Taxi: nem áll meg percekre a zebránál. Buszon az emberre kattintva: „utazik a buszon”.
+- [ ] Kikötő: kikerült a partra (rakpart, fa móló, 2 halászhajó, vitorlások, csónakok); belül új hajók, kantáros halásznadrág, láthatósági mellény.
+- [ ] Állatkert: 29 új tábla térképpel, adatokkal, „Tudtad?”-dal (HU + ES); 4 méteres üvegfal a ragadozóknál és majmoknál, a leopárd fölött háló; a párduc beljebb; a strucc kikerült a kenguruk közül.
+- [ ] Strand: a fasétány a járda szélénél kezdődik.
+- [x] koltsegek_pontos.html: mért értékek (24 150 be / 300 ki token/perc); 100 család +296 €, 200 család +1095 €, nulla: 63 család (legrosszabb eset, hirdetés és jövedelemadó nélkül).
+NYITVA:
+- [ ] AWS: automata elutasítás a Claude-modellre („most nem tudjuk jóváhagyni, idővel magától változhat”). Újra kipróbálni 2027-01-07 körül; addig nem kell írni nekik.
+- [ ] OpenAI-nak a 3. (rövidített) levelet elküldeni.
+- [ ] Oroszlán, orrszarvú, víziló kifutója: üvegfal/magasság átnézése; nagyobb kifutók; állatok finomítása (elefánt).
+
 ## 🏝️ 1232q (2026-12-30) – AMI KÉSZ, ÉS AMI A KÖVETKEZŐ KÖRÖKRE MARADT
 KÉSZ (Sándornak még meg kell néznie):
 - [ ] Állatkert: gyors belépés, minden látszik. Ok: a táblák állat-árnyképeit háromszögenként rajzolta (a belépés idejének kb. háromnegyede), a kőfal 2,4 millió háromszög volt egyetlen darabban (102 MB), és minden belépés után bent maradt valami a videokártyán. Mérés (lassú tesztgépen): 60 mp → 14 mp; a jelenet adatai 221 → 113 MB; a memória többé nem nő.
