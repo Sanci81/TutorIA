@@ -12,6 +12,12 @@
 
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
 
+## ✉️ OPENAI VÁLASZOLT (2026-12-30 8:10, Michael Scollan, sales): kérdez a felhasználásról; Claude megírta az angol választ, Sándor küldi el.
+- [ ] Válasz elküldve az OpenAI-nak (ZDR kérése)
+- [ ] AWS-belépés: Root user + info@tutoriacademia.com; a bejelentés (Case ID 179853933800349) válaszának megnézése
+- [ ] Nyitóoldal: a városvideó borítója a naplementés tenger lett, felirat nélkül (HU + ES; a videó eddig is a reklam7 volt)
+- [ ] Sándor telefonján a Chrome „Számítógépes webhely” beállítását kikapcsolni, utána újra megnézni a mobilos oldalt
+
 ## 👀 HOLNAP MEGNÉZNI (Sándor kérte 12-29 23 órakor; a kód már fent van a próbán, 1232p)
 Részletek a fájl végén, a 148–152. pontnál. Emlékeztetni, amíg nincs kész:
 - [ ] 1. Állatkert: állatok közelről, flamingó egy lábon, papagájok a rúdon
@@ -3469,8 +3475,10 @@ Megnyitás: bejelentkezve /varos-uj ; belépés nélkül /static/varos/uj/varos3
   - Mérés (Sándor futtatja): tanar_teszt.py kétszer, EMLEKEZET_OLCSO=0 és =2, --oldal hu --ora 4 --fordulo 12 --hibazo --plafon 1.4. Várható ár futásonként kb. 0,5 $, legfeljebb 1,4 $. A jelentés most kiírja a gyorsítótár %-át és a valódi árat. Ha jó, ugyanez --oldal es. Csak akkor kapcsoljuk be, ha a tanítás nem romlik; 4 óra csak a nagy romlást mutatja meg.
   - EREDMÉNY 12-30 (Sándor futtatta, HU, 4 óra × 12 kör): 0 → 2 kapcsolóval a gyorsítótár 74% → 87%, a tanár valódi ára válaszonként 0,814 → 0,567 cent ($), -30%. DE a 2-es módban a tanár többször ismételt már megtanított dolgot (LERAGADT: 1 → 6), biztos hiba 4 → 7. Ezért a 12 üzenetes rövidítést (2) NEM ajánlom, az 1-es módot (20 üzenet marad) kell mérni.
   - KIDERÜLT: nem nyelvi órán a tudástérkép ÜRES volt (nincs szópár, a modell nem ír jelet), a tanár sosem tért vissza a hibára. JAVÍTVA az 1-es/2-es módban: az elrontott kérdés 2 kör múlva visszajön, jó válasz után törlődik. JAVÍTVA mindenhol: a <RENDER> jel nem látszik a gyereknek.
-  - KÖVETKEZŐ MÉRÉS: EMLEKEZET_OLCSO=1, --oldal hu --ora 4 --fordulo 12 --hibazo --plafon 1.4, aztán --oldal es 0 és 1 móddal.
-- [ ] KATTINTÓS GYAKORLÓ SOR (Sándor ötlete 12-30: „sablon tanításnál csak a gyerek válasza mérvadó”): most minden kész feladat után tanári (AI) válasz jön, ez pénz. Terv: 3–4 előre megírt, a böngészőben ellenőrzött feladat egymás után, AI nélkül, mentett hanggal; a tanár csak hibánál, kérdésnél és a sor végén szól. Először 1 tárgy, HU + ES, próbán.
+  - EREDMÉNY 12-30 00:19, 1-es mód (HU): gyorsítótár 89%, 0,556 cent válaszonként (-32%), tehát az ár 20 üzenettel is jó. DE a minőség NINCS igazolva: biztos hiba 14 (régi mód: 4; ebből 6 ugyanaz a fajta egy órán: a kérdésben ott a válasz), leragadt 2, a 8 hibából csak 1-re tért vissza. 4 óra kevés, nagy a szórás, de így NEM kapcsoljuk be.
+  - KÖVETKEZŐ (Claude, ingyen, fizetős futás előtt): a beszélgetésekből kideríteni, miért nem kérdez vissza a tanár a térkép kérésére, és miért ad túl könnyű „ez vagy az” kérdést; csak utána újabb mérés, több órával, ár előre.
+  - Félkész feladat a tesztben: vaktérkép „6 · magyar · varos” – megnézni, a valódi oldalon jó-e.
+- [ ] (Sándornak van ötlete hozzá, 12-30-án megbeszéljük; addig NEM építjük) KATTINTÓS GYAKORLÓ SOR (Sándor ötlete 12-30: „sablon tanításnál csak a gyerek válasza mérvadó”): most minden kész feladat után tanári (AI) válasz jön, ez pénz. Terv: 3–4 előre megírt, a böngészőben ellenőrzött feladat egymás után, AI nélkül, mentett hanggal; a tanár csak hibánál, kérdésnél és a sor végén szól. Először 1 tárgy, HU + ES, próbán.
 - [ ] OLCSÓBB TANÁR: Claude Haiku 5.5 a Bedrockon (kb. 0,10–0,11 / 0,50–0,55 $ egymillió tokenre, a gpt-5.4-mini 0,75 / 4,50). AWS-engedélyre vár; utána ugyanez a tanár-teszt.
 - [ ] MEGÉRI-E, 12-30, MÉRT ADATTAL: a koltsegek_pontos.html 1600 kimenő tokent számol percenként, a mérés szerint egy válasz kb. 330. Az /admin 186 perc = 3,33 €-jából és a teszt arányából: kb. 24 150 be / 300 ki percenként. Így a hangos perc kb. 1,95 cent (nem 2,62), a szöveges kb. 0,61 (nem 1,28). Marad családonként teljes, hangos kihasználásnál 6,45 / 9,71 / 13,98 €; vegyesen (60/30/10%) 8,18 €, nullszaldó 63 család, 200 családnál +1095 €/hó hirdetés és jövedelemadó előtt. Haikuval 51 család / +1471 €. Éles számlával ellenőrizni.
 - [ ] (régi, túl óvatos számítás) MEGÉRI-E, 12-29 (koltsegek_pontos.html számaival + emlékezet mai ára). Egy családból havonta marad, a havi kb. 502 € állandó költség ELŐTT: legrosszabb eset (100% kihasználás, végig hang): 6 órás 4,09 €, 10 órás 5,79 €, 18 órás 6,92 €. Nullszaldó: 128 / 89 / 74 család. 60% kihasználás, fele hang (FELTEVÉS): 8,23 / 12,67 / 19,32 €, nullszaldó 63 / 40 / 26. NINCS benne: hirdetés, jövedelemadó (IRPF), az ingyenes próbák (max. 1,94 € / regisztráló), visszatérítés. Vállalkozói díj 2027: a gestoríával egyeztetni.

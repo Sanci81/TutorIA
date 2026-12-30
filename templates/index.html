@@ -613,7 +613,7 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
 <section class="fo-sziget">
   <div class="fo-sziget-belso">
     <figure class="fo-sziget-v" id="foSzigetV">
-      <video playsinline preload="none" poster="{{ url_for('static', filename='video/varos_' ~ ('es' if es else 'hu') ~ '_poster.jpg') }}">
+      <video playsinline preload="none" poster="{{ url_for('static', filename='video/varos_borito.jpg') }}">
         <source src="{{ url_for('static', filename='video/varos_' ~ ('es' if es else 'hu') ~ '.mp4') }}" type="video/mp4">
       </video>
       <button type="button" aria-label="{{ 'Ver el vídeo de la isla' if es else 'A sziget videójának lejátszása' }}"><span>▶</span></button>
