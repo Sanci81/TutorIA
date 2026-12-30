@@ -12,6 +12,23 @@
 
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
 
+## ⚡ 1232s – AKADOZÁS, ÚTHIBÁK, KÜLÖN KIFUTÓK (2026-12-30 délután) – a próbára
+**KÉSZ (2026-12-30):**
+- **Akadozás oka megmérve Sándor gépén:** egy utcakép 79 ezredmásodperc volt, ebből 57 az emberekre ment el. A messze vagy a képen kívül álló emberek is teljes részletességgel rajzolódtak, mind a 4 hajformával. Most csak az rajzolódik, aki látszik, és csak a saját hajával (ember.js, three patch: `latF`). Emberek nélkül ugyanaz a kép 22 ms.
+- A lassú kép utáni pihenő csak 220 ms fölött jár (eddig 80-tól, ettől lett 10 helyett 4–6 kép/mp).
+- **Állatkerti belépés:** a kert szeletekben épül föl (belso.js `futA`, `epitG`), a mért 3,6–4,8 mp-es megállás helyett. Gépen újra kell mérni.
+- **Úthibák oka:** az aszfalt festése 23 méterenként sötét foltot és repedésvonalat rajzolt (latvany.js). Kivéve, a rátett repedés, olajfolt, fékcsík is (utcakep.js). Az autó árnyéka már nem marad le.
+- **Állatkert, minden állat külön:** zsiráf, zebra, strucc saját kifutóban (a bal sétány meghosszabbítva), fekete párduc és leopárd üvegfallal elválasztva, láma és kapibara, ara és tukán külön, a sasok fölött háló. 34 tábla nagyobb betűvel, „Hol él?” országokkal; koppintásra nagyban is megnyílik (HU + ES).
+- Kikötő: a mérlegelő nő a mérlegnél áll; „KIKÖTŐMESTER / CAPITÁN DE PUERTO” felirat az asztalon.
+
+**AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232s):** taxi a Múzeumhoz (kép/mp a 📱 Telefon-adatokban), belépés az állatkertbe, utak, zebra- és strucckifutó, a táblák koppintással, ugyanez mobilon.
+
+**KÖVETKEZŐ (Sándor kérte, még NINCS kész):**
+1. **Óváros újra, Olhão (Portugália) mintájára:** szűk, rendezett sétálóutcák, összeérő fehér házak; most összevissza állnak a házak.
+2. **Múzeum több teremmel, korszakonként:** őskor, Egyiptom, görög–római, középkor, felfedezések; HU + ES.
+3. **Halászat a hajóval (ötlet, jóváhagyásra vár):** mentőmellény, háló, delfin és bálna, rövid tananyag; személyes adat nem kell hozzá.
+4. Élethűbb emberek és állatok (elefánt), nagyobb kifutók, homokozó, tengerparti házak, falak.
+
 ## 🚀 1232r (2026-12-30 délután) – A FAGYÁS OKA MEGVAN, ÚJ KIKÖTŐ, ÁLLATKERTI TÁBLÁK
 MÉRVE Sándor gépén (AMD Radeon, beépített böngésző): a betöltés után egyben 22 mp állás, a Múzeumhoz ugorva 24 mp. Ok: a videokártya rajzprogramjait egyesével, a játékot megállítva fordította, és az ég tükröződése miatt majdnem mindet kétszer. A javítással ugyanott: a 22 mp eltűnt, a Múzeum 0,3 mp.
 KÉSZ (Sándornak meg kell néznie):
