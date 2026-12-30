@@ -12,6 +12,24 @@
 
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
 
+## 🏝️ 1232q (2026-12-30) – AMI KÉSZ, ÉS AMI A KÖVETKEZŐ KÖRÖKRE MARADT
+KÉSZ (Sándornak még meg kell néznie):
+- [ ] Állatkert: gyors belépés, minden látszik. Ok: a táblák állat-árnyképeit háromszögenként rajzolta (a belépés idejének kb. háromnegyede), a kőfal 2,4 millió háromszög volt egyetlen darabban (102 MB), és minden belépés után bent maradt valami a videokártyán. Mérés (lassú tesztgépen): 60 mp → 14 mp; a jelenet adatai 221 → 113 MB; a memória többé nem nő.
+- [ ] Nyitóoldal: a városvideó nagyításkor teljes egészében látszik (a felirat is), kicsiben nem takarja a felső sáv (HU + ES).
+- [ ] Kikötő belül: valódi óceán a látóhatárig, móló, vitorlások; az ajtó mellől nem hiányzik kő.
+- [ ] Minden épület fa-, kő-, csempe- és márványpadlója domborzatot kapott.
+- [ ] Strand: nádernyők, fa napozóágyak. Utak: a szögletes sötét aszfaltfoltok kikerültek.
+- [x] Bevétel újraszámolva 12-30 (koltsegek_pontos.html értékeivel, 60/30/10% csomagarány, végig hanggal, teljes keret): 100 család +42…+261 €/hó, 200 család +586…+1024 €/hó, nullszaldó 66–91 család; hirdetés és jövedelemadó nélkül. Railway decemberben 5,01 $.
+KÖVETKEZŐ KÖRÖK (Sándor 12-30 képei és szövege), egyszerre egy:
+- [ ] A. Emberek mozgása („zombik”): állatkert: kislány 5 percig integet, bácsi eltűnik és előjön; városban a járókelők.
+- [ ] B. Állatok: az elefánt olyan, mint egy makett (alak, bőr, mozgás); a többi állat átnézése.
+- [ ] C. Homokozó: a kisfiú átmegy a kötélen/kereten, körbe kellene mennie.
+- [ ] D. Kikötő helye: most az óváros szélén áll, kb. 40 m-re a víztől. Döntés: kikerüljön a partra mólóval, hajókkal (Claude javaslata), vagy nevezzük át tengerészeti múzeumnak.
+- [ ] E. Tengerparti házak: ne osztrák jellegűek legyenek, hanem andalúz (Sanlúcar, Rota, Costa Ballena); hátul is kerthelyiség, terasz az óceán felé.
+- [ ] F. Város indulása: az első betöltés gyorsítása (6,5 MB csomag + a videokártya felkészítése). Kell hozzá Sándor „Telefon-adatok” képe a gépéről.
+- [ ] G. Falak domborzata minden épületben (a padló kész).
+- [ ] Nyitóoldal: a feliratok a videó mellett nem az igaziak, Sándor megnézi a feleségével.
+
 ## ✉️ OPENAI VÁLASZOLT (2026-12-30 8:10, Michael Scollan, sales): kérdez a felhasználásról; Claude megírta az angol választ, Sándor küldi el.
 - [ ] Válasz elküldve az OpenAI-nak (ZDR kérése)
 - [ ] AWS-belépés: Root user + info@tutoriacademia.com; a bejelentés (Case ID 179853933800349) válaszának megnézése

@@ -419,6 +419,9 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
 .fo .fo-sziget-belso{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,472px) minmax(0,1fr);gap:40px;align-items:stretch}
 .fo .fo-sziget-v{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#0b1d33;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .fo .fo-sziget-v video{display:block;width:100%;height:100%;object-fit:cover}
+/* 2026-12-30: nagyításkor a videó EGÉSZE látsszon (a felirat fent van, eddig levágta) */
+.fo .fo-sziget-v video:fullscreen{object-fit:contain;background:#000;border-radius:0}
+.fo .fo-sziget-v video:-webkit-full-screen{object-fit:contain;background:#000;border-radius:0}
 .fo .fo-sziget-v button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
 .fo .fo-sziget-v button span{width:86px;height:86px;border-radius:50%;background:#F5A01E;color:#fff;font-size:32px;display:grid;place-items:center;padding-left:7px;box-sizing:border-box;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .15s}
 .fo .fo-sziget-v button:hover span{transform:scale(1.07)}
@@ -635,6 +638,9 @@ body:has(.fo):not(:has(.gymenu)) .flash-container{margin-top:92px}
   var v = fig.querySelector('video'), gomb = fig.querySelector('button');
   gomb.addEventListener('click', function () {
     fig.classList.add('megy'); v.setAttribute('controls', '');
+    // a fenti sáv ne takarja a feliratot: a videó a sáv alá gördül, és ha nem fér ki, a képernyőhöz igazodik
+    var sav = document.querySelector('.fejlec, header, nav'), h = 0; if (sav) { var r9 = sav.getBoundingClientRect(); if (getComputedStyle(sav).position !== 'static') { h = Math.max(0, r9.bottom); } }
+    fig.style.maxHeight = Math.max(320, innerHeight - h - 32) + 'px'; window.scrollTo({top: scrollY + fig.getBoundingClientRect().top - h - 16, behavior: 'smooth'});
     var p = v.play(); if (p && p.catch) { p.catch(function () { v.muted = true; v.play(); }); }
   });
   // egyszerre csak egy videó szóljon
