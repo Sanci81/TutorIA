@@ -29,7 +29,15 @@
 - [x] KÉSZ (12-31, Sándor feltöltötte) Új YouTube-indexkép a mohácsi videóhoz: hirdetes/mohacs_uj_indexkep.jpg (Sándor tölti fel). Google 3 hónap (12-30): 5 kattintás. Hirdetés csak az OpenAI (ZDR) válasza után.
 - [x] KÉSZ (12-31): az OpenAI-levelet Sándor elküldte, válaszra várunk.
 - [ ] TERHELÉS (12-31): Procfile 4×12 = 48 egyidejű kérés; OpenAI gpt-5.4-mini percenkénti keret szintenként kb. 20 / 80 / 165 / 410 egyszerre tanuló gyerek (Tier 1–4). Sándor nézze meg a szintjét: OpenAI → Settings → Organization → Limits. Hirdetés előtt terhelési próba.
-- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232u): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
+- **1232v (12-31 délután, Sándor mobilos képei alapján):**
+  - [x] KÉSZ: Múzeum lépcső: a VALÓDI ok nem az idő volt (ezt reggel rosszul írtam), hanem a rossz helyen mért talajmagasság (19 cm).
+  - [x] KÉSZ: hajók: a fedélzet és a bordák kilógtak a hajótestből. Biciklitámasz a zebránál megszűnt. Állatkerti táblán „👆 Koppints ide!” felirat (HU+ES).
+  - [x] KÉSZ: a tanár nem adhat nevetséges rossz lehetőségeket (HU+ES, app.py). Sándor próbálja ki új leckével.
+  - [x] Fekete járda és hiányzó pálmalevél mobilon: VALÓSZÍNŰ ok (a telefon eldobja a rajzlapokat) javítva; itt nem lehetett előidézni → Sándor nézze meg Chrome-újraindítás után.
+  - [x] Mobil (Adreno 610, 4–12 kép/mp): a kis felbontás nem gyorsított; harmadával kevesebb háromszög, könnyebb anyagok, élesebb kép, kisebb köd. A sebességet a telefonon meg kell mérni.
+  - [ ] DÖNTÉS KELL (Sándor): gyenge telefonon/tableten a Tantárgyak oldal nyíljon meg először, a 3D város csak külön gombbal.
+  - [ ] Szürke kép a Múzeumból kijövet: a kamera az oszlopok közé került; javítva, Sándor nézze meg. Állatkert belépés mobilon: még megállhat.
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232v): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
 

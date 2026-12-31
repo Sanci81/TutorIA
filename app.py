@@ -9051,7 +9051,7 @@ _FELADAT_POTLAS_HU = (
     "írta oda a válaszlehetőségeket.\n"
     "Írj PONTOSAN HÁROM rövid válaszlehetőséget (egyenként legfeljebb 70 "
     "karakter). PONTOSAN EGY legyen helyes – a tanár saját magyarázata "
-    "alapján –, a másik kettő hihető, de egyértelműen hibás. Ugyanazon a "
+    "alapján –, a másik kettő hihető (ugyanabból a fajtából: ember mellé ember, nem busz), de egyértelműen hibás. Ugyanazon a "
     "nyelven írd, mint a kérdést. Ne számozd, ne írj elé betűt.\n"
     "Kizárólag ezt a JSON-t add vissza, semmi mást:\n"
     '{"opciok": ["…", "…", "…"], "helyes": 0}\n'
@@ -9065,7 +9065,7 @@ _FELADAT_POTLAS_ES = (
     "pero el profesor no escribió las opciones.\n"
     "Escribe EXACTAMENTE TRES opciones cortas (máximo 70 caracteres cada "
     "una). EXACTAMENTE UNA debe ser correcta según la propia explicación del "
-    "profesor; las otras dos, creíbles pero claramente incorrectas. Usa el "
+    "profesor; las otras dos, creíbles (del mismo tipo: persona con persona, no un autobús) pero claramente incorrectas. Usa el "
     "mismo idioma que la pregunta. Sin números ni letras delante.\n"
     "Devuelve SOLO este JSON, nada más:\n"
     '{"opciok": ["…", "…", "…"], "helyes": 0}\n'
@@ -14826,6 +14826,8 @@ _VALASZT_LEKTOR_HU = (
     "HIBÁS a feladat, ha:\n"
     "- egyik lehetőség sem helyes, vagy egynél több is helyes lehet;\n"
     "- valamelyik lehetőség elgépelt, nem létező vagy értelmetlen szó;\n"
+    "- a rossz lehetőségek nevetségesen kilógnak („Ki a rokonod: a nővéred, a busz vagy a játszótér?”): "
+    "cseréld őket ugyanolyan fajtájú, tényleg összetéveszthető lehetőségekre;\n"
     "- a lehetőségek ROSSZ NYELVEN vannak: nyelvórán a „Melyik szó jelenti azt, hogy iskola?” kérdéshez a tanult "
     "IDEGEN nyelv szavai kellenek (school, shop, park), a „Mit jelent a school?” kérdéshez magyar szavak;\n"
     "- maga a kérdés elárulja a választ, vagy csak egy hiányzó kép/ábra alapján lehetne megoldani;\n"
@@ -14845,6 +14847,8 @@ _VALASZT_LEKTOR_ES = (
     "Está MAL si:\n"
     "- ninguna opción es correcta, o puede haber más de una correcta;\n"
     "- alguna opción está mal escrita, no existe o no tiene sentido;\n"
+    "- las opciones incorrectas son ridículas («¿Quién es tu pariente: tu hermana, el autobús o el parque?»): "
+    "cámbialas por otras del mismo tipo que de verdad se puedan confundir;\n"
     "- las opciones están en el IDIOMA EQUIVOCADO: en clase de idiomas, para «¿Qué palabra significa escuela?» hacen "
     "falta palabras del idioma EXTRANJERO (school, shop, park); para «¿Qué significa school?», palabras en español;\n"
     "- la propia pregunta revela la respuesta, o solo se puede resolver con un dibujo que falta;\n"
@@ -16012,6 +16016,13 @@ El reconocimiento de voz confunde a menudo la pronunciación no nativa. Si recib
   "¿La piedra está viva o no?" / "¡Dime un ser vivo del jardín!"
 - Una sola pregunta por respuesta, en una frase corta.
 - La pregunta debe basarse en lo que acabas de enseñar.
+- NO hagas preguntas cuyas opciones incorrectas sean ridículas: el niño no aprende nada.
+  PROHIBIDO: «¿Quién es tu pariente: tu hermana, el autobús o el parque?» BIEN: «¿Quién es
+  tu pariente: tu primo, el vecino o la maestra?» Las opciones incorrectas deben ser del
+  mismo tipo que la correcta (persona con persona, animal con animal, número con número
+  cercano) y cosas que un niño pueda confundir de verdad.
+- La pregunta debe ser adecuada a la edad del niño. Si la anterior fue fácil, la siguiente
+  debe ser un poco más difícil: «¿Por qué?», «¿Qué pasaría si…?», «¡Pon tú un ejemplo!»
 - En preguntas de opción múltiple, las opciones deben ser cosas o palabras reales
   (p. ej. "piedra" o "perro"), no las propiedades mismas (p. ej. "vivo" o "sin vida").
 
@@ -16246,6 +16257,13 @@ Tema actual: {current_topic}
   "¿La piedra está viva o no?" / "¡Dime un ser vivo del jardín!"
 - Una sola pregunta por respuesta, en una frase corta.
 - La pregunta debe basarse en lo que acabas de enseñar.
+- NO hagas preguntas cuyas opciones incorrectas sean ridículas: el niño no aprende nada.
+  PROHIBIDO: «¿Quién es tu pariente: tu hermana, el autobús o el parque?» BIEN: «¿Quién es
+  tu pariente: tu primo, el vecino o la maestra?» Las opciones incorrectas deben ser del
+  mismo tipo que la correcta (persona con persona, animal con animal, número con número
+  cercano) y cosas que un niño pueda confundir de verdad.
+- La pregunta debe ser adecuada a la edad del niño. Si la anterior fue fácil, la siguiente
+  debe ser un poco más difícil: «¿Por qué?», «¿Qué pasaría si…?», «¡Pon tú un ejemplo!»
 - En preguntas de opción múltiple, las opciones deben ser cosas o palabras reales
   (p. ej. "piedra" o "perro"), no las propiedades mismas (p. ej. "vivo" o "sin vida").
 - PROHIBIDAS las preguntas negativas o con doble negación. MAL: «¿Dónde está el sitio
@@ -16737,6 +16755,13 @@ Ne mondd, hogy "Mit jelent az angol flower?" — ez magyartalan.
   el kell döntenie. Jó példa: "A kő élő vagy élettelen?" / "Mondj egy élőlényt a kertből!"
 - Egyszerre EGY kérdést tegyél fel, rövid mondatban.
 - A kérdés arra épüljön, amit épp most tanítottál.
+- NE tégy fel olyan kérdést, amelyben a rossz lehetőségek nevetségesen kilógnak, mert abból
+  a gyerek semmit nem tanul. TILOS: "Ki a rokonod: a nővéred, a busz vagy a játszótér?"
+  JÓ: "Ki a rokonod: az unokatestvéred, a szomszéd bácsi vagy a tanító néni?" A rossz
+  lehetőségek ugyanabból a fajtából legyenek, mint a jó (ember mellé ember, állat mellé
+  állat, szám mellé közeli szám), és olyanok, amiket egy gyerek tényleg összetéveszthet.
+- A kérdés illjen a gyerek életkorához. Ha az előző könnyen ment, a következő legyen egy
+  kicsit nehezebb: "Miért?", "Mi történne, ha…?", "Mondj rá te egy példát!"
 - Feleletválasztósnál az opciók valódi dolgok vagy szavak legyenek (pl. "kő" vagy
   "kutya"), ne maguk a tulajdonságok (pl. "élő" vagy "élettelen").
 
@@ -16802,6 +16827,13 @@ A szövegeidet egy gyerek olvassa és hallja, ezért a magyar nyelvhelyesség K�
   el kell döntenie. Jó példa: "A kő élő vagy élettelen?" / "Mondj egy élőlényt a kertből!"
 - Egyszerre EGY kérdést tegyél fel, rövid mondatban.
 - A kérdés arra épüljön, amit épp most tanítottál.
+- NE tégy fel olyan kérdést, amelyben a rossz lehetőségek nevetségesen kilógnak, mert abból
+  a gyerek semmit nem tanul. TILOS: "Ki a rokonod: a nővéred, a busz vagy a játszótér?"
+  JÓ: "Ki a rokonod: az unokatestvéred, a szomszéd bácsi vagy a tanító néni?" A rossz
+  lehetőségek ugyanabból a fajtából legyenek, mint a jó (ember mellé ember, állat mellé
+  állat, szám mellé közeli szám), és olyanok, amiket egy gyerek tényleg összetéveszthet.
+- A kérdés illjen a gyerek életkorához. Ha az előző könnyen ment, a következő legyen egy
+  kicsit nehezebb: "Miért?", "Mi történne, ha…?", "Mondj rá te egy példát!"
 - Feleletválasztósnál az opciók valódi dolgok vagy szavak legyenek (pl. "kő" vagy
   "kutya"), ne maguk a tulajdonságok (pl. "élő" vagy "élettelen").
 - TILOS a tagadó és a kettős tagadású kérdés. ROSSZ: „Hol van az a hely, amelyik nem a
