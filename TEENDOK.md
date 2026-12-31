@@ -37,7 +37,13 @@
   - [x] Mobil (Adreno 610, 4–12 kép/mp): a kis felbontás nem gyorsított; harmadával kevesebb háromszög, könnyebb anyagok, élesebb kép, kisebb köd. A sebességet a telefonon meg kell mérni.
   - [ ] DÖNTÉS KELL (Sándor): gyenge telefonon/tableten a Tantárgyak oldal nyíljon meg először, a 3D város csak külön gombbal.
   - [ ] Szürke kép a Múzeumból kijövet: a kamera az oszlopok közé került; javítva, Sándor nézze meg. Állatkert belépés mobilon: még megállhat.
-- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232v): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
+- **1232w (12-31 este):**
+  - [x] KÉSZ: csónakokban nem áll a víz, a hajó csíkjai élesek; a térkép jele busznál busz, taxinál taxi, gyalog gyalogos.
+  - [x] Állatkert megállásai (Sándor gépén mérve: 2,8 mp kamera-számítás, 2,3 mp képfeltöltés, 1,6 mp fordítás, 1,2 mp első kép): az első három darabokra bontva. Sándor gépén újra kell mérni. Az első kép kb. 1 mp-e még megmaradt.
+  - [ ] DÖNTÉS KELL (Sándor): KÉPES VÁROS telefonra, tabletre, gyenge laptopra: a helyszínek előre elkészített, éles képei + koppintható pontok + lecke. Mintakép elküldve. Első lépés 3 helyszín (térkép, Múzeum, Állatkert).
+  - [ ] OpenAI szint (12-31): „Launch”, gpt-5.4-mini 10 000 kérés/perc, 10 millió token/perc → kb. 400 egyszerre tanuló gyerek. Decemberi költés 26,11 USD; a 100 USD-s korlát NEM állít le; automatikus feltöltés 5-nél 20 USD-ra.
+  - [ ] Az állatkerti táblák adatait forrásból ellenőrizni.
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232w): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
 

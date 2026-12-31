@@ -27,7 +27,7 @@
   V.holJel = () => {
     const Q = V.jatek, utas = V.utazik && V.ules, szab = !V.helyette && !V.bevezetoMegy && !(Q && Q.bent), messze = szab && (V.utazik ? !V.kovet && V.camera.position.distanceTo(p.set(V.figP[0], 1, V.figP[1])) > 45 : (!V.kovet || (V.wc.view !== 'szem' && V.wc.dist > (volt ? 14 : 15.5))));
     const kell = messze ? 'igen' : ''; if (kell !== volt) { volt = kell; jel.style.display = kell ? 'block' : 'none'; g.style.display = kell ? 'block' : 'none'; } if (!kell) return null;
-    { const uj = utas ? '🚕' : 'arc'; if (ik.dataset.k !== uj) { ik.dataset.k = uj; if (utas) ik.textContent = '🚕'; else ik.innerHTML = arc(); } }
+    { /* 1232w: mindig azt mutatja, amivel épp megy: busz, taxi vagy gyalog; ha áll, a saját arcát */ const h9 = V.figP[0] + V.figP[1] * 1e3, m9 = performance.now(); if (Math.abs(h9 - (jel._h || 0)) > .02) { jel._h = h9; jel._m = m9; } const uj = utas ? (V.utazMod === 'busz' ? '🚌' : '🚕') : m9 - (jel._m || -9e9) < 700 ? '🚶' : 'arc'; if (ik.dataset.k !== uj) { ik.dataset.k = uj; if (uj !== 'arc') ik.textContent = uj; else ik.innerHTML = arc(); } }
     const W = innerWidth, M = innerHeight, cam = V.camera; p.set(V.figP[0], (V.figY || 0) + 2.1, V.figP[1]).project(cam); let x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * M; const hatul = p.z > 1; if (hatul) { x = W - x; y = M - y; }
     const bal = 34, jobb = W - 34, fel = 118, le = M - 118, bent = !hatul && x > bal && x < jobb && y > fel - 20 && y < le + 40;
     if (bent) { jel.classList.remove('szel'); be.style.transform = 'rotate(-45deg)'; ik.style.transform = 'rotate(45deg)'; jel.style.transform = `translate(${x.toFixed(1)}px,${(y + Math.sin(performance.now() / 260) * 4).toFixed(1)}px)`; return {x, y, bent}; }
