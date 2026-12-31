@@ -2,7 +2,7 @@
 1. [x] **2. Azure-hang a tartaléknak – KÉSZ a PRÓBÁN 2026-12-29** (erőforrás: tutoria-speech-tartalek, francecentral, S0; Railway próba: AZURE_SPEECH_KEY2, AZURE_SPEECH_REGION2). Próba magyarul és spanyolul: mind az 5 sor zöld.
 1b. [ ] **2027-01-06 előtt: ugyanez a FŐOLDALON (main):** fix333 programrész + a két változó a főoldal Railway-részében – csak Sándor OK-jával.
 1c. [ ] **2027-01-06 után: a megszűnt OpenAI-hang kivétele** a programból (_openai_tts_speak, MODELL_TTS, MODELL_TTS_TARTALEK), és ha a Railway Variables között van MODELL_TTS / MODELL_TTS_TARTALEK sor, azt törölni. Az OPENAI_API_KEY MARAD (azzal megy a tanár és a beszédfelismerés). Csak Sándor OK-jával (hangkód).
-2. [ ] **2027-01-14 előtt: a főoldal (main) modellcseréje.** A gpt-4o és gpt-4o-mini leáll. A próbán már jó (fix328 + fix334), a főoldalra még fel kell tenni – csak Sándor OK-jával. (Railway → Variables: MODELL_ kezdetű sor nincs, ez rendben, Sándor megnézte 12-28.)
+2. [x] **A főoldal (main) modellcseréje – KÉSZ, már 12-16-án felkerült** (ellenőrizve 12-30: a git-napló szerint a main a fix367-nél tart, ebben benne van a fix328 és a fix334; Sándor képe a főoldal /admin oldaláról: tanár, segéd, ábra = gpt-5.4-mini). A gpt-4o és gpt-4o-mini január 14-i leállása a főoldalt nem érinti.
 3. [ ] OpenAI ZDR-válasz; addig új külső család nem jöhet.
 3b. [ ] HIRDETÉS A ZDR ELŐTT (Claude javaslata 2026-12-29, Sándor dönt): szülőknek lehet hirdetni, ha új gyerek nem kezd órát. Kell hozzá nyilvános „Szólj, ha indul” rész (csak a szülő e-mailje, megerősítő levéllel, leiratkozással, HU + ES), és kapcsoló, hogy a regisztráció helyett ez jelenjen meg. A mintalecke mehet: előre megírt, nem hív MI-t. (Most a „Szólj, ha indul” csak belépett szülőnek működik.)
 3c. [x] (12-29: Sándor képe szerint a „Data retention” fülön nincs nulla-tárolási kapcsoló → a ZDR még NINCS jóváhagyva; API call logging = Disabled, ez jó) ZDR ellenőrzése (Sándor): platform.openai.com → Settings → Organization → Data controls → van-e „Data Retention” fül.
@@ -13,8 +13,23 @@
 **SORREND (Sándor, 2026-12-29):** 1. AWS-bejelentés lezárása (Case ID 179853933800349, válasz érkezett 11:18) → 2. második Azure-kulcs → 3. a város megnézése (lista a fájl végén, emlékeztetni!) → 4. ha lesz kedve: az AWS-jelszó cseréje, és a többször használt jelszavak megkeresése a Chrome jelszókezelőjével.
 
 ## 📅 BEOSZTÁS A MARADÉK KERETRE (Sándor kérte 12-30: a 15% csütörtökre és péntekre)
-- [ ] **Csütörtök (12-31): olcsóbb anyagok.** Sándor gépén mérve (12-30): a mostani anyagokkal 40 ms egy kép, egyszerű (Lambert) anyagokkal 22–29 ms. Csak a matt, sima felületekre (falak, járda, bútor), a fényesség kiegyenlítésével, hogy a város ne sötétedjen be. Előtte-utána kép. Egyszerűbb árnyék és fény külön csak 2–3 ms-ot hoz.
+- [x] KÉSZ (12-31, 1232u) **Olcsóbb anyagok** (372 matt anyag; előtte-utána kép szinte azonos; Sándor gépén a sebességet még meg kell mérni). Sándor gépén mérve (12-30): a mostani anyagokkal 40 ms egy kép, egyszerű (Lambert) anyagokkal 22–29 ms. Csak a matt, sima felületekre (falak, járda, bútor), a fényesség kiegyenlítésével, hogy a város ne sötétedjen be. Előtte-utána kép. Egyszerűbb árnyék és fény külön csak 2–3 ms-ot hoz.
+- [ ] **Csütörtök, Sándor 12-30 esti hibái (képekkel), sorrendben:**
+  1. KÉSZ (12-31, 1232u; Sándor még nézze meg) Homályos kép: a program túl mélyre vette a felbontást (szint 6, 805×397, közben 30 kép/mp). Legyen alsó határ, és az olcsóbb anyagokból nyert időt az élességre fordítani.
+  2. JAVÍTVA (12-31, 1232u): a lépcsőbe süllyedés valószínű oka a lejáró idő volt. A FAGYÁS okát nem sikerült itt előidézni → Sándor gépén ellenőrizni. Múzeumból kilépve megfagyott, utána a gyerek félig a lépcsőbe süllyedt (10 kép/mp).
+  3. KÉSZ (12-31, 1232u) Taxi/autó: két külön fényszóró legyen, ne egy fénycsík középen.
+  4. KÉSZ (12-31, 1232u) Kikötő bent: a nyitott kapu mellett két oldalon nagy fekete felület látszik az ég előtt.
+  5. Kikötő kint: a kék csíkok alja cikcakkos, a kerek ablakokra kék vonalak lógnak, az ajtó nincs középen, a bal szélén be lehet látni.
+  6. Fasétány: lyukak a deszkák között, a kanyar nincs rendesen megoldva; a felső vége a homokba visz, nem a sétányhoz.
+  7. Sétány meghosszabbítása a pálmáktól a mólóig, hogy a „Vissza a sétányra” valódi sétányra vigyen.
+  8. Bódék (üzletek) följebb, a fűre: túl közel vannak a vízhez.
 - [ ] **Péntek (01-01): a múzeumban eltűnő ember oka**, és egy kis javítás a mozgáson, ha marad keret.
+- [x] (12-30) /admin modell-tábla ellenőrizve a kódban: ugyanazokat a változókat írja ki, amelyekkel a hívások mennek. A KVÍZ modellje nincs a táblában → [ ] kiírni oda is.
+- [ ] KÖLTSÉG, kimaradt tétel: az ingyenes próba (120 perc, ebből 30 hangos) kb. 1.13 € regisztrálónként, ha végig kihasználja. Ezen felül jön még: jövedelemadó, hirdetés, vitatott fizetés (20 €/eset).
+- [x] KÉSZ (12-31, Sándor feltöltötte) Új YouTube-indexkép a mohácsi videóhoz: hirdetes/mohacs_uj_indexkep.jpg (Sándor tölti fel). Google 3 hónap (12-30): 5 kattintás. Hirdetés csak az OpenAI (ZDR) válasza után.
+- [x] KÉSZ (12-31): az OpenAI-levelet Sándor elküldte, válaszra várunk.
+- [ ] TERHELÉS (12-31): Procfile 4×12 = 48 egyidejű kérés; OpenAI gpt-5.4-mini percenkénti keret szintenként kb. 20 / 80 / 165 / 410 egyszerre tanuló gyerek (Tier 1–4). Sándor nézze meg a szintjét: OpenAI → Settings → Organization → Limits. Hirdetés előtt terhelési próba.
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232u): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
 
@@ -29,7 +44,7 @@
 
 **AMIT SÁNDOR MÉG NEM NÉZETT MEG:** 12-31-én SZÓLNI NEKI: állatkert (megáll-e belépéskor, zebra- és strucckifutó, táblára kattintás) + mobil. Emellett: taxi a Múzeumhoz (kép/mp), móló, kikötő.
 
-**NYITVA:** a Múzeumban egy nő eltűnt, majd újra elősétált (az ok még nincs meg); emberek természetesebb mozgása; Óváros Olhão mintájára; Múzeum több teremmel; hajós halászat (ötlet). Main oldalra a város még NEM megy; a SEGÉD- és KVÍZ-modell cseréje (gpt-4o-mini, gpt-4o → gpt-5.4-mini; határidő 2027-01-14) külön, a város nélkül megy ki, Sándor OK-jával. A TANÁR modellje már gpt-5.4-mini, azt nem érinti.
+**NYITVA:** a Múzeumban egy nő eltűnt, majd újra elősétált (az ok még nincs meg); emberek természetesebb mozgása; Óváros Olhão mintájára; Múzeum több teremmel; hajós halászat (ötlet). Main oldalra a város még NEM megy; a modellcsere a főoldalon már KÉSZ (12-16).
 
 ## ⚡ 1232s – AKADOZÁS, ÚTHIBÁK, KÜLÖN KIFUTÓK (2026-12-30 délután) – a próbára
 **KÉSZ (2026-12-30):**
@@ -187,7 +202,7 @@ Részletek a fájl végén, a 148–152. pontnál. Emlékeztetni, amíg nincs k�
 
 0. ⚠️ HATÁRIDŐ 2027-01-06/14 (AI-figyelő 12-01): a gpt-4o és gpt-4o-mini 2027-01-14-én LEÁLL → MODELL_SEGED (gpt-4o-mini), MODELL_KVIZ_NAGY (gpt-4o), abra_ellenor.py (gpt-4o-mini) cseréje; jelölt: gpt-6-luna (olcsó, tanárként 11-03-án már tesztelve) – előbb a próbaoldalon (Railway változókkal), kvízzel és nyelvórával kipróbálni. A TTS-tartalékok (gpt-4o-mini-tts, tts-1) 2027-01-06-án állnak le – a fő út Azure, de a tartalékot is cserélni kell (hang → csak Sándor OK-jával). gpt-4o-mini-transcribe (STT tartalék) 2027-02-26.
    - AI-figyelő 12-03, Claude az OpenAI deprecations oldalán ELLENŐRIZTE:
-     • gpt-4o / gpt-4o-mini (snapshotok) 2027-01-14 → a kódban már gpt-5.4-mini (fix328) – DE CSAK A PRÓBÁN! A főoldalra 01-14 ELŐTT fel kell kerülnie (fix328 + fix334 csomagjavítás).
+     • gpt-4o / gpt-4o-mini (snapshotok) 2027-01-14 → a kódban már gpt-5.4-mini (fix328) – 12-16 óta a FŐOLDALON IS fent van (fix367-ig), KÉSZ.
      • TISZTÁZVA (Sándor kérdése 12-03): a hang az AZURE-ral megy, ez 01-06 után is így marad. A kódban (app.py, TTS útvonal) ha az Azure nem válaszol, a program az OpenAI felolvasójához fordul TARTALÉKKÉNT – CSAK ez áll le 01-06-án. Utána Azure-kiesésnél a gyerek nem kapna hangot. Csere: második Azure-beállítás vagy más tartalék – Sándor OK-jával.
      • tts-1 és gpt-4o-mini-tts (TTS-tartalék) 2027-01-06 → utód: gpt-realtime-2.1-mini (más API lehet – előbb megnézni; hang → csak Sándor OK-jával). Fő út: Azure.
      • gpt-realtime-2.1-mini ÁRA (OpenAI pricing, 12-03): szöveg 0,60/2,40 $, HANG be 10 $, ki 20 $ / 1M token (a gpt-4o-mini-tts hang ki: 12 $). Felolvasásra kb. 1,7× drágább a mostani tartaléknál. WebRTC/WebSocket/SIP, élő beszélgetés. Sándor kérdése: így nem kellene gombot nyomni hangmódban? → elvben igen (folyamatos beszélgetés, közbeszólás), DE akkor a hangmód tanára ez a modell lenne (nem gpt-5.4-mini), a hangbe+ki ára sokkal magasabb, és a tudástérkép/feladatok átírást igényelnek → KÜLÖN PROJEKT, nem a 01-06-i tartalékcsere. A hangfelismerés (VAD) ennél a modellnél még nincs ellenőrizve.
