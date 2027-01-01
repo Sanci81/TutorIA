@@ -75,7 +75,11 @@
 - [x] KÉSZ 2027-01-01 (1233d): a sétány a pálmáktól széles fasétányként megy tovább a bódék előtt a mólóig; a bódék közvetlenül mellette állnak.
 - [x] KÉSZ 2027-01-01 (1233e): a házak mögött teljesen takart dolgok kihagyása, telefonon ÉS PC-n. 20 helyen képpontonként ellenőrizve (telefon), 10 helyen (PC): a takarás miatt nem tűnt el semmi; 0–27%-kal kevesebb háromszög.
 - [ ] Következő lépés a gyorsításhoz: a 25–75 méteren belül takart dolgok (ezek árnyékát külön kell megtartani) és a távoli dombok összevonása.
-- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233e): Múzeum/Könyvtár/Bank kilépés; Piac kívül-belül; fasétány és bódék; ugyanez a spanyol oldalon; kép/mp telefonon és PC-n a Múzeumnál és a Piacnál.
+- [x] KÉSZ 2027-01-01 (1233f): irányjelző kanyarban és körforgalomból kihajtáskor; 7 megállóvonal a kereszteződés közepéről a zebra elé; kerek piac belül; kiülők és homoki kötélkorlát le a mólókról; pálma a fasétányról; fenyők teteje; távoli névtáblák csíkja; járókelők kikerülik a gyereket (utca, termek).
+- [ ] Narancssárga egyszínű kép (lapváltás után): védelem beépítve (1233f), a kiváltó ok még nincs meg. Ha újra előjön, képernyőkép a Telefon-adatokkal.
+- [ ] Naplementekor a távoli, ködös házak túl világosak a narancs éghez képest (a köd színe).
+- [ ] Telefon: 3–10 kép/mp (Adreno 610), a takarás kihagyása nem hozott érezhető javulást. A telefon próbaértéke 82 ms.
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233f): index, megállóvonal, kerek piac, mólók, pálma, fenyők, járókelők kikerülése; ugyanez a spanyol oldalon; állatkert mobilon; egyszerű tanulós oldal tableten és mobilon.
 - [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233c): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
