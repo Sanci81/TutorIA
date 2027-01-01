@@ -43,7 +43,15 @@
   - [ ] DÖNTÉS KELL (Sándor): KÉPES VÁROS telefonra, tabletre, gyenge laptopra: a helyszínek előre elkészített, éles képei + koppintható pontok + lecke. Mintakép elküldve. Első lépés 3 helyszín (térkép, Múzeum, Állatkert).
   - [ ] OpenAI szint (12-31): „Launch”, gpt-5.4-mini 10 000 kérés/perc, 10 millió token/perc → kb. 400 egyszerre tanuló gyerek. Decemberi költés 26,11 USD; a 100 USD-s korlát NEM állít le; automatikus feltöltés 5-nél 20 USD-ra.
   - [ ] Az állatkerti táblák adatait forrásból ellenőrizni.
-- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232w): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
+- **1232x (12-31 este):**
+  - [x] KÉSZ: Térkép gomb a buszon ülve is működik; a kikötő bejárata egyforma macskakő; az állatkert kapuján túl járda és úttest van a fűsáv helyett, élesebb háttér.
+  - [x] Állatkert: az 1232w-ben Sándor gépén a leghosszabb megállás 4,7 → 2,0 mp lett (mérve), Sándor belépéskor 4–5 mp-et érzékelt. 1232x: az alakzatok is a töltés alatt töltődnek fel → újramérni.
+  - [x] Telefon-adatok: kiírja a rajzolás idejét, a hívások és háromszögek számát.
+  - [x] ELVETVE (Sándor): kattintós képes város. A SÉTA MARAD MOBILON IS, mert ez a program lényege.
+  - [ ] KÖNNYŰ, BEJÁRHATÓ VÁROS gyenge telefonra, tabletre, laptopra (péntek/szombat után): a gép saját magát méri (nem típus szerint, semmi nem megy el a készülékről); közel valódi 3D, távol előre elkészített kép; beégetett fény és árnyék; kevesebb, összevont alakzat. Cél: 20–25 kép/mp az Adreno 610-es telefonon. Előbb egyetlen utca próbája.
+  - [ ] Halászat: csónakkal vagy hajóval kimenni a tengerre (később, Sándor kérése 12-31).
+  - [ ] SÁNDOR NÉZZE MEG: új tanári kérdések → Múzeum → Hon- és népismeret → „Család, rokonság, közösség” (ott volt a busz/játszótér kérdés).
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232x): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
 
