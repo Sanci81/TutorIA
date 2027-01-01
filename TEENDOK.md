@@ -79,7 +79,12 @@
 - [ ] Narancssárga egyszínű kép (lapváltás után): védelem beépítve (1233f), a kiváltó ok még nincs meg. Ha újra előjön, képernyőkép a Telefon-adatokkal.
 - [ ] Naplementekor a távoli, ködös házak túl világosak a narancs éghez képest (a köd színe).
 - [ ] Telefon: 3–10 kép/mp (Adreno 610), a takarás kihagyása nem hozott érezhető javulást. A telefon próbaértéke 82 ms.
-- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233f): index, megállóvonal, kerek piac, mólók, pálma, fenyők, járókelők kikerülése; ugyanez a spanyol oldalon; állatkert mobilon; egyszerű tanulós oldal tableten és mobilon.
+- [x] KÉSZ 2027-01-01 (1234a): szatyor a kitérő nénivel együtt mozog; nagyi a gyerek mellett megy, oldalváltáskor nem megy át rajta; taxi karosszériája előre betölt; piac belül is téglalap; kő sétány a mólóig; kéz nem lóg a nadrágba; puffon jól ül; 5 műsor a tévében; ár kötőjel nélkül (HU+ES); növény ki a megálló tetejéből; nincs felezővonal a kereszteződés közepén; biciklis nem megy a körforgalomba; városházi emberek mozognak; andalúz buszpályaudvar kívül.
+- [ ] Repülős bevezető felolvasása (HU+ES): Sándor OK-jára vár (előre felvett hang, egyszeri költség).
+- [ ] Gyerekarcok és a választó képernyő ruházata (pulóver a póló alatt) szebbre.
+- [ ] Kutya nyelve csak egy pötty: Sándor még küld képet.
+- [ ] Buszpályaudvar belseje andalúz stílusban.
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1234a): a fenti 1234a lista HU és ES oldalon; járókelők kikerülése; állatkert mobilon; egyszerű tanulós oldal tableten és mobilon.
 - [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233c): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
