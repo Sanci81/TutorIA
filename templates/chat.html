@@ -3406,15 +3406,33 @@
                 D.kartyaHuzas(c, helyek, function (h) { if (!h) { kt.appendChild(c); return; } var tarto = h.querySelector('.tarto') || h;
                     var regi = tarto.querySelector('.kartya'); if (regi && !h.dataset.tobb) { kt.appendChild(regi); } tarto.appendChild(c); D.torol(); }); }); };
         D.kepKartya = function (em, nev, adat) { var c = document.createElement('div'); c.className = 'kartya kepes'; c.dataset.nev = adat;
-            c.innerHTML = '<span class="em">' + em + '</span><small>' + nev + '</small>'; return c; };
+            c.innerHTML = '<span class="em">' + em + '</span><small>' + nev + '</small>'; emoji3d(c.firstChild, em); return c; };
         D.szovegKartya = function (sz, adat, kep) { var c = document.createElement('div'); c.className = 'kartya'; c.dataset.nev = adat; c.dataset.szo = sz;
-            if (kep) { c.innerHTML = '<span style="display:block;font-size:2em;line-height:1.1">' + kep + '</span><span></span>'; c.lastChild.textContent = sz; }
+            if (kep) { c.innerHTML = '<span style="display:block;font-size:2em;line-height:1.1">' + kep + '</span><span></span>'; c.lastChild.textContent = sz; emoji3d(c.firstChild, kep); }
             else { c.textContent = sz; } return c; };
         /* számbillentyűzet egy kijelzőhöz */
         D.billentyuzet = function (hova, gomb) { hova.innerHTML = ''; hova.className = 'billentyu';
             '1234567890'.split('').concat([',', '⌫']).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = k;
                 b.className = k === '⌫' ? 'torles' : ''; b.onclick = function () { if (!D.kesz()) { gomb(k); } }; hova.appendChild(b); }); };
         return D;
+    }
+    /* 2027-01-01 (Sándor: „rosszul kidolgozott figurák”): a kártyákon a lapos emoji helyett
+       szép, térhatású figura (Fluent Emoji, MIT licenc; saját szerverről, egyetlen képből).
+       Ha nem tölthető be, marad a rendes emoji. */
+    var _em3 = null;
+    function emoji3d(hely, em) {
+        em = String(em || '').trim(); if (!hely || !em) { return; }
+        if (!_em3) { _em3 = fetch('/static/emoji3d/terkep.json?v=1').then(function (r) { return r.json(); }).then(function (t) {
+            return new Promise(function (ok, no) { var k = new Image(); k.onload = function () { ok(t); }; k.onerror = no; k.src = '/static/emoji3d/kepek.webp?v=1'; }); }); }
+        _em3.then(function (t) {
+            var kod = Array.from(em).map(function (c) { return c.codePointAt(0); }).filter(function (c) { return c !== 0xFE0F && !(c >= 0x1F3FB && c <= 0x1F3FF); })
+                .map(function (c) { return c.toString(16); }).join('-');
+            var i = t.k[kod]; if (i === undefined || !hely.isConnected && !hely.parentNode) { return; }
+            var x = i % t.n, y = Math.floor(i / t.n), d = document.createElement('i');
+            d.setAttribute('role', 'img'); d.setAttribute('aria-hidden', 'true');
+            d.style.cssText = 'display:block;width:1.75em;height:1.75em;margin:0 auto 2px;background:url(/static/emoji3d/kepek.webp?v=1) no-repeat;background-size:' + (t.n * 100) + '% ' + (t.sor * 100) + '%;background-position:' + (x / (t.n - 1) * 100) + '% ' + (y / (t.sor - 1) * 100) + '%';
+            hely.textContent = ''; hely.appendChild(d);
+        }).catch(function () { _em3 = null; });
     }
     function dmFeladat(f) {
         var doboz = document.createElement('div');

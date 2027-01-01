@@ -9042,7 +9042,9 @@ def _feladat_parse_belso(text: str, *, grade: int | None = None,
 # Bármi hiba esetén minden marad úgy, ahogy eddig volt.
 _VALASZTOS_KERDES = re.compile(
     r"\b(melyik\w*|igaz\s+vagy\s+hamis|mi\s+igaz|válaszd|valaszd|"
-    r"cu[áa]l(?:es)?|verdadero\s+o\s+falso|qu[ée]\s+(?:opci[óo]n|palabra|frase|oraci[óo]n)|elige)\b",
+    r"cu[áa]l(?:es)?|verdadero\s+o\s+falso|qu[ée]\s+(?:opci[óo]n|palabra|frase|oraci[óo]n)|elige)\b"
+    # 2027-01-01 (Sándor): „Mi jön a szülők fölé: a nagyszülők vagy a testvérek?” is választós
+    r"|:[^?:]{2,90}\b(?:vagy|o|u)\b[^?:]{2,60}\?",
     re.IGNORECASE)
 
 _FELADAT_POTLAS_HU = (

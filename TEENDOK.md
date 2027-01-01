@@ -58,7 +58,14 @@
   - [x] Tanár (HU+ES): váltogatott kérdésfajták; NEM kérdezhet a gyerek saját családjáról (személyes adat, fájhat). Sándor próbálja ki.
   - [ ] PIAC: Olhão piaca mintájára (két vöröstégla csarnok, sarkokon kerek, kupolás tornyok, a vízparton). Sándor képeket küld. Szombat után.
   - [ ] Telefon 2. lépés: könnyű emberek és fák, árnyék beégetve, távoli házak képként.
-- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233a): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
+- **1233b (2027-01-01 délután):**
+  - [x] Sándor szerint jó: buszon a Térkép gomb, állatkert belépés.
+  - [x] KÉSZ: Múzeum lépcső: a gyerek a járda szintjén áll (a lépcső és járda közti 19 cm-es mélyedésben állt). Buszos nézetváltó az alsó sorban. Kikötő: a rakpart széle és a tenger rendben.
+  - [x] KÉSZ (HU+ES): csoportosító kártyákon térhatású figurák (Fluent Emoji, MIT licenc, static/emoji3d). „X vagy Y?” kérdéshez válaszgombok (app.py). Sándor próbálja ki.
+  - [ ] TELEFON, 2. lépés: Piacnál 514, Bódéknál 453 ezer háromszög maradt (fák kb. 100, épületek kb. 155, rétegek 110–120, emberek kb. 60 ezer). Automatikus egyszerűsítés kell.
+  - [ ] SÉTÁNY: meghosszabbítani a pálmáktól a mólóig, a strandbódék közvetlenül mellé, egyenesen, homokcsík nélkül.
+  - [ ] PIAC: olhãói mintára, kívül és BELÜL is (Sándor: belül ugyanolyan rossz).
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233b): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
 
