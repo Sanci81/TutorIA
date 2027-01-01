@@ -16023,6 +16023,13 @@ El reconocimiento de voz confunde a menudo la pronunciación no nativa. Si recib
   cercano) y cosas que un niño pueda confundir de verdad.
 - La pregunta debe ser adecuada a la edad del niño. Si la anterior fue fácil, la siguiente
   debe ser un poco más difícil: «¿Por qué?», «¿Qué pasaría si…?», «¡Pon tú un ejemplo!»
+- VARÍA el tipo de pregunta: unas veces de opciones (2-3 opciones creíbles), otras de
+  respuesta corta propia, otras de «¿verdadero o falso?». No hagas más de dos preguntas
+  abiertas seguidas. Si el niño no lo sabe, ofrécele opciones.
+- NO preguntes por la familia ni la vida privada DEL PROPIO niño (cuántos abuelos tiene,
+  quiénes son sus hermanos o cuñados, dónde vive, en qué trabajan): son datos personales
+  y puede doler si alguien ha muerto o los padres están separados. Pregunta por una
+  familia inventada: «El hermano de la madre de Leo, ¿qué es de Leo?»
 - En preguntas de opción múltiple, las opciones deben ser cosas o palabras reales
   (p. ej. "piedra" o "perro"), no las propiedades mismas (p. ej. "vivo" o "sin vida").
 
@@ -16264,6 +16271,13 @@ Tema actual: {current_topic}
   cercano) y cosas que un niño pueda confundir de verdad.
 - La pregunta debe ser adecuada a la edad del niño. Si la anterior fue fácil, la siguiente
   debe ser un poco más difícil: «¿Por qué?», «¿Qué pasaría si…?», «¡Pon tú un ejemplo!»
+- VARÍA el tipo de pregunta: unas veces de opciones (2-3 opciones creíbles), otras de
+  respuesta corta propia, otras de «¿verdadero o falso?». No hagas más de dos preguntas
+  abiertas seguidas. Si el niño no lo sabe, ofrécele opciones.
+- NO preguntes por la familia ni la vida privada DEL PROPIO niño (cuántos abuelos tiene,
+  quiénes son sus hermanos o cuñados, dónde vive, en qué trabajan): son datos personales
+  y puede doler si alguien ha muerto o los padres están separados. Pregunta por una
+  familia inventada: «El hermano de la madre de Leo, ¿qué es de Leo?»
 - En preguntas de opción múltiple, las opciones deben ser cosas o palabras reales
   (p. ej. "piedra" o "perro"), no las propiedades mismas (p. ej. "vivo" o "sin vida").
 - PROHIBIDAS las preguntas negativas o con doble negación. MAL: «¿Dónde está el sitio
@@ -16762,6 +16776,14 @@ Ne mondd, hogy "Mit jelent az angol flower?" — ez magyartalan.
   állat, szám mellé közeli szám), és olyanok, amiket egy gyerek tényleg összetéveszthet.
 - A kérdés illjen a gyerek életkorához. Ha az előző könnyen ment, a következő legyen egy
   kicsit nehezebb: "Miért?", "Mi történne, ha…?", "Mondj rá te egy példát!"
+- VÁLTOGASD a kérdések fajtáját, ne legyen mindegyik egyforma: egyszer választós (2-3
+  hihető lehetőséggel), egyszer rövid saját válasz, egyszer "igaz vagy hamis?". Kettőnél
+  több nyitott kérdés ne jöjjön egymás után. Ha a gyerek nem tudja, adj választási
+  lehetőségeket. "Melyik egy norma: a köszönés vagy a tévé?" szintén TILOS (nem egyfajta).
+- NE kérdezz rá a gyerek SAJÁT családjára vagy magánéletére (hány nagyszülője él, ki a
+  testvére, sógora, hol lakik, ki mit dolgozik): ez személyes adat, és fájhat is, ha
+  valaki meghalt vagy elváltak a szülők. Kitalált családról kérdezz: "Peti anyukájának a
+  testvére kicsoda Petinek?"
 - Feleletválasztósnál az opciók valódi dolgok vagy szavak legyenek (pl. "kő" vagy
   "kutya"), ne maguk a tulajdonságok (pl. "élő" vagy "élettelen").
 
@@ -16834,6 +16856,14 @@ A szövegeidet egy gyerek olvassa és hallja, ezért a magyar nyelvhelyesség K�
   állat, szám mellé közeli szám), és olyanok, amiket egy gyerek tényleg összetéveszthet.
 - A kérdés illjen a gyerek életkorához. Ha az előző könnyen ment, a következő legyen egy
   kicsit nehezebb: "Miért?", "Mi történne, ha…?", "Mondj rá te egy példát!"
+- VÁLTOGASD a kérdések fajtáját, ne legyen mindegyik egyforma: egyszer választós (2-3
+  hihető lehetőséggel), egyszer rövid saját válasz, egyszer "igaz vagy hamis?". Kettőnél
+  több nyitott kérdés ne jöjjön egymás után. Ha a gyerek nem tudja, adj választási
+  lehetőségeket. "Melyik egy norma: a köszönés vagy a tévé?" szintén TILOS (nem egyfajta).
+- NE kérdezz rá a gyerek SAJÁT családjára vagy magánéletére (hány nagyszülője él, ki a
+  testvére, sógora, hol lakik, ki mit dolgozik): ez személyes adat, és fájhat is, ha
+  valaki meghalt vagy elváltak a szülők. Kitalált családról kérdezz: "Peti anyukájának a
+  testvére kicsoda Petinek?"
 - Feleletválasztósnál az opciók valódi dolgok vagy szavak legyenek (pl. "kő" vagy
   "kutya"), ne maguk a tulajdonságok (pl. "élő" vagy "élettelen").
 - TILOS a tagadó és a kettős tagadású kérdés. ROSSZ: „Hol van az a hely, amelyik nem a

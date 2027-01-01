@@ -51,7 +51,14 @@
   - [ ] KÖNNYŰ, BEJÁRHATÓ VÁROS gyenge telefonra, tabletre, laptopra (péntek/szombat után): a gép saját magát méri (nem típus szerint, semmi nem megy el a készülékről); közel valódi 3D, távol előre elkészített kép; beégetett fény és árnyék; kevesebb, összevont alakzat. Cél: 20–25 kép/mp az Adreno 610-es telefonon. Előbb egyetlen utca próbája.
   - [ ] Halászat: csónakkal vagy hajóval kimenni a tengerre (később, Sándor kérése 12-31).
   - [ ] SÁNDOR NÉZZE MEG: új tanári kérdések → Múzeum → Hon- és népismeret → „Család, rokonság, közösség” (ott volt a busz/játszótér kérdés).
-- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1232x): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
+- **1233a (2027-01-01):**
+  - [x] KÉSZ: kikötő: bentről ugyanolyan mély a rakpart, mint kívülről; pálmák a bejáratnál. Állatkerti tábla: 30 → 34 állatfaj.
+  - [x] Állatkert: Sándor gépén a töltés 24 mp-nél is tovább tartott (az 1232x rontotta el); az előmelegítés legfeljebb 2,5 mp, hosszabb várakozásnál „Nyílik a kapu…” kártya érdekességgel (HU+ES). ÚJRAMÉRNI.
+  - [x] Telefon: a várost átfogó rétegek darabokban; a Múzeumnál 419 → 332 ezer háromszög (21%-kal kevesebb). Sándor képei: 185–332 hívás, 489–684 ezer háromszög, 4–12 kép/mp, a videokártya a szűk hely. Cél kb. 150 ezer.
+  - [x] Tanár (HU+ES): váltogatott kérdésfajták; NEM kérdezhet a gyerek saját családjáról (személyes adat, fájhat). Sándor próbálja ki.
+  - [ ] PIAC: Olhão piaca mintájára (két vöröstégla csarnok, sarkokon kerek, kupolás tornyok, a vízparton). Sándor képeket küld. Szombat után.
+  - [ ] Telefon 2. lépés: könnyű emberek és fák, árnyék beégetve, távoli házak képként.
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233a): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
 
