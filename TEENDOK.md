@@ -70,6 +70,12 @@
   - [x] KÉSZ: a telefonos egyszerűsítés (dobozok, hengerek, virágágyások) visszavonva. A Múzeumból kilépve nem csúszik oldalra.
   - [ ] TELEFON, ÚJ IRÁNY, MINŐSÉGROMLÁS NÉLKÜL: a takart dolgok ne rajzolódjanak ki. Mérés: a kirajzoltból látszik a Múzeumnál 14%, Piacnál 36%, Bódéknál 56%. DeepSeek-kérdés: DEEPSEEK_KERDES.txt.
   - [ ] Sorrend szombattól: 1. piac (olhãói, kívül-belül), 2. sétány + strandbüfék, 3. takarás telefonra.
+- [x] KÉSZ 2027-01-01 (1233d): gyerek a lépcsőben (Múzeum, Könyvtár, Bank) – a kijárati pont a lépcső előtt, a járdán van.
+- [x] KÉSZ 2027-01-01 (1233d): Piac olhãói mintára kívül (vörös tégla, kupolás saroktornyok) és belül (zöld vasszerkezet, kék-fehér csempe, halpultok), HU + ES; a kapun át látszó kép is új.
+- [x] KÉSZ 2027-01-01 (1233d): a sétány a pálmáktól széles fasétányként megy tovább a bódék előtt a mólóig; a bódék közvetlenül mellette állnak.
+- [x] KÉSZ 2027-01-01 (1233e): a házak mögött teljesen takart dolgok kihagyása, telefonon ÉS PC-n. 20 helyen képpontonként ellenőrizve (telefon), 10 helyen (PC): a takarás miatt nem tűnt el semmi; 0–27%-kal kevesebb háromszög.
+- [ ] Következő lépés a gyorsításhoz: a 25–75 méteren belül takart dolgok (ezek árnyékát külön kell megtartani) és a távoli dombok összevonása.
+- [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233e): Múzeum/Könyvtár/Bank kilépés; Piac kívül-belül; fasétány és bódék; ugyanez a spanyol oldalon; kép/mp telefonon és PC-n a Múzeumnál és a Piacnál.
 - [ ] AMIT SÁNDOR MÉG NEM NÉZETT MEG (1233c): élesség és kép/mp az utcán, Múzeumból kilépés, két fényszóró este, kikötő kapuja; egyszerű tanulós oldal TABLETEN és MOBILON; állatkert.
 - [ ] Szombat után: emberek mozgása, Óváros Olhão mintájára, Múzeum több teremmel.
 - DeepSeek tanácsai átnézve: árnyék csak a Naptól, csoportos kirajzolás, változó felbontás, kivágás és távoli egyszerűsítés, esti lámpáknál fényfolt + 4 árnyék nélküli lámpa → MÁR MEGVAN. Árnyék „lefagyasztása”: 3 ms-ot érne, de az autók és emberek árnyéka megállna → NEM. Mipmap kikapcsolása → NEM (villogna a távoli kép).
